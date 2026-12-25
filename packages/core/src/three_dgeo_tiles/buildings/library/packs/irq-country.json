@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "irq-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "irq-country",
  "name": "Iraq",
- "description": "Country-wide first draft. Low, flat-roofed and brick-built: two-storey houses of yellow-buff fired brick on walled plots in tight rows across Baghdad, Basra and the cities of the plain, with a roof parapet and a front porch over the car space; newer fronts in sawn stone, ceramic and composite panel; concrete block on the fringes; pale stone and concrete in Mosul and the Kurdistan cities, where towers and apartment complexes are new; mud brick in villages. Apartment living is a minority.",
+ "description": "Country-wide second draft, revised from the survey. A country of flat-roofed houses of one or two floors in cement block, yellow brick or plastered cement, many on divided plots since 2003; stone fronts in the north; few flats, mostly in large new complexes; brick and panel-fronted shop rows; towers in Erbil and Baghdad.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/IRQ.md",
   "confidence": "low",
-  "note": "First draft from the writer's general knowledge, not the survey: no sources were consulted and nothing is measured. Every weight, size and colour is judgement. Not yet looked at by the owner."
+  "note": "Second draft, revised from the survey (IRQ.md). Wall and roof shares of houses rest on unweighted household-survey counts and the house and apartment shares of units on the 2024 census; the weights between apartment looks, finishes, colours, sizes and windows, and every other class, are judgement. Not yet looked at by the owner."
  },
  "looks": {
   "detached_house": [
    {
     "id": "irq-yellow-brick-house",
     "label": "Yellow-brick house with a flat roof",
-    "weight": 0.34,
+    "weight": 0.26,
     "eras": "1955-now",
     "wall": {
      "material": "brick",
@@ -122,7 +122,7 @@
    {
     "id": "irq-yellow-brick-house-l-plan",
     "label": "L-plan yellow-brick house with a porch",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1960-now",
     "wall": {
      "material": "brick",
@@ -230,7 +230,7 @@
    {
     "id": "irq-rendered-house",
     "label": "Rendered and painted flat-roofed house",
-    "weight": 0.17,
+    "weight": 0.24,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -341,7 +341,7 @@
    {
     "id": "irq-stone-fronted-villa",
     "label": "Villa with a sawn-stone front",
-    "weight": 0.13,
+    "weight": 0.1,
     "eras": "2003-now",
     "wall": {
      "material": "stone_ashlar",
@@ -443,7 +443,7 @@
    {
     "id": "irq-bare-block-house",
     "label": "Unrendered concrete-block house",
-    "weight": 0.12,
+    "weight": 0.22,
     "eras": "1990-now",
     "wall": {
      "material": "concrete_block",
@@ -533,7 +533,7 @@
    {
     "id": "irq-mud-brick-village-house",
     "label": "Mud-brick village house",
-    "weight": 0.06,
+    "weight": 0.02,
     "eras": "to 1985",
     "note": "The yard is drawn as a U plan; the earth roof as a slab in an earth colour.",
     "wall": {
@@ -725,7 +725,7 @@
    {
     "id": "irq-yellow-brick-row-house",
     "label": "Yellow-brick house in a row",
-    "weight": 0.38,
+    "weight": 0.34,
     "eras": "1955-now",
     "wall": {
      "material": "brick",
@@ -832,7 +832,7 @@
    {
     "id": "irq-rendered-row-house",
     "label": "Rendered house in a row",
-    "weight": 0.18,
+    "weight": 0.16,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -939,7 +939,7 @@
    {
     "id": "irq-subdivided-plot-house",
     "label": "Narrow house on a subdivided plot",
-    "weight": 0.16,
+    "weight": 0.22,
     "eras": "2003-now",
     "wall": {
      "material": "concrete_block",
@@ -1033,7 +1033,7 @@
    {
     "id": "irq-stone-fronted-row-house",
     "label": "Row house with a sawn-stone front",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "2000-now",
     "wall": {
      "material": "stone_ashlar",
@@ -1135,7 +1135,7 @@
    {
     "id": "irq-state-housing-row-house",
     "label": "Single-storey state housing row house",
-    "weight": 0.09,
+    "weight": 0.11,
     "eras": "1960-1985",
     "wall": {
      "material": "brick",
@@ -1415,7 +1415,7 @@
    {
     "id": "irq-mixed-use-apartment-building",
     "label": "Rendered flats over shops",
-    "weight": 0.24,
+    "weight": 0.22,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1519,13 +1519,13 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.18,
+    "weight": 0.14,
     "note": "The system-built housing complexes of the late 1970s and 1980s in Baghdad and the provincial cities."
    },
    {
     "id": "irq-investment-complex-block",
     "label": "New housing-complex block",
-    "weight": 0.2,
+    "weight": 0.26,
     "eras": "2010-now",
     "wall": {
      "material": "concrete_panel",
@@ -1621,12 +1621,12 @@
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.08,
+    "weight": 0.06,
     "note": "Panel-clad blocks of the Kurdistan cities."
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.06
+    "weight": 0.08
    }
   ],
   "shop_office_lowrise": [
@@ -2933,43 +2933,39 @@
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.35,
-    "2": 0.55,
-    "3": 0.1
+    "1": 0.344,
+    "2": 0.504,
+    "3": 0.152
    },
-   "storey_m": 3.2,
+   "storey_m": 3.0,
    "roof_forms": {
-    "flat": 0.98,
-    "hip": 0.02
-   },
-   "pitch_deg": [
-    15,
-    25
-   ]
+    "flat": 1
+   }
   },
   "attached_house": {
    "storeys": {
-    "1": 0.3,
-    "2": 0.6,
-    "3": 0.1
+    "1": 0.266,
+    "2": 0.556,
+    "3": 0.178
    },
-   "storey_m": 3.2,
+   "storey_m": 3.1,
    "roof_forms": {
-    "flat": 1.0
+    "flat": 1
    }
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.2,
-    "4": 0.3,
-    "5": 0.15,
-    "6": 0.1,
-    "8": 0.1,
-    "10": 0.15
+    "3": 0.092,
+    "4": 0.288,
+    "5": 0.128,
+    "6": 0.056,
+    "8": 0.184,
+    "10": 0.2,
+    "12": 0.052
    },
-   "storey_m": 3.1,
+   "storey_m": 3.0,
    "roof_forms": {
-    "flat": 1.0
+    "flat": 1
    }
   },
   "shop_office_lowrise": {

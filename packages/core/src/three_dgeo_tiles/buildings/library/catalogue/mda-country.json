@@ -6,177 +6,177 @@
  "looks": {
   "mda-atelier-cotilet": {
    "description": "Workshop, repair hall, store or garage block of bare sawn limestone under a flat or low single-pitch roof with tall steel doors; every industrial quarter and farm yard.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-bloc-cotilet": {
    "description": "The walk-up block of the 1960s to 1980s in Chișinău, Bălți and every district town: four or five storeys of bare sawn limestone block, cream to grey with age, a flat roof, small balconies since glazed or bricked in by the owners, several stair entrances.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Sawn shell limestone is drawn as ashlar.",
+   "evidence": "Weight .30 (was .26). Five-storey buildings are 30.4% of about 9,800 apartment buildings (mda-2); urban dwellings are mostly in stone or brick walls (about 61%, mda-1); Chișinău is the city of white stone (mda-10). Colours and roof covering are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-bloc-doua-etaje": {
    "description": "Two-storey block of rendered or bare limestone with one or two stair entrances and a hip or gable roof of fibre cement; district towns and the larger villages.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight .14 (was .07): two-storey buildings are 25.8% of apartment buildings (mda-2); part of them are counted as attached houses in the survey, so the weight is below the count.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-bloc-mansardat": {
    "description": "A limestone walk-up given one or two attic storeys under a steep metal-tile roof in the 1990s and 2000s; a familiar sight in Chișinău.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. How common the added storeys are outside Chișinău is unsure.",
+   "evidence": "Weight .08 (was .10): judgement; no source describes mansard additions.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-bloc-nou": {
    "description": "The block built since 2000, above all in Chișinău: a concrete frame filled with limestone block, insulated and rendered in white, cream and an accent colour, with glazed loggias, a flat roof and shops or parking below.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight .14 (was .20): only 13% of housing is from after 1990 (mda-8), though Chișinău takes about 70% of new floor area (mda-7); ten or more storeys 10.9% of blocks (mda-2).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-bloc-stalinist": {
    "description": "Three- or four-storey block of the post-war rebuilding of Chișinău's centre: limestone walls, rendered or ashlar-faced, tall storeys, cornices and balconies with balusters, a hip roof of sheet metal.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "22% of residential buildings date from 1946-1960 (mda-2); Khrushchev series of four to five storeys ran to 1962 (mda-8). Weight .08 (was .07): judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-casa-anii80": {
    "description": "Larger house of the 1970s and 1980s: a raised ground floor over a cellar and a full attic storey under a steep gable roof of fibre cement or galvanised sheet, rendered with patterned plaster or coloured chips, a glazed veranda and outside stair.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "15.3% of residential buildings date from 1981-1990 (mda-2). Weight .14 (was .12).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-casa-antracit": {
    "description": "The dark variant of the recent house: graphite or dark grey render, sometimes with timber boards, dark frames and a dark standing-seam or flat roof. Rare.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight .02 (was .03): little building after 2000 (mda-2). Judgement otherwise.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-casa-batraneasca": {
    "description": "The older peasant house: low single-storey walls of adobe or wattle and clay, lime-washed white or blue with a dark painted plinth, small windows, a hip roof once of reed or shingle and now of fibre cement, and an open veranda on timber posts along the front.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight .26 (was .16). Adobe is one of the two main walling materials, dominant in the south and Gagauzia (mda-3); the 2014 census gives adobe for about 37% of all dwellings, which with flats taken as stone or concrete leaves adobe near half of houses (mda-1, the compiler's reading of a scrambled infographic). Roof covering and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-casa-cotilet": {
    "description": "A house of the same years left in bare sawn limestone block, cream to pale yellow with visible courses, finished or lived in while unfinished; very common in villages and on the edges of Chișinău.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Sawn shell limestone ('cotileț') is drawn as ashlar; the block is larger and rougher.",
+   "evidence": "Bare sawn limestone block, used in masonry for over 60 years (mda-9). Weight .14 (was .16): the share left bare against rendered is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-casa-de-piatra": {
    "description": "The ordinary village and small-town house of the 1960s to 1990s: single-storey walls of sawn shell-limestone block, rendered and lime-washed or painted white, pale blue, green or cream, a hip or gable roof of fibre-cement sheet or newer metal tile with decorated sheet-metal eaves, and a glazed veranda along the yard side.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight .28 (was .26). Stone, mostly the sawn limestone block (mda-9), is the other main walling, dominant in the centre (mda-3, mda-1); 78% of residential buildings date from 1946 to 1990 (mda-2). Render, colours and the hip roof are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-casa-de-targ": {
    "description": "The house of old Chișinău, Bălți, Orhei and Soroca: a single tall storey of rendered limestone built to the street line and against its neighbours, with plaster surrounds, a carriage gate at the side and a low hip or gable roof of sheet metal. One house of a row.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Old market-town houses; weight .24 (was .20) because most stock is old (mda-2). Judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-casa-doua-familii": {
    "description": "Single-storey house for two households, of rendered limestone block under one hip or gable roof of fibre cement, with a door and a small veranda at each end; in the state-farm settlements, the small towns and the older suburbs. Drawn as the pair.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Row and two-family houses are counted with individual houses (mda-1); most of the stock predates 1991 (mda-2). Weight .36 (was .30): judgement on that ground.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-casa-gospodarie": {
    "description": "The house of the village holding: a long single-storey house of rendered limestone or adobe with a veranda on posts, joined at a right angle to the summer kitchen and store, under hip roofs of fibre cement.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-casa-noua": {
    "description": "The house built since the 1990s, often with money earned abroad: two storeys or one and a large attic of limestone or aerated block, rendered in white, cream, yellow or peach, a hip or gable roof of red, brown or green metal tile, a balcony and a garage, on an L plan.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight .12 (was .22): only 9.1% of residential buildings date from 1991-2000 and 4.6% from 2001-2010 (mda-2), and new housing is mostly flats in Chișinău (mda-7).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-centru-comercial": {
    "description": "Three- or four-storey shopping centre of the 2000s and 2010s in composite panels and glass, with few windows above the ground floor and a flat roof.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-cladire-veche": {
    "description": "Bank, school or office of before 1940 in the centre of Chișinău: two or three tall storeys of rendered or ashlar limestone with cornices and arched windows under a hip roof of sheet metal.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-duplex-nou": {
    "description": "Two mirrored two-storey houses under one hip roof of metal tile, rendered in pale colours; in the new suburbs. Drawn as the pair.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-ferma-colhoz": {
    "description": "The long low cowshed, sty, poultry house or store of the collective and state farms: limestone block or concrete panels with a row of small windows and a shallow gable roof of fibre-cement sheet; many are ruinous or roofless.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-hala-prefabricata": {
    "description": "Factory, cannery, winery or depot hall of precast concrete frames and wall panels with strip windows and a flat or very low roof; many stand part empty.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-magazin-cu-etaj": {
    "description": "Recent two-storey rendered building on a main road with a glazed shop, pharmacy or café below and offices or a flat above, a hip roof of metal tile or a flat roof.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-magazin-sat": {
    "description": "The village or estate shop and bar: a single-storey box of limestone block, rendered or bare, with wide windows, a flat or low roof and a canopy or terrace in front.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-pravalie-veche": {
    "description": "Old trading house of the town centres: one tall storey of rendered limestone to the street line with arched or tall openings and a low sheet-metal roof.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-sarai": {
    "description": "The low outbuilding of the village yard: summer kitchen, store, byre or wine cellar head of limestone block or lime-washed adobe under a single-pitch or gable roof of fibre cement.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-sopron": {
    "description": "Timber or steel posts under a single-pitch sheet roof, closed on three sides with boards, sheet or block: hay, maize, firewood and implements.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-townhouse-inchis": {
    "description": "Recent flat-roofed row in graphite render or dark brick slips with dark frames; a few new developments in Chișinău. One house of a row.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-townhouse-nou": {
    "description": "Two- or three-storey rendered row of the new developments round Chișinău, with a garage in each house and a gable roof of metal tile or a flat roof. One house of a row.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight .18 (was .28): only 13% of housing is from after 1990 (mda-8).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-turn-nou": {
    "description": "Recent residential tower of Chișinău: sixteen to twenty-two storeys with a concrete frame, limestone-block infill, insulated render in white, grey and an accent colour, glazed loggias and a flat roof.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (MDA.md) found no statistics or description that sets this look, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   },
   "mda-vila-moderna": {
    "description": "Recent house of the Chișinău suburbs: white or grey render with boarded or stone-faced parts, large dark-framed windows and a flat or low single-pitch roof, on an L plan.",
-   "evidence": "The writer's general knowledge of Moldova, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight .04 (was .05): little building after 2000 (mda-2). Judgement otherwise.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDA.md"
   }
  }
 }

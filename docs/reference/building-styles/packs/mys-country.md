@@ -1,8 +1,12 @@
-# mys-country (Malaysia): first draft, writer's general knowledge, no survey, no sources
-- Looks: 46 (32 own, 14 shared). Houses 7, attached 6, flats 5 (1 shared), shops 7 (3 shared), mid-rise 5 (3 shared), towers 4 (3 shared), sheds 6 (4 shared), farm 6 (1 shared).
-- Most characteristic: the terrace house (single and double storey, 0.78 of attached with the low-cost kind), the shop-office row with a covered five-foot way (0.46 of shops), the timber kampung house on stilts, five-storey low-cost flats and painted condominium towers.
-- Regions that need their own pack: the Klang Valley; the west-coast towns with pre-war shophouse centres (Penang, Perak, Melaka); the east coast (Kelantan and Terengganu timber houses with clay tile); Sabah; Sarawak (longhouses, river towns).
-- Least sure of: the share of timber kampung houses against masonry ones (0.20 and 0.16 of detached), the weight of the longhouse nationally (0.08 of farm buildings, kept low), and the farm class in general.
-- Dark houses are uncommon: mys-banglo-moden-gelap 0.03 and a grey terrace look, mys-teres-moden-kelabu, 0.04.
+# mys-country (Malaysia) 0.2.0: revised from the country-level survey (24 sources, 9 statistics); confidence medium for house and flat type weights only
+- Looks: 46 (32 own, 14 shared), none added or dropped. Houses 7, attached 6, flats 5, shops 7, mid-rise 5, towers 4, sheds 6, farm 6.
+- Change 1, detached houses: kampung and village houses raised from 0.43 to 0.61 of the class and developers' bungalows cut from 0.57 to 0.39, because the 2010 census counted 2.42 million detached houses and the formal property stock held only 0.40 million. The single-storey bungalow look now also stands for self-built masonry houses and carries 0.20 metal roofing.
+- Change 2, flats: apartments and condominiums raised (0.25 to 0.30) and the precast block raised (0.10 to 0.15) to stand for the 18-storey public block; flat looks cut from 0.50 to 0.42. Flats, apartments and condominiums grew from 1.24 million units in 2010 to 2.08 million in 2020, mostly apartments. An 18-storey step was added to the no-LiDAR storeys.
+- Change 3, attached houses: low-cost terrace 0.13 to 0.18 (a fifth of the formal terraced stock in 2010), semi-detached 0.12 to 0.14 (census 2020), two-storey terrace 0.38 to 0.34; single against two-storey follows 2024 launches (41% to 59%).
+- Also: the terraced factory 0.30 to 0.35 (the most traded industrial type). Shops, mid-rise, towers and farm unchanged.
+- Strongest sources: the 2020 census counts by type (mys-1); the census against the formal stock in 2010 (mys-7, mys-8); the public housing history and the standard 18-storey block (mys-12, mys-13).
+- Still judgement: all wall and roof materials (no statistic opened; a reported 75.5% brick walls in 2010 could not be reached), timber against masonry kampung houses, shops, offices, towers, farm, and every colour, window, door and roof form. No photograph was viewed.
+- The survey counts semi-detached houses as detached; the pack keeps mys-rumah-berkembar with the terraces.
+- Regions that need their own pack: the Klang Valley and Penang (most high-rise units); west-coast towns with pre-war shophouse centres; the east coast (timber kampung houses); Sabah; Sarawak (longhouses, water villages).
 - Materials missing: none needed. Attap (palm thatch) and belian shingle roofs were left out as now rare.
-- Not expressible: open stilts, the car porch as a separate roof, a terrace factory's two-storey front on a one-storey shed, two wall materials (masonry below, timber above), the Minangkabau-style and long-gable (bumbung panjang) roof shapes, open-sided sheds.
+- Not expressible: open stilts, the car porch as a separate roof, a terrace factory's two-storey front on a one-storey shed, two wall materials (masonry below, timber above), the Minangkabau-style and long-gable roof shapes, open-sided sheds.

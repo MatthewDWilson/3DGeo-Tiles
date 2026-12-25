@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "vnm-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "vnm-country",
  "name": "Vietnam",
- "description": "Vietnam as a whole: streets of narrow rendered tube houses three to five storeys high with flat roofs and balconies; shophouses of the same kind; single-storey and two-storey rendered houses in the countryside under clay tile, metal sheet or steep new 'Thai' tile roofs; state walk-ups, infill mini-apartment blocks and painted apartment towers in the big cities.",
+ "description": "Vietnam as a whole: plastered brick houses under sheet metal, concrete slab, fibre-cement and tile roofs. In the towns, narrow street (tube) houses from single-storey rows under sheet metal to four and five storeys under a flat concrete roof, with shophouses of the same kind; in the countryside, single-storey brick houses, two-storey flat-roofed houses, timber houses in the Mekong delta and the mountains; state walk-ups, mini apartment blocks and painted apartment towers in the big cities.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/VNM.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. The country is not in the building-style survey: every look, weight, colour and size is the writer's general knowledge, not the survey, with no sources consulted and no web request made. Nothing is measured and nothing has been checked by a person. Regional looks (northern three-bay tile house, southern metal-roofed house, upland stilt house, delta timber house) are given at a guessed national weight."
+  "note": "Revised from the country-level survey (VNM.md), desk research of 25 December 2026, not checked by a person. House weights now lean on statistics: the 2019 census (97.8% of households in single houses, 2.2% in apartment buildings; less permanent and simple houses by region) and the 2020-2021 survey sample of roof and wall materials (sheet metal 46%, concrete slab 25%, fibre-cement 14%, tile 14%; brick walls 67%). Confidence stays low because that sample is unweighted and pools detached and street houses, no statistic gives storeys or roof form, and the apartment weights rest on loose counts. Every colour, window figure and size, and all shop, office, industrial and farm-shed looks, are still judgement. Regional looks (three-bay tile house, metal-roofed house, stilt house, delta timber house) are at an estimated national weight."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.5,
-    "2": 0.38,
-    "3": 0.12
+    "1": 0.6,
+    "2": 0.3,
+    "3": 0.1
    },
    "storey_m": 3.3,
    "roof_forms": {
-    "gable": 0.4,
-    "hip": 0.25,
-    "flat": 0.25,
+    "gable": 0.5,
+    "flat": 0.2,
+    "hip": 0.2,
     "shed": 0.1
    },
    "pitch_deg": [
@@ -31,17 +31,17 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.1,
-    "2": 0.2,
-    "3": 0.3,
-    "4": 0.28,
+    "1": 0.2,
+    "2": 0.24,
+    "3": 0.2,
+    "4": 0.24,
     "5": 0.12
    },
    "storey_m": 3.4,
    "roof_forms": {
-    "flat": 0.6,
-    "gable": 0.22,
-    "shed": 0.13,
+    "flat": 0.5,
+    "gable": 0.25,
+    "shed": 0.2,
     "hip": 0.05
    },
    "pitch_deg": [
@@ -131,8 +131,8 @@
    "storey_m": 3.0,
    "roof_forms": {
     "gable": 0.55,
-    "shed": 0.2,
-    "flat": 0.15,
+    "shed": 0.22,
+    "flat": 0.13,
     "hip": 0.1
    },
    "pitch_deg": [
@@ -144,105 +144,124 @@
  "looks": {
   "detached_house": [
    {
-    "id": "vnm-three-bay-tile-roof-house",
-    "label": "Single-storey three-bay rendered house with a clay tile roof",
-    "weight": 0.22,
-    "eras": "1950-2000",
+    "id": "vnm-level-four-metal-roof-house",
+    "label": "Single-storey rendered house with a metal sheet roof",
+    "weight": 0.34,
+    "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#e8d08a",
-       "weight": 0.4
+       "colour": "#efe6cf",
+       "weight": 0.24
       },
       {
-       "colour": "#dcc078",
+       "colour": "#e8d08a",
        "weight": 0.2
       },
       {
-       "colour": "#efe6cf",
-       "weight": 0.25
+       "colour": "#f4f1e8",
+       "weight": 0.2
       },
       {
-       "colour": "#f4f1e8",
-       "weight": 0.15
+       "colour": "#cfe0c4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#c4c2bb",
+       "weight": 0.08
       }
      ]
-    },
-    "trim": {
-     "lightness": 0.15
     },
     "windows": {
      "shape": "portrait",
      "bay_m": 3.3,
      "storey_m": 3.2,
      "width": 0.35,
-     "height": 0.5,
-     "sill_m": 0.8,
+     "height": 0.45,
+     "sill_m": 0.9,
      "frame_m": 0.06,
      "panes": [
       2,
       2
-     ],
-     "shutters": 0.4
+     ]
     },
     "door": {
      "palette": [
       {
-       "colour": "#6b4a32",
-       "weight": 0.5
+       "colour": "#8a8d8f",
+       "weight": 0.4
       },
       {
-       "colour": "#4a3526",
+       "colour": "#4b4d50",
        "weight": 0.3
       },
       {
-       "colour": "#8a6b4a",
-       "weight": 0.2
+       "colour": "#2c4f7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.15
       }
      ],
      "kind": "double",
-     "width_m": 1.4
+     "width_m": 1.8
     },
     "porch": {
-     "kind": "veranda",
-     "depth_m": 1.6,
+     "kind": "canopy",
+     "depth_m": 2.0,
      "width_share": 1.0
     },
     "roof": {
      "materials": {
-      "plain_clay_tile": 0.6,
-      "clay_pantile": 0.2,
-      "fibre_cement": 0.2
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.3
      },
      "fallback_palette": [
       {
-       "colour": "#a5523a",
-       "weight": 0.45
-      },
-      {
-       "colour": "#b8603f",
+       "colour": "#3f6ea3",
        "weight": 0.3
       },
       {
-       "colour": "#7d5a48",
+       "colour": "#a23b33",
        "weight": 0.25
+      },
+      {
+       "colour": "#b9bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3f7a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8d7a6a",
+       "weight": 0.1
       }
      ],
-     "eaves_m": 0.6
+     "eaves_m": 0.5
     },
     "typical": {
      "storeys": 1,
-     "width_m": 10.5,
-     "depth_m": 6.5,
+     "width_m": 6.0,
+     "depth_m": 14.0,
      "roof_form": "gable",
-     "pitch_deg": 30
+     "pitch_deg": 18
     }
    },
    {
     "id": "vnm-two-storey-flat-roof-house",
     "label": "Two-storey rendered rural house with a flat concrete roof",
-    "weight": 0.22,
+    "weight": 0.2,
     "eras": "1990-now",
     "note": "The light metal roof often set over the slab is given as a roof material share, not drawn.",
     "wall": {
@@ -323,8 +342,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.6,
-      "corrugated_metal": 0.4
+      "concrete_slab": 0.7,
+      "corrugated_metal": 0.3
      },
      "fallback_palette": [
       {
@@ -354,9 +373,109 @@
     }
    },
    {
+    "id": "vnm-three-bay-tile-roof-house",
+    "label": "Single-storey three-bay rendered house with a clay tile roof",
+    "weight": 0.15,
+    "eras": "1950-1995",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8d08a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#dcc078",
+       "weight": 0.2
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.3,
+     "storey_m": 3.2,
+     "width": 0.35,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f6f8f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3f7a55",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a3526",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.6,
+     "width_share": 1.0
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.5,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5523a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b8603f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d5a48",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.5,
+     "depth_m": 6.5,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   },
+   {
     "id": "vnm-thai-roof-house",
     "label": "New rendered house with a steep hipped tile roof (\"Thai roof\")",
-    "weight": 0.18,
+    "weight": 0.1,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -458,107 +577,83 @@
     }
    },
    {
-    "id": "vnm-level-four-metal-roof-house",
-    "label": "Single-storey rendered house with a metal sheet roof",
-    "weight": 0.2,
-    "eras": "1980-now",
+    "id": "vnm-delta-timber-sheet-house",
+    "label": "Timber and metal-sheet house of the Mekong delta",
+    "weight": 0.1,
+    "eras": "1970-now",
     "wall": {
-     "material": "render_smooth",
+     "material": "timber_board_vertical",
      "palette": [
       {
-       "colour": "#efe6cf",
-       "weight": 0.24
+       "colour": "#8a6b4a",
+       "weight": 0.35
       },
       {
-       "colour": "#e8d08a",
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7fa3b8",
        "weight": 0.2
       },
       {
-       "colour": "#f4f1e8",
+       "colour": "#9fbf9a",
        "weight": 0.2
-      },
-      {
-       "colour": "#cfe0c4",
-       "weight": 0.1
-      },
-      {
-       "colour": "#c9dbe6",
-       "weight": 0.1
-      },
-      {
-       "colour": "#e9c9c0",
-       "weight": 0.08
-      },
-      {
-       "colour": "#c4c2bb",
-       "weight": 0.08
       }
      ]
     },
     "windows": {
      "shape": "portrait",
-     "bay_m": 3.3,
-     "storey_m": 3.2,
-     "width": 0.35,
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.3,
      "height": 0.45,
      "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      2
-     ]
+     "frame_m": 0.06
     },
     "door": {
      "palette": [
       {
-       "colour": "#8a8d8f",
-       "weight": 0.4
+       "colour": "#6b4a32",
+       "weight": 0.5
       },
       {
-       "colour": "#4b4d50",
+       "colour": "#4a3526",
        "weight": 0.3
       },
       {
-       "colour": "#2c4f7a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a45",
-       "weight": 0.15
+       "colour": "#8a6b4a",
+       "weight": 0.2
       }
      ],
      "kind": "double",
-     "width_m": 1.8
+     "width_m": 1.6
     },
     "porch": {
-     "kind": "canopy",
-     "depth_m": 2.0,
+     "kind": "veranda",
+     "depth_m": 1.8,
      "width_share": 1.0
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.75,
-      "fibre_cement": 0.25
+      "corrugated_metal": 0.8,
+      "thatch": 0.2
      },
      "fallback_palette": [
       {
-       "colour": "#3f6ea3",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a23b33",
-       "weight": 0.25
-      },
-      {
        "colour": "#b9bcbd",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3f7a55",
-       "weight": 0.1
+       "weight": 0.4
       },
       {
        "colour": "#8d7a6a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f6ea3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8d7a5b",
        "weight": 0.1
       }
      ],
@@ -566,16 +661,103 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 6.0,
-     "depth_m": 14.0,
+     "width_m": 5.5,
+     "depth_m": 12.0,
      "roof_form": "gable",
-     "pitch_deg": 18
+     "pitch_deg": 22
+    }
+   },
+   {
+    "id": "vnm-timber-stilt-house",
+    "label": "Timber house on stilts",
+    "weight": 0.07,
+    "eras": "1900-now",
+    "note": "Drawn as two storeys: the living floor over an open under-storey, which the format cannot leave open.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3526",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6b4a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.4,
+     "sill_m": 0.8,
+     "frame_m": 0.06
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3526",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6b4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.5
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.4,
+      "thatch": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a96",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8d7a6a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f6ea3",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8d7a5b",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 7.0,
+     "roof_form": "hip",
+     "pitch_deg": 35
     }
    },
    {
     "id": "vnm-urban-villa",
     "label": "Three-storey detached villa",
-    "weight": 0.08,
+    "weight": 0.04,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -680,191 +862,13 @@
       2.5
      ]
     }
-   },
-   {
-    "id": "vnm-timber-stilt-house",
-    "label": "Timber house on stilts",
-    "weight": 0.05,
-    "eras": "1900-now",
-    "note": "Drawn as two storeys: the living floor over an open under-storey, which the format cannot leave open.",
-    "wall": {
-     "material": "timber_board_vertical",
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#4a3526",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a6b4a",
-       "weight": 0.3
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 2.6,
-     "width": 0.4,
-     "height": 0.4,
-     "sill_m": 0.8,
-     "frame_m": 0.06
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4a3526",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a6b4a",
-       "weight": 0.2
-      }
-     ]
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.8,
-     "width_share": 0.5
-    },
-    "roof": {
-     "materials": {
-      "fibre_cement": 0.45,
-      "corrugated_metal": 0.35,
-      "thatch": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9a9a96",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8d7a6a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3f6ea3",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8d7a5b",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.8
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 7.0,
-     "roof_form": "hip",
-     "pitch_deg": 35
-    }
-   },
-   {
-    "id": "vnm-delta-timber-sheet-house",
-    "label": "Timber and metal-sheet house of the Mekong delta",
-    "weight": 0.05,
-    "eras": "1970-now",
-    "wall": {
-     "material": "timber_board_vertical",
-     "palette": [
-      {
-       "colour": "#8a6b4a",
-       "weight": 0.35
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.25
-      },
-      {
-       "colour": "#7fa3b8",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9fbf9a",
-       "weight": 0.2
-      }
-     ]
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.3,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.06
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4a3526",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a6b4a",
-       "weight": 0.2
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.6
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.8,
-     "width_share": 1.0
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.85,
-      "thatch": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bcbd",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8d7a6a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3f6ea3",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8d7a5b",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 5.5,
-     "depth_m": 12.0,
-     "roof_form": "gable",
-     "pitch_deg": 22
-    }
    }
   ],
   "attached_house": [
    {
     "id": "vnm-tube-house-rendered",
     "label": "Rendered tube house of three or four storeys",
-    "weight": 0.34,
+    "weight": 0.3,
     "eras": "1990-now",
     "note": "One house of a row. Each house in a real row differs in height and colour.",
     "wall": {
@@ -970,105 +974,7 @@
     },
     "typical": {
      "storeys": 4,
-     "width_m": 4.5,
-     "depth_m": 16.0,
-     "roof_form": "flat"
-    }
-   },
-   {
-    "id": "vnm-tube-house-new-tall",
-    "label": "New five-storey tube house with large glazing",
-    "weight": 0.16,
-    "eras": "2010-now",
-    "note": "One house of a row.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f4f1e8",
-       "weight": 0.4
-      },
-      {
-       "colour": "#d9d7d0",
-       "weight": 0.25
-      },
-      {
-       "colour": "#b8b6b0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#efe6cf",
-       "weight": 0.12
-      },
-      {
-       "colour": "#5a5a58",
-       "weight": 0.08
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 2.4,
-     "storey_m": 3.4,
-     "width": 0.7,
-     "height": 0.6,
-     "sill_m": 0.6,
-     "frame_m": 0.06,
-     "panes": [
-      3,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#4b4d50",
-       "weight": 0.6
-      },
-      {
-       "colour": "#a9a9a6",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 2.6,
-     "height_m": 2.7
-    },
-    "balcony": {
-     "share": 0.8,
-     "kind": "glass-fronted balconies"
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.7,
-      "corrugated_metal": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b0aea6",
-       "weight": 0.4
-      },
-      {
-       "colour": "#3f6ea3",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a23b33",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b9bcbd",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 5,
-     "width_m": 5.0,
+     "width_m": 4.0,
      "depth_m": 18.0,
      "roof_form": "flat"
     }
@@ -1076,7 +982,7 @@
    {
     "id": "vnm-tube-house-two-storey",
     "label": "Older two-storey tube house with a pitched roof",
-    "weight": 0.16,
+    "weight": 0.22,
     "eras": "1960-2000",
     "note": "One house of a row.",
     "wall": {
@@ -1184,200 +1090,9 @@
     }
    },
    {
-    "id": "vnm-tube-house-tiled-front",
-    "label": "Tube house with a ceramic-tiled front",
-    "weight": 0.1,
-    "eras": "1990-2010",
-    "note": "One house of a row. Only the street front is tiled; the format gives one wall material.",
-    "wall": {
-     "material": "ceramic_tile",
-     "palette": [
-      {
-       "colour": "#e9e4d8",
-       "weight": 0.35
-      },
-      {
-       "colour": "#d8c9a8",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c9dbe6",
-       "weight": 0.15
-      },
-      {
-       "colour": "#b89a84",
-       "weight": 0.15
-      },
-      {
-       "colour": "#cfe0c4",
-       "weight": 0.1
-      }
-     ]
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.0,
-     "storey_m": 3.4,
-     "width": 0.5,
-     "height": 0.55,
-     "sill_m": 0.8,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      2
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a8d8f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#4b4d50",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2c4f7a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a45",
-       "weight": 0.15
-      }
-     ],
-     "kind": "double",
-     "width_m": 2.4,
-     "height_m": 2.6
-    },
-    "balcony": {
-     "share": 0.9,
-     "kind": "front balcony at every upper floor"
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.6,
-      "corrugated_metal": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b0aea6",
-       "weight": 0.4
-      },
-      {
-       "colour": "#3f6ea3",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a23b33",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b9bcbd",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 4.5,
-     "depth_m": 16.0,
-     "roof_form": "flat"
-    }
-   },
-   {
-    "id": "vnm-new-estate-row-house",
-    "label": "Row house of a new urban area, with a mansard",
-    "weight": 0.1,
-    "eras": "2008-now",
-    "note": "One house of a row. The dark roof covering is fibre-cement or bitumen slates, drawn as slate.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f4f1e8",
-       "weight": 0.45
-      },
-      {
-       "colour": "#efe6cf",
-       "weight": 0.35
-      },
-      {
-       "colour": "#d9d7d0",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.5,
-     "storey_m": 3.5,
-     "width": 0.45,
-     "height": 0.6,
-     "sill_m": 0.7,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      3
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#4b4d50",
-       "weight": 0.6
-      },
-      {
-       "colour": "#a9a9a6",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 2.6,
-     "height_m": 2.8
-    },
-    "balcony": {
-     "share": 0.6,
-     "kind": "small front balconies"
-    },
-    "roof": {
-     "materials": {
-      "slate": 0.4,
-      "concrete_tile": 0.3,
-      "concrete_slab": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#4a4d50",
-       "weight": 0.5
-      },
-      {
-       "colour": "#3d4a5a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8c3b30",
-       "weight": 0.3
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 4,
-     "width_m": 5.0,
-     "depth_m": 18.0,
-     "roof_form": "mansard",
-     "pitch_deg": 70
-    }
-   },
-   {
     "id": "vnm-single-storey-row-house",
     "label": "Single-storey row of rendered rooms under a metal roof",
-    "weight": 0.1,
+    "weight": 0.2,
     "eras": "1985-now",
     "note": "One house of a row.",
     "wall": {
@@ -1480,10 +1195,299 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 4.0,
-     "depth_m": 12.0,
+     "width_m": 3.5,
+     "depth_m": 15.0,
      "roof_form": "shed",
      "pitch_deg": 10
+    }
+   },
+   {
+    "id": "vnm-tube-house-new-tall",
+    "label": "New five-storey tube house with large glazing",
+    "weight": 0.1,
+    "eras": "2010-now",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9d7d0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b8b6b0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.12
+      },
+      {
+       "colour": "#5a5a58",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.4,
+     "storey_m": 3.4,
+     "width": 0.7,
+     "height": 0.6,
+     "sill_m": 0.6,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#a9a9a6",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.6,
+     "height_m": 2.7
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "glass-fronted balconies"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aea6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3f6ea3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a23b33",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9bcbd",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 5.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "vnm-tube-house-tiled-front",
+    "label": "Tube house with a ceramic-tiled front",
+    "weight": 0.08,
+    "eras": "1990-2010",
+    "note": "One house of a row. Only the street front is tiled; the format gives one wall material.",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#e9e4d8",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d8c9a8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b89a84",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.0,
+     "storey_m": 3.4,
+     "width": 0.5,
+     "height": 0.55,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "front balcony at every upper floor"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aea6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3f6ea3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a23b33",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9bcbd",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 4.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "vnm-new-estate-row-house",
+    "label": "Row house of a new urban area, with a mansard",
+    "weight": 0.06,
+    "eras": "2008-now",
+    "note": "One house of a row. The dark roof covering is fibre-cement or bitumen slates, drawn as slate.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.45
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d9d7d0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 3.5,
+     "width": 0.45,
+     "height": 0.6,
+     "sill_m": 0.7,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#a9a9a6",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.6,
+     "height_m": 2.8
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "small front balconies"
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.4,
+      "concrete_tile": 0.3,
+      "concrete_slab": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4d50",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d4a5a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c3b30",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 5.0,
+     "depth_m": 18.0,
+     "roof_form": "mansard",
+     "pitch_deg": 70
     }
    },
    {
@@ -1576,7 +1580,7 @@
    {
     "id": "vnm-mini-apartment-block",
     "label": "Narrow infill apartment block of six to eight storeys",
-    "weight": 0.25,
+    "weight": 0.38,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1676,96 +1680,6 @@
     }
    },
    {
-    "id": "vnm-collective-housing-walkup",
-    "label": "Collective housing walk-up of four or five storeys",
-    "weight": 0.2,
-    "eras": "1960-1990",
-    "note": "The projecting steel cages that give these blocks their look are not expressible.",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#e2d3a0",
-       "weight": 0.4
-      },
-      {
-       "colour": "#d8d2bf",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c4c2bb",
-       "weight": 0.3
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.3,
-     "storey_m": 3.0,
-     "width": 0.55,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      2
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a8d8f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#4b4d50",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2c4f7a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a45",
-       "weight": 0.15
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.6
-    },
-    "balcony": {
-     "share": 0.9,
-     "kind": "balconies, mostly caged in"
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.7,
-      "corrugated_metal": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b0aea6",
-       "weight": 0.6
-      },
-      {
-       "colour": "#b9bcbd",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6ea3",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 5,
-     "width_m": 50.0,
-     "depth_m": 10.0,
-     "roof_form": "flat"
-    }
-   },
-   {
     "id": "vnm-rendered-midrise-block",
     "label": "Rendered apartment block of nine to twelve storeys",
     "weight": 0.2,
@@ -1856,22 +1770,112 @@
     }
    },
    {
+    "id": "vnm-collective-housing-walkup",
+    "label": "Collective housing walk-up of four or five storeys",
+    "weight": 0.17,
+    "eras": "1960-1990",
+    "note": "The projecting steel cages that give these blocks their look are not expressible.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e2d3a0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4c2bb",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "balconies, mostly caged in"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aea6",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b9bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6ea3",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 50.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
     "use": "intl-precast-apartment-block",
-    "weight": 0.15,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "weight": 0.1,
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.12,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "weight": 0.1,
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam.",
     "typical": {
      "storeys": 9
     }
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.08,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "weight": 0.05,
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    }
   ],
   "shop_office_lowrise": [
@@ -1986,8 +1990,8 @@
     },
     "typical": {
      "storeys": 3,
-     "width_m": 4.5,
-     "depth_m": 16.0,
+     "width_m": 4.0,
+     "depth_m": 18.0,
      "roof_form": "flat"
     }
    },
@@ -2105,12 +2109,12 @@
    {
     "use": "intl-metal-clad-retail-shed",
     "weight": 0.12,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-lowrise-office",
     "weight": 0.1,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam.",
     "typical": {
      "storeys": 3
     }
@@ -2118,7 +2122,7 @@
    {
     "use": "intl-glazed-showroom",
     "weight": 0.08,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "id": "vnm-market-hall",
@@ -2214,7 +2218,7 @@
    {
     "use": "intl-big-box-store",
     "weight": 0.05,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    }
   ],
   "commercial_midrise": [
@@ -2308,27 +2312,27 @@
    {
     "use": "intl-concrete-frame-office",
     "weight": 0.2,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-curtain-wall-office",
     "weight": 0.15,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-midrise-hotel",
     "weight": 0.15,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-precast-ribbon-office",
     "weight": 0.1,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-metal-panel-office",
     "weight": 0.05,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    }
   ],
   "tower": [
@@ -2425,17 +2429,17 @@
    {
     "use": "intl-curtain-wall-tower",
     "weight": 0.15,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-glass-condo-tower",
     "weight": 0.15,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-precast-residential-tower",
     "weight": 0.12,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam.",
     "typical": {
      "storeys": 18
     }
@@ -2443,19 +2447,19 @@
    {
     "use": "intl-precast-office-tower",
     "weight": 0.08,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    }
   ],
   "industrial_shed": [
    {
     "use": "intl-steel-portal-shed",
     "weight": 0.4,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-shed-with-office-annex",
     "weight": 0.15,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "id": "vnm-brick-walled-workshop",
@@ -2551,117 +2555,24 @@
    {
     "use": "intl-block-workshop",
     "weight": 0.13,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-distribution-shed",
     "weight": 0.12,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    },
    {
     "use": "intl-flat-roof-metal-hall",
     "weight": 0.05,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    }
   ],
   "farm_building": [
    {
-    "id": "vnm-farm-tile-roof-house",
-    "label": "Three-bay farmhouse with a tile roof",
-    "weight": 0.3,
-    "eras": "1950-2000",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#e8d08a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#dcc078",
-       "weight": 0.2
-      },
-      {
-       "colour": "#efe6cf",
-       "weight": 0.25
-      },
-      {
-       "colour": "#f4f1e8",
-       "weight": 0.15
-      }
-     ]
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.3,
-     "storey_m": 3.2,
-     "width": 0.35,
-     "height": 0.5,
-     "sill_m": 0.8,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      2
-     ],
-     "shutters": 0.4
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4a3526",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a6b4a",
-       "weight": 0.2
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.4
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.6,
-     "width_share": 1.0
-    },
-    "roof": {
-     "materials": {
-      "plain_clay_tile": 0.55,
-      "fibre_cement": 0.3,
-      "corrugated_metal": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a5523a",
-       "weight": 0.45
-      },
-      {
-       "colour": "#b8603f",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7d5a48",
-       "weight": 0.25
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 10.5,
-     "depth_m": 6.5,
-     "roof_form": "gable",
-     "pitch_deg": 30
-    }
-   },
-   {
     "id": "vnm-farm-outbuilding",
     "label": "Brick kitchen or animal shed with a fibre-cement roof",
-    "weight": 0.25,
+    "weight": 0.27,
     "eras": "1960-now",
     "wall": {
      "material": "render_rough",
@@ -2736,9 +2647,106 @@
     }
    },
    {
+    "id": "vnm-farm-tile-roof-house",
+    "label": "Three-bay farmhouse with a tile roof",
+    "weight": 0.22,
+    "eras": "1950-2000",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8d08a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#dcc078",
+       "weight": 0.2
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.3,
+     "storey_m": 3.2,
+     "width": 0.35,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f6f8f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3f7a55",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a3526",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.6,
+     "width_share": 1.0
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.45,
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5523a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b8603f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d5a48",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.5,
+     "depth_m": 6.5,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   },
+   {
     "id": "vnm-farm-flat-roof-house",
     "label": "Two-storey rendered farmhouse with a flat roof",
-    "weight": 0.17,
+    "weight": 0.18,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -2925,14 +2933,9 @@
     }
    },
    {
-    "use": "intl-steel-farm-shed",
-    "weight": 0.08,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
-   },
-   {
     "id": "vnm-farm-stilt-house",
     "label": "Upland timber farmhouse on stilts",
-    "weight": 0.05,
+    "weight": 0.1,
     "eras": "1900-now",
     "note": "Drawn as two storeys; the open under-storey is not expressible.",
     "wall": {
@@ -2980,8 +2983,8 @@
     "roof": {
      "materials": {
       "fibre_cement": 0.5,
-      "corrugated_metal": 0.3,
-      "thatch": 0.2
+      "corrugated_metal": 0.4,
+      "thatch": 0.1
      },
      "fallback_palette": [
       {
@@ -3006,6 +3009,11 @@
      "roof_form": "hip",
      "pitch_deg": 35
     }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.08,
+    "note": "Shared look; the weight is judgement. The survey (VNM.md) found no source that counts or describes this kind of building in Vietnam."
    }
   ]
  }

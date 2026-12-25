@@ -1,9 +1,12 @@
-# Nepal (npl-country): first country-wide draft, general knowledge only, no sources
-- Looks: 43 (6 shared `intl-`, 37 own): houses 7, attached 5, apartments 5, shops 6, mid-rise 6, towers 3, sheds 5, farm 6.
-- Most characteristic: the brightly painted three- to five-storey concrete 'pillar house' with shutter shops below; the red-and-white stone farmhouse of the hills; the Newar brick town house of the Kathmandu Valley.
-- Non-rectangular houses: `npl-rcc-house-brick-face` (L), `npl-modern-bungalow` (L); also `npl-terai-farmhouse` (L).
-- Dark variants: none as wall colours; the dark element is the near-black carved timber of Newar windows and doors (frame and door colours).
-- Regions that need their own pack: the Kathmandu Valley (brick, Newar towns, the only towers); the Terai plains (flat-roofed brick, mud and thatch); the middle hills (stone and tin); the high mountains (flat-roofed stone, Sherpa and Thakali houses).
-- Least sure of: how many hill stone houses survive after 2015 against reconstruction houses; shares of bare brick against paint; apartment and tower classes (Nepal has few of either, so towers have only three looks); industrial mix.
-- Materials missing: small flat clay roof tile (jhingati; `clay_barrel_tile` stands in), beaten-earth flat roof (`concrete_slab`), mud-plastered wattle (`adobe`), mud plaster over stone in two colours.
+# npl-country (Nepal): revised from the survey, version 0.2.0
+- Looks: 43 (6 shared `intl-`, 37 own), none added or dropped: houses 7, attached 5, apartments 5, shops 6, mid-rise 6, towers 3, sheds 5, farm 6. Confidence: low.
+- Survey: `NPL.md`, 23 sources, 5 statistics. Strongest: the 2021 census household tables of outer wall, roof and foundation by district (npl-2 to npl-4), and four World Housing Encyclopedia reports (npl-6 to npl-9).
+- Change 1, houses re-based on the census: hill stone house 0.18 to 0.28 (mud-bonded walls 30.7%), plains mud-and-bamboo house 0.07 to 0.14 (bamboo and wood walls 14.9%), concrete-frame houses 0.48 to 0.30 (concrete roofs 37.8% of households, many of them in rows and flats).
+- Change 2, tile on the plain, none in the valley: clay tile enters the plains brick house and leads the plains mud house and farmhouse (tile roofs 37% in Madhesh); the Newar town house falls 0.22 to 0.08 and its roof becomes mostly metal sheet (under 1% of valley households are under tile).
+- Change 3, flats: developer apartment block 0.13 to 0.06 (few projects), owner-built rental house 0.50 to 0.55, unplastered block 0.10 to 0.14.
+- Also: hill house roofs to 70% metal sheet, 20% stone, 10% thatch; high-mountain flat-roof house 0.08 to 0.04 (mud roofs 0.7%); `no_lidar` follows the new weights.
+- Why confidence stays low: house weights rest on statistics, but the census has no dwelling type, storeys or age, and apartment weights rest on judgement.
+- Still judgement: painted against bare brick; rebuilt houses after 2015; every palette, size and window; the attached, shop, mid-rise, tower, shed and farm classes. No photograph could be viewed.
+- Regions that need their own pack: the Kathmandu Valley (concrete and brick, the only towers); the Terai plain (bamboo, tile, flat-roofed brick); the middle hills (stone and tin); the far-west hills and high mountains (stone and mud roofs).
+- Materials missing: small flat clay roof tile (jhingati and khapada; `clay_barrel_tile` stands in), beaten-earth flat roof (`concrete_slab`), mud-plastered bamboo wattle (`adobe`), mud plaster over stone in two colours.
 - Not expressible: carved bay windows and roof struts, two-colour wall washes (red below, white above), tiled skirts on flat roofs, stair covers and water tanks on roofs, hoardings on balconies.

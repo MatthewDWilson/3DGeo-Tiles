@@ -6,165 +6,165 @@
  "looks": {
   "nic-apartamentos-nuevos": {
    "description": "A new apartment building of the south of Managua: white and grey render, dark frames, glass-railed balconies.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class apartment; no source for this look"
   },
   "nic-bodega-bloque": {
    "description": "The ordinary bodega: block walls, bare or painted, steel trusses and a zinc sheet roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class industrial; no source for this look"
   },
   "nic-casa-bloque-repellada": {
    "description": "The ordinary finished house: one storey of block or quarry stone between concrete columns, rendered and painted, a grilled front porch beside a room built forward, under zinc sheet.",
-   "evidence": "That confined masonry and zinc sheet are the commonest materials is well known; the weight and the L plan are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: walls of dwellings in the 2022 survey: concrete block 42.4%, wood 14.3%, brick 10.8%, quarry stone 10.3%, adobe or taquezal 8.4%, block and boards 6.2%, zinc 3.5% (nic-2); roofs in 2022: zinc 94.7%, clay or cement tile 4.0%, fibre-cement 0.9% (nic-2); block walls rise with income from 41% to 82% of households (nic-3); Managua had 80% concrete or block walls in 2005 (nic-1). The survey raised the weight from 0.26 to 0.36, so that block and brick together come to about 0.54. How much is rendered rather than bare, the L plan, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class detached_house; sources nic-1;nic-2;nic-3"
   },
   "nic-casa-bloque-visto": {
    "description": "A house of grey block between concrete columns, never rendered, under zinc sheet.",
-   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: walls of dwellings in the 2022 survey: concrete block 42.4%, wood 14.3%, brick 10.8%, quarry stone 10.3%, adobe or taquezal 8.4%, block and boards 6.2%, zinc 3.5% (nic-2). The weight (0.19 to 0.18) and the share left bare are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class detached_house; sources nic-2;nic-3"
   },
   "nic-casa-colonial": {
    "description": "A house of Leon, Granada, Masaya or Rivas: one very tall storey on the pavement, walls of adobe or of timber frame filled with earth and stone (taquezal), painted in strong colours, tall doors, a heavy tile roof over deep eaves, rooms around a patio.",
-   "evidence": "The look of Leon and Granada is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: adobe, taquezal and albardeado were the colonial house systems of Leon and Granada and many are still in use (nic-10); colonial Granada and Leon (nic-12, nic-13). Statistics: tile is only 4.0% of roofs (nic-2), so the survey cut the tile share of the roof from 0.75 to 0.65. A photograph was found but not viewed (nic-18). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class terrace_row; sources nic-2;nic-10;nic-12;nic-13;nic-18"
   },
   "nic-casa-de-barrio": {
    "description": "A small house of bare block, or block below and boards above, built wall to wall in the popular barrios.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: minifalda houses built continuously in Managua (nic-7); 52.4% of dwellings with an inadequate element (nic-6). A photograph was found but not viewed (nic-19). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class terrace_row; sources nic-6;nic-7;nic-19"
   },
   "nic-casa-de-reparto": {
    "description": "One house of the close-set streets of Managua's repartos and colonias: a painted front with a porch closed by a steel grille, one storey under zinc sheet.",
-   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: walls of dwellings in the 2022 survey: concrete block 42.4%, wood 14.3%, brick 10.8%, quarry stone 10.3%, adobe or taquezal 8.4%, block and boards 6.2%, zinc 3.5% (nic-2); roofs in 2022: zinc 94.7%, clay or cement tile 4.0%, fibre-cement 0.9% (nic-2). The census has no row-house category: the look and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class terrace_row; sources nic-1;nic-2"
   },
   "nic-casa-de-urbanizacion": {
    "description": "A small one-storey house repeated in rows on the new estates along the roads out of Managua.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class terrace_row; no source for this look"
   },
   "nic-casa-dos-plantas": {
    "description": "A two-storey house on a busy street of Managua, Esteli, Matagalpa or Chinandega, often with a shop or workshop at the ground floor.",
-   "evidence": "Two-storey houses are a small share; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "nic-casa-loseta": {
-   "description": "A small house of precast concrete posts with thin concrete panels slid between them, bare or painted, under zinc sheet; the usual walling of public and aid housing schemes.",
-   "evidence": "The system is well known in the country; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class terrace_row; no source for this look"
   },
   "nic-casa-madera": {
    "description": "A house of rough boards under zinc sheet, in the poorer barrios of every town and across the central and northern countryside.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: wood is the wall of 14.3% of dwellings in 2022 (nic-2), 23.9% in 2005 (nic-1). The weight (0.14) with the Caribbean timber house makes 0.19, between the two. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class detached_house; sources nic-1;nic-2;nic-4"
   },
   "nic-casa-madera-caribe": {
    "description": "A boarded house of Bluefields, Bilwi, Pearl Lagoon and the Corn Islands: painted boards, raised on posts, a front veranda, a steep zinc roof.",
-   "evidence": "The type is well known on the coast; the weight follows the coast's small share of the population and is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: Bluefields' climate and hurricane history (nic-14); a photograph of timber waterfront houses was found but not viewed (nic-17). The posts, colours and the weight (0.06 to 0.05) are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class detached_house; sources nic-1;nic-14;nic-17"
   },
   "nic-casa-minifalda": {
    "description": "A house whose walls are masonry to about a metre and timber boards above, on a timber or concrete frame, under zinc sheet; built widely after the Managua earthquake of 1972 as a light, safe house.",
-   "evidence": "The type is distinctive and well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: block and boards (minifalda) 6.2% of dwellings in 2022 (nic-2), about 7% in 2005 and 9.8% in 1998 (nic-7). Literature: one storey, a 6 x 6 m module, small windows, gable or mono-pitch roof, after 1972 (nic-7). The survey cut the weight from 0.16 to 0.07. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class detached_house; sources nic-2;nic-7"
+  },
+  "nic-casa-piedra-cantera": {
+   "description": "A one-storey house of large sawn blocks of soft volcanic stone, laid bare or rendered on the front, under zinc sheet.",
+   "evidence": "New in 0.2.0. Statistics: quarry stone (piedra cantera) is the wall of 10.3% of dwellings in 2022 (nic-2), 3.1% of the households of the income survey (nic-3) and 4.3% of the 2005 sample (nic-4); the draft had no stone look. The weight is 0.10. The block size, colour and how often the front is rendered are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class detached_house; sources nic-2;nic-3;nic-4"
   },
   "nic-casa-residencial": {
    "description": "A house of the southern side of Managua and the Masaya road: one storey, smooth render, a low hipped roof with wide eaves, a carport behind a wall. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
-   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: roofs in 2022: zinc 94.7%, clay or cement tile 4.0%, fibre-cement 0.9% (nic-2), so the survey made the roof mostly zinc (0.5 to 0.7). A photograph of an estate in Nindiri was found but not viewed (nic-16). The look, weight and dark share are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class detached_house; sources nic-2;nic-16"
   },
   "nic-casa-rural-adobe": {
    "description": "The farmhouse of the northern hills (Nueva Segovia, Madriz, Esteli): adobe, bare or limewashed, a corridor on posts under the same tile or zinc roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: adobe 14.0% of rural walls in 2005 (nic-1); tile 13.3% of roofs in the 2005 sample (nic-5) and 4.0% nationally in 2022, so the survey cut the tile share from 0.55 to 0.40. Literature: one storey, 4 to 9 m by 2.8 to 4 m, mainly near the Honduran border, being replaced by block and brick (nic-8). The corridor and the weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class rural_farm; sources nic-1;nic-5;nic-8"
   },
   "nic-casa-rural-bloque": {
    "description": "A small block or half-and-half house on a farm plot, bare or painted on the front, under zinc sheet, with a roofed corridor.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: concrete or block 24.3% and brick 8.6% of rural walls in 2005 (nic-1). The weight (0.22 to 0.23) and the look are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class rural_farm; sources nic-1"
   },
   "nic-casa-rural-madera": {
    "description": "A house of rough boards under zinc sheet, with a lean-to kitchen, across the cattle and coffee country of the centre and north and the farming frontier to the east.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: wood is 40.2% of rural walls in 2005 (nic-1) and 34.3% of the 2005 sample (nic-4). The survey raised the weight from 0.25 to 0.30. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class rural_farm; sources nic-1;nic-4"
   },
   "nic-comercio-colonial": {
    "description": "A corner house of Granada, Leon or Masaya used as shops, many tall doors on two streets, sometimes with the roof carried over the pavement on timber posts.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: tile 4.0% of roofs (nic-2): the tile share fell from 0.7 to 0.6. Literature: colonial building systems (nic-10). The look and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class shop_commercial; sources nic-2;nic-10"
   },
   "nic-cuarteria-dos-plantas": {
    "description": "A long two-storey building of rooms or small flats let singly, each door opening onto a gallery and an outside stair, under zinc sheet.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class apartment; no source for this look"
   },
   "nic-edificio-apartamentos": {
    "description": "A rendered apartment building of three or four floors in Managua.",
-   "evidence": "Apartment buildings are few in the country; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: houses are 99.0% of dwellings in 2022, so flats are well under 1% (nic-2). No source describes the blocks: the look and every apartment weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class apartment; sources nic-2"
   },
   "nic-edificio-comercial": {
    "description": "An office and shop building of Managua and the larger towns: painted concrete with bands of windows and shops at the street.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: the centre of Managua was 90% destroyed in 1972 and the city grew outward (nic-11). The look and weights are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class office; sources nic-11"
   },
   "nic-galera": {
    "description": "A zinc roof on posts for milking, drying or stores.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class rural_farm; no source for this look"
   },
   "nic-galeron-de-tabaco": {
    "description": "A long, tall boarded barn in which tobacco leaf is hung to dry, in the valleys of Esteli, Condega and Jalapa.",
-   "evidence": "The barns are a known sight of the tobacco valleys; their size and the weight are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class rural_farm; no source for this look"
   },
   "nic-local-con-vivienda": {
    "description": "A two-storey block building on a market street with shuttered shops below.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class shop_commercial; no source for this look"
   },
   "nic-pulperia-local": {
    "description": "A one-storey shop (pulperia), workshop or eating place on the street: a block front painted in a strong colour, often a brand's, with a steel shutter or a grilled counter.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class shop_commercial; no source for this look"
   },
   "nic-rancho-de-palma": {
    "description": "A rancho with walls of poles, cane or boards and a steep roof of palm leaf, in the Pacific countryside and on the Caribbean side.",
-   "evidence": "Still present; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: straw or palm roofs 3.7% of the 2005 sample (nic-5); plant-material walls 6.5% of rural dwellings in 2005 (nic-1); ranchos 0.2% of dwellings in 2022. The survey cut the weight from 0.08 to 0.04.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class rural_farm; sources nic-1;nic-5"
   },
   "nic-torre-apartamentos": {
    "description": "A painted concrete tower of flats or hotel rooms in Managua.",
-   "evidence": "Managua has only a handful of buildings over ten floors; the class is nearly empty and the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/NIC.md, region nic-country, class office; no source for this look"
   }
  }
 }

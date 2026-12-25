@@ -6,159 +6,159 @@
  "looks": {
   "jam-block-and-zinc-warehouse": {
    "description": "A warehouse, wholesale or factory building with painted block walls, vent blocks under the eaves and a metal sheet roof on steel trusses: Kingston's industrial belt along Spanish Town Road and Marcus Garvey Drive, the free zones, the edges of every town.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: where industry is, the port, Spanish Town, the free zones (jam-18, jam-23, jam-25). No source describes the sheds; the look and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class industrial; sources jam-18;jam-23;jam-25"
   },
   "jam-block-animal-house": {
    "description": "A long low building with half-height block walls, wire mesh above and a zinc roof: broiler houses and pig units.",
-   "evidence": "Weight is judgement. Mesh is drawn as a strip window. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class rural_farm; no source for this look"
   },
   "jam-block-house-zinc": {
    "description": "The ordinary Jamaican house: one storey of rendered block and steel, painted cream or a pastel, louvre or sliding windows behind burglar bars, a veranda enclosed by a decorative grille, and a hip or gable roof of corrugated or profiled metal sheet.",
-   "evidence": "The type is very familiar; weight, colours and the hip-to-gable split are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: the 2011 census counts 70% of housing units with walls of concrete and blocks, 18% of wood and 8% of wood and concrete (jam-2); a 2011 household sample, not weighted, has metal sheet on 67% of roofs and concrete on 27% (jam-5). Literature: the block house is typically one storey, detached, with a timber roof at 20 to 30 degrees, usually a gable, in zinc (jam-11); the typical roof is now a gable. The five block looks together are set near the census share; the split between them is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class detached_house; sources jam-1;jam-2;jam-5;jam-11"
   },
   "jam-board-house": {
    "description": "An older house of painted or weathered boards raised on blocks or stone piers, with sash or jalousie windows, a front veranda with a little fretwork, and a zinc hip roof; in the country parishes and old parts of the towns.",
-   "evidence": "The type is familiar and shrinking; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: the 2011 census counts 70% of housing units with walls of concrete and blocks, 18% of wood and 8% of wood and concrete (jam-2); the board house went from 0.10 to 0.20 to carry the wood units and half of the wood-and-concrete ones. Literature: timber-framed, board-walled, raised off the ground, with fretwork (jam-12, jam-16, jam-22). The census is of 2011; wood was 25% in a 1997 sample (jam-7) and the 2025 hurricane destroyed many board houses in the west (jam-27), so the share is falling. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class detached_house; sources jam-2;jam-6;jam-7;jam-12;jam-16;jam-22;jam-27"
   },
   "jam-board-row-house": {
    "description": "A small board house standing wall to wall with others behind zinc fences in the old inner districts of Kingston and the towns.",
-   "evidence": "Less sure of this type's share than of the others; kept low. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class terrace_row; no source for this look"
   },
   "jam-board-shop": {
    "description": "A small roadside shop, rum bar or cookshop of painted boards with a serving hatch and a zinc roof carried forward on posts.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class shop_commercial; no source for this look"
   },
   "jam-concrete-office-block": {
    "description": "A four- to ten-storey office, bank or government building of the 1960s to 1990s in New Kingston, downtown Kingston or Montego Bay: a concrete frame with bands of tinted windows shaded by projecting slabs and fins.",
-   "evidence": "Weight is judgement. Fins and sun-shades cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: offices downtown, on the waterfront rebuilt in the 1960s to 1980s, and in New Kingston (jam-18). Form and weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class office; sources jam-18"
   },
   "jam-concrete-shop": {
    "description": "A grocery, bar, cookshop, wholesale or hardware shop: one storey of painted block with steel shutters or grilles and a slab or zinc awning over the front, hand-painted signs on the walls.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Photograph description only: downtown shops painted in bright colours that show what is sold (jam-33). The type and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class shop_commercial; sources jam-33"
   },
   "jam-contemporary-house": {
    "description": "A recent house of plain white volumes with large dark-framed glazing and a flat roof; a few are charcoal. The pack's dark house.",
-   "evidence": "Dark houses are rare in Jamaica; this look carries them at about 0.014 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: flat reinforced concrete roofs on new houses (jam-16). The white and dark finishes and the weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class detached_house; sources jam-16"
   },
   "jam-duplex": {
    "description": "Two single-storey houses under one roof, each with its own veranda and grille; drawn as the pair.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: semi-detached houses were 4.6% of dwellings in a 1997 sample (jam-8); attached units are not split by the census (jam-1). The weight is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class terrace_row; sources jam-1;jam-8"
   },
   "jam-farm-block-house": {
    "description": "The small farmer's house today: painted block, a veranda, a zinc hip or gable roof, a water tank beside it.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: in the ten parishes without a large town, 66% of housing units are of concrete and blocks, 21% of wood and 9% of wood and concrete (jam-2, summed by the compiler; the table has no rural split). Block against board among the farm dwellings now follows this, about 70 to 30: block went from 0.30 to 0.38. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class rural_farm; sources jam-2"
   },
   "jam-farm-board-house": {
    "description": "The traditional country house: two or three rooms of boards on stone or block piers, a small front veranda, a zinc roof, a separate kitchen behind.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: wood is 21% of housing units in the ten country parishes, with 56% in Westmoreland and 4% in Manchester (jam-2); the look went from 0.25 to 0.17. Literature: board houses in the west were flattened by the 2025 hurricane (jam-15, jam-27). Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class rural_farm; sources jam-2;jam-15;jam-27"
   },
   "jam-government-housing-block": {
    "description": "A long three- or four-storey block of small flats with access galleries, built by the state in the inner-city estates of Kingston from the 1960s on.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: state programmes, among them an inner-city programme of apartments in the 2000s (jam-10); the era now runs to 2008. Form and weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class apartment; sources jam-10"
   },
   "jam-new-condo-block": {
    "description": "A six- to twelve-storey apartment building of the last fifteen years in New Kingston, Liguanea or Barbican: white render, dark frames, glass balcony fronts, parking floors below.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: 12 storeys is the limit of the 2017 development order for Kingston and St Andrew and a 10-storey residence stands there (jam-13); taller buildings are asked for (jam-14). The weight is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class apartment; sources jam-13;jam-14"
   },
   "jam-piazza-shop": {
    "description": "A building on the main street of Kingston's downtown or a parish town: shops below, a store, offices or a home above, and the upper floor or a zinc roof carried on posts over the pavement to make a shaded walk (piazza).",
-   "evidence": "The piazza is characteristic of Jamaican towns; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: Kingston's centre rebuilt after 1907 in reinforced concrete of three storeys (jam-18); old commercial buildings at Falmouth (jam-22). No source read describes the covered pavement; the look and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class shop_commercial; sources jam-18;jam-22"
   },
   "jam-plaza": {
    "description": "A one- or two-storey row of shop and office units with a covered walk and an upper gallery, bent round a car park on a main road.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class shop_commercial; no source for this look"
   },
   "jam-residential-tower": {
-   "description": "A 12- to 20-storey apartment tower in New Kingston or a hotel slab at Montego Bay or Ocho Rios: white rendered concrete with a balcony to every room.",
-   "evidence": "Jamaica has few towers; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A 12- to 28-storey apartment tower in Kingston, St Andrew or Montego Bay, or a hotel slab on the north coast: white rendered concrete with a balcony to every room.",
+   "evidence": "Literature: a 28-storey concrete residential tower was topped out near Montego Bay in 2025, the first of four (jam-17); buildings of 20 storeys and more are asked for in Kingston (jam-14); the tallest building listed is a 60 m hotel (jam-30). The typical height went from 14 to 18 storeys and the weight from 0.30 to 0.35; both are still judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class office; sources jam-13;jam-14;jam-17;jam-30"
   },
   "jam-scheme-house": {
    "description": "A one- or two-bedroom starter house of cast or precast concrete in a housing scheme, standing alone on a small lot and usually soon extended.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: housing schemes built in thousands at Portmore from the late 1960s (jam-19); 43,905 units built by the housing trust and large developers in 2001-2011 (jam-10). No source says how many scheme houses stand alone or what they are made of; the look and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class detached_house; sources jam-10;jam-19"
   },
   "jam-scheme-terrace-two-storey": {
    "description": "One of a plain terrace of narrow two-storey block houses in a government or developer scheme.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class terrace_row; no source for this look"
   },
   "jam-scheme-unit": {
    "description": "One unit of the joined single-storey concrete houses (duplexes, quads and short rows) of Portmore and the other large housing schemes, each since given a grille, a carport or an extra room by its owner.",
-   "evidence": "The type houses a large share of greater Kingston; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 53,753 attached units, 7.6% of housing units, 22,903 of them in St Catherine (jam-1), where Portmore's schemes are (jam-19). The census does not split attached units, so the weights of the five attached looks are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class terrace_row; sources jam-1;jam-19"
   },
   "jam-slab-roof-house": {
    "description": "The same house under a cast concrete slab, chosen against hurricanes and so that a second floor can follow; the steel for it often stands up from the roof.",
-   "evidence": "Slab roofs are common; the share is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: concrete roofs are 27% of a 2011 household sample (jam-5), up from 7% in 1991 (jam-9); the pack's houses under a slab now sum to about 27%. Literature: flat concrete roofs are increasingly usual on new houses (jam-16). How the slab share divides between this look and the others is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class detached_house; sources jam-5;jam-9;jam-16"
   },
   "jam-townhouse": {
    "description": "One of a row of two-storey townhouses in a walled complex in Kingston, St Andrew or Montego Bay: cream render, a small balcony, a parking space in front.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: town houses were 1.9% of dwellings in a 1997 sample (jam-8); attached units are not split by the census (jam-1). Literature: strata developments of townhouses and apartments are growing (jam-10). The weight is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class terrace_row; sources jam-1;jam-8;jam-10"
   },
   "jam-two-storey-block-house": {
    "description": "A two-storey family house, often built over years, with a veranda below, a balcony with a balustrade above, and sometimes an unpainted or unfinished upper floor.",
-   "evidence": "Weight and the L plan are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: counted with the block houses of the census (jam-2). Literature: slabs are described for multi-storey buildings (jam-11). No source gives the share of two-storey houses; weight and plan are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class detached_house; sources jam-2;jam-11"
   },
   "jam-uptown-house": {
    "description": "A large one- or two-storey house in upper St Andrew, Mandeville or the hills above Montego Bay: white or cream render, wide verandas and balconies, a complex hip roof of metal tile, sheet or shingle.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: large suburban houses built by returning residents at Mandeville (jam-21). No statistics separate large houses; the weight and the roof materials are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class detached_house; sources jam-21"
   },
   "jam-walk-up-block": {
    "description": "A three- or four-storey block of flats in a gated complex in Kingston or St Andrew: rendered block, louvre or sliding windows, balconies with rails, open stairs.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: apartment buildings held 1.0% of dwellings in a 1997 sample (jam-8). Literature: strata apartment developments are growing (jam-10). Height, form and weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class apartment; sources jam-8;jam-10"
   },
   "jam-zinc-shed": {
    "description": "A shelter of timber posts and zinc sheet for goats, tools, yam sticks, a vehicle or produce.",
-   "evidence": "Weight is judgement. Open sides cannot be drawn; sheet walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/JAM.md, region jam-country, class rural_farm; no source for this look"
   }
  }
 }

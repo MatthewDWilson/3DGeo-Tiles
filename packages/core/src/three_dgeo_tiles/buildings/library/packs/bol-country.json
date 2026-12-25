@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "bol-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "bol-country",
  "name": "Bolivia",
  "description": "Bolivia as a whole: houses and buildings of bare orange hollow clay block under corrugated sheet (calamina) across La Paz, El Alto and the highland cities, with only the street front finished; adobe under calamina or grass thatch in the highland countryside; rendered houses under clay tile, with galleries on posts, in Santa Cruz and the eastern lowlands; whitewashed colonial streets in Sucre and Potosi; the brightly coloured neo-Andean buildings of El Alto.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/BOL.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (La Paz with El Alto, Santa Cruz and Cochabamba most, then the other highland cities and the countryside). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (docs/reference/building-styles/BOL.md). Resting on statistics: brick against adobe and other walls, and sheet against tile, slab and thatch roofs, for houses (census 2012 as tabulated in bol-3, with El Alto from bol-4); where the flats are (bol-3). The statistics are of 2012 and the stock has grown by 42% since; the 2024 tables were not found. Still judgement: bare brick against render, every apartment, shop, office and shed look and its weight, all colours, windows, sizes and roof forms. No photograph was viewed. Confidence stays low because the apartment weights do not rest on statistics."
  },
  "no_lidar": {
   "detached_house": {
@@ -19,10 +19,10 @@
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "gable": 0.45,
-    "shed": 0.25,
-    "flat": 0.15,
-    "hip": 0.15
+    "gable": 0.47,
+    "shed": 0.3,
+    "flat": 0.09,
+    "hip": 0.14
    },
    "pitch_deg": [
     8,
@@ -135,7 +135,7 @@
    {
     "id": "bol-casa-ladrillo-visto",
     "label": "Self-built house in bare hollow clay block under calamina",
-    "weight": 0.28,
+    "weight": 0.24,
     "eras": "1975-now",
     "wall": {
      "material": "hollow_clay_block",
@@ -195,8 +195,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.7,
-      "concrete_slab": 0.25,
+      "corrugated_metal": 0.85,
+      "concrete_slab": 0.1,
       "fibre_cement": 0.05
      },
      "fallback_palette": [
@@ -235,7 +235,7 @@
    {
     "id": "bol-casa-revocada",
     "label": "Rendered and painted house",
-    "weight": 0.22,
+    "weight": 0.2,
     "eras": "1955-now",
     "wall": {
      "material": "render_smooth",
@@ -336,9 +336,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.55,
-      "concrete_slab": 0.25,
-      "clay_barrel_tile": 0.2
+      "corrugated_metal": 0.63,
+      "concrete_slab": 0.12,
+      "clay_barrel_tile": 0.25
      },
      "fallback_palette": [
       {
@@ -371,7 +371,7 @@
    {
     "id": "bol-casa-adobe",
     "label": "Adobe house under calamina",
-    "weight": 0.15,
+    "weight": 0.22,
     "eras": "to 1990",
     "wall": {
      "material": "adobe",
@@ -427,9 +427,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.7,
-      "clay_barrel_tile": 0.25,
-      "thatch": 0.05
+      "corrugated_metal": 0.65,
+      "clay_barrel_tile": 0.2,
+      "thatch": 0.15
      },
      "fallback_palette": [
       {
@@ -462,7 +462,7 @@
    {
     "id": "bol-casa-crucena-teja",
     "label": "Lowland one-storey house with a clay-tile roof and gallery",
-    "weight": 0.14,
+    "weight": 0.15,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -574,7 +574,7 @@
    {
     "id": "bol-chalet",
     "label": "Middle-class two-storey house with a tile roof",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -689,7 +689,7 @@
    {
     "id": "bol-casa-moderna",
     "label": "Contemporary house, white, grey or dark",
-    "weight": 0.06,
+    "weight": 0.05,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -782,7 +782,7 @@
    {
     "id": "bol-casa-madera-oriente",
     "label": "Timber plank house of the northern lowlands",
-    "weight": 0.05,
+    "weight": 0.06,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -876,7 +876,7 @@
    {
     "id": "bol-casa-fila-ladrillo-visto",
     "label": "Bare clay-block house on a narrow lot (one house of a row)",
-    "weight": 0.34,
+    "weight": 0.3,
     "eras": "1980-now",
     "wall": {
      "material": "hollow_clay_block",
@@ -939,8 +939,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "concrete_slab": 0.4
+      "corrugated_metal": 0.8,
+      "concrete_slab": 0.2
      },
      "fallback_palette": [
       {
@@ -973,7 +973,7 @@
    {
     "id": "bol-casa-fila-revocada",
     "label": "Rendered and painted street-front house (one house of a row)",
-    "weight": 0.26,
+    "weight": 0.25,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -1114,8 +1114,8 @@
    },
    {
     "id": "bol-casa-adobe-pueblo",
-    "label": "Adobe street house of a highland town (one house of a row)",
-    "weight": 0.12,
+    "label": "Adobe street house of a highland town or city edge (one house of a row)",
+    "weight": 0.18,
     "eras": "to 1985",
     "wall": {
      "material": "adobe",
@@ -1212,7 +1212,7 @@
    {
     "id": "bol-vivienda-social",
     "label": "Small state-built house (one house of a row)",
-    "weight": 0.1,
+    "weight": 0.09,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -1387,9 +1387,9 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.6,
-      "fibre_cement": 0.2,
-      "corrugated_metal": 0.2
+      "clay_barrel_tile": 0.7,
+      "fibre_cement": 0.15,
+      "corrugated_metal": 0.15
      },
      "fallback_palette": [
       {
@@ -1521,7 +1521,7 @@
    {
     "id": "bol-edificio-revocado",
     "label": "Rendered and painted apartment building",
-    "weight": 0.3,
+    "weight": 0.34,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -1625,7 +1625,7 @@
    {
     "id": "bol-edificio-ladrillo-hueco",
     "label": "Block of flats and rooms in bare clay block",
-    "weight": 0.28,
+    "weight": 0.2,
     "eras": "1985-now",
     "wall": {
      "material": "hollow_clay_block",
@@ -1903,7 +1903,7 @@
    },
    {
     "use": "intl-glazed-apartment-block",
-    "weight": 0.15
+    "weight": 0.19
    },
    {
     "use": "intl-precast-apartment-block",
@@ -2384,7 +2384,7 @@
    {
     "id": "bol-cholet",
     "label": "Neo-Andean building of El Alto with a coloured front",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -2500,7 +2500,7 @@
    {
     "id": "bol-edificio-comercial-ladrillo",
     "label": "Commercial building in bare block with a finished front",
-    "weight": 0.17,
+    "weight": 0.2,
     "eras": "1985-now",
     "wall": {
      "material": "hollow_clay_block",
@@ -2626,7 +2626,7 @@
    {
     "id": "bol-torre-residencial",
     "label": "Painted concrete residential tower",
-    "weight": 0.45,
+    "weight": 0.52,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -2722,7 +2722,7 @@
      "width_share": 0.3
     },
     "typical": {
-     "storeys": 16,
+     "storeys": 22,
      "width_m": 20.0,
      "depth_m": 22.0,
      "roof_form": "flat"
@@ -2730,7 +2730,7 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.2
+    "weight": 0.16
    },
    {
     "use": "intl-glass-condo-tower",
@@ -2738,11 +2738,11 @@
    },
    {
     "use": "intl-precast-office-tower",
-    "weight": 0.1
+    "weight": 0.08
    },
    {
     "use": "intl-precast-residential-tower",
-    "weight": 0.05
+    "weight": 0.04
    }
   ],
   "industrial_shed": [
@@ -2873,7 +2873,7 @@
    {
     "id": "bol-casa-adobe-altiplano",
     "label": "Highland farmhouse of adobe",
-    "weight": 0.34,
+    "weight": 0.36,
     "eras": "to now",
     "wall": {
      "material": "adobe",
@@ -2969,7 +2969,7 @@
    {
     "id": "bol-casa-campo-ladrillo",
     "label": "Rural brick house under calamina",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1985-now",
     "wall": {
      "material": "hollow_clay_block",

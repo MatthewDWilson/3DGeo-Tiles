@@ -1,10 +1,12 @@
-# wsm-country (Samoa): first draft, writer's general knowledge, no sources consulted
-- Looks: 42 (24 own, 18 shared). detached_house 7 (0 shared), attached_house 5 (0 shared), apartment_block 5 (2 shared), shop_office_lowrise 7 (4 shared), commercial_midrise 5 (4 shared), tower 3 (3 shared), industrial_shed 5 (4 shared), farm_building 5 (1 shared).
-- Own looks: closed block house (fale palagi), open fale, timber house on piles, L-plan veranda house, two-storey L house, half-walled fale, T-plan dark-roof house; duplex and rental rows; walk-up flats; town shop with awning, village store, timber veranda shop; concrete office; old iron shed; four farm looks.
-- Most characteristic: the open fale beside a closed, brightly painted block house with louvres and a low hipped iron roof; nearly everything is one storey.
-- Barely existing classes (shared looks at low storeys, said in each note): tower (3 shared, 6 to 7 storeys; Samoa has no towers), commercial_midrise (4 of 5 shared), apartment_block (2 shared, 3 thin own); attached_house has no shared looks, so five thin own looks.
-- Regions needing their own pack: none; at most Apia against the villages of Upolu and Savai'i.
-- Least sure of: the open fale's weight against closed houses (0.22 + 0.07); whether thatch still matters; the townhouse row and guesthouse block; all colours.
-- Dark variants: rare; one low-weight newer house with a dark roof and a grey wall share.
+# wsm-country (Samoa): second draft 0.2.0, revised from the country-level survey of 25 and 26 December 2026
+- Looks: 42 (24 own, 18 shared), none added or dropped. Houses 7, attached 5, apartments 5 (2 shared), shops 7 (4 shared), mid-rise 5 (4 shared), tower 3 (all shared), sheds 5 (4 shared), farm 5 (1 shared).
+- Change 1, open buildings: the 2016 census counts 39% of all dwellings without walls (wsm-2). The open fale and half-walled fale went from 0.29 to 0.39 together.
+- Change 2, timber against block: closed buildings are as often timber (31%) as cement (27%). The timber house went from 0.16 to 0.31; the cement looks from 0.55 to 0.30.
+- Change 3, storeys and thatch: two-storey houses are 2% of buildings, so that look went from 0.10 to 0.02 (no-LiDAR storeys 1: 0.97). Thatch is not gone (10% of roofs, 4% iron and thatch): the open fale now has 0.2 thatch and the plantation fale 0.4. The tower look was raised to 8 storeys (the Government Building is 34 m).
+- Farm dwellings: rural walled buildings are about half timber, so timber went up (0.16 to 0.24) and block down (0.24 to 0.16).
+- Strongest sources: the 2016 census housing brief (all 52,123 dwellings by type, wall and roof, by region; wsm-2) and the 2021 census table of households' main house type (wsm-1); the 2019-20 survey sample agrees (wsm-3, wsm-4).
+- Confidence stays low: the census has no flat, row or non-residential type; those classes are still judgement.
+- Still judgement: every colour, window, roof form and pitch (no photograph was viewed); whether timber houses stand on piles; all attached, apartment, shop, office and shed weights.
+- Regions that would need their own pack: none urgently; Apia (closed houses 57%, iron 95%) differs from Savai'i and rural Upolu (open buildings nearly half, thatch 11% to 14%).
 - Materials missing: none needed. Posts of the open fale are drawn as vertical timber boards.
-- Not expressible: open-sided buildings, rounded fale ends, raised stone platforms (paepae), louvres, parapets hiding iron roofs, awning posts. Churches left out as landmarks.
+- Not expressible: open-sided buildings, round and oval fale with domed roofs, raised stone platforms (paepae), louvres, parapets hiding iron roofs, awning posts. Churches left out as landmarks.

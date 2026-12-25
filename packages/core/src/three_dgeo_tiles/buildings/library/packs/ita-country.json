@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ita-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "ita-country",
  "name": "Italy",
  "description": "Italy as a whole: rendered palazzine and condominium blocks with balconies and roller shutters, ochre and cream rendered villette under clay tile, stone and brick town houses, precast concrete capannoni, and stone, brick and rendered farmhouses.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
+  "survey": "docs/reference/building-styles/ITA.md",
   "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Italy. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "note": "Revised on 25 December 2026 from the country-level survey (docs/reference/building-styles/ITA.md). Statistics behind it: buildings by use and by macro-area, dwellings by period, single- against multi-family counts and the masonry share (ita-1, ita-2, ita-3, ita-6). Italy's census does not record wall finish, roof form or roof covering, and the tables by storeys were not reached, so the weights between looks are judgement steered by those statistics, and every size and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
@@ -19,9 +19,9 @@
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "hip": 0.42,
+    "hip": 0.4,
     "gable": 0.4,
-    "flat": 0.18
+    "flat": 0.2
    },
    "pitch_deg": [
     15,
@@ -31,15 +31,15 @@
   "attached_house": {
    "storeys": {
     "1": 0.1,
-    "2": 0.5,
-    "3": 0.33,
-    "4": 0.07
+    "2": 0.45,
+    "3": 0.37,
+    "4": 0.08
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "gable": 0.72,
-    "flat": 0.18,
-    "hip": 0.1
+    "gable": 0.7,
+    "flat": 0.22,
+    "hip": 0.08
    },
    "pitch_deg": [
     15,
@@ -48,20 +48,20 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.18,
-    "4": 0.24,
-    "5": 0.2,
-    "6": 0.14,
-    "7": 0.1,
-    "8": 0.08,
-    "9": 0.04,
-    "10": 0.02
+    "3": 0.3,
+    "4": 0.27,
+    "5": 0.17,
+    "6": 0.1,
+    "7": 0.07,
+    "8": 0.05,
+    "9": 0.03,
+    "10": 0.01
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "flat": 0.5,
-    "hip": 0.38,
-    "gable": 0.12
+    "flat": 0.45,
+    "hip": 0.4,
+    "gable": 0.15
    },
    "pitch_deg": [
     15,
@@ -267,7 +267,7 @@
    {
     "id": "ita-casa-capanna-intonaco",
     "label": "Rendered two-family house, gabled tile roof",
-    "weight": 0.24,
+    "weight": 0.28,
     "eras": "1950 to 1990",
     "wall": {
      "material": "render_smooth",
@@ -384,7 +384,7 @@
    {
     "id": "ita-casa-sud-tetto-piano",
     "label": "Flat-roofed rendered house of the south",
-    "weight": 0.13,
+    "weight": 0.16,
     "eras": "1960 to today",
     "wall": {
      "material": "render_smooth",
@@ -486,7 +486,7 @@
    {
     "id": "ita-casa-pietra",
     "label": "Stone house, barrel-tile roof",
-    "weight": 0.1,
+    "weight": 0.09,
     "eras": "before 1940",
     "wall": {
      "material": "stone_rubble",
@@ -586,7 +586,7 @@
    {
     "id": "ita-casa-alpina",
     "label": "Alpine house with a broad gable",
-    "weight": 0.08,
+    "weight": 0.05,
     "note": "The timber upper storey and gable boarding cannot be shown: one wall material per look.",
     "wall": {
      "material": "render_rough",
@@ -683,7 +683,7 @@
    {
     "id": "ita-villa-moderna",
     "label": "Modern white villa",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "2000 to today",
     "wall": {
      "material": "render_smooth",
@@ -779,7 +779,7 @@
    {
     "id": "ita-villa-scura",
     "label": "Dark modern house",
-    "weight": 0.03,
+    "weight": 0.02,
     "eras": "2010 to today",
     "wall": {
      "material": "render_smooth",
@@ -862,7 +862,7 @@
    {
     "id": "ita-villetta-a-schiera",
     "label": "Rendered row house",
-    "weight": 0.3,
+    "weight": 0.27,
     "eras": "1970 to today",
     "wall": {
      "material": "render_smooth",
@@ -979,7 +979,7 @@
    {
     "id": "ita-casa-di-borgo-intonaco",
     "label": "Rendered old-town house",
-    "weight": 0.28,
+    "weight": 0.27,
     "eras": "before 1920",
     "wall": {
      "material": "render_smooth",
@@ -1012,7 +1012,7 @@
     "windows": {
      "shape": "portrait",
      "bay_m": 2.6,
-     "storey_m": 3.1,
+     "storey_m": 3.0,
      "width": 0.34,
      "height": 0.5,
      "sill_m": 1.0,
@@ -1076,8 +1076,8 @@
     },
     "typical": {
      "storeys": 3,
-     "width_m": 6.0,
-     "depth_m": 11.0,
+     "width_m": 5.0,
+     "depth_m": 9.0,
      "roof_form": "gable",
      "pitch_deg": 20
     }
@@ -1085,7 +1085,7 @@
    {
     "id": "ita-casa-bassa-sud",
     "label": "Low white house of the south, terrace roof",
-    "weight": 0.14,
+    "weight": 0.2,
     "wall": {
      "material": "render_smooth",
      "palette": [
@@ -1218,7 +1218,7 @@
     "windows": {
      "shape": "portrait",
      "bay_m": 2.6,
-     "storey_m": 2.9,
+     "storey_m": 3.0,
      "width": 0.3,
      "height": 0.44,
      "sill_m": 1.0,
@@ -1280,8 +1280,8 @@
     },
     "typical": {
      "storeys": 3,
-     "width_m": 5.5,
-     "depth_m": 9.0,
+     "width_m": 4.5,
+     "depth_m": 8.0,
      "roof_form": "gable",
      "pitch_deg": 20
     }
@@ -1289,7 +1289,7 @@
    {
     "id": "ita-schiera-mattoni",
     "label": "Facing-brick row house",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1970 to today",
     "wall": {
      "material": "brick",
@@ -1506,7 +1506,7 @@
    {
     "id": "ita-palazzina-intonaco",
     "label": "Rendered palazzina with balconies",
-    "weight": 0.32,
+    "weight": 0.4,
     "eras": "1950 to today",
     "wall": {
      "material": "render_smooth",
@@ -1623,7 +1623,7 @@
    {
     "id": "ita-condominio-anni60",
     "label": "Condominium slab block of the boom years",
-    "weight": 0.26,
+    "weight": 0.18,
     "eras": "1955 to 1980",
     "wall": {
      "material": "render_smooth",
@@ -1720,7 +1720,7 @@
      "kind": "long balcony with a railing or glass-and-metal front"
     },
     "typical": {
-     "storeys": 8,
+     "storeys": 7,
      "width_m": 30.0,
      "depth_m": 13.0,
      "roof_form": "flat"
@@ -1844,7 +1844,7 @@
    {
     "id": "ita-condominio-klinker",
     "label": "Tile-clad condominium",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1950 to 1980",
     "wall": {
      "material": "ceramic_tile",
@@ -1950,7 +1950,7 @@
    {
     "id": "ita-condominio-cortina",
     "label": "Facing-brick apartment block",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1930 to 1990",
     "wall": {
      "material": "brick",
@@ -2053,7 +2053,7 @@
    {
     "id": "ita-palazzina-moderna",
     "label": "Recent block with glass balconies",
-    "weight": 0.04,
+    "weight": 0.08,
     "eras": "2005 to today",
     "wall": {
      "material": "render_smooth",
@@ -2708,7 +2708,7 @@
    {
     "id": "ita-capannone-prefabbricato",
     "label": "Precast concrete capannone",
-    "weight": 0.4,
+    "weight": 0.45,
     "eras": "1965 to today",
     "wall": {
      "material": "concrete_panel",
@@ -2801,15 +2801,15 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 40.0,
-     "depth_m": 25.0,
+     "width_m": 48.0,
+     "depth_m": 24.0,
      "roof_form": "gable",
      "pitch_deg": 6
     }
    },
    {
     "use": "intl-steel-portal-shed",
-    "weight": 0.2
+    "weight": 0.17
    },
    {
     "use": "intl-shed-with-office-annex",
@@ -2817,7 +2817,7 @@
    },
    {
     "use": "intl-block-workshop",
-    "weight": 0.1
+    "weight": 0.08
    },
    {
     "id": "ita-fabbrica-shed",
@@ -2922,7 +2922,7 @@
    {
     "id": "ita-casale-pietra",
     "label": "Stone farmhouse (casale)",
-    "weight": 0.25,
+    "weight": 0.24,
     "eras": "before 1940",
     "wall": {
      "material": "stone_rubble",
@@ -3034,7 +3034,7 @@
    {
     "id": "ita-cascina-mattoni",
     "label": "Brick courtyard farm (cascina)",
-    "weight": 0.22,
+    "weight": 0.2,
     "eras": "before 1940",
     "wall": {
      "material": "brick",
@@ -3152,19 +3152,23 @@
      "palette": [
       {
        "colour": "#e8d8b0",
-       "weight": 0.4
+       "weight": 0.3636
       },
       {
        "colour": "#e3c078",
-       "weight": 0.3
+       "weight": 0.2727
       },
       {
        "colour": "#d9a06a",
-       "weight": 0.2
+       "weight": 0.1818
       },
       {
        "colour": "#d98f78",
-       "weight": 0.1
+       "weight": 0.0909
+      },
+      {
+       "colour": "#b5553c",
+       "weight": 0.091
       }
      ]
     },
@@ -3348,7 +3352,7 @@
    {
     "id": "ita-masseria",
     "label": "Whitewashed southern farm (masseria)",
-    "weight": 0.05,
+    "weight": 0.08,
     "wall": {
      "material": "render_rough",
      "palette": [

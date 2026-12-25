@@ -6,177 +6,177 @@
  "looks": {
   "sdn-arcaded-block": {
    "description": "A two-storey block of the first half of the twentieth century in central Khartoum, Omdurman, Atbara, Wad Madani or Port Sudan, with an arcade over the pavement and shuttered windows above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-bare-brick-flats": {
    "description": "The same block lived in before it is plastered: red brick panels in a grey concrete frame.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-brick-hosh-house": {
    "description": "The ordinary house of Khartoum, Omdurman and the Nile towns: single-storey ranges of rooms in fired red brick, bare or pointed, round a walled yard (hosh) with a painted steel gate; tall shuttered windows, a deep veranda to the yard, a flat roof of timber and earth or of zinc sheets laid almost flat.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "MICS 2014 (sdn-1), households: roofs natural (thatch) 38.7%, rudimentary (mat, wood and mud) 34.7%, finished (metal, concrete) 25.0%; walls natural (cane, palm, plain mud) 60.6%, finished (brick, block, plastered mud) 28.1%; inside the groups thatch, the traditional roof, metal, cane or palm, mud and brick lead (sdn-2, sdn-3). Finished walls are only 28.1% of households, so the brick house is cut from .26 to .16. In a Khartoum third-class area 88% of houses are brick, 38% have local roofs, doors are steel and rooms 3.8 m high (sdn-4); storey height raised to 3.8 m. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-brick-house-zinc": {
    "description": "A plain brick house with a low single-pitch roof of zinc sheets, common in the towns of the centre, east and west.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Metal roofs are about a fifth of the survey's cases (sdn-2), and the other brick looks carry metal in their roof mix. Weight cut from .06 to .04 with the brick house; judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-brick-warehouse": {
    "description": "The store (makhzan) or older factory of the industrial areas: red-brick walls, bare or plastered, with high vents and a steel-trussed zinc roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-commercial-block": {
    "description": "The office and shop block of central Khartoum: five to eight storeys of concrete frame with plastered infill, projecting slabs or fins against the sun, shops below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-family-flats": {
    "description": "The block that replaces a house on a town plot in greater Khartoum: three to five storeys on a concrete frame, plastered brick infill, deep balconies, a shop or parking below, tanks and dishes on the roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-farm-brick-house": {
    "description": "A red-brick house of the Gezira and other irrigated schemes and of the richer villages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Rural households, MICS 2014 (sdn-1): natural roofs (thatch) 49.1%, rudimentary 34.8%, finished 14.2%; natural walls 70.8%, finished 18.5%. Weight cut from .20 to .12 for the few finished walls. Judgement otherwise.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-farm-jalous-house": {
    "description": "The farmhouse of the Nile villages and the irrigated schemes: mud-walled rooms and a walled yard, a flat earth roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Rural households, MICS 2014 (sdn-1): natural roofs (thatch) 49.1%, rudimentary 34.8%, finished 14.2%; natural walls 70.8%, finished 18.5%. Weight cut from .30 to .28. Size and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-farm-store": {
    "description": "A store for sorghum, dates or onions, with one wide door.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Rural households, MICS 2014 (sdn-1): natural roofs (thatch) 49.1%, rudimentary 34.8%, finished 14.2%; natural walls 70.8%, finished 18.5%. Weight cut from .10 to .09; judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-farm-tukul": {
    "description": "A round house, kitchen or grain store of the rain-fed farming country.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Rural households, MICS 2014 (sdn-1): natural roofs (thatch) 49.1%, rudimentary 34.8%, finished 14.2%; natural walls 70.8%, finished 18.5%. Weight raised from .25 to .34. Round plan and size are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-government-quarters": {
    "description": "One house of a row of staff quarters from the Condominium years and after (Atbara, Khartoum, Port Sudan, the Gezira): plastered brick, a veranda, shuttered windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-hosh-row-house": {
    "description": "One house of a block: in the older quarters of Omdurman, Khartoum and Khartoum North the walled plots join side to side, and the street shows a brick wall, a steel gate and a few shuttered windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Khartoum state: finished walls 56.7%, roofs half traditional and half finished (sdn-1); brick walls 88% and rooms 3.8 m high in a third-class area (sdn-4); storey height raised to 3.8 m. Weight unchanged; colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-housing-scheme-flats": {
    "description": "A long four-storey block of a state or employer's housing scheme, with open stairs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-jalous-house": {
    "description": "A house of coursed mud (jalous) or sun-dried brick, mud-plastered each year, with small shuttered windows and a flat roof of palm or timber poles, matting and earth: the house of the villages along the Nile and of the poorer town quarters.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "MICS 2014 (sdn-1), households: roofs natural (thatch) 38.7%, rudimentary (mat, wood and mud) 34.7%, finished (metal, concrete) 25.0%; walls natural (cane, palm, plain mud) 60.6%, finished (brick, block, plastered mud) 28.1%; inside the groups thatch, the traditional roof, metal, cane or palm, mud and brick lead (sdn-2, sdn-3). The flat-roofed mud box-house is the dominant type of the north and centre (sdn-5); weight raised from .24 to .30 to match mud walls under traditional roofs. Size and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-market-stall": {
    "description": "A stall or kiosk of zinc sheets on a steel or timber frame.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-modern-apartments": {
    "description": "A developer's block with lifts in the richer districts of Khartoum, with stone or panel facing and tinted glass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-mud-row-house": {
    "description": "One house of a block of mud-walled plots, in old town quarters and in the settlements at the edge of the cities.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Natural walls are 36.8% of households in Khartoum state and 36.3% in towns (sdn-1). Weight unchanged; judgement for the attached share.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-nubian-house": {
    "description": "The house of the far north along the Nile: high mud walls, limewashed and sometimes painted with patterns, rooms round a large court, a wide decorated gateway, almost no windows to the outside.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Vaulted roofs occur and cannot be drawn.",
+   "evidence": "Painted Nubian houses of the far north (sdn-5, sdn-8), a thinly peopled region; the survey gives no count. Weight cut from .06 to .03 with the other flat-roofed finished looks; judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-plastered-house": {
    "description": "A single-storey brick house with a cement plaster, painted cream, sand or pale green, a veranda with square columns, a flat or near-flat roof behind a parapet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "MICS 2014 (sdn-1), households: roofs natural (thatch) 38.7%, rudimentary (mat, wood and mud) 34.7%, finished (metal, concrete) 25.0%; walls natural (cane, palm, plain mud) 60.6%, finished (brick, block, plastered mud) 28.1%; inside the groups thatch, the traditional roof, metal, cane or palm, mud and brick lead (sdn-2, sdn-3). Plastered mud (bayad) is about one household in ten and cement block few (sdn-3); weight cut from .14 to .10. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-rakuba": {
    "description": "A shelter of poles roofed and part-walled with straw, matting or stalks, used for sitting, cooking and animals.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Straw-mat walls and roof have no material; boards and thatch stand in.",
+   "evidence": "Rural households, MICS 2014 (sdn-1): natural roofs (thatch) 49.1%, rudimentary 34.8%, finished 14.2%; natural walls 70.8%, finished 18.5%. Cane, palm and pole building is the commonest wall answer (sdn-3); the shade is raised from .10 to .12. Form is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-room-row": {
    "description": "One unit of a row of rented single rooms along a yard wall.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-shop-flats-above": {
    "description": "A concrete-frame building on a commercial street with roller-shuttered shops below and balconied floors above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-souq-shop-row": {
    "description": "The row of small shops (dukkan) of every souq and main street: brick, plastered, each bay closed by double steel doors, a veranda of posts and zinc or matting shading the pavement.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-storeyed-row-house": {
    "description": "One house of a block where the old single-storey house has been rebuilt on two storeys of concrete frame and plastered brick.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-student-hostel": {
    "description": "A hostel of small rooms off open galleries, as built round the universities.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-tukul": {
    "description": "The round house of the rain-fed savanna (Kordofan, Darfur, Blue Nile, Gedaref): a wall of mud, or of millet stalks and grass, under a conical thatch roof, several to a fenced compound.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The national share is a guess.",
+   "evidence": "MICS 2014 (sdn-1), households: roofs natural (thatch) 38.7%, rudimentary (mat, wood and mud) 34.7%, finished (metal, concrete) 25.0%; walls natural (cane, palm, plain mud) 60.6%, finished (brick, block, plastered mud) 28.1%; inside the groups thatch, the traditional roof, metal, cane or palm, mud and brick lead (sdn-2, sdn-3). Weight raised from .14 to .32 so that thatch matches the survey; the look also stands for cane- and palm-walled houses under thatch, commonest in Darfur, Kordofan and Gedaref (63% to 87% thatch, sdn-1). Round plan and size are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-villa": {
    "description": "The storeyed family house of Khartoum's planned districts: a concrete frame with plastered brick, deep balconies and sun-shades, a flat roof used for sleeping and water tanks, a high wall and steel gate.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Finished roofs are 25% of households, 48% in Khartoum state (sdn-1); villas are a small part of that. Weight cut from .10 to .05; form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   },
   "sdn-workshop-yard": {
    "description": "A workshop of the light-industrial areas: a brick-walled yard with a wide steel gate and a zinc roof over part of it, for mechanics, welders and carpenters.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Sudan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SDN.md) found no source that describes this type: the MICS survey records the materials of dwellings, not apartments, shops, offices or sheds, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SDN.md"
   }
  }
 }

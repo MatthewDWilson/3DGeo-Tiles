@@ -141,6 +141,30 @@ A `furniture` section adds a furniture layer to the product: lamps, power poles,
 - **`rule_lamps`:** lamps placed by rule along streets of the listed classes, one side, every `spacing_m`, `setback_m` behind the road edge. None is placed within `mapped_clear_m` of a mapped lamp, within `min_gap_m` of another, or on a building, water or road surface. Leave the key out to place mapped objects only.
 - **Told apart in the data:** each object's `reconstruction_method` starts with `mapped` or `rule`.
 
+
+## Pedestrian crossings (workstream H, ADR 0119)
+
+Mapped pedestrian crossings are a style option: without `road.markings.crossings` there are none, and the transport layer is what it was.
+
+```json
+"road": {
+  "markings": {
+    "crossings": {
+      "kinds": ["zebra", "lines"],
+      "depth_m": 3.0,
+      "bar_m": 0.5,
+      "gap_m": 0.6
+    }
+  }
+}
+```
+
+- **What you get:** paint on the road at each crossing the map marks as a zebra (bars along the road) or as two lines (signalised crossings), on roads that have markings. The road's other lines stop at the crossing.
+- **What is left out:** crossings the map calls unmarked, or marked without saying how. Nothing is drawn by rule.
+- **Source:** OpenStreetMap crossing nodes, from the profile's `infrastructure` source (Overture `base/infrastructure`). A profile without one gets no crossings.
+- **Keys:** `kinds`, `depth_m`, `bar_m` and `gap_m` are required. Optional: `line_m` (0.3), `edge_m` (0.3, the margin at each side), `snap_m` (2.5, how far a node may lie from the centreline) and `min_gap_m` (`depth_m`, the least spacing between two crossings on one road).
+- **Features:** a crossing is part of its road's markings. Clicking it selects the road.
+
 ### Parked cars (ADR 0116)
 
 A `parked_cars` key inside the `furniture` section puts generated cars in car-park bays. **No profile in this folder has it.**

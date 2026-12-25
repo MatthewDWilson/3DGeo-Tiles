@@ -1,226 +1,21 @@
 {
  "format": 1,
  "id": "wsm-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "wsm-country",
  "name": "Samoa",
- "description": "Samoa as a whole: village and suburban family compounds of a closed single-storey block or timber house with louvres beside an open fale, all under low iron roofs and brightly painted; a few duplexes and rental rows; two-storey concrete shops with footpath awnings in Apia and Salelologa; a handful of concrete offices and hotels of up to about seven storeys in Apia.",
+ "description": "Samoa as a whole: family compounds of a closed single-storey house of painted timber or rendered block with louvres beside open-sided fale on posts, nearly all under low iron roofs, some fale still thatched; very few two-storey houses; a few duplexes and rental rows; two-storey concrete shops with footpath awnings in Apia and Salelologa; a handful of concrete offices and a government building of about eight storeys in Apia.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/WSM.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. The country is not in the building-style survey: every look, weight, colour and size is the writer's general knowledge, not the survey, with no sources consulted and no web request made. Nothing is measured and nothing has been checked by a person. Churches, which dominate every village, are landmarks and are left out. Thatched fale are left out as ordinary housing: the writer believes iron has replaced thatch almost everywhere. Attached houses, apartment blocks, mid-rise offices and towers barely exist in Samoa; those classes use shared looks at low storeys to meet the format."
+  "note": "Second draft, revised from the country-level survey of 25 and 26 December 2026. The weights of the houses and the farm dwellings now rest on the 2016 census counts of dwellings by type and wall and roof material (wsm-2) and the 2021 counts of households' main house type (wsm-1): open-walled buildings 39%, timber 31%, cement 27%; iron 85% and thatch about 12% of roofs; two-storey houses 2%. Confidence stays low because the census has no flat, row or non-residential type, so the weights of attached houses, flats, shops, offices and sheds, and every colour, window, roof form and pitch, are still the writer's judgement. No photograph was viewed and nothing is measured. Churches are left out as landmarks."
  },
  "looks": {
   "detached_house": [
    {
-    "id": "wsm-block-fale-palagi",
-    "label": "Closed block house (fale palagi) with louvres",
-    "weight": 0.28,
-    "eras": "1970-now",
-    "note": "Louvre banks are drawn as landscape windows with four panes.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f4f1e8",
-       "weight": 0.18
-      },
-      {
-       "colour": "#f2ead6",
-       "weight": 0.16
-      },
-      {
-       "colour": "#8fd0c4",
-       "weight": 0.14
-      },
-      {
-       "colour": "#f0dd7a",
-       "weight": 0.13
-      },
-      {
-       "colour": "#a9d08e",
-       "weight": 0.12
-      },
-      {
-       "colour": "#e8a9b0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#7fb2d9",
-       "weight": 0.1
-      },
-      {
-       "colour": "#f2b27a",
-       "weight": 0.07
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 2.7,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      4,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a2e28",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a45",
-       "weight": 0.1
-      },
-      {
-       "colour": "#2c4f7a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8a8d8f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.34
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9c3b32",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6b4c",
-       "weight": 0.16
-      },
-      {
-       "colour": "#35629b",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.7
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 12.0,
-     "depth_m": 8.0,
-     "roof_form": "hip",
-     "pitch_deg": 18
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.8,
-     "width_share": 0.35
-    }
-   },
-   {
-    "id": "wsm-open-fale",
-    "label": "Open fale with an iron roof",
-    "weight": 0.22,
-    "eras": "1950-now",
-    "note": "The fale is open-sided on posts with rounded ends, on a raised stone or concrete platform. Open sides and rounded ends are not expressible: drawn as a hipped rectangle with very large openings.",
-    "wall": {
-     "material": "timber_board_vertical",
-     "palette": [
-      {
-       "colour": "#f4f1e8",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8a6b4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8fd0c4",
-       "weight": 0.12
-      },
-      {
-       "colour": "#f0dd7a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#7fb2d9",
-       "weight": 0.11
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 2.4,
-     "storey_m": 2.6,
-     "width": 0.85,
-     "height": 0.7,
-     "sill_m": 0.3,
-     "frame_m": 0.06,
-     "panes": [
-      1,
-      1
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9c3b32",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3f6b4c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#35629b",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.9
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 10.0,
-     "depth_m": 7.0,
-     "roof_form": "hip",
-     "pitch_deg": 28
-    }
-   },
-   {
     "id": "wsm-timber-house-on-piles",
     "label": "Painted timber or sheet house on short piles",
-    "weight": 0.16,
+    "weight": 0.31,
     "eras": "1950-now",
     "note": "Sheet-clad houses share this look. Louvre banks are drawn as landscape windows with four panes.",
     "wall": {
@@ -343,9 +138,335 @@
     }
    },
    {
+    "id": "wsm-open-fale",
+    "label": "Open fale with an iron roof",
+    "weight": 0.3,
+    "eras": "1950-now",
+    "note": "The fale is open-sided on posts with rounded ends, on a raised stone or concrete platform. Open sides and rounded ends are not expressible: drawn as a hipped rectangle with very large openings. Survey: thatch is 10% of all roofs and iron with thatch another 4%, mostly on fale (wsm-2), so a fifth of these roofs are thatch.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6b4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8fd0c4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f0dd7a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7fb2d9",
+       "weight": 0.11
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.4,
+     "storey_m": 2.6,
+     "width": 0.85,
+     "height": 0.7,
+     "sill_m": 0.3,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "thatch": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9c3b32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.9
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 7.0,
+     "roof_form": "hip",
+     "pitch_deg": 28
+    }
+   },
+   {
+    "id": "wsm-block-fale-palagi",
+    "label": "Closed block house (fale palagi) with louvres",
+    "weight": 0.18,
+    "eras": "1970-now",
+    "note": "Louvre banks are drawn as landscape windows with four panes.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.18
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.16
+      },
+      {
+       "colour": "#8fd0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#f0dd7a",
+       "weight": 0.13
+      },
+      {
+       "colour": "#a9d08e",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e8a9b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7fb2d9",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2b27a",
+       "weight": 0.07
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.34
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.16
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 18
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.35
+    }
+   },
+   {
+    "id": "wsm-half-walled-fale",
+    "label": "Fale with low block walls",
+    "weight": 0.09,
+    "eras": "1970-now",
+    "note": "Rounded ends are not expressible.",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.18
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.16
+      },
+      {
+       "colour": "#8fd0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#f0dd7a",
+       "weight": 0.13
+      },
+      {
+       "colour": "#a9d08e",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e8a9b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7fb2d9",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2b27a",
+       "weight": 0.07
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.6,
+     "storey_m": 2.6,
+     "width": 0.75,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.34
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.16
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.9
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 7.5,
+     "roof_form": "hip",
+     "pitch_deg": 25
+    }
+   },
+   {
     "id": "wsm-block-house-front-veranda",
     "label": "Block house with a wing and a front veranda",
-    "weight": 0.14,
+    "weight": 0.07,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -475,9 +596,103 @@
     }
    },
    {
+    "id": "wsm-new-house-dark-roof",
+    "label": "Newer rendered house with a dark steel roof",
+    "weight": 0.03,
+    "eras": "2010-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.45
+      },
+      {
+       "colour": "#d9d6cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9c9d",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5c6166",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a2e28",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "standing_seam": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a4f54",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a2f2a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 15.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 20,
+     "plan": "T",
+     "wing_m": [
+      6.0,
+      3.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.3
+    }
+   },
+   {
     "id": "wsm-two-storey-block-house",
     "label": "Two-storey block house",
-    "weight": 0.1,
+    "weight": 0.02,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -608,220 +823,6 @@
      "kind": "porch",
      "depth_m": 2.0,
      "width_share": 0.4
-    }
-   },
-   {
-    "id": "wsm-half-walled-fale",
-    "label": "Fale with low block walls",
-    "weight": 0.07,
-    "eras": "1970-now",
-    "note": "Rounded ends are not expressible.",
-    "wall": {
-     "material": "concrete_block",
-     "palette": [
-      {
-       "colour": "#f4f1e8",
-       "weight": 0.18
-      },
-      {
-       "colour": "#f2ead6",
-       "weight": 0.16
-      },
-      {
-       "colour": "#8fd0c4",
-       "weight": 0.14
-      },
-      {
-       "colour": "#f0dd7a",
-       "weight": 0.13
-      },
-      {
-       "colour": "#a9d08e",
-       "weight": 0.12
-      },
-      {
-       "colour": "#e8a9b0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#7fb2d9",
-       "weight": 0.1
-      },
-      {
-       "colour": "#f2b27a",
-       "weight": 0.07
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 2.6,
-     "storey_m": 2.6,
-     "width": 0.75,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      4,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a2e28",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a45",
-       "weight": 0.1
-      },
-      {
-       "colour": "#2c4f7a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8a8d8f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.34
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9c3b32",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6b4c",
-       "weight": 0.16
-      },
-      {
-       "colour": "#35629b",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.9
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 11.0,
-     "depth_m": 7.5,
-     "roof_form": "hip",
-     "pitch_deg": 25
-    }
-   },
-   {
-    "id": "wsm-new-house-dark-roof",
-    "label": "Newer rendered house with a dark steel roof",
-    "weight": 0.03,
-    "eras": "2010-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f4f1e8",
-       "weight": 0.45
-      },
-      {
-       "colour": "#d9d6cf",
-       "weight": 0.3
-      },
-      {
-       "colour": "#9a9c9d",
-       "weight": 0.15
-      },
-      {
-       "colour": "#5c6166",
-       "weight": 0.1
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.2,
-     "storey_m": 2.7,
-     "width": 0.55,
-     "height": 0.5,
-     "sill_m": 0.8,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a2e28",
-       "weight": 0.5
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.7,
-      "standing_seam": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3a3f44",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4a4f54",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5a2f2a",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 15.0,
-     "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 20,
-     "plan": "T",
-     "wing_m": [
-      6.0,
-      3.0
-     ]
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.8,
-     "width_share": 0.3
     }
    }
   ],
@@ -2302,9 +2303,9 @@
    {
     "use": "intl-precast-office-tower",
     "weight": 0.5,
-    "note": "Shared look at low storeys. Samoa has no true towers: the tallest buildings are a few offices and hotels of about 7 storeys in the capital. The class is filled only because the format requires it; the weight is the writer's judgement.",
+    "note": "Shared look at low storeys. Samoa has no true towers: the tallest buildings are a few offices and hotels of about 7 storeys in the capital. The class is filled only because the format requires it; the weight is the writer's judgement. The tallest building in Samoa, the Government Building, is 34 m (wsm-9).",
     "typical": {
-     "storeys": 7,
+     "storeys": 8,
      "width_m": 26.0,
      "depth_m": 20.0
     }
@@ -2454,7 +2455,7 @@
    {
     "id": "wsm-plantation-fale",
     "label": "Small open fale or cook house",
-    "weight": 0.32,
+    "weight": 0.34,
     "eras": "1900-now",
     "note": "The fale is open-sided on posts with rounded ends, on a raised stone or concrete platform. Open sides and rounded ends are not expressible: drawn as a hipped rectangle with very large openings.",
     "wall": {
@@ -2489,8 +2490,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.8,
-      "thatch": 0.2
+      "corrugated_metal": 0.6,
+      "thatch": 0.4
      },
      "fallback_palette": [
       {
@@ -2517,104 +2518,9 @@
     }
    },
    {
-    "id": "wsm-farm-block-house",
-    "label": "Plantation block house",
-    "weight": 0.24,
-    "eras": "1970-now",
-    "wall": {
-     "material": "concrete_block",
-     "palette": [
-      {
-       "colour": "#b9b4aa",
-       "weight": 0.4
-      },
-      {
-       "colour": "#e6e2d8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f2ead6",
-       "weight": 0.15
-      },
-      {
-       "colour": "#a9d08e",
-       "weight": 0.15
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 2.7,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      4,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a2e28",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a45",
-       "weight": 0.1
-      },
-      {
-       "colour": "#2c4f7a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8a8d8f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.45
-      },
-      {
-       "colour": "#9c3b32",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 9.0,
-     "depth_m": 7.0,
-     "roof_form": "gable",
-     "pitch_deg": 16
-    }
-   },
-   {
     "id": "wsm-farm-timber-house",
     "label": "Plantation timber house",
-    "weight": 0.16,
+    "weight": 0.24,
     "eras": "1930-1990",
     "wall": {
      "material": "weatherboard_painted",
@@ -2712,9 +2618,104 @@
     }
    },
    {
+    "id": "wsm-farm-block-house",
+    "label": "Plantation block house",
+    "weight": 0.16,
+    "eras": "1970-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a9d08e",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.45
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 16
+    }
+   },
+   {
     "id": "wsm-open-iron-shed",
     "label": "Open iron shed or drier",
-    "weight": 0.18,
+    "weight": 0.16,
     "eras": "1950-now",
     "note": "Open sides are not expressible; drawn with ribbed metal walls.",
     "wall": {
@@ -2812,8 +2813,8 @@
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.9,
-    "2": 0.1
+    "1": 0.97,
+    "2": 0.03
    },
    "storey_m": 2.7,
    "roof_forms": {

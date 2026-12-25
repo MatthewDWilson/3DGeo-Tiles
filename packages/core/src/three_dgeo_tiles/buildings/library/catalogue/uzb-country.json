@@ -6,189 +6,189 @@
  "looks": {
   "uzb-bazaar-shop-row": {
    "description": "A long single-storey row of lock-up shops and workshops, each a bay with a roller shutter, along a main road or at a bazaar.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-brick-workshop": {
    "description": "A single-storey workshop, cotton or produce store, or vehicle garage of yellow brick with metal gates.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-clay-store-flat-roof": {
    "description": "A windowless clay-walled store or animal shelter with a flat earth roof, usual in Khorezm, Karakalpakstan, Bukhara and Surxondaryo.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-collective-livestock-shed": {
    "description": "A long, low cattle or poultry shed of brick or precast panel under fibre-cement sheet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-colonial-brick-house": {
    "description": "A single-storey house of before 1917 in the Russian-built quarters of Tashkent, Samarkand, Fergana and Kokand: tall windows with patterned brick surrounds, a tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-dark-modern-house": {
    "description": "A new architect-designed house in dark brick or dark panel with large windows and a flat roof, in the costlier districts of Tashkent. Rare.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-farm-courtyard-house": {
    "description": "A village household: living rooms with a veranda on posts, and wings holding the store, kitchen and byre round three sides of a yard, of clay or yellow brick.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Rural living fund: 56% loam, 29% unfired brick, 12% burnt brick (uzb-11). The plan round a yard is judgement. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-11)"
   },
   "uzb-field-station": {
    "description": "A field camp building (shiypon) among the cotton and wheat fields: a whitewashed single-storey block with a deep open veranda along the front for shade.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-flat-roofed-clay-house": {
    "description": "The house of Khorezm, Karakalpakstan and the desert edge: thick clay walls with few windows to the street and a flat earth roof on poplar beams.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "evidence": "Ruberoid, concrete and clay-and-straw roofs together are about 13% of sampled roofs (uzb-7), and earthen buildings exceed 80% in the southern provinces (uzb-10). The earth roof is drawn with the nearest roof materials. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-7, uzb-10)"
   },
   "uzb-four-storey-brick-block": {
    "description": "A three or four-storey walk-up block of yellow or sand-lime brick with a low pitched roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Raised from 0.15: most blocks are under five storeys (uzb-2) and burnt brick is 27% of the urban living fund (uzb-11). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-2, uzb-11)"
   },
   "uzb-four-storey-panel-block": {
    "description": "A four or five-storey walk-up block of precast panels, kept low for earthquakes, with deep loggias and patterned concrete sun-screens on the stairs and balconies; the commonest flat in Tashkent and every regional town.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Raised from 0.25: 72.9% of the 46,476 blocks have fewer than five storeys (uzb-2); about 100,000 homes were built in Tashkent by 1970 (uzb-15). Panel against brick is judgement. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-2, uzb-10, uzb-15)"
   },
   "uzb-household-byre": {
    "description": "A low byre, fodder store and silkworm or drying room of clay or brick at the back of a household plot, under a nearly flat roof with stalks and hay stacked on it.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-hovli-clay": {
    "description": "A village house of rammed clay (paxsa) or mud brick in a timber frame with a clay plaster, sometimes limewashed, a veranda on posts and a low fibre-cement roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Raised from 0.18 and made the main look: about 70% of residential buildings are of earthen materials (uzb-10) and the living fund is 42% loam and 27% unfired brick (uzb-11); plaster is the commonest wall finish (uzb-8). Fibre-cement sheet is 70% of sampled roofs (uzb-7). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-7, uzb-8, uzb-10, uzb-11)"
   },
   "uzb-hovli-yellow-brick": {
    "description": "The ordinary house of towns and large villages: one tall storey of pale yellow fired brick, rooms in a row with a wing along the yard and a roofed veranda (ayvon) on the yard side, a low metal or fibre-cement roof, a metal gate to the street.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Lowered from 0.30: burnt brick is 17.6% of the living fund, 27% urban and 12% rural (uzb-11), and has grown in the towns since 1966. Its roof was changed to mostly fibre-cement sheet (uzb-7). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-7, uzb-11)"
   },
   "uzb-mahalla-courtyard-house": {
    "description": "One house of a row in an old neighbourhood (mahalla): houses wall to wall along a narrow lane, a nearly blank plastered street wall with a double gate and a small high window, the rooms opening on an inner yard.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "45% of Tashkent's residents live in courtyard houses (uzb-6); old mahallas are being demolished (uzb-12) and the old city's adobe houses largely fell in 1966 (uzb-15). The yard is not drawn. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-6, uzb-12, uzb-15)"
   },
   "uzb-new-housing-block": {
    "description": "A new block of five to nine storeys: a concrete frame with brick infill, beige and white render with brown or patterned trim, shops below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Lowered from 0.25: only 27.1% of blocks have five storeys or more (uzb-2), though 351,786 flats were built in 2017-2023 (uzb-12). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-2, uzb-12)"
   },
   "uzb-new-residential-tower": {
    "description": "A tower of a new housing complex in Tashkent: a concrete frame with brick infill, rendered or tile-faced in beige and white, twelve to twenty-five storeys.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-new-street-house-brick": {
    "description": "One house of a row on a newer neighbourhood street: yellow brick built up to the pavement and to both neighbours, a wide metal gate for the car, living rooms above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-new-two-storey-house": {
    "description": "A new town house of two tall storeys: beige render or facing brick, a columned entrance and upper loggia, a hipped metal-tile roof; still built round a yard behind a high gate.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Two-storey houses rose from 2% to about 23% in an old Tashkent district between 1966 and 2001 (uzb-11); 60,000-76,000 houses are completed a year (uzb-5). Lowered from 0.16 because most houses are one storey. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-5, uzb-11)"
   },
   "uzb-shop": {
    "description": "A single-storey shop, pharmacy, bakery or teahouse of brick with a front of composite panel and plastic glazing, often built on to the street side of a house plot.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-soviet-admin-block": {
    "description": "An administration, institute or design-office slab of the 1960s to 1980s whose front is covered by a concrete sun-screen lattice (panjara) in a repeated ornament.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The lattice in front of the windows cannot be drawn.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement. The lattice in front of the windows cannot be drawn.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-soviet-department-store": {
    "description": "A two-storey department store, house of services or canteen of the 1960s to 1980s, with bands of glazing and patterned concrete sun-screens.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-soviet-panel-hall": {
    "description": "A standard factory, textile-mill or depot hall of precast columns and wall panels with bands of glazing and a flat roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-soviet-rendered-house": {
    "description": "A single-storey rendered and limewashed house with a gabled fibre-cement roof and an enclosed glazed veranda, in settlements laid out in Soviet times.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Raised from 0.12: plaster is the commonest wall finish (35% of sampled walls, uzb-8) and fibre-cement sheet the commonest roof (70%, uzb-7). That these houses date from Soviet settlements is judgement. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-7, uzb-8)"
   },
   "uzb-stalin-era-block": {
    "description": "A three or four-storey block of yellow brick with tall storeys, arched loggias and plaster ornament, on the main streets of central Tashkent and a few other towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-standard-rural-house": {
    "description": "A house of the state rural-housing programmes: identical white rendered houses in long rows on new village streets, each with a hipped roof of red, green or blue metal tile.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Lowered from 0.14: the rural housing scheme built 847 houses in 2009, 6,800 in 2010 and 7,400 in 2011 (uzb-13), a few per cent of 5.8 million houses even if it kept that pace. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-13)"
   },
   "uzb-townhouse-new": {
    "description": "One house of a row in a new estate on the edge of Tashkent or a regional capital.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-toyxona": {
    "description": "A hall for weddings and feasts (toyxona) or a large restaurant: two tall storeys, a white or beige front with columns and arched tall windows, a wide entrance stair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-two-family-house": {
    "description": "A single-storey pair of flats under one gabled roof in state-farm and factory settlements. Drawn as the pair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   },
   "uzb-two-storey-flats": {
    "description": "A two-storey rendered block of eight to sixteen flats with a hipped roof, in the older industrial towns (Chirchiq, Angren, Olmaliq, Navoiy, Bekobod).",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Raised from 0.08: blocks under five storeys are 72.9% of all (uzb-2); how many have two storeys is not known. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (uzb-2)"
   },
   "uzb-white-stone-office": {
    "description": "A government office, bank, college or court of the years since independence: white marble or pale stone facing, blue-tinted glass, a tall columned portico.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Uzbekistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Uzbekistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/UZB.md (no source for this look)"
   }
  }
 }

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "svn-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "svn-country",
  "name": "Slovenia",
- "description": "Slovenia: large white rendered self-built houses of the 1960s to 1980s under steep gable roofs, with balconies and flower boxes; Alpine houses with timber gables and wide eaves in the north-west; low stone houses with barrel-tile roofs on the Karst and coast; long low Pannonian houses in the north-east; modest estates of blocks and residential towers; timber hayracks on the farms.",
+ "description": "Slovenia: 54% of the 864,000 dwellings are in one-dwelling houses and 37% in buildings of three or more dwellings. The pack is large white rendered self-built houses of the 1960s to 1980s (square or rectangular, 25 to 30 degree gable roofs, balconies); older farmhouses and regional houses, which are nearly a third of all houses (Alpine with timber gables, stone with barrel tile on the Karst and coast, long and low in the Pannonian north-east); brick blocks of four to six storeys, slab blocks and residential towers; timber hayracks on the farms.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. The Alpine, central, Pannonian and Littoral parts are mixed at their national weight."
+  "survey": "docs/reference/building-styles/SVN.md",
+  "confidence": "medium",
+  "note": "Revised from the country-level survey (SVN.md, 21 sources, 7 of them statistics). What rests on statistics: the buildings register as tabulated for the national residential typology (518,598 residential buildings in six age classes for single-unit and for multi-unit houses) and the 2021 register-based census (dwellings by type of building and by period) set the weights between old, post-war and recent houses and blocks. The typology page does not print the year limits of its age classes, so the mapping of looks to classes is partly judgement. The roof pitch and covering of the self-built house are from a typology study. What is still judgement: the split between the regional old houses, the attached class as a whole, every non-residential weight, and all colours, sizes and window figures. No statistic on wall or roof material was found. No photograph was viewed and no person has checked the pack. The Alpine, central, Pannonian and Littoral parts are mixed at their national weight."
  },
  "no_lidar": {
   "detached_house": {
@@ -48,18 +48,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.15,
-    "4": 0.3,
+    "3": 0.2,
+    "4": 0.32,
     "5": 0.2,
     "6": 0.1,
-    "8": 0.1,
-    "11": 0.15
+    "8": 0.08,
+    "11": 0.1
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.65,
-    "gable": 0.2,
-    "hip": 0.15
+    "flat": 0.55,
+    "gable": 0.28,
+    "hip": 0.17
    },
    "pitch_deg": [
     20,
@@ -139,8 +139,8 @@
   "detached_house": [
    {
     "id": "svn-self-built-house",
-    "label": "Large white self-built house, steep gable roof, balconies",
-    "weight": 0.3,
+    "label": "Large white self-built house, low gable roof, balconies",
+    "weight": 0.34,
     "eras": "1960-1990",
     "wall": {
      "material": "render_rough",
@@ -205,27 +205,27 @@
     },
     "roof": {
      "materials": {
+      "fibre_cement": 0.35,
       "concrete_tile": 0.35,
-      "clay_pantile": 0.3,
-      "fibre_cement": 0.25,
+      "clay_pantile": 0.2,
       "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#a5492f",
+       "colour": "#8c8c88",
        "weight": 0.35
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.3
       },
       {
        "colour": "#7a3b2a",
        "weight": 0.2
       },
       {
-       "colour": "#8c8c88",
-       "weight": 0.25
-      },
-      {
        "colour": "#6b4a3a",
-       "weight": 0.2
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.6
@@ -239,18 +239,19 @@
      "width_m": 10.0,
      "depth_m": 11.0,
      "roof_form": "gable",
-     "pitch_deg": 38.0
+     "pitch_deg": 30.0
     },
     "porch": {
      "kind": "stoop",
      "depth_m": 1.5,
      "width_share": 0.25
-    }
+    },
+    "note": "Roof pitch 25 to 30 degrees and often pale corrugated fibre-cement sheet, as the type was built; many have since been re-roofed in tile."
    },
    {
     "id": "svn-recent-house",
     "label": "Recent house with attic, L plan, red or grey tile",
-    "weight": 0.22,
+    "weight": 0.2,
     "eras": "1992-now",
     "wall": {
      "material": "render_smooth",
@@ -371,7 +372,7 @@
    {
     "id": "svn-alpine-house",
     "label": "Alpine house, timber gable and balcony, wide eaves",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "pre-1900 to now",
     "note": "The gable above the eaves is boarded in dark timber, which the format cannot state.",
     "wall": {
@@ -474,6 +475,109 @@
      "kind": "stoop",
      "depth_m": 1.5,
      "width_share": 0.2
+    }
+   },
+   {
+    "id": "svn-old-farmhouse",
+    "label": "Old rendered farmhouse, steep half-hipped roof",
+    "weight": 0.12,
+    "eras": "pre-1930",
+    "note": "The clipped (half-hipped) gable is drawn as a plain gable.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.28,
+     "height": 0.38,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.45,
+      "plain_clay_tile": 0.2,
+      "concrete_tile": 0.2,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 45.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.6,
+     "width_share": 0.12
     }
    },
    {
@@ -593,7 +697,7 @@
    {
     "id": "svn-karst-stone-house",
     "label": "Karst and coastal stone house, barrel-tile roof",
-    "weight": 0.09,
+    "weight": 0.08,
     "eras": "pre-1950",
     "note": "Recent houses there are rendered block with the same roof and take this look too.",
     "wall": {
@@ -696,112 +800,9 @@
     }
    },
    {
-    "id": "svn-old-farmhouse",
-    "label": "Old rendered farmhouse, steep half-hipped roof",
-    "weight": 0.08,
-    "eras": "pre-1930",
-    "note": "The clipped (half-hipped) gable is drawn as a plain gable.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.5
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.25
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.28,
-     "height": 0.38,
-     "sill_m": 1.0,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      2
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     },
-     "shutters": 0.3
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 0.45,
-      "plain_clay_tile": 0.2,
-      "concrete_tile": 0.2,
-      "fibre_cement": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a5492f",
-       "weight": 0.45
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 14.0,
-     "depth_m": 9.0,
-     "roof_form": "gable",
-     "pitch_deg": 45.0
-    },
-    "porch": {
-     "kind": "stoop",
-     "depth_m": 0.6,
-     "width_share": 0.12
-    }
-   },
-   {
     "id": "svn-dark-modern-house",
     "label": "Recent house, dark timber or anthracite, plain gable",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "2010-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -1538,7 +1539,7 @@
    {
     "id": "svn-blok-sixties",
     "label": "Rendered walk-up block of the 1950s to 1970s",
-    "weight": 0.26,
+    "weight": 0.28,
     "eras": "1950-1978",
     "wall": {
      "material": "render_rough",
@@ -1648,262 +1649,13 @@
      "kind": "canopy",
      "depth_m": 1.0,
      "width_share": 0.06
-    }
-   },
-   {
-    "use": "intl-precast-slab-block",
-    "weight": 0.22,
-    "note": "The long slab blocks of the large estates of the 1970s and 1980s (Fužine, Štepanjsko naselje, Maribor-Jug); most are cast concrete rather than large panel but look alike.",
-    "typical": {
-     "storeys": 8,
-     "width_m": 44.0,
-     "depth_m": 12.0,
-     "roof_form": "flat"
     },
-    "wall_palette": [
-     {
-      "colour": "#e8dcc0",
-      "weight": 0.22
-     },
-     {
-      "colour": "#ead9a0",
-      "weight": 0.18
-     },
-     {
-      "colour": "#d6d6d2",
-      "weight": 0.18
-     },
-     {
-      "colour": "#f2efe6",
-      "weight": 0.14
-     },
-     {
-      "colour": "#c5d2b8",
-      "weight": 0.1
-     },
-     {
-      "colour": "#e3c1b4",
-      "weight": 0.1
-     },
-     {
-      "colour": "#b8c7d6",
-      "weight": 0.08
-     }
-    ]
-   },
-   {
-    "id": "svn-recent-block",
-    "label": "Recent block of flats, white and grey",
-    "weight": 0.22,
-    "eras": "2000-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f4f3ef",
-       "weight": 0.6
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.2,
-     "storey_m": 2.85,
-     "width": 0.42,
-     "height": 0.62,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.4,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.5,
-      "gravel": 0.3,
-      "green_roof": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.85,
-     "kind": "loggias with glass fronts"
-    },
-    "typical": {
-     "storeys": 4,
-     "width_m": 28.0,
-     "depth_m": 15.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.5,
-     "width_share": 0.1
-    }
-   },
-   {
-    "id": "svn-vila-blok",
-    "label": "Small block of flats under a gable roof",
-    "weight": 0.12,
-    "eras": "1975-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.45
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.25
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.2,
-     "storey_m": 2.8,
-     "width": 0.4,
-     "height": 0.48,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#6b4a32"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.25
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.3,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.5,
-      "clay_pantile": 0.3,
-      "fibre_cement": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a5492f",
-       "weight": 0.35
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.7
-    },
-    "balcony": {
-     "share": 0.7,
-     "kind": "balconies with timber or metal rails"
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 20.0,
-     "depth_m": 13.0,
-     "roof_form": "gable",
-     "pitch_deg": 32.0
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.2,
-     "width_share": 0.1
-    }
+    "note": "Brick walk-up and lift blocks of four to six storeys, 1920 to 1965 and after, in two to five stair sections; some have a pitched timber roof instead of the flat one."
    },
    {
     "id": "svn-prewar-tenement",
     "label": "Pre-war town tenement",
-    "weight": 0.1,
+    "weight": 0.22,
     "eras": "1880-1940",
     "wall": {
      "material": "render_smooth",
@@ -2012,8 +1764,258 @@
     }
    },
    {
+    "use": "intl-precast-slab-block",
+    "weight": 0.16,
+    "note": "The long slab blocks of the large estates of the 1970s and 1980s (Fužine, Štepanjsko naselje with four- and twelve-storey blocks, Maribor-Jug); most are cast concrete rather than large panel but look alike.",
+    "typical": {
+     "storeys": 8,
+     "width_m": 44.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    },
+    "wall_palette": [
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.22
+     },
+     {
+      "colour": "#ead9a0",
+      "weight": 0.18
+     },
+     {
+      "colour": "#d6d6d2",
+      "weight": 0.18
+     },
+     {
+      "colour": "#f2efe6",
+      "weight": 0.14
+     },
+     {
+      "colour": "#c5d2b8",
+      "weight": 0.1
+     },
+     {
+      "colour": "#e3c1b4",
+      "weight": 0.1
+     },
+     {
+      "colour": "#b8c7d6",
+      "weight": 0.08
+     }
+    ]
+   },
+   {
+    "id": "svn-recent-block",
+    "label": "Recent block of flats, white and grey",
+    "weight": 0.14,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f3ef",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.85,
+     "width": 0.42,
+     "height": 0.62,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "gravel": 0.3,
+      "green_roof": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "loggias with glass fronts"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 28.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "svn-vila-blok",
+    "label": "Small block of flats under a gable roof",
+    "weight": 0.14,
+    "eras": "1975-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.3,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.3,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balconies with timber or metal rails"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 20.0,
+     "depth_m": 13.0,
+     "roof_form": "gable",
+     "pitch_deg": 32.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.1
+    }
+   },
+   {
     "use": "intl-precast-apartment-block",
-    "weight": 0.08,
+    "weight": 0.06,
     "note": "Point blocks of the estates.",
     "wall_palette": [
      {
@@ -2556,7 +2558,7 @@
    {
     "id": "svn-barn-with-timber-loft",
     "label": "Masonry byre with a boarded hay loft above",
-    "weight": 0.3,
+    "weight": 0.36,
     "eras": "pre-1980",
     "note": "The whole lower storey is rendered masonry; it is given as a tall base.",
     "wall": {
@@ -2755,9 +2757,9 @@
    {
     "id": "svn-toplar-hayrack",
     "label": "Double hayrack (toplar)",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "pre-1900 to now",
-    "note": "It is an open frame, not a walled building; boarded walls are the nearest the format has. The single hayrack, one long roofed fence, is too thin to be a building.",
+    "note": "Found across Slovenia except Prekmurje, eastern Styria and the Littoral.",
     "wall": {
      "material": "timber_board_vertical",
      "palette": [
@@ -2829,7 +2831,7 @@
    },
    {
     "use": "intl-steel-farm-shed",
-    "weight": 0.14
+    "weight": 0.1
    },
    {
     "id": "svn-zidanica",

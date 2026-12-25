@@ -42,7 +42,7 @@ def _strip(png: bytes, title: str) -> Any:
     import io
 
     import numpy as np
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw
 
     img = Image.open(io.BytesIO(png)).convert("RGB")
     a = np.asarray(img).astype(np.int16)[: img.height - 70]  # leave the logo out
@@ -51,25 +51,38 @@ def _strip(png: bytes, title: str) -> Any:
     ground = np.median(a[-40:].reshape(-1, 3), axis=0)
     is_ground = np.abs(a - ground).max(axis=2) < 26
     is_sky = (a[..., 2] > a[..., 0] + 8) & (a[..., 2] > 150) | (a.min(axis=2) > 185)
-    count = (~is_ground & ~is_sky).sum(axis=1)
-    # Look below the horizon (the last row that is mostly sky or haze) and the few blended
-    # rows under it, so that the sky is never in a strip.
-    sky_rows = np.flatnonzero(is_sky.mean(axis=1) > 0.5)
-    below = int(sky_rows[-1]) + 8 if sky_rows.size else 0
-    rows = np.flatnonzero(count > 3)
-    rows = rows[rows >= below]
+    # The sky is the run of mostly-sky rows from the top of the frame. Below it nothing is
+    # sky: pale walls and roofs there are buildings, whatever their colour.
+    not_sky_row = np.flatnonzero(is_sky.mean(axis=1) <= 0.5)
+    below = int(not_sky_row[0]) + 8 if not_sky_row.size else 0
+    solid = ~is_ground
+    solid[:below] = False
+    rows = np.flatnonzero(solid.sum(axis=1) > 3)
     # The top is set by the buildings in the middle of the frame, not by a neighbour that
     # the frame's edge cuts.
     edge = img.width // 10
-    mid = np.flatnonzero((~is_ground & ~is_sky)[:, edge:-edge].sum(axis=1) > 3)
-    mid = mid[mid >= below]
+    mid = np.flatnonzero(solid[:, edge:-edge].sum(axis=1) > 3)
     top = int(mid[0]) - 14 if len(mid) else (int(rows[0]) - 14 if len(rows) else 300)
     bottom = int(rows[-1]) + 14 if len(rows) else 480
     band = img.crop((0, max(below - 6, top, 0), img.width, min(img.height - 70, bottom)))
     out = Image.new("RGB", (img.width, band.height + 34), (245, 245, 242))
     out.paste(band, (0, 34))
-    ImageDraw.Draw(out).text((10, 6), title, fill=(20, 20, 20), font=ImageFont.load_default(16))
+    ImageDraw.Draw(out).text((10, 6), title, fill=(20, 20, 20), font=_label_font())
     return out
+
+
+def _label_font() -> Any:
+    """DejaVu Sans, which has the accented letters of look names (Pillow's built-in font
+    draws a box for them); the built-in font when DejaVu Sans is missing."""
+    from PIL import ImageFont
+
+    try:
+        from matplotlib import font_manager
+
+        path = font_manager.findfont("DejaVu Sans", fallback_to_default=False)
+        return ImageFont.truetype(path, 15)
+    except (ImportError, OSError, ValueError):
+        return ImageFont.load_default(16)
 
 
 def _sheets(strips: list[Any], out: Path, pid: str) -> int:

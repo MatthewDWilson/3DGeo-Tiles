@@ -1,35 +1,40 @@
 {
  "format": 1,
  "id": "yem-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "yem-country",
  "name": "Yemen",
- "description": "Country-wide first draft: stone-faced highland houses and apartment buildings, rubble-stone village towers, bare block, rendered coastal houses, mud-brick in the east.",
+ "description": "Country-wide second draft, revised from the survey: stone-faced highland houses and apartment buildings, rubble-stone village towers, concrete block, Sana'a brick tower houses, rendered coastal houses, mud-brick in the east and reed huts on the northern Red Sea plain.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/YEM.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Yemen, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: all weights between the highlands, the coasts and the east, and the tower class."
+  "note": "Second draft of a country-wide pack, revised from the country survey (YEM.md, 16 sources, 1 of them statistics and 4 survey catalogue entries that name the wall and roof materials recorded but show no shares). Nothing rests on statistics: regional forms and materials come from literature (mostly encyclopaedia articles) and every weight is judgement weighted to the highlands. No photograph could be viewed. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.172,
-    "2": 0.288,
-    "3": 0.416,
-    "4": 0.124
+    "1": 0.226,
+    "2": 0.284,
+    "3": 0.378,
+    "4": 0.112
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "flat": 1
-   }
+    "flat": 0.94,
+    "hip": 0.06
+   },
+   "pitch_deg": [
+    45.0,
+    45.0
+   ]
   },
   "attached_house": {
    "storeys": {
-    "1": 0.108,
-    "2": 0.176,
-    "3": 0.196,
-    "4": 0.26,
-    "5": 0.168,
+    "1": 0.084,
+    "2": 0.17,
+    "3": 0.202,
+    "4": 0.278,
+    "5": 0.174,
     "6": 0.076,
     "7": 0.016
    },
@@ -128,7 +133,7 @@
    {
     "id": "yem-cut-stone-house",
     "label": "Stone-faced town house",
-    "weight": 0.28,
+    "weight": 0.3,
     "eras": "1975-now",
     "note": "Arched coloured-glass fanlights over the windows and white bands cannot be given.",
     "wall": {
@@ -136,23 +141,27 @@
      "palette": [
       {
        "colour": "#c8b090",
-       "weight": 0.3
+       "weight": 0.282
       },
       {
        "colour": "#d8c8a8",
-       "weight": 0.3
+       "weight": 0.282
       },
       {
        "colour": "#b89c80",
-       "weight": 0.2
+       "weight": 0.188
       },
       {
        "colour": "#a89484",
-       "weight": 0.1
+       "weight": 0.094
       },
       {
        "colour": "#c4a898",
-       "weight": 0.1
+       "weight": 0.094
+      },
+      {
+       "colour": "#5a5650",
+       "weight": 0.06
       }
      ]
     },
@@ -316,7 +325,7 @@
    {
     "id": "yem-block-house",
     "label": "Unplastered block house round a yard",
-    "weight": 0.16,
+    "weight": 0.17,
     "eras": "1980-now",
     "wall": {
      "material": "concrete_block",
@@ -411,7 +420,7 @@
    {
     "id": "yem-rendered-coastal-house",
     "label": "Rendered house of the coast",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1950-now",
     "wall": {
      "material": "render_rough",
@@ -510,7 +519,7 @@
    {
     "id": "yem-hadrami-mud-house",
     "label": "Mud-brick house of the eastern valleys",
-    "weight": 0.09,
+    "weight": 0.08,
     "eras": "to now",
     "note": "The earth roof is drawn as concrete_slab in an earth colour (no earth-roof material).",
     "wall": {
@@ -588,7 +597,7 @@
    {
     "id": "yem-stone-villa",
     "label": "Modern stone villa",
-    "weight": 0.08,
+    "weight": 0.09,
     "eras": "1985-now",
     "wall": {
      "material": "stone_ashlar",
@@ -692,111 +701,89 @@
     }
    },
    {
-    "id": "yem-dark-basalt-house",
-    "label": "House of dark basalt",
-    "weight": 0.07,
+    "id": "yem-tihama-reed-hut",
+    "label": "Reed and palm hut of the northern Tihama",
+    "weight": 0.06,
     "eras": "to now",
     "wall": {
-     "material": "stone_ashlar",
+     "material": "adobe",
      "palette": [
       {
-       "colour": "#4a4844",
-       "weight": 0.4
+       "colour": "#a89068",
+       "weight": 0.5
       },
       {
-       "colour": "#5a5650",
+       "colour": "#947c58",
        "weight": 0.3
       },
       {
-       "colour": "#3c3a38",
+       "colour": "#b8a078",
        "weight": 0.2
-      },
-      {
-       "colour": "#6a645c",
-       "weight": 0.1
       }
      ]
     },
     "trim": {
-     "lightness": 0.35
+     "lightness": 0.15
     },
     "windows": {
-     "shape": "portrait",
-     "bay_m": 2.6,
-     "storey_m": 2.9,
-     "width": 0.3,
-     "height": 0.42,
-     "sill_m": 1.0,
-     "frame_m": 0.05,
-     "frame": {
-      "colour": "#f2f0ea"
-     }
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.3,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
     },
     "door": {
      "palette": [
       {
-       "colour": "#2f5a8a",
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
        "weight": 0.3
       },
       {
-       "colour": "#3a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a2f2a",
+       "colour": "#4a3426",
        "weight": 0.2
-      },
-      {
-       "colour": "#5a4a3c",
-       "weight": 0.1
-      },
-      {
-       "colour": "#c8ccd0",
-       "weight": 0.1
       }
      ],
-     "kind": "double",
-     "width_m": 1.4,
-     "height_m": 2.2
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 1.7
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.8,
-      "membrane": 0.2
+      "thatch": 1
      },
      "fallback_palette": [
       {
-       "colour": "#b5aa98",
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
        "weight": 0.4
-      },
-      {
-       "colour": "#9c9488",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c8c0b0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a8074",
-       "weight": 0.1
       }
      ],
-     "eaves_m": 0.0
+     "eaves_m": 0.4
     },
     "typical": {
-     "storeys": 3,
-     "width_m": 10.0,
-     "depth_m": 10.0,
-     "roof_form": "flat"
-    }
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 5.0,
+     "roof_form": "hip",
+     "pitch_deg": 45.0
+    },
+    "note": "Reed walls and the round plan cannot be given; drawn as adobe on a square plan."
    }
   ],
   "attached_house": [
    {
     "id": "yem-stone-row-house",
     "label": "Stone house in a highland town street",
-    "weight": 0.34,
+    "weight": 0.37,
     "eras": "1970-now",
     "wall": {
      "material": "stone_ashlar",
@@ -1262,7 +1249,7 @@
    {
     "id": "yem-tihama-brick-house",
     "label": "Whitewashed brick house of the Red Sea plain",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "to 1970",
     "wall": {
      "material": "render_rough",

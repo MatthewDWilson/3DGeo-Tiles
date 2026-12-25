@@ -1,8 +1,13 @@
-# svn-country (Slovenia): first draft, writer's general knowledge, no sources, not the survey
-- Looks: 48 (22 shared `intl-`, 26 own). Own: 7 detached, 6 attached, 4 apartment, 1 shop, 1 mid-rise, 2 industrial, 5 farm.
-- Most characteristic: the large white self-built house of the 1960s to 1980s with a steep gable roof and flower-box balconies (`svn-self-built-house`, 0.30); the Alpine house with timber gable and wide eaves; the double hayrack (`svn-toplar-hayrack`) and the vineyard cottage.
+# svn-country (Slovenia): revised from the survey, version 0.2.0
+- Looks: 48 (26 own, 22 shared uses). Detached 7, attached 6, apartment 6 (2 shared), shop 7 (6 shared), midrise 6 (5 shared), tower 3 (all shared), shed 7 (5 shared), farm 6 (1 shared). Confidence: medium.
+- Survey: `SVN.md`, 21 sources, 7 statistics. Strongest: the buildings register counted by age class for the national residential typology (svn-5), the 2021 dwelling figures of the statistical office in the ministry's housing report (svn-1), the typology of one-family houses (svn-8) and three World Housing Encyclopedia reports (svn-10 to svn-12).
+- Change 1, the self-built house re-roofed: `svn-self-built-house` pitch 38 to 30 degrees and fibre-cement sheet raised to 0.35 of its roofs (the type has a 25 to 30 degree gable roof, often in pale corrugated sheet; a quarter of buildings are reported still under asbestos-cement); weight 0.30 to 0.34.
+- Change 2, houses re-based on the register's age classes: old houses up (old farmhouse 0.08 to 0.12; with the regional old houses about 0.35, against 31% of houses in the oldest class); recent looks down (dark modern house 0.08 to 0.05, recent house 0.22 to 0.20; the newest classes are about 5 to 10% of houses).
+- Change 3, apartments re-based on the same register: pre-war tenement 0.10 to 0.22 (46% of multi-unit buildings are in the oldest class), recent block 0.22 to 0.14 (5.6% in the newest), slab block 0.22 to 0.16, walk-up block 0.26 to 0.28, small gabled block 0.12 to 0.14; `no_lidar` storeys shifted down and pitched roofs up.
+- Also: farm buildings moved towards the small family farm (byre with loft 0.30 to 0.36, steel shed 0.14 to 0.10: holdings average 7 ha and 9 livestock units); hayrack 0.16 to 0.14 (absent from Prekmurje, eastern Styria and the Littoral).
+- Unchanged for lack of evidence: attached, shop, midrise, tower and shed weights; every palette and size.
+- Still judgement: the mapping of looks to the register's age classes (the page gives no year limits); the split between the Alpine, Pannonian, Karst and central old houses; the attached class; all non-residential classes; all colours and window figures. No statistic on wall or roof material was found. No photograph was viewed.
 - Regions that would need their own pack: the Littoral (Karst, Vipava, Istria: stone, barrel tile, low pitch, shutters) most of all; the Alpine north-west (Gorenjska, Koroška); Pannonian Prekmurje and Podravje.
-- Least sure of: whether hayracks appear as building footprints at all; the tall rendered base used to give the byre a masonry ground floor under a boarded loft (untested in drawing); the share of slab blocks against walk-up blocks; all colours.
-- Dark variants: uncommon but real among recent timber and architect houses; one detached (0.08) and one row look.
-- Materials missing: none essential. An open slatted timber frame (hayrack) has no material; `timber_board_vertical` stands in.
+- Dark variants: uncommon but real among recent timber and architect houses; one detached (0.05) and one row look.
+- Materials missing: none essential. An open slatted timber frame (hayrack) has no material; `timber_board_vertical` stands in. Corrugated fibre-cement sheet uses `fibre_cement`.
 - The format cannot express: a boarded timber gable over rendered walls (Alpine house); half-hipped roofs; open-frame structures; two wall materials by storey other than through `base`.

@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "sen-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "sen-country",
  "name": "Senegal",
- "description": "Country-wide first draft: plastered cement-block houses with flat slab or low sheet roofs, built-up family blocks, thatched village huts.",
+ "description": "Country-wide draft, revised from the survey: cement-block houses with flat slab roofs in Dakar and the west and low sheet roofs elsewhere, built-up family blocks, a shrinking share of thatched huts.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/SEN.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Senegal, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: slab against sheet roof shares, the baraque and trading-house looks, and the farm buildings."
+  "note": "Revised from the country survey (docs/reference/building-styles/SEN.md). The weights of the house looks are set to match the 2023 census of households (ANSD, sen-1): storeys, roof material and the share of huts; the tile-faced share of blocks of flats follows the census too. The split between detached and attached houses, the weights of the other blocks of flats, and every shop, office, tower, shed and farm look are still the writer's judgement, as are all colours, sizes, windows and doors: no photograph could be viewed. Confidence therefore stays low. no_lidar is read off the looks' typical buildings and weights. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.65,
-    "2": 0.3,
-    "3": 0.05
+    "1": 0.674,
+    "2": 0.284,
+    "3": 0.042
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.71,
-    "shed": 0.2,
-    "hip": 0.09
+    "flat": 0.57,
+    "shed": 0.36,
+    "hip": 0.07
    },
    "pitch_deg": [
     8.0,
@@ -30,32 +30,33 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.47,
-    "2": 0.26,
-    "3": 0.21,
-    "4": 0.06
+    "1": 0.538,
+    "2": 0.236,
+    "3": 0.174,
+    "4": 0.052
    },
-   "storey_m": 3.0,
+   "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.88,
-    "gable": 0.07,
-    "hip": 0.05
+    "flat": 0.67,
+    "shed": 0.28,
+    "hip": 0.03,
+    "gable": 0.02
    },
    "pitch_deg": [
-    25.0,
+    6.0,
     28.0
    ]
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.052,
+    "3": 0.048,
     "4": 0.252,
-    "5": 0.34,
-    "6": 0.112,
-    "7": 0.084,
+    "5": 0.372,
+    "6": 0.124,
+    "7": 0.076,
     "8": 0.016,
-    "9": 0.108,
-    "11": 0.036
+    "9": 0.084,
+    "11": 0.028
    },
    "storey_m": 3.0,
    "roof_forms": {
@@ -134,9 +135,9 @@
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "gable": 0.38,
-    "shed": 0.36,
-    "hip": 0.26
+    "gable": 0.56,
+    "shed": 0.26,
+    "hip": 0.18
    },
    "pitch_deg": [
     8.0,
@@ -149,7 +150,7 @@
    {
     "id": "sen-block-house-terrace-roof",
     "label": "Block house with a flat slab roof",
-    "weight": 0.26,
+    "weight": 0.2,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -254,7 +255,7 @@
    {
     "id": "sen-block-house-sheet-roof",
     "label": "Block house with a low sheet roof",
-    "weight": 0.2,
+    "weight": 0.32,
     "eras": "1960-now",
     "wall": {
      "material": "render_rough",
@@ -330,8 +331,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "fibre_cement": 0.4
+      "corrugated_metal": 0.8,
+      "fibre_cement": 0.2
      },
      "fallback_palette": [
       {
@@ -364,7 +365,7 @@
    {
     "id": "sen-house-r-plus-one",
     "label": "Two- or three-storey family house",
-    "weight": 0.2,
+    "weight": 0.21,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -468,7 +469,7 @@
    {
     "id": "sen-estate-villa",
     "label": "Estate villa (SICAP, HLM), L plan",
-    "weight": 0.1,
+    "weight": 0.05,
     "eras": "1950-1990",
     "wall": {
      "material": "render_smooth",
@@ -563,7 +564,7 @@
    {
     "id": "sen-compound-house",
     "label": "Family compound of rooms round a yard, U plan",
-    "weight": 0.1,
+    "weight": 0.11,
     "eras": "1950-now",
     "wall": {
      "material": "render_rough",
@@ -639,8 +640,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.5,
-      "corrugated_metal": 0.3,
+      "concrete_slab": 0.3,
+      "corrugated_metal": 0.5,
       "fibre_cement": 0.2
      },
      "fallback_palette": [
@@ -679,7 +680,7 @@
    {
     "id": "sen-thatched-case",
     "label": "Village hut of earth or millet stalks, thatched",
-    "weight": 0.09,
+    "weight": 0.07,
     "eras": "to now",
     "note": "Round plan and conical roof cannot be expressed.",
     "wall": {
@@ -755,24 +756,24 @@
     }
    },
    {
-    "id": "sen-modern-villa",
-    "label": "Modern white villa, L plan",
-    "weight": 0.05,
-    "eras": "1995-now",
+    "id": "sen-banco-house-sheet-roof",
+    "label": "Earth-walled house under a sheet roof",
+    "weight": 0.04,
+    "eras": "1970-now",
     "wall": {
-     "material": "render_smooth",
+     "material": "adobe",
      "palette": [
       {
-       "colour": "#f6f4ee",
-       "weight": 0.6
+       "colour": "#b8936a",
+       "weight": 0.4
       },
       {
-       "colour": "#ebe4d0",
+       "colour": "#a87e58",
        "weight": 0.3
       },
       {
-       "colour": "#c9b89a",
-       "weight": 0.1
+       "colour": "#c9a57a",
+       "weight": 0.3
       }
      ]
     },
@@ -780,12 +781,12 @@
      "lightness": 0.15
     },
     "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 3.1,
-     "width": 0.5,
-     "height": 0.5,
-     "sill_m": 0.9,
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.6,
+     "width": 0.24,
+     "height": 0.34,
+     "sill_m": 1.0,
      "frame_m": 0.05
     },
     "door": {
@@ -803,50 +804,40 @@
        "weight": 0.2
       }
      ],
-     "kind": "double",
-     "width_m": 1.5,
-     "height_m": 2.3
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 1.8
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.8,
-      "clay_pantile": 0.2
+      "corrugated_metal": 1
      },
      "fallback_palette": [
       {
-       "colour": "#b0aa9c",
-       "weight": 0.5
+       "colour": "#b9bdc1",
+       "weight": 0.4
       },
       {
-       "colour": "#9a968c",
+       "colour": "#8f969c",
        "weight": 0.3
       },
       {
-       "colour": "#c4bcaa",
+       "colour": "#7a5a4a",
        "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
       }
      ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.7,
-     "kind": "terrace balcony"
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 2.5,
-     "width_share": 0.35
+     "eaves_m": 0.3
     },
     "typical": {
-     "storeys": 2,
-     "width_m": 14.0,
-     "depth_m": 11.0,
-     "roof_form": "flat",
-     "plan": "L",
-     "wing_m": [
-      6.0,
-      4.0
-     ]
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 5.0,
+     "roof_form": "shed",
+     "pitch_deg": 8.0
     }
    }
   ],
@@ -854,7 +845,7 @@
    {
     "id": "sen-quarter-row-house",
     "label": "One-storey block house built plot wall to plot wall",
-    "weight": 0.34,
+    "weight": 0.22,
     "eras": "1955-now",
     "wall": {
      "material": "render_rough",
@@ -930,9 +921,7 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.5,
-      "fibre_cement": 0.3,
-      "corrugated_metal": 0.2
+      "concrete_slab": 1
      },
      "fallback_palette": [
       {
@@ -958,9 +947,119 @@
     }
    },
    {
+    "id": "sen-quarter-row-house-sheet-roof",
+    "label": "One-storey row house under a sheet roof",
+    "weight": 0.28,
+    "eras": "1955-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.235
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.176
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.118
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.059
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.118
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.059
+      },
+      {
+       "colour": "#a8a498",
+       "weight": 0.235
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.9,
+     "width": 0.26,
+     "height": 0.36,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9892",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d7b76",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 15.0,
+     "roof_form": "shed",
+     "pitch_deg": 6.0
+    }
+   },
+   {
     "id": "sen-raised-row-house",
     "label": "Family house raised to three or four floors",
-    "weight": 0.3,
+    "weight": 0.26,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -1064,7 +1163,7 @@
    {
     "id": "sen-estate-row-house",
     "label": "Planned-estate row house",
-    "weight": 0.14,
+    "weight": 0.13,
     "eras": "1955-1990",
     "wall": {
      "material": "render_smooth",
@@ -1158,7 +1257,7 @@
    {
     "id": "sen-cite-duplex-row",
     "label": "New estate duplex in a row",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1243,7 +1342,7 @@
    {
     "id": "sen-baraque",
     "label": "Timber plank house (baraque)",
-    "weight": 0.07,
+    "weight": 0.02,
     "eras": "1900-1960",
     "wall": {
      "material": "timber_board_vertical",
@@ -1329,7 +1428,7 @@
    {
     "id": "sen-colonial-town-house",
     "label": "Saint-Louis house with a timber balcony",
-    "weight": 0.05,
+    "weight": 0.03,
     "eras": "to 1930",
     "wall": {
      "material": "render_smooth",
@@ -1422,7 +1521,7 @@
    {
     "id": "sen-family-immeuble",
     "label": "Owner-built block of four or five floors",
-    "weight": 0.32,
+    "weight": 0.3,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -1526,7 +1625,7 @@
    {
     "id": "sen-residence-block",
     "label": "Developer 'residence' of eight to ten floors",
-    "weight": 0.18,
+    "weight": 0.14,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1610,7 +1709,7 @@
    {
     "id": "sen-tiled-immeuble",
     "label": "Block faced in ceramic tile",
-    "weight": 0.16,
+    "weight": 0.24,
     "eras": "2000-now",
     "wall": {
      "material": "ceramic_tile",
@@ -1714,7 +1813,7 @@
    {
     "id": "sen-unfinished-immeuble",
     "label": "Block lived in before it is plastered",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1995-now",
     "wall": {
      "material": "concrete_block",
@@ -3027,7 +3126,7 @@
    {
     "id": "sen-thatched-store-hut",
     "label": "Thatched hut for stores, cooking or animals",
-    "weight": 0.26,
+    "weight": 0.18,
     "eras": "to now",
     "note": "Round plan cannot be expressed.",
     "wall": {
@@ -3105,7 +3204,7 @@
    {
     "id": "sen-banco-outbuilding",
     "label": "Earth-walled store, sheet roof",
-    "weight": 0.24,
+    "weight": 0.14,
     "eras": "1960-now",
     "wall": {
      "material": "adobe",
@@ -3190,7 +3289,7 @@
    {
     "id": "sen-block-farm-store",
     "label": "Block store with a sheet roof",
-    "weight": 0.22,
+    "weight": 0.4,
     "eras": "1975-now",
     "wall": {
      "material": "concrete_block",

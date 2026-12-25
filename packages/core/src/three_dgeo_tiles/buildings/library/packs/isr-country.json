@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "isr-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "isr-country",
  "name": "Israel",
- "description": "Country-wide first draft. Rendered concrete apartment buildings with flat roofs carrying solar water heaters: long 1950s to 1970s housing blocks on columns, Bauhaus-era blocks in Tel Aviv, recent stone- and tile-clad buildings with sun balconies and many residential towers; white houses with red tiled roofs in suburbs, moshavim and kibbutzim; pale limestone cladding throughout Jerusalem; flat-roofed family houses in Arab towns and villages.",
+ "description": "Country-wide second draft, revised from the survey. Rendered concrete apartment buildings with flat roofs carrying solar water heaters: small walk-up blocks and long housing blocks of the 1950s to 1970s, recent stone- and tile-clad buildings with sun balconies and many residential towers; flat-roofed family houses in Arab towns and villages; white houses with red tiled roofs in suburbs, moshavim and kibbutzim; pale limestone cladding throughout Jerusalem.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/ISR.md",
   "confidence": "low",
-  "note": "First draft from the writer's general knowledge, not the survey: no sources were consulted and nothing is measured. Every weight, size and colour is judgement. Not yet looked at by the owner."
+  "note": "Second draft of a country-wide pack, revised from the country survey (ISR.md, 28 sources, 8 of them statistics, most read through press reports of Central Bureau of Statistics releases). What rests on statistics: the balance of small and large apartment buildings (register of dwellings and buildings, 2018 to 2025), the share of the stock older than the 1980 code, the share of households in houses and in flats (household survey 2018-2019), and the weight of Arab localities (Knesset research paper), from which the survey infers the share of their houses. The split of looks inside each of those groups is still judgement, so confidence stays low. Also judgement: tiled against flat roofs on houses, every wall finish and colour except the stone of Jerusalem, all window figures, and the whole of the shop, office, shed and farm classes. No photograph could be viewed. Nothing is measured from a built site and no person has checked it."
  },
  "looks": {
   "detached_house": [
    {
     "id": "isr-rendered-tile-roof-house",
     "label": "White rendered house with a red tiled roof",
-    "weight": 0.3,
+    "weight": 0.26,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -125,7 +125,7 @@
    {
     "id": "isr-flat-roof-rendered-house",
     "label": "Rendered house with a flat roof",
-    "weight": 0.24,
+    "weight": 0.2,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -224,7 +224,7 @@
    {
     "id": "isr-arab-town-family-house",
     "label": "Flat-roofed family house of the Arab towns",
-    "weight": 0.18,
+    "weight": 0.28,
     "eras": "1970-now",
     "note": "About half are rendered and not stone-clad; one wall material only can be given.",
     "wall": {
@@ -323,7 +323,7 @@
    {
     "id": "isr-jerusalem-stone-villa",
     "label": "Limestone-clad house",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1920-now",
     "wall": {
      "material": "stone_ashlar",
@@ -1280,7 +1280,7 @@
    {
     "id": "isr-shikun-block",
     "label": "Long housing block on columns",
-    "weight": 0.28,
+    "weight": 0.17,
     "eras": "1950-1978",
     "note": "The open ground floor on columns cannot be given.",
     "wall": {
@@ -1373,6 +1373,104 @@
      "storeys": 4,
      "width_m": 40.0,
      "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "isr-small-walkup-block",
+    "label": "Small walk-up block of the 1950s to 1970s",
+    "weight": 0.2,
+    "eras": "1948-1980",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d8d2c2",
+       "weight": 0.35
+      },
+      {
+       "colour": "#cfc8b8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e6e0d0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9bfa4",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.45,
+     "height": 0.4,
+     "sill_m": 0.95,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.35
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "concrete_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d6d0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b0aca3",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8e6e0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "balcony closed with plastic shutters"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 20.0,
+     "depth_m": 11.0,
      "roof_form": "flat"
     }
    },
@@ -1476,7 +1574,7 @@
    {
     "id": "isr-new-balcony-block",
     "label": "Recent clad apartment building with sun balconies",
-    "weight": 0.17,
+    "weight": 0.2,
     "eras": "1998-now",
     "wall": {
      "material": "ceramic_tile",
@@ -1578,7 +1676,7 @@
    {
     "id": "isr-jerusalem-stone-block",
     "label": "Limestone-clad apartment building",
-    "weight": 0.15,
+    "weight": 0.13,
     "eras": "1930-now",
     "wall": {
      "material": "stone_ashlar",
@@ -1675,7 +1773,7 @@
    {
     "id": "isr-bauhaus-block",
     "label": "White modern-movement block",
-    "weight": 0.1,
+    "weight": 0.05,
     "eras": "1931-1955",
     "wall": {
      "material": "render_smooth",
@@ -1769,10 +1867,6 @@
     "use": "intl-precast-slab-block",
     "weight": 0.05,
     "note": "Prefabricated estates of the 1960s and 1970s."
-   },
-   {
-    "use": "intl-rainscreen-apartment-block",
-    "weight": 0.05
    }
   ],
   "shop_office_lowrise": [

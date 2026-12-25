@@ -1,9 +1,14 @@
-# chl-country (Chile), first draft 0.1.0, writer's general knowledge, no sources
-- Looks: 47 (28 own `chl-`, 19 shared `intl-`). Houses 7, attached 6, apartments 6, shops 7, mid-rise 6, towers 4, sheds 6, farm 5.
-- Most characteristic: low masonry or timber houses under light zinc gable roofs (storey 2.4 to 2.5 m); paired social houses (`chl-casa-pareada-un-piso`); bare-brick walk-up blocks; slab towers of small flats with a balcony each (`chl-torre-residencial-hormigon`).
-- Non-rectangular: `chl-casa-condominio` (L), `chl-casa-moderna-oscura` (L), `chl-casa-patronal-adobe` (L).
-- Dark: a real recent type, given its own look `chl-casa-moderna-oscura` (0.05).
-- Regions needing their own pack: the Norte Grande (flat roofs, no rain, block and light panels); Santiago; the central valley (adobe, tile); the south from Biobio to Los Lagos (timber, shingles, steep zinc roofs; Chiloe's shingle-clad houses were left out of this pack); Magallanes (sheet-clad houses, coloured roofs); Valparaiso's hills.
-- Least sure of: masonry versus timber shares nationally, how much adobe survives after 2010, roof material split (zinc, fibre cement, asphalt shingle, tile).
-- Materials missing: none; `timber_shingle_wall` exists for the Chiloe house when a southern pack is written.
-- Not expressible: two wall materials on one house (masonry below, light cladding above, very common here), outside stairs of social blocks, houses on stilts or steep slopes, shop floors different from upper floors.
+# chl-country (Chile) 0.2.0: revised from the country survey (CHL.md: 22 sources, 6 statistics); confidence medium
+- Looks: 47 (28 own `chl-`, 19 shared `intl-`). Houses 7 (3 L-plan), attached 6, apartments 6, shops 7, mid-rise 6, towers 4, sheds 6, farm 5. Written by `chl2_gen_chl.py`.
+- Change 1, pairs against rows: houses paired on one side are 28.8% and houses joined on both sides 13.4% of older people's dwellings (Casen 2022, chl-6), so the two pair looks rise from 0.50 to 0.62 of the attached class; the adobe street house falls from 0.14 to 0.08 (adobe is 4.6% of houses, chl-8).
+- Change 2, apartments and towers: about 63% of flats were built after 2002 (census counts, chl-1) and 16 to 18% of apartment buildings have ten storeys or more (chl-8), so recent concrete and glazed blocks rise (0.38 to 0.47), old city blocks fall, the storey table gains 16 and 20 storeys, and the residential tower rises to 0.55 and 28 storeys (75 towers of 30 to 43 floors in one commune, chl-16).
+- Change 3, farms: rural dwellings are 57% timber, 31% masonry, 10% adobe (chl-8), so the timber farmhouse rises from 0.25 to 0.31 and the adobe estate house falls from 0.15 to 0.07.
+- Also: the bare-brick house takes the L plan that the usual front extension makes (chl-9); tile shares on house roofs are cut towards the 12% of the statistics (chl-6); the three timber house looks are set to a third of houses (timber 32%, chl-8).
+- Confirmed, not changed: masonry about half of houses and timber a third; zinc sheet on about two thirds of roofs with fibre cement 13%; masonry walk-ups about 45% of apartment buildings.
+- Strongest sources: INE's 2024 census release (chl-1); the Casen 2015-2022 tables for older people (chl-6); the exposure model built on the 2002 census and 2002-2014 permits (chl-8); the permit database by wall material and region (chl-7); World Housing Encyclopedia reports 181, 7 and 8.
+- Confidence is medium because house and apartment weights follow statistics on wall structure, dwelling type and age. It is a weak medium: the detached and paired shares are for people of 60 and over only.
+- Still judgement: bare against rendered brick; the cladding of timber houses; every colour, window and size; roof forms; all shop, mid-rise, shed and barn looks (no source found). No photograph could be viewed.
+- Regions needing their own pack: the Norte Grande (concrete 57 to 67% of new housing; flat roofs); Santiago (35% flats); the central valley (masonry, adobe, tile); the south from Araucanía to Aysén (timber 50 to 60%; shingles in Chiloé, left out here); Magallanes; Valparaíso's hills.
+- Materials missing: none; `timber_shingle_wall` exists for the Chiloé house when a southern pack is written.
+- Not expressible: two wall materials on one house (masonry below, light cladding above); outside stairs of social blocks; houses on stilts or steep slopes; shop floors different from upper floors; balconies filled in later.
+- **Confidence set to low when the pack was staged: the split between detached, paired and row houses comes from a table for people aged 60 and over only.** Read "medium" above as the compiler's first setting.

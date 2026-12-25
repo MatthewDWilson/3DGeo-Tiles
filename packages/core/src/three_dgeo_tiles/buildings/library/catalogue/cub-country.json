@@ -6,183 +6,183 @@
  "looks": {
   "cub-almacen-rustico": {
    "description": "A small boarded store, stable or implement shelter beside the house.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: ranchos and the vara en tierra, small stores beside the house (cub-7). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class rural_farm; sources cub-7"
   },
   "cub-bodega-esquina": {
    "description": "The ration store (bodega), butcher or bar on a street corner: one tall storey with several wide doorways closed by timber or steel shutters.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class shop_commercial; no source for this look"
   },
   "cub-bohio": {
    "description": "The traditional country house: walls of royal-palm boards, solid shutters, a steep roof of palm thatch (guano) or the fibre-cement or zinc that replaced it, a lean-to kitchen behind.",
-   "evidence": "The bohio is well known; how many keep a thatch roof is a guess. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics for all dwellings, unweighted survey counts: palm board, yagua or logs on 5.4% of walls and palm thatch on 3.2% of roofs (cub-2, cub-3), nearly all rural, where 24% of dwellings are: so thatch covers more than half of palm-walled houses (raised from 0.40 to 0.50) and the look falls from 0.25 to 0.22. Literature: the bohio and its plans, in decline (cub-7).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class rural_farm; sources cub-2;cub-3;cub-7"
   },
   "cub-casa-campesina-mamposteria": {
    "description": "The farmer's house of today: one storey of painted block with a porch on posts, under fibre-cement sheet or, where the family could, a concrete slab.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: porch-roofed and 'economic' houses of brick or block are rising in the countryside (cub-7). Statistics: light roofs are 59 to 69% in the most rural provinces (cub-1). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class rural_farm; sources cub-1;cub-7"
   },
   "cub-casa-colonial-tejas": {
    "description": "One house of a colonial street in Trinidad, Camaguey, Sancti Spiritus, Remedios or Bayamo: a tall single storey painted a strong pastel, a great door, windows to the floor behind turned-wood or iron grilles, a barrel-tile roof with eaves over the pavement.",
-   "evidence": "The type is well known; its national weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics for all dwellings, unweighted survey counts: clay tile on only 4.7% of roofs (cub-2), which cut the weight from 0.16 to 0.10. Literature: pastel fronts and iron grilles in Trinidad (cub-14); creole tile on timber in Santiago (cub-20).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class terrace_row; sources cub-2;cub-14;cub-20"
   },
   "cub-casa-de-altos": {
    "description": "One house of a street in Centro Habana, Old Havana or the centre of Santiago, Matanzas or Cienfuegos: two or three tall storeys straight on the pavement, a home on each floor, French windows with louvred shutters opening on an iron balcony, faded paint.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: iron grilles and balconies with dividers between neighbours (cub-9), two and three storeys on bearing walls (cub-8), colonial and neoclassical town houses (cub-11). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class terrace_row; sources cub-8;cub-9;cub-11"
   },
   "cub-casa-de-tabaco": {
    "description": "A long barn for curing tobacco, with low boarded or thatched walls and a very steep thatched roof almost to the ground: Pinar del Rio above all, and the tobacco lands of the centre.",
-   "evidence": "The type is characteristic of the tobacco districts; the national weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: tobacco houses in eight forms, from a steep roof without walls to board walls under zinc (cub-7). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class rural_farm; sources cub-7"
   },
   "cub-casa-dos-plantas-placa": {
    "description": "A slab-roofed house with a second home built on top and reached by an outside stair, the upper floor often newer, plainer and sometimes unrendered.",
-   "evidence": "Building upward on the family's slab is common; the weight and the L plan are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: slabs on bearing walls carry two and three storeys (cub-8); owners may let another household build on their roof (cub-4). Part of the 52% of slab roofs (cub-2). Weight and plan are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class detached_house; sources cub-1;cub-2;cub-4;cub-8"
   },
   "cub-casa-madera": {
    "description": "A small house of upright boards (often royal palm), painted or bare, with solid shutters and a small porch, roofed in fibre-cement sheet, zinc or palm thatch: the edges of towns, villages and the countryside.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics for all dwellings, unweighted survey counts: walls of timber or palm board on 16% of dwellings (reused timber 8.9%, palm board, yagua or logs 5.4%, planks 1.7%; cub-3), which raised the weight from 0.12 to 0.15; palm thatch on 3.2% of roofs (cub-2). Literature: board houses with porch roofs (cub-7). Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class detached_house; sources cub-2;cub-3;cub-7;cub-22"
   },
   "cub-casa-madera-adosada": {
    "description": "One of a street of narrow boarded houses with a small porch, in port and railway towns and older working districts.",
-   "evidence": "Less sure of this type's share than of the others; kept low. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: timber walls on about 11% of dwellings besides palm board (cub-3). Literature: balloon-frame timber houses from the United States in the nineteenth century (cub-8). That they stand in rows, and the weight, are judgement; the roof now leads with sheet.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class terrace_row; sources cub-3;cub-8"
   },
   "cub-casa-mamposteria-fibrocemento": {
-   "description": "A plain house of block walls, part rendered, under a light roof of corrugated fibre-cement or metal sheet, where a slab could not be afforded.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A plain house of block walls, part rendered, under a light roof of corrugated fibre-cement or metal sheet, where a slab could not be afforded: after the slab house the commonest house in the country, and the commonest in the eastern provinces and Pinar del Rio.",
+   "evidence": "Statistics for all dwellings, unweighted survey counts: fibre-cement sheet on 25% and metal sheet on 13% of roofs (cub-2); 49% light roofs, 59 to 69% in the east and Pinar del Rio (cub-1); 1.5 million houses with light roofs, mostly asbestos cement and metal (cub-4). Masonry is 81% of walls, so most light roofs stand on block: the weight rose from 0.10 to 0.22. Form, pitch and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class detached_house; sources cub-1;cub-2;cub-4"
   },
   "cub-casa-moderna-1950": {
    "description": "A low flat-roofed house of the 1940s and 1950s in Miramar, Nuevo Vedado, Siboney or a provincial suburb: long bands of glass or timber louvres, thin projecting slabs, a carport.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: a building boom in the 1950s (cub-12), described for apartment buildings, not houses. The look and its weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class detached_house; sources cub-12"
   },
   "cub-casa-placa": {
    "description": "The house people want and build: one storey of block or brick, rendered and painted, under a cast concrete roof slab (placa), with a porch on square posts across the front, louvred windows and iron grilles.",
-   "evidence": "The type is very familiar in every Cuban town; weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics for all dwellings, unweighted survey counts: concrete slab on 52% of roofs (cub-2), 51% heavy roofs in the ministry's count and 89% in Havana (cub-1); the detached, single-storey, slab-roofed house is the one people want (cub-4). Because apartments all have slabs, the slab looks were cut from 0.57 to 0.46 of detached houses; how far to cut is judgement, and so are porch, colours and size.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class detached_house; sources cub-1;cub-2;cub-4"
   },
   "cub-casa-placa-adosada": {
    "description": "One house of a close-built street in a newer working district: one or two storeys of rendered block under slabs, a small porch or a grilled front, a stair to the home above.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Part of the 52% of slab roofs (cub-2); self-building has produced as much as the state since the 1990s (cub-4). No source describes these rows; the weight (raised from 0.20 to 0.25 as tile fell) is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class terrace_row; sources cub-1;cub-2;cub-4"
   },
   "cub-casa-portal-corrido": {
    "description": "One house of a street in Cerro, Diez de Octubre, Santos Suarez or a provincial city: a single very tall storey, a porch on classical columns that joins the neighbours' into one colonnade, a tall door and a grilled window to the floor, a flat roof behind a parapet.",
-   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: columned porches joined along Havana's avenues and in other cities (cub-9, cub-10); flat roofs on town houses since the eighteenth century (cub-8). Statistics: 89% heavy roofs in Havana (cub-1). Weight, storey height and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class terrace_row; sources cub-1;cub-8;cub-9;cub-10"
   },
   "cub-casa-portal-publico": {
    "description": "One building on a main avenue (calzada) of Havana or the square of a provincial town: the upper floor carried over the pavement on columns, so that the street is lined with a continuous covered walk.",
-   "evidence": "Havana's colonnaded avenues are well known; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: covered walks on columns over the pavement along the main avenues, with trade below (cub-9, cub-10). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class terrace_row; sources cub-9;cub-10"
   },
   "cub-casa-portal-tejas": {
-   "description": "A high-ceilinged single-storey house of the first half of the twentieth century in a provincial town or Havana's outer districts: a porch on columns across the front, tall shuttered windows, a roof of clay tile (French or barrel) or of fibre-cement sheet that replaced it.",
-   "evidence": "Weight is judgement; the split between tile and fibre cement is a guess. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A high-ceilinged single-storey house of the first half of the twentieth century in a provincial town or Havana's outer districts: a porch on columns across the front, tall shuttered windows, a roof of clay tile (French or barrel) or, more often now, of the fibre-cement or metal sheet that replaced it.",
+   "evidence": "Statistics for all dwellings, unweighted survey counts: clay tile on 4.7% of roofs, fibre cement on 25%, metal sheet on 13% (cub-2), which cut this roof's tile share from 0.45 to 0.30 and the weight from 0.18 to 0.14. Literature: tile on timber and its replacement by sheet (cub-8, cub-20). Porch, storey height and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class detached_house; sources cub-2;cub-8;cub-20"
   },
   "cub-chalet-eclectico": {
    "description": "A one- or two-storey villa of the 1900s to 1930s in El Vedado, La Vibora or a provincial suburb: tall storeys, classical columns to the porch, moulded cornices, a flat roof behind a balustrade.",
-   "evidence": "The type fills large districts of Havana; its national weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: villas were the first buildings of Vedado, and Cerro and Vedado were neoclassical with gardens (cub-11, cub-12). Weight and everything drawn are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class detached_house; sources cub-11;cub-12"
   },
   "cub-comercio-portal": {
    "description": "A two-storey building on a main street with shops and cafeterias opening onto a public covered walk behind columns, and homes with shuttered windows above.",
-   "evidence": "Weight is judgement. The format gives one window pattern for all floors. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: trade on the ground floor behind public colonnades (cub-9, cub-10). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class shop_commercial; sources cub-9;cub-10"
   },
   "cub-edificio-biplanta": {
    "description": "A two-storey block of four or eight flats with a central stair, built in rural new towns, sugar-mill settlements and small-town estates.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: one- and two-storey state housing in rural communities (cub-6); two-storey precast blocks with balconies in a mountain new town, from a photograph's description (cub-23). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class apartment; sources cub-6;cub-23"
   },
   "cub-edificio-comercial-eclectico": {
    "description": "A bank, department store, hotel or office building of the 1900s to 1930s in Old Havana, Centro Habana or a provincial centre: four to seven tall storeys of stone or stone-like render with classical ornament.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class office; no source for this look"
   },
   "cub-edificio-eclectico": {
    "description": "A three- to five-storey building of Centro Habana or El Vedado from the 1900s to the 1930s: tall storeys, French windows on iron or balustraded balconies, moulded ornament, peeling paint.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: Havana doubled in population from 1900 to 1930 (cub-11); 85% of buildings of over three storeys needed major repair in 2008 (cub-4). Weight and look are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class apartment; sources cub-11;cub-4"
   },
   "cub-edificio-microbrigada": {
    "description": "A long thin block of four or five storeys in block or brick between concrete frames, with open stairwells, recessed balconies behind pierced concrete screens, and water tanks on the roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: three- and four-storey blocks of traditional construction in the 1960s and microbrigade blocks from the 1970s (cub-6, cub-17). Weight and look are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class apartment; sources cub-6;cub-17"
   },
   "cub-edificio-moderno-1950": {
    "description": "A four- to eight-storey concrete apartment building in El Vedado, Miramar or a provincial centre: long balconies with solid fronts, bands of glass louvres, a cantilevered entrance canopy.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: dozens of tall apartment buildings in Vedado in the 1950s (cub-12, cub-13). Weight and look are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class apartment; sources cub-12;cub-13"
   },
   "cub-edificio-oficinas-1950": {
    "description": "A five- to ten-storey office, clinic or ministry building of the 1940s and 1950s in La Rampa or a provincial centre: a concrete frame with bands of windows behind concrete fins or louvres.",
-   "evidence": "Weight is judgement. Sun-breakers cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class office; no source for this look"
   },
   "cub-nave-central": {
    "description": "A tall steel-framed shed sheathed in corrugated iron, much rusted: the sugar mills, their stores, railway workshops and port warehouses.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: large sheds for warehouses and sugar mills, timber-framed in the nineteenth century and steel from about 1900 (cub-8). The corrugated-iron sheathing and the weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class industrial; sources cub-8"
   },
   "cub-nave-prefabricada": {
    "description": "A factory or warehouse of the 1960s to 1980s built from a catalogue of precast concrete columns, beams and wall panels, with high strip windows and a fibre-cement or precast roof.",
-   "evidence": "State industrial building of the period was largely prefabricated; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: precast concrete for industrial buildings was the first aim of industrialised building after 1959 (cub-8). Nothing on the present stock; weight and look are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class industrial; sources cub-8"
   },
   "cub-tienda-moderna": {
    "description": "A single-storey concrete shop, market, cafeteria or service building of the 1950s to 1980s, with a thin roof slab projecting as a canopy and a glazed or grilled front.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class shop_commercial; no source for this look"
   },
   "cub-torre-vedado": {
    "description": "A 12- to 25-storey apartment or hotel tower of the 1950s in El Vedado: a painted concrete slab with long solid-fronted balconies and louvred windows.",
-   "evidence": "Most Cuban towers are of this period and in Havana; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: tall apartment buildings of the 1950s in Vedado, the largest with 39 floors and precast facing panels (cub-12, cub-13); six listed tall buildings, all in Havana (cub-19). Weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class office; sources cub-12;cub-13;cub-19"
   },
   "cub-vaqueria": {
    "description": "A long open shed of precast concrete posts and a fibre-cement roof over low walls: the state dairies, pig and poultry units.",
-   "evidence": "Weight is judgement. Open sides cannot be drawn; a block wall stands for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source describes state dairies; the Atlas lists only corrals, roofed or open (cub-7). The look and its weight are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CUB.md, region cub-country, class rural_farm; no source for this look"
   }
  }
 }

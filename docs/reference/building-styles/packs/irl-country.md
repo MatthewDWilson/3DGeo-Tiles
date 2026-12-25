@@ -1,11 +1,14 @@
-# irl-country (Ireland): first draft, writer's general knowledge, no sources, not from the survey
-- Looks: 46 (24 own `irl-`, 22 shared `intl-`). Check: OK.
-- Houses: rendered bungalow (L) .27, two-storey rendered .22, dormer house .14, traditional farmhouse .10, recent L-plan render and slate .10 (carries the dark share; dark houses are rare), brick-fronted .09, pebbledashed .08.
-- Attached: rendered semi-detached pair .32, brick-fronted pair .18, pebbledashed terrace .18, red-brick terrace .14, painted street house .12, Georgian town house .06.
-- Apartments: brick block .34, rendered block with a pitched roof .22, mid-century brick flats .12, three shared blocks. Towers: three shared looks, lowered (towers are few).
-- Non-residential is mostly shared; own: painted main-street shop, brick shop, brick office, and four farm looks (block cattle shed, round-roofed hay barn, stone outbuilding, whitewashed cottage).
-- Most characteristic: painted render on block walls, the one-off rural bungalow, semi-detached estates, main streets of painted shopfronts.
-- Regions needing their own pack: Dublin (brick, Georgian, apartments); the west and north-west (stone, cottages) perhaps later.
-- Least sure of: weights throughout; concrete tile against slate and fibre-cement slate; the bungalow share; the thatch share; the weight of mid-century brick flats outside Dublin.
+# irl-country (Ireland): second draft 0.2.0, revised from the country survey (IRL.md); confidence low
+- Looks: 46 (24 own `irl-`, 22 shared `intl-`). Check: OK. No look added or dropped; every id kept.
+- Houses: bungalows .29 (were .27) and one-storey prior 35%: the address database counts 316,488 bungalows against 671,017 other detached dwellings (irl-8). Old farmhouse .10 to .14 and recent L-plan house .10 to .06, from the ages of rural dwellings (19% before 1946, 7% since 2011; irl-3).
+- Attached: semi-detached pairs .50 to .55 of the class: 466,261 semi-detached against 372,849 terraced dwellings in the 2022 census (irl-3). Each terrace look lowered a little.
+- Apartments: recent brick and rendered blocks .56 to .62, mid-century flats .12 to .08: about half of purpose-built flats date from 2001-10 (derived from irl-1), and the large 1960s estate is demolished (irl-22).
+- Towers: all three looks set to 15-16 storeys: the tallest buildings are mostly 13-18 floors (irl-20).
+- Farms: hay barn .16 to .20 and stone outbuilding .16 to .18 (irl-13 calls the iron hay barn the most familiar farm building); thatch on the farm cottage .15 to .05, with corrugated iron in its place (irl-12, irl-13).
+- Shops: main-street shop house .38 to .40 (irl-9, irl-18); offices and industry unchanged, no evidence.
+- Strongest sources: CSO census 2022 by type, area and year built (irl-1, irl-3); the GeoDirectory residential report (irl-8); the TABULA typology for walls by period (irl-11); the Heritage Council and Teagasc farm-buildings booklet (irl-13).
+- Why confidence stays low: the split between house types rests on statistics, but the weights between looks of one type (render against brick, pebbledash, dormer houses) do not.
+- Still judgement: every colour, window and size; concrete tile against slate; brick against render on flats and semi-detached pairs; all of offices, industry and modern farm sheds. No photograph could be viewed.
+- Regions needing their own pack: Dublin (brick, terraces, Georgian, a quarter of the country's flats, the tall buildings); the west and north-west perhaps later (most one-off houses, smaller farms).
 - Materials missing: none essential; fibre-cement slate is taken as `fibre_cement`; wet-dash (roughcast) as `render_rough`.
 - Not expressible: brick below and render above, dormers and roof lights, the curved hay-barn roof and open sides, parapets and basement areas, sheeting above a block wall, stone-clad feature panels.

@@ -1,9 +1,12 @@
-# Côte d'Ivoire (civ-country): first draft, general knowledge only, no sources
-- Looks: 45 (11 shared `intl-`, 34 own). Houses 7, attached 5, flats 6, shops 7, mid-rise 6, towers 4, sheds 5, farm 6.
-- Most characteristic: the cour commune (ranges of rented rooms round a shared yard), the plastered block house under rusting sheet, estate row houses, the Cocody duplex villa, and the 1970s concrete towers of the Abidjan Plateau.
-- Regions needing their own pack: Abidjan (towers, estates, cours communes); the forest south and west (earth-and-pole houses, plantation camps); the savanna north (round thatched huts, granaries, some flat earth roofs, mosques in earth).
-- Least sure of: the split between villas and cours communes; how much thatch and round building is left in the north; tiled fronts; farm buildings generally.
-- Dark variants: none included; dark-walled houses are not an Ivorian type (walls weather and stain red-brown with laterite dust, which a palette cannot show).
-- Materials missing: earth on a pole lattice (adobe stands in), palm-leaf thatch (thatch), aluminium-zinc profiled sheet 'tole bac' (corrugated_metal or pressed_metal_tile), pierced concrete screen block (claustra).
-- Cannot be expressed: round plans and conical roofs; open-sided shelters and maquis; plot walls and gates; shared yards; galleries and claustra screens.
-- Weights favour Abidjan and the towns over the villages, as the brief asks.
+# Côte d'Ivoire (civ-country) 0.2.0: draft revised from the survey (CIV.md)
+- Looks: 47 (12 shared `intl-`, 35 own). Houses 7, attached 6, flats 6, shops 7, mid-rise 6, towers 4, sheds 5, farm 6.
+- Change 1, rows: the 2015 household survey gives shared yards 28.3% of households, rows built by private owners 23.3% and rows built by housing companies 0.9%. The draft gave estate rows 44% of the attached class: they go to 10, a new `civ-private-band-house` takes 30 and the cour commune row goes from 34 to 46.
+- Change 2, thatch and earth: traditional huts are 16.4% of households, plant-fibre roofs 16.7% and earth walls 37 to 41%. The draft had 4% thatch among houses: the round hut goes from 4 to 12, a new `civ-thatched-earth-house` takes 16, the earth house under sheet 14 to 17; villas (7.6% of households) go from 26 to 15 and `civ-bare-block-house` is folded into the block house.
+- Change 3, roofs of flats: concrete roofs are 1.6% of dwellings nationally and 5.1% round Abidjan, fewer than the flats (5.0%), so four of the six blocks now have a low sheet roof where the draft had a flat slab on all. Villa roofs lose most of their tile (0.4% of roofs). Towers: typical Plateau tower 24 storeys, offices weighted up.
+- Strongest sources: the AFD study's tables from the ENV 2008 and 2015 surveys (civ-1); the Stanford AUDRI listing of 2019 round Abidjan (civ-2: 92.8% sheet roofs, 55.6% of people in shared yards); the list of Abidjan's towers (civ-14).
+- Confidence stays low: the house weights rest on the surveys, but the weights of the blocks of flats do not, and no material is tabulated by type of dwelling.
+- Still judgement: every colour, size, window and door (no photograph could be viewed); roof forms; round against rectangular huts; all shops, mid-rise and sheds (no source found); tower facades; farm buildings (unchanged).
+- Regions needing their own pack: Abidjan (towers, estates, cours communes, almost no thatch or earth); the forest south and west (earth-and-pole houses, plantation camps); the savanna north (round thatched huts, granaries, some flat earth roofs).
+- Materials missing: earth on a pole lattice and stabilised earth block (adobe stands in), palm-leaf thatch (thatch), plastic roofing sheet (3.9% of roofs), aluminium-zinc profiled sheet 'tole bac' (corrugated_metal or pressed_metal_tile), pierced concrete screen block (claustra).
+- Cannot be expressed: round plans and conical roofs; open-sided shelters and maquis; plot walls and gates; shared yards; galleries and claustra screens; a low sheet roof hidden behind a parapet.
+- Dark variants: none; walls stain red-brown with laterite dust, which a palette cannot show.

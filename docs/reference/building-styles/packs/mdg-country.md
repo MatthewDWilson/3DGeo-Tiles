@@ -1,9 +1,10 @@
-# mdg-country: Madagascar (first draft, writer's knowledge, no sources)
-- Looks: 47 (33 own, 14 shared). Houses: highland brick with pillared veranda .2, plastered block .18, coastal palm-stem .18, highland red earth .16, plank .1, villa .1 (L), plastered highland with wing .08 (L).
-- Other own looks: 5 attached (hillside town house, room row, estate row, pair, plank row), 5 flats, 4 shops, commercial block, brick warehouse, plank workshop, 6 farm.
-- Most characteristic: the tall, narrow, steep-roofed highland house of red brick or earth with a veranda on brick pillars and shutters; and, quite unlike it, the light coastal house of palm stem and leaf on posts.
-- Regions that need their own pack: the central highlands (Imerina, Betsileo, with Antananarivo); the east coast; the west and north-west; the dry south. The country-wide weights blend two unlike building traditions.
-- Least sure of: the national split between highland and coastal types; the plank houses of the south and west; roof shares of tile, thatch and sheet; towers (a handful in the capital, three shared looks).
-- Dark: weathered plank and palm-stem walls are the only dark walls (shares in those palettes); no dark-painted house type.
-- Materials missing: flattened palm stem, bamboo and reed walls (timber_board_vertical stands in); rammed red earth (adobe); palm-leaf thatch (thatch); small flat highland tile (clay_pantile).
-- Cannot be expressed: houses raised on posts; brick veranda pillars and attic storeys; the west-facing orientation rule; bare brick with plastered front.
+# mdg-country: Madagascar (second draft, revised from the survey; version 0.2.0)
+- Looks: 47 (30 own, 17 shared). Houses: earth .32, falafa (palm stem) .21, trano gasy .14, plank .10, highland brick L .10, plastered block .07, villa L .06.
+- Survey changes, houses: the earth house doubles to .32 (earth and unfired brick 39% of walls), drops to one storey and takes grass on three roofs in four; the block house falls from .18 to .07 (block 2.6%). Thatch across the houses rises from about .26 to .49 (grass, stems and leaves roof 56% of dwellings).
+- Survey changes, tiles: clay tile falls from about .20 to .05 of house roofs (tile 3.1% of dwellings); farmhouses take more thatch (plant roofs on 64% of farm households).
+- Strongest sources: RGPH-3 housing report 2021 (mdg-1), RGPH-3 agricultural households (mdg-2), the Edinburgh RC3 work on coastal timber houses (mdg-9 to mdg-11).
+- Still judgement: storeys; colours, windows, roof forms and pitches; every row, flat, shop, office, industrial and farm weight. No photograph could be viewed.
+- Confidence: low. House weights rest on weighted statistics; the census class of apartment, collective house or building is not a count of blocks of flats.
+- Regions that need their own pack: the central highlands and Antananarivo; the east coast (falafa, ravinala, cyclones); the dry south and south-west (Antandroy plank houses, grass roofs); the north (Diana, Sava).
+- Materials missing: palm-stem (falafa) and bamboo walls, drawn as timber_board_vertical; ravinala leaf thatch, drawn as thatch; laterite earth, drawn as render_rough.
+- Cannot be expressed: houses raised on posts; brick veranda pillars carrying an upper balcony; roof-ridge horns; tombs, which are large and common in the highlands.

@@ -6,207 +6,207 @@
  "looks": {
   "mwi-1970s-flats": {
    "description": "A concrete-frame block of the first decades after independence in central Blantyre and Lilongwe's Capital City.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few exist.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-asian-quarter-shop": {
    "description": "A deep shop of the old commercial streets of Limbe, Blantyre, Lilongwe Old Town and Zomba: a rendered front with a shaped parapet, a canopy over the pavement.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-brick-concrete-office": {
    "description": "An office block of Blantyre's centre or Lilongwe's City Centre and Capital Hill: facing brick panels between concrete floors, bands of steel windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-brick-kitchen": {
    "description": "The small second building of a homestead: kitchen, store or boys' house.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural dwellings are the most traditional (44.3% of housing units traditional in the Central Region; mwi-1); farm sheds, barns and granaries are not described by any source, so the farm weights are unchanged. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-brick-thatch-house": {
    "description": "The village house: burnt or sun-dried brick, sometimes mud-plastered, under a hipped grass roof, with a low veranda (khonde) at the front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Kept below its rural share because the brief weights towns.",
+   "evidence": "Survey: house weights follow the 2018 census (housing units 41.1% permanent, 23.0% semi-permanent, 35.9% traditional; mwi-1) and the unweighted IHS5 sample (iron sheets 55.3%, grass 44.4%; burnt brick 63.5%, unfired brick, earth and mud 31.9%; mwi-2 to mwi-4). Raised from 0.18 to 0.20: grass roofs are 44% of the sample, and semi-permanent housing (23% of units) mixes brick and thatch. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-brick-warehouse": {
    "description": "A produce depot, maize store or factory of facing brick with high vents and steel trusses, at trading centres and in the industrial areas (Kanengo, Makata, Limbe).",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-burnt-brick-house": {
    "description": "The ordinary Malawian house of town and village alike: red bricks fired in a field kiln, laid in mud or cement mortar and left bare, small steel or timber windows, a gabled roof of iron sheets.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the 2018 census (housing units 41.1% permanent, 23.0% semi-permanent, 35.9% traditional; mwi-1) and the unweighted IHS5 sample (iron sheets 55.3%, grass 44.4%; burnt brick 63.5%, unfired brick, earth and mud 31.9%; mwi-2 to mwi-4). Cut from 0.34 to 0.26 to make room for the mud-brick house; with the thatched brick house, the plastered and the staff houses it carries the 64% of burnt-brick walls. The bare-against-plastered split is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-corporation-flats": {
    "description": "A walk-up block of face or plastered brick with open stairs, built by the housing corporation and for civil servants in Blantyre, Lilongwe and Zomba.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-corporation-semi": {
    "description": "A pair of small houses in a planned estate of the housing corporation or a city council.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-estate-store": {
    "description": "A grading shed or produce store on an estate or at a rural market depot.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural dwellings are the most traditional (44.3% of housing units traditional in the Central Region; mwi-1); farm sheds, barns and granaries are not described by any source, so the farm weights are unchanged. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-estate-worker-line": {
    "description": "One dwelling of a long line of estate workers' rooms in Thyolo, Mulanje or the central tobacco estates, brick or whitewashed.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-flue-barn": {
    "description": "A tall narrow brick barn for flue-cured tobacco, in rows on the larger estates.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Many are disused; weight is a guess.",
+   "evidence": "Survey: rural dwellings are the most traditional (44.3% of housing units traditional in the Central Region; mwi-1); farm sheds, barns and granaries are not described by any source, so the farm weights are unchanged. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-glazed-midrise": {
    "description": "A bank or office building since about 2008.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-granary": {
    "description": "A round maize store of woven bamboo on a platform, with a grass cap.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural dwellings are the most traditional (44.3% of housing units traditional in the Central Region; mwi-1); farm sheds, barns and granaries are not described by any source, so the farm weights are unchanged. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-grocery-kiosk": {
    "description": "A stall of planks or iron sheets selling groceries or phone credit.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-hostel-block": {
    "description": "A long two-storey brick block of rooms at a secondary school, college, hospital or mission; the commonest multi-storey housing in the country.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-institutional-house": {
    "description": "A standard house for civil servants, teachers, police or estate staff: face or plastered brick, steel windows, iron or fibre-cement roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the 2018 census (housing units 41.1% permanent, 23.0% semi-permanent, 35.9% traditional; mwi-1) and the unweighted IHS5 sample (iron sheets 55.3%, grass 44.4%; burnt brick 63.5%, unfired brick, earth and mud 31.9%; mwi-2 to mwi-4). Cut from 0.08 to 0.05: 2% of housing units are institutional (mwi-1). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-livestock-khola": {
    "description": "A raised pen of poles under thatch for goats, pigs or poultry.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural dwellings are the most traditional (44.3% of housing units traditional in the Central Region; mwi-1); farm sheds, barns and granaries are not described by any source, so the farm weights are unchanged. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-maize-mill": {
    "description": "A small brick building housing a diesel or electric mill, in every village and township.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-mud-brick-house": {
-   "description": "The poorer village house of unfired brick, rammed earth or mud on poles, smeared with earth plaster, under grass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "description": "The poorer house, mostly in the villages: unfired brick, rammed earth or mud on poles, smeared with earth plaster, under grass or, more and more, iron sheets.",
+   "evidence": "Survey: house weights follow the 2018 census (housing units 41.1% permanent, 23.0% semi-permanent, 35.9% traditional; mwi-1) and the unweighted IHS5 sample (iron sheets 55.3%, grass 44.4%; burnt brick 63.5%, unfired brick, earth and mud 31.9%; mwi-2 to mwi-4). Raised from 0.10 to 0.28: unfired brick, compacted earth and mud are 32% of sampled walls. Three in ten of its roofs are now iron sheets, as houses are upgraded from thatch to iron (mwi-6). Its 6 m by 4 m size matches the informal house of the housing profile (mwi-6). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-new-apartments": {
    "description": "A recent private block of flats in Lilongwe or Blantyre: plastered frame, aluminium windows, balconies, a coloured sheet roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-new-ibr-house": {
    "description": "The house built by the salaried in the new areas of every town: plastered brick, large aluminium or steel windows, a many-hipped roof of blue, red, green or charcoal profiled sheets.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the 2018 census (housing units 41.1% permanent, 23.0% semi-permanent, 35.9% traditional; mwi-1) and the unweighted IHS5 sample (iron sheets 55.3%, grass 44.4%; burnt brick 63.5%, unfired brick, earth and mud 31.9%; mwi-2 to mwi-4). Cut from 0.12 to 0.08; clay tiles are 0.1% of sampled roofs and pressed-metal tiles are not counted. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-new-town-house": {
    "description": "One house of a small gated row in Lilongwe or Blantyre.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Still rare.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-open-workshop": {
    "description": "A roof on posts for carpenters, welders or a garage.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-owner-flats": {
    "description": "A two- or three-storey building with shops below and let rooms or a rest house above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-plastered-house-l": {
    "description": "A town house of the medium-density areas of Lilongwe, Blantyre, Mzuzu and Zomba: cement-plastered brick, painted, steel windows with burglar bars, a hipped iron roof, in a brick-walled plot.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the 2018 census (housing units 41.1% permanent, 23.0% semi-permanent, 35.9% traditional; mwi-1) and the unweighted IHS5 sample (iron sheets 55.3%, grass 44.4%; burnt brick 63.5%, unfired brick, earth and mud 31.9%; mwi-2 to mwi-4). Cut from 0.14 to 0.10; plastering is not counted, the share is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-rental-room-row": {
    "description": "One room of a row: rooms let singly along a plot in the high-density townships (Ndirande, Mbayani, Kawale, Mchesi), bare brick under a single-pitch iron roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: 11.5% of housing units are rented (mwi-1) and renting is commonest among the urban poor (mwi-6); the row form and its weight are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-shop-dwelling-row": {
    "description": "One unit of a row at a trading centre where the family lives behind the shop.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-staff-line": {
    "description": "One house of a short row of institutional quarters, with a shared veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-tobacco-barn": {
    "description": "A long open frame of poles under grass where burley tobacco hangs to air-cure; one or several beside every tobacco grower's field in the centre and north.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural dwellings are the most traditional (44.3% of housing units traditional in the Central Region; mwi-1); farm sheds, barns and granaries are not described by any source, so the farm weights are unchanged. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-tobacco-floor-shed": {
    "description": "A very large sheeted hall: tobacco auction floors and processing plants, tea factories on the Thyolo and Mulanje estates.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-trading-centre-shop": {
    "description": "The shop of every trading centre and township street: a brick building with a plastered front and parapet painted in the red or green of a phone company or a brand, double doors and a veranda on brick pillars where tailors work.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-two-storey-shop-office": {
    "description": "Shops behind a walkway with offices above, in the town centres.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2015 planning act asks for six floors in city business districts, yet single-storey shops still line central roads (mwi-9); the look and weight are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   },
   "mwi-two-storey-villa": {
    "description": "A large two-storey house of the low-density areas (Lilongwe Area 10 and 43, Blantyre's Namiwawa); a few have grey or charcoal walls.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Rare; the dark share in the palette is a guess.",
+   "evidence": "Survey: house weights follow the 2018 census (housing units 41.1% permanent, 23.0% semi-permanent, 35.9% traditional; mwi-1) and the unweighted IHS5 sample (iron sheets 55.3%, grass 44.4%; burnt brick 63.5%, unfired brick, earth and mud 31.9%; mwi-2 to mwi-4). Cut from 0.04 to 0.03; nothing counts storeys. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MWI.md"
   }
  }
 }

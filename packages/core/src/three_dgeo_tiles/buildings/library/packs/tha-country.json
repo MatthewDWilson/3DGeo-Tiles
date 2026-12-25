@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "tha-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "tha-country",
  "name": "Thailand",
- "description": "Thailand as a whole, weighted by where people live (Bangkok and its region, then the provincial towns and the villages of the north-east, north and south): rendered houses of one and two storeys under coloured concrete tile, half-masonry and timber houses on stilts under metal roofs, rows of two-storey townhouses, concrete shophouses of three and four storeys along every main street, five-storey rental apartment blocks, eight-storey condominiums and painted concrete condominium towers, and steel or block sheds.",
+ "description": "Thailand as a whole, weighted by where people live: seven households in ten are in detached houses, three fifths of them rendered masonry houses of one and two storeys under coloured concrete tile or metal sheet, the rest half-masonry houses and timber houses on stilts; rows of two-storey townhouses and single-storey rented rooms, concrete shophouses of three and four storeys along every main street, five-storey rental apartment blocks, eight-storey condominiums and painted concrete condominium towers in Greater Bangkok, and steel or block sheds.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/THA.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It is the writer's general knowledge of Thailand's ordinary buildings, not the building-style survey: the country is not in the survey yet, no sources were consulted and no web request was made. Every type, weight, size, colour, window, door and roof share is judgement, and nothing is measured from a product. Not yet checked by a person."
+  "note": "Revised from the building-style survey of Thailand (desk research, 25 December 2026; 31 sources, 5 of them statistics). Resting on statistics: the weights of masonry, half-masonry and timber houses in detached_house (construction material of dwellings in 2024, tha-1 and tha-2, from which the split of detached houses is derived), the overall share of metal against tile roofs on houses (2019 household survey, tha-4), and the half-masonry farmhouse. Still judgement: single- against two-storey houses, the split of roof tiles into concrete, fibre cement and clay, all attached-house and apartment weights beyond the size of the classes, all non-residential weights, and every colour, window and door. No photograph was viewed. The pack is national; Greater Bangkok differs most. Confidence stays low because the apartment weights are judgement. Not yet checked by a person."
  },
  "looks": {
   "detached_house": [
    {
     "id": "tha-baan-chan-diao",
     "label": "Single-storey rendered house, concrete tile roof",
-    "weight": 0.28,
+    "weight": 0.27,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -146,9 +146,133 @@
     }
    },
    {
+    "id": "tha-baan-khrueng-tuek-khrueng-mai",
+    "label": "Half-masonry, half-timber house",
+    "weight": 0.25,
+    "eras": "1960-now",
+    "note": "The rendered ground floor is given as the base; two wall materials on one building are otherwise not expressible.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3526",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5f7f8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 2.9,
+     "colour": "#e6e2d8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.2
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2a20",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.5
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.55,
+      "fibre_cement": 0.25,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b8b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c2f2a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a44",
+       "weight": 0.17
+      },
+      {
+       "colour": "#2f5d8a",
+       "weight": 0.13
+      },
+      {
+       "colour": "#3d6b4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9cbc8",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   },
+   {
     "id": "tha-baan-song-chan",
     "label": "Two-storey estate house",
-    "weight": 0.22,
+    "weight": 0.17,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -289,133 +413,9 @@
     }
    },
    {
-    "id": "tha-baan-khrueng-tuek-khrueng-mai",
-    "label": "Half-masonry, half-timber house",
-    "weight": 0.16,
-    "eras": "1960-now",
-    "note": "The rendered ground floor is given as the base; two wall materials on one building are otherwise not expressible.",
-    "wall": {
-     "material": "weatherboard_painted",
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3526",
-       "weight": 0.15
-      },
-      {
-       "colour": "#a8a59c",
-       "weight": 0.1
-      },
-      {
-       "colour": "#5f7f8f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "base": {
-     "material": "render_smooth",
-     "height_m": 2.9,
-     "colour": "#e6e2d8"
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.5,
-     "storey_m": 2.9,
-     "width": 0.4,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      1,
-      2
-     ],
-     "shutters": 0.2
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a2a20",
-       "weight": 0.1
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.1
-      }
-     ]
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 2.0,
-     "width_share": 0.5
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.55,
-      "fibre_cement": 0.25,
-      "concrete_tile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5b8b8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8c2f2a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a5a44",
-       "weight": 0.17
-      },
-      {
-       "colour": "#2f5d8a",
-       "weight": 0.13
-      },
-      {
-       "colour": "#3d6b4a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#c9cbc8",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.8
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 8.0,
-     "depth_m": 10.0,
-     "roof_form": "gable",
-     "pitch_deg": 30
-    }
-   },
-   {
     "id": "tha-baan-mai-yok-phuen",
     "label": "Timber house on stilts",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1900-now",
     "note": "Open stilts cannot be expressed; the base stands for the under-floor.",
     "wall": {
@@ -548,7 +548,7 @@
    {
     "id": "tha-baan-modern",
     "label": "Modern house, white and grey",
-    "weight": 0.09,
+    "weight": 0.08,
     "eras": "2008-now",
     "wall": {
      "material": "render_smooth",
@@ -844,7 +844,7 @@
    {
     "id": "tha-townhouse-song-chan",
     "label": "Two-storey townhouse",
-    "weight": 0.4,
+    "weight": 0.37,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -981,7 +981,7 @@
    {
     "id": "tha-hong-thaeo-chan-diao",
     "label": "Single-storey row of rented rooms",
-    "weight": 0.15,
+    "weight": 0.18,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1439,7 +1439,7 @@
     "id": "tha-hong-thaeo-mai",
     "label": "Timber row house",
     "weight": 0.08,
-    "eras": "1900-1970",
+    "eras": "1900-1965",
     "wall": {
      "material": "timber_board_vertical",
      "palette": [
@@ -2083,7 +2083,7 @@
     "typical": {
      "storeys": 4,
      "width_m": 4.0,
-     "depth_m": 14.0,
+     "depth_m": 12.0,
      "roof_form": "flat"
     }
    },
@@ -2323,7 +2323,7 @@
     "id": "tha-ruean-thaeo-mai",
     "label": "Timber shophouse",
     "weight": 0.05,
-    "eras": "1890-1960",
+    "eras": "1890-1965",
     "wall": {
      "material": "timber_board_vertical",
      "palette": [
@@ -3086,9 +3086,254 @@
   ],
   "farm_building": [
    {
+    "id": "tha-baan-chonnabot-pun",
+    "label": "Single-storey village house of block",
+    "weight": 0.26,
+    "eras": "1985-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cfe0c0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8c4a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e6c3bd",
+       "weight": 0.1
+      },
+      {
+       "colour": "#efe4c4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.45,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2a20",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.6
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.55,
+      "concrete_tile": 0.3,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f5d8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c2f2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d6b4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5b8b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    }
+   },
+   {
+    "id": "tha-baan-suan-khrueng-tuek",
+    "label": "Farmhouse, masonry below and timber above",
+    "weight": 0.22,
+    "eras": "1960-now",
+    "note": "The rendered ground floor is given as the base; two wall materials on one building are otherwise not expressible.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3526",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5f7f8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 2.9,
+     "colour": "#e6e2d8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.2
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2a20",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.5
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.2,
+      "concrete_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b8b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c2f2a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a44",
+       "weight": 0.17
+      },
+      {
+       "colour": "#2f5d8a",
+       "weight": 0.13
+      },
+      {
+       "colour": "#3d6b4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9cbc8",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   },
+   {
     "id": "tha-baan-suan-mai",
     "label": "Farmhouse of timber on stilts",
-    "weight": 0.3,
+    "weight": 0.14,
     "eras": "1900-now",
     "note": "Open stilts cannot be expressed; the base stands for the under-floor.",
     "wall": {
@@ -3214,130 +3459,9 @@
     }
    },
    {
-    "id": "tha-baan-chonnabot-pun",
-    "label": "Single-storey village house of block",
-    "weight": 0.25,
-    "eras": "1985-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.25
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#cfe0c0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#c9dbe6",
-       "weight": 0.15
-      },
-      {
-       "colour": "#e8c4a0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#e6c3bd",
-       "weight": 0.1
-      },
-      {
-       "colour": "#efe4c4",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 2.9,
-     "width": 0.45,
-     "height": 0.42,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a2a20",
-       "weight": 0.1
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.1
-      }
-     ]
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 2.0,
-     "width_share": 0.6
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.55,
-      "concrete_tile": 0.3,
-      "fibre_cement": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#2f5d8a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8c2f2a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3d6b4a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#b5b8b8",
-       "weight": 0.2
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.8
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 9.0,
-     "depth_m": 10.0,
-     "roof_form": "gable",
-     "pitch_deg": 25
-    }
-   },
-   {
     "id": "tha-rong-liang-sat",
     "label": "Long poultry or pig house",
-    "weight": 0.15,
+    "weight": 0.14,
     "eras": "1985-now",
     "wall": {
      "material": "metal_ribbed",
@@ -3401,7 +3525,7 @@
    {
     "id": "tha-yung-khao",
     "label": "Rice barn on posts",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1900-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -3490,7 +3614,7 @@
    {
     "id": "tha-phoeng",
     "label": "Open farm shelter",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1950-now",
     "note": "Open sides are not expressible; drawn as a sheet-clad shed.",
     "wall": {
@@ -3565,7 +3689,7 @@
    },
    {
     "use": "intl-steel-farm-shed",
-    "weight": 0.1
+    "weight": 0.08
    }
   ]
  },

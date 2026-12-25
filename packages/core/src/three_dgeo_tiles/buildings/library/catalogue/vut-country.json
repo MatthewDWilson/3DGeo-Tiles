@@ -6,147 +6,147 @@
  "looks": {
   "vut-bamboo-thatch-house": {
    "description": "The ordinary rural house: a pole frame on the ground or a low coral-stone base, walls of woven split bamboo, small shuttered openings and a steep natangura thatch roof with deep eaves. Most of the country's people are rural and many still live in such houses, increasingly with iron roofs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2020 census counts of 61,345 households by wall material (concrete 34.4%, traditional 32.1%, metal 20.6%, wood 7.2%, makeshift 4.2%; vut-1) and roof material (metal 54.6%, traditional 40.0%; vut-2) set the weight of this look among houses. Traditional walls are 32% of homes and thatch roofs 40%, so the draft's 0.28 became 0.33 and its thatch share rose from 0.7 to 0.9. Construction: bamboo frame, woven walls, natangura or wild-cane thatch (vut-11).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-block-duplex-pair": {
    "description": "Two block dwellings under one iron roof, drawn as the pair; rental and employer housing in Port Vila.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. 16.1% of households live in a house attached to one or more others (vut-3), but nothing describes them.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-block-house": {
    "description": "The permanent house of town and village: one storey of block, rendered and painted or left bare, with louvres and a low iron roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2020 census counts of 61,345 households by wall material (concrete 34.4%, traditional 32.1%, metal 20.6%, wood 7.2%, makeshift 4.2%; vut-1) and roof material (metal 54.6%, traditional 40.0%; vut-2) set the weight of this look among houses. The concrete looks together fell from 0.44 to 0.38, near the census 34%.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-block-house-with-veranda": {
    "description": "A larger rendered block house with a projecting wing and a covered veranda; suburban Port Vila.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2020 census counts of 61,345 households by wall material (concrete 34.4%, traditional 32.1%, metal 20.6%, wood 7.2%, makeshift 4.2%; vut-1) and roof material (metal 54.6%, traditional 40.0%; vut-2) set the weight of this look among houses. Its share of the concrete houses is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-block-walkup-flats": {
    "description": "The ordinary block of flats in Vanuatu's capital: 3 storeys of rendered concrete block with an open stair and access balconies under a low iron roof. There are few of them.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: 1.4% of households live in buildings with two or more apartments (vut-3); their form is not described, so the look and its weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-colonial-veranda-store": {
    "description": "A trading house of the condominium years in Port Vila or Luganville: painted weatherboard or sheet, two storeys, a street veranda and upper veranda, hipped iron roof. Few survive.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Luganville's main street is lined with general stores (vut-10).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-copra-drier-shed": {
    "description": "A long iron-roofed shed for drying copra or cocoa and storing sacks.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: half of rural houses are thatched (vut-8); in the islands hit by Cyclone Pam rural roofs were 58% iron and 37% natangura, walls 34% iron and 31% concrete (vut-7); farm sheds and copra driers are not described anywhere.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-farm-block-house": {
    "description": "A plain block house at a farm, plantation or cattle station, often unpainted.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: half of rural houses are thatched (vut-8); in the islands hit by Cyclone Pam rural roofs were 58% iron and 37% natangura, walls 34% iron and 31% concrete (vut-7); farm sheds and copra driers are not described anywhere.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-garden-thatch-house": {
    "description": "A small bamboo and thatch building: the separate kitchen house of a village household, or a shelter at the gardens.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: half of rural houses are thatched (vut-8) and Ambrym's roofs were 79% natangura before Pam (vut-7); the look rose from 0.34 to 0.38.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-guesthouse-block": {
    "description": "A two-storey guesthouse, motel or staff accommodation block with rooms off a front gallery; it stands in for flats, of which the country has few.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: 1.4% of households live in buildings with two or more apartments (vut-3); their form is not described, so the look and its weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-iron-house": {
    "description": "A timber-framed house walled and roofed in corrugated iron, new or second-hand: the house of the Port Vila and Luganville settlements and of many villages after cyclones.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2020 census counts of 61,345 households by wall material (concrete 34.4%, traditional 32.1%, metal 20.6%, wood 7.2%, makeshift 4.2%; vut-1) and roof material (metal 54.6%, traditional 40.0%; vut-2) set the weight of this look among houses. Metal walls are 21% of homes; the draft's 0.18 became 0.21.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-old-iron-shed": {
    "description": "A timber or light steel framed store, copra shed or wharf shed clad and roofed in corrugated iron, weathered and often rusted.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Wartime Quonset huts were built at Luganville in thousands (vut-10); how many stand is not known.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-plantation-house": {
    "description": "The manager's or owner's house of a coconut or cattle plantation on Efate or Santo: timber or sheet walls, a wide hipped iron roof and verandas.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Plantation houses were not found in any source; the look fell from 0.14 to 0.12.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-rendered-concrete-office": {
    "description": "The ordinary larger building of Vanuatu's capital: a rendered concrete frame of 4 storeys with regular windows under sun hoods and shops or a banking hall at street level.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The tallest building in the country is a hotel in Port Vila (vut-9).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-rental-rooms-row": {
    "description": "One house of a row. A long low row of single rooms or small units in block or iron under one roof, let to workers in the Port Vila and Luganville settlements.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. 16.1% of households live in a house attached to one or more others (vut-3), but nothing describes them.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-sheet-clad-house": {
    "description": "A timber-framed house clad in fibre-cement or plywood sheet on a slab or low piles; housing scheme, mission and government housing.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2020 census counts of 61,345 households by wall material (concrete 34.4%, traditional 32.1%, metal 20.6%, wood 7.2%, makeshift 4.2%; vut-1) and roof material (metal 54.6%, traditional 40.0%; vut-2) set the weight of this look among houses. Wood walls are 7% of homes; the draft's 0.10 became 0.08.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-shop-with-dwelling-row": {
    "description": "One house of a row. A narrow two-storey concrete shop of central Port Vila or Luganville's main street with the trader's rooms above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. 16.1% of households live in a house attached to one or more others (vut-3), but nothing describes them.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-staff-quarters-row": {
    "description": "One house of a row. Fibre-cement quarters at schools, missions, plantations and hospitals.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. 16.1% of households live in a house attached to one or more others (vut-3), but nothing describes them.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-town-shop-with-awning": {
    "description": "The main-street building of Vanuatu's towns: two storeys of rendered concrete, shops below behind a post-supported or cantilevered footpath awning, offices, stores or flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Luganville's main street is lined with general stores (vut-10).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-two-storey-flats": {
    "description": "A two-storey block of small rental flats, an outside stair to an upper gallery, iron gable roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: 1.4% of households live in buildings with two or more apartments (vut-3); their form is not described, so the look and its weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-two-storey-house": {
    "description": "A two-storey rendered block house on a sloping Port Vila plot, with an upper veranda facing the view.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2020 census counts of 61,345 households by wall material (concrete 34.4%, traditional 32.1%, metal 20.6%, wood 7.2%, makeshift 4.2%; vut-1) and roof material (metal 54.6%, traditional 40.0%; vut-2) set the weight of this look among houses. No source counts storeys; its share is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-two-storey-townhouse-row": {
    "description": "One house of a row. A short row of two-storey rendered units for rent in Port Vila. Rare; the writer is not sure it deserves a look of its own.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. 16.1% of households live in a house attached to one or more others (vut-3), but nothing describes them.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-villa-dark-roof": {
    "description": "A recent expatriate or well-off family's house: white or grey render, wide sliding doors, deep eaves, dark colour-coated roof. The only dark variant: dark houses are rare in Vanuatu.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2020 census counts of 61,345 households by wall material (concrete 34.4%, traditional 32.1%, metal 20.6%, wood 7.2%, makeshift 4.2%; vut-1) and roof material (metal 54.6%, traditional 40.0%; vut-2) set the weight of this look among houses. The U-plan and dark roof are judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   },
   "vut-village-store": {
    "description": "The village or roadside store: a small block or iron building with a counter hatch and a low iron roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Luganville's main street is lined with general stores (vut-10).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/VUT.md"
   }
  }
 }

@@ -4,209 +4,215 @@
  ],
  "licence": "CC-BY-4.0",
  "looks": {
+  "tza-bare-block-house": {
+   "description": "A lived-in house of bare sand-cement block, not yet plastered or painted, under plain iron sheets: the ordinary state of a self-built house for years.",
+   "evidence": "Survey: the 2022 census gives the walls of 14.2 million households' dwellings as baked brick 34.5%, cement block 28.1%, sun-dried brick 18.5% and poles and mud 15.7%, and their roofs as iron sheets 84.8%, grass or leaves 11.6% and mud and leaves 2.4% (tza-1); the 2022 building census agrees (burnt brick 36.3% of buildings, block 22.3%, sun-dried brick 21.4%, poles or mud 16.4%; 94.4% single storey; tza-2). The weight of this look's wall material among houses rests on those figures. New. 14.4% of buildings were under construction and 71.7% completed in 2022 (tza-2), most houses are self-built by stages, and unpainted block under plain sheets is described as the ordinary house against the painted one (tza-8). Its 0.07, a quarter of the block houses, is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TZA.md"
+  },
   "tza-bazaar-row-house": {
    "description": "One house of a row in the old commercial streets of Dar es Salaam, Tanga, Mwanza and Tabora, built by Indian traders: shop below, rooms and a balcony above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: terrace or row buildings are 3.6% of buildings and semi-detached 2.0% (5.9% and 3.1% in towns), and only 1.3% of urban buildings are multi storey (tza-2). The split between semi-detached and rows and the cut in two- and three-storey rows rest on those figures; walls follow urban households (cement block 56.5%, baked brick 27.9%; tza-1), which is the compiler's reading for this class.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-block-house": {
    "description": "The standard house of Tanzanian towns and their wide unplanned suburbs: sand-cement block, plastered and painted when money allows, louvre or sliding windows with steel grilles, a hipped or gabled corrugated roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Many stand unplastered for years; a grey share is in the palette.",
+   "evidence": "Survey: the 2022 census gives the walls of 14.2 million households' dwellings as baked brick 34.5%, cement block 28.1%, sun-dried brick 18.5% and poles and mud 15.7%, and their roofs as iron sheets 84.8%, grass or leaves 11.6% and mud and leaves 2.4% (tza-1); the 2022 building census agrees (burnt brick 36.3% of buildings, block 22.3%, sun-dried brick 21.4%, poles or mud 16.4%; 94.4% single storey; tza-2). The weight of this look's wall material among houses rests on those figures. Cut from 0.30 to 0.11; the four block looks together are 0.30. The block house under iron sheets is described in tza-6.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
+  },
+  "tza-brick-room-row": {
+   "description": "A single-storey row of rented rooms or small houses in burnt brick under a low iron-sheet roof, in the inland towns.",
+   "evidence": "Survey: terrace or row buildings are 3.6% of buildings and semi-detached 2.0% (5.9% and 3.1% in towns), and only 1.3% of urban buildings are multi storey (tza-2). The split between semi-detached and rows and the cut in two- and three-storey rows rest on those figures; walls follow urban households (cement block 56.5%, baked brick 27.9%; tza-1), which is the compiler's reading for this class. New, because baked brick is 27.9% of urban walls and the draft had no brick row.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-brick-store": {
    "description": "A farm or village store of burnt brick.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households' walls are baked brick 38.8%, sun-dried brick 24.5%, poles and mud 23.2% and cement block 9.5%; roofs iron sheets 77.3%, grass or leaves 18.0%, mud and leaves 3.8% (tza-1). Nothing counts outbuildings; the weight is the writer's judgement guided by the rural house figures. Raised from 0.20 to 0.30.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-burnt-brick-house": {
    "description": "A house of locally fired brick in mud or cement mortar, common inland, in the southern highlands and around the lakes.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 census gives the walls of 14.2 million households' dwellings as baked brick 34.5%, cement block 28.1%, sun-dried brick 18.5% and poles and mud 15.7%, and their roofs as iron sheets 84.8%, grass or leaves 11.6% and mud and leaves 2.4% (tza-1); the 2022 building census agrees (burnt brick 36.3% of buildings, block 22.3%, sun-dried brick 21.4%, poles or mud 16.4%; 94.4% single storey; tza-2). The weight of this look's wall material among houses rests on those figures. Raised from 0.18 to 0.35; burnt brick is about 80% of walls in Ruvuma and Rukwa. Whether the brick is plastered is not known.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-deco-flats": {
    "description": "A three- or four-storey block of the 1930s to 1950s in central Dar es Salaam and the older towns: rounded corners, deep balconies, shops below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 building census counts 68,724 multi-storey buildings of every use, 15,376 of them with two or more storeys by its count (55.8% two, 21.6% three, 9.7% four, 4.9% five, 8.0% six or more), nearly half in Dar es Salaam (tza-2, tza-3). The weights were moved so that the looks' heights follow that spread, reading the count as floors above the ground floor; the census does not separate flats from other multi-storey buildings, and the split between looks of one height is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-duka-row": {
    "description": "A line of small shops (maduka) of block under one tin roof, with steel double doors and a covered step along the front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: 3.4% of buildings combine shop and dwelling and 2.3% are commercial only; 92.4% of urban buildings are single storey (tza-2). The weights were moved towards single-storey shops on that ground; nothing describes shop buildings, so the looks are judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-estate-terrace": {
    "description": "One house of a row in a gated development.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: terrace or row buildings are 3.6% of buildings and semi-detached 2.0% (5.9% and 3.1% in towns), and only 1.3% of urban buildings are multi storey (tza-2). The split between semi-detached and rows and the cut in two- and three-storey rows rest on those figures; walls follow urban households (cement block 56.5%, baked brick 27.9%; tza-1), which is the compiler's reading for this class.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-frame-midrise": {
    "description": "Shops, stores, offices and a hotel or flats in one painted block.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type; the look and its weight are still the writer's judgement. Offices are about 0.4% of buildings (tza-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-glazed-lowrise": {
    "description": "A bank, showroom or small mall faced in tinted glass and composite panel.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: 3.4% of buildings combine shop and dwelling and 2.3% are commercial only; 92.4% of urban buildings are single storey (tza-2). The weights were moved towards single-storey shops on that ground; nothing describes shop buildings, so the looks are judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-glazed-midrise": {
    "description": "A concrete frame faced in blue or green glass and composite panel.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type; the look and its weight are still the writer's judgement. Offices are about 0.4% of buildings (tza-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-godown": {
    "description": "A store for crops, cement or goods: block walls with high vents, steel trusses, sliding doors.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type; the look and its weight are still the writer's judgement. Godowns, warehouses and industries are about 0.5% of buildings (tza-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-hostel-block": {
    "description": "A student hostel or staff block.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 building census counts 68,724 multi-storey buildings of every use, 15,376 of them with two or more storeys by its count (55.8% two, 21.6% three, 9.7% four, 4.9% five, 8.0% six or more), nearly half in Dar es Salaam (tza-2, tza-3). The weights were moved so that the looks' heights follow that spread, reading the count as floors above the ground floor; the census does not separate flats from other multi-storey buildings, and the split between looks of one height is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-kariakoo-block": {
    "description": "The six- to ten-storey block that has replaced Swahili houses plot by plot in Kariakoo and other town centres: shops and stores below, flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 building census counts 68,724 multi-storey buildings of every use, 15,376 of them with two or more storeys by its count (55.8% two, 21.6% three, 9.7% four, 4.9% five, 8.0% six or more), nearly half in Dar es Salaam (tza-2, tza-3). The weights were moved so that the looks' heights follow that spread, reading the count as floors above the ground floor; the census does not separate flats from other multi-storey buildings, and the split between looks of one height is judgement. Cut from 0.28 to 0.17 and from eight to six floors. Kariakoo's change from houses to commercial buildings is in tza-9.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-kiosk": {
    "description": "A roadside stall, mobile-money booth or container shop.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: 3.4% of buildings combine shop and dwelling and 2.3% are commercial only; 92.4% of urban buildings are single storey (tza-2). The weights were moved towards single-storey shops on that ground; nothing describes shop buildings, so the looks are judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-market-hall": {
    "description": "A municipal market: low block walls and steel or concrete posts under a broad roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "evidence": "Survey: 3.4% of buildings combine shop and dwelling and 2.3% are commercial only; 92.4% of urban buildings are single storey (tza-2). The weights were moved towards single-storey shops on that ground; nothing describes shop buildings, so the looks are judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-modern-house-l": {
    "description": "The new suburban house: plastered block, large aluminium windows, a steep many-hipped roof of red, blue or green profiled sheet, in a walled plot.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 census gives the walls of 14.2 million households' dwellings as baked brick 34.5%, cement block 28.1%, sun-dried brick 18.5% and poles and mud 15.7%, and their roofs as iron sheets 84.8%, grass or leaves 11.6% and mud and leaves 2.4% (tza-1); the 2022 building census agrees (burnt brick 36.3% of buildings, block 22.3%, sun-dried brick 21.4%, poles or mud 16.4%; 94.4% single storey; tza-2). The weight of this look's wall material among houses rests on those figures. Cut from 0.16 to 0.07. Coloured sheets, paint and glass windows mark the better house (tza-8); roofing tiles are 0.4% of roofs (tza-1).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-mud-brick-house": {
    "description": "A village house of unfired earth bricks, with or without a mud plaster.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 census gives the walls of 14.2 million households' dwellings as baked brick 34.5%, cement block 28.1%, sun-dried brick 18.5% and poles and mud 15.7%, and their roofs as iron sheets 84.8%, grass or leaves 11.6% and mud and leaves 2.4% (tza-1); the 2022 building census agrees (burnt brick 36.3% of buildings, block 22.3%, sun-dried brick 21.4%, poles or mud 16.4%; 94.4% single storey; tza-2). The weight of this look's wall material among houses rests on those figures. Raised from 0.08 to 0.19 for sun-dried brick; its thatch share was set so that thatch over all houses comes to about 13%.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-mud-pole-house": {
    "description": "The village house of poles and mud, rectangular, under grass thatch or, more and more, tin.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 census gives the walls of 14.2 million households' dwellings as baked brick 34.5%, cement block 28.1%, sun-dried brick 18.5% and poles and mud 15.7%, and their roofs as iron sheets 84.8%, grass or leaves 11.6% and mud and leaves 2.4% (tza-1); the 2022 building census agrees (burnt brick 36.3% of buildings, block 22.3%, sun-dried brick 21.4%, poles or mud 16.4%; 94.4% single storey; tza-2). The weight of this look's wall material among houses rests on those figures. Raised from 0.12 to 0.16; the poorest fifth of households live mostly behind poles and mud (49.8%) under grass (46.6%) (tza-1).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-mud-pole-outbuilding": {
    "description": "The small second building of a homestead.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households' walls are baked brick 38.8%, sun-dried brick 24.5%, poles and mud 23.2% and cement block 9.5%; roofs iron sheets 77.3%, grass or leaves 18.0%, mud and leaves 3.8% (tza-1). Nothing counts outbuildings; the weight is the writer's judgement guided by the rural house figures.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-new-estate-block": {
    "description": "A ten-storey block of a public or private estate built since about 2010.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 building census counts 68,724 multi-storey buildings of every use, 15,376 of them with two or more storeys by its count (55.8% two, 21.6% three, 9.7% four, 4.9% five, 8.0% six or more), nearly half in Dar es Salaam (tza-2, tza-3). The weights were moved so that the looks' heights follow that spread, reading the count as floors above the ground floor; the census does not separate flats from other multi-storey buildings, and the split between looks of one height is judgement. Cut from 0.12 to 0.07: buildings of seven floors or more are about 8% of those of three or more.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-nhc-flats": {
    "description": "A long three- or four-storey block of the housing corporation or of an employer, with access galleries.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 building census counts 68,724 multi-storey buildings of every use, 15,376 of them with two or more storeys by its count (55.8% two, 21.6% three, 9.7% four, 4.9% five, 8.0% six or more), nearly half in Dar es Salaam (tza-2, tza-3). The weights were moved so that the looks' heights follow that spread, reading the count as floors above the ground floor; the census does not separate flats from other multi-storey buildings, and the split between looks of one height is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-nhc-terrace": {
    "description": "One house of a row in a 1960s or 1970s public estate.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: terrace or row buildings are 3.6% of buildings and semi-detached 2.0% (5.9% and 3.1% in towns), and only 1.3% of urban buildings are multi storey (tza-2). The split between semi-detached and rows and the cut in two- and three-storey rows rest on those figures; walls follow urban households (cement block 56.5%, baked brick 27.9%; tza-1), which is the compiler's reading for this class.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-open-workshop": {
    "description": "A welding, carpentry or motor workshop of sheet on poles or steel tube.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type; the look and its weight are still the writer's judgement. Godowns, warehouses and industries are about 0.5% of buildings (tza-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-owner-flats": {
    "description": "A small block of flats in the suburbs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 building census counts 68,724 multi-storey buildings of every use, 15,376 of them with two or more storeys by its count (55.8% two, 21.6% three, 9.7% four, 4.9% five, 8.0% six or more), nearly half in Dar es Salaam (tza-2, tza-3). The weights were moved so that the looks' heights follow that spread, reading the count as floors above the ground floor; the census does not separate flats from other multi-storey buildings, and the split between looks of one height is judgement. Raised from 0.22 to 0.36 and set at three floors.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-pole-stock-shelter": {
    "description": "A rough zero-grazing unit or night shelter of poles.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "evidence": "Survey: rural households' walls are baked brick 38.8%, sun-dried brick 24.5%, poles and mud 23.2% and cement block 9.5%; roofs iron sheets 77.3%, grass or leaves 18.0%, mud and leaves 3.8% (tza-1). Nothing counts outbuildings; the weight is the writer's judgement guided by the rural house figures.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-rental-room-row": {
    "description": "One room of a row: single rooms of block opening onto a shared yard, the usual rented housing of the towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: terrace or row buildings are 3.6% of buildings and semi-detached 2.0% (5.9% and 3.1% in towns), and only 1.3% of urban buildings are multi storey (tza-2). The split between semi-detached and rows and the cut in two- and three-storey rows rest on those figures; walls follow urban households (cement block 56.5%, baked brick 27.9%; tza-1), which is the compiler's reading for this class.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-residential-tower": {
    "description": "A slim tower of flats on a former house plot in Upanga, Kariakoo or the city centre.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type; the look and its weight are still the writer's judgement. A list of 63 tall buildings runs from 8 to 37 floors, about 56 of them in Dar es Salaam (tza-13); 1,234 buildings have six storeys or more by the census's count (tza-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-shop-house-two-storey": {
    "description": "A concrete-frame building on a main street: shuttered shops, a guest house, offices or flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: 3.4% of buildings combine shop and dwelling and 2.3% are commercial only; 92.4% of urban buildings are single storey (tza-2). The weights were moved towards single-storey shops on that ground; nothing describes shop buildings, so the looks are judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-staff-semi": {
    "description": "A pair of houses for railway, police, school or estate staff, drawn as the pair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: terrace or row buildings are 3.6% of buildings and semi-detached 2.0% (5.9% and 3.1% in towns), and only 1.3% of urban buildings are multi storey (tza-2). The split between semi-detached and rows and the cut in two- and three-storey rows rest on those figures; walls follow urban households (cement block 56.5%, baked brick 27.9%; tza-1), which is the compiler's reading for this class.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-stone-town-house": {
    "description": "One house of the close-built old town: thick coral-rag walls, lime plaster, tall shuttered windows, a heavy carved door.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Counted for Zanzibar and the old coastal towns only.",
+   "evidence": "Survey: terrace or row buildings are 3.6% of buildings and semi-detached 2.0% (5.9% and 3.1% in towns), and only 1.3% of urban buildings are multi storey (tza-2). The split between semi-detached and rows and the cut in two- and three-storey rows rest on those figures; walls follow urban households (cement block 56.5%, baked brick 27.9%; tza-1), which is the compiler's reading for this class. Cut from 0.08 to 0.03: Stone Town has 1,709 buildings (tza-14). Coral rag, verandas and the street bench are from tza-11 and tza-14.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-swahili-house": {
    "description": "The coastal and old-town house: a central corridor with rooms either side, a raised stone bench and veranda along the street front, a broad hipped roof, once makuti thatch and now tin.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the 2022 census gives the walls of 14.2 million households' dwellings as baked brick 34.5%, cement block 28.1%, sun-dried brick 18.5% and poles and mud 15.7%, and their roofs as iron sheets 84.8%, grass or leaves 11.6% and mud and leaves 2.4% (tza-1); the 2022 building census agrees (burnt brick 36.3% of buildings, block 22.3%, sun-dried brick 21.4%, poles or mud 16.4%; 94.4% single storey; tza-2). The weight of this look's wall material among houses rests on those figures. Cut from 0.10 to 0.05 with the other block houses. The plan, a corridor from a street veranda with rooms either side, six rooms on average, is from tza-6; today's block walls, iron roof and barred, netted windows from tza-7.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-thatched-granary": {
    "description": "A small raised or mud-walled grain store under a thatch cap.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households' walls are baked brick 38.8%, sun-dried brick 24.5%, poles and mud 23.2% and cement block 9.5%; roofs iron sheets 77.3%, grass or leaves 18.0%, mud and leaves 3.8% (tza-1). Nothing counts outbuildings; the weight is the writer's judgement guided by the rural house figures.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   },
   "tza-tobacco-barn": {
    "description": "A tall, nearly windowless brick barn for flue-curing tobacco, in the western and southern growing districts.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Regional; the weight is a guess.",
+   "evidence": "Survey: no source describes this type; the look and its weight are still the writer's judgement. Tobacco barns were not found in any source; cut from 0.12 to 0.08.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "tza-villa-two-storey": {
-   "description": "A large house of the better Dar es Salaam, Arusha and Dodoma suburbs, with balconies and a tiled or tile-pattern roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TZA.md"
   }
  }
 }

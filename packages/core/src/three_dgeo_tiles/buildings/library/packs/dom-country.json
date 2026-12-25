@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "dom-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "dom-country",
  "name": "Dominican Republic",
- "description": "The Dominican Republic as a whole: houses of rendered concrete block painted in strong or pastel colours behind iron grilles, with a front gallery and a carport, under a flat concrete slab or a zinc roof; brightly painted board houses under zinc in the countryside and old town quarters; four-storey walk-up apartment buildings; many painted concrete residential towers in Santo Domingo.",
+ "description": "The Dominican Republic as a whole: houses of rendered concrete block painted in strong or pastel colours behind iron grilles, with a front gallery and a carport, under a zinc roof or a flat concrete slab; brightly painted board houses under zinc in the countryside and old town quarters; four-storey walk-up apartment buildings; many painted concrete residential towers in Santo Domingo.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/DOM.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (greater Santo Domingo most, then Santiago and the Cibao, then the eastern and southern towns and the countryside). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (docs/reference/building-styles/DOM.md). Resting on statistics: block, board and zinc-walled houses, and houses under zinc against houses under a slab (2022 census, all occupied dwellings by wall and roof material, with apartments taken out by the compiler's estimate; dom-1, dom-2, dom-5); block against board farm dwellings (the census's rural counts, dom-1, dom-2); the lead of the two-level house among attached houses (duplex houses, dom-5). The census figures are taken from newspapers that reproduce the statistics office's tables. Still judgement: every weight among flats, shops, offices, towers and sheds, and every colour, window, roof form and size. No photograph was viewed, nothing is measured from a built site and no person has checked it. Weighted by where people live (greater Santo Domingo most, then Santiago and the Cibao)."
  },
  "no_lidar": {
   "detached_house": {
@@ -19,9 +19,9 @@
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.5,
-    "gable": 0.33,
-    "hip": 0.12,
+    "gable": 0.42,
+    "flat": 0.4,
+    "hip": 0.13,
     "shed": 0.05
    },
    "pitch_deg": [
@@ -114,10 +114,10 @@
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "gable": 0.6,
-    "hip": 0.25,
-    "shed": 0.1,
-    "flat": 0.05
+    "gable": 0.55,
+    "hip": 0.2,
+    "flat": 0.15,
+    "shed": 0.1
    },
    "pitch_deg": [
     12,
@@ -130,7 +130,7 @@
    {
     "id": "dom-casa-plato",
     "label": "Block house with a flat concrete roof and a front gallery",
-    "weight": 0.3,
+    "weight": 0.2,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -267,7 +267,7 @@
    {
     "id": "dom-casa-block-zinc",
     "label": "Block house under a zinc roof",
-    "weight": 0.24,
+    "weight": 0.35,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -417,7 +417,7 @@
    {
     "id": "dom-casa-dos-niveles",
     "label": "Two-storey block house, the upper level added later",
-    "weight": 0.15,
+    "weight": 0.12,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -564,7 +564,7 @@
    {
     "id": "dom-casa-madera-zinc",
     "label": "Brightly painted board house under zinc",
-    "weight": 0.12,
+    "weight": 0.16,
     "eras": "to 1985",
     "wall": {
      "material": "timber_board_vertical",
@@ -650,8 +650,7 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.95,
-      "thatch": 0.05
+      "corrugated_metal": 1.0
      },
      "fallback_palette": [
       {
@@ -697,7 +696,7 @@
    {
     "id": "dom-residencia",
     "label": "Middle-class suburban house",
-    "weight": 0.1,
+    "weight": 0.09,
     "eras": "1965-now",
     "wall": {
      "material": "render_smooth",
@@ -808,7 +807,7 @@
    {
     "id": "dom-casa-contemporanea",
     "label": "Contemporary house or villa, white, grey or dark",
-    "weight": 0.06,
+    "weight": 0.05,
     "eras": "2008-now",
     "wall": {
      "material": "render_smooth",
@@ -898,77 +897,75 @@
     }
    },
    {
-    "id": "dom-casa-victoriana",
-    "label": "Timber house with a gallery and fretwork",
+    "id": "dom-casa-zinc",
+    "label": "Small house walled and roofed in zinc sheet",
     "weight": 0.03,
-    "eras": "1880-1930",
+    "eras": "1960-now",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "metal_ribbed",
      "palette": [
       {
-       "colour": "#f2efe6",
-       "weight": 0.3
+       "colour": "#9a9da0",
+       "weight": 0.4
       },
       {
-       "colour": "#a9c7dc",
-       "weight": 0.16
+       "colour": "#b8bcbd",
+       "weight": 0.2
       },
       {
-       "colour": "#edd9a0",
-       "weight": 0.16
-      },
-      {
-       "colour": "#f2c4b0",
-       "weight": 0.14
-      },
-      {
-       "colour": "#b9d4c0",
+       "colour": "#8a5a44",
        "weight": 0.14
       },
       {
        "colour": "#7fc4c0",
        "weight": 0.1
+      },
+      {
+       "colour": "#5d9fd0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#8fc47a",
+       "weight": 0.08
       }
      ]
     },
     "trim": {
-     "lightness": 0.3
+     "lightness": 0.0
     },
     "windows": {
-     "shape": "portrait",
-     "bay_m": 2.8,
-     "storey_m": 3.2,
-     "width": 0.32,
-     "height": 0.5,
-     "sill_m": 0.8,
+     "shape": "square",
+     "bay_m": 2.6,
+     "storey_m": 2.5,
+     "width": 0.3,
+     "height": 0.36,
+     "sill_m": 1.0,
      "frame_m": 0.05,
      "panes": [
-      2,
-      2
+      1,
+      1
      ],
-     "frame": {
-      "colour": "#f2f0ea"
-     },
-     "shutters": 0.7
+     "shutters": 0.8
     },
     "door": {
      "palette": [
       {
-       "colour": "#f2f0ea",
+       "colour": "#6b4a32",
        "weight": 0.4
       },
       {
-       "colour": "#6b4a32",
-       "weight": 0.3
+       "colour": "#f2f0ea",
+       "weight": 0.2
       },
       {
-       "colour": "#274a6b",
-       "weight": 0.3
+       "colour": "#5d9fd0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8fc47a",
+       "weight": 0.2
       }
-     ],
-     "width_m": 1.2,
-     "height_m": 2.5,
-     "kind": "double"
+     ]
     },
     "roof": {
      "materials": {
@@ -976,35 +973,38 @@
      },
      "fallback_palette": [
       {
-       "colour": "#a33a2e",
-       "weight": 0.35
-      },
-      {
        "colour": "#9a9da0",
-       "weight": 0.35
+       "weight": 0.45
       },
       {
-       "colour": "#2f5a3a",
-       "weight": 0.15
+       "colour": "#b8bcbd",
+       "weight": 0.2
       },
       {
        "colour": "#8a5a44",
        "weight": 0.15
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#3a5a8a",
+       "weight": 0.05
       }
      ],
-     "eaves_m": 0.4
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 2.0,
-     "width_share": 1.0
+     "eaves_m": 0.3
     },
     "typical": {
      "storeys": 1,
-     "width_m": 9.0,
-     "depth_m": 10.0,
-     "roof_form": "hip",
-     "pitch_deg": 30
+     "width_m": 5.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
     }
    }
   ],
@@ -1012,7 +1012,7 @@
    {
     "id": "dom-casa-barrio-dos-niveles",
     "label": "Two- or three-storey barrio house of block (one house of a row)",
-    "weight": 0.3,
+    "weight": 0.36,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -1154,7 +1154,7 @@
    {
     "id": "dom-casa-barrio-un-nivel",
     "label": "Single-storey barrio house (one house of a row)",
-    "weight": 0.22,
+    "weight": 0.21,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -1499,7 +1499,7 @@
    {
     "id": "dom-casa-madera-pueblo",
     "label": "Board house on a town street (one house of a row)",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1900-1970",
     "wall": {
      "material": "timber_board_vertical",
@@ -1629,7 +1629,7 @@
    {
     "id": "dom-casa-colonial",
     "label": "Old masonry street-front house (one house of a row)",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "1550-1930",
     "wall": {
      "material": "render_rough",
@@ -2772,7 +2772,7 @@
      "width_share": 0.4
     },
     "typical": {
-     "storeys": 20,
+     "storeys": 24,
      "width_m": 22.0,
      "depth_m": 26.0,
      "roof_form": "flat"
@@ -2927,7 +2927,7 @@
    {
     "id": "dom-casa-campo-block",
     "label": "Country block house under zinc",
-    "weight": 0.3,
+    "weight": 0.34,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -3031,8 +3031,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.8,
-      "concrete_slab": 0.2
+      "corrugated_metal": 0.75,
+      "concrete_slab": 0.25
      },
      "fallback_palette": [
       {
@@ -3078,7 +3078,7 @@
    {
     "id": "dom-casa-campo-madera",
     "label": "Painted board farmhouse under zinc",
-    "weight": 0.25,
+    "weight": 0.21,
     "eras": "to 1990",
     "wall": {
      "material": "timber_board_vertical",
@@ -3164,8 +3164,7 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.9,
-      "thatch": 0.1
+      "corrugated_metal": 1.0
      },
      "fallback_palette": [
       {
@@ -3204,14 +3203,14 @@
      "storeys": 1,
      "width_m": 6.0,
      "depth_m": 7.0,
-     "roof_form": "hip",
+     "roof_form": "gable",
      "pitch_deg": 28
     }
    },
    {
     "id": "dom-enramada-zinc",
     "label": "Open shed of posts and zinc",
-    "weight": 0.15,
+    "weight": 0.17,
     "wall": {
      "material": "metal_ribbed",
      "palette": [
@@ -3271,7 +3270,7 @@
    {
     "id": "dom-rancho-cana",
     "label": "Thatched barn or shelter (rancho)",
-    "weight": 0.12,
+    "weight": 0.07,
     "wall": {
      "material": "timber_board_vertical",
      "palette": [
@@ -3334,12 +3333,12 @@
    },
    {
     "use": "intl-steel-farm-shed",
-    "weight": 0.1
+    "weight": 0.12
    },
    {
     "id": "dom-granja-avicola",
     "label": "Long poultry or pig house",
-    "weight": 0.08,
+    "weight": 0.09,
     "eras": "1970-now",
     "wall": {
      "material": "concrete_block",

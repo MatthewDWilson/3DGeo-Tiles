@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "ken-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "ken-country",
  "name": "Kenya",
- "description": "Country-wide first draft: mud-walled and iron-sheet houses under iron-sheet (mabati) roofs, dressed-stone and plastered block bungalows and maisonettes, rows of single rooms, five- to eight-storey stone tenement flats in the towns, rows of small shops with verandas, stone godowns, and smallholding houses and sheds.",
+ "description": "Country-wide draft revised from the survey: mud-walled, timber, brick, stone and block houses under iron-sheet (mabati) roofs, a few still thatched; rows of single rooms in stone, mud and iron sheet and the corridor-plan Swahili house; five- to ten-storey stone tenement flats in the towns; rows of small shops with verandas, stone godowns, and smallholding houses and sheds.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/KEN.md",
   "confidence": "low",
-  "note": "This pack rests on the writer's general knowledge of Kenyan buildings, not on the survey, and no sources were consulted. Every weight, size and colour is judgement. First draft, not yet looked at by the owner."
+  "note": "Revised from the country survey (docs/reference/building-styles/KEN.md). Resting on statistics: wall and roof materials of households in the 2019 census, nationally and by county, read from reports of its tables (ken-1, ken-2, ken-3), and unweighted sample counts from the statistics bureau's archive for dwelling type, walls and roofs in 2015-16 and for renters in 2012/13 (ken-5 to ken-11); these set the weights of the house looks by wall, the rows of rooms and the cut in maisonettes and tiled roofs. Resting on literature: Nairobi's shacks and tenements (ken-16 to ken-19), the coast (ken-20), building stone (ken-24, ken-25). Still judgement: the step from households to buildings, roof forms, every colour, window and size, the corridor plan of the Swahili house, and all shop, office, shed and farm-outbuilding looks. Confidence stays low because the census volume itself could not be opened, the survey counts are unweighted, and the apartment weights rest on descriptions of Nairobi, not on statistics. No photograph could be viewed. Nothing is measured from a built site and no person has checked it."
  },
  "looks": {
   "detached_house": [
    {
     "id": "ken-mud-house-mabati",
     "label": "Mud-walled house, iron-sheet roof",
-    "weight": 0.24,
+    "weight": 0.32,
     "wall": {
      "material": "adobe",
      "palette": [
@@ -102,119 +102,6 @@
     }
    },
    {
-    "id": "ken-stone-bungalow",
-    "label": "Dressed-stone bungalow",
-    "weight": 0.2,
-    "wall": {
-     "material": "stone_ashlar",
-     "palette": [
-      {
-       "colour": "#b0a898",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8f8a80",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c0b8a8",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a8a59c",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.2,
-     "storey_m": 2.7,
-     "width": 0.45,
-     "height": 0.42,
-     "sill_m": 1.0,
-     "frame_m": 0.05,
-     "panes": [
-      3,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3f6a4a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.65,
-      "clay_pantile": 0.2,
-      "pressed_metal_tile": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8a3a30",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6a4a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a85a40",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.8,
-     "width_share": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 13.0,
-     "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 22,
-     "plan": "L",
-     "wing_m": [
-      6.0,
-      4.0
-     ]
-    }
-   },
-   {
     "id": "ken-block-bungalow",
     "label": "Plastered block bungalow, coloured sheet roof",
     "weight": 0.15,
@@ -289,8 +176,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.8,
-      "pressed_metal_tile": 0.2
+      "corrugated_metal": 0.9,
+      "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
@@ -326,35 +213,35 @@
      "width_m": 12.0,
      "depth_m": 8.0,
      "roof_form": "hip",
-     "pitch_deg": 22
+     "pitch_deg": 22,
+     "plan": "L",
+     "wing_m": [
+      5.5,
+      3.5
+     ]
     }
    },
    {
-    "id": "ken-maisonette",
-    "label": "Two-storey maisonette",
-    "weight": 0.12,
-    "eras": "1980-now",
+    "id": "ken-stone-bungalow",
+    "label": "Dressed-stone bungalow",
+    "weight": 0.14,
     "wall": {
-     "material": "render_smooth",
+     "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#e8dcc0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.3
-      },
-      {
-       "colour": "#d8c8a8",
-       "weight": 0.15
-      },
-      {
        "colour": "#b0a898",
-       "weight": 0.15
+       "weight": 0.4
       },
       {
-       "colour": "#9a9690",
+       "colour": "#8f8a80",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c0b8a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59c",
        "weight": 0.1
       }
      ]
@@ -365,7 +252,7 @@
     "windows": {
      "shape": "landscape",
      "bay_m": 3.2,
-     "storey_m": 2.8,
+     "storey_m": 2.7,
      "width": 0.45,
      "height": 0.42,
      "sill_m": 1.0,
@@ -379,171 +266,82 @@
      "palette": [
       {
        "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4f3a2c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.15
+       "weight": 0.3
       },
       {
        "colour": "#4a4b4d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f6a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8e8e8a",
        "weight": 0.15
       }
      ]
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.4,
-      "pressed_metal_tile": 0.35,
-      "corrugated_metal": 0.25
+      "corrugated_metal": 0.85,
+      "pressed_metal_tile": 0.1,
+      "clay_pantile": 0.05
      },
      "fallback_palette": [
       {
-       "colour": "#a85a40",
-       "weight": 0.45
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      },
-      {
        "colour": "#8a3a30",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f5a8a",
        "weight": 0.2
       },
       {
-       "colour": "#4a4b4d",
+       "colour": "#3f6a4a",
        "weight": 0.15
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a85a40",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.5
     },
-    "balcony": {
-     "share": 0.3,
-     "kind": "masonry"
-    },
     "porch": {
      "kind": "porch",
      "depth_m": 1.8,
-     "width_share": 0.35
+     "width_share": 0.3
     },
     "typical": {
-     "storeys": 2,
-     "width_m": 10.0,
+     "storeys": 1,
+     "width_m": 13.0,
      "depth_m": 9.0,
      "roof_form": "hip",
-     "pitch_deg": 24,
+     "pitch_deg": 22,
      "plan": "L",
      "wing_m": [
-      5.0,
+      6.0,
       4.0
      ]
     }
    },
    {
-    "id": "ken-mabati-house",
-    "label": "Iron-sheet house",
-    "weight": 0.12,
-    "wall": {
-     "material": "metal_ribbed",
-     "palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a4a30",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.08
-      },
-      {
-       "colour": "#3f6a4a",
-       "weight": 0.07
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.0
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 2.8,
-     "storey_m": 2.3,
-     "width": 0.22,
-     "height": 0.3,
-     "sill_m": 1.0,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.3
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8a4a30",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3f6a4a",
-       "weight": 0.08
-      },
-      {
-       "colour": "#8a3a30",
-       "weight": 0.07
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 6.0,
-     "depth_m": 4.0,
-     "roof_form": "gable",
-     "pitch_deg": 15
-    }
-   },
-   {
     "id": "ken-brick-house",
     "label": "Fired-brick house, iron-sheet roof",
-    "weight": 0.1,
+    "weight": 0.12,
     "wall": {
      "material": "brick",
      "palette": [
@@ -644,7 +442,7 @@
    {
     "id": "ken-timber-house",
     "label": "Timber off-cut house",
-    "weight": 0.07,
+    "weight": 0.11,
     "wall": {
      "material": "timber_board_vertical",
      "palette": [
@@ -729,13 +527,176 @@
      "roof_form": "gable",
      "pitch_deg": 22
     }
+   },
+   {
+    "id": "ken-mabati-house",
+    "label": "Iron-sheet house",
+    "weight": 0.09,
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#3f6a4a",
+       "weight": 0.07
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.8,
+     "storey_m": 2.3,
+     "width": 0.22,
+     "height": 0.3,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6a4a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#8a3a30",
+       "weight": 0.07
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 4.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   },
+   {
+    "id": "ken-mud-house-thatch",
+    "label": "Mud-walled house, thatched roof",
+    "weight": 0.07,
+    "note": "Round thatched houses and the dung-plastered houses of the pastoral north cannot be expressed.",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a8744a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.3,
+     "width": 0.18,
+     "height": 0.26,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 1.0
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "thatch": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8a68",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7a6a50",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 5.0,
+     "roof_form": "hip",
+     "pitch_deg": 38
+    }
    }
   ],
   "attached_house": [
    {
     "id": "ken-row-rooms-stone",
     "label": "Row of single rooms, stone or block",
-    "weight": 0.25,
+    "weight": 0.36,
     "wall": {
      "material": "concrete_block",
      "palette": [
@@ -838,9 +799,82 @@
     }
    },
    {
+    "id": "ken-row-rooms-mud",
+    "label": "Row of mud-walled rooms",
+    "weight": 0.15,
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a8744a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.3,
+     "width": 0.2,
+     "height": 0.28,
+     "sill_m": 1.1,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 15.0,
+     "depth_m": 3.4,
+     "roof_form": "gable",
+     "pitch_deg": 12
+    }
+   },
+   {
     "id": "ken-row-rooms-mabati",
     "label": "Row of iron-sheet rooms",
-    "weight": 0.25,
+    "weight": 0.13,
     "wall": {
      "material": "metal_ribbed",
      "palette": [
@@ -923,9 +957,124 @@
     }
    },
    {
+    "id": "ken-swahili-plan-house",
+    "label": "Swahili-plan house, rooms off a central corridor",
+    "weight": 0.12,
+    "note": "It stands alone but holds several households, so it is placed with the rows of rooms.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b0a898",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.07
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.3,
+     "height": 0.36,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4f3a2c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6a4a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#8a3a30",
+       "weight": 0.07
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 14.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
     "id": "ken-row-maisonette",
     "label": "Maisonette in an estate row",
-    "weight": 0.25,
+    "weight": 0.1,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1028,79 +1177,6 @@
     }
    },
    {
-    "id": "ken-row-rooms-mud",
-    "label": "Row of mud-walled rooms",
-    "weight": 0.1,
-    "wall": {
-     "material": "adobe",
-     "palette": [
-      {
-       "colour": "#a8744a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#c09060",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.0
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.3,
-     "width": 0.2,
-     "height": 0.28,
-     "sill_m": 1.1,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.6
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.4
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.25
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 15.0,
-     "depth_m": 3.4,
-     "roof_form": "gable",
-     "pitch_deg": 12
-    }
-   },
-   {
     "id": "ken-council-estate-row",
     "label": "Older council estate row house",
     "weight": 0.1,
@@ -1199,7 +1275,7 @@
    {
     "id": "ken-swahili-town-house",
     "label": "Coastal Swahili town house",
-    "weight": 0.05,
+    "weight": 0.04,
     "eras": "1800-1950",
     "wall": {
      "material": "render_rough",
@@ -1289,7 +1365,7 @@
    {
     "id": "ken-stone-flats",
     "label": "Stone walk-up flats",
-    "weight": 0.38,
+    "weight": 0.33,
     "eras": "1990-now",
     "wall": {
      "material": "stone_ashlar",
@@ -1386,7 +1462,7 @@
    {
     "id": "ken-tenement-highrise",
     "label": "Tall plot tenement, painted or tiled front",
-    "weight": 0.2,
+    "weight": 0.27,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1494,7 +1570,7 @@
    {
     "id": "ken-plastered-flats-tiled",
     "label": "Plastered flats with a tiled roof",
-    "weight": 0.15,
+    "weight": 0.13,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -2601,7 +2677,7 @@
    {
     "id": "ken-farm-mud-house",
     "label": "Smallholding house, mud walls and iron sheet",
-    "weight": 0.28,
+    "weight": 0.3,
     "wall": {
      "material": "adobe",
      "palette": [
@@ -2871,71 +2947,6 @@
     }
    },
    {
-    "id": "ken-makuti-house",
-    "label": "Mud house with a thatched roof",
-    "weight": 0.12,
-    "wall": {
-     "material": "adobe",
-     "palette": [
-      {
-       "colour": "#a8744a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#c09060",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.0
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.3,
-     "width": 0.18,
-     "height": 0.26,
-     "sill_m": 1.0,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 1.0
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "thatch": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9a8a68",
-       "weight": 0.5
-      },
-      {
-       "colour": "#7a6a50",
-       "weight": 0.5
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 8.0,
-     "depth_m": 5.0,
-     "roof_form": "hip",
-     "pitch_deg": 38
-    }
-   },
-   {
     "id": "ken-farm-store-mabati",
     "label": "Iron-sheet farm store",
     "weight": 0.12,
@@ -3005,6 +3016,71 @@
     }
    },
    {
+    "id": "ken-makuti-house",
+    "label": "Mud house with a thatched roof",
+    "weight": 0.1,
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a8744a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.3,
+     "width": 0.18,
+     "height": 0.26,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 1.0
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "thatch": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8a68",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7a6a50",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 5.0,
+     "roof_form": "hip",
+     "pitch_deg": 38
+    }
+   },
+   {
     "use": "intl-steel-farm-shed",
     "weight": 0.1,
     "note": "Large farms, flower farms and tea and coffee estates."
@@ -3014,31 +3090,31 @@
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.86,
-    "2": 0.14
+    "1": 0.97,
+    "2": 0.03
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "hip": 0.45,
-    "gable": 0.45,
-    "shed": 0.1
+    "hip": 0.5,
+    "gable": 0.42,
+    "shed": 0.08
    },
    "pitch_deg": [
     12,
-    25
+    38
    ]
   },
   "attached_house": {
    "storeys": {
-    "1": 0.72,
-    "2": 0.28
+    "1": 0.86,
+    "2": 0.14
    },
    "storey_m": 2.5,
    "roof_forms": {
-    "shed": 0.5,
-    "gable": 0.4,
-    "flat": 0.05,
-    "hip": 0.05
+    "shed": 0.49,
+    "gable": 0.35,
+    "hip": 0.12,
+    "flat": 0.04
    },
    "pitch_deg": [
     6,
@@ -3047,12 +3123,12 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.1,
-    "4": 0.2,
-    "5": 0.25,
-    "6": 0.2,
-    "8": 0.15,
-    "10": 0.1
+    "3": 0.08,
+    "4": 0.17,
+    "5": 0.22,
+    "6": 0.18,
+    "8": 0.22,
+    "10": 0.13
    },
    "storey_m": 2.8,
    "roof_forms": {

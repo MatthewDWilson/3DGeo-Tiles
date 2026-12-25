@@ -1,28 +1,28 @@
 {
  "format": 1,
  "id": "gtm-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "gtm-country",
  "name": "Guatemala",
  "description": "Guatemala as a whole: houses of grey concrete block, painted or left bare, under corrugated metal sheet (lamina) or a concrete slab (terraza) with the reinforcing bars left standing for the next floor; one- and two-storey row houses fill the colonias of Guatemala City; adobe and clay tile survive in the highlands and the colonial towns are painted ochre and red; timber and palm thatch in the hot lowlands; towers only in the capital.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/GTM.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (the Guatemala City metropolitan area and the densely settled western and central highlands most; the Pacific coast and Peten less). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (GTM.md, 31 sources, 6 of them statistics). The weights of the house looks follow the 2018 census as reported: walls of brick, block or concrete 64.7%, adobe 15.3%, timber 12.1%; roofs of metal sheet 68.1% and, from the 2014 survey and the census figures for remittance households, concrete on about a fifth to a quarter. Census tables of dwelling type and age were not found, so the weights of row houses, flats and every non-residential class are judgement, as are all colours, windows and sizes. No photograph could be viewed. Confidence stays low."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.6,
-    "2": 0.32,
-    "3": 0.08
+    "1": 0.66,
+    "2": 0.27,
+    "3": 0.07
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "shed": 0.3,
-    "gable": 0.3,
-    "flat": 0.35,
-    "hip": 0.05
+    "shed": 0.35,
+    "gable": 0.35,
+    "flat": 0.24,
+    "hip": 0.06
    },
    "pitch_deg": [
     8,
@@ -31,14 +31,14 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.4,
-    "2": 0.45,
-    "3": 0.15
+    "1": 0.45,
+    "2": 0.42,
+    "3": 0.13
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "flat": 0.55,
-    "shed": 0.3,
+    "flat": 0.45,
+    "shed": 0.4,
     "gable": 0.15
    },
    "pitch_deg": [
@@ -128,7 +128,7 @@
    {
     "id": "gtm-casa-block-repellada",
     "label": "Rendered and painted block house",
-    "weight": 0.24,
+    "weight": 0.27,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -233,8 +233,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.55,
-      "concrete_slab": 0.4,
+      "corrugated_metal": 0.8,
+      "concrete_slab": 0.15,
       "fibre_cement": 0.05
      },
      "fallback_palette": [
@@ -272,7 +272,7 @@
    {
     "id": "gtm-casa-block-visto",
     "label": "Bare concrete-block house",
-    "weight": 0.24,
+    "weight": 0.22,
     "eras": "1970-now",
     "wall": {
      "material": "concrete_block",
@@ -332,8 +332,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.65,
-      "concrete_slab": 0.35
+      "corrugated_metal": 0.9,
+      "concrete_slab": 0.1
      },
      "fallback_palette": [
       {
@@ -370,7 +370,7 @@
    {
     "id": "gtm-casa-terraza",
     "label": "Two-storey block house with a slab roof",
-    "weight": 0.16,
+    "weight": 0.1,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -510,8 +510,8 @@
    },
    {
     "id": "gtm-casa-adobe-teja",
-    "label": "Highland adobe house with a clay-tile roof",
-    "weight": 0.12,
+    "label": "Highland adobe house under tile or lamina",
+    "weight": 0.16,
     "eras": "to 1980",
     "wall": {
      "material": "adobe",
@@ -580,24 +580,28 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.55,
-      "corrugated_metal": 0.45
+      "corrugated_metal": 0.7,
+      "clay_barrel_tile": 0.3
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#9a9da0",
+       "weight": 0.35
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.15
       }
      ],
-     "eaves_m": 0.7
+     "eaves_m": 0.6
     },
     "porch": {
      "kind": "veranda",
@@ -609,7 +613,7 @@
      "width_m": 12.0,
      "depth_m": 6.0,
      "roof_form": "gable",
-     "pitch_deg": 25,
+     "pitch_deg": 22,
      "plan": "L",
      "wing_m": [
       5.0,
@@ -620,7 +624,7 @@
    {
     "id": "gtm-casa-madera-lamina",
     "label": "Timber plank house under lamina",
-    "weight": 0.09,
+    "weight": 0.12,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -682,8 +686,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.9,
-      "thatch": 0.1
+      "corrugated_metal": 0.92,
+      "thatch": 0.08
      },
      "fallback_palette": [
       {
@@ -720,7 +724,7 @@
    {
     "id": "gtm-casa-residencial",
     "label": "Suburban estate house, light or dark",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -839,28 +843,32 @@
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#e6c25a",
-       "weight": 0.15
-      },
-      {
        "colour": "#5d8fc4",
-       "weight": 0.15
+       "weight": 0.17
       },
       {
        "colour": "#4fa39a",
        "weight": 0.15
       },
       {
-       "colour": "#d9708f",
-       "weight": 0.12
+       "colour": "#e6c25a",
+       "weight": 0.14
       },
       {
        "colour": "#e08a3c",
        "weight": 0.12
       },
       {
-       "colour": "#9cc4a4",
+       "colour": "#d9708f",
        "weight": 0.11
+      },
+      {
+       "colour": "#8a6bb0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.08
       },
       {
        "colour": "#f2efe6",
@@ -868,7 +876,7 @@
       },
       {
        "colour": "#c8503c",
-       "weight": 0.1
+       "weight": 0.05
       }
      ]
     },
@@ -959,7 +967,7 @@
    {
     "id": "gtm-casa-de-colonia",
     "label": "Row house of a city colonia (one house of a row)",
-    "weight": 0.3,
+    "weight": 0.28,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -1067,8 +1075,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.6,
-      "corrugated_metal": 0.4
+      "corrugated_metal": 0.55,
+      "concrete_slab": 0.45
      },
      "fallback_palette": [
       {
@@ -1096,7 +1104,7 @@
    {
     "id": "gtm-casa-de-pueblo-block",
     "label": "Street-front block house of a highland town (one house of a row)",
-    "weight": 0.2,
+    "weight": 0.17,
     "eras": "1980-now",
     "wall": {
      "material": "concrete_block",
@@ -1171,8 +1179,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.7,
-      "corrugated_metal": 0.3
+      "concrete_slab": 0.55,
+      "corrugated_metal": 0.45
      },
      "fallback_palette": [
       {
@@ -1200,7 +1208,7 @@
    {
     "id": "gtm-casa-condominio",
     "label": "Developer row house in a gated estate (one house of a row)",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -1302,7 +1310,7 @@
    {
     "id": "gtm-casa-lamina-fila",
     "label": "Small one-storey row house under lamina (one house of a row)",
-    "weight": 0.14,
+    "weight": 0.18,
     "eras": "1976-now",
     "wall": {
      "material": "render_smooth",
@@ -1437,7 +1445,7 @@
    {
     "id": "gtm-casa-colonial",
     "label": "Colonial-town house of one storey (one house of a row)",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "to 1930",
     "wall": {
      "material": "render_rough",
@@ -1668,6 +1676,104 @@
      "depth_m": 14.0,
      "roof_form": "shed",
      "pitch_deg": 10
+    }
+   },
+   {
+    "id": "gtm-casa-de-lamina",
+    "label": "Sheet-metal house of an informal settlement (one house of a row)",
+    "weight": 0.05,
+    "eras": "1976-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.6,
+     "storey_m": 2.3,
+     "width": 0.3,
+     "height": 0.35,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.07
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 7.0,
+     "roof_form": "shed",
+     "pitch_deg": 8
     }
    }
   ],
@@ -2487,7 +2593,7 @@
    {
     "id": "gtm-torre-apartamentos",
     "label": "Concrete and glass residential tower",
-    "weight": 0.4,
+    "weight": 0.45,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -2575,7 +2681,7 @@
      "width_share": 0.3
     },
     "typical": {
-     "storeys": 16,
+     "storeys": 21,
      "width_m": 24.0,
      "depth_m": 20.0,
      "roof_form": "flat"
@@ -2583,15 +2689,24 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.3
+    "weight": 0.25,
+    "typical": {
+     "storeys": 19
+    }
    },
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.15
+    "weight": 0.2,
+    "typical": {
+     "storeys": 23
+    }
    },
    {
     "use": "intl-precast-office-tower",
-    "weight": 0.15
+    "weight": 0.1,
+    "typical": {
+     "storeys": 17
+    }
    }
   ],
   "industrial_shed": [
@@ -2722,7 +2837,7 @@
    {
     "id": "gtm-casa-rural-block",
     "label": "Rural block house under lamina",
-    "weight": 0.28,
+    "weight": 0.3,
     "eras": "1976-now",
     "wall": {
      "material": "concrete_block",
@@ -2842,7 +2957,7 @@
    {
     "id": "gtm-casa-rural-adobe",
     "label": "Rural adobe house with a corridor",
-    "weight": 0.22,
+    "weight": 0.2,
     "eras": "to 1990",
     "wall": {
      "material": "adobe",
@@ -2896,8 +3011,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.5,
-      "corrugated_metal": 0.5
+      "corrugated_metal": 0.65,
+      "clay_barrel_tile": 0.35
      },
      "fallback_palette": [
       {
@@ -3004,7 +3119,7 @@
    {
     "id": "gtm-casa-rural-madera",
     "label": "Rural plank house under lamina",
-    "weight": 0.1,
+    "weight": 0.15,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -3087,7 +3202,7 @@
    {
     "id": "gtm-rancho-de-palma",
     "label": "Pole-walled house under palm thatch",
-    "weight": 0.1,
+    "weight": 0.05,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",

@@ -1,8 +1,12 @@
-# cze-country (Czechia): first draft, writer's general knowledge, no sources consulted
-- Looks: 47 (24 own, 23 shared `intl-`). Houses 7, attached 6, apartments 6 (3 shared), shops 6 (5), mid-rise 6 (5), towers 4 (4), sheds 7 (5), farms 5 (1).
-- Most characteristic: the panel block (`intl-precast-slab-block`, .38 of apartments, pastel palette); the boxy flat-roofed family house of 1960 to 1990; the long single-storey village house; the catalogue bungalow; the collective-farm cowshed.
-- Dark variants: rare; one low-weight dark house (.04) and one dark row house (.06).
-- Regions that would need their own pack: Prague; the northern and western borderlands (former Sudetenland: half-timber, slate, timber upper floors); south Moravia (low wine-village rows); Wallachia and the Beskids (timber); the Ostrava coalfield.
-- Least sure: the split between gabled, flat-roofed and recent houses; the share of 1950s brick blocks against tenements; all colours; farm weights.
+# cze-country (Czechia) 0.2.0: revised from the country survey (CZE.md); confidence medium
+- Looks: 48 (26 own, 22 shared `intl-`). Houses 7, attached 6, apartments 7 (2 shared), shops 6 (5), mid-rise 6 (5), towers 4 (4), sheds 7 (5), farms 5 (1). Written by `aut2_gen_aut_cze.py`.
+- Change 1, apartments: panel blocks cut from .44 to .32 of the class, because 32% of apartment houses have panel walls (census 2011, cze-1); the draft had taken their share of dwellings. Tenements cut from .20 to .13, 1950s brick blocks from .18 to .14, recent blocks to .10.
+- Change 2, two apartment looks the draft missed: `cze-interwar-najemni-dum` (.13: masonry houses of 1920 to 1945 are 13% of apartment houses) and `cze-zdena-bytovka` (.18: small masonry houses of 1961 to 1990 are 18%, and one apartment house in five has only one or two storeys). `intl-rainscreen-apartment-block` dropped.
+- Change 3, houses by storeys: added `cze-small-house-attic` (.10) so that single-storey looks reach 38% (census: 39% one storey, 58% two); `cze-dark-modern-house` dropped (no source, and the draft called its weight a guess); gable .26, flat-roofed box .18, villa .04.
+- Also: `no_lidar` storeys for houses and apartment blocks now follow the census; older houses' roofs gain pressed metal tile and shingle (metal was 40% of roofers' work in 2016: cze-13).
+- Strongest sources: census 2011 table 250, houses by kind, period, storeys and wall material (cze-1); the 2021 census releases (cze-3 to cze-5); the TABULA brochure on constructions and roofs by period (cze-10).
+- Confidence is medium: the house weights rest on the census's storeys and periods and the apartment weights on its wall materials and periods. Still judgement: the split between looks of one era (gabled against flat-roofed houses of 1961 to 1990), every colour, window and size, row houses (not separated in the tables read), and all non-residential and farm weights.
+- The detailed shares are from 2011; the 2021 tables were not read. A census house is one entrance, so long slabs count several times.
+- Regions that would need their own pack: Prague; the northern and western borderlands (timber 4.6% of houses in the Liberec region: cze-9); south Moravia; Wallachia and the Beskids; the Ostrava coalfield. The last three have no source yet.
 - Materials missing: brizolit (hard scraped grey render) uses `render_rough`; fibre-cement diamond slates use `fibre_cement`; bitumen sheet on low roofs uses `membrane`.
-- Not expressible: shaped baroque front gables; the gateway wall closing a farmyard; a raised living floor over a garage; coloured bands painted on insulated panel blocks; dormers; half-timber upper floors over masonry in the north.
+- Not expressible: shaped baroque front gables; the gateway wall closing a farmyard; a raised living floor over a garage (the commonest type house); coloured bands painted on insulated panel blocks; dormers; half-timber upper floors over masonry in the north.

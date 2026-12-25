@@ -6,141 +6,141 @@
  "looks": {
   "irl-apartment-brick": {
    "description": "The four- to six-storey brick-faced apartment block built in Dublin and the other cities from the 1990s on, with bolt-on steel or glass balconies.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). About half of purpose-built flats date from 2001 to 2010 (derived from irl-1). No description or photograph of recent blocks was read: brick against render is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-apartment-render": {
    "description": "The three- or four-storey rendered block of suburban and small-town schemes, with a tiled roof and small balconies.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). Flats are 8 to 10% of dwellings in the towns (irl-3); see the brick block. Form is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-brick-front-detached": {
    "description": "The estate detached house of Dublin and the commuter towns, with a red or buff brick front. The rendered sides cannot be stated.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). Detached houses are 10.5% of dwellings in the cities and about a quarter in the towns (irl-3). The brick-fronted share is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-brick-office": {
    "description": "The brick-clad office of the 1980s and 1990s in Dublin and the regional cities, with bands of tinted windows.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement. Offices are 6 of the 14 tallest buildings (irl-20) and the docklands hold the recent ones (irl-23); no source describes the brick office of 1975 to 2005.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-brick-shop": {
    "description": "A shopfront under a red-brick front, in the cities and larger towns.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement; lowered from 0.12 to give the main-street shop house more.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-bungalow-render": {
    "description": "The one-off rural bungalow of the 1970s to 1990s: a long rendered block house, plastered and painted white or cream, a concrete-tile roof, often one room projecting at the front.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The L stands for the common front projection; sizes are judgement.",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). Bungalows are 14.3% of dwellings in the address database, 32% of detached dwellings with them (irl-8). The one-off rural bungalow of the 1970s and 1980s, white, single-storey, with large windows, is described in irl-15; hollow-block and cavity walls under render in irl-11. Roof covering and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-corporation-flats": {
    "description": "The four-storey brick flat block of Dublin Corporation and its like: long ranges with rendered bands and deck access at the back.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Mostly Dublin; the national weight is judgement. Deck access cannot be stated.",
+   "evidence": "Solid brick and concrete flats of 1950 to 1966 are the one apartment type in irl-11. The large system-built estate of 1966 to 1969 was demolished by 2015 (irl-22); lowered from 0.12. The Wikipedia page on the city architect could not be opened.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-council-terrace-dash": {
    "description": "One house of a row: the local-authority terrace of the mid century, grey dashed or painted, in every town.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). Terraced houses are 33% of dwellings in the cities. Terraced types of 1930 to 1966 in mass concrete and hollow block are in irl-11; the finish is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-dormer-bungalow": {
    "description": "The dormer bungalow: one floor with rooms in a steeper roof. The dormers and roof lights cannot be stated.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement. The address database does not separate dormer houses (irl-8); a design guide lists dormers among the usual additions to recent rural houses (irl-14).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-farm-cottage": {
    "description": "The single-storey, one-room-deep cottage of the old farm: whitewashed rubble walls, small windows, slate, sheeting or (now rarely) thatch.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Thatch share is a guess.",
+   "evidence": "Thatch survives in several thousand cases nationally, many more under corrugated iron, and up to 40% were lost in under two decades (irl-12); thatched outbuildings are very rare (irl-13). Thatch lowered from 0.15 to 0.05 of this look and the look from 0.12 to 0.10.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-farmhouse-rendered": {
    "description": "The three-bay two-storey farmhouse, one room deep, lime-rendered rubble stone, a slate roof with chimneys on the gables.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). 19% of the dwellings in rural areas date from before 1946 (irl-3); raised from 0.10. The form (a door and three windows, one room deep, lime render, slate in place of thatch) is from irl-13 and irl-14.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-georgian-townhouse": {
    "description": "One house of a row: the tall brick terraced house of Georgian Dublin and Limerick, four floors over a basement, a fanlight door, the roof hidden behind a parapet.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The parapet and basement area cannot be stated.",
+   "evidence": "Three- and four-storey terraces of 1714 to 1830 in Dublin, many lost (irl-17). The page gives no materials; brick is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-hay-barn": {
    "description": "The steel hay barn with a curved corrugated roof, red oxide or galvanised, often with a lean-to; open-sided or part sheeted.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The curved roof and open sides cannot be stated; drawn as a low gable.",
+   "evidence": "The iron hay barn, brought in from the middle of the nineteenth century, is called the most familiar farm building in the country; red oxide paint is typical; barrel-roofed sheds with a lean-to are named for Kilkenny (irl-13, irl-14). Raised from 0.16.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-main-street-shop": {
    "description": "The shop or pub of the Irish main street: a painted timber shopfront with a name board under two floors of plain painted render.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Shopfronts are called a distinctive vernacular form throughout the country (irl-18); retail, food and accommodation are 55,000 of 152,000 classified commercial units (irl-9). Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-modern-l-plan": {
    "description": "The recent architect-designed or builder's house: narrow gabled ranges at right angles, smooth white render, dark grey frames, a dark slate roof with clipped eaves; a few are dark grey or dark-clad.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Dark houses are rare in Ireland; this look carries the dark share (0.15 of its palette).",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). 7% of the dwellings in rural areas date from 2011 or later (irl-3); lowered from 0.10. The narrow-plan gabled form is what the design guide asks for (irl-14); colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-pebbledash-house": {
    "description": "The grey dry-dashed or pebbledashed house of the mid century, unpainted.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Pebbledash and roughcast on cement render are named as usual finishes (irl-14, irl-21); mass concrete walls of 1930 to 1949 and hollow block of 1950 to 1966 are from irl-11. The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-redbrick-terrace": {
    "description": "One house of a row: the Victorian and Edwardian red-brick terrace of Dublin, Cork, Limerick and the larger towns, sash windows, a slate roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). Terraced types in solid brick of before 1900 and 1900 to 1929 are in irl-11. No source on colours was read; the weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-semi-d-brick-front": {
    "description": "The semi-detached pair with a brick front, at least on the ground floor: the Dublin region and newer estates. Drawn as the pair, all brick.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Brick below and render above cannot be stated.",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). See the rendered pair; the brick-fronted share is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-semi-d-render": {
    "description": "The semi-detached pair of suburban estates everywhere, drawn as the pair: rendered or dashed walls, a hipped or gabled concrete-tile roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The commonest house of Irish towns by the writer's estimate.",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). Semi-detached dwellings are 466,261 against 372,849 terraced: 56% of the class, raised from 50%. Semi-detached houses are 30% of dwellings in the cities and 37 to 41% in the towns. The split between render and brick fronts is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-slatted-shed": {
    "description": "The slatted cattle house: bare or plastered concrete-block walls to head height, sheeting above, a low-pitched sheeted roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Sheeting above the block wall cannot be stated.",
+   "evidence": "Slatted sheds are named as the very large buildings farming now needs, and concrete block as what replaced rubble stone (irl-13). 135,037 farms, over half of them beef (irl-7). Form is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-stone-outbuilding": {
    "description": "The low rubble-stone byre, stable or barn of the old farmyard, bare or whitewashed, under slate or rusted sheeting.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Old outbuildings are stone or mud, small, with few openings, under slate or corrugated iron and sometimes pantile (irl-13). Raised from 0.16.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-town-terrace-painted": {
    "description": "One house of a row: the plain two-storey rendered house of the main streets of country towns and villages, painted in many colours.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The colour mix is judgement.",
+   "evidence": "Altered vernacular houses survive in the cores of most small towns and villages (irl-12); painted roughcast lime render with contrasting surrounds is described for Kilkenny (irl-14). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   },
   "irl-two-storey-render": {
    "description": "The plain two-storey rendered detached house of estates and country roads, three bays wide with the door in the middle.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Dwelling types are from the 2022 census (irl-1, irl-3). A quarter of the dwellings in rural areas date from 2001 to 2010 (irl-3); that most of those are two-storey rendered houses is judgement. Rough render is still usual on new rural houses (irl-21, a sentence the source itself marks as uncited).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRL.md"
   }
  }
 }

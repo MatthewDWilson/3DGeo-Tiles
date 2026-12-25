@@ -1,12 +1,14 @@
-# nld-country (Netherlands): first draft, writer's general knowledge, no sources, not from the survey
-- Looks: 48 (26 own `nld-`, 22 shared `intl-`). Check: OK.
-- Houses: brick with a steep tiled roof .40, 1930s brown brick .14, gambrel-roofed brick .12, bungalow (L) .10, white rendered .09, black barn-style house .08 (dark variant, its own look), thatched villa (L, half-hip) .07.
-- Attached: brick row house .36, semi-detached pair .18, 1930s row .14, recent row with a dark share .14, 1970s shed-roofed row .10, old town house .08.
-- Apartments: walk-up brick block .26, recent brick block .24, gallery-access slab (shared) .18, old city stacked flats .16, two shared blocks.
-- Non-residential is mostly shared; own: brick shop house, post-war shop row with flats, low brick office, brick mid-rise office, brick workshop, and four farm looks (long farm, hall farm, black timber barn, stolp).
-- Most characteristic: brick everywhere, the row house with a wide front window, steep pantile roofs, black timber barns and thatch in the countryside.
-- Regions needing their own pack: the Randstad cities (Amsterdam, Rotterdam, The Hague), the north (Friesland, Groningen), the east (Saxon farms), the south (Brabant, Limburg with marl stone and half-timber), Zeeland.
-- Left out: greenhouses (large in the west; no glasshouse look), Zaan green timber houses, Frisian head-neck-body farms, houseboats.
-- Least sure of: weights throughout; the gambrel house and the stolp at national weight; the thatch share; tile against flat roofs on recent rows.
+# nld-country (Netherlands): second draft 0.2.0, revised from the country survey (NLD.md); confidence medium
+- Looks: 50 (27 own `nld-`, 23 shared `intl-`). Check: OK. Two looks added, none dropped; every other id kept.
+- Apartments: new `nld-flat-jaren80` (brick block of 1975-1991) at .14: flats of those years are 20% of flats and the draft had no look for them. Pre-war walk-up block .26 to .22 and gallery block .18 to .16, from counts by access type and period (walk-up 39%, gallery 27%, upper and lower flats 16%; nld-4).
+- Attached: semi-detached pair .18 to .22 (883,000 against 3,053,500 row houses; nld-4). Pre-war rows and town houses .22 to .14 (15% of row houses are from before 1946). Row house front 5.4 m to 6.0 m (nld-18).
+- Houses: post-2005 looks (white render, black barn house) .17 to .13, because 9% of detached houses date from 2006-18; 1930s house .14 to .17 (40% date from before 1965; nld-4). Thatched villa .07 to .05.
+- Farms: new `nld-kop-hals-romp` (head-neck-body farm of Friesland and Groningen, nld-14) at .08; stolp .08 to .04 (a few thousand stand, nld-12); steel shed .36 to .40 (farms halved since 2000, nld-7).
+- Shops: shop houses and shop rows .48 to .56 (two thirds of shop units are under 250 m2, nld-5). Offices, towers and industry unchanged, no evidence on their look.
+- Strongest sources: CBS dwellings by type and construction period (nld-1, nld-2); RVO example dwellings 2022 with WoON 2018 counts by type, access and period (nld-4); RVO non-residential overview 2025 (nld-5).
+- Why medium: the weights of the house, row and apartment looks follow counted dwellings by type and period. That is all the statistics cover.
+- Still judgement: brick at nine houses in ten (described, not counted); clay against concrete tiles; every colour, window and size; the form of the new 1975-1991 block; the split between farm types; offices, towers, industry. No photograph could be viewed.
+- Regions needing their own pack: the Randstad cities (88% flats in Amsterdam); the north (29% detached, head-neck-body farms); North Holland countryside (stolp); the south (Brabant long farms, Limburg) perhaps later.
+- Left out: greenhouses (10,000 ha; no glasshouse look), Zaan green timber houses, houseboats.
 - Materials missing: glasshouse glazing as a roof; painted brick (palette white on `brick`).
-- Not expressible: stepped, neck and bell gables, bay windows, access galleries, timber panels under windows, shutter colour, dormers.
+- Not expressible: stepped, neck and bell gables, bay windows, access galleries, timber panels under windows, shutter colour, dormers; the three parts of the head-neck-body farm.

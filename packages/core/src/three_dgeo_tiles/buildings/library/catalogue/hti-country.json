@@ -6,171 +6,177 @@
  "looks": {
   "hti-batiman-blok": {
    "description": "A family building grown floor by floor to three or four storeys of rooms and flats, bare block between concrete columns, bars standing on the roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: 71% of multi-storey houses and flats are concrete-roofed (hti-2); flats are a category of the survey (hti-5). No count of flats: the look and the weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class apartment; sources hti-2;hti-5"
   },
   "hti-boutik": {
    "description": "A one-storey shop, lottery booth, bar or workshop: a block front painted in strong colours with a hand-painted sign and steel double doors.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class shop_commercial; no source for this look"
   },
   "hti-depo-blok": {
    "description": "The ordinary depot or factory: block walls, bare or painted, steel trusses and a sheet roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class industrial; no source for this look"
   },
   "hti-immeuble-appartements": {
    "description": "A rendered concrete apartment building of three to five floors in Petion-Ville, Delmas or Turgeau.",
-   "evidence": "Apartment buildings are few in the country; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class apartment; no source for this look"
   },
   "hti-immeuble-commercial": {
    "description": "An office, bank, school or shop building of three to five floors in Port-au-Prince, Petion-Ville or Cap-Haitien: painted concrete with bands of windows.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class office; no source for this look"
   },
   "hti-kay-blok-dal": {
    "description": "The ordinary town house: one storey of grey block between concrete columns, bare or painted on the front, under a flat concrete slab with the column bars left standing for a floor to come.",
-   "evidence": "That bare block and the concrete slab roof dominate the towns is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics quoted in literature: one-storey buildings are about 73% of the stock, 82% of one-storey houses are roofed in metal sheet and 71% of taller houses and flats in concrete (hti-2, citing the statistics institute); in the 2003 census 68.4% of one-storey houses had sheet roofs and 41% of buildings in the capital concrete ones (hti-3). Literature: hollow block between light concrete columns under slab roofs is the usual urban construction (hti-6). The survey cut the weight from 0.28 to 0.14, since few one-storey houses are slab-roofed. Bare against painted block, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class detached_house; sources hti-2;hti-3;hti-6"
   },
   "hti-kay-blok-kole": {
    "description": "One house of the dense quarters that cover the slopes and ravines of Port-au-Prince, Petion-Ville, Carrefour and Cap-Haitien: bare block and concrete, two or three floors, a slab roof with bars standing, the front sometimes painted.",
-   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics quoted in literature: one-storey buildings are about 73% of the stock, 82% of one-storey houses are roofed in metal sheet and 71% of taller houses and flats in concrete (hti-2, citing the statistics institute); in the 2003 census 68.4% of one-storey houses had sheet roofs and 41% of buildings in the capital concrete ones (hti-3). A photograph of Bel Air was found but not viewed (hti-19). The survey cut the weight from 0.35 to 0.30; the look and size are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class terrace_row; sources hti-2;hti-19"
   },
   "hti-kay-blok-kole-tol": {
    "description": "A one- or two-room block house under a single slope of sheet, built against its neighbours.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics quoted in literature: one-storey buildings are about 73% of the stock, 82% of one-storey houses are roofed in metal sheet and 71% of taller houses and flats in concrete (hti-2, citing the statistics institute); in the 2003 census 68.4% of one-storey houses had sheet roofs and 41% of buildings in the capital concrete ones (hti-3). The survey raised the weight from 0.20 to 0.25. The single-slope roof and size are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class terrace_row; sources hti-2;hti-3"
   },
   "hti-kay-blok-tol": {
    "description": "A small block house, rendered or bare, under a gabled sheet roof, with a roofed gallery across the front; in the provincial towns, the plains and the edges of the cities.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics quoted in literature: one-storey buildings are about 73% of the stock, 82% of one-storey houses are roofed in metal sheet and 71% of taller houses and flats in concrete (hti-2, citing the statistics institute); in the 2003 census 68.4% of one-storey houses had sheet roofs and 41% of buildings in the capital concrete ones (hti-3); a Cap-Haitien sample had 45.6% sheet roofs (hti-4). The survey raised the weight from 0.24 to 0.36, now the commonest house. The gallery, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class detached_house; sources hti-2;hti-3;hti-4"
   },
   "hti-kay-chanm-galri": {
    "description": "A long two-storey building of single rooms let separately, each door on a gallery reached by an outside stair.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class apartment; no source for this look"
   },
   "hti-kay-de-etaj": {
    "description": "A two- or three-storey concrete and block house with a slab roof, a balcony with moulded balusters over the entrance and a steel gate; the front rendered and painted, the sides bare.",
-   "evidence": "Weight and the L plan (a room built forward beside the balcony) are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics quoted in literature: about a quarter of buildings have more than one storey and 71% of these are concrete-roofed (hti-2); urban construction of block and slab (hti-6). The weight (0.16), the L plan and the balcony are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class detached_house; sources hti-2;hti-6"
+  },
+  "hti-kay-galri-vil": {
+   "description": "A single-storey house on the street line of a provincial town such as Jacmel or Les Cayes: masonry or timber, rendered and painted, tall louvred doors, the sheet roof carried forward over a gallery on slender iron or timber posts across the pavement.",
+   "evidence": "New in 0.2.0. Literature: of 593 houses inventoried in Jacmel about two thirds are single-storey and about 95% have an open street gallery, often under the extended roof (hti-8). A photograph of a street in Les Cayes was found but not viewed (hti-17). The weight (0.10), colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class terrace_row; sources hti-8;hti-17"
   },
   "hti-kay-gingerbread": {
    "description": "A tall house of the years around 1900 in the Bois Verna, Pacot and Turgeau districts of Port-au-Prince and in a few other towns: timber frame and boards, sometimes with brick filling, very high ceilings, louvred doors on every side, fretwork galleries on two floors, steep sheet roofs with turrets.",
-   "evidence": "The houses are famous and few; the weight is deliberately small and is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: houses of about 1881 to 1925, timber often lined with brick, steep metal roofs, turrets; about 200 remain (hti-9, hti-10). A photograph was found but not viewed (hti-20). The small weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class detached_house; sources hti-9;hti-10;hti-20"
   },
   "hti-kay-klisad": {
    "description": "The traditional two-room house (kay): walls of woven split wood plastered with mud and lime, boarded shutters instead of glass, doors and trim painted in strong colours, a gallery on posts, a steep sheet roof.",
-   "evidence": "The type is well known; how many stand in the small towns as against the farms, and so the weight, is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: the small house of timber frame or wattle with mud or stone filling, gallery and sheet roof (hti-7); thatch replaced by sheet in Jacmel (hti-8); earth walls on 61% of shacks and ajoupas (hti-3). The weight, raised from 0.10 to 0.12 because more houses are sheet-roofed and low, is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class detached_house; sources hti-3;hti-7;hti-8"
   },
   "hti-kay-koridor": {
    "description": "A one-room dwelling of sheet, boards and some block, reached by a footpath between its neighbours, in the low-lying quarters by the sea and along the ravines.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: shacks are a fifth of buildings (hti-3). How many stand in the corridor quarters, the look and the weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class terrace_row; sources hti-3"
   },
   "hti-kay-lotisman": {
    "description": "A small house repeated in rows or pairs on a public, aid-built or workers' estate, painted in bright colours by the scheme.",
-   "evidence": "Estates of this kind are a small share of housing; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Judgement: no source describes the estates. The weight fell from 0.15 to 0.10 to make room for the gallery house.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class terrace_row; no source for this look"
   },
   "hti-kay-pay": {
    "description": "The oldest form of the country house: wattle-and-mud walls with a door and shuttered openings under a steep hipped roof of grass or palm thatch; now mostly in remote districts.",
-   "evidence": "Thatch is known to have given way to sheet; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: thatch has given way to sheet (hti-8). Dataset: straw roofs were 0.7% in an urban Cap-Haitien sample (hti-4). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class rural_farm; sources hti-4;hti-8"
   },
   "hti-kay-planch": {
    "description": "A two-room house of upright palm or sawn boards, painted or weathered, with a gallery, under sheet.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class rural_farm; no source for this look"
   },
   "hti-kay-riral-blok": {
    "description": "A block house on a farm plot, keeping the two rooms and gallery of the older house, bare or painted, under sheet.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 57% of households have cement floors, half in the country have earth (hti-1). The weight and the look are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class rural_farm; sources hti-1"
   },
   "hti-kay-riral-klisad": {
-   "description": "The country house of the plains and hills: two rooms of woven wattle plastered with mud and limewashed, boarded shutters, a gallery on posts, a steep roof of sheet where it was once thatch.",
-   "evidence": "The type is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "The country house of the plains and hills: two or three rooms of woven wattle or a timber frame filled with mud or small stones, plastered and painted in strong colours, boarded shutters, a gallery on posts across the front, a four-sided roof of sheet where it was once thatch.",
+   "evidence": "Literature: the rural house is about 45 m2 (a 24 m2 core and a gallery of about 9%), a timber frame filled with small stones or wattle, a four-sided sheet roof, painted in strong colours (hti-7). Statistics: half of rural households have earth floors (hti-1). The survey made the roof hipped and the house 7.5 x 6 m. The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class rural_farm; sources hti-1;hti-7"
   },
   "hti-kay-roch": {
    "description": "A house of field stone laid in earth or lime mortar, bare or plastered and limewashed, in the mountains of the south and south-east and the northern hills.",
-   "evidence": "Stone walling is known to be common in the mountain districts; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class rural_farm; no source for this look"
   },
   "hti-kay-tol": {
    "description": "A one-room house of rusting corrugated sheet on a timber frame, or a plywood shelter left from the relief effort after the 2010 earthquake, in the poorest quarters of the capital and other towns.",
-   "evidence": "Known to be a real share of the poorest housing; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: shacks and ajoupas were 20.3% of buildings in 2003 (hti-3), many in the country and of earth or wood; how many are walled in sheet, and so the weight (0.10), is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class detached_house; sources hti-3"
   },
   "hti-magazen-ak-kay": {
    "description": "A two- to four-storey concrete and block building on a busy street with shops behind steel doors below and flats above.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class shop_commercial; no source for this look"
   },
   "hti-maison-de-commerce": {
    "description": "A two-storey masonry store of the commercial streets of Port-au-Prince, Cap-Haitien and Jacmel: tall iron doors along the ground floor, the upper gallery carried over the pavement on posts.",
-   "evidence": "Weight is judgement; many in the capital were lost in 2010. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: brick and rubble warehouses of before 1915 with flat roofs in Jacmel, and ground floors used as shops (hti-8). The look's gallery, roof and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class shop_commercial; sources hti-8"
   },
   "hti-maison-de-ville": {
    "description": "A house of the grid of Cap-Haitien, of Jacmel, Jeremie or old Port-au-Prince: two storeys of rendered brick or stone on the street, tall louvred doors below and above, an iron or timber balcony over the pavement, a steep sheet roof.",
-   "evidence": "The look of Cap-Haitien and Jacmel is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: three- and four-storey buildings of 1915-34 with balconies in Cap-Haitien (hti-12); two- and three-storey houses in Jacmel (hti-8). The survey cut the weight from 0.15 to 0.10 to make room for the one-storey gallery house. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class terrace_row; sources hti-8;hti-12"
   },
   "hti-residence-neuve": {
    "description": "A new gated apartment residence of Petion-Ville or Pelerin: white and grey render, dark frames, deep balconies.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class apartment; no source for this look"
   },
   "hti-tonnel": {
    "description": "A roof of sheet or palm on posts beside the house, for cooking, stores, animals or a market stall.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class rural_farm; no source for this look"
   },
   "hti-tour-beton": {
    "description": "A painted concrete office or hotel building of about eight to ten floors.",
-   "evidence": "Haiti has hardly any building over ten floors; the class is nearly empty in reality and the three looks are there only because the format asks for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: the tallest building found has 13 floors and 49 m (hti-13). The shared curtain-wall tower is now 13 storeys typical. The look and weight are judgement; the class is nearly empty.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class office; sources hti-13"
   },
   "hti-villa": {
    "description": "A large rendered concrete house behind a high wall in Petion-Ville, Thomassin or Laboule: two storeys, terraces and wide openings, a flat roof. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
-   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "A photograph of the hills of Petion-Ville was found but not viewed (hti-18). The look, the weight and the dark share are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HTI.md, region hti-country, class detached_house; sources hti-18"
   }
  }
 }

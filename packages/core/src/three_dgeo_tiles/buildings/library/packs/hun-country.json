@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "hun-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "hun-country",
  "name": "Hungary",
  "description": "Hungary: single-storey rendered houses everywhere: the square 'cube house' with a pyramid roof from the 1960s and 1970s, long peasant houses with a side veranda, closed rows of low town houses with gateways; larger two-storey houses from the 1980s on; large-panel estates; Budapest's courtyard tenements.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Budapest's inner city would need its own pack."
+  "survey": "docs/reference/building-styles/HUN.md",
+  "confidence": "medium",
+  "note": "Second draft of a country-wide pack, revised from the country survey (HUN.md, 25 sources, 3 of them statistics). The weights of the house and apartment looks rest on statistics: houses by building period and blocks of flats by size and construction system (KSH counts of 2012 in the TABULA brochure), dwellings by wall material, including adobe and panel, by year of construction and by building size (2011 census), and the published counts of cube houses. Confidence is medium for those two classes only. Still judgement: every roof covering and colour, all window figures, the split of looks inside one building period, and the whole of the attached, shop, office, tower, shed and farm classes. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Budapest's inner city would need its own pack."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.7,
-    "2": 0.3
+    "1": 0.75,
+    "2": 0.25
    },
    "storey_m": 2.9,
    "roof_forms": {
     "hip": 0.5,
-    "gable": 0.42,
-    "flat": 0.05,
-    "shed": 0.03
+    "gable": 0.45,
+    "flat": 0.03,
+    "shed": 0.02
    },
    "pitch_deg": [
     25,
@@ -48,17 +48,17 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.12,
+    "3": 0.25,
     "4": 0.33,
-    "5": 0.15,
-    "6": 0.08,
-    "10": 0.32
+    "5": 0.12,
+    "6": 0.06,
+    "10": 0.24
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.65,
-    "hip": 0.2,
-    "gable": 0.15
+    "flat": 0.5,
+    "hip": 0.25,
+    "gable": 0.25
    },
    "pitch_deg": [
     25,
@@ -139,7 +139,7 @@
    {
     "id": "hun-kockahaz",
     "label": "'Cube house': square single-storey house, pyramid roof",
-    "weight": 0.34,
+    "weight": 0.33,
     "eras": "1960-1985",
     "note": "The door is in the side wall, which the format cannot state.",
     "wall": {
@@ -261,7 +261,7 @@
    {
     "id": "hun-eighties-two-storey-house",
     "label": "Large two-storey house of the 1980s and 1990s",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1978-1998",
     "wall": {
      "material": "render_rough",
@@ -370,7 +370,7 @@
    {
     "id": "hun-long-peasant-house",
     "label": "Long village house with a side veranda",
-    "weight": 0.14,
+    "weight": 0.2,
     "eras": "pre-1950",
     "note": "The veranda runs along the long side wall, not the street front. Walls are whitewashed or rendered over adobe.",
     "wall": {
@@ -476,9 +476,118 @@
     }
    },
    {
+    "id": "hun-postwar-gable-house",
+    "label": "Small house of 1945 to 1965, gable to the street",
+    "weight": 0.1,
+    "eras": "1945-1965",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.5,
+     "lightness": -0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "fibre_cement": 0.3,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.5,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
     "id": "hun-recent-hip-house",
     "label": "Recent house, low hip roof, L plan",
-    "weight": 0.14,
+    "weight": 0.08,
     "eras": "1998-2015",
     "wall": {
      "material": "render_smooth",
@@ -594,7 +703,7 @@
    {
     "id": "hun-recent-bungalow",
     "label": "Recent single-storey house, white and anthracite",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "2015-now",
     "wall": {
      "material": "render_smooth",
@@ -698,7 +807,7 @@
    {
     "id": "hun-interwar-villa",
     "label": "Interwar villa, hip roof",
-    "weight": 0.05,
+    "weight": 0.06,
     "eras": "1900-1944",
     "wall": {
      "material": "render_smooth",
@@ -799,97 +908,6 @@
      "kind": "porch",
      "depth_m": 1.5,
      "width_share": 0.25
-    }
-   },
-   {
-    "id": "hun-dark-modern-house",
-    "label": "Recent flat-roofed house with dark cladding",
-    "weight": 0.05,
-    "eras": "2012-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.25
-      },
-      {
-       "colour": "#f4f3ef",
-       "weight": 0.25
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.9,
-     "width": 0.5,
-     "height": 0.6,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.6,
-      "gravel": 0.3,
-      "green_roof": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 9.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.2,
-     "width_share": 0.2
     }
    }
   ],
@@ -1440,8 +1458,8 @@
   "apartment_block": [
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.34,
-    "note": "The panelház: ten-storey slabs and four-storey walk-ups; many insulated and painted, many still bare grey.",
+    "weight": 0.23,
+    "note": "The panelház: ten-storey slabs and four-storey walk-ups; many insulated and painted, many still bare grey. Weight cut from .34: panel buildings are 19% of multi-dwelling buildings by number, though panel flats are 13% of all dwellings and a third of the flats (survey, hun-1, hun-3).",
     "wall_palette": [
      {
       "colour": "#d6d6d2",
@@ -1472,7 +1490,7 @@
    {
     "id": "hun-berhaz",
     "label": "Budapest courtyard tenement",
-    "weight": 0.22,
+    "weight": 0.16,
     "eras": "1870-1914",
     "note": "Drawn as a U about the court; the galleries cannot be drawn.",
     "wall": {
@@ -1590,7 +1608,7 @@
    {
     "id": "hun-recent-tarsashaz",
     "label": "Recent small block of flats",
-    "weight": 0.2,
+    "weight": 0.16,
     "eras": "1998-now",
     "wall": {
      "material": "render_smooth",
@@ -1696,7 +1714,7 @@
    {
     "id": "hun-brick-block-fifties",
     "label": "Rendered brick block of the 1950s and 1960s",
-    "weight": 0.16,
+    "weight": 0.2,
     "eras": "1950-1968",
     "wall": {
      "material": "render_rough",
@@ -1809,8 +1827,123 @@
     }
    },
    {
+    "id": "hun-small-tarsashaz",
+    "label": "Small rendered block of flats, 1960s to 1980s",
+    "weight": 0.18,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.3,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "membrane": 0.35,
+      "fibre_cement": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "small concrete balconies or loggias"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 16.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.06
+    }
+   },
+   {
     "use": "intl-precast-apartment-block",
-    "weight": 0.04,
+    "weight": 0.03,
     "note": "Point blocks of the panel estates.",
     "wall_palette": [
      {

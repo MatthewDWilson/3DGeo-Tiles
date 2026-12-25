@@ -6,165 +6,171 @@
  "looks": {
   "gtm-apartamentos-nuevos": {
    "description": "A new apartment building of the capital's inner zones: white and grey render, dark frames, glass-railed balconies.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: the apartment boom since about 2020, with homes of 35 to 80 m2 (gtm-12, gtm-13). The look and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class apartment; sources gtm-12;gtm-13;gtm-14"
   },
   "gtm-bodega-block": {
    "description": "The ordinary bodega: block walls, bare or painted, steel trusses and a lamina roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class industrial; no source for this look"
   },
   "gtm-casa-adobe-teja": {
    "description": "The older house of the western and central highlands: thick adobe walls, whitewashed or bare, few small openings, a roofed corridor on timber posts and a tile roof, more and more replaced by lamina.",
-   "evidence": "Adobe is known to be a large and falling share of highland housing; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: adobe walls 15.3% of dwellings in 2018, down from 30.6% in 1980, and 38% to 51% in Totonicapán, Jalapa, Quiché, Baja Verapaz and Huehuetenango (gtm-2); 16.4% of households in 2014 (gtm-5). Literature: one storey, walls 0.4 to 0.6 m, gabled or single-pitch roofs of tile or sheet, L and U plans in towns (gtm-8, gtm-9). The survey raised the weight from 0.12 to 0.16 and moved the roof from mostly tile to 0.7 sheet, since tile is about 6% of roofs or less (gtm-3, gtm-4). The corridor, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class detached_house; sources gtm-1;gtm-2;gtm-5;gtm-8;gtm-9"
   },
   "gtm-casa-block-repellada": {
    "description": "The ordinary finished house: one storey of concrete block, rendered and painted in a strong or pastel colour, metal door and window grilles, under lamina or a slab.",
-   "evidence": "That block and lamina are the commonest materials is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: the 2018 census as reported: walls of brick, block or concrete 64.7%, adobe 15.3%, timber 12.1%; roofs of metal sheet 68.1% (gtm-1, gtm-2); concrete roofs 19.9% of households in 2014 (gtm-5) and 28.1% of remittance households in 2018 (gtm-4). Literature: block with concrete ties under a light sheet roof is the most widely built type, one storey, 6 to 10 m square (gtm-10). The survey raised the weight from 0.24 to 0.27 and cut the slab share of its roofs from 0.40 to 0.15. The split between rendered and bare block is measured nowhere; colours, windows and the shed roof form are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class detached_house; sources gtm-1;gtm-2;gtm-4;gtm-5;gtm-10"
   },
   "gtm-casa-block-visto": {
    "description": "A house built in stages of grey block between concrete columns, never rendered, under lamina held on timber or steel purlins, bars standing above the columns.",
-   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: the 2018 census as reported: walls of brick, block or concrete 64.7%, adobe 15.3%, timber 12.1%; roofs of metal sheet 68.1% (gtm-1, gtm-2). Literature: the block house under sheet (gtm-10); block walls and sheet roofs dominate the informal settlements of the capital region (gtm-7). The survey cut the slab share of its roofs from 0.35 to 0.10. That the block is left bare, the weight against the rendered house, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class detached_house; sources gtm-1;gtm-2;gtm-5;gtm-7;gtm-10"
   },
   "gtm-casa-centro-parapeto": {
    "description": "A one-storey house of the capital's old centre built after the earthquakes of 1917 and 1918: a moulded rendered front with a parapet hiding a sheet roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: the capital was rebuilt after the earthquakes of 1917 and 1918 (gtm-17). The look, its weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class terrace_row; sources gtm-17"
   },
   "gtm-casa-colonial": {
    "description": "A house of Antigua and the old highland towns: one tall storey on the street, painted ochre, red, white or blue with a darker base, windows behind projecting grilles, a heavy tile roof over deep eaves.",
-   "evidence": "The look of Antigua is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: Antigua and the old towns are largely adobe; urban adobe houses are L- or U-shaped round a yard with larger openings than rural ones, under tile (gtm-8, gtm-9). Tile is a small share of roofs nationally, so the weight fell from 0.10 to 0.08. The colours rest on no source that could be read (the Antigua photograph, gtm-30, could not be viewed): they are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class terrace_row; sources gtm-8;gtm-9;gtm-19;gtm-30"
   },
   "gtm-casa-condominio": {
    "description": "A small two-storey house in a repeated row inside a walled estate on the edge of the capital, with a parking space in front.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: houses in series were 14% of permitted floor area in seven municipalities of the capital region (gtm-12). The look, weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class terrace_row; sources gtm-12"
   },
   "gtm-casa-de-colonia": {
    "description": "One house of the long rows of Guatemala City, Mixco and Villa Nueva: a narrow painted block front on the pavement with a metal garage gate and a grilled window, one or two storeys.",
-   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: adobe is only 2.2% of walls in the department of Guatemala (gtm-2). Literature: houses in series were 14% of permitted floor area in the capital region (gtm-12); sheet roofs are near universal and slabs present in 58% of its informal settlements (gtm-7). The survey moved the roof from 0.6 slab to 0.55 sheet. The census has no row-house category: the weight, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class terrace_row; sources gtm-2;gtm-7;gtm-12"
+  },
+  "gtm-casa-de-lamina": {
+   "description": "A one-room house with walls and roof of corrugated metal sheet on a timber frame, new or rusted, packed along the lanes and ravine edges of the settlements of the capital region.",
+   "evidence": "New in 0.2.0. The census counts metal sheet as a wall material (gtm-6; its share was not found, it lies within the 7.9% that is neither masonry, adobe nor timber) and 68% of the capital region's informal settlements have sheet-walled houses (gtm-7). The weight (0.05), size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class terrace_row; sources gtm-6;gtm-7"
   },
   "gtm-casa-de-pueblo-block": {
    "description": "Two or three storeys of block, bare or painted on the front only, wall to wall along a town street, bars standing on the roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: block and concrete houses of two and three storeys with shops are replacing adobe in highland towns (gtm-11); a Commons photograph of Cantel is catalogued under houses, balconies and shops (gtm-29, image not viewed). The weight and the bare-block finish are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class terrace_row; sources gtm-11;gtm-29"
   },
   "gtm-casa-de-remesa": {
-   "description": "A three-storey house paid for from abroad, common in highland towns: strong paint, tinted or mirrored glass, balconies with moulded balusters, a decorated parapet.",
-   "evidence": "The type is well known in the western highlands; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A two- or three-storey house paid for from abroad, common in the towns and villages of the western highlands: strong or pastel paint with blue a favourite, tinted or mirrored glass, metal balconies, often a shop at the ground floor.",
+   "evidence": "Literature: the remittance houses of the western highlands are described as two or three storeys of concrete in bright or pastel colours, blue a favourite, with mirrored or tinted glass, metal balconies and a shop below, 150 to 200 m2 (gtm-11); remittance households have more concrete roofs than others (28.1%; gtm-4). The palette was adjusted to the colours named. The weight (0.07, unchanged) is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class detached_house; sources gtm-4;gtm-11"
   },
   "gtm-casa-lamina-fila": {
    "description": "A minimal block house of a low-cost estate or settled squatter district, one of a row, under a single slope of lamina.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: metal sheet covers 68.1% of dwellings (gtm-1). Literature: sheet roofs in 94.7% of the capital region's informal settlements (gtm-7). The survey raised the weight from 0.14 to 0.18. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class terrace_row; sources gtm-1;gtm-7"
   },
   "gtm-casa-madera-lamina": {
    "description": "A house of upright boards under lamina, in the northern lowlands, the Verapaces, the coasts and the poorest edges of towns.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: timber walls 12.1% of dwellings in 2018 and 11.7% in 2022-2023; palm or straw roofs 1.7% (gtm-1, gtm-2). The survey raised the weight from 0.09 to 0.12. No source describes the house or says where it stands: the form, colours and the regions named are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class detached_house; sources gtm-1;gtm-2"
   },
   "gtm-casa-residencial": {
    "description": "A house in a gated estate around Guatemala City or Quetzaltenango: two storeys, smooth render, a slab roof or a tiled front slope. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
-   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: single-family houses were 23% of permitted floor area in seven municipalities of the capital region, and Mixco is made of residential neighbourhoods (gtm-12, gtm-22). The look itself, its weight (cut from 0.08 to 0.06 to make room for adobe and timber) and the dark share are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class detached_house; sources gtm-12;gtm-22"
   },
   "gtm-casa-rural-adobe": {
    "description": "The highland farmhouse: adobe, bare or limewashed, almost windowless, a corridor on posts under the same tile or lamina roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: adobe is the wall of 19.6% of rural dwellings (2022-2023; gtm-2). Literature: rural adobe houses are separate one-storey rectangles with few or no windows, under tile, thatch or sheet (gtm-8, gtm-9). The roof moved to 0.65 sheet. The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class rural_farm; sources gtm-2;gtm-8;gtm-9"
   },
   "gtm-casa-rural-block": {
    "description": "A small block house on a farm plot, bare or painted on the front, under lamina, with a roofed corridor.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: block is the main wall and sheet the main roof (gtm-1, gtm-2). Literature: the one-storey block house under sheet is built in rural areas too (gtm-10). The weight and the corridor are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class rural_farm; sources gtm-1;gtm-2;gtm-10"
   },
   "gtm-casa-rural-madera": {
    "description": "A house of rough upright boards under lamina, in the Verapaces, Izabal and Peten.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: timber walls 12.1% of dwellings (gtm-2). The weight (raised from 0.10 to 0.15) and the regions named are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class rural_farm; sources gtm-2"
   },
   "gtm-casa-terraza": {
    "description": "A two- or three-storey town house with a flat concrete roof used as a terrace, a wide metal gate at the ground floor, the front painted and the sides often bare block.",
-   "evidence": "Weight and the L plan (a room built forward beside the gate) are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: concrete roofs on about a fifth of households in 2014 and on 28.1% of remittance households in 2018 (gtm-5, gtm-4); slab roofs occur in 58% of the capital region's settlements (gtm-7). The draft gave slabs to about 0.42 of house roofs; the survey cut this look from 0.16 to 0.10 so that slabs are about a quarter. Two storeys, the L plan, colours and the gate are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class detached_house; sources gtm-4;gtm-5;gtm-7"
   },
   "gtm-comercio-colonial": {
    "description": "A colonial-town house on the square or a main street used as shops, sometimes behind an arcade.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class shop_commercial; no source for this look"
   },
   "gtm-edificio-apartamentos": {
    "description": "A rendered concrete-frame apartment building of four to ten floors in the capital.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: multi-family building was 17% of permitted floor area in the capital region, concentrated in zones 4, 9 to 11 and 13 to 16 (gtm-12, gtm-13). No statistics on flats were found: the weight, colours and storeys are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class apartment; sources gtm-12;gtm-13"
   },
   "gtm-edificio-block-por-etapas": {
    "description": "A family building grown to three or four floors of rented rooms and flats, block left bare on the sides.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class apartment; no source for this look"
   },
   "gtm-edificio-comercial": {
    "description": "An office and shop building of the capital's centre and of Quetzaltenango: painted concrete with bands of windows, shops at the street.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class office; no source for this look"
   },
   "gtm-galera": {
    "description": "A lamina roof on posts for drying, livestock or stores.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class rural_farm; no source for this look"
   },
   "gtm-local-con-vivienda": {
    "description": "A two- to four-storey block building on a market-town street with shuttered shops below.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class shop_commercial; no source for this look"
   },
   "gtm-rancho-de-palma": {
    "description": "A lowland house with walls of poles or cane and a steep hipped roof of palm leaf, in Peten, Alta Verapaz and Izabal.",
-   "evidence": "Still present in the northern lowlands; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: palm or straw roofs are 1.7% of dwellings, and poles or cane a census wall category (gtm-1, gtm-6). A Commons photograph is captioned as a hut under manaca palm near the Golfo Dulce (gtm-31, image not viewed). The survey cut the weight from 0.10 to 0.05.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class rural_farm; sources gtm-1;gtm-6;gtm-31"
   },
   "gtm-tienda-local": {
    "description": "A one-storey shop or workshop on the street: a block front painted in a strong colour, often a brand's, with a steel shutter.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class shop_commercial; no source for this look"
   },
   "gtm-torre-apartamentos": {
    "description": "A residential tower of the capital's southern and eastern zones: painted concrete walls with wide windows and balconies.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: 41 buildings of 70 m or more with 15 to 32 floors, median 21, most since 2008, under a height cap near the airport (gtm-14, gtm-17); recent ones are residential by name (gtm-14, gtm-15). The survey raised the typical height from 16 to 21 storeys and the weight from 0.40 to 0.45. Materials and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/GTM.md, region gtm-country, class office; sources gtm-14;gtm-15;gtm-17"
   }
  }
 }

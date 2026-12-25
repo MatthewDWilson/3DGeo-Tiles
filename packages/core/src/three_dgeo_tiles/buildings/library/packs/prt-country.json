@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "prt-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "prt-country",
  "name": "Portugal",
- "description": "Portugal as a whole: white and pastel rendered houses under red clay tile, town houses and apartment blocks faced in render or glazed tile, granite houses in the north, long low whitewashed houses with coloured bands in the south.",
+ "description": "Portugal as a whole: white and pastel rendered houses of one and two storeys under red clay tile, rendered and tile-faced apartment blocks with tiled roofs, granite houses in the north, long low whitewashed rows with coloured bands in the south.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
-  "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Portugal. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "survey": "docs/reference/building-styles/PRT.md",
+  "confidence": "medium",
+  "note": "Revised on 25 December 2026 from the country-level survey (docs/reference/building-styles/PRT.md). The weights of the house, row-house and apartment looks rest on the 2011 census of buildings (prt-2): building type, floors, main exterior cladding, roof and period, for all 3,544,389 buildings. The census is of 2011, records only the main cladding, and does not separate gable from hip roofs or record any colour: those, every size, and all shop, office, industrial and farm looks are judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.38,
-    "2": 0.5,
-    "3": 0.12
+    "1": 0.44,
+    "2": 0.47,
+    "3": 0.09
    },
    "storey_m": 2.8,
    "roof_forms": {
+    "gable": 0.5,
     "hip": 0.45,
-    "gable": 0.43,
-    "flat": 0.12
+    "flat": 0.05
    },
    "pitch_deg": [
     18,
@@ -30,16 +30,16 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.25,
-    "2": 0.45,
-    "3": 0.25,
-    "4": 0.05
+    "1": 0.42,
+    "2": 0.4,
+    "3": 0.15,
+    "4": 0.03
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "gable": 0.85,
-    "hip": 0.08,
-    "flat": 0.07
+    "gable": 0.88,
+    "hip": 0.07,
+    "flat": 0.05
    },
    "pitch_deg": [
     18,
@@ -48,20 +48,20 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.15,
-    "4": 0.25,
-    "5": 0.22,
-    "6": 0.14,
-    "7": 0.08,
-    "8": 0.07,
-    "10": 0.06,
-    "12": 0.03
+    "3": 0.27,
+    "4": 0.31,
+    "5": 0.18,
+    "6": 0.09,
+    "7": 0.05,
+    "8": 0.04,
+    "10": 0.04,
+    "12": 0.02
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.45,
-    "hip": 0.4,
-    "gable": 0.15
+    "hip": 0.5,
+    "gable": 0.28,
+    "flat": 0.22
    },
    "pitch_deg": [
     15,
@@ -143,7 +143,7 @@
    {
     "id": "prt-moradia-rebocada",
     "label": "White rendered house, hipped tile roof",
-    "weight": 0.36,
+    "weight": 0.32,
     "eras": "1970 to today",
     "wall": {
      "material": "render_smooth",
@@ -265,7 +265,7 @@
    {
     "id": "prt-casa-emigrante",
     "label": "Tall house over a garage floor, outside stair",
-    "weight": 0.2,
+    "weight": 0.09,
     "eras": "1970 to 1995",
     "wall": {
      "material": "render_smooth",
@@ -385,7 +385,7 @@
    {
     "id": "prt-casa-terrea",
     "label": "Single-storey white house with a coloured band",
-    "weight": 0.14,
+    "weight": 0.16,
     "eras": "before 1970",
     "note": "The band is blue here; ochre yellow is as common in the Alentejo.",
     "wall": {
@@ -481,7 +481,7 @@
    {
     "id": "prt-casa-granito",
     "label": "Granite house of the north",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "before 1950",
     "wall": {
      "material": "stone_ashlar",
@@ -592,7 +592,7 @@
    {
     "id": "prt-moradia-moderna",
     "label": "Modern white box house",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "2000 to today",
     "wall": {
      "material": "render_smooth",
@@ -684,7 +684,7 @@
    {
     "id": "prt-moradia-azulejo",
     "label": "House faced in glazed tile",
-    "weight": 0.07,
+    "weight": 0.03,
     "note": "Only the front is usually tiled; the look tiles every wall.",
     "wall": {
      "material": "ceramic_tile",
@@ -797,84 +797,116 @@
     }
    },
    {
-    "id": "prt-moradia-escura",
-    "label": "Dark modern house",
-    "weight": 0.03,
-    "eras": "2010 to today",
+    "id": "prt-moradia-terrea-rebocada",
+    "label": "Single-storey rendered house, gabled tile roof",
+    "weight": 0.22,
+    "eras": "1950 to today",
     "wall": {
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#4a4c4e",
-       "weight": 0.5
+       "colour": "#f6f3ea",
+       "weight": 0.6
       },
       {
-       "colour": "#3a3d40",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5f5a54",
+       "colour": "#ece6d4",
        "weight": 0.2
+      },
+      {
+       "colour": "#f0deb0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8c8b0",
+       "weight": 0.1
       }
      ]
     },
     "trim": {
-     "lightness": -0.1
+     "lightness": 0.15
     },
     "windows": {
-     "shape": "landscape",
-     "bay_m": 4.0,
-     "storey_m": 3.0,
-     "width": 0.55,
-     "height": 0.6,
-     "sill_m": 0.5,
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.34,
+     "height": 0.44,
+     "sill_m": 0.95,
      "frame_m": 0.06,
      "panes": [
       2,
       1
      ],
      "frame": {
-      "colour": "#2f3133"
-     }
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.7
     },
     "door": {
      "palette": [
       {
-       "colour": "#3a3d40",
-       "weight": 0.5
+       "colour": "#6b4a32",
+       "weight": 0.3
       },
       {
-       "colour": "#55585c",
-       "weight": 0.3
+       "colour": "#2f4a3a",
+       "weight": 0.2
       },
       {
        "colour": "#f2f0ea",
        "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.1
       }
      ]
     },
     "roof": {
      "materials": {
-      "membrane": 0.7,
-      "standing_seam": 0.3
+      "clay_pantile": 0.7,
+      "clay_barrel_tile": 0.2,
+      "concrete_tile": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#55585c",
-       "weight": 0.6
+       "colour": "#b5583c",
+       "weight": 0.4
       },
       {
-       "colour": "#3a3d40",
-       "weight": 0.4
+       "colour": "#c06a44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a04e38",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.1
       }
      ],
-     "eaves_m": 0.0
+     "eaves_m": 0.4
     },
     "typical": {
-     "storeys": 2,
+     "storeys": 1,
      "width_m": 12.0,
      "depth_m": 9.0,
-     "roof_form": "flat"
+     "roof_form": "gable",
+     "pitch_deg": 22
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.25
     }
    }
   ],
@@ -882,7 +914,7 @@
    {
     "id": "prt-casa-urbana-rebocada",
     "label": "Rendered town house",
-    "weight": 0.3,
+    "weight": 0.24,
     "eras": "before 1950",
     "wall": {
      "material": "render_smooth",
@@ -1121,7 +1153,7 @@
    {
     "id": "prt-casa-urbana-azulejo",
     "label": "Tile-fronted town house",
-    "weight": 0.18,
+    "weight": 0.07,
     "eras": "1850 to 1930",
     "wall": {
      "material": "ceramic_tile",
@@ -1239,7 +1271,7 @@
    {
     "id": "prt-casa-terrea-banda",
     "label": "Single-storey white row house with a coloured band",
-    "weight": 0.16,
+    "weight": 0.3,
     "eras": "before 1970",
     "wall": {
      "material": "render_smooth",
@@ -1334,7 +1366,7 @@
    {
     "id": "prt-casa-urbana-granito",
     "label": "Granite town house",
-    "weight": 0.08,
+    "weight": 0.09,
     "eras": "before 1930",
     "wall": {
      "material": "stone_ashlar",
@@ -1448,7 +1480,7 @@
    {
     "id": "prt-moradia-geminada",
     "label": "Semi-detached rendered pair",
-    "weight": 0.08,
+    "weight": 0.1,
     "wall": {
      "material": "render_smooth",
      "palette": [
@@ -1560,7 +1592,7 @@
    {
     "id": "prt-predio-rebocado",
     "label": "Rendered block with balconies",
-    "weight": 0.34,
+    "weight": 0.4,
     "eras": "1960 to 2000",
     "wall": {
      "material": "render_smooth",
@@ -1628,18 +1660,19 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.5,
-      "membrane": 0.3,
-      "fibre_cement": 0.2
+      "clay_pantile": 0.6,
+      "concrete_tile": 0.1,
+      "membrane": 0.2,
+      "fibre_cement": 0.1
      },
      "fallback_palette": [
       {
        "colour": "#b5583c",
-       "weight": 0.5
+       "weight": 0.6
       },
       {
        "colour": "#b8b4aa",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#6f7175",
@@ -1653,7 +1686,7 @@
      "kind": "balcony, often glazed in"
     },
     "typical": {
-     "storeys": 5,
+     "storeys": 4,
      "width_m": 20.0,
      "depth_m": 14.0,
      "roof_form": "hip",
@@ -1668,7 +1701,7 @@
    {
     "id": "prt-predio-azulejo",
     "label": "Tile-clad block",
-    "weight": 0.18,
+    "weight": 0.17,
     "eras": "1960 to 1990",
     "wall": {
      "material": "ceramic_tile",
@@ -1740,25 +1773,25 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.4,
-      "membrane": 0.4,
+      "clay_pantile": 0.6,
+      "membrane": 0.2,
       "fibre_cement": 0.2
      },
      "fallback_palette": [
       {
        "colour": "#b5583c",
-       "weight": 0.4
+       "weight": 0.6
       },
       {
        "colour": "#b8b4aa",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#6f7175",
-       "weight": 0.3
+       "weight": 0.2
       }
      ],
-     "eaves_m": 0.0
+     "eaves_m": 0.3
     },
     "balcony": {
      "share": 0.75,
@@ -1768,13 +1801,14 @@
      "storeys": 6,
      "width_m": 22.0,
      "depth_m": 14.0,
-     "roof_form": "flat"
+     "roof_form": "hip",
+     "pitch_deg": 18
     }
    },
    {
     "id": "prt-predio-suburbano-alto",
     "label": "Tall suburban slab block",
-    "weight": 0.16,
+    "weight": 0.11,
     "eras": "1965 to 2000",
     "wall": {
      "material": "render_smooth",
@@ -1880,7 +1914,7 @@
    {
     "id": "prt-predio-antigo",
     "label": "Old rendered or tiled block with iron balconies",
-    "weight": 0.14,
+    "weight": 0.08,
     "eras": "1760 to 1930",
     "note": "Attic storeys and dormers (águas-furtadas) cannot be shown.",
     "wall": {
@@ -2003,8 +2037,8 @@
    {
     "id": "prt-predio-moderno",
     "label": "Recent block with glass balconies",
-    "weight": 0.1,
-    "eras": "2000 to today",
+    "weight": 0.17,
+    "eras": "1995 to today",
     "wall": {
      "material": "render_smooth",
      "palette": [
@@ -2062,35 +2096,41 @@
     },
     "roof": {
      "materials": {
-      "membrane": 0.7,
-      "gravel": 0.3
+      "clay_pantile": 0.5,
+      "concrete_tile": 0.2,
+      "membrane": 0.3
      },
      "fallback_palette": [
       {
-       "colour": "#9a9790",
+       "colour": "#b5583c",
        "weight": 0.5
       },
       {
-       "colour": "#6f7175",
-       "weight": 0.5
+       "colour": "#a04e38",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
       }
      ],
-     "eaves_m": 0.0
+     "eaves_m": 0.3
     },
     "balcony": {
      "share": 0.9,
      "kind": "deep balcony with a glass front"
     },
     "typical": {
-     "storeys": 6,
+     "storeys": 5,
      "width_m": 24.0,
      "depth_m": 15.0,
-     "roof_form": "flat"
+     "roof_form": "hip",
+     "pitch_deg": 15
     }
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.04,
+    "weight": 0.03,
     "note": "Public housing estates; a small share (judgement)."
    },
    {
@@ -2664,12 +2704,12 @@
   "industrial_shed": [
    {
     "use": "intl-steel-portal-shed",
-    "weight": 0.3
+    "weight": 0.27
    },
    {
     "id": "prt-pavilhao-prefabricado",
     "label": "Precast concrete industrial unit",
-    "weight": 0.25,
+    "weight": 0.3,
     "eras": "1975 to today",
     "wall": {
      "material": "concrete_panel",
@@ -2774,7 +2814,7 @@
    },
    {
     "use": "intl-block-workshop",
-    "weight": 0.12
+    "weight": 0.1
    },
    {
     "id": "prt-fabrica-antiga",

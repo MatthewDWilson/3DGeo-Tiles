@@ -6,201 +6,201 @@
  "looks": {
   "sgp-black-and-white": {
    "description": "Colonial government bungalow: two storeys of white-painted render with black timber posts, shutters and blinds, broad verandas and a large hipped clay tile roof, in garden estates.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: about 600 such bungalows remain, built mostly 1903-1928, whitewashed with dark timber, high roofs, broad eaves and verandas (sgp-13); 600 of some 10,600 detached houses gives the weight (sgp-6). Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (detached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class detached_house"
   },
   "sgp-bungalow-1970s": {
    "description": "Single- or two-storey house of the 1960s and 1970s with a low-pitched roof, broad eaves, louvre or steel-framed windows and a car porch; many remain between rebuilt neighbours.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 8,930 households in bungalows in 2020 and 10,638 detached houses in 2013 (sgp-2, sgp-6); the 12 m and 15.5 m height envelope with an attic (sgp-12). The weight of this look among detached houses is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (detached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class detached_house"
   },
   "sgp-bungalow-modern": {
    "description": "Two-storey house with an attic, rebuilt to the plot limits: white and grey rendered boxes with full-height glazing, timber or aluminium screens, a flat or low metal roof and a car porch.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 8,930 households in bungalows in 2020 and 10,638 detached houses in 2013 (sgp-2, sgp-6); the 12 m and 15.5 m height envelope with an attic (sgp-12). The weight of this look among detached houses is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (detached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class detached_house"
   },
   "sgp-bungalow-modern-dark": {
    "description": "Rebuilt contemporary house finished in charcoal render, dark metal panels or dark timber screens.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 8,930 households in bungalows in 2020 and 10,638 detached houses in 2013 (sgp-2, sgp-6); the 12 m and 15.5 m height envelope with an attic (sgp-12). The weight of this look among detached houses is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (detached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class detached_house"
   },
   "sgp-bungalow-tile-roof": {
    "description": "Two-storey detached house of rendered brick, painted white or cream, with a car porch, an upstairs balcony and a hipped roof of clay or concrete tiles, in the landed housing estates.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 8,930 households in bungalows in 2020 and 10,638 detached houses in 2013 (sgp-2, sgp-6); the 12 m and 15.5 m height envelope with an attic (sgp-12). The weight of this look among detached houses is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (detached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class detached_house"
   },
   "sgp-cluster-house": {
    "description": "One house of a row. Three-storey strata town house in a gated cluster, rendered in white and beige with balconies and a shared basement car park.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 38,873 terrace houses in 2013 (sgp-6); the height envelope (sgp-11). The weight of this look among terrace houses is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (attached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class terrace_row"
   },
   "sgp-condo-lowrise": {
    "description": "Four- or five-storey private condominium block in painted render and glass with a balcony to every flat, over a basement car park and beside a pool.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: private non-landed dwellings numbered 354,152 in 2026 against 1,167,093 public flats (sgp-3, sgp-5), but private buildings are not counted, so the weight is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (apartment_block)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class apartment"
   },
   "sgp-condo-tower": {
    "description": "Private condominium tower of 20 to 40 storeys in painted concrete and glass with a balcony to every flat, standing in landscaped grounds.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: no count of private towers; the weight is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (tower)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class apartment and office"
   },
   "sgp-farm-indoor": {
    "description": "Enclosed two- or three-storey building for indoor vegetable, egg or fish production, clad in insulated metal panels with few openings.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 153 land-based farms in 2024 (sgp-23); nothing on their buildings. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (farm_building)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class rural_farm"
   },
   "sgp-farm-office": {
    "description": "Single-storey rendered or sheet-clad office, shop or workers' room at a farm or nursery, under a low metal roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 153 land-based farms in 2024 (sgp-23); nothing on their buildings. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (farm_building)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class rural_farm"
   },
   "sgp-farm-open-shed": {
    "description": "Open-sided steel shed over fish tanks, potting benches or machinery, with a metal roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 153 land-based farms in 2024 (sgp-23); nothing on their buildings. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (farm_building)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class rural_farm"
   },
   "sgp-farm-shade-house": {
    "description": "Low wide growing house for vegetables, orchids or ornamental plants: a light steel frame covered in netting or plastic sheet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement. Singapore has very little farmland; this whole class is of small importance and is the least certain part of the pack.",
+   "evidence": "Survey SGP.md: 153 land-based farms in 2024 (sgp-23); nothing on their buildings. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (farm_building)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class rural_farm"
   },
   "sgp-flatted-factory": {
    "description": "Flatted factory or light-industrial block of five to nine storeys: a long painted concrete slab with continuous bands of windows, goods lifts and loading bays at ground level.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: flatted factories and estates are named in sgp-22; total floor space only (sgp-25). Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (industrial_shed)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class industrial"
   },
   "sgp-good-class-bungalow": {
    "description": "Large two-storey house on a big plot, with wings round a garden court or pool, deep eaves and a hipped tile roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 8,930 households in bungalows in 2020 and 10,638 detached houses in 2013 (sgp-2, sgp-6); the 12 m and 15.5 m height envelope with an attic (sgp-12). The weight of this look among detached houses is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (detached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class detached_house"
   },
   "sgp-hawker-centre": {
    "description": "Open-sided food centre or wet market: a broad single-storey hall of stalls and tables under a large pitched metal roof on concrete columns, without outer walls.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 114 hawker centres in 2018 (sgp-17) and 107 market or hawker blocks in the register (sgp-4): few buildings, hence the low weight. The form is the writer's knowledge. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (shop_office_lowrise)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class shop_commercial"
   },
   "sgp-hdb-newer-block": {
-   "description": "Newer public housing block of 12 to 16 storeys of precast concrete, with flats grouped round lift lobbies instead of long corridors, bay windows and air-conditioner ledges, painted in light colours with accents.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "description": "Public housing block of 14 to 19 storeys, most often 16, built since 1995 in precast concrete, with flats grouped round lift lobbies instead of long corridors, bay windows and air-conditioner ledges, painted in light colours with accents.",
+   "evidence": "Survey SGP.md: the block register (sgp-4): 2,875 public blocks of 14-19 storeys since 1995, commonest height 16. Weight from the register; the public share of the class is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (apartment_block)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class apartment"
   },
   "sgp-hdb-point-block": {
-   "description": "Square point block of 20 to 25 storeys with four flats to a floor round a central core, in painted concrete.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "description": "Square point block of 20 to 25 storeys built from the 1970s to 1994, with four flats to a floor round a central core, in painted concrete.",
+   "evidence": "Survey SGP.md: the block register (sgp-4): 388 public blocks of 20-29 storeys completed 1965-1994. Weight from the register. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (tower)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class apartment and office"
   },
   "sgp-hdb-shop-row": {
    "description": "Two-storey block of the public housing neighbourhood centres: shops, clinics and coffee shops along a covered walkway, with a storey of flats or offices above, in painted concrete.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: the housing board manages 13,439 shops (sgp-3); its register has 595 commercial blocks without flats, 327 of one or two storeys, and 356 low blocks of flats over shops (sgp-4). The weight is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (shop_office_lowrise)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class shop_commercial"
   },
   "sgp-hdb-slab-block": {
-   "description": "Public housing slab block of 10 to 13 storeys: a long thin painted concrete block with a common access corridor along one side, bedroom windows and service yards along the other, an open ground floor (void deck) and a flat roof; repainted every few years in white with coloured bands.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "description": "Public housing slab block of 10 to 13 storeys, most often 12, built from 1965 to 1994: a long thin painted concrete block of about 110 flats with a common access corridor along one side, bedroom windows and service yards along the other, an open ground floor (void deck) and a flat roof; repainted in white with coloured bands.",
+   "evidence": "Survey SGP.md: the block register (sgp-4): of 10,817 public blocks, 3,542 have 10-13 storeys and date from 1965-1994, the commonest height is 12, and the median block holds 110 flats. Weight from the register; the public share of the class (0.70) is judgement. Form from sgp-14 and sgp-20. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (apartment_block)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class apartment"
   },
   "sgp-hdb-tower": {
-   "description": "Public housing block of 25 to 40 storeys in painted precast concrete, with stacked windows, bay windows and air-conditioner ledges, linked blocks and a multi-storey car park beside it.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "description": "Public housing block of 20 to 40 storeys and more, built since 1995 in painted precast concrete, with stacked windows, bay windows and air-conditioner ledges, linked blocks and a multi-storey car park beside it.",
+   "evidence": "Survey SGP.md: the block register (sgp-4): 955 public blocks of 20 storeys or more since 1995, 344 of them of 30 or more. Weight within public towers from the register; the public share of the class (0.46) is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (tower)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class apartment and office"
   },
   "sgp-hdb-walkup": {
-   "description": "Three- or four-storey walk-up flats of the early public estates (Tiong Bahru, Queenstown and the like) and older estates: rendered, white-painted, with a flat or low tile roof and sometimes shops below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "description": "Three- to five-storey walk-up block of about 24 flats: most are low blocks of the public housing towns of 1980 to 1994, a few are the early estates (Tiong Bahru from 1936, Queenstown); rendered and painted, with a flat or low tile roof and sometimes shops below.",
+   "evidence": "Survey SGP.md: the block register (sgp-4): 1,000 public blocks of up to five storeys, 772 of them of 1980-1994, median 24 flats; pre-war flats at Tiong Bahru (sgp-19). Weight from the register. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (apartment_block)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class apartment"
   },
   "sgp-mall-podium": {
    "description": "Suburban shopping mall or commercial podium of four to seven storeys, faced in metal or composite panels with large blank areas, glazed entrances and a rooftop car park or garden.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: no statistics by building; 1970s concrete mixed-use blocks are named in sgp-15. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (commercial_midrise)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class office"
   },
   "sgp-ramp-up-warehouse": {
    "description": "Multi-storey logistics or industrial building of four to eight tall storeys, clad in metal panels, with a vehicle ramp to every floor and loading docks along the sides.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: flatted factories and estates are named in sgp-22; total floor space only (sgp-25). Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (industrial_shed)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class industrial"
   },
   "sgp-semi-detached": {
    "description": "A pair of two-storey semi-detached houses of rendered brick, each with a car porch and side garden, under a hipped tile roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 21,538 semi-detached against 38,873 terrace houses in 2013, and 20,683 households in 2020, give the weight (sgp-2, sgp-6). Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (attached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class terrace_row"
   },
   "sgp-shophouse": {
    "description": "One unit of a row. Two- or three-storey shophouse of the conservation areas (Chinatown, Little India, Kampong Glam, Geylang, Joo Chiat): a narrow rendered front in white or a pastel, timber-shuttered windows above, a covered five-foot way, and a long clay tile roof with party walls rising above it.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 7,091 conserved buildings, most of them shophouses (sgp-15); two or three storeys, party walls 30 cm above a clay tile roof, shuttered windows, five-foot way, 1840s to 1960s (sgp-10). The weight follows from that count against the public shop blocks and is otherwise judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (shop_office_lowrise)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class shop_commercial"
   },
   "sgp-shophouse-modern": {
    "description": "One unit of a row. Three- or four-storey shophouse of the 1950s to 1970s with a plain rendered front, bands of steel or aluminium windows, a covered walkway and a flat roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: plain post-war shophouses are named in the literature (sgp-16); the weight is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (shop_office_lowrise)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class shop_commercial"
   },
   "sgp-strata-block-1970s": {
    "description": "Mid-rise shopping-and-office or shopping-and-flats block of the 1970s, a concrete frame faced in paint or small mosaic tiles, with bands of windows above a shopping podium.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: no statistics by building; 1970s concrete mixed-use blocks are named in sgp-15. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (commercial_midrise)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class office"
   },
   "sgp-terrace-factory": {
    "description": "One unit of a row. Two-storey terrace workshop or motor works of the industrial estates, with a roller door below, offices above and a metal roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: flatted factories and estates are named in sgp-22; total floor space only (sgp-25). Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (industrial_shed)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class industrial"
   },
   "sgp-terrace-postwar": {
    "description": "One house of a row. Two-storey terrace house about 6 m wide, of rendered brick with a car porch, a balcony or window above and a tile roof, in the private landed estates.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 38,873 terrace houses in 2013 (sgp-6); the height envelope (sgp-11). The weight of this look among terrace houses is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (attached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class terrace_row"
   },
   "sgp-terrace-rebuilt": {
    "description": "One house of a row. Terrace house rebuilt to two storeys and an attic: a white and grey rendered front with full-width glazing and screens, a flat or mono-pitch metal roof, and a car porch.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 38,873 terrace houses in 2013 (sgp-6); the height envelope (sgp-11). The weight of this look among terrace houses is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (attached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class terrace_row"
   },
   "sgp-terrace-rebuilt-dark": {
    "description": "One house of a row. Rebuilt terrace house with a charcoal rendered or dark metal-screened front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: 38,873 terrace houses in 2013 (sgp-6); the height envelope (sgp-11). The weight of this look among terrace houses is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (attached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class terrace_row"
   },
   "sgp-terrace-shophouse-house": {
    "description": "One house of a row. Pre-war two-storey terrace house of the conservation areas: a narrow rendered front in a pastel colour with shuttered full-height windows, ornamental plaster and tiles, a covered five-foot way and a clay tile roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: the form follows the planning authority's shophouse description: party walls, clay tile roof, shuttered full-height windows, five-foot way (sgp-10). Its weight is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (attached_house)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class terrace_row"
   },
   "sgp-walkup-private": {
    "description": "Three- or four-storey private walk-up apartment block of the 1960s and 1970s, rendered and painted, with balconies and a flat or low hipped roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey SGP.md: private non-landed dwellings numbered 354,152 in 2026 against 1,167,093 public flats (sgp-3, sgp-5), but private buildings are not counted, so the weight is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: Singapore is not in the survey yet (apartment_block)"
+   "survey": "docs/reference/building-styles/SGP.md, sgp-country, class apartment"
   }
  }
 }

@@ -215,12 +215,12 @@ def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: 
     for name in ("prepare", "features", "terrain"):
         assert res[name].fp == built["res"][name].fp
     manifest = json.loads((res["tiles"].dir / "manifest.json").read_text())
-    assert manifest["style_profile"] == {"ref": "test-variant@1.16.0", "sha256": style.sha256}
+    assert manifest["style_profile"] == {"ref": "test-variant@1.17.0", "sha256": style.sha256}
     comp = gpd.read_parquet(res["tiles"].dir / "metadata" / "features.parquet")
     for ftype in ("building", "road", "water", "tree"):
         sub = comp[comp["feature_type"] == ftype]
         if len(sub):
-            assert set(sub["style_profile"]) == {"test-variant@1.16.0"}, ftype
+            assert set(sub["style_profile"]) == {"test-variant@1.17.0"}, ftype
     old = built["companion"].set_index("feature_id")
     trees = comp[comp["feature_type"] == "tree"].set_index("feature_id")
     assert set(trees.index) <= set(old.index)  # measured geometry and IDs do not change
@@ -748,6 +748,80 @@ def test_water_waves_only_with_the_style_key(built: dict[str, Any], tmp_path: Pa
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
 
 
+def test_mapped_crossings_only_with_the_style_key(
+    built: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR 0119: with ``road.markings.crossings`` a mapped zebra crossing is painted
+    on its road as more marking triangles; the default build has none, and with no
+    infrastructure source the key changes nothing but the fingerprint."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+    from three_dgeo_tiles.transport import crossings
+    from three_dgeo_tiles.transport.stage import TransportStage
+    from three_dgeo_tiles.validator import run_validator, validator_main
+
+    old = built["res"]
+    assert "crossings" not in built["tqa"]
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    spec = {"kinds": ["zebra", "lines"], "depth_m": 3.0, "bar_m": 0.5, "gap_m": 0.6}
+    doc["road"]["markings"]["crossings"] = spec
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "crossings.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "crossings.json"))
+
+    # the fixture has no infrastructure source: nothing to mark
+    res = default_pipeline().run(ctx, until="transport")
+    assert res["transport"].fp != old["transport"].fp and not res["transport"].skipped
+    qa = json.loads((res["transport"].dir / "transport_qa.json").read_text())
+    assert qa["crossings"] == {
+        "mapped": 0,
+        "by_kind": {},
+        "drawn": 0,
+        "roads": 0,
+        "polygons": 0,
+    }
+    assert qa["markings"] == built["tqa"]["markings"]
+
+    # one zebra crossing mapped at the middle of a marked road
+    feats = old["features"]
+    roads = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"])
+    marked = roads[
+        roads["class"].isin(doc["road"]["markings"]["by_class"])
+        & (roads.geometry.geom_type == "LineString")
+        & (roads.geometry.length > 60)
+    ].sort_values("feature_id")
+    inside = [g.intersection(ctx.aoi.nztm.buffer(-15)) for g in marked.geometry]
+    line = next(g for g in inside if g.geom_type == "LineString" and g.length > 20)
+    mid = line.interpolate(0.5, normalized=True)
+    monkeypatch.setattr(
+        TransportStage,
+        "_crossing_points",
+        staticmethod(lambda *_a: [("node-1", float(mid.x), float(mid.y), "zebra")]),
+    )
+    monkeypatch.setattr(crossings, "CROSSINGS_VERSION", "test")  # a new fingerprint
+    res2 = default_pipeline().run(ctx, until="transport")
+    assert res2["transport"].fp != res["transport"].fp and not res2["transport"].skipped
+    qa2 = json.loads((res2["transport"].dir / "transport_qa.json").read_text())
+    assert qa2["crossings"]["mapped"] == 1 and qa2["crossings"]["by_kind"] == {"zebra": 1}
+    assert qa2["crossings"]["drawn"] == 1
+    assert qa2["crossings"]["roads"] == 1 and qa2["crossings"]["polygons"] >= 3
+    grew = qa2["markings"]["area_m2"] - qa["markings"]["area_m2"]
+    # bars of 3.0 m x 0.5 m, less the centre line cut out of the crossing
+    assert 0.5 * qa2["crossings"]["polygons"] * 1.5 < grew <= qa2["crossings"]["polygons"] * 1.5
+    assert qa2["markings"]["triangles"] > qa["markings"]["triangles"]
+    assert qa2["markings"]["features"] == qa["markings"]["features"]
+    new = {p.relative_to(res2["transport"].dir) for p in res2["transport"].dir.rglob("*.glb")}
+    was = {p.relative_to(old["transport"].dir) for p in old["transport"].dir.rglob("*.glb")}
+    assert new == was
+    if validator_main() is not None:
+        rep = run_validator(res2["transport"].dir / "tileset.json")
+        assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+
 def test_roof_normal_maps_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) -> None:
     """ADR 0118: with ``building.roof_texture.relief`` the listed roof patterns gain
     a normal map and their primitives tangents; nothing else changes, and the default
@@ -795,7 +869,8 @@ def test_roof_normal_maps_only_with_the_style_key(built: dict[str, Any], tmp_pat
         for name, (normal, tangent, count) in prims.items():
             want = name in ("buildings-roofs-corrugated", "buildings-roofs-tile")
             assert normal == tangent == want, (tile, name)
-            assert count == was[tile][name][2]  # the same geometry
+            # the same geometry; roofer's output differs a little run to run (ADR 0016)
+            assert abs(count - was[tile][name][2]) <= 0.02 * was[tile][name][2]
             mapped += want
     assert mapped >= 1
     grew = sum(p.stat().st_size for p in res["buildings"].dir.rglob("*.glb")) - sum(

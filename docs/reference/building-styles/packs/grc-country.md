@@ -1,9 +1,13 @@
-# grc-country (Greece): first draft, writer's general knowledge, no sources consulted
-- Looks: 44 (27 own, 17 shared uses). detached 7, attached 6, apartment 5, shop 6 (4 shared), midrise 6 (4 shared), tower 3 (all shared), shed 6 (5 shared), farm 5 (1 shared).
-- Most characteristic: the polykatoikia, a 5 to 7 storey concrete-frame block with continuous balconies and awnings (three looks, 0.87 of apartment blocks); the two-storey concrete-frame family house with wrap-round balconies, flat slab roof or low tiled roof; neoclassical town houses; whitewashed cubic island houses.
-- Non-rectangular houses: `grc-monokatoikia-keramidi` and `grc-nisiotiko` (L); farm `grc-petrino-agrotiko` (L).
-- Dark: rare; `grc-skouro-monterno` (0.03).
-- Regions that would need their own pack: Athens and Thessaloniki (dense polykatoikia fabric); the Aegean islands, above all the Cyclades (white cubic houses; here only 0.08 to 0.10 by population); the mountain north-west and Pelion (stone walls, stone-slab roofs); Crete and the Ionian islands (Venetian-influenced, tiled, coloured render).
-- Least sure of: the flat-roof versus tiled-roof split on houses (0.30 against 0.28); the attached class as a whole (Greek towns have few true terraces; these are street houses built wall to wall); farm buildings; towers (Greece has almost none, so the class is three shared looks, kept only because it is required).
+# grc-country (Greece) 0.2.0: revised from the survey (docs/reference/building-styles/GRC.md); confidence medium
+- Looks: 47 (30 own, 17 shared uses). detached 7, attached 7, apartment 6, shop 7 (4 shared), midrise 6 (4 shared), tower 3 (all shared), shed 6 (5 shared), farm 5 (1 shared). Non-rectangular houses: `grc-monokatoikia-keramidi`, `grc-nisiotiko` (L).
+- Change 1, single-storey houses: half of all buildings have a ground floor only (ELSTAT 2021, grc-2), so `grc-palio-isogeio` rose from 0.14 to 0.30 and `grc-isogeio-plaka` (0.12) and `grc-isogeio-seira` (0.14) were added; `no_lidar` storeys follow the census.
+- Change 2, roofs: tiles cover 51.5% of buildings and terraces 38.8% (grc-6), so flat-roofed houses fell from 0.48 to 0.36 of the class; the two-storey flat-roofed house fell from 0.30 to 0.14.
+- Change 3, apartment sizes: 62% of apartment buildings hold three to five dwellings (grc-4), so `grc-polykatoikia-mikri` rose from 0.19 to 0.37 and the large polykatoikia fell from 0.42 to 0.22; `grc-polykatoikia-mikri-pilotis` (0.10) added because 177,529 buildings stand on pilotis (grc-2).
+- Other changes: concrete-frame workshop 0.22 to 0.40 and steel shed 0.34 to 0.20 (metal frames are 1.3% of buildings); `grc-xenodocheio-mikro` added (64,814 hotel and lodging buildings); `grc-skouro-monterno` dropped (no evidence for dark houses); island houses 0.08 to 0.05.
+- The attached class is now founded: 34.5% of buildings touch a neighbour (grc-6).
+- Strongest sources: ELSTAT 2021 Buildings Census tables 1, 2, 4, 6 and 9; ELSTAT 2011 leaflet (material by use); World Housing Encyclopedia report 15; TABULA Greece.
+- Still judgement: every colour, window, balcony share and size (no photograph could be viewed); how the national roof and material shares divide between houses, flats and sheds (the cross-tables were too large to fetch); hip against gable; detached against attached; all farm looks; towers.
+- Why medium: house and apartment weights rest on census counts of storeys, roof kind, frame material, pilotis and dwellings per building, though not cross-tabulated by class.
+- Regions that would need their own pack: northern Greece (tiled roofs on 69% of buildings, terraces on 19%); Athens and Thessaloniki; the Aegean islands, above all the Cyclades; Epirus, Pelion and the Mani (stone); Crete and the Ionian islands.
 - Materials missing: none essential. Marble cladding uses `stone_ashlar`; whitewash over rubble uses `render_rough`.
-- Cannot be expressed: pilotis (open ground floor; given as a deep recessed porch); set-back top storeys; awnings; solar water heaters and starter bars on roofs; projecting bays (erkers); outside stairs; pergolas; rounded Cycladic corners and vaults.
+- Cannot be expressed: pilotis (given as a deep recessed porch); set-back top storeys; awnings; solar water heaters and starter bars on roofs; projecting bays; outside stairs; pergolas; rounded Cycladic corners and vaults.

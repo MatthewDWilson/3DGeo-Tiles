@@ -6,207 +6,207 @@
  "looks": {
   "ago-adobe-house": {
    "description": "A house of sun-dried earth blocks, bare or mud-plastered, under zinc sheets or grass: the ordinary house of Huambo, Bie, Huila and of small towns inland.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The national share against block houses is a guess.",
+   "evidence": "Survey: house weights follow the IDREA 2018-19 sample of 12,402 households (walls adobe 44.0%, cement block 30.5%, pau-a-pique 11.1%, brick 1.4%; roofs zinc 80.3%, grass 12.4%, fibre cement 3.6%, concrete slab 1.7%, tile 1.6%; ago-5, ago-6). The counts are unweighted, so the weights are approximate. Raised from 0.14 to 0.34: adobe is the commonest wall (44%). Its roofs are mostly zinc, as for the country. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-adobe-outbuilding": {
    "description": "A small store, kitchen or animal house of earth blocks in a village compound.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no rural wall or roof table was read; 93% of rural households have earth floors (ago-1). The farm weights are unchanged and still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-armazem-shop": {
    "description": "A deep shed-like store selling building materials or food in bulk, with a wide shuttered front on the road.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-block-farm-store": {
    "description": "A plain store for seed, fertiliser and tools on a smallholding or a cooperative.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no rural wall or roof table was read; 93% of rural households have earth floors (ago-1). The farm weights are unchanged and still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-cantina-row": {
    "description": "The ordinary shops of a street or market edge: a line of block rooms opening by steel doors or shutters, painted in the colours of a phone company or a beer.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-centralidade-block": {
    "description": "The block of the new state towns (Kilamba, Sequele, Zango 5, and one beside each provincial capital): a plain concrete slab block in rows, each group painted in its own pastel colour with white bands.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: Kilamba alone has 710 blocks with 20,000 flats of five to 11 storeys (ago-9), and about 3,000 five-storey flats were built after independence (ago-8); no statistic gives the apartment share of dwellings, so the split between the looks is still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-centralidade-low": {
    "description": "The low block of the smaller new towns and social-housing estates.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: Kilamba alone has 710 blocks with 20,000 flats of five to 11 storeys (ago-9), and about 3,000 five-storey flats were built after independence (ago-8); no statistic gives the apartment share of dwellings, so the split between the looks is still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-colonial-arcade-shop": {
    "description": "The commercial building of colonial town centres: shops behind a covered pavement with offices or a flat above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-colonial-modernist-block": {
    "description": "The modernist block of central Luanda, Lobito, Benguela and Huambo: a concrete frame on pilotis or over shops, access galleries, deep balconies, pierced block screens and sun-breakers, now weathered and patched.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: Kilamba alone has 710 blocks with 20,000 flats of five to 11 storeys (ago-9), and about 3,000 five-storey flats were built after independence (ago-8); no statistic gives the apartment share of dwellings, so the split between the looks is still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-colonial-row-house": {
    "description": "One house of a row in a colonial bairro for workers or railway staff (Lobito, Huambo, Luanda): rendered masonry, tiled or fibre-cement roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-colonial-villa": {
    "description": "A villa of the 1940s to 1970s in Huambo, Lubango, Benguela, Lobito and the old Luanda suburbs: rendered masonry in white or pastel, Marseille tiles, a porch.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the IDREA 2018-19 sample of 12,402 households (walls adobe 44.0%, cement block 30.5%, pau-a-pique 11.1%, brick 1.4%; roofs zinc 80.3%, grass 12.4%, fibre cement 3.6%, concrete slab 1.7%, tile 1.6%; ago-5, ago-6). The counts are unweighted, so the weights are approximate. Cut from 0.08 to 0.04: tiles roof 1.6% of homes. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-condominium-town-house": {
    "description": "One house of a row in a gated condominium in Luanda Sul or Lobito.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-condominium-villa": {
    "description": "A two-storey villa in a gated condominium of Luanda Sul (Talatona, Benfica) or a provincial capital: white render, large aluminium windows, flat or low tiled roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the IDREA 2018-19 sample of 12,402 households (walls adobe 44.0%, cement block 30.5%, pau-a-pique 11.1%, brick 1.4%; roofs zinc 80.3%, grass 12.4%, fibre cement 3.6%, concrete slab 1.7%, tile 1.6%; ago-5, ago-6). The counts are unweighted, so the weights are approximate. Cut from 0.08 to 0.06, with fewer clay tiles. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-fazenda-store": {
    "description": "A long store or drying building of a Portuguese-period coffee, sisal or cattle estate (Uige, Cuanza Sul, Huila), many now half used.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many remain in use is a guess.",
+   "evidence": "Survey: tile roofs are 1.6% of homes (ago-6), so clay tile is cut from half to a fifth of these roofs; the look and its weight are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-glazed-midrise": {
    "description": "An office, bank or ministry building since about 2005: composite panel and reflective glass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-masonry-warehouse": {
    "description": "The warehouse or factory of the colonial industrial zones (Viana, Cazenga, Lobito port): rendered walls with high vents, steel trusses, corrugated roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-modernist-office": {
    "description": "The office or mixed block of the Luanda baixa and of Lobito and Huambo centres: a concrete frame with ribbon windows behind fins or grilles, shops under an arcade.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-modernist-tower": {
    "description": "A tall residential or mixed slab of late-colonial Luanda and Lobito: concrete frame, galleries and balconies on every floor, weathered render.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: Luanda has 33 buildings of 50 m or more, of 13 to 35 floors (median about 26); all but one were finished between 2003 and 2018 (ago-10). Cut from 0.22 to 0.12: only one of the 33 dates from before independence. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-musseque-block-house": {
    "description": "The house of the musseques of Luanda and of the edge of every town: unplastered cement block, small steel windows, a low single-pitch roof of zinc sheets weighted with stones, in a walled yard.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the IDREA 2018-19 sample of 12,402 households (walls adobe 44.0%, cement block 30.5%, pau-a-pique 11.1%, brick 1.4%; roofs zinc 80.3%, grass 12.4%, fibre cement 3.6%, concrete slab 1.7%, tile 1.6%; ago-5, ago-6). The counts are unweighted, so the weights are approximate. Cut from 0.30 to 0.20; with the plastered block house it carries the 31% of block walls. The bare-against-plastered split is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-musseque-room-row": {
    "description": "One room of a row: rented rooms of bare or part-plastered block along the side of a yard in the musseques, each with a steel door and a small window.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-new-private-block": {
    "description": "A block of the oil-boom years in Luanda (Talatona, Maianga, Alvalade): render and tinted glass, glazed balconies, a guarded entrance.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: Kilamba alone has 710 blocks with 20,000 flats of five to 11 storeys (ago-9), and about 3,000 five-storey flats were built after independence (ago-8); no statistic gives the apartment share of dwellings, so the split between the looks is still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-new-residential-tower": {
    "description": "An apartment tower of the 2005 to 2015 boom on the Luanda bay front and hills.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: Luanda has 33 buildings of 50 m or more, of 13 to 35 floors (median about 26); all but one were finished between 2003 and 2018 (ago-10). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-owner-walkup": {
    "description": "A self-built concrete-frame block with flats or rooms over a shop, plastered at the front and often bare block at the sides.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: Kilamba alone has 710 blocks with 20,000 flats of five to 11 storeys (ago-9), and about 3,000 five-storey flats were built after independence (ago-8); no statistic gives the apartment share of dwellings, so the split between the looks is still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-pau-a-pique-house": {
    "description": "The village house of the north and east: poles and mud (pau-a-pique) under a grass roof, rectangular, often with no window.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Round houses of the south and east are left out.",
+   "evidence": "Survey: house weights follow the IDREA 2018-19 sample of 12,402 households (walls adobe 44.0%, cement block 30.5%, pau-a-pique 11.1%, brick 1.4%; roofs zinc 80.3%, grass 12.4%, fibre cement 3.6%, concrete slab 1.7%, tile 1.6%; ago-5, ago-6). The counts are unweighted, so the weights are approximate. Raised from 0.08 to 0.14 (pau-a-pique 11%) and given zinc on 45% of roofs, so that grass is about 13% of house roofs, as in the sample. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-plastered-block-house": {
    "description": "The finished version of the self-built house: block walls plastered and painted, steel or aluminium windows with grilles, a low gabled sheet roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the IDREA 2018-19 sample of 12,402 households (walls adobe 44.0%, cement block 30.5%, pau-a-pique 11.1%, brick 1.4%; roofs zinc 80.3%, grass 12.4%, fibre cement 3.6%, concrete slab 1.7%, tile 1.6%; ago-5, ago-6). The counts are unweighted, so the weights are approximate. Cut from 0.22 to 0.14. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-poultry-house": {
    "description": "A long low shed with wire-mesh sides above a block wall, round the cities.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no rural wall or roof table was read; 93% of rural households have earth floors (ago-1). The farm weights are unchanged and still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-shop-under-flats": {
    "description": "A self-built concrete-frame building: shops with shutters below, rooms or offices above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-sobrado": {
    "description": "One house of a street in the old centres of Luanda, Benguela and Mocamedes: thick rendered walls, tall shuttered windows, an iron balcony, a tiled roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few survive; the weight may be too high.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-social-row": {
    "description": "One house of a row in a state estate of terraced houses on the edge of a city.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-social-semi": {
    "description": "A pair of small houses in a state resettlement or social-housing estate (the Zango type): rendered block painted in a pastel colour, sheet roof, laid out in grids.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-thatched-granary": {
    "description": "A maize or millet store of poles, basketwork and mud on a platform, with a conical grass roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no rural wall or roof table was read; 93% of rural households have earth floors (ago-1). The farm weights are unchanged and still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-vivenda-l": {
    "description": "A larger one-storey family house in a walled plot, with a front veranda and a projecting wing, as built in the planned suburbs and in new allotments.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the IDREA 2018-19 sample of 12,402 households (walls adobe 44.0%, cement block 30.5%, pau-a-pique 11.1%, brick 1.4%; roofs zinc 80.3%, grass 12.4%, fibre cement 3.6%, concrete slab 1.7%, tile 1.6%; ago-5, ago-6). The counts are unweighted, so the weights are approximate. Cut from 0.10 to 0.08 and its clay tiles replaced by fibre cement and slab: tile is 1.6% of roofs. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-walled-yard-shed": {
    "description": "A lean-to of steel posts and sheets along the wall of a builder's or transport yard, open on one side.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   },
   "ago-zinc-stall": {
    "description": "A stall or bar of corrugated sheets on a timber frame, or a converted shipping container, at markets and roadsides.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Angola, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/AGO.md"
   }
  }
 }

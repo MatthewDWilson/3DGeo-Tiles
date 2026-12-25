@@ -1,9 +1,13 @@
-# nga-country: Nigeria (first draft, writer's knowledge, no sources)
-- Looks: 46 (31 own, 15 shared). Houses: block bungalow .28 (L), rooming house .2, duplex .14 (L), unrendered block .14, mud and zinc .12, northern mud compound .08 (U), Afro-Brazilian storey house .04.
-- Other own looks: 6 attached (row of rooms, terrace duplex, semi duplex, estate semi bungalow, old-town mud row, storey rooming row), 5 flats, 5 shops, rendered office block, apartment tower, block warehouse, 5 farm.
-- Most characteristic: steep many-hipped long-span aluminium roofs over rendered block; rusted zinc roofs of the old towns; rooming houses; lock-up shop rows and plazas.
-- Regions that need their own pack: Lagos and the south-west (rooming houses, storey houses, estates), the far north (flat-roofed mud compounds, Kano), the south-east and Niger Delta, Abuja and the middle belt.
-- Least sure of: the weight of the north (mud, flat roofs) against the south; the shares of unrendered and mud houses; all non-residential weights.
-- Dark: dark houses are rare; charcoal appears only as a small palette share on duplexes, terraces and recent flats. No separate dark look.
-- Materials missing: sandcrete block (concrete_block), laterite mud (adobe), mud flat roof (concrete_slab in a mud colour), long-span aluminium and stone-coated sheet (corrugated_metal, pressed_metal_tile).
-- Cannot be expressed: round rooms and granaries; compound walls and gatehouses; sun-shading fins and vent blocks; parapets in front of pitched roofs; signboards.
+# nga-country (Nigeria) 0.2.0: revised from the survey (docs/reference/building-styles/NGA.md); confidence low
+- Looks: 46 (31 own, 15 shared uses). Detached 7, attached 6, apartment 5, shop 7 (2 shared), mid-rise 6 (5 shared), tower 4 (3 shared), shed 5 (4 shared), farm 6 (1 shared). No look added or dropped; all ids kept.
+- Change 1, mud against block: mud houses raised from 0.20 to 0.34 of houses (`nga-mud-house-zinc` 0.12 to 0.22, `nga-northern-compound` 0.08 to 0.12). Mud walls are 41.7% of rural households and the majority in the North West and North East in the weighted 2023/24 survey, and 38.7% of the 2018/19 sample. In the farm class the block house now leads (0.22 to 0.40), since rural walls are 51.1% cement or concrete.
+- Change 2, duplexes: `nga-duplex` cut from 0.14 to 0.05 and the duplex rows from 0.40 to 0.25 of attached looks. Separate houses of every kind were 19.6% of sample households against 44.5% in compound houses; `no_lidar` two-storey houses go from 0.20 to 0.13.
+- Change 3, roofs: the northern compounds change from a flat mud roof to a low metal sheet roof (mud roofs fell from 13.0% of the 2006 sample to 2.9% in 2018/19); asbestos sheet added to the rooming house (13.1% of roofs in the South West); thatch farm houses cut from 0.15 to 0.10.
+- Smaller changes: storey rooming blocks up among flats (half the Lagos sample lived in multi-household houses); poultry house width 9 m to 8 m.
+- Strongest sources: the General Household Survey-Panel 2023/24 report (nga-1, the only weighted figures); data-dictionary counts of the 2018/19 Living Standards Survey, the 2021 MICS and the 2006 welfare survey (nga-2 to nga-9); a residential stock model and its supplement (nga-11, nga-12).
+- Why low: no census housing table could be opened, the dwelling-type shares are unweighted sample counts, and nothing statistical tells the apartment looks apart.
+- Still judgement: hip against gable and all pitches; rendered against bare block; storeys; every colour, window and size (no photograph could be viewed); all attached looks; every shop, office, tower and shed look, for which the survey found no description.
+- Non-rectangular houses: `nga-block-bungalow` and `nga-duplex` (L), `nga-northern-compound` (U). Dark variants: none; charcoal is only a small palette share.
+- Regions that would need their own pack: the North West and North East (mud compounds); Lagos and the South West (rooming houses, flats, Afro-Brazilian houses, asbestos roofs); the South East and South South (cement nearly everywhere, stilted timber houses in the delta); Abuja and the middle belt.
+- Materials missing: sandcrete block (`concrete_block`), laterite mud (`adobe`), flat mud roof (`concrete_slab` in a mud colour), long-span aluminium and stone-coated sheet (`corrugated_metal`, `pressed_metal_tile`).
+- Not expressible: round rooms and granaries; compound walls and gatehouses; several small buildings in one yard; sun-shading fins and vent blocks; parapets in front of pitched roofs; signboards.

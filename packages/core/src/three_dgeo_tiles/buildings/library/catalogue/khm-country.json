@@ -6,219 +6,225 @@
  "looks": {
   "khm-1960s-municipal-flats": {
    "description": "The long walk-up blocks of the independence years in Phnom Penh, with open stairs, sun-breakers and access galleries, now weathered and much altered.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few remain; the weight may be too high.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement. Few remain; the weight may be too high.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / apartment; no source for this look"
   },
   "khm-block-shed-sheet-roof": {
    "description": "Stores, repair shops, ice works and small factories: plastered brick walls under steel trusses and tin.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / industrial; no source for this look"
   },
   "khm-borey-link-house": {
    "description": "One house of a row in a borey, the developer-built gated estates of Phnom Penh and the provincial towns: identical two- or three-storey houses with a parking forecourt and a small tiled roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Borey estates are mostly rows of two- and three-storey houses (khm-7) mixing villas, link houses and flat houses (khm-10); 310 borey and apartment projects in Phnom Penh by 2022 (khm-11). The weight, roof and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / terrace_row; sources khm-7;khm-10;khm-11"
   },
   "khm-cattle-shelter": {
    "description": "A post-and-roof shelter for the draught cattle with a straw stack beside it.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / rural_farm; no source for this look"
   },
   "khm-colonial-arcaded-shop": {
    "description": "An ochre-washed building with an arcaded ground floor and shuttered upper windows, round the old markets and riverfronts.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / shop_commercial; no source for this look"
   },
   "khm-condominium-tower": {
    "description": "The Phnom Penh and Sihanoukville condominium tower of twenty-five to forty-five storeys: painted concrete with balconies, a parking podium below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "About 126 buildings of 100 m or more in Phnom Penh (22-63 floors) and 11 in Sihanoukville (khm-12); 225 buildings of more than 20 floors (khm-11). Materials and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / office; sources khm-11;khm-12"
   },
   "khm-farm-brick-house": {
    "description": "A newer plastered brick house replacing or standing beside the timber one.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Concrete, brick or stone walls are 15.7% of rural dwellings (khm-1). Form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / rural_farm; sources khm-1"
+  },
+  "khm-farm-sheet-clad-house": {
+   "description": "A village house of a timber frame on posts walled and roofed in corrugated sheet.",
+   "evidence": "Metal-sheet walls are 20.8% of rural dwellings (khm-1). That they stand on posts, the size and colours are judgement. No source describes the house itself.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / rural_farm; sources khm-1"
   },
   "khm-farm-stilt-house": {
    "description": "The village house among sugar palms and paddy: timber on tall posts, cattle, cart and loom underneath, tile or tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Wood walls are 57.1% of rural dwellings, tile roofs 38.0% and iron 51.1% (khm-1); livestock is kept under the house (khm-5); stilt house form (khm-4). Size and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / rural_farm; sources khm-1;khm-4;khm-5"
   },
   "khm-flat-house": {
    "description": "One house of a row: the standard urban building of Cambodia, a concrete-framed unit about 4 m wide and 16 m deep, three or four storeys, a folding metal gate across the whole ground floor, balconies with grilles above, a mezzanine inside.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The shophouse is about 4 m x 16 m, two to four floors, often with a mezzanine (khm-10); it is the main urban type (khm-6). The weight, gate, balconies and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / terrace_row; sources khm-10;khm-6"
   },
   "khm-flats-over-shops": {
    "description": "A row of flat-houses built as one block, each floor let or sold separately, shops below; rooftop additions under tin are usual.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Apartment shophouses, concrete flats over shops built after independence, have grown from two storeys to rows of five or six (khm-9). The weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / apartment; sources khm-9"
   },
   "khm-garment-factory": {
    "description": "The long, low, white-walled factory shed with window bands and roof vents, in walled compounds along the roads out of Phnom Penh and in the special zones.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "1,326 factories, mostly garment, footwear and travel goods, with over 840,000 workers in 2023 (khm-13). The buildings are not described: form, size and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / industrial; sources khm-13"
   },
   "khm-guesthouse-hotel": {
    "description": "A six- to nine-storey hotel on two or three lots with balconies to every room, as in Siem Reap and Phnom Penh.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / office; no source for this look"
   },
   "khm-l-plan-villa": {
    "description": "A larger villa with a forward wing and a columned entrance in the angle, as in the gated estates (borey) round Phnom Penh.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Freestanding villas, many in borey estates, are named as a type (khm-10); concrete, brick or stone walls are 30.5% of dwellings (khm-1). The weight, tile colours and form are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / detached_house; sources khm-10"
   },
   "khm-market-hall": {
    "description": "The town market (phsar): a wide low hall of stalls under steel or timber trusses and tin, open or grilled at the sides.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / shop_commercial; no source for this look"
   },
   "khm-midrise-condominium": {
    "description": "A lift-served block of eight to fifteen storeys from the building boom of the 2010s in Phnom Penh and Sihanoukville.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Phnom Penh counted 1,603 high-rise buildings in 2022 (khm-11); condominiums date from the 2010 strata-title law (khm-10). The weight, height and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / apartment; sources khm-10;khm-11"
   },
   "khm-modern-townhouse": {
    "description": "One house of a row: a recent shophouse or 'link villa' of four or five storeys in white and grey with large glazing and glass rails.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / terrace_row; no source for this look"
   },
   "khm-old-shophouse": {
    "description": "One house of a row: the Chinese and French-period shophouse of the old town centres (Phnom Penh, Battambang, Kampot, Kratie) with louvred shutters and a covered footway.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The Chinese merchant and Sino-Khmer-French shophouse (khm-6, khm-8); rows survive in Kampot and Kratie (khm-14). The weight, tile roof and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / terrace_row; sources khm-6;khm-8;khm-14"
   },
   "khm-palm-thatch-farm-hut": {
    "description": "A small house or field hut walled and roofed in palm leaf on low posts.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Palm-leaf walls stand as timber boards.",
+   "evidence": "Bamboo and leaf walls are 5.5% of rural dwellings and thatch roofs 1.1% in 2021, down from about 21% and 7.5% in the 2012 sample (khm-1 to khm-3). The look is judgement. Palm-leaf walls stand as timber boards.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "khm-palm-thatch-house": {
-   "description": "The poorest rural house: a timber or bamboo frame walled in palm-leaf panels, boards or metal sheets, on low posts, under thatch or tin; a shrinking share.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Its remaining share is a guess; palm-leaf walls stand as timber boards.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / rural_farm; sources khm-1;khm-2;khm-3"
   },
   "khm-panel-front-shop": {
    "description": "A microfinance or bank branch, convenience store, pharmacy or phone shop behind composite panels and glass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / shop_commercial; no source for this look"
   },
   "khm-panel-glass-office": {
    "description": "A bank, microfinance or telecom head office with a panel and blue or green glass front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / office; no source for this look"
   },
   "khm-panel-glass-tower": {
    "description": "A bank, hotel or casino tower with bands of composite panel and tinted glass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / office; no source for this look"
   },
   "khm-pig-poultry-shed": {
    "description": "A long low shed with half-height walls, mesh and curtains under a tin roof, on the commercial farms near the towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / rural_farm; no source for this look"
   },
   "khm-rendered-commercial-midrise": {
    "description": "Shops, clinics, schools and offices in five to eight storeys of painted concrete on a few shophouse lots.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / office; no source for this look"
   },
   "khm-rendered-villa": {
    "description": "The new family house of towns, suburbs and remittance villages: plastered brick on a concrete frame, columns and balustraded balconies, a hipped roof of red, orange or blue tiles, a tiled forecourt behind a wall and gate.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Freestanding villas, many in borey estates, are named as a type (khm-10); concrete, brick or stone walls are 30.5% of dwellings (khm-1). The weight, tile colours and form are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / detached_house; sources khm-10"
   },
   "khm-rental-room-block": {
    "description": "Two to four storeys of single rooms off an open gallery, for workers and students.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / apartment; no source for this look"
   },
   "khm-rice-mill": {
    "description": "A tall tin-clad mill with a raised centre for the elevators and a paddy store beside it, in the rice provinces (Battambang, Prey Veng, Takeo).",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / industrial; no source for this look"
   },
   "khm-rice-store-shed": {
    "description": "A boarded or tin-walled store for paddy, the hand tractor and tools.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / rural_farm; no source for this look"
   },
   "khm-roadside-timber-shop": {
    "description": "A single-storey stall or cafe of timber and sheet, open at the front under a deep tin awning, along every national road.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / shop_commercial; no source for this look"
   },
   "khm-serviced-apartment": {
    "description": "A six- to nine-storey apartment building on two or three shophouse lots, let to foreigners and the middle class.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / apartment; no source for this look"
+  },
+  "khm-sheet-clad-stilt-house": {
+   "description": "A timber frame on posts walled in corrugated metal sheets, grey or rusted, under a sheet roof; the cheap house that has replaced bamboo and leaf walls.",
+   "evidence": "Metal-sheet walls are 17.0% of dwellings (20.8% rural) in 2021 against 7.8% of the 2012 sample, while bamboo and leaf walls fell from 21% to 4.1% (khm-1, khm-2). The weight follows the statistic; that these houses stand on posts is judgement. No source describes the house itself; the form is the writer's reading of the statistic.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / detached_house; sources khm-1;khm-2"
   },
   "khm-shophouse-shop": {
    "description": "One house of a row: the same flat-house used for trade, the ground floor open to the street behind a folding gate, signboards over it.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The ground floor of the shophouse is the shop (khm-7, khm-10). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / shop_commercial; sources khm-7;khm-10"
   },
   "khm-single-storey-brick-house": {
    "description": "A plain ground-level house of brick, plastered and painted, under coloured metal sheets, with a tiled front terrace; common on town edges and along main roads.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Concrete, brick or stone walls are 30.5% of dwellings and 39.7% in towns outside Phnom Penh (khm-1); the dwelling averages 55 m2 (khm-1). That they are single-storey, the form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / detached_house; sources khm-1"
   },
   "khm-stilt-house-rear-wing": {
    "description": "A stilt house with a lower kitchen or veranda wing built on at one end.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The kitchen of the rural house is a separate building behind it (khm-5); larger houses join roofs side by side (khm-4). Joining it as an L wing, the weight and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / detached_house; sources khm-4;khm-5"
   },
   "khm-stilt-house-walled-ground": {
    "description": "A stilt house whose ground floor has been filled in with plastered brick as the family prospered; the upper floor stays timber or is rebuilt in brick too.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The upper floor is often still timber; one wall material is shown.",
+   "evidence": "The ground floor of stilt houses is now often walled in rendered brick and divided into rooms (khm-4). How many are, the weight and colours are judgement. The upper floor is often still timber; one wall material is shown.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / detached_house; sources khm-4"
   },
   "khm-timber-stilt-house": {
    "description": "The ordinary rural and small-town house: a timber-boarded living floor raised about 2.5 m on concrete or timber posts, shuttered windows without glass, a steep gable roof of clay tiles or corrugated sheets, a stair up the front. Most are bare, weathered brown timber; some are painted blue or green.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Wood walls are 47.5% of dwellings, 57.1% in rural areas; roofs are iron 51% and tile 33% (khm-1); houses on stilts up to 3 m, 4 x 6 m to 6 x 10 m, boarded, under clay tile or sheet (khm-4, khm-5). The weight, colours and windows are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / detached_house; sources khm-1;khm-4;khm-5"
   },
   "khm-worker-rental-rooms": {
    "description": "One room of a row: single-storey lines of rented rooms for garment and construction workers near the factories, a door and a small window each under one tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Cambodia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/KHM.md, row khm-country / terrace_row; no source for this look"
   }
  }
 }

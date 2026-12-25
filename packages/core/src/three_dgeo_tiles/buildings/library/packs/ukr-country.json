@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ukr-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "ukr-country",
  "name": "Ukraine",
- "description": "The whole country, weighted by where people live: about two thirds in towns, most in the five-storey brick and panel walk-ups of 1957 to 1975, the nine- and sixteen-storey panel blocks that followed and the tall concrete-frame blocks built since 2000. The private house is single-storey, of white silicate brick, red brick or rendered clay, under a hip or gable roof of wavy fibre-cement sheet (shyfer) or metal tile; newer houses are two-storey cottages. The west (Lviv, Chernivtsi, Transcarpathia) has Central European street blocks and Carpathian timber houses; the centre and south keep whitewashed clay houses.",
+ "description": "The whole country, weighted by where people live. Households are split evenly between flats and houses. The flats are in about 200,000 blocks, two thirds of them standard series of the 1960s to 1980s: five-storey brick and panel walk-ups, a third of them under low pitched roofs, then nine- to sixteen-storey panel blocks, and tall frame blocks since 2000. The house is single-storey, of white silicate or red brick, rendered block or stone, or whitewashed clay, under a hip or gable roof of grey wavy fibre-cement sheet, with metal tile on re-roofed and newer houses. The west has Central European street blocks and Carpathian timber houses; the centre and south keep whitewashed clay houses.",
  "evidence": {
-  "survey": "none (country not in the survey yet)",
+  "survey": "docs/reference/building-styles/UKR.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement. The pack describes the ordinary pre-2022 stock and says nothing of war damage. Nothing is measured from a built site and no person has checked it."
+  "note": "Revised from the country survey (docs/reference/building-styles/UKR.md). Resting on statistics: the even split of households between flats and houses and the age of dwellings (ukr-3, ukr-4), which set the weights of the house and apartment looks by era; the lead of fibre-cement roofs and brick walls (ukr-1, ukr-2). The material statistics are one unweighted 2012 sample that pools houses with flats, so their use per look is the reviser's apportioning. Resting on literature: the apartment series and their storeys (ukr-4, ukr-5, ukr-7, ukr-8), traditional houses and farmsteads (ukr-9 to ukr-12). Still judgement: brick against panel in the blocks, white against red brick in houses, every colour, window and size, and all shop, office, industrial and tower looks, for which the survey found nothing. No photograph could be viewed. The pack describes the stock before 2022 and says nothing of war damage. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
@@ -19,10 +19,10 @@
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "gable": 0.5,
-    "hip": 0.43,
-    "flat": 0.03,
-    "shed": 0.04
+    "hip": 0.5,
+    "gable": 0.44,
+    "shed": 0.04,
+    "flat": 0.02
    },
    "pitch_deg": [
     25,
@@ -58,9 +58,9 @@
    },
    "storey_m": 2.7,
    "roof_forms": {
-    "flat": 0.82,
-    "hip": 0.12,
-    "gable": 0.06
+    "flat": 0.6,
+    "hip": 0.22,
+    "gable": 0.18
    },
    "pitch_deg": [
     20,
@@ -143,7 +143,7 @@
    {
     "id": "ukr-silicate-brick-house",
     "label": "Single-storey white-brick house",
-    "weight": 0.3,
+    "weight": 0.28,
     "eras": "1955-1995",
     "wall": {
      "material": "brick",
@@ -199,9 +199,9 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.6,
-      "pressed_metal_tile": 0.25,
-      "corrugated_metal": 0.15
+      "fibre_cement": 0.7,
+      "pressed_metal_tile": 0.2,
+      "corrugated_metal": 0.1
      },
      "fallback_palette": [
       {
@@ -245,9 +245,231 @@
     }
    },
    {
+    "id": "ukr-red-brick-house",
+    "label": "Bare red-brick house",
+    "weight": 0.16,
+    "eras": "1950-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a85a3c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "pressed_metal_tile": 0.28,
+      "corrugated_metal": 0.12
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a59c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a48",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f41",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "ukr-block-house",
+    "label": "Rendered block or shell-limestone house",
+    "weight": 0.16,
+    "eras": "1950-1995",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      2
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.75,
+      "corrugated_metal": 0.15,
+      "pressed_metal_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a59c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a48",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f41",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 28,
+     "plan": "L",
+     "wing_m": [
+      4.0,
+      3.5
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.3
+    },
+    "note": "Cinder block or sawn shell-limestone block, rendered or whitewashed. Bare grey block and bare limestone cannot be mixed into the one wall material."
+   },
+   {
     "id": "ukr-kotedzh",
     "label": "Two-storey cottage built since 1991",
-    "weight": 0.25,
+    "weight": 0.15,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -370,110 +592,6 @@
     }
    },
    {
-    "id": "ukr-red-brick-house",
-    "label": "Bare red-brick house",
-    "weight": 0.16,
-    "eras": "1950-now",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#a85a3c",
-       "weight": 0.45
-      },
-      {
-       "colour": "#9c4a34",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b5683c",
-       "weight": 0.25
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.2,
-     "storey_m": 2.8,
-     "width": 0.4,
-     "height": 0.46,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      2
-     ],
-     "frame": {
-      "colour": "#f2efe6"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#5a3d28",
-       "weight": 0.5
-      },
-      {
-       "colour": "#3b2a1e",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "fibre_cement": 0.5,
-      "pressed_metal_tile": 0.35,
-      "corrugated_metal": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a8a59c",
-       "weight": 0.35
-      },
-      {
-       "colour": "#9c4a34",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4f3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3f5a48",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3d3f41",
-       "weight": 0.1
-      },
-      {
-       "colour": "#b8bcbd",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 10.0,
-     "depth_m": 9.0,
-     "roof_form": "gable",
-     "pitch_deg": 35
-    },
-    "porch": {
-     "kind": "stoop",
-     "depth_m": 1.2,
-     "width_share": 0.2
-    }
-   },
-   {
     "id": "ukr-khata-mazanka",
     "label": "Whitewashed clay house (khata)",
     "weight": 0.1,
@@ -574,7 +692,7 @@
    {
     "id": "ukr-dacha",
     "label": "Small garden-plot house (dacha)",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1960-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -690,7 +808,7 @@
    {
     "id": "ukr-carpathian-timber-house",
     "label": "Timber house of the Carpathians",
-    "weight": 0.05,
+    "weight": 0.07,
     "eras": "pre-1980",
     "wall": {
      "material": "timber_log",
@@ -781,93 +899,6 @@
      "kind": "veranda",
      "depth_m": 1.3,
      "width_share": 0.7
-    }
-   },
-   {
-    "id": "ukr-dark-modern-house",
-    "label": "Dark modern house",
-    "weight": 0.04,
-    "eras": "2012-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#3d3f41",
-       "weight": 0.45
-      },
-      {
-       "colour": "#4b4d50",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2b2b2b",
-       "weight": 0.25
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.0
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.9,
-     "width": 0.5,
-     "height": 0.58,
-     "sill_m": 0.55,
-     "frame_m": 0.06,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#2b2b2b"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2b2b2b",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4b4d50",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5a3d28",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "standing_seam": 0.6,
-      "membrane": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#2b2b2b",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3d3f41",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 12.0,
-     "depth_m": 9.0,
-     "roof_form": "gable",
-     "pitch_deg": 30
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.2,
-     "width_share": 0.2
     }
    }
   ],
@@ -1560,25 +1591,25 @@
     },
     "roof": {
      "materials": {
-      "membrane": 0.5,
-      "fibre_cement": 0.3,
+      "fibre_cement": 0.55,
+      "membrane": 0.25,
       "pressed_metal_tile": 0.2
      },
      "fallback_palette": [
       {
-       "colour": "#6b6e70",
-       "weight": 0.4
+       "colour": "#a8a59c",
+       "weight": 0.55
       },
       {
-       "colour": "#a8a59c",
-       "weight": 0.4
+       "colour": "#6b6e70",
+       "weight": 0.25
       },
       {
        "colour": "#9c4a34",
        "weight": 0.2
       }
      ],
-     "eaves_m": 0.2
+     "eaves_m": 0.3
     },
     "balcony": {
      "share": 0.6,
@@ -1588,7 +1619,8 @@
      "storeys": 5,
      "width_m": 62.0,
      "depth_m": 12.0,
-     "roof_form": "flat"
+     "roof_form": "hip",
+     "pitch_deg": 22
     },
     "porch": {
      "kind": "canopy",
@@ -1799,107 +1831,9 @@
     }
    },
    {
-    "id": "ukr-prewar-tenement",
-    "label": "Pre-1914 tenement of the western and southern cities",
-    "weight": 0.08,
-    "eras": "1870-1914",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e6cf8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#d5d2c8",
-       "weight": 0.2
-      },
-      {
-       "colour": "#e3b9a5",
-       "weight": 0.15
-      },
-      {
-       "colour": "#c5d4b0",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 3.7,
-     "width": 0.38,
-     "height": 0.54,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      3
-     ],
-     "frame": {
-      "colour": "#f2efe6"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#5a3d28",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3b2a1e",
-       "weight": 0.4
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.8,
-     "height_m": 3.0
-    },
-    "roof": {
-     "materials": {
-      "standing_seam": 0.6,
-      "plain_clay_tile": 0.2,
-      "pressed_metal_tile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#6b6e70",
-       "weight": 0.5
-      },
-      {
-       "colour": "#9c4a34",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3f5a48",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "balcony": {
-     "share": 0.4,
-     "kind": "iron balcony"
-    },
-    "typical": {
-     "storeys": 4,
-     "width_m": 20.0,
-     "depth_m": 16.0,
-     "roof_form": "gable",
-     "pitch_deg": 30
-    }
-   },
-   {
     "id": "ukr-two-storey-postwar-flats",
     "label": "Two-storey post-war block of eight flats",
-    "weight": 0.06,
+    "weight": 0.08,
     "eras": "1945-1960",
     "wall": {
      "material": "render_rough",
@@ -1993,6 +1927,104 @@
      "kind": "stoop",
      "depth_m": 1.0,
      "width_share": 0.08
+    }
+   },
+   {
+    "id": "ukr-prewar-tenement",
+    "label": "Pre-1914 tenement of the western and southern cities",
+    "weight": 0.06,
+    "eras": "1870-1914",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e3b9a5",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c5d4b0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.7,
+     "width": 0.38,
+     "height": 0.54,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.6,
+      "plain_clay_tile": 0.2,
+      "pressed_metal_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6b6e70",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "iron balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 20.0,
+     "depth_m": 16.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
     }
    }
   ],
@@ -3051,7 +3083,7 @@
    {
     "id": "ukr-kolhosp-ferma",
     "label": "Collective-farm cattle shed",
-    "weight": 0.25,
+    "weight": 0.3,
     "eras": "1955-1991",
     "wall": {
      "material": "brick",
@@ -3136,7 +3168,7 @@
    {
     "id": "ukr-sarai",
     "label": "Household shed and store (sarai)",
-    "weight": 0.15,
+    "weight": 0.17,
     "eras": "1940-now",
     "wall": {
      "material": "brick",
@@ -3226,7 +3258,7 @@
    {
     "id": "ukr-klunia",
     "label": "Timber barn",
-    "weight": 0.15,
+    "weight": 0.08,
     "eras": "pre-1970",
     "wall": {
      "material": "timber_board_vertical",

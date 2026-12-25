@@ -6,189 +6,189 @@
  "looks": {
   "tjk-bazaar-shop-row": {
    "description": "A long single-storey row of lock-up shops and workshops, each a bay with a roller shutter or metal doors, along a main road or at a bazaar.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-brick-courtyard-house": {
    "description": "A newer courtyard house of fired brick, bare or rendered on the street side, with a veranda and a hipped roof of coloured profiled metal, in towns and large villages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Lowered from 0.16: baked brick is 12% of sampled walls, flats included (tjk-2). Roof changed to mostly fibre-cement sheet (68% of roofs, tjk-3). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-2, tjk-3)"
   },
   "tjk-brick-workshop": {
    "description": "A single-storey workshop, cotton or produce store, or vehicle garage of brick with metal gates.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-clay-byre": {
    "description": "A low byre and fodder store of clay at the back of a household plot, under a nearly flat roof with stalks, dung fuel and hay stacked on it.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-clay-courtyard-house": {
    "description": "The ordinary house of the valleys (Hisor, Vakhsh, Kulob, the Sughd plain): rammed clay (pakhsa) or mud brick with a clay plaster, sometimes limewashed, rooms in a row with a wing along the yard, a veranda (ayvon) on posts, a low fibre-cement or metal roof, a clay wall and metal gate to the lane.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Raised from 0.30: walls of mud, adobe or brick earth on 57% of sampled households (tjk-2), single-family houses 76% (tjk-1), fibre-cement sheet the commonest roof (68%, tjk-3); houses round walled yards (tjk-10). The counts are of 2007 and unweighted. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-1, tjk-2, tjk-3, tjk-10)"
   },
   "tjk-clay-house-open-loft": {
    "description": "A clay house whose flat clay ceiling is covered by a pitched sheet roof standing on posts, the loft between left open at the sides for hay, stalks and drying fruit; usual in the foothill villages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The open loft between wall and roof cannot be drawn.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement. The open loft between wall and roof cannot be drawn.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-collective-livestock-shed": {
    "description": "A long, low cattle or poultry shed of brick or precast panel under fibre-cement sheet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-dark-modern-house": {
    "description": "A new architect-designed house in dark brick or panel with large windows, in a few costly streets of Dushanbe. Very rare.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-farm-courtyard-house": {
    "description": "A village household: living rooms with a veranda on posts, and wings holding the kitchen, bread oven, store and byre round three sides of a yard, of clay or brick.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Village households round walled yards with gardens (tjk-10); earth walls on 57% of sampled households (tjk-2). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-2, tjk-10)"
   },
   "tjk-field-station": {
    "description": "A field camp building among the cotton fields: a whitewashed single-storey block with a deep open veranda along the front for shade.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-flat-roofed-stone-store": {
    "description": "A windowless byre, store or summer-pasture shelter of rough stone with a flat earth roof, in the mountain villages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-four-storey-brick-block": {
    "description": "A three or four-storey walk-up block of brick, bare or rendered, with a low pitched roof, kept low for earthquakes; in Dushanbe, Khujand, Bokhtar, Kulob and the factory towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Raised from 0.22, roof changed to hipped: a four-storey confined-brick block of 1964 with a hipped slate roof (tjk-8); 87% of sampled flats are on floors one to four (tjk-5). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-5, tjk-7, tjk-8)"
   },
   "tjk-four-storey-panel-block": {
    "description": "A four or five-storey walk-up block of precast panels with deep loggias and patterned concrete sun-screens on the stairs and balconies.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "87% of sampled flats are on floors one to four (tjk-5); panel against brick is judgement. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-5)"
   },
   "tjk-house-with-shop": {
    "description": "One building of a main-street row: a shop, teahouse or repair bay below, the family's rooms above or behind.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-mahalla-courtyard-house": {
    "description": "One house of a row in an old neighbourhood (mahalla) of Khujand, Istaravshan, Panjakent, Kulob or the villages swallowed by Dushanbe: houses wall to wall along a narrow lane, a nearly blank clay street wall with a double gate, the rooms opening on an inner yard.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-mountain-flat-roof-house": {
    "description": "The house of the mountain valleys (Zarafshan, Yaghnob, Rasht, Darvoz, the Pamirs): rough stone laid in clay or mud brick on a stone base, small windows, a flat earth roof on poplar beams used for drying fodder and fruit; villages step up the slope.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials. The Pamiri house's roof light is not drawn.",
+   "evidence": "Stone walls are 14% and earth roofs 12% of sampled households (tjk-2, tjk-3). The earth roof is drawn with the nearest roof materials; the Pamiri house's roof light is not drawn. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-2, tjk-3)"
   },
   "tjk-new-housing-block": {
    "description": "A new block of seven to twelve storeys in Dushanbe or Khujand: a concrete frame with brick infill, beige, white and brown render or tile, tinted glazed loggias, shops below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Lowered from 0.22: in 2007 only 7% of sampled flats were on floors six to nine (tjk-5); new blocks and towers since (tjk-11). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-5, tjk-11)"
   },
   "tjk-new-residential-tower": {
    "description": "A tower of the rebuilt centre of Dushanbe: a concrete frame of fourteen to twenty-four storeys with brick infill, rendered or tile-faced in beige, white and brown, with tinted glass in the loggias.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Developers are building apartment towers in Dushanbe in place of older low buildings (tjk-11). Storeys and colours are judgement. Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-11)"
   },
   "tjk-new-street-house": {
    "description": "One house of a row on a newer neighbourhood street: brick built up to the lane and to both neighbours, a wide ornamented metal gate, living rooms above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-new-two-storey-house": {
    "description": "A new house of two tall storeys built with earnings from work abroad: rendered or brick-faced, a columned veranda and upper gallery, a bright hipped metal roof, a high ornamented gate.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Lowered from 0.16: only 16% of dwellings were from after 1990 in 2007 (tjk-4), though building has grown since (1.75 million m2 in 2022, tjk-11). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-4, tjk-11)"
   },
   "tjk-shop": {
    "description": "A single-storey shop, pharmacy, bakery or canteen of brick with a front of composite panel and plastic glazing, often built on to the street side of a house plot.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-soviet-admin-block": {
    "description": "An administration, institute or design-office slab of the 1960s to 1980s with concrete sun-fins or a patterned sun-screen across the front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The sun-screen in front of the windows cannot be drawn.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement. The sun-screen in front of the windows cannot be drawn.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-soviet-panel-hall": {
    "description": "A standard factory, cotton-gin, textile or depot hall of precast columns and wall panels with bands of glazing and a flat roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-soviet-rendered-house": {
    "description": "A single-storey rendered and limewashed house with a gabled fibre-cement roof, in the state-farm settlements of the cotton valleys and the edges of the towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Raised from 0.12: two thirds of dwellings date from 1961-1990 (tjk-4) and fibre-cement sheet is the commonest roof (tjk-3). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-3, tjk-4)"
   },
   "tjk-soviet-service-building": {
    "description": "A two-storey department store, house of services, canteen or village club of the 1960s to 1980s, with bands of glazing and concrete sun-screens.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-stalin-era-block": {
    "description": "A two to four-storey block in pastel render with white columns, arched loggias and plaster ornament on the central avenue and squares of Dushanbe; many are being replaced.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-teahouse-hall": {
    "description": "A large teahouse (choykhona), wedding hall or restaurant: one or two tall storeys with a deep veranda on carved or plain columns across the front and tall arched windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. Carved timber columns and painted ceilings cannot be drawn.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement. Carved timber columns and painted ceilings cannot be drawn.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-townhouse-new": {
    "description": "One house of a row in a new estate on the edge of Dushanbe or Khujand.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-two-family-house": {
    "description": "A single-storey pair of dwellings under one gabled roof in state-farm and factory settlements. Drawn as the pair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   },
   "tjk-two-storey-flats": {
    "description": "A two-storey rendered block of eight to sixteen flats with a hipped roof, in the older parts of Dushanbe and in the industrial towns (Tursunzoda, Buston, Isfara, Norak).",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Raised from 0.10: brick blocks of two to three storeys of 1940-1955 with hipped slate roofs and 20-49 flats (tjk-7). Colours and anything not named here are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (tjk-7)"
   },
   "tjk-white-columned-office": {
    "description": "A government office, bank, court, university or library of the years since 2000: white render or stone facing, blue or gold tinted glass, a tall columned portico.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tajikistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Tajikistan; its weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/TJK.md (no source for this look)"
   }
  }
 }

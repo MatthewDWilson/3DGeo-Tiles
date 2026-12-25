@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "bwa-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "bwa-country",
  "name": "Botswana",
- "description": "Country-wide first draft for Botswana: plastered block houses under low iron roofs, concrete-tile houses, rows of rental rooms, rondavels in village yards.",
+ "description": "Country-wide second draft, revised from the survey: one-storey plastered block houses under corrugated iron, a sixth under concrete tiles, rows of rented rooms (a fifth of households), housing-corporation semis, walk-ups and apartments, a few rondavels and mixed homesteads, Gaborone's offices, lands and cattle-post buildings.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/BWA.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Botswana, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Least sure: the tiled-house share, face brick, towers and all non-residential weights."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the detached houses, the rows and the farm dwellings now rest on the 2022 census tables of households by type of housing unit, wall and roof, nationally and by locality (bwa-1), with the 1991-2022 trends (bwa-2, bwa-3) and Afrobarometer samples (bwa-4, bwa-5). Confidence stays low because the apartment weights rest on literature only: flats are 1.9% of households and no source describes the blocks' materials. Every colour, window, roof form and pitch is still judgement, and no photograph was viewed."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.752,
-    "2": 0.232,
-    "3": 0.016
+    "1": 0.952,
+    "2": 0.036,
+    "3": 0.012
    },
    "storey_m": 2.7,
    "roof_forms": {
-    "hip": 0.42,
-    "gable": 0.42,
-    "shed": 0.16
+    "gable": 0.48,
+    "hip": 0.34,
+    "shed": 0.18
    },
    "pitch_deg": [
     8.0,
@@ -30,15 +30,15 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.668,
-    "2": 0.288,
-    "3": 0.044
+    "1": 0.904,
+    "2": 0.072,
+    "3": 0.024
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "shed": 0.46,
-    "gable": 0.42,
-    "hip": 0.12
+    "shed": 0.6,
+    "gable": 0.32,
+    "hip": 0.08
    },
    "pitch_deg": [
     8.0,
@@ -47,19 +47,19 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.132,
-    "3": 0.444,
-    "4": 0.276,
-    "5": 0.048,
+    "2": 0.136,
+    "3": 0.452,
+    "4": 0.268,
+    "5": 0.044,
     "6": 0.02,
     "8": 0.06,
     "10": 0.02
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "gable": 0.48,
-    "flat": 0.34,
-    "hip": 0.18
+    "gable": 0.52,
+    "flat": 0.32,
+    "hip": 0.16
    },
    "pitch_deg": [
     12.0,
@@ -127,13 +127,12 @@
   },
   "farm_building": {
    "storeys": {
-    "1": 0.8,
-    "2": 0.2
+    "1": 1
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "hip": 0.4,
-    "shed": 0.34,
+    "shed": 0.4,
+    "hip": 0.34,
     "gable": 0.26
    },
    "pitch_deg": [
@@ -147,7 +146,7 @@
    {
     "id": "bwa-block-house-iron",
     "label": "Plastered block house, low iron roof",
-    "weight": 0.3,
+    "weight": 0.38,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -259,117 +258,9 @@
     }
    },
    {
-    "id": "bwa-tiled-house-l",
-    "label": "House with a concrete-tile roof, L plan",
-    "weight": 0.2,
-    "eras": "1990-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#e6d8b8",
-       "weight": 0.273
-      },
-      {
-       "colour": "#d9c0a0",
-       "weight": 0.182
-      },
-      {
-       "colour": "#b8b4aa",
-       "weight": 0.182
-      },
-      {
-       "colour": "#8a8c8c",
-       "weight": 0.091
-      },
-      {
-       "colour": "#f0ece0",
-       "weight": 0.182
-      },
-      {
-       "colour": "#c88a62",
-       "weight": 0.09
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.3,
-     "storey_m": 2.8,
-     "width": 0.5,
-     "height": 0.46,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 1.0,
-     "height_m": 2.1
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.8,
-      "pressed_metal_tile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8a4a3a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#5a5e62",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a4c4e",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 2.0,
-     "width_share": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 14.0,
-     "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 26.0,
-     "plan": "L",
-     "wing_m": [
-      6.0,
-      4.0
-     ]
-    }
-   },
-   {
     "id": "bwa-self-help-house",
     "label": "Small self-help (SHHA) house, single-pitch roof",
-    "weight": 0.16,
+    "weight": 0.18,
     "eras": "1975-now",
     "wall": {
      "material": "concrete_block",
@@ -468,9 +359,118 @@
     }
    },
    {
+    "id": "bwa-tiled-house-l",
+    "label": "House with a concrete-tile roof, L plan",
+    "weight": 0.16,
+    "eras": "1990-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e6d8b8",
+       "weight": 0.273
+      },
+      {
+       "colour": "#d9c0a0",
+       "weight": 0.182
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.182
+      },
+      {
+       "colour": "#8a8c8c",
+       "weight": 0.091
+      },
+      {
+       "colour": "#f0ece0",
+       "weight": 0.182
+      },
+      {
+       "colour": "#c88a62",
+       "weight": 0.09
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.7,
+      "pressed_metal_tile": 0.1,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a5e62",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a4c4e",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 26.0,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      4.0
+     ]
+    }
+   },
+   {
     "id": "bwa-housing-corporation-house",
     "label": "Housing-corporation house",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1965-now",
     "wall": {
      "material": "render_smooth",
@@ -570,7 +570,7 @@
    {
     "id": "bwa-rondavel",
     "label": "Thatched rondavel, drawn square",
-    "weight": 0.09,
+    "weight": 0.07,
     "eras": "to now",
     "note": "A round plan and conical roof cannot be expressed; a square with a steep hip stands in.",
     "wall": {
@@ -652,7 +652,7 @@
    {
     "id": "bwa-double-storey-villa-l",
     "label": "Double-storey villa, L plan",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -857,7 +857,7 @@
    {
     "id": "bwa-rental-room-row",
     "label": "Row of rental rooms on a plot",
-    "weight": 0.38,
+    "weight": 0.5,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -1060,7 +1060,7 @@
    {
     "id": "bwa-townhouse-complex",
     "label": "Townhouse in a walled complex",
-    "weight": 0.22,
+    "weight": 0.12,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -1165,9 +1165,106 @@
     }
    },
    {
+    "id": "bwa-staff-quarters-row",
+    "label": "Staff or servants' quarters row",
+    "weight": 0.1,
+    "eras": "1965-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#9a9a96",
+       "weight": 0.357
+      },
+      {
+       "colour": "#8a8a86",
+       "weight": 0.214
+      },
+      {
+       "colour": "#a8a6a0",
+       "weight": 0.143
+      },
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.286
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.5,
+     "width": 0.25,
+     "height": 0.34,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 3.2,
+     "depth_m": 4.5,
+     "roof_form": "shed",
+     "pitch_deg": 8.0
+    }
+   },
+   {
     "id": "bwa-single-storey-cluster",
     "label": "Single-storey cluster house",
-    "weight": 0.12,
+    "weight": 0.08,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -1266,110 +1363,13 @@
      "roof_form": "hip",
      "pitch_deg": 24.0
     }
-   },
-   {
-    "id": "bwa-staff-quarters-row",
-    "label": "Staff or servants' quarters row",
-    "weight": 0.08,
-    "eras": "1965-now",
-    "wall": {
-     "material": "concrete_block",
-     "palette": [
-      {
-       "colour": "#9a9a96",
-       "weight": 0.357
-      },
-      {
-       "colour": "#8a8a86",
-       "weight": 0.214
-      },
-      {
-       "colour": "#a8a6a0",
-       "weight": 0.143
-      },
-      {
-       "colour": "#ebe4d0",
-       "weight": 0.286
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.2,
-     "storey_m": 2.5,
-     "width": 0.25,
-     "height": 0.34,
-     "sill_m": 1.0,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a8f93",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a3a30",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2a2a2a",
-       "weight": 0.1
-      }
-     ],
-     "kind": "single",
-     "width_m": 0.8,
-     "height_m": 2.0
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8f969c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a5a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 3.2,
-     "depth_m": 4.5,
-     "roof_form": "shed",
-     "pitch_deg": 8.0
-    }
    }
   ],
   "apartment_block": [
    {
     "id": "bwa-corporation-walkup",
     "label": "Housing-corporation walk-up flats, tiled roof",
-    "weight": 0.36,
+    "weight": 0.4,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1469,9 +1469,94 @@
     }
    },
    {
+    "id": "bwa-private-apartments",
+    "label": "New private block of flats",
+    "weight": 0.22,
+    "eras": "2005-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e6d8b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8c8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0ece0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 2.9,
+     "width": 0.52,
+     "height": 0.47,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "concrete_tile": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "glazed balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 26.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    }
+   },
+   {
     "id": "bwa-face-brick-flats",
     "label": "Face-brick block of flats",
-    "weight": 0.18,
+    "weight": 0.16,
     "eras": "1975-now",
     "wall": {
      "material": "brick",
@@ -1568,91 +1653,6 @@
      "depth_m": 10.0,
      "roof_form": "hip",
      "pitch_deg": 22.0
-    }
-   },
-   {
-    "id": "bwa-private-apartments",
-    "label": "New private block of flats",
-    "weight": 0.24,
-    "eras": "2005-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#e6d8b8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b4aa",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a8c8c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f0ece0",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.3,
-     "storey_m": 2.9,
-     "width": 0.52,
-     "height": 0.47,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#5d666b",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3a3d40",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.4,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.5,
-      "concrete_tile": 0.5
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "balcony": {
-     "share": 0.8,
-     "kind": "glazed balcony"
-    },
-    "typical": {
-     "storeys": 4,
-     "width_m": 26.0,
-     "depth_m": 13.0,
-     "roof_form": "flat"
     }
    },
    {
@@ -2443,87 +2443,9 @@
   ],
   "farm_building": [
    {
-    "id": "bwa-lands-rondavel",
-    "label": "Thatched hut at the lands or cattle post, drawn square",
-    "weight": 0.28,
-    "eras": "to now",
-    "note": "A round plan and conical roof cannot be expressed; a square with a steep hip stands in.",
-    "wall": {
-     "material": "adobe",
-     "palette": [
-      {
-       "colour": "#b8946e",
-       "weight": 0.444
-      },
-      {
-       "colour": "#a88462",
-       "weight": 0.333
-      },
-      {
-       "colour": "#c4a47e",
-       "weight": 0.223
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "none",
-     "bay_m": 3.0,
-     "storey_m": 2.2,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 0.7,
-     "height_m": 1.7
-    },
-    "roof": {
-     "materials": {
-      "thatch": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9a8660",
-       "weight": 0.6
-      },
-      {
-       "colour": "#7d6c4c",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 4.5,
-     "depth_m": 4.5,
-     "roof_form": "hip",
-     "pitch_deg": 40.0
-    }
-   },
-   {
     "id": "bwa-lands-block-house",
     "label": "Small block house at the lands",
-    "weight": 0.26,
+    "weight": 0.32,
     "eras": "1980-now",
     "wall": {
      "material": "concrete_block",
@@ -2615,6 +2537,84 @@
      "depth_m": 4.5,
      "roof_form": "shed",
      "pitch_deg": 8.0
+    }
+   },
+   {
+    "id": "bwa-lands-rondavel",
+    "label": "Thatched hut at the lands or cattle post, drawn square",
+    "weight": 0.22,
+    "eras": "to now",
+    "note": "A round plan and conical roof cannot be expressed; a square with a steep hip stands in.",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b8946e",
+       "weight": 0.444
+      },
+      {
+       "colour": "#a88462",
+       "weight": 0.333
+      },
+      {
+       "colour": "#c4a47e",
+       "weight": 0.223
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.2,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.7,
+     "height_m": 1.7
+    },
+    "roof": {
+     "materials": {
+      "thatch": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 4.5,
+     "depth_m": 4.5,
+     "roof_form": "hip",
+     "pitch_deg": 40.0
     }
    },
    {

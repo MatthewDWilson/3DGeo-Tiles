@@ -6,165 +6,165 @@
  "looks": {
   "qat-block-farm-store": {
    "description": "A plain flat-roofed block range on a walled farm for stores, pumps and workers' rooms.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-compound-townhouse": {
    "description": "One house of a row in a rental compound: two floors, cream render, a small front canopy and a parking shade; rows repeat across the compound.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-compound-villa": {
    "description": "A villa in a gated rental compound: dozens of identical two-floor houses on small plots, cream or sand render, a projecting entrance wing and a car shade. Much of Doha's expatriate housing.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The compound share of all detached houses is a guess.",
+   "evidence": "Houses built alike and a 'compound-like style' are noted (qat-12), and housing-loan houses are 16% to 18% of new residential buildings (qat-6), but no count of compounds was found. Weight .19 (was .20); form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-dark-modern-villa": {
    "description": "A recent architect-designed villa faced in dark grey stone or panels. Rare in Qatar, where pale colours rule.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Dark houses are rare; kept as the one low-weight dark look.",
+   "evidence": "No source mentions a dark villa; the one description found calls the houses beige and alike (qat-12). Kept at a lower weight (.02, was .03) as judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-farm-rest-house": {
    "description": "The owner's single-floor weekend house and reception room on a farm, rendered, with a shaded front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-flats-over-shops": {
    "description": "Three or four floors of flats over a row of shops on a commercial street, signboards along the ground floor.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Inner-ring blocks of four or five floors over shops, on a concrete frame with block infill, date from the 1970s (qat-3). Weight cut from .18 to .12: apartments rose from 93,376 in 2010 to about 214,000 in 2020 (qat-1, qat-3), so over half are newer than this type. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-large-majlis-villa": {
    "description": "A very large stone-faced house on a big plot with a separate guest reception (majlis) wing, three floors and a grand entrance.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Villas may reach 16 m and mansions 17 to 25 m, with a separate majlis building of up to 10 m (qat-10, qat-15), which supports a three-floor family villa. Weight and colours are judgement, unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-livestock-shade": {
    "description": "A low sheet-roofed shelter beside fenced pens for camels, sheep and goats on a desert holding.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-modern-townhouse": {
    "description": "One house of a row in a new planned district (Lusail, Al Erkyah and the like): three floors, white render, large windows, a garage at the ground.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-modern-villa": {
    "description": "A recent cubic villa in white or pale grey render with large glazing, a projecting wing and a recessed entrance, in the newer districts north and west of Doha.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-old-district-row": {
    "description": "One house of a row in the older inner districts: one or two floors of rendered block built wall to wall, a steel door on the lane, air conditioners in the wall.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Houses before the 1960s were single-storey rooms round a walled yard, of stone and mud and from the 1950s of shell-concrete block, sharing walls (qat-11). Qatari families left these districts about 1980 (qat-11), the old neighbourhoods were razed in the 1970s and more has gone since (qat-17), and Arabic and popular houses fell by 13% between 2010 and 2015 (qat-3). Weight cut from .22 to .18. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-panel-clad-strip": {
    "description": "A newer two-floor neighbourhood centre faced in aluminium composite panels with large shopfronts and parking in front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-popular-house": {
    "description": "The government-built and self-built house of the 1960s to 1980s: single-floor rooms round a yard behind a block wall, weathered render, few small windows on the street. Many are now let room by room.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many survive redevelopment is a guess.",
+   "evidence": "The state's standard popular house dates from the early 1970s: block and reinforced concrete inside a walled plot of about 30 by 30 m, a roof with parapets, since built up with rooms, garages and shops in the wall (qat-13). Arabic, popular and elderly houses were 25,198 housing units in 2015 against 105,976 villas, 19% of house units, down from 29,006 in 2010 (qat-3). Weight raised from .12 to .15, short of 19% because the number is falling and villas have been 75% to 86% of new houses since (qat-6, qat-7). Colours and the yard plan are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-poultry-house": {
    "description": "A long closed, cooled livestock house of insulated panels on one of the few large farms.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "evidence": "One dairy company has 40 barns on two farms (qat-24). No source describes the building; weight, form and colours are judgement, unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-rendered-apartment-building": {
    "description": "The ordinary Doha apartment building of Al Sadd, Bin Mahmoud, Najma and Al Mansoura: five to eight floors of beige or cream render with regular windows and a few balconies, parking at the ground.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Apartments are 53.1% of housing units, 67.7% of them in Doha municipality (qat-1); concrete frame with block infill (qat-3). Weight cut from .34 to .30 to make room for workers' accommodation. Six floors, render and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-rendered-office-block": {
    "description": "The ordinary office building of the C-Ring and Airport Road: five to eight floors of render with bands of tinted windows over a ground floor of shops or showrooms.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-rendered-residential-tower": {
    "description": "The apartment tower of the island and waterfront developments and of West Bay: twenty to thirty floors of beige painted concrete or precast with bands of balconies.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Of the 90 buildings between 90 and 149 m, 27 are residential, 45 offices and 18 hotels; the 73 taller ones, mostly in West Bay, have no use given (qat-18). The Pearl has 67 residential towers, most below that height, and Lusail has residential towers of 20 to 36 levels (qat-19, qat-20). Office and hotel towers are raised from .48 to .52 of the class and this look cut from .20 to .18. Render, balconies and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-shops-with-flats": {
    "description": "Shops below and two floors of offices, clinics or flats above, rendered, with signs across the front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-stone-clad-apartments": {
    "description": "A recent apartment building in Lusail, Al Dafna or Fereej Bin Mahmoud faced in beige stone or stone-look panels, with tall windows and screened balconies.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Over half of all apartments are newer than 2010 (qat-1, qat-3), and the new mid-rise districts have 5 to 8 levels (qat-19). Weight raised from .14 to .16 for that. The stone-look front and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-stone-clad-office": {
    "description": "An office, ministry or mixed-use block faced in pale stone with deep-set tall windows, as in the rebuilt centre of Doha.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-stone-clad-villa": {
    "description": "A larger villa with its fronts faced in sawn beige limestone or sandstone, tall windows and a framed, often columned, entrance.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The stone-clad share is a guess.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-strip-shops": {
    "description": "A single-floor row of small shops, groceries, laundries and cafeterias along a district street, glass fronts under a band of signs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-tiled-roof-townhouse": {
    "description": "One house of a row in the Mediterranean-styled island and marina developments: warm-coloured render, shuttered tall windows and a clay-tiled hip roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. A small, local type; the weight is a guess.",
+   "evidence": "One quarter of The Pearl has 188 town houses in a Venetian theme, and the island's design draws on Mediterranean models (qat-20). The tiled roof and the colours were not confirmed; weight and form are judgement, unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-twin-villa": {
    "description": "Two mirrored villas sharing a party wall on one divided plot, each with its own gate; drawn as the pair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-walled-villa": {
    "description": "The ordinary Qatari family villa of Al Rayyan, Al Wakrah, Al Khor and the Doha suburbs: a broad two-floor concrete house filling most of a walled plot, beige or cream render, modest shaded windows, a flat roof with a parapet and a stair room.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The freestanding walled villa of block and reinforced concrete replaced the courtyard house from the 1960s (qat-11, qat-16); villas along Doha's streets are described as boxy, beige and alike (qat-12). Villas were 105,976 housing units in 2015 (qat-3) and are 75% to 86% of new residential buildings (qat-6, qat-7). Rules allow 16 m of height and a plot wall of 3.4 m (qat-10). Weight .33 (was .34); the split between this and the other villa looks, the flat roof and the sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-workers-accommodation": {
    "description": "A long plain two to four floor block of shared rooms reached from open galleries, in the Industrial Area and the labour cities; very numerous.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Its share of all apartment-class buildings is a guess.",
+   "evidence": "Weight raised from .16 to .24. 1.33 million people aged 15 and over, 46.6%, lived in labour camps in 2020, and 60% of the whole population in 2015 (qat-4, qat-5); the Industrial Area alone had 313,754 residents (qat-22). At some two hundred people a block that is several thousand buildings, against roughly ten thousand apartment buildings for about 214,000 apartments; both counts are the survey's rough arithmetic. No source describes the buildings: three floors, the long plan and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   },
   "qat-workshop-row": {
    "description": "A row of garages, metal shops and stores behind roller shutters in the Industrial Area, block walls rendered or bare, signs above each bay.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Qatar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (QAT.md) found no source that describes this type: the census counts housing units by kind and the permits count new buildings by kind, but nothing records roofs, finishes, colours or storeys, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/QAT.md"
   }
  }
 }
