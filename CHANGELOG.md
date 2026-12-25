@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.119.0] — 2026-12-25
+
+- Tree library batch 11, the first iconic list (library 1.16.0; PRs #154 and #155; owner's approval on hub #47, 03:02 UTC 25 Dec). Generated forms from the M12 agent's sourced form reports: Ceiba, Dinizia and Dipteryx emergents (plank buttresses, tiered or domed crowns), Socratea and Iriartea stilt-root palms, and three baobabs (A. digitata, A. grandidieri, A. gregorii); plus the M12 agent's mahogany, rubber tree and andiroba exports. Species bark and leaf materials (bark_ceiba, leaves_ceiba, bark_dinizia, bark_dipteryx, leaves_dipteryx, bark_adansonia, bark_grandidieri, leaves_adansonia, bark_stiltpalm), with fallbacks; baobab foliage as small spray cards; registration in models.json, taxa and the catalogue. Products change where these species are placed (the Amazon and dry-tropics styles).
+
 ## [0.118.0] — 2026-12-25
 
 - Seasonal fruit on near trees (plan §5.4 amendment, approved by the owner on hub #47; ADR 0092 amendment; PR #162). A `models.json` entry may carry `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`; the export's `fruit_*` part loads with the tree (normalised by branches and leaves only) and is drawn only in seasonal near tiles, as one more instanced node `<label>_fruit` with codes + FRUIT_FLAG (2^22), shown by the shader inside the profile's `fruit` window. Never in the tree's own node, mid twins, leaf-off trees, static builds or triangle budgets. Fruit windows (solstice-anchored, estimates from published months): jackfruit Mar–Sep north, durian Jun–Aug north (a compromise near the equator), sycamore fig Jul–Dec south. Fruit materials `fruit_<kind>`, opaque, with generated fallbacks. Products change: time-slider builds' `extras.phenology` gains three profile rows and `fruit_flag`; tree content unchanged until the M12 agent's fruit models are added.
