@@ -98,6 +98,27 @@
     "https://plants.ces.ncsu.edu/plants/alnus-glutinosa/"
    ]
   },
+  "artocarpus-heterophyllus": {
+   "genus": "Artocarpus",
+   "group": "jackfruit (A. heterophyllus)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen; fruit hangs on the trunk and main limbs. Main season Mar-Sep in the northern hemisphere (E&M), Malaysia Apr-Aug or Sep-Dec and Thailand Jan-May (PROSEA), Hawaii May-Aug and Nov-Jan; fruit takes 90-180 days to mature, so some hangs most of the year in the tropics. Drawn as one long window, Mar-Sep north (solstice -112..+101); the southern hemisphere about six months later through the solstice anchor (UNSOURCED).",
+   "sources": [
+    "jackfruit fruiting seasons (E&M; PROSEA; Hawaii), per the M12 agent's notes in its library genera folders (25 Dec 2026)"
+   ],
+   "fruit": {
+    "start": -112,
+    "end": 101,
+    "anchor": "solstice"
+   }
+  },
   "betula": {
    "genus": "Betula",
    "group": "",
@@ -201,6 +222,27 @@
     "notes": "dates [V-s]: iNaturalist flowering annotations (NZ n=231 median 1 Nov; UK n=986 median 3 May; DE, IE) = solstice -50 +-10 d; Flora of NZ IV Oct-Nov; Nature's Calendar 2023 UK mean first flowering 1 May; Jeffree 1960 13 May +-8 (1891-1947). Base anchor fits worse (mild sites a month early). Colour [V-s] Webb et al. 1988 words + Commons photo samples"
    }
   },
+  "durio-zibethinus": {
+   "genus": "Durio",
+   "group": "durian (D. zibethinus)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen; fruit hangs under the inner limbs and on the trunk. A 3-4 month phase that varies by district: Peninsular Malaysia Jun-Aug (a second crop Dec-Jan in some districts), Sarawak Nov-Feb, Thailand from about March, Singapore mainly May-Jun (PROSEA, NParks). Drawn as Jun-Aug north (solstice -20..+71): one window per site is a COMPROMISE near the equator, where districts differ.",
+   "sources": [
+    "durian fruiting by region (PROSEA; NParks), per the M12 agent's notes in its library genera folders (25 Dec 2026)"
+   ],
+   "fruit": {
+    "start": -20,
+    "end": 71,
+    "anchor": "solstice"
+   }
+  },
   "fagus": {
    "genus": "Fagus",
    "group": "",
@@ -222,6 +264,27 @@
     "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/",
     "https://plants.ces.ncsu.edu/plants/fagus-grandifolia/"
    ]
+  },
+  "ficus-sycomorus": {
+   "genus": "Ficus",
+   "group": "sycamore fig (F. sycomorus)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous; figs in clusters on the trunk and lower limbs. Fruits all year in southern Africa with a peak Jul-Dec (SANBI, ICRAF): drawn as Jul-Dec south (solstice -174..+9); about Jan-Jun north of the equator through the solstice anchor (UNSOURCED). The figs stay visible while the crown thins.",
+   "sources": [
+    "sycamore fig fruiting peak Jul-Dec in southern Africa (SANBI, ICRAF), per the M12 agent's notes in its library genera folders (25 Dec 2026)"
+   ],
+   "fruit": {
+    "start": -174,
+    "end": 9,
+    "anchor": "solstice"
+   }
   },
   "fraxinus": {
    "genus": "Fraxinus",
@@ -955,6 +1018,9 @@
   "Acer rubrum": "acer-red-orange",
   "Acer saccharinum": "acer-yellow",
   "Acer saccharum": "acer-red-orange",
+  "Artocarpus heterophyllus": "artocarpus-heterophyllus",
+  "Durio zibethinus": "durio-zibethinus",
+  "Ficus sycomorus": "ficus-sycomorus",
   "Prunus cerasifera": "prunus-cerasifera",
   "Prunus serrulata": "prunus-serrulata",
   "Prunus x blireana": "prunus-cerasifera",

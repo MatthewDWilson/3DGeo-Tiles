@@ -173,6 +173,7 @@ def test_leaf_and_bark_kinds_from_models_json() -> None:
         "leaf": {"abies": "needle", "acer": "broadleaf"},
         "bark": {"acer": ""},
         "blossom": {},
+        "fruit": {},
     }
     with pytest.raises(ValueError, match="two leaf_card"):
         inst.data_kinds([*models, {"source": "exported", "leaf": "acer", "leaf_card": "needle"}])

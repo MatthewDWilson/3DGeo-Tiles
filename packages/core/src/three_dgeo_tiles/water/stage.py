@@ -266,10 +266,22 @@ def solve_render(
     observed: npt.NDArray[np.float64], samples: Sequence[Mapping[str, Sequence[int]]]
 ) -> npt.NDArray[np.float64]:
     """The colour (0-255 RGB) whose render shows ``observed``, interpolated per channel
-    from measured (built colour, rendered colour) samples; clamped beyond the samples.
-    Raises if a channel's samples are not increasing (the viewer's response is)."""
+    from measured (built colour, rendered colour) samples. Raises if a channel's samples
+    are not increasing (the viewer's response is).
+
+    An observed colour outside the rendered range is first moved into it by the same
+    amount on every channel (ADR 0097 amendment, WorldCover water), so its hue survives:
+    clamping each channel on its own turned Mamirauá's dark green oxbow lake, (33, 47,
+    38), into a bright olive, because blue was in range and red and green were not."""
     built = np.asarray([s["colour"] for s in samples], float)
     shown = np.asarray([s["rendered"] for s in samples], float)
+    observed = np.asarray(observed, float)
+    lo, hi = shown.min(axis=0), shown.max(axis=0)
+    up, down = float(np.max(lo - observed)), float(np.max(observed - hi))
+    if up > 0 and down <= 0:
+        observed = observed + min(up, float(np.min(hi - observed)))
+    elif down > 0 and up <= 0:
+        observed = observed - min(down, float(np.min(observed - lo)))
     out = np.empty(3)
     for c in range(3):
         order = np.argsort(shown[:, c], kind="stable")
