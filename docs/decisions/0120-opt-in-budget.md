@@ -44,3 +44,17 @@ and, after the agents' recommendations:
 - **P2-37 (raised footpaths):** its cost is inside the budget. The merge still waits for the owner's answer, because the PR changes products.
 - **A combined measurement is owed:** one build per site with every workstream H option on, to state how much of the 25% street-level detail uses and how much is left for vegetation. It is reported on hub #41 and in `docs/STATUS.md` when done.
 - **Shared headroom:** vegetation (Phase 2 and M12) and building styles (workstream I) draw on the same 25% when their options are on in the same product. Whoever adds an option reports the total.
+
+## Measured (2026-12-25, 0.132.0): the workstream H options together
+
+One build per site with every workstream H option on (contact shadows, ground and road detail, kerbs, raised footpaths, street furniture, parked cars, water waves, mapped crossings), against the same style with those keys removed. All six builds pass the validator with 0 errors and 0 warnings. Frame times are from software rendering, the mean of eight fixed views.
+
+| Site | Product, MB | Size | Mean frame, ms | Frame time |
+|---|---|---|---|---|
+| Porirua | 115.8 → 125.9 | +8.7% | 679 → 754 | +11.1% |
+| Christchurch, 500 m | 6.35 → 7.25 | +14.2% | 294 → 319 | +8.5% |
+| Kaiapoi | 158.9 → 168.8 | +6.2% | 1,298 → 1,402 | +8.0% |
+
+- **With roof relief as well** (ADR 0118 as amended; measured separately and added): size +10.0%, +17.9% and +7.8% at the default setting, and +12.7%, +21.9% and +9.9% at the strong setting. Frame time unchanged.
+- **Left for vegetation options:** at least 11 points of size without roof relief, 3 points with strong roof relief at Christchurch, and about 14 points of frame time.
+

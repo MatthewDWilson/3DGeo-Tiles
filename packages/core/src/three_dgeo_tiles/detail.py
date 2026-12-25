@@ -16,6 +16,7 @@ from __future__ import annotations
 import io
 from collections.abc import Sequence
 from functools import cache
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
@@ -84,6 +85,92 @@ def normal_map_png(px: int, period_m: float, relief_m: float, seed: int) -> byte
     n = np.dstack([-dhdu, -dhdup, np.ones_like(h)])
     n /= np.linalg.norm(n, axis=2, keepdims=True)
     return _png(np.clip(np.rint((n * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8))
+
+
+#: Version of the roof normal maps and of the tangents written with them (ADR 0118).
+#: It enters the buildings fingerprint only where a style sets roof relief.
+ROOF_NORMAL_VERSION = "1"
+
+
+def roof_height(pattern: str, px: int, seed: int) -> FloatArray:
+    """(px, px) height of one tile of a roof pattern, 0 to 1, laid out as the roof
+    texture of the same pattern (``three_dgeo_tiles.textures.roof``): columns along
+    the eave, rows down the slope (row 0 is the upslope edge)."""
+    row, col = np.meshgrid(np.arange(px) + 0.5, np.arange(px) + 0.5, indexing="ij")
+    u = col / px
+    up = 1.0 - row / px  # the texture's own v: 0 at the bottom (downslope) row
+    if pattern == "corrugated":
+        h = 0.5 + 0.5 * np.cos(2 * np.pi * 6 * u)  # 6 ribs a tile, as the texture
+    elif pattern == "tile":
+        course = up * 4
+        r = np.floor(course)
+        cv = course % 1.0  # 0 at a tile's lower edge
+        cu = (u * 5 + 0.5 * (r % 2)) % 1.0
+        # each tile is highest at its lower edge, where it laps the course below,
+        # and gently arched across; the joints between tiles are grooves
+        h = 0.7 * (1.0 - cv) + 0.3 * np.sin(np.pi * cu)
+    elif pattern == "membrane":
+        d = np.abs(((u * 2) % 1.0) - 0.5)  # 0.5 at a seam
+        h = np.exp(-(((0.5 - d) / 0.012) ** 2)) + 0.15 * (grain(px, seed) + 2) / 4
+    elif pattern == "gravel":
+        h = (np.clip(grain(px, seed, ((px // 4, 0.4), (px // 2, 0.6))), -2, 2) + 2) / 4
+    else:
+        raise ValueError(f"unknown roof pattern {pattern!r}")
+    out: FloatArray = np.clip(h, 0.0, 1.0).astype(np.float32)
+    return out
+
+
+@cache
+def roof_normal_png(pattern: str, px: int, tile_m: float, relief_m: float, seed: int) -> bytes:
+    """The tangent-space normal map (PNG) of a roof pattern ``relief_m`` high on a
+    tile ``tile_m`` across, for the roof texture's UVs (ADR 0118). glTF convention,
+    as :func:`normal_map_png`. Slopes are capped at 60 degrees, so a step between
+    courses stays a shaded edge."""
+    h = roof_height(pattern, px, seed) * np.float32(relief_m)
+    step = tile_m / px
+    cap = float(np.tan(np.radians(60.0)))
+    dhdu = np.clip((np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) / (2 * step), -cap, cap)
+    dhdup = np.clip((np.roll(h, 1, axis=0) - np.roll(h, -1, axis=0)) / (2 * step), -cap, cap)
+    n = np.dstack([-dhdu, -dhdup, np.ones_like(h)])
+    n /= np.linalg.norm(n, axis=2, keepdims=True)
+    return _png(np.clip(np.rint((n * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8))
+
+
+def uv_tangents(
+    positions: npt.NDArray[np.floating[Any]],
+    uvs: npt.NDArray[np.floating[Any]],
+    normals: npt.NDArray[np.floating[Any]],
+) -> FloatArray:
+    """(3k, 4) glTF tangents of k unindexed triangles from their positions (3k, 3),
+    texture coordinates (3k, 2) and unit normals (3k, 3), all in one right-handed
+    frame.
+
+    The tangent is the direction in which U grows, made perpendicular to the normal.
+    The handedness w is +1 or -1 so that the bitangent, cross(N, T) * w, points up the
+    image: the way V falls (glTF images have V = 0 at the top). A triangle with no
+    UV area gets a tangent across its normal and w = +1.
+    """
+    p = np.asarray(positions, dtype=np.float64).reshape(-1, 3, 3)
+    t = np.asarray(uvs, dtype=np.float64).reshape(-1, 3, 2)
+    n = np.asarray(normals, dtype=np.float64).reshape(-1, 3, 3)[:, 0]
+    e1, e2 = p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]
+    d1, d2 = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]
+    det = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]
+    ok = np.abs(det) > 1e-12
+    inv = 1.0 / np.where(ok, det, 1.0)
+    dpdu = (e1 * d2[:, 1:2] - e2 * d1[:, 1:2]) * inv[:, None]
+    dpdv = (e2 * d1[:, 0:1] - e1 * d2[:, 0:1]) * inv[:, None]
+    tan = dpdu - n * np.einsum("ki,ki->k", dpdu, n)[:, None]
+    length = np.linalg.norm(tan, axis=1)
+    ok &= length > 1e-9
+    # fallback: any direction across the normal
+    ref = np.where((np.abs(n[:, 2]) < 0.9)[:, None], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0])
+    alt = np.cross(ref, n)
+    alt /= np.linalg.norm(alt, axis=1, keepdims=True)
+    tan = np.where(ok[:, None], tan / np.where(length > 1e-9, length, 1.0)[:, None], alt)
+    w = np.where(ok & (np.einsum("ki,ki->k", np.cross(n, tan), dpdv) > 0), -1.0, 1.0)
+    out: FloatArray = np.repeat(np.column_stack([tan, w]), 3, axis=0).astype(np.float32)
+    return out
 
 
 @cache
