@@ -1312,10 +1312,12 @@ def test_flower_needs_its_part_and_a_blossom_window(tmp_path: Path) -> None:
     both = [{**models[0], "fruit": {"part": "fruit_cassia_pod", "profile": "cassia-fistula"}}]
     kinds = inst.data_kinds(both)
     assert kinds["flower"] == {"cassia": "#F2C200"} and "cassia_pod" in kinds["fruit"]
-    # the shipped library names no flower yet: no key, no material, no texture
-    assert "flower" not in inst.data_kinds() and inst.flower_profiles() == {}
-    assert not [k for k in inst.MATERIALS if k.startswith(inst.FLOWER_PREFIX)]
-    assert not [k for k in inst.texture_files().files if k.startswith(inst.FLOWER_PREFIX)]
+    # the shipped library (M12, library 1.23.0): the golden shower tree's racemes
+    assert inst.data_kinds()["flower"] == {"cassia": "#F2C200"}
+    assert inst.flower_profiles() == {"cassia_fistula": "cassia-fistula"}
+    assert [k for k in inst.MATERIALS if k.startswith(inst.FLOWER_PREFIX)] == ["flower_cassia"]
+    flower_tex = [k for k in inst.texture_files().files if k.startswith(inst.FLOWER_PREFIX)]
+    assert flower_tex == ["flower_cassia.png"]
 
 
 def test_flower_texture_fallback_and_known_photo(tmp_path: Path) -> None:

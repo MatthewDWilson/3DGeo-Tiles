@@ -484,7 +484,7 @@ for (const arg of presets) {
       writeFileSync(join(outDir, fi), Buffer.from(Uint32Array.from(r.I.flat()).buffer));
       files.index = fi;
       meta.parts[part] = { vertices: r.P.length, triangles: r.I.length, files, [flag]: true,
-        kind: prefix === 'fruit' ? spec.kind : part,
+        kind: spec.kind,
         count: r.placed, requested: spec.count, by_placement: r.counts };
       meta[prefix] = { spec, ...r.info };
     }

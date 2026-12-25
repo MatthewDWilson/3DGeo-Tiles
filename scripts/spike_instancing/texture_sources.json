@@ -5720,7 +5720,12 @@
    "author": "Marco Mussita",
    "background": "foliage",
    "yellow_key": 0.3,
-   "min_area": 200
+   "min_area": 200,
+   "mean_colour": [
+    240,
+    196,
+    30
+   ]
   },
   {
    "file": "fruit_durian.png",

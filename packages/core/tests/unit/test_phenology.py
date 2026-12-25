@@ -507,7 +507,8 @@ def test_a_flower_model_codes_a_tree_without_an_autumn(monkeypatch: pytest.Monke
     where that profile has no autumn; an autumn profile never codes it."""
     from three_dgeo_tiles.vegetation import stage
 
-    assert stage.FLOWER_PROFILES == {}  # the shipped library names no flower yet
+    # the shipped library (library 1.23.0): the golden shower tree's racemes
+    assert stage.FLOWER_PROFILES == {"cassia_fistula": "cassia-fistula"}
     monkeypatch.setattr(stage, "FLOWER_PROFILES", {"a": "ulmus", "b": "cassia-fistula"})
     assert stage._evergreen_flower_profile(["x", "a", "b"]) == "cassia-fistula"
     assert stage._evergreen_flower_profile(["a", "x"]) is None

@@ -147,6 +147,7 @@ def needle(
     min_area: int = 0,
     hole_max: int = 0,
     yellow: float | None = None,
+    mean_colour: list[int] | None = None,
 ) -> bytes:
     """A leaf or needle cutout. ``border``: the background is the crop's edge colour (use
     it for a scan on pure white, where the sheet estimate finds nothing). ``contrast`` < 1
@@ -206,6 +207,9 @@ def needle(
     if contrast != 1.0:
         mean = rgb[alpha > 0].mean(axis=0)
         rgb = np.clip(mean + (rgb - mean) * contrast, 0, 1)
+    if mean_colour is not None:  # flower textures: scale each channel to a target mean
+        mean = rgb[alpha > 0].mean(axis=0)
+        rgb = np.clip(rgb * (np.asarray(mean_colour) / 255) / np.maximum(mean, 1e-6), 0, 1)
     canvas = np.zeros((SIZE, SIZE, 4), dtype=np.uint8)
     h, w = alpha.shape
     y0, x0 = (SIZE - h) // 2, (SIZE - w) // 2
@@ -239,6 +243,7 @@ def main() -> None:
                 min_area=t.get("min_area", 0),
                 hole_max=t.get("hole_max", 0),
                 yellow=t.get("yellow_key", 0.3) if t.get("background") == "foliage" else None,
+                mean_colour=t.get("mean_colour") if t["kind"] == "flower" else None,
             )
         elif t["kind"] == "skin":
             separable = t.get("tile") == "separable"

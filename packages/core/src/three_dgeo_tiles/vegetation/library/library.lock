@@ -1,7 +1,7 @@
 {
  "_note": "sha256 of every file of the built library (ADR 0111). A rebuild of this VERSION must give these bytes; a change is a new VERSION with new hashes.",
  "library": "trees",
- "version": "1.22.0",
+ "version": "1.23.0",
  "files": {
   "abies_medium.bin": "d46a5a62e02d91181a2cdc31416759c0e5cf4103c4ceee6ce4310532f5efa349",
   "abies_small.bin": "53e60b705742792c09f49c0b01333e75bfbe61d47b786a4ab4aeb8947b86d5c0",
@@ -189,7 +189,7 @@
   "carpinus_small.bin": "e9458ed07372dcea13289a0f3fcaceff91c48bc53dae420cedbd7509cd203744",
   "carya_medium.bin": "dad2f8bd424da0410a0c503e490f3cbdf6fcebb57d521e8e8ea8ca18fe1210f3",
   "carya_small.bin": "0a930d0af3a71ef37a6fa2ee3070fd71fe38bc42f175c54322645128b4fe4384",
-  "cassia_fistula.bin": "d3b1453b5b2b9e0237c36ba973dc957ed5f76cfc110d5c32b56783b8690301ac",
+  "cassia_fistula.bin": "7a7b556bc16a450828a4ac052cdbaf6fa5c8697bac0c08775021ea932be77826",
   "castanea_medium.bin": "b7214cd5002243a9f8ba9af979bd29f87e985de430a5389888904cc256cdcc1b",
   "castanea_small.bin": "72e801189f066d481374e49b8d8eb86722c472a2976695e41e7ef1e04cc50d9d",
   "catalpa_medium.bin": "9eae57900eaffce0a2ef718434e11545ada549d790eef99f609d66ce18af4775",
@@ -252,6 +252,7 @@
   "ficus_small.bin": "07904439212ee4dbefafc54487df1b7ecf16c9e2d3713b92802c10fcbebef87a",
   "ficus_sycomorus.bin": "c8eb6312e98844828167962372fc1d7231782bb9c7a3edf6a252466fe0833842",
   "fitzroya_cupressoides.bin": "b7ecc3a358ae94f851d613813ec61adff6f16d094e0d1340998e9a95fe9bee81",
+  "flower_cassia.png": "c18ebc9c800edb2545ea68ec42787b020cd6804f08d84131d9923f9b54c09d5a",
   "frangipani.bin": "e73ada0642e8339f38efe2ee8c2c4b646b313adcabf93c2f8b0fba3b8a7e5e8f",
   "fruit_breadfruit.png": "690f1afd94ef887285526b4f8dc6d611d8bab5a99ed702b34b492ac80fd0052f",
   "fruit_cassia_pod.png": "35ef856665142998633161151da85d57d7a33b21beddcef35fc94863028d8058",
