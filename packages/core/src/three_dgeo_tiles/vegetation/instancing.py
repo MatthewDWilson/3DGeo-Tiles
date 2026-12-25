@@ -164,6 +164,12 @@ FLOWER_PREFIX = "flower_"
 #: ``flower_<kind>.png`` in ``textures.json`` is accepted for these before any model in
 #: ``models.json`` names them. The generated fallback takes the profile's blossom colour.
 FLOWER_KINDS: frozenset[str] = frozenset({"cassia"})
+#: The emissive term of a flower material, as a share of its own texture
+#: (``emissiveFactor``, with the base-colour texture as ``emissiveTexture``, as the glTF
+#: writer's self-lit materials). Under the scene's lighting the brightest photo texture
+#: (mean 243, 212, 20) still read golden-ochre; the owner asked for "very bright yellow"
+#: (hub #47, 25 Dec 2026). Flowers only: no other material has an emissive term.
+FLOWER_EMISSIVE = 0.35
 #: Parts never drawn with their tree: fruit and flowers, each its own seasonal node.
 SEASONAL_PREFIXES = (FRUIT_PREFIX, FLOWER_PREFIX)
 
@@ -1038,6 +1044,7 @@ for _k in _DATA_KINDS.get("flower", {}):
         "texture": f"{FLOWER_PREFIX}{_k}.png",
         "alpha": True,
         "color": [1, 1, 1, 1],
+        "emissive": FLOWER_EMISSIVE,
     }
 
 
@@ -1532,7 +1539,12 @@ def instanced_glb(
         },
         # flower parts a table does not list: alpha-cut, double-sided, untinted
         **{
-            part: {"texture": f"{part}.png", "alpha": True, "color": [1, 1, 1, 1]}
+            part: {
+                "texture": f"{part}.png",
+                "alpha": True,
+                "color": [1, 1, 1, 1],
+                "emissive": FLOWER_EMISSIVE,
+            }
             for n in sorted(used_names)
             for part, _ in library[n].views
             if part.startswith(FLOWER_PREFIX) and part not in base_table
@@ -1613,6 +1625,9 @@ def instanced_glb(
             },
             "doubleSided": bool(spec["alpha"]),
         }
+        if spec.get("emissive") and spec["texture"] is not None:
+            mat["emissiveFactor"] = [float(spec["emissive"])] * 3
+            mat["emissiveTexture"] = {"index": tex_index[spec["texture"]]}
         if spec["alpha"]:
             mat["alphaMode"] = "MASK"
             mat["alphaCutoff"] = 0.5
