@@ -9950,6 +9950,575 @@
    ],
    "status": "own",
    "added_in": "1.21.0"
+  },
+  "kauri_mature": {
+   "genus": "Agathis",
+   "species": [
+    "Agathis australis"
+   ],
+   "family": "Araucariaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.nzforest_models.kauri(seed=312)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.nzpcn.org.nz/flora/species/agathis-australis/",
+    "https://www.conifers.org/ar/Agathis_australis.php",
+    "https://www.nzflora.info/factsheet/Taxon/Agathis-australis.html",
+    "https://www.treeregister.nz/tree/view/800"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 312
+  },
+  "kauri_ricker": {
+   "genus": "Agathis",
+   "species": [
+    "Agathis australis"
+   ],
+   "family": "Araucariaceae",
+   "form": "conical_conifer",
+   "size": "medium",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.nzforest_models.ricker(seed=311)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.conifers.org/ar/Agathis_australis.php",
+    "https://www.nzpcn.org.nz/flora/species/agathis-australis/",
+    "https://www.doc.govt.nz/nature/native-plants/kauri/"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 311
+  },
+  "nikau_palm": {
+   "genus": "Rhopalostylis",
+   "species": [
+    "Rhopalostylis sapida"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_crownshaft",
+   "size": "palm",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.nzforest_models.nikau(seed=321)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_crownshaft.png",
+    "bark_palm.png",
+    "leaf_strap.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.nzpcn.org.nz/flora/species/rhopalostylis-sapida/",
+    "https://www.nzflora.info/factsheet/Taxon/Rhopalostylis-sapida.html",
+    "https://www.doc.govt.nz/nature/native-plants/nikau-palm/",
+    "https://doi.org/10.1111/j.1442-9993.1985.tb00907.x"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 321
+  },
+  "quiver_tree": {
+   "genus": "Aloidendron",
+   "species": [
+    "Aloidendron dichotomum"
+   ],
+   "family": "Asphodelaceae",
+   "form": "cabbage_tree",
+   "size": "small",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.africa_models.quiver(seed=331)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_succulent.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://web.archive.org/web/20241207011856/https://pza.sanbi.org/aloidendron-dichotomum",
+    "doi:10.1186/1472-6785-14-7",
+    "https://llifle.com/Encyclopedia/TREES/Family/Aloaceae/616/Aloe_dichotoma"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 331
+  },
+  "kigelia_sausage": {
+   "genus": "Kigelia",
+   "species": [
+    "Kigelia africana"
+   ],
+   "family": "Bignoniaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.africa_models.kigelia(seed=341)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://uses.plantnet-project.org/en/Kigelia_africana_(PROTA)",
+    "https://web.archive.org/web/20250214022748/https://pza.sanbi.org/kigelia-africana",
+    "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=152450",
+    "doi:10.4102/koedoe.v61i1.1512"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 341
+  },
+  "wax_palm": {
+   "genus": "Ceroxylon",
+   "species": [
+    "Ceroxylon quindiuense"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_feather",
+   "size": "palm",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.samerica_models.waxpalm(seed=351)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "bark_palm.png",
+    "leaf_strap.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://mapress.com/phytotaxa/content/2011/f/pt00034p064.pdf",
+    "https://revistas.udistrital.edu.co/index.php/colfor/article/download/3959/5891/17578"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 351
+  },
+  "ombu": {
+   "genus": "Phytolacca",
+   "species": [
+    "Phytolacca dioica"
+   ],
+   "family": "Phytolaccaceae",
+   "form": "umbrella_spreading",
+   "size": "large",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.samerica_models.ombu(seed=361)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=1294",
+    "https://www.museofigari.gub.uy/innovaportal/file/97001/1/catalogo_ombues_web.pdf",
+    "https://www.treeregister.nz/tree/view/1448",
+    "https://www.treeregister.nz/tree/view/1449"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 361
+  },
+  "silk_floss": {
+   "genus": "Ceiba",
+   "species": [
+    "Ceiba speciosa"
+   ],
+   "family": "Malvaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.samerica_models.silkfloss(seed=390)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://doi.org/10.3989/ajbm.2002.v60.i2.92",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140100/1/Especies-Arboreas-Brasileiras-vol-1-Paineira.pdf"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 390
+  },
+  "tualang": {
+   "genus": "Koompassia",
+   "species": [
+    "Koompassia excelsa"
+   ],
+   "family": "Fabaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.sea_models.tualang(seed=381)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://repository.naturalis.nl/pub/532557/FM1S1996012002001.pdf",
+    "https://plantuse.plantnet.org/en/Koompassia_excelsa_(PROSEA)",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2983",
+    "https://archive.org/download/biostor-245350/biostor-245350.pdf"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 381
+  },
+  "keruing": {
+   "genus": "Dipterocarpus",
+   "species": [
+    "Dipterocarpus",
+    "Dipterocarpus grandiflorus"
+   ],
+   "family": "Dipterocarpaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.sea_models.keruing(seed=391)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://myflora.frim.gov.my/PDF/TFSS/Dipterocarpaceae.pdf",
+    "https://prosea.prota4u.org/view.aspx?id=3448",
+    "https://prosea.prota4u.org/view.aspx?id=778",
+    "https://repository.naturalis.nl/pub/532631/FM1S1979009001005.pdf"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 391
+  },
+  "bristlecone_strip": {
+   "genus": "Pinus",
+   "species": [
+    "Pinus longaeva",
+    "Pinus aristata"
+   ],
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "size": "small",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.conifer2_models.strip(seed=403)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_pine.png",
+    "bark_ocotillo.png",
+    "leaf_needle.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://pubs.usgs.gov/sir/2006/5219/pdf/SIR06-5219_508.pdf",
+    "https://sheppard.ltrr.arizona.edu/tour/BristleconePine1958-03.pdf",
+    "https://www.conifers.org/pi/Pinus_longaeva.php",
+    "https://doi.org/10.2307/1934662"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 403
+  },
+  "bristlecone_young": {
+   "genus": "Pinus",
+   "species": [
+    "Pinus longaeva",
+    "Pinus aristata"
+   ],
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "size": "small",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.conifer2_models.young(seed=411)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_pine.png",
+    "leaf_needle.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://pubs.usgs.gov/sir/2006/5219/pdf/SIR06-5219_508.pdf",
+    "https://www.conifers.org/pi/Pinus_longaeva.php",
+    "https://www.nps.gov/grba/planyourvisit/identifying-bristlecone-pines.htm",
+    "https://www.conifers.org/pi/Pinus_aristata.php"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 411
+  },
+  "montezuma_cypress": {
+   "genus": "Taxodium",
+   "species": [
+    "Taxodium mucronatum",
+    "Taxodium huegelii"
+   ],
+   "family": "Cupressaceae",
+   "form": "broad_round",
+   "size": "large",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.conifer2_models.montezuma(seed=422)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_pine.png",
+    "leaf_needle.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://archive.org/download/biostor-163440/biostor-163440.pdf",
+    "https://npn.rngr.net/publications/semillas-de-especies-forestales/monografias/taxodium-huegelii-hort.ex-cupressaceae/at_download/file",
+    "https://www.conifers.org/cu/Taxodium_mucronatum.php",
+    "https://plants.ces.ncsu.edu/plants/taxodium-mucronatum/"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 422
+  },
+  "dragon_blood": {
+   "genus": "Dracaena",
+   "species": [
+    "Dracaena cinnabari"
+   ],
+   "family": "Asparagaceae",
+   "form": "cabbage_tree",
+   "size": "small",
+   "regions": [
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.dryland_models.dragon(seed=431)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_cabbage.png",
+    "leaf_strap.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://doi.org/10.3390/f14040840",
+    "doi:10.1016/j.sjbs.2015.09.011",
+    "https://www.mdpi.com/1999-4907/11/4/389",
+    "doi:10.1007/s00468-012-0704-9"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 431
+  },
+  "umbrella_thorn_flat": {
+   "genus": "Vachellia",
+   "species": [
+    "Vachellia tortilis"
+   ],
+   "family": "Fabaceae",
+   "form": "desert_broadleaf",
+   "size": "medium",
+   "regions": [
+    "Africa",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.dryland_models.thorn_flat(seed=441)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.fao.org/4/Q2934E/Q2934E05.htm",
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Acacia_tortilis.PDF",
+    "https://web.archive.org/web/20250321112901/https://pza.sanbi.org/vachellia-tortilis",
+    "https://edepot.wur.nl/44005"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 441
+  },
+  "umbrella_thorn_round": {
+   "genus": "Vachellia",
+   "species": [],
+   "family": "Fabaceae",
+   "form": "desert_broadleaf",
+   "size": "small",
+   "regions": [
+    "Africa",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.dryland_models.thorn_round(seed=451)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.fao.org/4/Q2934E/Q2934E05.htm",
+    "https://oliviergimenez.github.io/pubs/Doetal2005ForEcolMan.pdf",
+    "doi:10.1038/s41598-020-79542-1",
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Acacia_tortilis.PDF"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 451
+  },
+  "pandanus": {
+   "genus": "Pandanus",
+   "species": [
+    "Pandanus tectorius"
+   ],
+   "family": "Pandanaceae",
+   "form": "cabbage_tree",
+   "size": "medium",
+   "regions": [
+    "Oceania",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.pandanus_models.pandanus(seed=465)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "bark_palm.png",
+    "leaf_strap.png",
+    "leaf_succulent.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://web.archive.org/web/20130512033959/http://www.agroforestry.net/tti/P.tectorius-pandanus.pdf",
+    "https://plantuse.plantnet.org/en/Pandanus_tectorius_(PROSEA)",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/3/2303",
+    "https://www.fao.org/4/ai387e/AI387E08.htm"
+   ],
+   "added_in": "1.24.0",
+   "status": "own",
+   "seed": 465
   }
  }
 }
