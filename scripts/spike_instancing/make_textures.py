@@ -130,6 +130,8 @@ def needle(
     contrast: float = 1.0,
     fill_holes: bool = False,
     green: float | None = None,
+    min_area: int = 0,
+    hole_max: int = 0,
 ) -> bytes:
     """A leaf or needle cutout. ``border``: the background is the crop's edge colour (use
     it for a scan on pure white, where the sheet estimate finds nothing). ``contrast`` < 1
@@ -155,6 +157,22 @@ def needle(
         key = (rgb[..., 1] - rgb[..., 0] > green) & (rgb[..., 1] - rgb[..., 2] > green / 2)
         med = Image.fromarray(key.astype(np.uint8) * 255).filter(ImageFilter.MedianFilter(3))
         mask = np.asarray(med) > 127
+        # Opt-in (``hole_max``, ``min_area``), so earlier green-key cards are unchanged; e.g.
+        # the macadamia spray card, whose glossy flash highlights are not green.
+        if hole_max or min_area:
+            from scipy.ndimage import binary_fill_holes, label
+
+            if fill_holes and hole_max:  # only holes up to hole_max texels: shadowed gaps stay open
+                holes = binary_fill_holes(mask) & ~mask
+                lab, _ = label(holes)
+                sizes = np.bincount(lab.ravel())
+                sizes[0] = hole_max + 1
+                mask = mask | (sizes[lab] <= hole_max)
+            if min_area:  # drop specks and stray foliage smaller than min_area texels
+                lab, _ = label(mask)
+                sizes = np.bincount(lab.ravel())
+                sizes[0] = 0
+                mask = sizes[lab] >= min_area
     alpha = mask.astype(np.uint8) * 255
     if not alpha.any() or alpha.all():
         raise SystemExit("leaf cutout found no leaf (or no background): set background or crop")
@@ -181,6 +199,8 @@ def main() -> None:
     records = {}
     for t in spec["textures"]:
         src = crop(fetch(t["url"], t["sha1"], a.cache), t["crop"])
+        if t.get("rotate"):  # degrees anticlockwise, e.g. 180 for a leaf photographed tip-down
+            src = src.rotate(t["rotate"], expand=True)
         if t["kind"] in ("needle", "cutout"):
             blob = needle(
                 src,
@@ -188,6 +208,8 @@ def main() -> None:
                 contrast=t.get("contrast", 1.0),
                 fill_holes=t.get("fill_holes", False),
                 green=t.get("green_key", 0.04) if t.get("background") == "green" else None,
+                min_area=t.get("min_area", 0),
+                hole_max=t.get("hole_max", 0),
             )
         elif t["kind"] == "skin":
             blob = skin(src, t.get("contrast", 1.0))
@@ -206,9 +228,12 @@ def main() -> None:
             "processing": f"crop {t['crop']} of the upright image; make_textures.py ({t['kind']}"
             + (f", contrast {t['contrast']}" if "contrast" in t else "")
             + (", fill_holes" if t.get("fill_holes") else "")
+            + (f", min_area {t['min_area']}" if t.get("min_area") else "")
+            + (f", hole_max {t['hole_max']}" if t.get("hole_max") else "")
             + (f", green key {t.get('green_key', 0.04)}" if t.get("background") == "green" else "")
             + (", separable tiling" if t.get("tile") == "separable" else "")
             + (f", mean colour {t['mean_colour']}" if "mean_colour" in t else "")
+            + (f", rotated {t['rotate']}°" if t.get("rotate") else "")
             + ")",
         }
         if "leaf_hue" in t:  # read by instancing.card_to_colour: these hues are leaf

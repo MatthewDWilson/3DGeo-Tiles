@@ -2,6 +2,39 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.21.0]
+
+- **Iconic species, second list, completed** (owner, hub #47, 24 Dec 2026): ten models of seven species, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked), with drawn leaf sizes checked against the real leaf length:
+  - `garcinia_mangostana` (mangosteen): a dense, dark-green broad pyramid on a single straight trunk (crown palette an estimate). It also takes the other *Garcinia* species, which share its form; *G. madruno* outnumbers mangosteen in the inventories. "Rheedia" now maps to *Garcinia*.
+  - `artocarpus_heterophyllus` (jackfruit): a rounded dome branching low from a stout trunk.
+  - `artocarpus_altilis` (breadfruit): a rounded dome with one large lobed leaf per card, at its true size of about 45 cm (an 1899 Rarotonga herbarium sheet). "Artocarpus communis" and "A. incisus" map to it.
+  - `pinus_thunbergii` (Japanese black pine, wild coastal tree, 9–40 m) and `pinus_thunbergii_small` (the garden and street tree the inventories mostly hold): a leaning trunk with heavy wind-shaped limbs and flat tufted needle clouds, on dark plated bark. `pinus_thunbergii_upright` and `pinus_thunbergii_small_upright` are the same trees standing nearly upright (3–6°), as sheltered and street pines grow; coastal stems lean with the wind (Shirahata et al. 2016). All four share one group and similar crown ratios, so about half the pines of a size are drawn upright (owner, hub #47: "as long as they don't all look the same").
+  - `ficus_sycomorus` (sycamore fig): a broad, dense, low dome about one and a half times as wide as tall, on a massive trunk with smooth yellowish-grey bark (form `umbrella_spreading`).
+  - `khaya_senegalensis` (African mahogany): a straight clean bole under heavy limbs and a dense rounded crown, on grey bark flaking in round scales. *K. ivorensis*, *K. anthotheca* and *K. nyasica*, forest emergents, take `tall_emergent`. "Swietenia senegalensis" now maps here, not to the Swietenia model.
+  - `shorea_robusta` (sal): a tall clean bole with no buttresses under a dome crown. Only the species maps to it; the South-East Asian *Shorea* keep their genus form.
+- `macadamia_integrifolia`: a leafy-shoot spray card (iNaturalist 324965868, CC BY 4.0) in place of the single whorl, so the crown reads dense, as the sources describe it (owner, hub #47); leaves draw at about 14 cm (real 7–15 cm). The African mahogany has a spray card for the same reason.
+- Before this release, the Japanese black pine was drawn as the generic pine and the sycamore fig as the street fig. The other five matched no model.
+- Leaf and bark textures from iNaturalist research-grade observations, Wikimedia Commons, Naturalis and old botanical plates (CC BY 3.0–4.0, CC0 or public domain; credited in `library.json`).
+- The sycamore fig, African mahogany and sal thin or lose their leaves in the dry season. They are evergreen in `taxa.json` and `models.json`, and their dry spells come from their dry-season profiles.
+- taxa 1.17.0: genus rules for `Garcinia`, `Artocarpus` and `Khaya`; species rules; and name fixes.
+- `vegetation-genus-family.csv`: rows for Khaya and Shorea.
+- `make_textures.py`: opt-in keys for the macadamia card: `rotate` (degrees), and in green-key mode `hole_max` (fill only small enclosed holes, e.g. flash highlights) and `min_area` (drop stray pieces). Every other texture is unchanged.
+
+## [1.20.0]
+
+- **Iconic species, second list, continued** (owner, hub #47, 24 Dec 2026): seven species models, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked). Drawn leaf sizes are checked against the real leaf length. Before this release none of the seven matched a model except the golden shower tree, which was drawn as a generic multi-stemmed shrub:
+  - `combretum_imberbe` (leadwood): a single, slightly crooked trunk with heavy spreading limbs under an open, irregular, grey-green crown (crown palette an estimate), on the "snakeskin" bark of small rectangular plates.
+  - `embothrium_coccineum` (notro, Chilean firebush): a small multi-stemmed evergreen tree with a flower card of its scarlet spring flowers.
+  - `cassia_fistula` (golden shower tree): an open spreading crown with a flower card of the long hanging yellow racemes. Only *Cassia fistula* maps to it. Other *Cassia* species, such as the pink-flowered ones, keep their own form, and the old *Cassia* names of *Senna* species now map to *Senna*.
+  - `paubrasilia_echinata` (pau-brasil, brazilwood): an open rounded crown of small leaflets on dark flaking bark with orange-red patches, with a flower card. "Caesalpinia echinata" now maps to it.
+  - `macadamia_integrifolia` (macadamia; also *M. tetraphylla*): the open-grown park tree that the inventories hold, with a flower card of the cream racemes.
+  - `pterocarpus_indicus` (narra, angsana): a broad dome about as wide as tall, with drooping outer shoots and a flower card of its golden bursts. Only the species maps to it; other *Pterocarpus* species keep the genus form.
+  - `cyrtophyllum_fragrans` (tembusu): near-horizontal tiers of limbs on a straight trunk (form `tiered_broadleaf`). "Fagraea fragrans" and its synonyms map to it; the genus *Fagraea* stays separate.
+- Leaf, bark and flower textures from iNaturalist research-grade observations and Wikimedia Commons (CC BY 2.0–4.0, CC0 or public domain; credited in `library.json`).
+- The leadwood, golden shower tree and narra lose some or all of their leaves in the dry season. They are evergreen in `taxa.json` and `models.json`, and their dry spells come from their dry-season profiles.
+- taxa 1.16.0: genus rules for `Combretum`, `Embothrium`, `Paubrasilia`, `Macadamia`, `Pterocarpus`, `Cyrtophyllum` and `Senna`; species rules; `Cassia` as `broad_round`; and name fixes.
+- `vegetation-genus-family.csv`: rows for Embothrium, Paubrasilia and Cyrtophyllum.
+
 ## [1.19.0]
 
 - **Iconic species, second list, continued** (owner, hub #47, 24 Dec 2026; "keep all those you have suggested … ensure the forms are appropriate (from an ecologist's perspective)"): ten models of six species, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked):
