@@ -96,7 +96,8 @@
         if (ft > max(1.0, wrapDay(fe - fs))) discard;
         return;
       }
-      if (u_peak < 0.0) return;
+      // no site peak (the tropics): no autumn below, but a blossom window counted from
+      // the solstice, and its flower cards, still apply
       // blossom cards (level 2): the card node's code carries u_bflag, the leaf node of
       // a model with a card u_cflag; products without cards have neither
       // the larger flag first: a carded leaf code (code + u_cflag) is also >= u_bflag
@@ -117,7 +118,7 @@
                           0.4, 2.5);
       float cover = 1.0;
       vec3 leaf = u_summer;  // this tree's leaf colour today (sRGB)
-      if (meta.r > 0.5) {  // an autumn window (not evergreen blossom or jacaranda)
+      if (meta.r > 0.5 && u_peak >= 0.0) {  // an autumn window (not evergreen blossom or jacaranda)
         float k = u_spread;
         float start = u_peak + jit + floor(k * off.r + 0.5);
         float pk = u_peak + jit + floor(k * off.g + 0.5);
@@ -147,8 +148,8 @@
       vec4 bwin = floor(prof(idx, 7.0) * 255.0 + 0.5);
       float far = smoothstep(u_bloomNear, u_bloomFar, length(fsInput.attributes.positionEC));
       float bw = 0.0;  // how far into flower (cards follow it, whatever the tint)
-      if (bwin.b > 0.5 && u_bloom >= 0.0) {
-        float bbase = bwin.a < 200.0 ? u_solstice : u_bloom;
+      float bbase = bwin.a < 200.0 ? u_solstice : u_bloom;
+      if (bwin.b > 0.5 && bbase >= 0.0) {
         float bstart = bbase + jit + bwin.r - 128.0;
         float bspan = max(1.0, wrapDay(bwin.g - bwin.r));
         float bt = wrapDay(u_day - bstart);

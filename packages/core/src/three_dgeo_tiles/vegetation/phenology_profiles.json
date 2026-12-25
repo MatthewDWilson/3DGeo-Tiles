@@ -98,6 +98,27 @@
     "https://plants.ces.ncsu.edu/plants/alnus-glutinosa/"
    ]
   },
+  "artocarpus-altilis": {
+   "genus": "Artocarpus",
+   "group": "breadfruit (A. altilis)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen; fruit at the twig tips. Main crop in the hot, rainy summer months, with a smaller crop 3-4 months later; fruit matures in 15-19 weeks (Ragone 2006) or 60-110 days (PROSEA). Drawn as the main crop only, solstice -30..+120 (north about 22 May-19 Oct; south about 21 Nov-20 Apr): the season (summer, rainy) is sourced, the exact offsets are an ESTIMATE from the maturation times. The second crop (about +120..+210, ESTIMATE, varies by cultivar) is not drawn: a profile holds one fruit window. Near the equator one window per site is a compromise.",
+   "sources": [
+    "breadfruit crop seasons (Ragone 2006; PROSEA), the M12 agent's notes in its library genera folders (25 Dec 2026) (Artocarpus_altilis/notes.md)"
+   ],
+   "fruit": {
+    "start": -30,
+    "end": 120,
+    "anchor": "solstice"
+   }
+  },
   "artocarpus-heterophyllus": {
    "genus": "Artocarpus",
    "group": "jackfruit (A. heterophyllus)",
@@ -158,6 +179,37 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/carpinus-betulus/"
    ]
+  },
+  "cassia-fistula": {
+   "genus": "Cassia",
+   "group": "golden shower tree (C. fistula)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "brevideciduous (briefly part-bare before flowering), drawn as evergreen like sophora. Blossom: golden-yellow hanging racemes, India mid-April to late May, peak 3rd week Apr to last week May (Konyak & Wani 2019), April-June (Troup 1921), April-July (ICRAF): solstice -75..-10 (about 7 Apr-11 Jun); colour words sourced, #F2C200 an estimate. Thailand and Indochina flower earlier (-112..-21, secondary source); ever-wet climates flower a few times a year (NParks), no fixed window. Fruit: the dark ripe pods, which hang far longer than the green ones and hang among the racemes in flower: green from late Jul-Aug to about November, then dark brown to black (Konyak & Wani); ripe pods fall from April-May and old pods are often still on the tree in September or later (Troup). Drawn as solstice +163..+101, wrapping the year (about 1 Dec-30 Sep in India); start and end sourced, the day numbers a reading of them; the green-pod phase is not drawn (one texture per fruit). Southern hemisphere: the same offsets from the December solstice, UNSOURCED.",
+   "sources": [
+    "Cassia fistula flowering and pods (Konyak & Wani 2019; Troup 1921; ICRAF; NParks), the M12 agent's notes in its library genera folders (25 Dec 2026) (Cassia/notes.md and catalogue.json)"
+   ],
+   "blossom": {
+    "colour": "#F2C200",
+    "start": -75,
+    "end": -10,
+    "strength": 0.9,
+    "tint": "distant",
+    "anchor": "solstice",
+    "words": "long hanging racemes of bright golden-yellow flowers, the crown a mass of yellow, often on a thinned crown with new leaves",
+    "notes": "dates [V-s]: Konyak & Wani 2019 (Prayagraj) mid-Apr to late May, Troup 1921 Apr-Jun, ICRAF Apr-Jul; colour words [V-s] Flora Malesiana and ICRAF 'golden yellow', hex [U]"
+   },
+   "fruit": {
+    "start": 163,
+    "end": 101,
+    "anchor": "solstice"
+   }
   },
   "cornus": {
    "genus": "Cornus",
@@ -1018,7 +1070,9 @@
   "Acer rubrum": "acer-red-orange",
   "Acer saccharinum": "acer-yellow",
   "Acer saccharum": "acer-red-orange",
+  "Artocarpus altilis": "artocarpus-altilis",
   "Artocarpus heterophyllus": "artocarpus-heterophyllus",
+  "Cassia fistula": "cassia-fistula",
   "Durio zibethinus": "durio-zibethinus",
   "Ficus sycomorus": "ficus-sycomorus",
   "Prunus cerasifera": "prunus-cerasifera",

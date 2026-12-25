@@ -75,5 +75,50 @@
     "sizeVariance": 0.3,
     "angle": 40,
     "start": 0.05
+  },
+  "_fruit": {
+    "kind": "cassia_pod",
+    "seed": 1,
+    "tree_height_m": 11,
+    "count": 60,
+    "shape": "pod",
+    "size_m": [
+      0.45,
+      0.02
+    ],
+    "size_jitter": 0.2,
+    "segments": [
+      3,
+      2
+    ],
+    "curve": 1.5,
+    "hang": "pendant",
+    "tilt_deg": 6,
+    "cluster": [
+      2,
+      6
+    ],
+    "placement": [
+      {
+        "on": "tips",
+        "share": 1,
+        "levels": [
+          2,
+          3
+        ],
+        "along": [
+          0.3,
+          1.0
+        ],
+        "min_m": 4.7,
+        "max_m": 8.1,
+        "outer": 0.5,
+        "stalk_m": [
+          0.02,
+          0.06
+        ]
+      }
+    ],
+    "_source": "Cassia/notes.md, Pods: 45 +/- 10 cm x 2 cm (ICRAF, PROSEA, Flora of China), hanging vertically below the foliage, singly or in loose bunches of 2-6 [unsourced]; about 60 on an 11 m tree [unsourced], outer half of the crown, 15-60 % of the crown height (4.7-8.1 m with the crown base at 3.6 m); a 3-sided open tube of 2 sections (12 triangles) keeps the tree under 20k"
   }
 }

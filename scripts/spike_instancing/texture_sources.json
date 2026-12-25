@@ -5004,38 +5004,6 @@
    "tile": "separable"
   },
   {
-   "file": "leaf_cassia_blossom.png",
-   "kind": "cassia_blossom",
-   "description": "Golden shower tree (Cassia fistula) hanging yellow racemes with buds on a twig against blue sky, Bannerughatta, Karnataka, India (2026-04-20); iNaturalist research grade",
-   "title": "iNaturalist photo 662101032",
-   "crop": [
-    0.19,
-    0.3,
-    0.55,
-    0.78
-   ],
-   "page": "https://www.inaturalist.org/observations/362747841",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/662101032/original.jpg",
-   "sha1": "b276629aaa8275166108f0e1d8f71f600223ac16",
-   "width": 2048,
-   "height": 1536,
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0",
-   "author": "Suhas Saya",
-   "inaturalist": {
-    "observation": "https://www.inaturalist.org/observations/362747841",
-    "observer": "suhassaya",
-    "photo_id": 662101032,
-    "quality_grade": "research",
-    "sha1_note": "computed on download; iNaturalist publishes no checksum",
-    "attribution": "(c) Suhas Saya, some rights reserved (CC BY)"
-   },
-   "background": "sky",
-   "sky_br": 0.06,
-   "min_area": 300,
-   "despill": true
-  },
-  {
    "file": "leaf_paubrasilia.png",
    "kind": "cutout",
    "description": "Pau-brasil (Paubrasilia echinata) young plant photographed from above on a white sheet, Rio de Janeiro, Brazil (2012): two bipinnate leaves with 3-4 pinnae of small oblong leaflets (the lower-left leaves; the pot is cropped out). iNaturalist observation 32803611, research grade",
@@ -5650,6 +5618,60 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "author": "Yoav Daniel Bar-Ness"
+  },
+  {
+   "file": "fruit_breadfruit.png",
+   "kind": "skin",
+   "tile": "separable",
+   "description": "Breadfruit (Artocarpus altilis, 'Puou' variety) fruit surface on the tree, Samoa, 5 March 2019: the faceted, light yellow-green skin; the crop is the sunlit middle of the fruit",
+   "title": "iNaturalist photo 32673741 (observation 21137495)",
+   "crop": [
+    0.25,
+    0.43,
+    0.5,
+    0.6
+   ],
+   "page": "https://www.inaturalist.org/observations/21137495",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32673741/original.jpg",
+   "sha1": "270402987dfaa96ec8217b66358595396eec0793",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Samuel Brown",
+   "contrast": 0.75,
+   "mean_colour": [
+    171,
+    186,
+    66
+   ]
+  },
+  {
+   "file": "fruit_cassia_pod.png",
+   "kind": "skin",
+   "tile": "separable",
+   "description": "Golden shower tree (Cassia fistula) ripe pod, dark purple-brown to black, fallen on grass, India, 17 May 2026; the crop is inside the pod, skin only",
+   "title": "iNaturalist photo 661403245 (observation 362382134)",
+   "crop": [
+    0.655,
+    0.36,
+    0.675,
+    0.39
+   ],
+   "page": "https://www.inaturalist.org/observations/362382134",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/661403245/original.jpg",
+   "sha1": "bc2568526d1b3cdc43e2131ef8cd0e0edc0f2158",
+   "width": 2048,
+   "height": 1365,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Aparna Shyam",
+   "contrast": 0.75,
+   "mean_colour": [
+    42,
+    30,
+    22
+   ]
   },
   {
    "file": "fruit_jackfruit.png",
