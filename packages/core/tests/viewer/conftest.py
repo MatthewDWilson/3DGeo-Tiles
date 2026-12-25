@@ -228,6 +228,91 @@ def season_cards_product(out: Path) -> Path:
     return out
 
 
+#: Fruit (§5.4 amendment, 0.118.0): a STAND-IN test fruit (cyan, so it can be no leaf,
+#: bark, ground or sky colour) on a test tree's trunk; the profiles have no fruit yet, so
+#: the test gives the pōhutukawa profile a window. Left to right: the fruiting tree, the
+#: same model on a tree with no seasons (code 0: no fruit), a plain tree.
+FRUIT_TREES = [("cabbage_fruit", "metrosideros", -10.0), ("cabbage_fruit", None, 0.0),
+               ("cabbage_tree", "metrosideros", 10.0)]  # fmt: skip
+#: The test window, from the summer solstice: 19 February to 20 April at Christchurch.
+FRUIT_WINDOW = {"start": 60, "end": 120, "anchor": "solstice"}
+FRUIT_COLOUR = "#00C8FF"
+
+
+def stand_in_fruit(n: int = 10, radius: float = 0.4) -> inst.Part:
+    """A stand-in fruit part: ``n`` small ellipsoids in a ring round the trunk of
+    :func:`inst.cabbage_tree`, 2.5-4 m up, in model coordinates."""
+    import numpy as np
+
+    pos, nrm, uv, idx = [], [], [], []
+    nu, nv = 10, 6
+    for k in range(n):
+        a = 2 * np.pi * k / n
+        c = np.array([0.55 * np.cos(a), 2.5 + 1.5 * (k % 3) / 2, 0.55 * np.sin(a)])
+        base = sum(len(q) for q in pos)
+        ring = []
+        for j in range(nv + 1):
+            th = np.pi * j / nv
+            for i in range(nu + 1):
+                ph_ = 2 * np.pi * i / nu
+                d = np.array([np.sin(th) * np.cos(ph_), np.cos(th), np.sin(th) * np.sin(ph_)])
+                ring.append((c + d * radius * np.array([1.0, 1.3, 1.0]), d, (i / nu, j / nv)))
+        pos.append(np.array([r[0] for r in ring]))
+        nrm.append(np.array([r[1] for r in ring]))
+        uv.append(np.array([r[2] for r in ring]))
+        for j in range(nv):
+            for i in range(nu):
+                q = base + j * (nu + 1) + i
+                idx += [q, q + 1, q + nu + 1, q + 1, q + nu + 2, q + nu + 1]
+    return inst.Part(
+        "fruit_test",
+        np.concatenate(pos).astype(np.float32),
+        np.concatenate(nrm).astype(np.float32),
+        np.concatenate(uv).astype(np.float32),
+        np.array(idx, dtype=np.uint32),
+    )
+
+
+def season_fruit_product(out: Path) -> Path:
+    """As :func:`season_product`, with a stand-in fruit part on the first two trees'
+    model and a fruit window in the pōhutukawa row of ``extras.phenology``."""
+    import dataclasses
+
+    grid = Grid.load()
+    anchor = anchor_from_aoi(REPO / "aoi.geojson", vertical_transformer())
+    layer = out / "layers" / "vegetation"
+    tree = inst.cabbage_tree()
+    parts = (*tree.parts, stand_in_fruit())
+    fruiting = dataclasses.replace(tree, name="cabbage_fruit", parts=parts)
+    models = [tree, fruiting]
+    base = inst.texture_files()
+    tex = inst.TextureSet({**base.files, "fruit_test.png": inst.fruit_texture(FRUIT_COLOUR)}, {})
+    lib = inst.write_library(models, out / "lib", textures=tex)
+    pl = [
+        inst.Placement(m, (x, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), k, phenology=ph.code(pid))
+        for k, (m, pid, x) in enumerate(FRUIT_TREES)
+    ]
+    rows = [{"feature_id": f"tree:fruit:{k}", "feature_type": "tree"} for k in range(len(pl))]
+    cell = grid.cell_at(grid.max_level, anchor.x, anchor.y)
+    uri = content_uri(cell)
+    box, _ = inst.instanced_glb(
+        layer / uri, pl, rows, lib, library_uri="", embed=True, seasonal=True,
+        texture_set=tex, fruits={"cabbage_fruit": "metrosideros"},
+    )  # fmt: skip
+    spec = LAYERS["vegetation"]
+    doc = layer_tileset(spec, {cell: TileContent(uri, box)}, grid, anchor)
+    table = ph.viewer_table(ph.site({"monthly_c": CHRISTCHURCH}, LAT))
+    for row in table["profiles"]:
+        if row["id"] == "metrosideros":
+            row["fruit"] = dict(FRUIT_WINDOW)
+    table["code"]["fruit_flag"] = ph.FRUIT_FLAG
+    doc["extras"]["phenology"] = table
+    write_json(layer / "tileset.json", doc)
+    ref = LayerRef("vegetation", "layers/vegetation/tileset.json", box, spec.root_error)
+    write_json(out / "tileset.json", root_tileset([ref], anchor))
+    return out
+
+
 def season_far_product(out: Path) -> Path:
     """As :func:`season_product`, but the one tile is a merged canopy surface (as the
     mid-canopy levels and merged trees are written, ADR 0095): three raised squares with
@@ -316,6 +401,11 @@ def season_page(tmp_path: Path) -> Iterator[ViewerPage]:
 @pytest.fixture  # one test each; a second sync Playwright cannot nest
 def season_cards_page(tmp_path: Path) -> Iterator[ViewerPage]:
     yield from _season_viewer(season_cards_product(tmp_path))
+
+
+@pytest.fixture  # one test each; a second sync Playwright cannot nest
+def season_fruit_page(tmp_path: Path) -> Iterator[ViewerPage]:
+    yield from _season_viewer(season_fruit_product(tmp_path))
 
 
 @pytest.fixture  # one test each; a second sync Playwright cannot nest

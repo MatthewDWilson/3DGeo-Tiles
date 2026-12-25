@@ -937,3 +937,182 @@ def test_form_materials_do_not_depend_on_import_order() -> None:
             "assert set(getattr(m, 'MATERIALS', {})) <= set(inst.MATERIALS), m.__name__\n"
         )
         subprocess.run([sys.executable, "-c", code], check=True)
+
+
+def _write_fruit(directory: Path, name: str, ys: tuple[float, float] = (20, 22)) -> None:
+    """:func:`write_model` plus an exported ``fruit_test`` part (the M12 agent's fruit
+    export layout): one quad on the trunk from ``ys[0]`` to ``ys[1]``."""
+    write_model(directory, name)
+    meta = json.loads((directory / f"{name}.json").read_text())
+    files = {}
+    y0, y1 = ys
+    for key, arr in (
+        ("position", np.array([[0, y0, 1], [2, y0, 1], [2, y1, 1], [0, y1, 1]], "<f4")),
+        ("normal", np.tile(np.array([0, 0, 1], "<f4"), (4, 1))),
+        ("uv", np.array([[0, 0], [1, 0], [1, 1], [0, 1]], "<f4")),
+        ("index", np.array([0, 1, 2, 0, 2, 3], "<u4")),
+    ):
+        f = f"{name}.fruit_test.{key}.bin"
+        (directory / f).write_bytes(arr.tobytes())
+        files[key] = f
+    meta["parts"]["fruit_test"] = {"vertices": 4, "triangles": 2, "files": files,
+                                   "fruit": True, "kind": "test", "count": 1}  # fmt: skip
+    (directory / f"{name}.json").write_text(json.dumps(meta))
+
+
+def _instance_codes(path: Path) -> dict[str, list[float]]:
+    """Node name to its instances' phenology codes (``_FEATURE_ID_1``)."""
+    doc = _glb_json(path)
+    data = path.read_bytes()
+    (n,) = struct.unpack("<I", data[12:16])
+    blob = data[20 + n + 8 :]
+    out = {}
+    for node in doc["nodes"]:
+        acc = node["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]["_FEATURE_ID_1"]
+        a = doc["accessors"][acc]
+        v = doc["bufferViews"][a["bufferView"]]
+        out[node["name"]] = np.frombuffer(blob, "<f4", a["count"], v["byteOffset"]).tolist()
+    return out
+
+
+def test_fruit_part_is_its_own_node_in_seasonal_tiles_only(tmp_path: Path) -> None:
+    """§5.4 amendment (0.118.0): a model's ``fruit_<kind>`` part is never drawn with the
+    tree; a seasonal tile gives a model with a fruit profile one more node, only the fruit,
+    sharing the transforms, codes = the fruit profile's code with the tree's jitter +
+    FRUIT_FLAG (the flag alone for a tree with no seasons). Static tiles, mid-range twins
+    and models without a fruit profile draw no fruit."""
+    from three_dgeo_tiles.vegetation import phenology as ph
+
+    _write_fruit(tmp_path, "f")
+    m = inst.load_exported(tmp_path, "f", "broadleaf", fruit_part="fruit_test")
+    assert [q.name for q in m.parts] == ["bark", "leaves_broadleaf", "fruit_test"]
+    twin = inst.mid_model(m)
+    assert not [q for q in twin.parts if q.name.startswith(inst.FRUIT_PREFIX)]
+    leafless = inst.Model("bare", tuple(q for q in m.parts if q.name != "leaves_broadleaf"),
+                          "test", "test")  # fmt: skip
+    assert [q.name for q in inst.mid_model(leafless).parts] == ["bark"]
+    lib = inst.write_library([m, twin], tmp_path / "a")
+    elm = ph.code("ulmus", -3)  # a deciduous tree: its own profile, jitter -3
+    pl = [
+        inst.Placement("f", (0.0, 0.0, 0.0), 0.5, (1.0, 1.0, 1.0), 0, phenology=elm),
+        inst.Placement("f", (9.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 1, phenology=0),
+        inst.Placement("f_mid", (5.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 2, phenology=elm),
+    ]
+    rows = [{"feature_id": f"tree:t:{k}", "feature_type": "tree"} for k in range(3)]
+    fruits = {"f": "metrosideros", "f_mid": "metrosideros"}
+    path = tmp_path / "t" / "s.glb"
+    inst.instanced_glb(path, pl, rows, lib, library_uri="../a/", seasonal=True, fruits=fruits)
+    doc = _glb_json(path)
+    assert [nd["name"] for nd in doc["nodes"]] == [
+        "f_leaves", "f_bark", "f_fruit", "f_mid_leaves", "f_mid_bark",
+    ]  # fmt: skip
+    codes = _instance_codes(path)
+    assert codes["f_leaves"] == [float(elm), 0.0]
+    assert codes["f_fruit"] == [
+        float(ph.code("metrosideros", -3) + ph.FRUIT_FLAG),
+        float(ph.FRUIT_FLAG),
+    ]
+
+    def mats(node: str) -> set[str]:
+        (nd,) = [x for x in doc["nodes"] if x["name"] == node]
+        return {doc["materials"][p["material"]]["name"]
+                for p in doc["meshes"][nd["mesh"]]["primitives"]}  # fmt: skip
+
+    assert mats("f_fruit") == {"fruit_test"}
+    assert "fruit_test" not in mats("f_bark") | mats("f_leaves")
+    (fm,) = [x for x in doc["materials"] if x["name"] == "fruit_test"]
+    assert "alphaMode" not in fm and fm["doubleSided"] is False  # opaque
+    assert fm["pbrMetallicRoughness"]["baseColorFactor"] == [1, 1, 1, 1]  # not tinted
+    img = doc["images"][doc["textures"][fm["pbrMetallicRoughness"]["baseColorTexture"]["index"]]
+                        ["source"]]  # fmt: skip
+    assert img["uri"] == "../a/fruit_test.png"
+    # the transforms are the tree's
+    (fr,) = [x for x in doc["nodes"] if x["name"] == "f_fruit"]
+    (lv,) = [x for x in doc["nodes"] if x["name"] == "f_leaves"]
+    a, b = (x["extensions"]["EXT_mesh_gpu_instancing"]["attributes"] for x in (fr, lv))
+    assert {k: a[k] for k in ("TRANSLATION", "ROTATION", "SCALE")} == {
+        k: b[k] for k in ("TRANSLATION", "ROTATION", "SCALE")
+    }
+    # a static tile, or a model without a fruit profile: no fruit anywhere
+    for name, kw in (("static.glb", {}), ("nofruit.glb", {"seasonal": True})):
+        inst.instanced_glb(tmp_path / "t" / name, pl, rows, lib, library_uri="../a/",
+                           fruits=fruits if name == "static.glb" else None, **kw)  # fmt: skip
+        d = _glb_json(tmp_path / "t" / name)
+        used = {d["materials"][p["material"]]["name"]
+                for mesh in d["meshes"] for p in mesh["primitives"]}  # fmt: skip
+        assert "fruit_test" not in used and not [x for x in d["nodes"] if "fruit" in x["name"]]
+    # the triangle count leaves the fruit out (it is drawn only in season)
+    assert inst.tile_triangles(pl[:1], lib) == 4
+
+
+def test_fruit_needs_its_part_and_a_profile_window(tmp_path: Path) -> None:
+    write_model(tmp_path, "m")
+    with pytest.raises(ValueError, match="no such part"):
+        inst.load_exported(tmp_path, "m", "broadleaf", fruit_part="fruit_x")
+    with pytest.raises(ValueError, match="must start with"):
+        inst.load_exported(tmp_path, "m", "broadleaf", fruit_part="berries")
+    models = [{"name": "a", "source": "exported", "leaf": "x",
+               "fruit": {"part": "fruit_jack", "profile": "metrosideros"}}]  # fmt: skip
+    with pytest.raises(ValueError, match="no fruit window"):
+        inst.data_kinds(models)
+    with pytest.raises(ValueError, match="unknown fruit profile"):
+        inst.data_kinds([{**models[0], "fruit": {"part": "fruit_jack", "profile": "nope"}}])
+    with pytest.raises(ValueError, match="fruit_<kind>"):
+        inst.data_kinds([{**models[0], "fruit": {"part": "jack", "profile": "metrosideros"}}])
+    assert inst.fruit_profiles(models) == {"a": "metrosideros"}
+    assert inst.fruit_part_of(models[0]) == "fruit_jack" and inst.fruit_part_of({}) is None
+    # nothing in the library has fruit yet: no kinds, no materials, no textures
+    assert inst.data_kinds()["fruit"] == {} and inst.fruit_profiles() == {}
+    # materials and textures (also for the M12 agent's kinds) only once a model has fruit
+    assert not [k for k in inst.MATERIALS if k.startswith(inst.FRUIT_PREFIX)]
+    assert not [k for k in inst.texture_files().files if k.startswith(inst.FRUIT_PREFIX)]
+    jack = [{**models[0], "fruit": {"part": "fruit_jackfruit", "profile": "metrosideros"}}]
+    with pytest.raises(ValueError, match="no fruit window"):  # a known kind still needs one
+        inst.data_kinds(jack)
+
+
+def test_fruit_parts_load_and_never_move_the_tree(tmp_path: Path) -> None:
+    """Every ``fruit_<kind>`` part of an export loads, scaled and shifted with the tree,
+    but the base and the height come from branches and leaves only; a model without
+    fruit loads exactly as before."""
+    write_model(tmp_path, "plain")
+    _write_fruit(tmp_path, "f", ys=(-5, 60))  # below the base and above the top
+    plain = inst.load_exported(tmp_path, "plain", "broadleaf")
+    f = inst.load_exported(tmp_path, "f", "broadleaf")  # fruit parts load without the key
+    assert [q.name for q in plain.parts] == ["bark", "leaves_broadleaf"]
+    assert [q.name for q in f.parts] == ["bark", "leaves_broadleaf", "fruit_test"]
+    for a, b in zip(plain.parts, f.parts[:2], strict=True):
+        assert np.array_equal(a.positions, b.positions)  # the tree is untouched
+    k = inst.REF_HEIGHT_M / 50.0
+    ys = f.parts[2].positions[:, 1]
+    assert ys.min() == pytest.approx(-5 * k) and ys.max() == pytest.approx(60 * k)
+    assert (
+        inst.library_model(plain).blob
+        == inst.library_model(inst.Model("plain", f.parts[:2], f.licence, f.source)).blob
+    )
+    assert f.crown_radius_m == pytest.approx(plain.crown_radius_m)
+
+
+def test_fruit_kinds_with_a_profile_window(monkeypatch: pytest.MonkeyPatch) -> None:
+    import copy
+
+    from three_dgeo_tiles.vegetation import phenology as ph
+
+    doc = copy.deepcopy(ph.profiles())
+    doc["profiles"]["metrosideros"]["fruit"] = {"start": 0, "end": 30, "colour": "#a0b030"}
+    monkeypatch.setattr(ph, "profiles", lambda: doc)
+    models = [{"name": "a", "source": "exported", "leaf": "x",
+               "fruit": {"part": "fruit_jack", "profile": "metrosideros"}}]  # fmt: skip
+    assert inst.data_kinds(models)["fruit"] == {"jack": "#A0B030"}
+    # a kind of the M12 agent's exports takes its own colour over the window's
+    known = [{**models[0], "fruit": {"part": "fruit_jackfruit", "profile": "metrosideros"}}]
+    assert inst.data_kinds(known)["fruit"] == {"jackfruit": "#A8A040"}
+    png = inst.fruit_texture("#A0B030", seed=4)
+    assert png == inst.fruit_texture("#A0B030", seed=4)
+    from io import BytesIO
+
+    from PIL import Image
+
+    im = np.asarray(Image.open(BytesIO(png)).convert("RGBA")).astype(float)
+    assert (im[..., 3] == 255).all()  # opaque
+    assert np.allclose(im[..., :3].reshape(-1, 3).mean(axis=0), [0xA0, 0xB0, 0x30], atol=4)
