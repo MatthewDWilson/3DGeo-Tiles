@@ -589,6 +589,8 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
         "artocarpus_altilis",
         "pinus_thunbergii",
         "pinus_thunbergii_small",
+        "pinus_thunbergii_upright",
+        "pinus_thunbergii_small_upright",
         "ficus_sycomorus",
         "khaya_senegalensis",
         "shorea_robusta",

@@ -1,5 +1,5 @@
 {
-  "_note": "Macadamia (Macadamia integrifolia, also M. tetraphylla and the bare genus), an open-grown, unpruned park or garden tree about 12 m tall (the form the city inventories hold: 34 street, park and arboretum trees, no orchards): EZ-Tree 'Oak Medium' in evergreen growth mode, started from the library's mangifera_medium overrides (dense evergreen dome). Changes: a short, slim trunk (length 8, radius 0.22: DBH about 0.033 x H, 0.40 m on a 12 m tree; form report 0.35 m +-0.15, ESTIMATE), 17 limbs from 8% of the stem at 62 deg (length 8.5, less gnarl 0.08), 6 branches per limb and 5 twigs per branch with shorter twigs (4.5, 1.8), 7 leaf cards per twig from the twig base: a dense, rounded to broadly ovoid crown, low-branched (H : 2-98 percentile width 1.11, H : leaf extent 0.90; report height 12 m +-4, spread 10 m +-3), clear bole about 6% of H, lowest foliage about 16% of H (report 1-2 m, ESTIMATE). Leaf cards at true scale: size 0.19 on a 10.0-unit model is about 0.23 m on a 12 m tree, a whorl of leaves whose longest leaf fills about 0.6 of the card (leaf 11 cm +-3, Flora of Australia; card size ESTIMATE). Seed 12345 (batch 15, ADR 0111).",
+  "_note": "Macadamia (Macadamia integrifolia, also M. tetraphylla and the bare genus), an open-grown, unpruned park or garden tree about 12 m tall (the form the city inventories hold: 34 street, park and arboretum trees, no orchards): EZ-Tree 'Oak Medium' in evergreen growth mode, started from the library's mangifera_medium overrides (dense evergreen dome). Changes: a short, slim trunk (length 8, radius 0.22: DBH about 0.033 x H, 0.40 m on a 12 m tree; form report 0.35 m +-0.15, ESTIMATE), 17 limbs from 8% of the stem at 62 deg (length 8.5, less gnarl 0.08), 6 branches per limb and 5 twigs per branch with shorter twigs (4.5, 1.8), 7 leaf cards per twig from the twig base: a dense, rounded to broadly ovoid crown, low-branched (H : 2-98 percentile width 1.11, H : leaf extent 0.90; report height 12 m +-4, spread 10 m +-3), clear bole about 6% of H, lowest foliage about 16% of H (report 1-2 m, ESTIMATE). Leaf cards (25 Dec rework after the owner's 'make more dense'): a spray card, an adult shoot of about 14 leaves in whorls of 3-4 on one twig (iNaturalist 588277005, CC BY 4.0), twig at the bottom of the card. Size 0.30 on a 10.2-unit model is about 0.35 m on a 12 m tree; a typical leaf spans about 0.40 of the card, so it is drawn at about 14 cm (leaf 11 cm +-3, Flora of Australia; PlantNET 7-15 cm; +29%, within the +-50% card-size check). Side-view leaf cover (tools/cover.py, 12 m) 0.89 at 0.1 m pixels and 0.83 at 0.05 m, from 0.80 and 0.71 with the former 0.19 single-whorl card. Branches, counts and triangles unchanged. Seed 12345 (batch 15, ADR 0111).",
   "type": "evergreen",
   "branch": {
     "levels": 3,
@@ -65,7 +65,7 @@
   },
   "leaves": {
     "count": 7,
-    "size": 0.19,
+    "size": 0.3,
     "start": 0.0,
     "angle": 50,
     "sizeVariance": 0.3
