@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "qat-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "qat-country",
  "name": "Qatar",
- "description": "Country-wide first draft: beige walled villas and compound houses, plain Doha apartment buildings, workers' blocks, glass towers.",
+ "description": "Country-wide second draft, revised from the survey. Beige concrete villas behind plot walls and compounds of houses alike, the older popular houses, rendered apartment buildings of four to eight floors, a large share of workers' accommodation blocks, and the glass towers of West Bay and Lusail.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/QAT.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Qatar, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: the compound and stone-clad shares, workers' accommodation and all farm looks."
+  "note": "Second draft of a country-wide pack, revised from the country survey (QAT.md, 26 sources, 7 of them statistics read through the news agency, press reports and one site that reproduces census tables). What rests on statistics: the share of older popular houses among houses (census 2015), the dominance of villas in new building (permits 2023 and 2024), the youth of the apartment stock (censuses 2010 to 2020), the weight of workers' accommodation (population in labour camps, 2015 and 2020) and the uses of towers between 90 and 149 m. Each was turned into a weight by the survey's own arithmetic, and the split of looks inside the villas and the apartment buildings is still judgement, so confidence stays low. Also judgement: every roof, finish and colour (beige rests on one essay; no photograph could be viewed), all window figures and storeys, and the whole of the shop, mid-rise, shed and farm classes. no_lidar for the house, row, apartment and tower classes is read again off the looks. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.262,
-    "2": 0.532,
-    "3": 0.196,
+    "1": 0.28,
+    "2": 0.52,
+    "3": 0.19,
     "4": 0.01
    },
    "storey_m": 3.1,
@@ -25,9 +25,9 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.292,
-    "2": 0.432,
-    "3": 0.236,
+    "1": 0.268,
+    "2": 0.448,
+    "3": 0.244,
     "4": 0.04
    },
    "storey_m": 3.0,
@@ -42,13 +42,13 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.032,
-    "3": 0.132,
-    "4": 0.16,
-    "5": 0.164,
-    "6": 0.268,
-    "7": 0.152,
-    "8": 0.076,
+    "2": 0.048,
+    "3": 0.168,
+    "4": 0.14,
+    "5": 0.144,
+    "6": 0.248,
+    "7": 0.156,
+    "8": 0.08,
     "10": 0.016
    },
    "storey_m": 3.0,
@@ -85,17 +85,17 @@
   "tower": {
    "storeys": {
     "13": 0.02,
-    "16": 0.084,
-    "18": 0.04,
+    "16": 0.088,
+    "18": 0.036,
     "19": 0.02,
-    "20": 0.072,
-    "22": 0.12,
+    "20": 0.084,
+    "22": 0.108,
     "24": 0.068,
-    "26": 0.04,
-    "29": 0.072,
-    "30": 0.132,
-    "36": 0.26,
-    "43": 0.072
+    "26": 0.036,
+    "29": 0.076,
+    "30": 0.12,
+    "36": 0.268,
+    "43": 0.076
    },
    "storey_m": 3.4,
    "roof_forms": {
@@ -140,7 +140,7 @@
    {
     "id": "qat-walled-villa",
     "label": "Rendered two-floor villa behind a wall",
-    "weight": 0.34,
+    "weight": 0.33,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -230,7 +230,7 @@
    {
     "id": "qat-compound-villa",
     "label": "Compound villa, one of many alike",
-    "weight": 0.2,
+    "weight": 0.19,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -504,7 +504,7 @@
    {
     "id": "qat-popular-house",
     "label": "Older single-floor courtyard house",
-    "weight": 0.12,
+    "weight": 0.15,
     "eras": "1960-1990",
     "wall": {
      "material": "render_rough",
@@ -694,7 +694,7 @@
    {
     "id": "qat-dark-modern-villa",
     "label": "Dark-clad modern villa",
-    "weight": 0.03,
+    "weight": 0.02,
     "eras": "2015-now",
     "wall": {
      "material": "stone_ashlar",
@@ -786,7 +786,7 @@
    {
     "id": "qat-compound-townhouse",
     "label": "Compound townhouse",
-    "weight": 0.32,
+    "weight": 0.34,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -873,7 +873,7 @@
    {
     "id": "qat-twin-villa",
     "label": "Pair of attached villas",
-    "weight": 0.26,
+    "weight": 0.28,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -963,7 +963,7 @@
    {
     "id": "qat-old-district-row",
     "label": "Older attached house of inner Doha",
-    "weight": 0.22,
+    "weight": 0.18,
     "eras": "1955-1985",
     "wall": {
      "material": "render_rough",
@@ -1233,7 +1233,7 @@
    {
     "id": "qat-rendered-apartment-building",
     "label": "Rendered apartment building",
-    "weight": 0.34,
+    "weight": 0.3,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -1318,7 +1318,7 @@
    {
     "id": "qat-flats-over-shops",
     "label": "Flats over shops on a main street",
-    "weight": 0.18,
+    "weight": 0.12,
     "eras": "1975-2005",
     "wall": {
      "material": "render_smooth",
@@ -1404,7 +1404,7 @@
    {
     "id": "qat-workers-accommodation",
     "label": "Workers' accommodation block",
-    "weight": 0.16,
+    "weight": 0.24,
     "eras": "1995-now",
     "wall": {
      "material": "render_rough",
@@ -1502,7 +1502,7 @@
    {
     "id": "qat-stone-clad-apartments",
     "label": "Newer apartment building with a stone-look front",
-    "weight": 0.14,
+    "weight": 0.16,
     "eras": "2010-now",
     "wall": {
      "material": "stone_ashlar",
@@ -2062,7 +2062,7 @@
   "tower": [
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.36,
+    "weight": 0.38,
     "typical": {
      "storeys": 36
     },
@@ -2070,7 +2070,7 @@
    },
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.22,
+    "weight": 0.2,
     "typical": {
      "storeys": 30
     }
@@ -2078,7 +2078,7 @@
    {
     "id": "qat-rendered-residential-tower",
     "label": "Beige residential tower with balconies",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "2005-now",
     "wall": {
      "material": "concrete_panel",
@@ -2162,7 +2162,7 @@
    },
    {
     "use": "intl-precast-office-tower",
-    "weight": 0.12
+    "weight": 0.14
    },
    {
     "use": "intl-precast-residential-tower",

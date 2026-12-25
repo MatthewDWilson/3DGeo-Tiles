@@ -6,183 +6,189 @@
  "looks": {
   "mex-bodega-rural": {
    "description": "A store or animal house of bare block with a sheet roof and a wide steel door.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: in localities under 2,500 people walls are 81.1% masonry and 16.4% wood or adobe, roofs 54.1% slab and 38.6% sheet (mex-1). These are rural dwellings; no source covers farm buildings as such, so the weight is judgement guided by those shares. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casa-adobe-teja": {
    "description": "The older village house of the highlands and the south: thick adobe walls, bare or limewashed, few small openings, a clay-tile gable roof with deep eaves.",
-   "evidence": "Adobe is a shrinking share of the stock; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: wood or adobe is the wall of 5.6% of dwellings (16.4% in rural localities) and adobe suffered most in the 1999 and 2003 earthquakes (mex-1, mex-7); tile roofs are 1.4%, so the roof is now mostly sheet. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casa-block-aparente": {
    "description": "A self-built house left unrendered: grey concrete block between concrete posts and beams, a slab or sheet roof. Common on the edges of every city and in villages.",
-   "evidence": "That many self-built houses stay unrendered for years is well known; the share is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: 93.3% of dwellings have brick, block, stone or concrete walls and 81.1% a concrete slab roof (mex-1); confined masonry with slabs is the standard construction (mex-6, mex-7). The weight follows those shares; the split between rendered and bare, and between one and two storeys, is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casa-centro-una-planta": {
    "description": "The traditional town house of historic centres and old barrios: one tall storey on the street line, tall windows with iron grilles, a painted front with a contrasting base band, rooms around a patio behind.",
-   "evidence": "Familiar from every colonial-era town centre; the weight is judgement. The patio cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: only 7.7% of dwellings are over 50 years old (mex-2); the old centre stock is documented in Mexico City (mex-16). The weight was cut from 0.12 to 0.05. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casa-contemporanea": {
    "description": "A newer architect- or developer-built house in gated estates: plain cubic volumes, large openings, white or grey render; a share are charcoal or black. This is the pack's dark house.",
-   "evidence": "Dark houses are rare in Mexico; this look carries them at about 0.02 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: 93.3% of dwellings have brick, block, stone or concrete walls and 81.1% a concrete slab roof (mex-1); confined masonry with slabs is the standard construction (mex-6, mex-7). The weight follows those shares; the split between rendered and bare, and between one and two storeys, is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casa-lamina": {
    "description": "A small one-storey house of block, sometimes painted, under a single slope of corrugated sheet. Common in the hot lowlands, the south and the poorest edges of cities.",
-   "evidence": "Share is judgement; it is higher in the south-east and the Gulf coast than nationally. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: sheet of metal, asbestos or fibre cement is the roof of 14.9% of dwellings, 38.6% in rural localities and over half in Chiapas and Tabasco (mex-1); the weight was raised from 0.08 to 0.10, with further sheet in the bare-block and adobe looks. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casa-losa-dos-plantas": {
    "description": "The ordinary Mexican house: confined masonry of concrete block or brick, rendered and painted in a strong colour, with a flat slab roof carrying a water tank. Built in stages, so a room added at the front or side gives an L plan.",
-   "evidence": "The dominance of flat-slab masonry houses is well known; the weight, colours and L plan are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: 93.3% of dwellings have brick, block, stone or concrete walls and 81.1% a concrete slab roof (mex-1); confined masonry with slabs is the standard construction (mex-6, mex-7). The weight follows those shares; the split between rendered and bare, and between one and two storeys, is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casa-losa-una-planta": {
    "description": "The same house before its second storey: one storey, a flat slab with starter bars left for the next floor.",
-   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: 93.3% of dwellings have brick, block, stone or concrete walls and 81.1% a concrete slab roof (mex-1); confined masonry with slabs is the standard construction (mex-6, mex-7). The weight follows those shares; the split between rendered and bare, and between one and two storeys, is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-casa-palma": {
+   "description": "The traditional house of the hot lowlands of the south-east: walls of poles and daub, limewashed or bare, under a steep palm-thatch roof; in Yucatan the plan is oval, which cannot be drawn.",
+   "evidence": "Survey: palm, straw or wood is the roof of 2.0% of dwellings (mex-1) and the palm-roofed and oval Maya houses of the south-east are described (mex-8). Added at a small weight; the walls and sizes are judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casa-residencial-teja": {
    "description": "The suburban house of the better-off: two storeys, rendered in white, cream or terracotta, with low clay-tile roofs in a 'Mexican colonial' manner and a garage wing.",
-   "evidence": "Type is familiar from the suburbs of Guadalajara, Monterrey and Mexico City; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: tile or earth is the roof of only 1.4% of dwellings (mex-1), so the weight was cut from 0.12 to 0.04 and the roof is now mostly slab with tiled slopes in front. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casa-rural-adobe": {
    "description": "The older farmhouse of the highlands: adobe on a stone footing, a tile gable roof carried forward over a porch on posts, a kitchen wing at one end.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: in localities under 2,500 people walls are 81.1% masonry and 16.4% wood or adobe, roofs 54.1% slab and 38.6% sheet (mex-1). These are rural dwellings; no source covers farm buildings as such, so the weight is judgement guided by those shares. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casa-rural-block": {
    "description": "The farm or village house of today: one storey of concrete block, bare or painted, under a slab or sheet roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: in localities under 2,500 people walls are 81.1% masonry and 16.4% wood or adobe, roofs 54.1% slab and 38.6% sheet (mex-1). These are rural dwellings; no source covers farm buildings as such, so the weight is judgement guided by those shares. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-casco-hacienda": {
    "description": "The main house and stores of an old estate: thick stone and rubble walls rendered and limewashed, one tall storey around a court, an arcade along the front.",
-   "evidence": "Haciendas are few but large and conspicuous in the countryside; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: in localities under 2,500 people walls are 81.1% masonry and 16.4% wood or adobe, roofs 54.1% slab and 38.6% sheet (mex-1). These are rural dwellings; no source covers farm buildings as such, so the weight is judgement guided by those shares. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-colonia-block-aparente": {
    "description": "The same house left in grey block and concrete, with bars standing from the roof for another storey.",
-   "evidence": "Share is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: no statistic separates row houses. 34.9% of owned dwellings were bought, 56% in the big cities, and 4.4% of dwellings are houses in horizontal condominiums (mex-1, mex-2); the housing fund has granted over 12 million credits (mex-10). The weight is judgement guided by those. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-colonia-popular-aplanado": {
    "description": "A house filling its lot wall to wall in a self-built district: two or three storeys, a steel garage door at street level, a strongly coloured front, bare side walls.",
-   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: no statistic separates row houses. 34.9% of owned dwellings were bought, 56% in the big cities, and 4.4% of dwellings are houses in horizontal condominiums (mex-1, mex-2); the housing fund has granted over 12 million credits (mex-10). The weight is judgement guided by those. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-comercio-portal": {
    "description": "A two-storey building on a town's main square or market street, with shops behind an arcade (portal) and tall balconied windows above.",
-   "evidence": "Arcaded squares are found in most old Mexican towns; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: only 7.7% of dwellings are over 50 years old (mex-2), which suggests old-centre buildings are few; the weight was halved. Nothing describes the type itself. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-duplex-interes-social": {
    "description": "A pair of small two-storey houses, or one home above another with an outside stair, in state-financed estates.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: no statistic separates row houses. 34.9% of owned dwellings were bought, 56% in the big cities, and 4.4% of dwellings are houses in horizontal condominiums (mex-1, mex-2); the housing fund has granted over 12 million credits (mex-10). The weight is judgement guided by those. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-edificio-autoconstruido": {
    "description": "A family house grown to three or four storeys of flats, with a shop or garage below and a painted front.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: flats are 5.9% of dwellings, 30.9% in Mexico City (mex-1); confined-masonry blocks of four to six storeys and concrete frames are described (mex-6, mex-7, mex-11). The division between kinds of block is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-edificio-contemporaneo": {
    "description": "A six- to eight-storey block of recent years in the central districts of the big cities: white, grey or charcoal render, floor-to-ceiling openings, deep balconies.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: flats are 5.9% of dwellings, 30.9% in Mexico City (mex-1); confined-masonry blocks of four to six storeys and concrete frames are described (mex-6, mex-7, mex-11). The division between kinds of block is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-edificio-departamentos": {
    "description": "A four- to six-storey block on a city lot, concrete frame with rendered infill, wide steel or aluminium windows, some balconies, a garage entrance at street level.",
-   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: flats are 5.9% of dwellings, 30.9% in Mexico City (mex-1); confined-masonry blocks of four to six storeys and concrete frames are described (mex-6, mex-7, mex-11). The division between kinds of block is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-edificio-tabique-aparente": {
    "description": "A block with red facing brick between exposed concrete floor bands, typical of the 1960s to 1980s estates and middle-class districts.",
-   "evidence": "Weight is judgement. The exposed concrete bands cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: flats are 5.9% of dwellings, 30.9% in Mexico City (mex-1); confined-masonry blocks of four to six storeys and concrete frames are described (mex-6, mex-7, mex-11). The division between kinds of block is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-fraccionamiento-teja": {
    "description": "A middle-class row or semi-detached house in a gated estate: two storeys, cream or terracotta render, clay tiles on short slopes at the front over a slab.",
-   "evidence": "Weight is judgement. A tile skirt in front of a slab cannot be drawn; a low hip stands for it. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: no statistic separates row houses. 34.9% of owned dwellings were bought, 56% in the big cities, and 4.4% of dwellings are houses in horizontal condominiums (mex-1, mex-2); the housing fund has granted over 12 million credits (mex-10). The weight is judgement guided by those. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-interes-social-hilera": {
    "description": "One house of a row in a large estate of state-financed housing: 4 to 6 m wide, one or two storeys, identical fronts painted in two or three estate colours, a car space in front.",
-   "evidence": "These estates ring every Mexican city; weight, width and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: 45% of dwellings are under 21 years old and a quarter have at most 55 m2 of floor area (mex-2); 56% of owned dwellings in the big cities were bought (mex-1). The weight was raised from 0.30 to 0.34 and the house made smaller. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-local-con-vivienda": {
    "description": "Two or three storeys on a commercial street: roller shutters below, the family's rooms above behind square windows and a small balcony.",
-   "evidence": "Weight is judgement. The format gives one window pattern for all floors, so the shop floor is drawn as the home's. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: no statistic or description was found for this class; the look and its weight stay the writer's judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-local-cortina": {
    "description": "The small shop or workshop of every street: a rendered box with one or two steel roller shutters, the wall painted with the trade's name or a brand's colours.",
-   "evidence": "Weight and colours are judgement. Painted signs cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: no statistic or description was found for this class; the look and its weight stay the writer's judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-multifamiliar": {
    "description": "A four- or five-storey walk-up block of a housing estate (unidad habitacional): rendered masonry, repeated square windows, painted in the estate's colours, water tanks on the roof.",
-   "evidence": "Type well known in Mexico City and other cities; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: flats are 5.9% of dwellings (mex-1); walk-up blocks of four storeys are a third of the block types at Tlatelolco and confined-masonry blocks of four to six storeys are common (mex-7, mex-11). The weight is judgement, raised when the precast block was dropped. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-nave-block-lamina": {
    "description": "A warehouse or workshop (bodega, nave) with walls of concrete block, bare or painted, and a low steel roof of corrugated sheet, often arched.",
-   "evidence": "Weight is judgement. The arched sheet roof cannot be drawn; a low gable stands for it. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: no statistic or description was found for this class; the look and its weight stay the writer's judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-oficinas-aplanado": {
    "description": "A five- to eight-storey concrete-frame building of offices over shops, rendered and painted, with bands of steel-framed windows; the ordinary building of city-centre streets.",
-   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: no statistic or description was found for this class; the look and its weight stay the writer's judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-plaza-comercial": {
    "description": "A one- or two-storey row of glazed shop units with a covered walk in front, set back behind parking; built along main roads since the 1990s.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: no statistic or description was found for this class; the look and its weight stay the writer's judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-tejaban": {
    "description": "A shelter for animals, fodder or machinery: posts and a single slope of sheet or tile, open on one or more sides.",
-   "evidence": "Weight is judgement. Open sides cannot be drawn; boarded walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: in localities under 2,500 people walls are 81.1% masonry and 16.4% wood or adobe, roofs 54.1% slab and 38.6% sheet (mex-1). These are rural dwellings; no source covers farm buildings as such, so the weight is judgement guided by those shares. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   },
   "mex-torre-residencial": {
    "description": "A 15- to 30-storey apartment tower of painted concrete with glazed balconies, as in Santa Fe, Polanco, Guadalajara's west and Monterrey's San Pedro.",
-   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Survey: 47 buildings exceed 150 m, most completed 2015-2022 in Mexico City, Monterrey and Guadalajara (mex-12); the list does not separate flats from offices, so the weight is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MEX.md"
   }
  }
 }

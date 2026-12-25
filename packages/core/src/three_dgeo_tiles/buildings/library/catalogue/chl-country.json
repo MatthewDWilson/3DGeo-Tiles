@@ -6,171 +6,171 @@
  "looks": {
   "chl-block-social": {
    "description": "A three- or four-storey block of flats in bare or painted brick masonry with outside stairs, under a low zinc roof, standing in parallel rows.",
-   "evidence": "The type is very familiar; weight is judgement. Outside stairs cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature built on the census and permits: masonry is 45% of apartment buildings, mostly four storeys (chl-8); three- and four-storey estate blocks 12 to 30 m long with sheet roofs on timber (chl-10, chl-11). Bare against painted brick and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class apartment; sources chl-8;chl-10;chl-11"
   },
   "chl-casa-albanileria-un-piso": {
    "description": "The ordinary Chilean house: one low storey of reinforced brick masonry, rendered and painted, under a light gable roof of zinc sheet. Low storeys and light roofs follow from the earthquake code.",
-   "evidence": "The type is very familiar; weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: masonry is the main wall of 43% of dwellings (chl-1) and about half of houses (chl-8); sheet metal roofs 65%, fibre cement 13%, tiles and shingles 12% (chl-6). Literature: the confined masonry house of one storey with a pitched timber roof (chl-9). Rendered against bare, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class detached_house; sources chl-1;chl-6;chl-8;chl-9"
   },
   "chl-casa-campo-albanileria": {
    "description": "A newer farm or smallholding house of rendered brick masonry, like the town house, often with a state rural subsidy.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature built on the census: 31% of rural dwellings are masonry (chl-8). Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class rural_farm; sources chl-8"
   },
   "chl-casa-campo-madera": {
    "description": "A boarded timber farmhouse with a steep zinc roof, usual in the wetter south.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature built on the census: 57% of rural dwellings are timber (chl-8); timber is over 40% of rural housing area authorised (chl-7). Weight raised from 0.25 to 0.31. Cladding and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class rural_farm; sources chl-7;chl-8"
   },
   "chl-casa-cerro-calamina": {
    "description": "A timber-framed house with adobe infill, clad in brightly painted corrugated iron, as on the hills of Valparaiso and in the northern ports.",
-   "evidence": "Weight is judgement; small nationally, dominant on Valparaiso's hills. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: Valparaíso's hill houses of the late nineteenth century and after 1906 (chl-18); the source read does not describe the sheet cladding, which with the weight and colours is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class terrace_row; sources chl-18"
   },
   "chl-casa-condominio": {
    "description": "The developer house of the well-off suburbs (eastern Santiago, Chicureo, the edges of regional capitals): two storeys, white render, a tiled hip roof and a garage wing.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class detached_house; no source for this look"
   },
   "chl-casa-continua-adobe": {
    "description": "The old town house of the central valley: one tall storey of rendered adobe on the street line, the roof ridge parallel to the street, tall windows and a double door. Many were lost in the earthquakes of 1985 and 2010.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: adobe is 4.6% of houses (chl-8) and 2.5% of older people's dwellings, falling (chl-6), so the weight is cut from 0.14 to 0.08. Literature: the one-storey adobe house under clay tile (chl-12, chl-15). Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class terrace_row; sources chl-6;chl-8;chl-12;chl-15"
   },
   "chl-casa-dos-pisos-mixta": {
    "description": "A two-storey house with a masonry ground floor and a timber- or steel-framed upper floor clad in board or fibre cement, painted as one; often a one-storey house with a storey added.",
-   "evidence": "Weight is judgement. Two wall materials on one building cannot be drawn; render stands for both. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: masonry houses are one or two storeys (chl-9); roof shares as for the one-storey house (chl-6). The light upper floor, the weight, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class detached_house; sources chl-6;chl-9"
   },
   "chl-casa-ladrillo-a-la-vista": {
-   "description": "A house of orange machine-made brick left bare between concrete tie-columns, the standard build of state and developer housing since the 1980s.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A house of orange machine-made brick left bare between concrete tie-columns, the standard build of state and developer housing since the 1980s, often with a front room added to the building line.",
+   "evidence": "Literature: clay-brick confined masonry built in batches by contractors; the usual extension to the building line leaves an L plan, now drawn (chl-9); reinforced and confined brick houses are 26% and about 13% of structures (chl-8). How much brick is left bare is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class detached_house; sources chl-8;chl-9"
   },
   "chl-casa-liviana-fibrocemento": {
-   "description": "A small self-built or emergency-derived house of timber panels clad in fibre-cement board or zinc sheet, extended over time.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A small self-built house of lined timber panels clad in fibre-cement board or zinc sheet, extended over time; the emergency house (mediagua) is its smallest form.",
+   "evidence": "Statistics: part of the timber third (chl-8); emergency houses fell from 3.6% of dwellings in 2002 to 0.3% in 2024 (chl-1). Literature: timber panels and a zinc roof (chl-13). Cladding, weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class detached_house; sources chl-1;chl-8;chl-13"
   },
   "chl-casa-madera-tinglado": {
    "description": "A timber-framed house clad in painted lapped boards, with a steep zinc roof; the usual house from Concepcion southward and common in older districts everywhere.",
-   "evidence": "Weight is judgement; the share is far higher in the south than in Santiago. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: timber is 32% of houses (chl-8) and lined frames 29% of older people's dwellings (chl-6); timber is 50 to 60% of new housing area in Los Ríos, Los Lagos and Aysén (chl-7). The three timber looks together are set to a third. Lapped boards as the cladding and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class detached_house; sources chl-6;chl-7;chl-8"
   },
   "chl-casa-moderna-oscura": {
    "description": "A recent architect-designed house: simple volumes in black or charcoal boards or sheet, a single-slope roof, large glazing. Seen in the lake district, on the coast and in new estates. This is the pack's dark house.",
-   "evidence": "Dark houses are a small but real recent type; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Counted within the timber third (chl-8). The type, its dark colours and its weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class detached_house; sources chl-8"
   },
   "chl-casa-pareada-dos-pisos": {
    "description": "A mirrored pair of two-storey developer houses, masonry below and a light upper floor, each about 5.5 m wide.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: as for the one-storey pair (chl-6). Literature: two-storey houses in groups (chl-10). The split between one and two storeys, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class terrace_row; sources chl-6;chl-10"
   },
   "chl-casa-pareada-un-piso": {
    "description": "Two small masonry houses sharing a wall under one zinc gable (casas pareadas), each on a narrow lot: the unit of the housing estates (poblaciones and villas) of every Chilean city.",
-   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: houses paired on one side are 28.8% of older people's dwellings and those joined on both sides 13.4% (chl-6), so the two pair looks now hold 0.62 of this class (0.50 in the draft). Literature: state-built one-storey houses in groups, units of 5 by 6 to 7 by 7 m (chl-10). Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class terrace_row; sources chl-6;chl-10"
   },
   "chl-casa-patronal-adobe": {
    "description": "The old farmhouse of the central valley: long low ranges of limewashed adobe around a yard, a heavy clay-tile roof carried forward on timber posts as a corridor.",
-   "evidence": "Type is familiar from the central valley (O'Higgins, Maule); weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: adobe is 10% of rural dwellings (chl-8), so the weight is cut from 0.15 to 0.07; one storey round a yard under clay tile with eaves for shade (chl-12, chl-15). The corridor on posts and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class rural_farm; sources chl-8;chl-12;chl-15"
   },
   "chl-comercio-continuo-antiguo": {
    "description": "A row of shops in an old one-storey adobe or brick building on a town's main street, each behind a tall door.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class shop_commercial; no source for this look"
   },
   "chl-edificio-antiguo-centro": {
    "description": "A four- to seven-storey concrete building of the 1930s to 1950s in the centres of Santiago, Valparaiso and Concepcion, rendered grey or cream.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Flats were 12% of dwellings in 2002 and far fewer earlier (chl-1), so old blocks are a small share: cut from 0.10 to 0.07. The look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class apartment; sources chl-1"
   },
   "chl-edificio-hormigon-balcones": {
    "description": "A five- to twelve-storey block of reinforced-concrete walls, painted, with a balcony to every flat and a glazed entrance.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: about 63% of flats were built after 2002 (from chl-1) and concrete is 46% of housing area authorised since 2002 (chl-7); concrete is 55% of apartment buildings (chl-8). The weight is raised from 0.30 to 0.34. Balconies, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class apartment; sources chl-1;chl-7;chl-8"
   },
   "chl-edificio-ladrillo": {
    "description": "A four- or five-storey block faced in brick with white balcony fronts, in the inner suburbs of Santiago.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Within the masonry 45% of apartment buildings (chl-8). The brick facing, weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class apartment; sources chl-8"
   },
   "chl-galpon-albanileria-zinc": {
    "description": "A workshop or store with walls of brick or block masonry, bare or rendered, and a zinc roof on steel or timber trusses.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class industrial; no source for this look"
   },
   "chl-galpon-zinc": {
    "description": "A barn or store on a timber frame, boarded or sheeted, with a zinc roof: hay, fruit, wine and dairy alike.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class rural_farm; no source for this look"
   },
   "chl-local-comercial": {
    "description": "A small shop, workshop or eating place: a rendered front with a parapet, a metal shutter, a zinc roof behind.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class shop_commercial; no source for this look"
   },
   "chl-local-con-vivienda": {
    "description": "Two storeys on a shopping street, a shop below and a home or offices above.",
-   "evidence": "Weight is judgement. The format gives one window pattern for all floors. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class shop_commercial; no source for this look"
   },
   "chl-oficinas-hormigon": {
    "description": "A six- to ten-storey reinforced-concrete office or mixed-use building of the city centres, painted or in bare concrete, with shops and a gallery passage at street level.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class office; no source for this look"
   },
   "chl-strip-center": {
    "description": "A one- or two-storey row of glazed shop units with a pharmacy or convenience store, on a corner lot with parking.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class shop_commercial; no source for this look"
   },
   "chl-torre-residencial-hormigon": {
-   "description": "A 15- to 30-storey slab of small flats in reinforced-concrete walls, painted white and grey with accent colours, a balcony to each flat: the tower of central Santiago, Vina del Mar, Antofagasta and Iquique.",
-   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A 15- to 40-storey slab of small flats in reinforced-concrete walls, painted white and grey with accent colours, a balcony to each flat: the tower of central Santiago, Vina del Mar, Antofagasta and Iquique.",
+   "evidence": "Statistics: flats rose from 12% to 20% of dwellings and to 35% in the Metropolitan Region (chl-1, chl-3). Literature: 75 towers of 30 to 43 floors approved in one commune in 2014-2016 (chl-16); 31 of the 40 buildings over 100 m date from 2000 or later, 11 of them in Iquique (chl-17); apartment buildings of 25 storeys and more are 2% of the count (chl-8). Weight raised to 0.55 and the typical height to 28 storeys; the facade and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class office; sources chl-1;chl-3;chl-8;chl-16;chl-17"
   },
   "chl-townhouse-nuevo": {
    "description": "A recent three-storey row house in a small gated group, white and grey render with dark frames, replacing single houses in inner suburbs.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class terrace_row; no source for this look"
   },
   "chl-vivienda-social-hilera": {
    "description": "One house of a long row of very narrow two-storey houses in bare brick, built in great numbers in the 1980s and 1990s.",
-   "evidence": "Weight and the 3.5 m width are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: houses joined on both sides are 13.4% of older people's dwellings (chl-6). Literature: two-storey state houses in rows of up to eight (chl-10). The 3.5 m width and the bare brick are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CHL.md, region chl-country, class terrace_row; sources chl-6;chl-10"
   }
  }
 }

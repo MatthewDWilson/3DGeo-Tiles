@@ -6,141 +6,141 @@
  "looks": {
   "are-balcony-developer-block": {
    "description": "A mid-rise building in a planned community: six to ten floors round a pool court, beige and white render, a balcony to every flat, parking beneath.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Raised from seven to eight floors for the same reason as are-lowrise-rendered-block (are-1, are-3). Weight, balconies and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-balcony-residential-tower": {
    "description": "The apartment tower of Dubai Marina, Jumeirah Lake Towers, Al Reem and Sharjah's lagoons: twenty to fifty floors of painted concrete in beige and white with stacked balconies and tinted glass, on a parking podium.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Weight raised from .22 to .30 and office towers cut from .33 to .20: among about 190 buildings of 200 m or more only five or six are offices by name and 15 to 20 hotels, the rest residential or mixed (are-17, the survey's tally; the list covers only the tallest). Most have 45 to 80 floors; Dubai's boom began in 1999 (are-18). Balconies, render and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-compound-row-house": {
    "description": "One house of a row. An older single-floor rendered house in a walled compound of rental villas.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARE.md) found no source that describes this type: no statistic of any emirate records roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-developer-townhouse": {
    "description": "One house of a row. The town house of the master-planned communities: two floors of beige render, a garage or carport in front, a small garden behind.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Developer-built villas, which include town houses and twin villas, outnumber private villas about three to one in Dubai's recent completions (are-6, are-7), but no count separates rows from detached houses and no source describes them. Weight, form and colours are judgement, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-farm-block-store": {
    "description": "A plain painted block store or pump house on a date or fodder farm (Al Ain, Liwa, the northern plains).",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARE.md) found no source that describes this type: no statistic of any emirate records roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-farm-rest-house": {
    "description": "The owner's one-floor rendered house and sitting room (majlis) on a farm, with a shaded front.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARE.md) found no source that describes this type: no statistic of any emirate records roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-farm-workers-block": {
    "description": "A row of single rooms for farm workers: painted block, a door and a small window each.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARE.md) found no source that describes this type: no statistic of any emirate records roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-livestock-shade-shed": {
    "description": "A steel-framed shade roof over pens for camels, goats or cattle, with low or no walls.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Abu Dhabi emirate had 24,394 farms in 2013, 23,806 of them under about 5 ha, and 3.4 million head of livestock, nearly all sheep and goats (are-9): small holdings with stock rather than large sheds, so this look is raised from .15 to .20 and the shared steel shed cut from .20 to .15. No source describes farm buildings; form and colours are judgement. The 8,817 greenhouses cannot be given.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-lowrise-rendered-block": {
    "description": "The ordinary rental building of Deira, Bur Dubai, Sharjah, Ajman and central Abu Dhabi: ground and four to seven floors filling its plot, beige render, sliding windows, shops at the ground.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Multi-storey buildings average 34 flats in Sharjah (240,815 flats in 6,991 buildings, 2015; are-3) and about 28 in Abu Dhabi emirate (2010; are-1), so the typical building is raised from five to six floors and the storeys used without LiDAR are moved up. Weight, shops below, render and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-modern-white-townhouse": {
    "description": "One house of a row. A recent town house of two or three floors: white render, dark-framed full-height glazing, a roof terrace.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Developer-built villas, which include town houses and twin villas, outnumber private villas about three to one in Dubai's recent completions (are-6, are-7), but no count separates rows from detached houses and no source describes them. Weight, form and colours are judgement, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-modern-white-villa": {
    "description": "A recent villa in a contemporary manner: white cubic volumes, large dark-framed glazing, flat roofs.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARE.md) found no source that describes this type: no statistic of any emirate records roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
+  },
+  "are-national-housing-villa": {
+   "description": "The villa built by the housing programmes in estates of several hundred alike since the 1990s: two floors, three to five bedrooms, set in the middle of a walled plot of about 30 by 40 metres, cream or beige render, a flat roof behind a parapet, a guest room with its own door.",
+   "evidence": "Added after the survey: the standard government villa of 2000 is two storeys with three bedrooms in the middle of a 30 by 40 m plot, in a neighbourhood of over 500 (are-13); a national plan of the 1990s has 367 m2 on two floors (are-12). Its weight is judgement, taken from the private villa. No source gives its roof, finish or colour; those follow are-villa-beige-flat.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-old-block-house": {
    "description": "A plain one-floor rendered block house of the 1960s to 1980s in the older districts and the northern emirates' villages.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Stands with are-shaabi-house for the older one-storey houses that the counts of Abu Dhabi (2010, are-1) and Sharjah (2015, are-3) show to be numerous; weight raised from .04 to .05. No source describes this plainer house; form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-rendered-office-block": {
    "description": "The older office building: beige render or mosaic tile with bands of tinted glass, shops and a mezzanine at the ground.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARE.md) found no source that describes this type: no statistic of any emirate records roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-shaabi-house": {
    "description": "The government-built house (sha'bi) given to citizens from the 1970s: one floor of rendered block, rooms in ranges round a walled yard, much added to since.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "The type is well described: built from 1966, over 40,000 by 1976, one storey, 90 to 108 m2 with two bedrooms round a walled yard, concrete and block, a flat roof reached by a stair, since extended with rooms, a guest room and garages (are-11, are-12, are-14). Weight raised from .15 to .19 and the footprint cut from about 260 to about 165 m2: low-cost houses equalled villas in number in Abu Dhabi emirate in 2010 (are-1) and Arabic houses were 41% of Sharjah's houses in 2015 (are-3), but the stock of Abu Dhabi has grown by 80% since (are-2), so the present national share is an estimate. Colours and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-shop-strip": {
    "description": "A row of glass-fronted shops, groceries, cafeterias and typing centres under a band of signs, along a district road.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARE.md) found no source that describes this type: no statistic of any emirate records roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-staff-accommodation-block": {
    "description": "The long plain block of a labour camp in the industrial areas: two to four floors of painted block, rooms off open access galleries.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "The type is numerous: Dubai's municipality surveyed 1,417 workers' accommodation buildings and sets space standards for them (are-20); early national-housing districts are also let to labourers (are-11). The weight, three floors, access galleries and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-stone-clad-office": {
    "description": "A ministry, municipality or bank faced in pale stone with Arabic detail.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARE.md) found no source that describes this type: no statistic of any emirate records roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-townhouse-tile-roof": {
    "description": "One house of a row. The same town house under a low tiled roof, in the Mediterranean-style communities.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Developer-built villas, which include town houses and twin villas, outnumber private villas about three to one in Dubai's recent completions (are-6, are-7), but no count separates rows from detached houses and no source describes them. Weight, form and colours are judgement, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-twin-villa": {
    "description": "The pair, drawn as the pair: two mirrored villas under one flat roof, in compounds and developer communities.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Developer-built villas, which include town houses and twin villas, outnumber private villas about three to one in Dubai's recent completions (are-6, are-7), but no count separates rows from detached houses and no source describes them. Weight, form and colours are judgement, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-villa-beige-flat": {
    "description": "The ordinary villa of citizens' districts and private plots in every emirate: two tall floors of beige or cream render, a flat roof behind a parapet with water tanks and air-conditioning units, a columned porch, all behind a high boundary wall.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "The villa as one or two storeys inside a high plot wall, and the display of the facade on privately designed villas, are from are-13. Weight cut from .38 to .26 to make room for the government villa and the older houses. The flat roof, the beige render and every size are judgement: no source read gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "are-villa-dark-clad": {
-   "description": "The dark variant: a contemporary villa clad in dark grey or bronze panels or dark stone. Dark houses are rare in the Emirates, and this look carries their whole share.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-villa-stone-clad": {
    "description": "A large villa faced in pale limestone or sandstone-coloured slabs with classical or Arabic detail, common in Abu Dhabi and Al Ain.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARE.md) found no source that describes this type: no statistic of any emirate records roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   },
   "are-villa-tile-roof": {
    "description": "The villa of the master-planned communities of Dubai and Abu Dhabi in a Mediterranean or 'Spanish' manner: beige render and a low hipped roof of red-brown tile.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Developer-built villas dominate recent building in Dubai: 16,870 developer's villas against 6,111 private villas under construction in 2018, and 2,296 against 783 completed in one quarter (are-7); 1,484 villas completed in the first half of 2025 (are-6). The weight is kept. That such villas carry tiled hipped roofs was not confirmed by any source; it is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ARE.md"
   }
  }
 }

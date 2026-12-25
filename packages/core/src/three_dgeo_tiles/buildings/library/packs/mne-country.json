@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "mne-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "mne-country",
  "name": "Montenegro",
- "description": "Montenegro: on the coast, stone houses with barrel-tile roofs and green shutters beside rendered houses and blocks of holiday flats with deep balconies; in Podgorica and the central towns, self-built rendered family houses and socialist and recent blocks; in the northern mountains, houses with steep sheet-metal roofs.",
+ "description": "Montenegro: on the coast, stone houses with barrel-tile roofs and green shutters beside rendered houses and blocks of holiday flats with deep balconies; in Podgorica and the central towns, self-built rendered family houses, small blocks of flats on house plots and socialist and recent blocks; in the northern mountains, houses with steep sheet-metal roofs.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/MNE.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. The coast, the central lowland with Podgorica and Nikšić, and the mountain north are mixed at their national weight."
+  "note": "Version 0.2.0, revised from the country-level survey (MNE.md, 31 sources, 6 of them statistics). The 2023 census (mne-1, mne-2: dwellings by kind of building, wall material, period, floor, use and municipality) now sets the height of blocks, the weight of small blocks, the weight of coastal and recent looks and the share of stone; a household survey of 2018 (mne-5) sets the share of sheet-metal roofs; papers on the stone houses of the coast (mne-7, mne-9) set that look's size and roof pitch. Cautions: the census counts dwellings, not buildings, and gives the wall structure, not the finish; the survey figures are unweighted cases. No source read describes an ordinary house or block, so roof forms, finishes, every colour and window, and the shop, office, industrial and farm classes are still the writer's judgement. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence stays low: the census fixes how many dwellings are in houses and in blocks, but the weights between looks rest on it only in part. The coast, the central lowland with Podgorica and Nikšić, and the mountain north are mixed at their national weight."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.25,
-    "2": 0.5,
-    "3": 0.25
+    "1": 0.32,
+    "2": 0.53,
+    "3": 0.15
    },
    "storey_m": 2.8,
    "roof_forms": {
@@ -49,18 +49,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.08,
-    "4": 0.2,
-    "5": 0.22,
-    "6": 0.2,
-    "8": 0.18,
-    "12": 0.12
+    "3": 0.24,
+    "4": 0.26,
+    "5": 0.24,
+    "6": 0.11,
+    "8": 0.1,
+    "12": 0.05
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.62,
-    "hip": 0.22,
-    "gable": 0.16
+    "flat": 0.55,
+    "hip": 0.27,
+    "gable": 0.18
    },
    "pitch_deg": [
     15,
@@ -153,7 +153,7 @@
    {
     "id": "mne-family-house",
     "label": "Two- or three-storey rendered family house, tiled roof",
-    "weight": 0.28,
+    "weight": 0.22,
     "eras": "1960-now",
     "wall": {
      "material": "render_rough",
@@ -226,18 +226,19 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.8,
-      "concrete_tile": 0.1,
-      "pressed_metal_tile": 0.1
+      "clay_pantile": 0.74,
+      "corrugated_metal": 0.1,
+      "concrete_tile": 0.08,
+      "pressed_metal_tile": 0.08
      },
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.45
+       "weight": 0.35
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.25
+       "weight": 0.15
       },
       {
        "colour": "#6b4a3a",
@@ -245,7 +246,11 @@
       },
       {
        "colour": "#3d3f43",
-       "weight": 0.15
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.5
@@ -270,7 +275,7 @@
    {
     "id": "mne-coastal-rooms-house",
     "label": "Coastal house with flats to let, long balconies",
-    "weight": 0.16,
+    "weight": 0.18,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -573,10 +578,10 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 10.0,
+     "width_m": 11.0,
      "depth_m": 7.0,
      "roof_form": "gable",
-     "pitch_deg": 25.0
+     "pitch_deg": 28.0
     },
     "porch": {
      "kind": "stoop",
@@ -587,7 +592,7 @@
    {
     "id": "mne-recent-house",
     "label": "Recent rendered house with a wing",
-    "weight": 0.12,
+    "weight": 0.14,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -697,7 +702,7 @@
    {
     "id": "mne-mountain-house",
     "label": "Mountain house, steep sheet-metal roof",
-    "weight": 0.12,
+    "weight": 0.14,
     "eras": "pre-1950 to now",
     "note": "A boarded upper floor over a masonry ground floor cannot be drawn: one wall material only.",
     "wall": {
@@ -1538,7 +1543,7 @@
    {
     "id": "mne-developer-block",
     "label": "Recent developer block",
-    "weight": 0.3,
+    "weight": 0.26,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1648,7 +1653,7 @@
    {
     "id": "mne-coastal-holiday-block",
     "label": "Coastal holiday-flat block, deep balconies",
-    "weight": 0.2,
+    "weight": 0.22,
     "eras": "2000-now",
     "note": "Stone facing on part of the wall cannot be drawn.",
     "wall": {
@@ -1746,7 +1751,7 @@
      "kind": "deep balcony across the flat, glass front"
     },
     "typical": {
-     "storeys": 6,
+     "storeys": 5,
      "width_m": 24.0,
      "depth_m": 15.0,
      "roof_form": "flat"
@@ -1760,7 +1765,7 @@
    {
     "id": "mne-rendered-block-socialist",
     "label": "Rendered block of the 1950s to 1970s",
-    "weight": 0.18,
+    "weight": 0.16,
     "eras": "1948-1980",
     "wall": {
      "material": "render_rough",
@@ -1870,8 +1875,8 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.14,
-    "note": "Concrete slab blocks of the 1970s and 1980s (Podgorica's Blok 5 and 6, Nikšić, Bar).",
+    "weight": 0.1,
+    "note": "Concrete slab blocks of the 1970s and 1980s (Podgorica's Blok 5 and 6, Nikšić, Bar). Weight cut from .14 to .10: only 2.8% of lived-in dwellings are on the sixth to ninth floors and 0.3% on the tenth or higher (mne-1).",
     "wall_palette": [
      {
       "colour": "#c9c4b8",
@@ -1897,7 +1902,8 @@
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.1,
+    "weight": 0.06,
+    "note": "Weight cut from .10 to .06, as for the slab block (mne-1).",
     "wall_palette": [
      {
       "colour": "#c9c4b8",
@@ -1924,7 +1930,7 @@
    {
     "id": "mne-pitched-roof-block",
     "label": "Small block with a tiled roof",
-    "weight": 0.08,
+    "weight": 0.2,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -2025,9 +2031,9 @@
      "kind": "balcony with a metal rail"
     },
     "typical": {
-     "storeys": 4,
-     "width_m": 16.0,
-     "depth_m": 13.0,
+     "storeys": 3,
+     "width_m": 15.0,
+     "depth_m": 12.0,
      "roof_form": "hip",
      "pitch_deg": 22.0
     }
@@ -2377,7 +2383,7 @@
    {
     "use": "intl-precast-residential-tower",
     "weight": 0.4,
-    "note": "Concrete residential towers of the 1970s and 1980s in Podgorica, Nikšić and Bar.",
+    "note": "Concrete residential towers of the 1970s and 1980s in Podgorica, Nikšić and Bar; rare: 0.3% of lived-in dwellings are on the tenth floor or higher (mne-1).",
     "wall_palette": [
      {
       "colour": "#c9c4b8",

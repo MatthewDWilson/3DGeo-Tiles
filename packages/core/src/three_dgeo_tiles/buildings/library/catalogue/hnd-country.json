@@ -6,165 +6,171 @@
  "looks": {
   "hnd-apartamentos-nuevos": {
    "description": "A new apartment building of the better districts of the two big cities: white and grey render, dark frames, glass-railed balconies.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class apartment; no source for this look"
   },
   "hnd-bodega-bloque": {
    "description": "The ordinary bodega: block walls, bare or painted, steel trusses and a zinc sheet roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: about 330 companies in free zones and industrial parks, most in the Sula valley (hnd-18). No source describes sheds: the look and every shed weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class industrial; sources hnd-18"
   },
   "hnd-casa-adobe-teja": {
    "description": "The older house of the west (Copan, Lempira, Intibuca), the south and the interior towns: thick adobe walls, limewashed or bare, few small openings, a roofed corridor on timber posts, a tile roof more and more replaced by zinc sheet.",
-   "evidence": "Adobe is known to be a large and falling share of housing outside the two big cities; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: adobe 30.4% and bahareque 4.6% of walls and clay tile 23.6% of roofs in 2013 (hnd-1); three dwellings in ten of adobe in 2025, 55% in the country and 11% in towns, more than 819,000 dwellings (hnd-3, hnd-4). Literature: one storey, 4 to 6 m by 3 to 4 m, 0.3 m walls, tile giving way to sheet, two small front windows, in the west, centre and south (hnd-5). The survey raised the weight from 0.14 to 0.31, the largest change in the pack; it also stands for bahareque. The corridor, L plan and colours are judgement; two photographs of such villages were found but not viewed (hnd-22, hnd-23).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class detached_house; sources hnd-1;hnd-3;hnd-4;hnd-5;hnd-22;hnd-23"
   },
   "hnd-casa-barrio-ladera": {
    "description": "A block house built wall to wall on the steep slopes of Tegucigalpa and Comayaguela, bare or painted on the front only, one or two storeys stepping down the hill.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: the poorest districts of the capital climb the surrounding slopes, more than 100 of them at high risk (hnd-10); plain masonry under light roofs (hnd-7). A photograph of a hillside street was found but not viewed (hnd-24). The weight and the look are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class terrace_row; sources hnd-7;hnd-10;hnd-24"
   },
   "hnd-casa-bloque-repellada": {
    "description": "The ordinary finished house: one storey of concrete block, rendered and painted in a pastel or strong colour, steel door and window grilles, under zinc sheet.",
-   "evidence": "That block and zinc sheet are the commonest materials is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: walls of occupied dwellings in the 2013 census: concrete block 40.1%, adobe 30.4%, fired brick 13.0%, timber 9.6%, bahareque 4.6% (hnd-1); roofs: zinc sheet 55.1%, aluzinc sheet 8.5%, clay tile 23.6%, asbestos sheet 8.0%, concrete 2.7% (hnd-1). Literature: reinforced block of one or two storeys under a light roof is the commonest masonry in Tegucigalpa today (hnd-7). The survey cut the weight from 0.27 to 0.22 and the slab share of its roofs from 0.15 to 0.04, because block is 40% of walls, not about 70%, and concrete under 3% of roofs. The split between rendered and bare block, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class detached_house; sources hnd-1;hnd-3;hnd-7"
   },
   "hnd-casa-bloque-visto": {
    "description": "A house built in stages of grey block between concrete columns and never rendered, under zinc sheet on timber or steel purlins.",
-   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: walls of occupied dwellings in the 2013 census: concrete block 40.1%, adobe 30.4%, fired brick 13.0%, timber 9.6%, bahareque 4.6% (hnd-1); roofs: zinc sheet 55.1%, aluzinc sheet 8.5%, clay tile 23.6%, asbestos sheet 8.0%, concrete 2.7% (hnd-1). The survey cut the weight from 0.20 to 0.12 and removed slab from its roofs. That the block is left bare, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class detached_house; sources hnd-1;hnd-7"
   },
   "hnd-casa-centro-dos-plantas": {
    "description": "A two-storey house of the centre of Tegucigalpa and of the older towns, with tall shuttered openings and a balcony over the street.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: adobe and bahareque buildings of two storeys with timber floors (hnd-7); the capital was a city of two-storey buildings until the 1980s (hnd-10). The weight and the balcony are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class terrace_row; sources hnd-7;hnd-10"
   },
   "hnd-casa-colonial-centro": {
    "description": "A house of Comayagua, Gracias, Santa Rosa de Copan and the old streets of Tegucigalpa: one tall storey on the pavement, rendered adobe painted white or a colour with a darker base, a tile roof over the eaves.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: earth walls are 11% of urban dwellings in 2025 (hnd-3) and tile 23.6% of roofs (hnd-1). Literature: old adobe buildings of up to two storeys under tile on cane in Tegucigalpa (hnd-7); the 18th-century houses of Comayagua (hnd-14). The survey raised the weight from 0.10 to 0.14. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class terrace_row; sources hnd-1;hnd-3;hnd-7;hnd-14"
   },
   "hnd-casa-de-colonia": {
    "description": "One house of the rows of the planned colonias of both big cities: a painted block front with a grilled porch or carport, one storey, under a low sheet roof.",
-   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: roofs: zinc sheet 55.1%, aluzinc sheet 8.5%, clay tile 23.6%, asbestos sheet 8.0%, concrete 2.7% (hnd-1). Literature: low and medium-density residential zones of one- and two-storey masonry under light roofs in Tegucigalpa (hnd-7). The census has no row-house category: the weight (0.34 to 0.29) and the look are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class terrace_row; sources hnd-1;hnd-7"
   },
   "hnd-casa-de-colonia-dos-plantas": {
    "description": "A colonia house raised to two storeys, a steel gate below and a balcony or grilled window above.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: concrete is 2.7% of roofs (hnd-1): the roof moved from 0.55 slab to 0.8 sheet. Literature: two-storey masonry in Tegucigalpa (hnd-7). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class terrace_row; sources hnd-1;hnd-7"
   },
   "hnd-casa-dos-plantas": {
    "description": "A two-storey town house with a slab or a low sheet roof, a wide steel gate at the ground floor, the front painted and the sides often bare block; many are paid for from abroad.",
-   "evidence": "Weight and the L plan (a room built forward beside the gate) are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: concrete is 2.7% of roofs (hnd-1), so the weight fell from 0.12 to 0.07 and the roof from half slab to 0.25. Literature: two-storey masonry with timber or steel floors in Tegucigalpa (hnd-7). The L plan, the gate and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class detached_house; sources hnd-1;hnd-7"
+  },
+  "hnd-casa-ladrillo-rafon": {
+   "description": "A one-storey house of solid fired brick (ladrillo rafon) between concrete columns, the red brick left showing or rendered and painted, under zinc or asbestos-cement sheet.",
+   "evidence": "New in 0.2.0. Statistics: fired brick (ladrillo rafon) is the wall of 13.0% of dwellings in both censuses (158,317 in 2001, 244,978 in 2013; hnd-1), a type the draft missed. Literature: brick masonry of one or two storeys under zinc sheet in Tegucigalpa (hnd-7). Whether the brick shows or is rendered, the colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class detached_house; sources hnd-1;hnd-3;hnd-7"
   },
   "hnd-casa-madera-costa": {
-   "description": "A boarded house of La Ceiba, Tela, Puerto Cortes, Trujillo and the Bay Islands, from the banana-company years onward: painted horizontal boards, raised on posts, a front veranda, a steep zinc roof.",
-   "evidence": "The type is well known on the north coast and islands; how many are left, and so the weight, is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A boarded house of La Ceiba, Tela, Puerto Cortes, Trujillo and the Bay Islands, from the banana-company years onward: painted horizontal boards, raised on posts, a front veranda, a steep zinc roof. In 0.2.0 it also stands for the plain plank houses of town edges and of Olancho, which the draft drew separately.",
+   "evidence": "Statistics: timber is the wall of 9.6% of dwellings (11.4% in 2001; hnd-1), which the weight (0.09) follows. Literature: timber houses of one or two storeys under zinc sheet survive in old districts and settlements and are seldom built now (hnd-7); La Ceiba grew with the banana company (hnd-12). Photographs: ten Commons files of painted houses on posts at Oak Ridge, Roatan, whose titles name blue and pink houses (hnd-21, images not viewed). Where the timber houses stand and how many are painted coast houses is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "hnd-casa-madera-tabla": {
-   "description": "A small house of rough boards under zinc sheet on the steep barrios of Tegucigalpa, the edges of towns and the timber country of Olancho.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class detached_house; sources hnd-1;hnd-7;hnd-12;hnd-21"
   },
   "hnd-casa-residencial": {
    "description": "A house in a walled residencial of Tegucigalpa or San Pedro Sula: smooth render, a hipped roof of tile or tile-profiled sheet, a carport. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
-   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: better-off residential districts are named in the capital (hnd-10). The look, its weight (cut from 0.10 to 0.06), the tile-profiled sheet and the dark share are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class detached_house; sources hnd-10"
   },
   "hnd-casa-residencial-fila": {
    "description": "A small repeated house in a walled estate on the edge of San Pedro Sula, Choloma or Tegucigalpa, with a parking space in front.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class terrace_row; no source for this look"
   },
   "hnd-casa-rural-adobe": {
    "description": "The farmhouse of the hills: adobe, bare or limewashed, almost windowless, a corridor on posts under the same tile or zinc roof.",
-   "evidence": "Adobe and tile are known to be common in rural Honduras; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 55% of rural dwellings have earth walls in 2025 (hnd-3); Lenca households had 74.3% adobe walls and 54.1% tile roofs in 2013 (hnd-1). Literature: the one-storey three-room adobe house under tile (hnd-5, hnd-6). The survey raised the weight from 0.30 to 0.36.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class rural_farm; sources hnd-1;hnd-3;hnd-5;hnd-6"
   },
   "hnd-casa-rural-bahareque": {
-   "description": "The poorest rural house of the south and west: a frame of poles and cane filled and plastered with mud, under tile, zinc or thatch.",
-   "evidence": "Known to survive in the dry south and the western hills; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "The poorest rural house of the south and west: a frame of poles and cane filled and plastered with mud, under tile or zinc sheet.",
+   "evidence": "Statistics: bahareque fell from 10.3% of walls in 2001 to 4.6% in 2013 nationally and from 18.3% to 7.9% among Lenca households (hnd-1); it is commoner in the country (hnd-3). Thatch was removed from its roofs (0.03% of roofs in 2013). The weight (0.10) is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class rural_farm; sources hnd-1;hnd-3"
   },
   "hnd-casa-rural-bloque": {
    "description": "A small block house on a farm plot, bare or painted on the front, under zinc sheet, with a roofed corridor.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: about three rural dwellings in ten are of brick, stone or block (hnd-3). The weight (0.25 to 0.22) and the look are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class rural_farm; sources hnd-3"
   },
   "hnd-casa-rural-madera": {
    "description": "A house of rough boards under zinc sheet in Olancho, Atlantida, Colon and La Mosquitia, in the east often raised on posts.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: timber 9.6% of walls; palm or straw roofs fell to 0.03% by 2013, so thatch was removed from this look (hnd-1). A photograph caption calls a timber house the cheaper choice in an adobe village of Choluteca (hnd-23). The regions named are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class rural_farm; sources hnd-1;hnd-23"
   },
   "hnd-comercio-centro-antiguo": {
    "description": "An old adobe house on the square or a main street of a town, used as shops, with several tall doors on the pavement.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class shop_commercial; no source for this look"
+  },
+  "hnd-cuarteria": {
+   "description": "One room of a cuarteria or meson: a one-storey row of single rented rooms, each with a door and a small window on a shared passage or yard, under one slope of zinc sheet.",
+   "evidence": "New in 0.2.0. Statistics: rooms in a meson or cuarteria were 4.5% of occupied dwellings in 2001, 3.5% in 2013 (66,299) and 3.0% in the 2024 survey, more than flats (hnd-1, hnd-2). No source describes the building: its form, size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class terrace_row; sources hnd-1;hnd-2"
   },
   "hnd-edificio-apartamentos": {
    "description": "A rendered concrete-frame apartment building of three to six floors in Tegucigalpa or San Pedro Sula.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: flats are 3.2% of dwellings in 2013 and 1.6% in 2024 (hnd-1, hnd-2). Literature: a residential zone of three to five storeys and concrete frames in Tegucigalpa (hnd-7); apartment districts named in the capital (hnd-10). The weight between the apartment looks is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class apartment; sources hnd-1;hnd-2;hnd-7;hnd-10"
   },
   "hnd-edificio-bloque-por-etapas": {
    "description": "A family building grown to three floors of rented rooms and flats, block left bare on the sides.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class apartment; no source for this look"
   },
   "hnd-edificio-comercial": {
    "description": "An office and shop building of the centres of Tegucigalpa and San Pedro Sula: painted concrete with bands of windows and shops at the street.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class office; no source for this look"
   },
   "hnd-galera": {
    "description": "A zinc roof on posts for drying coffee or maize, for livestock or for stores.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class rural_farm; no source for this look"
   },
   "hnd-local-con-vivienda": {
    "description": "A two- or three-storey block building on a market street with shuttered shops below.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class shop_commercial; no source for this look"
   },
   "hnd-pulperia-local": {
    "description": "A one-storey shop (pulperia), workshop or eating place on the street: a block front painted in a strong colour, often a brand's, with a steel shutter or a grilled counter.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class shop_commercial; no source for this look"
   },
   "hnd-torre-apartamentos": {
    "description": "A residential tower of the eastern hills of Tegucigalpa or of San Pedro Sula: painted concrete walls with wide windows and balconies.",
-   "evidence": "Towers are few and only in the two big cities; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: 16 buildings of 100 m or more with 23 to 42 floors, all since 2011; those of 70 m or more mostly 15 to 25 floors (hnd-9); residential high-rises in San Pedro Sula (hnd-11). The survey raised the typical height from 16 to 20 storeys. Uses are not listed: the weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/HND.md, region hnd-country, class office; sources hnd-9;hnd-11"
   }
  }
 }

@@ -1,28 +1,28 @@
 {
  "format": 1,
  "id": "mex-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "mex-country",
  "name": "Mexico",
- "description": "Mexico as a whole: rendered and bare concrete-block houses of one to three storeys under flat concrete slabs, painted in strong colours; rows of small developer-built houses; walk-up housing blocks; shops with roller shutters under homes; glass and concrete towers in the big cities; block and sheet sheds.",
+ "description": "Mexico as a whole: confined-masonry houses of concrete block or brick, one or two storeys under flat concrete slabs (the roof of 81% of dwellings), rendered and painted in strong colours or left bare; sheet-roofed houses in the south and the countryside; rows of small developer-built houses; walk-up housing blocks; roller-shutter shops under homes; glass and concrete towers in the three big cities; block and sheet sheds.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/MEX.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (the central highland cities most). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country-level survey of 25 December 2026 (20 sources, 4 of them statistics). The house weights rest on INEGI's 2025 intercensal survey and 2026 housing survey: wall material (93% masonry, 6% wood or adobe), roof material (81% slab, 15% sheet, 2% palm or wood, 1% earth or tile), age (8% of dwellings over 50 years old, 45% under 21) and floor area (mex-1, mex-2, mex-3). The statistics do not separate detached from attached houses, give no storeys and do not say whether a wall is rendered, so the division between looks is the writer's arithmetic and judgement. Apartments have a statistic only for their amount (6% of dwellings, 31% in Mexico City), not their kinds, so confidence stays low. Shops, offices, sheds and farm buildings have no statistics. Every colour is judgement; no photograph was viewed. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.5,
-    "2": 0.42,
-    "3": 0.08
+    "1": 0.55,
+    "2": 0.39,
+    "3": 0.06
    },
    "storey_m": 2.7,
    "roof_forms": {
-    "flat": 0.78,
-    "shed": 0.1,
-    "gable": 0.07,
-    "hip": 0.05
+    "flat": 0.8,
+    "shed": 0.12,
+    "gable": 0.05,
+    "hip": 0.03
    },
    "pitch_deg": [
     8,
@@ -258,20 +258,20 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 8.0,
-     "depth_m": 11.0,
+     "width_m": 7.0,
+     "depth_m": 9.0,
      "roof_form": "flat",
      "plan": "L",
      "wing_m": [
-      4.0,
-      3.5
+      3.5,
+      3.0
      ]
     }
    },
    {
     "id": "mex-casa-losa-una-planta",
     "label": "Single-storey rendered house under a concrete slab",
-    "weight": 0.16,
+    "weight": 0.21,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -486,7 +486,7 @@
    {
     "id": "mex-casa-residencial-teja",
     "label": "Middle-class rendered house with clay-tile roofs",
-    "weight": 0.12,
+    "weight": 0.04,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -564,8 +564,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.8,
-      "concrete_tile": 0.2
+      "concrete_slab": 0.6,
+      "clay_barrel_tile": 0.4
      },
      "fallback_palette": [
       {
@@ -604,7 +604,7 @@
    {
     "id": "mex-casa-lamina",
     "label": "Block house under a sheet-metal roof",
-    "weight": 0.08,
+    "weight": 0.1,
     "eras": "1960-now",
     "wall": {
      "material": "concrete_block",
@@ -807,8 +807,8 @@
    },
    {
     "id": "mex-casa-adobe-teja",
-    "label": "Adobe house with a clay-tile roof",
-    "weight": 0.04,
+    "label": "Adobe house with a sheet or tile roof",
+    "weight": 0.05,
     "eras": "to 1970",
     "wall": {
      "material": "adobe",
@@ -885,8 +885,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.85,
-      "corrugated_metal": 0.15
+      "corrugated_metal": 0.7,
+      "clay_barrel_tile": 0.3
      },
      "fallback_palette": [
       {
@@ -917,7 +917,7 @@
    {
     "id": "mex-interes-social-hilera",
     "label": "Developer-built row house (one house of a row)",
-    "weight": 0.3,
+    "weight": 0.34,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -1006,15 +1006,15 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 5.0,
-     "depth_m": 9.0,
+     "width_m": 4.5,
+     "depth_m": 8.0,
      "roof_form": "flat"
     }
    },
    {
     "id": "mex-colonia-popular-aplanado",
     "label": "Self-built street-front house, rendered and painted (one house of a row)",
-    "weight": 0.28,
+    "weight": 0.31,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -1138,7 +1138,7 @@
     "typical": {
      "storeys": 2,
      "width_m": 7.0,
-     "depth_m": 14.0,
+     "depth_m": 10.0,
      "roof_form": "flat"
     }
    },
@@ -1233,7 +1233,7 @@
    {
     "id": "mex-casa-centro-una-planta",
     "label": "Old street-front house of one tall storey (one house of a row)",
-    "weight": 0.12,
+    "weight": 0.05,
     "eras": "to 1940",
     "wall": {
      "material": "render_smooth",
@@ -1555,7 +1555,7 @@
    {
     "id": "mex-multifamiliar",
     "label": "Walk-up housing-estate block",
-    "weight": 0.3,
+    "weight": 0.36,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -1651,7 +1651,7 @@
    {
     "id": "mex-edificio-departamentos",
     "label": "Rendered city apartment block",
-    "weight": 0.25,
+    "weight": 0.29,
     "eras": "1940-now",
     "wall": {
      "material": "render_smooth",
@@ -1960,10 +1960,6 @@
     }
    },
    {
-    "use": "intl-precast-apartment-block",
-    "weight": 0.1
-   },
-   {
     "id": "mex-edificio-contemporaneo",
     "label": "New apartment block with balconies",
     "weight": 0.05,
@@ -2189,7 +2185,7 @@
    {
     "id": "mex-local-con-vivienda",
     "label": "Shop with a home above",
-    "weight": 0.22,
+    "weight": 0.26,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -2426,7 +2422,7 @@
    {
     "id": "mex-comercio-portal",
     "label": "Old-centre shop building with an arcade",
-    "weight": 0.08,
+    "weight": 0.04,
     "eras": "to 1930",
     "wall": {
      "material": "render_smooth",
@@ -3006,7 +3002,7 @@
    {
     "id": "mex-casa-rural-adobe",
     "label": "Adobe farmhouse with a tile roof and a porch",
-    "weight": 0.2,
+    "weight": 0.15,
     "eras": "to 1970",
     "wall": {
      "material": "adobe",
@@ -3114,6 +3110,100 @@
       5.0,
       5.0
      ]
+    }
+   },
+   {
+    "id": "mex-casa-palma",
+    "label": "Pole-and-daub house under a palm-thatch roof",
+    "weight": 0.05,
+    "eras": "to 1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e9e4d6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b89a78",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a7a66",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.8,
+     "storey_m": 3.0,
+     "width": 0.22,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#4a3424"
+     },
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      }
+     ],
+     "width_m": 1.2,
+     "height_m": 2.1,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "thatch": 0.8,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c7a58",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6f6248",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 4.5,
+     "roof_form": "hip",
+     "pitch_deg": 45
     }
    },
    {

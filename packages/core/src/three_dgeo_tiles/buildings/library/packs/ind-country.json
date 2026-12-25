@@ -1,47 +1,47 @@
 {
  "format": 1,
  "id": "ind-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "ind-country",
  "name": "India",
- "description": "All of India as one first draft: plastered and painted concrete-frame houses and walk-up flats with flat roof terraces, wall-to-wall plotted houses, bare brick and sheet-roofed informal housing, tiled-roof houses of the coast and the south, shutter shophouses, painted concrete apartment towers, and brick or steel sheds.",
+ "description": "All of India as one draft revised from the survey: plastered and bare brick houses under flat concrete or slab roofs, tiled-roof houses of the coast, the south and the centre, sheet-roofed and mud houses, stone houses, wall-to-wall plotted houses and informal brick rows, walk-up and stilt-parking flats, shutter shophouses, painted concrete apartment towers, and brick or steel sheds.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/IND.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in India, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Regional differences are large (coast, hills, plains, north-east); the pack gives a national average weighted towards towns and cities."
+  "note": "Revised from the country survey (docs/reference/building-styles/IND.md). Resting on statistics: the roof and wall materials of census houses in 2011, rural and urban and by state, and the uses of census houses (ind-1); households by dwelling type in 2008-09 and 2018 (ind-1, ind-2); slum households (ind-3). These set the weights of the house looks by roof and wall material and of the informal row. The census joins sheet with concrete roofs and records neither plaster, storeys nor roof form, it is from 2011, and it was read in a ministry compendium; the move to about 2020 uses the health survey at second hand (ind-4, ind-5) and is an estimate. Resting on literature: the forms and sizes of the brick house, the tiled house, the mud house and the framed apartment block (ind-6 to ind-11). Still judgement: the weights between apartment looks, plastered against bare brick, every colour, window and size, and all shop, office, industrial and farm-outbuilding looks, for which the survey found nothing. Confidence stays low because the apartment weights do not rest on statistics. No photograph could be viewed. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.548,
-    "2": 0.368,
-    "3": 0.084
+    "1": 0.704,
+    "2": 0.264,
+    "3": 0.032
    },
-   "storey_m": 3.0,
+   "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.84,
-    "hip": 0.1,
-    "gable": 0.06
+    "flat": 0.57,
+    "gable": 0.26,
+    "hip": 0.17
    },
    "pitch_deg": [
-    28.0,
+    18.0,
     30.0
    ]
   },
   "attached_house": {
    "storeys": {
-    "1": 0.128,
-    "2": 0.3,
+    "1": 0.156,
+    "2": 0.336,
     "3": 0.34,
-    "4": 0.12,
-    "5": 0.084,
-    "6": 0.028
+    "4": 0.104,
+    "5": 0.048,
+    "6": 0.016
    },
-   "storey_m": 3.0,
+   "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.72,
-    "shed": 0.2,
-    "gable": 0.08
+    "flat": 0.64,
+    "shed": 0.26,
+    "gable": 0.1
    },
    "pitch_deg": [
     8.0,
@@ -50,18 +50,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.12,
-    "4": 0.404,
-    "5": 0.252,
-    "6": 0.044,
+    "3": 0.112,
+    "4": 0.388,
+    "5": 0.268,
+    "6": 0.052,
     "8": 0.036,
     "10": 0.108,
     "12": 0.036
    },
-   "storey_m": 3.0,
+   "storey_m": 3.1,
    "roof_forms": {
-    "flat": 0.94,
-    "hip": 0.06
+    "flat": 0.96,
+    "hip": 0.04
    },
    "pitch_deg": [
     22.0,
@@ -107,17 +107,17 @@
   },
   "tower": {
    "storeys": {
-    "13": 0.024,
-    "14": 0.024,
-    "16": 0.108,
-    "18": 0.172,
-    "19": 0.024,
-    "20": 0.108,
-    "22": 0.324,
-    "24": 0.052,
-    "26": 0.1,
-    "30": 0.048,
-    "36": 0.016
+    "13": 0.018,
+    "14": 0.018,
+    "16": 0.082,
+    "18": 0.17,
+    "19": 0.018,
+    "20": 0.084,
+    "22": 0.366,
+    "24": 0.048,
+    "26": 0.116,
+    "30": 0.06,
+    "36": 0.02
    },
    "storey_m": 3.2,
    "roof_forms": {
@@ -149,8 +149,8 @@
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.44,
-    "gable": 0.26,
+    "flat": 0.4,
+    "gable": 0.3,
     "shed": 0.18,
     "hip": 0.12
    },
@@ -163,9 +163,212 @@
  "looks": {
   "detached_house": [
    {
+    "id": "ind-rcc-house-single-storey",
+    "label": "Single-storey rendered house, flat roof",
+    "weight": 0.18,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#efe6cf",
+       "weight": 0.227
+      },
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.182
+      },
+      {
+       "colour": "#ecd27a",
+       "weight": 0.136
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.091
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.091
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.091
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.091
+      },
+      {
+       "colour": "#b5b0a4",
+       "weight": 0.091
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ind-tiled-roof-house",
+    "label": "House with a clay-tile roof and veranda, L plan",
+    "weight": 0.17,
+    "eras": "to 2000",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ecd27a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.33,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.8,
+      "clay_barrel_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.7
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 28.0,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
+     ]
+    }
+   },
+   {
     "id": "ind-rcc-house-two-storey",
     "label": "Two-storey rendered house, flat roof terrace",
-    "weight": 0.3,
+    "weight": 0.16,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -273,217 +476,9 @@
     }
    },
    {
-    "id": "ind-rcc-house-single-storey",
-    "label": "Single-storey rendered house, flat roof",
-    "weight": 0.22,
-    "eras": "1960-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#efe6cf",
-       "weight": 0.227
-      },
-      {
-       "colour": "#f3f0e8",
-       "weight": 0.182
-      },
-      {
-       "colour": "#ecd27a",
-       "weight": 0.136
-      },
-      {
-       "colour": "#e6b8a8",
-       "weight": 0.091
-      },
-      {
-       "colour": "#b9d6b0",
-       "weight": 0.091
-      },
-      {
-       "colour": "#a9c8dc",
-       "weight": 0.091
-      },
-      {
-       "colour": "#e9c39a",
-       "weight": 0.091
-      },
-      {
-       "colour": "#b5b0a4",
-       "weight": 0.091
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 3.0,
-     "width": 0.38,
-     "height": 0.4,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.8,
-     "width_share": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 9.0,
-     "depth_m": 10.0,
-     "roof_form": "flat"
-    }
-   },
-   {
-    "id": "ind-bungalow-l-plan",
-    "label": "Urban bungalow with a car porch, L plan",
-    "weight": 0.12,
-    "eras": "1980-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f3f0e8",
-       "weight": 0.333
-      },
-      {
-       "colour": "#e6e0d2",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c9b89a",
-       "weight": 0.167
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.167
-      },
-      {
-       "colour": "#b5674a",
-       "weight": 0.083
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 3.1,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.4,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "balcony": {
-     "share": 0.7,
-     "kind": "balcony over the car porch"
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 3.0,
-     "width_share": 0.35
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 12.0,
-     "depth_m": 11.0,
-     "roof_form": "flat",
-     "plan": "L",
-     "wing_m": [
-      5.0,
-      4.0
-     ]
-    }
-   },
-   {
     "id": "ind-exposed-brick-house",
     "label": "Unplastered brick house, flat roof",
-    "weight": 0.12,
+    "weight": 0.14,
     "eras": "1970-now",
     "wall": {
      "material": "brick",
@@ -536,8 +531,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.8,
-      "stone_slab": 0.2
+      "concrete_slab": 0.6,
+      "stone_slab": 0.4
      },
      "fallback_palette": [
       {
@@ -563,24 +558,28 @@
     }
    },
    {
-    "id": "ind-courtyard-house",
-    "label": "Rural courtyard house, U plan",
-    "weight": 0.08,
-    "eras": "to 1990",
+    "id": "ind-sheet-roof-house",
+    "label": "Brick house with a metal or asbestos-sheet roof",
+    "weight": 0.14,
+    "eras": "1970-now",
     "wall": {
-     "material": "render_rough",
+     "material": "brick",
      "palette": [
       {
-       "colour": "#e8e2d2",
+       "colour": "#a4553a",
        "weight": 0.4
       },
       {
-       "colour": "#d9c9a0",
-       "weight": 0.3
+       "colour": "#8f4a34",
+       "weight": 0.2
       },
       {
-       "colour": "#c9a57a",
+       "colour": "#e8e2d2",
        "weight": 0.2
+      },
+      {
+       "colour": "#b5b0a4",
+       "weight": 0.1
       },
       {
        "colour": "#a9c8dc",
@@ -593,166 +592,75 @@
     },
     "windows": {
      "shape": "square",
-     "bay_m": 3.2,
-     "storey_m": 3.0,
+     "bay_m": 3.0,
+     "storey_m": 2.8,
      "width": 0.3,
-     "height": 0.38,
-     "sill_m": 1.0,
+     "height": 0.36,
+     "sill_m": 0.9,
      "frame_m": 0.05
     },
     "door": {
      "palette": [
       {
        "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.5,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.7,
-      "stone_slab": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 14.0,
-     "depth_m": 6.0,
-     "roof_form": "flat",
-     "plan": "U",
-     "wing_m": [
-      5.0,
-      7.0
-     ]
-    }
-   },
-   {
-    "id": "ind-tiled-roof-house",
-    "label": "Coastal house with a Mangalore-tile roof and veranda",
-    "weight": 0.1,
-    "eras": "to 2000",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f3f0e8",
        "weight": 0.4
       },
       {
-       "colour": "#efe6cf",
-       "weight": 0.3
-      },
-      {
-       "colour": "#ecd27a",
+       "colour": "#2f5a8a",
        "weight": 0.2
       },
       {
-       "colour": "#c98a5a",
-       "weight": 0.1
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
       }
      ]
     },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 3.0,
-     "width": 0.33,
-     "height": 0.5,
-     "sill_m": 0.8,
-     "frame_m": 0.05,
-     "shutters": 0.3
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.2,
-     "height_m": 2.1
-    },
     "roof": {
      "materials": {
-      "clay_pantile": 0.8,
-      "clay_barrel_tile": 0.2
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.4
      },
      "fallback_palette": [
       {
-       "colour": "#a8563a",
-       "weight": 0.5
+       "colour": "#b9bdc1",
+       "weight": 0.4
       },
       {
-       "colour": "#8a4a36",
+       "colour": "#8f969c",
        "weight": 0.3
       },
       {
-       "colour": "#b86a48",
+       "colour": "#7a5a4a",
        "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
       }
      ],
-     "eaves_m": 0.8
+     "eaves_m": 0.4
     },
     "porch": {
      "kind": "veranda",
-     "depth_m": 2.0,
+     "depth_m": 1.5,
      "width_share": 0.7
     },
     "typical": {
      "storeys": 1,
-     "width_m": 11.0,
-     "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 28.0,
-     "plan": "L",
-     "wing_m": [
-      5.0,
-      4.0
-     ]
+     "width_m": 8.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
     }
    },
    {
     "id": "ind-kutcha-house",
     "label": "Mud-walled house, thatch or country-tile roof",
-    "weight": 0.06,
+    "weight": 0.12,
     "eras": "to 1990",
     "wall": {
      "material": "adobe",
@@ -829,13 +737,108 @@
      "roof_form": "gable",
      "pitch_deg": 30.0
     }
+   },
+   {
+    "id": "ind-stone-house-flat-roof",
+    "label": "Stone-walled house with a flat slab roof, L plan",
+    "weight": 0.09,
+    "eras": "to now",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#b8a47a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9b48a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f8a7d",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.28,
+     "height": 0.36,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "stone_slab": 0.6,
+      "concrete_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 13.0,
+     "depth_m": 7.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
+     ]
+    }
    }
   ],
   "attached_house": [
    {
     "id": "ind-plot-row-house",
     "label": "Wall-to-wall plotted house, two or three storeys",
-    "weight": 0.35,
+    "weight": 0.34,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -943,189 +946,9 @@
     }
    },
    {
-    "id": "ind-builder-floor",
-    "label": "Stilt-plus-four builder floors on a narrow plot",
-    "weight": 0.14,
-    "eras": "2005-now",
-    "note": "The open parking floor cannot be expressed.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f3f0e8",
-       "weight": 0.333
-      },
-      {
-       "colour": "#e6e0d2",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c9b89a",
-       "weight": 0.167
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.167
-      },
-      {
-       "colour": "#b5674a",
-       "weight": 0.083
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 3.1,
-     "width": 0.55,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#5d666b",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3a3d40",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.2,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.9,
-     "kind": "glass or steel-railed balcony"
-    },
-    "typical": {
-     "storeys": 5,
-     "width_m": 8.0,
-     "depth_m": 18.0,
-     "roof_form": "flat"
-    }
-   },
-   {
-    "id": "ind-old-town-house",
-    "label": "Old-town lime-plastered house with timber balcony",
-    "weight": 0.11,
-    "eras": "to 1950",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#e8e2d2",
-       "weight": 0.4
-      },
-      {
-       "colour": "#e6d9a8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a9c8dc",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b9d6b0",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.4,
-     "storey_m": 3.2,
-     "width": 0.35,
-     "height": 0.5,
-     "sill_m": 0.8,
-     "frame_m": 0.05,
-     "shutters": 0.5
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.2,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.5,
-      "clay_barrel_tile": 0.3,
-      "stone_slab": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "balcony": {
-     "share": 0.6,
-     "kind": "projecting timber or cast-iron balcony"
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 5.0,
-     "depth_m": 15.0,
-     "roof_form": "flat"
-    }
-   },
-   {
     "id": "ind-informal-brick-row",
     "label": "Informal settlement house, bare brick and sheet roof",
-    "weight": 0.2,
+    "weight": 0.26,
     "eras": "1970-now",
     "wall": {
      "material": "brick",
@@ -1182,9 +1005,9 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.4,
-      "corrugated_metal": 0.4,
-      "concrete_slab": 0.2
+      "concrete_slab": 0.4,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.3
      },
      "fallback_palette": [
       {
@@ -1301,9 +1124,100 @@
     }
    },
    {
+    "id": "ind-old-town-house",
+    "label": "Old-town lime-plastered house with timber balcony",
+    "weight": 0.1,
+    "eras": "to 1950",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8e2d2",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e6d9a8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.2,
+     "width": 0.35,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "clay_barrel_tile": 0.3,
+      "stone_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "projecting timber or cast-iron balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 5.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
     "id": "ind-tiled-street-house",
     "label": "Southern street house with a tiled roof and raised veranda",
-    "weight": 0.08,
+    "weight": 0.1,
     "eras": "to 1980",
     "wall": {
      "material": "render_smooth",
@@ -1390,13 +1304,102 @@
      "roof_form": "gable",
      "pitch_deg": 25.0
     }
+   },
+   {
+    "id": "ind-builder-floor",
+    "label": "Stilt-plus-four builder floors on a narrow plot",
+    "weight": 0.08,
+    "eras": "2005-now",
+    "note": "The open parking floor cannot be expressed.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.333
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.167
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.167
+      },
+      {
+       "colour": "#b5674a",
+       "weight": 0.083
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.2,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "glass or steel-railed balcony"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 8.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
    }
   ],
   "apartment_block": [
    {
     "id": "ind-walkup-flats",
     "label": "Four-storey rendered walk-up flats",
-    "weight": 0.3,
+    "weight": 0.28,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1501,7 +1504,7 @@
    {
     "id": "ind-stilt-apartment",
     "label": "Stilt-parking apartment block with balconies",
-    "weight": 0.22,
+    "weight": 0.26,
     "eras": "2000-now",
     "note": "The open parking floor cannot be expressed.",
     "wall": {
@@ -1535,7 +1538,7 @@
     "windows": {
      "shape": "landscape",
      "bay_m": 3.2,
-     "storey_m": 3.0,
+     "storey_m": 3.2,
      "width": 0.5,
      "height": 0.45,
      "sill_m": 0.9,
@@ -1584,6 +1587,94 @@
      "storeys": 5,
      "width_m": 20.0,
      "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ind-society-midrise",
+    "label": "Housing-society block of seven to twelve storeys",
+    "weight": 0.18,
+    "eras": "1990-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.333
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.167
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.167
+      },
+      {
+       "colour": "#b5674a",
+       "weight": 0.083
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.2,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "stacked railed balcony"
+    },
+    "typical": {
+     "storeys": 10,
+     "width_m": 28.0,
+     "depth_m": 16.0,
      "roof_form": "flat"
     }
    },
@@ -1677,32 +1768,24 @@
     }
    },
    {
-    "id": "ind-society-midrise",
-    "label": "Housing-society block of seven to twelve storeys",
-    "weight": 0.18,
+    "id": "ind-bare-frame-block",
+    "label": "Unplastered frame-and-brick block",
+    "weight": 0.1,
     "eras": "1990-now",
     "wall": {
-     "material": "render_smooth",
+     "material": "brick",
      "palette": [
       {
-       "colour": "#f3f0e8",
-       "weight": 0.333
+       "colour": "#a4553a",
+       "weight": 0.5
       },
       {
-       "colour": "#e6e0d2",
-       "weight": 0.25
+       "colour": "#8f4a34",
+       "weight": 0.3
       },
       {
-       "colour": "#c9b89a",
-       "weight": 0.167
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.167
-      },
-      {
-       "colour": "#b5674a",
-       "weight": 0.083
+       "colour": "#b5b0a4",
+       "weight": 0.2
       }
      ]
     },
@@ -1710,28 +1793,33 @@
      "lightness": 0.15
     },
     "windows": {
-     "shape": "landscape",
-     "bay_m": 3.3,
+     "shape": "square",
+     "bay_m": 3.0,
      "storey_m": 3.0,
-     "width": 0.5,
-     "height": 0.45,
+     "width": 0.35,
+     "height": 0.4,
      "sill_m": 0.9,
      "frame_m": 0.05
     },
     "door": {
      "palette": [
       {
-       "colour": "#5d666b",
-       "weight": 0.6
+       "colour": "#6b4a32",
+       "weight": 0.4
       },
       {
-       "colour": "#3a3d40",
-       "weight": 0.4
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
       }
-     ],
-     "kind": "glazed",
-     "width_m": 1.6,
-     "height_m": 2.3
+     ]
     },
     "roof": {
      "materials": {
@@ -1754,20 +1842,20 @@
      "eaves_m": 0.0
     },
     "balcony": {
-     "share": 0.9,
-     "kind": "stacked railed balcony"
+     "share": 0.4,
+     "kind": "slab balcony"
     },
     "typical": {
-     "storeys": 10,
-     "width_m": 28.0,
-     "depth_m": 16.0,
+     "storeys": 4,
+     "width_m": 10.0,
+     "depth_m": 14.0,
      "roof_form": "flat"
     }
    },
    {
     "id": "ind-chawl",
     "label": "Gallery-access tenement (chawl)",
-    "weight": 0.06,
+    "weight": 0.04,
     "eras": "1890-1950",
     "wall": {
      "material": "render_rough",
@@ -1854,91 +1942,6 @@
      "depth_m": 9.0,
      "roof_form": "hip",
      "pitch_deg": 22.0
-    }
-   },
-   {
-    "id": "ind-bare-frame-block",
-    "label": "Unplastered frame-and-brick block",
-    "weight": 0.1,
-    "eras": "1990-now",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#a4553a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8f4a34",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b5b0a4",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 3.0,
-     "width": 0.35,
-     "height": 0.4,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.4,
-     "kind": "slab balcony"
-    },
-    "typical": {
-     "storeys": 4,
-     "width_m": 10.0,
-     "depth_m": 14.0,
-     "roof_form": "flat"
     }
    }
   ],
@@ -2717,7 +2720,7 @@
    {
     "id": "ind-residential-tower",
     "label": "Painted concrete residential tower with balconies",
-    "weight": 0.5,
+    "weight": 0.58,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -2804,15 +2807,22 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.18,
+    "weight": 0.14,
     "typical": {
      "storeys": 20
     }
    },
    {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.1,
+    "typical": {
+     "storeys": 30
+    }
+   },
+   {
     "id": "ind-acp-office-tower",
     "label": "Office tower in composite panel and ribbon glass",
-    "weight": 0.12,
+    "weight": 0.09,
     "eras": "2000-now",
     "wall": {
      "material": "metal_panel",
@@ -2896,7 +2906,7 @@
    {
     "id": "ind-older-concrete-tower",
     "label": "Older concrete tower with deep window grids",
-    "weight": 0.12,
+    "weight": 0.09,
     "eras": "1970-1995",
     "note": "Fixed concrete sunshades (chajjas) cannot be expressed.",
     "wall": {
@@ -2968,13 +2978,6 @@
      "width_m": 28.0,
      "depth_m": 22.0,
      "roof_form": "flat"
-    }
-   },
-   {
-    "use": "intl-glass-condo-tower",
-    "weight": 0.08,
-    "typical": {
-     "storeys": 30
     }
    }
   ],
@@ -3255,7 +3258,7 @@
    {
     "id": "ind-village-pucca-farmhouse",
     "label": "Village farmhouse, rendered brick, flat roof",
-    "weight": 0.3,
+    "weight": 0.28,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -3358,77 +3361,9 @@
     }
    },
    {
-    "id": "ind-cattle-shed",
-    "label": "Open-fronted cattle shed",
-    "weight": 0.18,
-    "eras": "to now",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#a4553a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b5b0a4",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c9a57a",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "none",
-     "bay_m": 3.0,
-     "storey_m": 2.6,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
-     "frame_m": 0.05
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.4,
-      "fibre_cement": 0.3,
-      "thatch": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8f969c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a5a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 10.0,
-     "depth_m": 5.0,
-     "roof_form": "shed",
-     "pitch_deg": 12.0
-    }
-   },
-   {
     "id": "ind-tiled-farmhouse",
     "label": "Farmhouse with a country-tile roof, L plan",
-    "weight": 0.16,
+    "weight": 0.2,
     "eras": "to 1990",
     "wall": {
      "material": "render_rough",
@@ -3522,9 +3457,77 @@
     }
    },
    {
+    "id": "ind-cattle-shed",
+    "label": "Open-fronted cattle shed",
+    "weight": 0.18,
+    "eras": "to now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a4553a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b5b0a4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9a57a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.4,
+      "fibre_cement": 0.3,
+      "thatch": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 5.0,
+     "roof_form": "shed",
+     "pitch_deg": 12.0
+    }
+   },
+   {
     "id": "ind-brick-farm-store",
     "label": "Bare brick store or pump house",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1970-now",
     "wall": {
      "material": "brick",

@@ -1,21 +1,22 @@
 {
  "format": 1,
  "id": "sau-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "sau-country",
  "name": "Saudi Arabia",
- "description": "Country-wide first draft: walled concrete villas in beige render or yellow limestone, plain apartment buildings, strip shops, glass towers.",
+ "description": "Country-wide second draft, revised from the survey. Flat-roofed concrete buildings throughout: walled two-floor villas in beige render or pale limestone, many of them divided into flats by floor, the older and plainer popular houses, plain apartment buildings that hold half of all dwellings, strip shops and glass towers.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/SAU.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Saudi Arabia, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: the limestone-clad share, surviving old houses and all farm looks."
+  "note": "Second draft of a country-wide pack, revised from the country survey (SAU.md, 23 sources, 3 of them statistics read through press reports, plus one paper that tabulates the census by region). What rests on statistics: the balance between villas, villas divided by floor and the older 'traditional' houses (census 2022 and the 2024 housing survey, turned from dwellings into buildings by the survey's own arithmetic), and the regional weight of apartments. The split of looks inside the apartment class and inside the villas is still judgement, so confidence stays low. Also judgement: every roof, finish and colour (colours follow one written description of Riyadh villas and one of Riyadh stone; no photograph could be viewed), all window figures and storeys, and the whole of the attached, shop, office, shed and farm classes. no_lidar for the house, row and apartment classes is read again off the looks. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.278,
-    "2": 0.548,
-    "3": 0.174
+    "1": 0.346,
+    "2": 0.428,
+    "3": 0.198,
+    "4": 0.028
    },
    "storey_m": 3.0,
    "roof_forms": {
@@ -24,11 +25,11 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.172,
-    "2": 0.536,
+    "1": 0.176,
+    "2": 0.548,
     "3": 0.24,
-    "4": 0.044,
-    "5": 0.008
+    "4": 0.032,
+    "5": 0.004
    },
    "storey_m": 3.0,
    "roof_forms": {
@@ -42,12 +43,12 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.148,
-    "4": 0.46,
-    "5": 0.196,
-    "6": 0.052,
-    "7": 0.072,
-    "8": 0.06,
+    "3": 0.14,
+    "4": 0.436,
+    "5": 0.188,
+    "6": 0.06,
+    "7": 0.096,
+    "8": 0.068,
     "10": 0.012
    },
    "storey_m": 3.0,
@@ -138,7 +139,7 @@
    {
     "id": "sau-walled-villa",
     "label": "Rendered two-floor villa behind a wall",
-    "weight": 0.38,
+    "weight": 0.25,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -234,28 +235,126 @@
     }
    },
    {
+    "id": "sau-villa-of-floors",
+    "label": "Villa building divided into flats by floor",
+    "weight": 0.14,
+    "eras": "1985-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e6d9bc",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9c8a8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0e8d4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8b08a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 14.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
     "id": "sau-stone-clad-villa",
     "label": "Villa clad in yellow limestone",
-    "weight": 0.2,
+    "weight": 0.15,
     "eras": "1990-now",
     "wall": {
      "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#e0cfa4",
-       "weight": 0.4
+       "colour": "#e8dfc8",
+       "weight": 0.35
       },
       {
-       "colour": "#d4c090",
+       "colour": "#e0cfa4",
        "weight": 0.3
       },
       {
-       "colour": "#e8dcb8",
+       "colour": "#d4c090",
        "weight": 0.2
       },
       {
-       "colour": "#c8b080",
-       "weight": 0.1
+       "colour": "#f0ebdc",
+       "weight": 0.15
       }
      ]
     },
@@ -326,7 +425,7 @@
    {
     "id": "sau-modern-villa",
     "label": "Recent white and grey modern villa",
-    "weight": 0.13,
+    "weight": 0.09,
     "eras": "2015-now",
     "note": "Dark panel accents on the white front cannot be given (two wall materials).",
     "wall": {
@@ -418,7 +517,7 @@
    {
     "id": "sau-popular-house",
     "label": "Single-floor courtyard house (bayt shaabi)",
-    "weight": 0.13,
+    "weight": 0.29,
     "eras": "1960-1995",
     "wall": {
      "material": "render_rough",
@@ -517,7 +616,7 @@
    {
     "id": "sau-dark-modern-villa",
     "label": "Dark-clad modern villa",
-    "weight": 0.06,
+    "weight": 0.03,
     "eras": "2015-now",
     "wall": {
      "material": "stone_ashlar",
@@ -607,7 +706,7 @@
    {
     "id": "sau-asir-stone-house",
     "label": "Stone house of the south-west highlands",
-    "weight": 0.06,
+    "weight": 0.05,
     "eras": "to 1980",
     "wall": {
      "material": "stone_rubble",
@@ -691,91 +790,6 @@
      "storeys": 2,
      "width_m": 9.0,
      "depth_m": 9.0,
-     "roof_form": "flat"
-    }
-   },
-   {
-    "id": "sau-najdi-mud-house",
-    "label": "Najdi mud-brick house",
-    "weight": 0.04,
-    "eras": "to 1970",
-    "note": "The earth roof is drawn as concrete_slab in an earth colour.",
-    "wall": {
-     "material": "adobe",
-     "palette": [
-      {
-       "colour": "#b89868",
-       "weight": 0.5
-      },
-      {
-       "colour": "#a4844f",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c8a878",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.0
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 4.0,
-     "storey_m": 2.8,
-     "width": 0.18,
-     "height": 0.25,
-     "sill_m": 1.3,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 1.0,
-     "height_m": 2.0
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a08a68",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8c7656",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b49c78",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 10.0,
-     "depth_m": 10.0,
      "roof_form": "flat"
     }
    }
@@ -882,7 +896,7 @@
    {
     "id": "sau-old-district-row",
     "label": "Older attached concrete house",
-    "weight": 0.26,
+    "weight": 0.28,
     "eras": "1960-1990",
     "wall": {
      "material": "render_rough",
@@ -982,20 +996,20 @@
      "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#e0cfa4",
-       "weight": 0.4
+       "colour": "#e8dfc8",
+       "weight": 0.35
       },
       {
-       "colour": "#d4c090",
+       "colour": "#e0cfa4",
        "weight": 0.3
       },
       {
-       "colour": "#e8dcb8",
+       "colour": "#d4c090",
        "weight": 0.2
       },
       {
-       "colour": "#c8b080",
-       "weight": 0.1
+       "colour": "#f0ebdc",
+       "weight": 0.15
       }
      ]
     },
@@ -1241,7 +1255,7 @@
    {
     "id": "sau-hijazi-old-town-house",
     "label": "Old Hijazi town house",
-    "weight": 0.04,
+    "weight": 0.02,
     "eras": "to 1950",
     "note": "The projecting timber bays (rawashin) cannot be given.",
     "wall": {
@@ -1415,26 +1429,26 @@
    {
     "id": "sau-stone-clad-apartments",
     "label": "Apartment building clad in limestone",
-    "weight": 0.18,
+    "weight": 0.14,
     "eras": "1995-now",
     "wall": {
      "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#e0cfa4",
-       "weight": 0.4
+       "colour": "#e8dfc8",
+       "weight": 0.35
       },
       {
-       "colour": "#d4c090",
+       "colour": "#e0cfa4",
        "weight": 0.3
       },
       {
-       "colour": "#e8dcb8",
+       "colour": "#d4c090",
        "weight": 0.2
       },
       {
-       "colour": "#c8b080",
-       "weight": 0.1
+       "colour": "#f0ebdc",
+       "weight": 0.15
       }
      ]
     },
@@ -1577,7 +1591,7 @@
    {
     "id": "sau-older-balcony-block",
     "label": "Older block with balconies",
-    "weight": 0.12,
+    "weight": 0.16,
     "eras": "1970-1995",
     "wall": {
      "material": "render_rough",
@@ -2046,20 +2060,20 @@
      "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#e0cfa4",
-       "weight": 0.4
+       "colour": "#e8dfc8",
+       "weight": 0.35
       },
       {
-       "colour": "#d4c090",
+       "colour": "#e0cfa4",
        "weight": 0.3
       },
       {
-       "colour": "#e8dcb8",
+       "colour": "#d4c090",
        "weight": 0.2
       },
       {
-       "colour": "#c8b080",
-       "weight": 0.1
+       "colour": "#f0ebdc",
+       "weight": 0.15
       }
      ]
     },

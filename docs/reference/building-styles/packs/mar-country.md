@@ -1,9 +1,12 @@
-# Morocco (mar-country): first draft, writer's general knowledge, no sources consulted
-- Looks: 49 (30 own, 19 shared `intl-`). Houses 7, rows 7, apartments 6 (1 shared), shops 7 (5 shared), mid-rise 6 (4 shared), towers 4 (3 shared), sheds 6 (5 shared), farm 6 (1 shared).
-- Most characteristic: the modern Moroccan house (ground plus two floors on a narrow plot, garage or shop door, roof terrace), social-housing blocks of five floors, white on the coast and north, red-pink ochre in Marrakech and the south, rammed earth in the southern valleys.
+# Morocco (mar-country) 0.2.0: draft revised from the survey of 25 December 2026; confidence low
+- Looks: 49 (30 own, 19 shared `intl-`), ids unchanged; none added or dropped. Houses 7, rows 7, apartments 6, shops 7, mid-rise 6, towers 4, sheds 6, farm 6.
+- Change 1, detached houses turn to stone and earth: stone house 0.08 to 0.24, rammed-earth house 0.15 to 0.22, villas 0.33 to 0.18 together, block house 0.25 to 0.21. Why: in the 2014 census sample stone walls hold 14.1% of households and earth 9.8%, nearly all in rural-type dwellings (22.8%), while villas hold 3.2% (mar-2, mar-3). Stone and earth houses and farm buildings now carry earth-roof colours (mar-4, mar-5).
+- Change 2, fewer traditional row houses: medina courtyard house 0.12 to 0.07, ksar house 0.05 to 0.03; modern Moroccan house 0.40 to 0.45. Why: traditional houses hold 5.2% of households against 51.6% in modern ones, and 2.6% of urban households in 2024 (mar-2, mar-6).
+- Change 3, younger apartments: Art Deco block 0.10 to 0.05, social block 0.30 to 0.33. Why: apartments were 30.4% of urban dwellings under ten years old in 2014 and only 7.4% of urban dwellings were over 50 years old in 2024 (mar-2, mar-6).
+- Change 4, farm: stone farm building 0.10 to 0.26, block farmhouse 0.27 to 0.18; no-LiDAR detached houses mostly one storey.
+- Strongest sources: HCP's study of the 2014 census (mar-2), the census sample's wall and roof materials (mar-3, mar-4), HCP's profile of the High Atlas (mar-5), the first 2024 census figures (mar-6).
+- Still judgement: the step from 2014 towards block and slab, the split between kinds of recent apartment block (so confidence stays low), unrendered shares, all storeys, sizes and colours, every non-residential weight.
 - Regions needing their own pack later: the Atlantic axis (Casablanca to Kenitra), the north (Tangier, Tetouan, Rif: white and blue, some pitched roofs), Marrakech and the Haouz (ochre), the Atlas (stone), the pre-Saharan south (rammed earth, ksour), Fes and Meknes, the Souss.
-- Least sure of: the Rif pitched-roof house and its share, the share of unrendered hollow-brick houses, rural earth building still in use, all non-residential shares.
-- Dark variant: dark houses are rare; the dark Atlas rubble-stone house (0.08) carries the share.
-- Left out: riad courtyards as open courts, kasbah towers, Souss greenhouses, shanty housing.
-- Materials missing: rammed earth (pise) uses `adobe`; green glazed roof tile uses `clay_barrel_tile` in green; an earth roof is drawn as `concrete_slab` in an earth colour.
+- Left out: riad courtyards as open courts, kasbah towers, Souss greenhouses, shanty housing (4.5% of households in 2014).
+- Materials missing: rammed earth (pisé) uses `adobe`; green glazed roof tile uses `clay_barrel_tile` in green; an earth roof is drawn as `concrete_slab` in an earth colour.
 - Format cannot express: upper floors projecting over the pavement, inner courts, arches and horseshoe openings, tiled canopies over a flat roof, a different ground floor.

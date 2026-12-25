@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "irl-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "irl-country",
  "name": "Ireland",
  "description": "The Republic of Ireland as a whole: rendered block houses painted white or cream under concrete tiles or slate, bungalows and dormer houses in the countryside, semi-detached estates in the towns, red-brick and Georgian terraces in the cities, painted main-street shops, steel and block farm sheds.",
  "evidence": {
-  "survey": "none: this country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/IRL.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and nothing is measured. Every share, size and colour is judgement. Weights follow population; about a third of households are in one-off rural houses, which is why bungalows weigh so much. Dublin would merit its own pack."
+  "note": "Second draft, revised from the country survey (IRL.md). The split between detached, semi-detached, terraced and apartment dwellings and their ages rest on the 2022 census (irl-1, irl-3), and the share of bungalows on the national address database (irl-8). What the walls and roofs are made of rests on a typology study and design guides without shares: render against brick, concrete tile against slate, every colour, windows and sizes are judgement, so confidence stays low. Nothing is measured. Weights follow dwellings; a quarter of dwellings are one-off rural houses (irl-5), which is why bungalows weigh so much. Dublin would merit its own pack."
  },
  "looks": {
   "detached_house": [
    {
     "id": "irl-bungalow-render",
     "label": "Rendered bungalow",
-    "weight": 0.27,
+    "weight": 0.29,
     "eras": "1965-2005",
     "wall": {
      "material": "render_rough",
@@ -136,7 +136,7 @@
    {
     "id": "irl-two-storey-render",
     "label": "Two-storey rendered house",
-    "weight": 0.22,
+    "weight": 0.24,
     "eras": "1970-now",
     "wall": {
      "material": "render_rough",
@@ -250,9 +250,116 @@
     }
    },
    {
+    "id": "irl-farmhouse-rendered",
+    "label": "Traditional two-storey farmhouse",
+    "weight": 0.14,
+    "eras": "1800-1940",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c6bd",
+       "weight": 0.15
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9a888",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.3,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 6.5,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
     "id": "irl-dormer-bungalow",
     "label": "Storey-and-a-half dormer house",
-    "weight": 0.14,
+    "weight": 0.13,
     "eras": "1985-now",
     "wall": {
      "material": "render_rough",
@@ -366,210 +473,9 @@
     }
    },
    {
-    "id": "irl-farmhouse-rendered",
-    "label": "Traditional two-storey farmhouse",
-    "weight": 0.1,
-    "eras": "1800-1940",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.5
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#c9c6bd",
-       "weight": 0.15
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#d9a888",
-       "weight": 0.05
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.2,
-     "storey_m": 2.7,
-     "width": 0.3,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      2
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.25
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.2
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "slate": 0.8,
-      "fibre_cement": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#4a4f57",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 6.5,
-     "roof_form": "gable",
-     "pitch_deg": 40.0
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.2,
-     "width_share": 0.2
-    }
-   },
-   {
-    "id": "irl-modern-l-plan",
-    "label": "Recent L-plan house, render and slate",
-    "weight": 0.1,
-    "eras": "2005-now",
-    "note": "Carries the dark variant.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.55
-      },
-      {
-       "colour": "#e6e3da",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.1
-      },
-      {
-       "colour": "#4a4d50",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.2
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.2,
-     "storey_m": 2.7,
-     "width": 0.45,
-     "height": 0.62,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#3a3d40"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3d40",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.4
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "slate": 0.6,
-      "fibre_cement": 0.25,
-      "standing_seam": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#4a4f57",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 12.0,
-     "depth_m": 7.0,
-     "roof_form": "gable",
-     "pitch_deg": 40.0,
-     "plan": "L",
-     "wing_m": [
-      6.0,
-      6.0
-     ]
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.2,
-     "width_share": 0.15
-    }
-   },
-   {
     "id": "irl-brick-front-detached",
     "label": "Brick-fronted detached house",
-    "weight": 0.09,
+    "weight": 0.07,
     "eras": "1990-now",
     "wall": {
      "material": "brick",
@@ -676,7 +582,7 @@
    {
     "id": "irl-pebbledash-house",
     "label": "Pebbledashed house",
-    "weight": 0.08,
+    "weight": 0.07,
     "eras": "1930-1980",
     "wall": {
      "material": "render_pebbledash",
@@ -780,13 +686,107 @@
      "depth_m": 0.6,
      "width_share": 0.2
     }
+   },
+   {
+    "id": "irl-modern-l-plan",
+    "label": "Recent L-plan house, render and slate",
+    "weight": 0.06,
+    "eras": "2011-now",
+    "note": "Carries the dark variant.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.55
+      },
+      {
+       "colour": "#e6e3da",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a4d50",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.45,
+     "height": 0.62,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.6,
+      "fibre_cement": 0.25,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      6.0
+     ]
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.15
+    }
    }
   ],
   "attached_house": [
    {
     "id": "irl-semi-d-render",
     "label": "Rendered semi-detached pair",
-    "weight": 0.32,
+    "weight": 0.35,
     "eras": "1950-now",
     "wall": {
      "material": "render_rough",
@@ -897,7 +897,7 @@
    {
     "id": "irl-semi-d-brick-front",
     "label": "Brick-fronted semi-detached pair",
-    "weight": 0.18,
+    "weight": 0.2,
     "eras": "1985-now",
     "wall": {
      "material": "brick",
@@ -1004,7 +1004,7 @@
    {
     "id": "irl-council-terrace-dash",
     "label": "Pebbledashed terrace",
-    "weight": 0.18,
+    "weight": 0.17,
     "eras": "1930-1985",
     "wall": {
      "material": "render_pebbledash",
@@ -1112,7 +1112,7 @@
    {
     "id": "irl-redbrick-terrace",
     "label": "Red-brick terrace",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1850-1930",
     "wall": {
      "material": "brick",
@@ -1211,7 +1211,7 @@
    {
     "id": "irl-town-terrace-painted",
     "label": "Painted rendered street house",
-    "weight": 0.12,
+    "weight": 0.11,
     "eras": "1780-1930",
     "wall": {
      "material": "render_smooth",
@@ -1330,7 +1330,7 @@
    {
     "id": "irl-georgian-townhouse",
     "label": "Georgian brick town house",
-    "weight": 0.06,
+    "weight": 0.05,
     "eras": "1750-1850",
     "wall": {
      "material": "brick",
@@ -1438,7 +1438,7 @@
    {
     "id": "irl-apartment-brick",
     "label": "Brick apartment block",
-    "weight": 0.34,
+    "weight": 0.36,
     "eras": "1995-now",
     "wall": {
      "material": "brick",
@@ -1536,7 +1536,7 @@
    {
     "id": "irl-apartment-render",
     "label": "Rendered apartment block with a pitched roof",
-    "weight": 0.22,
+    "weight": 0.26,
     "eras": "1990-2010",
     "wall": {
      "material": "render_smooth",
@@ -1633,12 +1633,17 @@
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.14
+    "weight": 0.12
+   },
+   {
+    "use": "intl-glazed-apartment-block",
+    "weight": 0.1,
+    "note": "Dublin Docklands and recent city schemes."
    },
    {
     "id": "irl-corporation-flats",
     "label": "Mid-century brick flat block",
-    "weight": 0.12,
+    "weight": 0.08,
     "eras": "1930-1970",
     "wall": {
      "material": "brick",
@@ -1722,11 +1727,6 @@
     }
    },
    {
-    "use": "intl-glazed-apartment-block",
-    "weight": 0.1,
-    "note": "Dublin Docklands and recent city schemes."
-   },
-   {
     "use": "intl-precast-apartment-block",
     "weight": 0.08
    }
@@ -1735,7 +1735,7 @@
    {
     "id": "irl-main-street-shop",
     "label": "Painted rendered shop house",
-    "weight": 0.38,
+    "weight": 0.4,
     "eras": "1780-1940",
     "wall": {
      "material": "render_smooth",
@@ -1850,9 +1850,14 @@
     }
    },
    {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.18,
+    "note": "Retail parks."
+   },
+   {
     "id": "irl-brick-shop",
     "label": "Brick shop house",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1850-1940",
     "wall": {
      "material": "brick",
@@ -1937,11 +1942,6 @@
      "roof_form": "gable",
      "pitch_deg": 38.0
     }
-   },
-   {
-    "use": "intl-metal-clad-retail-shed",
-    "weight": 0.18,
-    "note": "Retail parks."
    },
    {
     "use": "intl-precast-retail-box",
@@ -2071,15 +2071,18 @@
   "tower": [
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.4,
+    "weight": 0.45,
     "note": "Towers are few and low in Ireland.",
     "typical": {
-     "storeys": 17
+     "storeys": 16
     }
    },
    {
     "use": "intl-rainscreen-tower",
-    "weight": 0.35
+    "weight": 0.3,
+    "typical": {
+     "storeys": 16
+    }
    },
    {
     "use": "intl-precast-office-tower",
@@ -2119,7 +2122,7 @@
   "farm_building": [
    {
     "use": "intl-steel-farm-shed",
-    "weight": 0.34
+    "weight": 0.3
    },
    {
     "id": "irl-slatted-shed",
@@ -2206,7 +2209,7 @@
    {
     "id": "irl-hay-barn",
     "label": "Round-roofed hay barn",
-    "weight": 0.16,
+    "weight": 0.2,
     "eras": "1930-1980",
     "wall": {
      "material": "metal_ribbed",
@@ -2283,7 +2286,7 @@
    {
     "id": "irl-stone-outbuilding",
     "label": "Stone farm outbuilding",
-    "weight": 0.16,
+    "weight": 0.18,
     "eras": "pre-1920",
     "wall": {
      "material": "stone_rubble",
@@ -2372,7 +2375,7 @@
    {
     "id": "irl-farm-cottage",
     "label": "Whitewashed farm cottage",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "pre-1920",
     "wall": {
      "material": "render_rough",
@@ -2429,8 +2432,8 @@
     "roof": {
      "materials": {
       "slate": 0.6,
-      "corrugated_metal": 0.25,
-      "thatch": 0.15
+      "corrugated_metal": 0.35,
+      "thatch": 0.05
      },
      "fallback_palette": [
       {
@@ -2439,11 +2442,11 @@
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.25
+       "weight": 0.35
       },
       {
        "colour": "#8a7a5a",
-       "weight": 0.15
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.1
@@ -2461,8 +2464,8 @@
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.5,
-    "2": 0.5
+    "1": 0.35,
+    "2": 0.65
    },
    "storey_m": 2.6,
    "roof_forms": {

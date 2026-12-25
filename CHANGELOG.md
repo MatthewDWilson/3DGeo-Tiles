@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.130.0] — 2026-12-26
+
+- Building-style survey, country-wide (workstream I, library 0.5.0): survey pages and tables for 90 countries, each as one region `<iso3>-country` (630 rows, 2,388 sources, 499 of them statistics), in `docs/reference/building-styles/`.
+- Their 90 country-wide style packs are revised from the surveys (pack version 0.2.0): weights between looks follow census and register figures where they exist. 22 packs are at medium confidence and 68 at low. No photograph could be viewed, so colours and windows remain judgement.
+- USA survey: the RECS 2020 shares were recomputed from a copy the owner downloaded, and match (decision P2-36).
+- Nothing in a build uses the library yet, so products are unchanged.
+
 ## [0.129.0] — 2026-12-26
 
 - Fruit on trees, library side (owner, hub #47: "Yes to fruit - these are a key feature of those species", 24 Dec 2026).

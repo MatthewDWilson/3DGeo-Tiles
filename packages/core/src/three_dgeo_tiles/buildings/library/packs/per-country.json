@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "per-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "per-country",
  "name": "Peru",
- "description": "Peru as a whole: flat-roofed houses of confined brick masonry, bare or with a rendered and painted front, built floor by floor with the columns left standing for the next one (Lima and the rainless coast, where a third of the country lives, and by now every city); adobe houses under clay tile or corrugated sheet (calamina) in the highlands; timber houses under sheet or palm thatch in the Amazon lowlands.",
+ "description": "Peru as a whole: flat-roofed houses of brick between concrete columns, bare or with a rendered and painted front, built floor by floor with the columns left standing for the next one (Lima, the rainless coast and every city); adobe houses under corrugated sheet (calamina) or clay tile in the highlands; timber houses under sheet or palm thatch in the Amazon lowlands; timber-panel and mat shelters on new lots.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/PER.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (Lima and the coastal cities most, then the highland cities and countryside, then the Amazon lowlands). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (docs/reference/building-styles/PER.md). Resting on statistics: the shares of masonry, adobe, timber and makeshift walls and of concrete, sheet, tile and thatch roofs among houses and farm dwellings (census 2017, national, urban and rural: per-1, per-2), and houses against flats (per-1). Resting on surveys by research centres: storeys in cities (Lima's buildings, per-3) and the split of bare against finished brick houses (per-7). Resting on literature: sizes of the brick house, the block of flats and the adobe house (per-4, per-5, per-6, per-11). Still judgement: the weight of each apartment and tower look, every colour, window and door, and all shop, mid-rise, shed and farm-shed looks. No photograph could be viewed, nothing is measured from a built site and no person has checked it. Confidence stays low because the apartment weights do not rest on statistics."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.45,
-    "2": 0.4,
-    "3": 0.15
+    "1": 0.55,
+    "2": 0.33,
+    "3": 0.12
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "flat": 0.6,
-    "gable": 0.25,
-    "shed": 0.12,
+    "flat": 0.46,
+    "gable": 0.34,
+    "shed": 0.17,
     "hip": 0.03
    },
    "pitch_deg": [
@@ -31,16 +31,16 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.2,
-    "2": 0.38,
-    "3": 0.3,
-    "4": 0.12
+    "1": 0.28,
+    "2": 0.46,
+    "3": 0.2,
+    "4": 0.06
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "flat": 0.75,
-    "gable": 0.15,
-    "shed": 0.1
+    "flat": 0.68,
+    "gable": 0.17,
+    "shed": 0.15
    },
    "pitch_deg": [
     8,
@@ -49,13 +49,12 @@
   },
   "apartment_block": {
    "storeys": {
-    "4": 0.2,
-    "5": 0.3,
-    "6": 0.15,
-    "7": 0.1,
-    "8": 0.1,
-    "10": 0.08,
-    "12": 0.07
+    "4": 0.62,
+    "5": 0.19,
+    "6": 0.06,
+    "8": 0.07,
+    "10": 0.03,
+    "12": 0.03
    },
    "storey_m": 2.6,
    "roof_forms": {
@@ -110,14 +109,14 @@
   },
   "farm_building": {
    "storeys": {
-    "1": 0.8,
-    "2": 0.2
+    "1": 0.85,
+    "2": 0.15
    },
    "storey_m": 2.5,
    "roof_forms": {
-    "gable": 0.55,
-    "flat": 0.2,
+    "gable": 0.65,
     "shed": 0.2,
+    "flat": 0.1,
     "hip": 0.05
    },
    "pitch_deg": [
@@ -131,7 +130,7 @@
    {
     "id": "per-casa-ladrillo-sin-tarrajeo",
     "label": "Self-built house in bare brick with a flat roof",
-    "weight": 0.27,
+    "weight": 0.22,
     "eras": "1970-now",
     "wall": {
      "material": "brick",
@@ -230,7 +229,7 @@
    {
     "id": "per-casa-tarrajeada",
     "label": "Rendered and painted flat-roofed house",
-    "weight": 0.24,
+    "weight": 0.19,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -368,8 +367,8 @@
    },
    {
     "id": "per-casa-adobe-sierra",
-    "label": "Highland adobe house under tile or calamina",
-    "weight": 0.16,
+    "label": "Highland adobe house under calamina or tile",
+    "weight": 0.26,
     "eras": "to 1990",
     "wall": {
      "material": "adobe",
@@ -425,8 +424,10 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.5,
-      "corrugated_metal": 0.5
+      "corrugated_metal": 0.6,
+      "clay_barrel_tile": 0.25,
+      "thatch": 0.1,
+      "fibre_cement": 0.05
      },
      "fallback_palette": [
       {
@@ -449,9 +450,9 @@
      "eaves_m": 0.5
     },
     "typical": {
-     "storeys": 2,
+     "storeys": 1,
      "width_m": 9.0,
-     "depth_m": 5.5,
+     "depth_m": 8.0,
      "roof_form": "gable",
      "pitch_deg": 25
     }
@@ -578,7 +579,7 @@
    {
     "id": "per-chalet-clase-media",
     "label": "Middle-class two-storey house behind a front wall",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -691,7 +692,7 @@
    {
     "id": "per-casa-selva-madera",
     "label": "Timber house of the Amazon lowlands",
-    "weight": 0.08,
+    "weight": 0.1,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -757,8 +758,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.85,
-      "thatch": 0.15
+      "corrugated_metal": 0.8,
+      "thatch": 0.2
      },
      "fallback_palette": [
       {
@@ -793,95 +794,99 @@
     }
    },
    {
-    "id": "per-casa-moderna",
-    "label": "Contemporary house, white, grey or dark",
-    "weight": 0.05,
-    "eras": "2005-now",
+    "id": "per-modulo-provisional",
+    "label": "Timber-panel or mat shelter under a sheet roof",
+    "weight": 0.07,
+    "eras": "1960-now",
+    "note": "Reed mats and plywood are not in the materials; vertical boards stand for them.",
     "wall": {
-     "material": "render_smooth",
+     "material": "timber_board_vertical",
      "palette": [
       {
+       "colour": "#b79a6c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#a58460",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a7a66",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.08
+      },
+      {
        "colour": "#f2efe6",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b5b2ab",
-       "weight": 0.22
-      },
-      {
-       "colour": "#4b4d50",
-       "weight": 0.17
-      },
-      {
-       "colour": "#2f3133",
-       "weight": 0.11
+       "weight": 0.07
       }
      ]
     },
     "trim": {
-     "lightness": -0.1
+     "lightness": 0.0
     },
     "windows": {
-     "shape": "landscape",
-     "bay_m": 3.8,
-     "storey_m": 2.8,
-     "width": 0.55,
-     "height": 0.55,
-     "sill_m": 0.7,
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.25,
+     "height": 0.35,
+     "sill_m": 1.0,
      "frame_m": 0.05,
      "panes": [
-      2,
+      1,
       1
-     ],
-     "frame": {
-      "colour": "#2a2c2e"
-     }
+     ]
     },
     "door": {
      "palette": [
       {
-       "colour": "#2a2c2e",
+       "colour": "#7a5a3c",
        "weight": 0.6
       },
       {
-       "colour": "#6b4a32",
-       "weight": 0.4
+       "colour": "#3f6f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
       }
-     ],
-     "width_m": 1.0,
-     "height_m": 2.3
+     ]
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.7,
-      "membrane": 0.3
+      "corrugated_metal": 0.8,
+      "fibre_cement": 0.2
      },
      "fallback_palette": [
       {
-       "colour": "#a39f97",
-       "weight": 0.6
+       "colour": "#9a9da0",
+       "weight": 0.5
       },
       {
-       "colour": "#8e8e8a",
-       "weight": 0.2
+       "colour": "#b8bcbd",
+       "weight": 0.3
       },
       {
-       "colour": "#5e5e5a",
+       "colour": "#8a5a44",
        "weight": 0.2
       }
      ],
-     "eaves_m": 0.0
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.5,
-     "width_share": 0.3
+     "eaves_m": 0.2
     },
     "typical": {
-     "storeys": 2,
-     "width_m": 10.0,
-     "depth_m": 12.0,
-     "roof_form": "flat"
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 3.5,
+     "roof_form": "shed",
+     "pitch_deg": 8
     }
    }
   ],
@@ -889,7 +894,7 @@
    {
     "id": "per-casa-fila-ladrillo",
     "label": "Bare brick house on a narrow lot (one house of a row)",
-    "weight": 0.3,
+    "weight": 0.32,
     "eras": "1970-now",
     "wall": {
      "material": "brick",
@@ -956,8 +961,9 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.9,
-      "corrugated_metal": 0.1
+      "concrete_slab": 0.8,
+      "corrugated_metal": 0.15,
+      "fibre_cement": 0.05
      },
      "fallback_palette": [
       {
@@ -976,7 +982,7 @@
      "eaves_m": 0.0
     },
     "typical": {
-     "storeys": 3,
+     "storeys": 2,
      "width_m": 7.0,
      "depth_m": 15.0,
      "roof_form": "flat"
@@ -985,7 +991,7 @@
    {
     "id": "per-casa-fila-tarrajeada",
     "label": "Rendered and painted street-front house (one house of a row)",
-    "weight": 0.29,
+    "weight": 0.3,
     "eras": "1955-now",
     "wall": {
      "material": "render_smooth",
@@ -1126,7 +1132,7 @@
    {
     "id": "per-casa-adobe-pueblo",
     "label": "Adobe town house with a tile roof (one house of a row)",
-    "weight": 0.13,
+    "weight": 0.12,
     "eras": "to 1970",
     "wall": {
      "material": "adobe",
@@ -1195,8 +1201,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.6,
-      "corrugated_metal": 0.4
+      "corrugated_metal": 0.55,
+      "clay_barrel_tile": 0.45
      },
      "fallback_palette": [
       {
@@ -1429,7 +1435,7 @@
    {
     "id": "per-casona-republicana",
     "label": "Old-centre house with tall grilled windows (one house of a row)",
-    "weight": 0.05,
+    "weight": 0.04,
     "eras": "to 1930",
     "wall": {
      "material": "render_smooth",
@@ -1537,7 +1543,7 @@
    {
     "id": "per-casa-sillar",
     "label": "Arequipa house of white volcanic stone (one house of a row)",
-    "weight": 0.03,
+    "weight": 0.02,
     "eras": "to 1940",
     "wall": {
      "material": "stone_ashlar",
@@ -1626,7 +1632,7 @@
    {
     "id": "per-edificio-multifamiliar",
     "label": "Rendered and painted apartment building",
-    "weight": 0.3,
+    "weight": 0.34,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -1721,16 +1727,16 @@
      "kind": "shallow slab balcony with glass rail"
     },
     "typical": {
-     "storeys": 6,
+     "storeys": 5,
      "width_m": 12.0,
-     "depth_m": 22.0,
+     "depth_m": 20.0,
      "roof_form": "flat"
     }
    },
    {
     "id": "per-edificio-autoconstruido",
     "label": "Self-built block of flats in bare brick",
-    "weight": 0.22,
+    "weight": 0.3,
     "eras": "1985-now",
     "wall": {
      "material": "brick",
@@ -1824,7 +1830,7 @@
      "eaves_m": 0.0
     },
     "typical": {
-     "storeys": 5,
+     "storeys": 4,
      "width_m": 8.0,
      "depth_m": 18.0,
      "roof_form": "flat"
@@ -1833,7 +1839,7 @@
    {
     "id": "per-condominio-masivo",
     "label": "Painted concrete block of a large housing estate",
-    "weight": 0.2,
+    "weight": 0.14,
     "eras": "2003-now",
     "wall": {
      "material": "concrete_panel",
@@ -1928,7 +1934,7 @@
    {
     "id": "per-edificio-ladrillo-caravista",
     "label": "Facing-brick apartment building",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1970-2000",
     "wall": {
      "material": "brick",
@@ -2018,7 +2024,7 @@
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.08
+    "weight": 0.04
    }
   ],
   "shop_office_lowrise": [
@@ -2870,7 +2876,7 @@
    {
     "id": "per-casa-campesina-adobe",
     "label": "Highland farmhouse of adobe",
-    "weight": 0.35,
+    "weight": 0.42,
     "eras": "to now",
     "wall": {
      "material": "adobe",
@@ -2931,8 +2937,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.5,
-      "clay_barrel_tile": 0.35,
+      "corrugated_metal": 0.6,
+      "clay_barrel_tile": 0.25,
       "thatch": 0.15
      },
      "fallback_palette": [
@@ -2975,7 +2981,7 @@
    {
     "id": "per-casa-chacra-costa",
     "label": "Coastal farm house with a flat roof",
-    "weight": 0.2,
+    "weight": 0.12,
     "eras": "to now",
     "wall": {
      "material": "render_rough",
@@ -3119,8 +3125,8 @@
     },
     "roof": {
      "materials": {
-      "thatch": 0.45,
-      "corrugated_metal": 0.55
+      "corrugated_metal": 0.7,
+      "thatch": 0.3
      },
      "fallback_palette": [
       {
@@ -3149,7 +3155,7 @@
    {
     "id": "per-galpon-avicola",
     "label": "Long poultry shed of the coastal desert",
-    "weight": 0.1,
+    "weight": 0.11,
     "eras": "1970-now",
     "wall": {
      "material": "fibre_cement_sheet",

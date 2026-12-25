@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ury-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "ury-country",
  "name": "Uruguay",
  "description": "Uruguay as a whole: low rendered masonry houses with flat roofs behind parapets, among them the one-storey patio houses with tall doors that line the older streets of Montevideo and every town of the interior; facing brick on mid-century houses, cooperative housing and apartment buildings; modest houses under corrugated sheet; clay-tile and thatched chalets in the suburbs and seaside resorts; mid-rise apartment buildings with balconies along Montevideo's waterfront.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (greater Montevideo about half, then the coast east to Maldonado and the towns of the interior). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "survey": "docs/reference/building-styles/URY.md",
+  "confidence": "medium",
+  "note": "Revised from the country survey (docs/reference/building-styles/URY.md). Resting on statistics: houses against flats by department (census 2011, ury-1); slab against light roofs and finished against unfinished walls for houses, and estates against tall buildings for flats (housing survey 2006, ury-2; census 2011, ury-3). It is a weak medium: the main tables are of 2006 and count households, not buildings. Still judgement: render against facing brick, sheet against tile within light roofs, detached against attached houses, every shop, office and shed look, all colours, windows, sizes and roof forms. No photograph was viewed."
  },
  "no_lidar": {
   "detached_house": {
@@ -19,10 +19,10 @@
    },
    "storey_m": 2.7,
    "roof_forms": {
-    "flat": 0.4,
-    "gable": 0.35,
+    "flat": 0.44,
+    "gable": 0.33,
     "shed": 0.15,
-    "hip": 0.1
+    "hip": 0.08
    },
    "pitch_deg": [
     8,
@@ -48,13 +48,13 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.12,
-    "4": 0.25,
+    "3": 0.14,
+    "4": 0.3,
     "5": 0.1,
-    "6": 0.1,
-    "8": 0.13,
-    "10": 0.2,
-    "12": 0.1
+    "6": 0.08,
+    "8": 0.12,
+    "10": 0.18,
+    "12": 0.08
    },
    "storey_m": 2.7,
    "roof_forms": {
@@ -130,7 +130,7 @@
    {
     "id": "ury-casa-revocada-azotea",
     "label": "Rendered one-storey house with a flat roof",
-    "weight": 0.24,
+    "weight": 0.27,
     "eras": "1930-now",
     "wall": {
      "material": "render_smooth",
@@ -262,7 +262,7 @@
    {
     "id": "ury-casa-chapa",
     "label": "Modest masonry house under a corrugated sheet roof",
-    "weight": 0.2,
+    "weight": 0.26,
     "eras": "1940-now",
     "wall": {
      "material": "render_smooth",
@@ -456,8 +456,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.45,
-      "clay_barrel_tile": 0.35,
+      "concrete_slab": 0.5,
+      "clay_barrel_tile": 0.3,
       "corrugated_metal": 0.2
      },
      "fallback_palette": [
@@ -495,7 +495,7 @@
    {
     "id": "ury-chalet-teja",
     "label": "Chalet with a steep clay-tile roof",
-    "weight": 0.13,
+    "weight": 0.09,
     "eras": "1930-1975",
     "wall": {
      "material": "render_smooth",
@@ -612,7 +612,7 @@
    {
     "id": "ury-casa-moderna",
     "label": "Contemporary house, white, grey or dark",
-    "weight": 0.1,
+    "weight": 0.07,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -801,7 +801,7 @@
    {
     "id": "ury-casa-quincho",
     "label": "Seaside house with a thatched roof",
-    "weight": 0.05,
+    "weight": 0.03,
     "eras": "1940-now",
     "wall": {
      "material": "render_smooth",
@@ -902,7 +902,7 @@
    {
     "id": "ury-casa-estandar",
     "label": "One-storey patio house with a tall door and parapet (one house of a row)",
-    "weight": 0.3,
+    "weight": 0.34,
     "eras": "1880-1930",
     "wall": {
      "material": "render_smooth",
@@ -1154,7 +1154,7 @@
    {
     "id": "ury-duplex-cooperativa",
     "label": "Brick duplex of a housing cooperative (one house of a row)",
-    "weight": 0.18,
+    "weight": 0.14,
     "eras": "1970-now",
     "wall": {
      "material": "brick",
@@ -1577,7 +1577,7 @@
    {
     "id": "ury-edificio-propiedad-horizontal",
     "label": "Mid-rise apartment building with balconies",
-    "weight": 0.3,
+    "weight": 0.28,
     "eras": "1950-1990",
     "wall": {
      "material": "render_smooth",
@@ -1683,7 +1683,7 @@
    {
     "id": "ury-edificio-renta",
     "label": "Rendered apartment house of the 1920s to 1940s",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1915-1950",
     "wall": {
      "material": "render_smooth",
@@ -1780,7 +1780,7 @@
    {
     "id": "ury-complejo-habitacional",
     "label": "Walk-up block of a large housing estate",
-    "weight": 0.17,
+    "weight": 0.24,
     "eras": "1960-1995",
     "wall": {
      "material": "brick",
@@ -1868,7 +1868,7 @@
    {
     "id": "ury-edificio-ladrillo-visto",
     "label": "Facing-brick apartment building",
-    "weight": 0.15,
+    "weight": 0.13,
     "eras": "1965-now",
     "wall": {
      "material": "brick",
@@ -1963,7 +1963,7 @@
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.06
+    "weight": 0.05
    }
   ],
   "shop_office_lowrise": [
@@ -2687,7 +2687,7 @@
    {
     "id": "ury-casa-rural",
     "label": "Small rural house under a sheet roof",
-    "weight": 0.28,
+    "weight": 0.3,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -2887,7 +2887,7 @@
    {
     "id": "ury-casco-estancia",
     "label": "Whitewashed station homestead with a gallery",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1850-1940",
     "wall": {
      "material": "render_rough",

@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "idn-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "idn-country",
  "name": "Indonesia",
- "description": "Indonesia as a whole, weighted by where people live (more than half on Java): single-storey rendered brick houses under red clay tiles on Java and Bali and under corrugated metal elsewhere, timber houses on stilts in the outer islands, dense wall-to-wall kampung houses and small estate row houses, rows of two- and three-storey shophouses (ruko) on every main road, walk-up public flats, painted concrete apartment towers in the big cities, and rendered brick or steel sheds.",
+ "description": "Indonesia as a whole, weighted by where people live (more than half on Java): single-storey rendered brick houses under red clay tiles on Java and Bali and under corrugated metal elsewhere, with asbestos-cement sheet in Jakarta and a few other provinces, timber houses on stilts in the outer islands, dense wall-to-wall kampung houses and small estate row houses, rows of two- and three-storey shophouses (ruko) on every main road, walk-up public flats, painted concrete apartment towers in the big cities, and rendered brick or steel sheds.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/IDN.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It is the writer's general knowledge of Indonesia's ordinary buildings, not the building-style survey: the country is not in the survey yet, no sources were consulted and no web request was made. Every type, weight, size, colour, window, door and roof share is judgement, and nothing is measured from a product. Not yet checked by a person."
+  "note": "Country-wide pack revised from the country-level survey of 25 December 2026 (25 sources, 8 of them statistics). House roof materials follow household statistics as reported in the press (tile 57%, metal sheet 31 to 37%, asbestos-cement sheet 9%); house storeys, shop storeys and the split of industrial sheds follow a 2011 field survey of about 800 buildings in parts of Java, Sumatra, Bali and Lombok. The split between detached and attached houses, every apartment, office and farm weight, and every colour, window, door and roof form are still judgement: no statistic of dwelling type exists and no photograph was viewed. Confidence stays low. Not yet checked by a person."
  },
  "looks": {
   "detached_house": [
    {
     "id": "idn-rumah-tembok-genteng",
     "label": "Single-storey rendered house, clay tile roof",
-    "weight": 0.34,
+    "weight": 0.36,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -97,8 +97,9 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.8,
-      "concrete_tile": 0.2
+      "clay_pantile": 0.75,
+      "concrete_tile": 0.17,
+      "fibre_cement": 0.08
      },
      "fallback_palette": [
       {
@@ -131,7 +132,7 @@
    {
     "id": "idn-rumah-tembok-seng",
     "label": "Single-storey rendered house, corrugated metal roof",
-    "weight": 0.2,
+    "weight": 0.24,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -213,8 +214,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.85,
-      "pressed_metal_tile": 0.15
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.2,
+      "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
@@ -255,7 +257,7 @@
    {
     "id": "idn-rumah-dua-lantai",
     "label": "Two-storey rendered town house, tile roof",
-    "weight": 0.14,
+    "weight": 0.11,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -386,7 +388,7 @@
    {
     "id": "idn-rumah-kayu-panggung",
     "label": "Timber house on stilts, metal roof",
-    "weight": 0.1,
+    "weight": 0.11,
     "eras": "1900-now",
     "note": "Open stilts cannot be expressed; the base stands for the under-floor. Ornate regional roofs (Minangkabau, Toraja, Batak) are left out.",
     "wall": {
@@ -612,7 +614,7 @@
    {
     "id": "idn-rumah-minimalis",
     "label": "Modern 'minimalis' house, white and grey",
-    "weight": 0.1,
+    "weight": 0.07,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -710,7 +712,7 @@
    {
     "id": "idn-rumah-minimalis-gelap",
     "label": "Modern house in dark grey",
-    "weight": 0.03,
+    "weight": 0.02,
     "eras": "2012-now",
     "wall": {
      "material": "render_smooth",
@@ -793,122 +795,9 @@
   ],
   "attached_house": [
    {
-    "id": "idn-rumah-kampung-rapat",
-    "label": "Dense kampung house, wall to wall",
-    "weight": 0.3,
-    "eras": "1950-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#d5cfc2",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e6e2d8",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c2bdb2",
-       "weight": 0.15
-      },
-      {
-       "colour": "#cfe0c0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#c9dbe6",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 2.5,
-     "storey_m": 2.9,
-     "width": 0.45,
-     "height": 0.4,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a2a20",
-       "weight": 0.1
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.1
-      }
-     ]
-    },
-    "porch": {
-     "kind": "stoop",
-     "depth_m": 1.0,
-     "width_share": 0.5
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 0.45,
-      "corrugated_metal": 0.4,
-      "fibre_cement": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c4a30",
-       "weight": 0.35
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b5b8b8",
-       "weight": 0.25
-      },
-      {
-       "colour": "#7a5a44",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 5.0,
-     "depth_m": 10.0,
-     "roof_form": "gable",
-     "pitch_deg": 28
-    }
-   },
-   {
     "id": "idn-perumahan-tipe-36",
     "label": "Estate row house, single storey",
-    "weight": 0.28,
+    "weight": 0.32,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -1031,9 +920,122 @@
     }
    },
    {
+    "id": "idn-rumah-kampung-rapat",
+    "label": "Dense kampung house, wall to wall",
+    "weight": 0.27,
+    "eras": "1950-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#d5cfc2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c2bdb2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cfe0c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.5,
+     "storey_m": 2.9,
+     "width": 0.45,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2a20",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.5
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "corrugated_metal": 0.3,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c4a30",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b5b8b8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a5a44",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 28
+    }
+   },
+   {
     "id": "idn-rumah-deret-dua-lantai",
     "label": "Two-storey estate or cluster town house",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -1147,118 +1149,9 @@
     }
    },
    {
-    "id": "idn-kampung-loteng-seng",
-    "label": "Kampung house with a light upper storey",
-    "weight": 0.14,
-    "eras": "1970-now",
-    "note": "The rendered ground floor is given as the base; two wall materials on one building are otherwise not expressible.",
-    "wall": {
-     "material": "fibre_cement_sheet",
-     "palette": [
-      {
-       "colour": "#c9c6bd",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a8a59c",
-       "weight": 0.25
-      },
-      {
-       "colour": "#cfe0c0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#c9dbe6",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "base": {
-     "material": "render_smooth",
-     "height_m": 2.6,
-     "lightness": 0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 2.2,
-     "storey_m": 2.6,
-     "width": 0.45,
-     "height": 0.38,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a2a20",
-       "weight": 0.1
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.85,
-      "fibre_cement": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#7a5a44",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b5b8b8",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8c2f2a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#c9cbc8",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 4.0,
-     "depth_m": 8.0,
-     "roof_form": "shed",
-     "pitch_deg": 10
-    }
-   },
-   {
     "id": "idn-rumah-petak",
     "label": "Row of rented rooms (kontrakan)",
-    "weight": 0.12,
+    "weight": 0.14,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -1336,8 +1229,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.5,
-      "fibre_cement": 0.3,
+      "corrugated_metal": 0.4,
+      "fibre_cement": 0.4,
       "clay_pantile": 0.2
      },
      "fallback_palette": [
@@ -1366,6 +1259,115 @@
      "depth_m": 6.0,
      "roof_form": "gable",
      "pitch_deg": 18
+    }
+   },
+   {
+    "id": "idn-kampung-loteng-seng",
+    "label": "Kampung house with a light upper storey",
+    "weight": 0.13,
+    "eras": "1970-now",
+    "note": "The rendered ground floor is given as the base; two wall materials on one building are otherwise not expressible.",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#c9c6bd",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#cfe0c0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 2.6,
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.2,
+     "storey_m": 2.6,
+     "width": 0.45,
+     "height": 0.38,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2a20",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a5a44",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b5b8b8",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c2f2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9cbc8",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 4.0,
+     "depth_m": 8.0,
+     "roof_form": "shed",
+     "pitch_deg": 10
     }
    }
   ],
@@ -1815,7 +1817,7 @@
    {
     "id": "idn-ruko",
     "label": "Shophouse unit (ruko), two or three storeys",
-    "weight": 0.45,
+    "weight": 0.35,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -1921,7 +1923,7 @@
      "eaves_m": 0.0
     },
     "typical": {
-     "storeys": 3,
+     "storeys": 2,
      "width_m": 5.0,
      "depth_m": 15.0,
      "roof_form": "flat"
@@ -1930,7 +1932,7 @@
    {
     "id": "idn-toko-satu-lantai",
     "label": "Single-storey shop or warung",
-    "weight": 0.2,
+    "weight": 0.3,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -3433,8 +3435,8 @@
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.72,
-    "2": 0.26,
+    "1": 0.8,
+    "2": 0.18,
     "3": 0.02
    },
    "storey_m": 3.0,
@@ -3451,9 +3453,9 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.5,
-    "2": 0.43,
-    "3": 0.07
+    "1": 0.6,
+    "2": 0.35,
+    "3": 0.05
    },
    "storey_m": 2.9,
    "roof_forms": {
@@ -3488,10 +3490,10 @@
   },
   "shop_office_lowrise": {
    "storeys": {
-    "1": 0.32,
+    "1": 0.5,
     "2": 0.33,
-    "3": 0.3,
-    "4": 0.05
+    "3": 0.15,
+    "4": 0.02
    },
    "storey_m": 3.6,
    "roof_forms": {

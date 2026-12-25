@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "cri-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "cri-country",
  "name": "Costa Rica",
  "description": "Costa Rica as a whole: single-storey houses of concrete block or of prefabricated concrete posts and panels, rendered and painted, behind iron grilles and a carport, under low roofs of corrugated metal sheet that are often painted red; older painted timber houses; rows of joined houses in the estates of the Central Valley; few tall buildings outside San Jose.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/CRI.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (the Central Valley with San Jose, Alajuela, Heredia and Cartago most, then the provincial towns and the coasts). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (docs/reference/building-styles/CRI.md). Resting on statistics, all of them unweighted counts from survey files: metal sheet on 97.7% of roofs (cri-3, cri-6); walls of block or brick 60%, precast concrete 14%, timber 11%, masonry base with timber or sheet above 8%, fibre-cement sheet 5% (cri-2, cri-5); independent houses 63%, houses in rows 32%, flats under 2% of dwellings (cri-1, cri-9). Resting on literature: the precast post-and-plank house (cri-11), one and two storeys of block in San Jose (cri-12), the towers (cri-17 to cri-19), timber houses of Limon (cri-14). Still judgement: render against bare block, roof forms and colours, every colour, window and size, every apartment and tower weight, and all shop, office, shed and farm looks. No photograph was viewed, nothing is measured from a built site and no person has checked it. Weighted by where people live (the Central region holds 61% of dwellings, cri-8)."
  },
  "no_lidar": {
   "detached_house": {
@@ -134,7 +134,7 @@
    {
     "id": "cri-casa-bloque-zinc",
     "label": "Rendered block house under a sheet-metal roof",
-    "weight": 0.33,
+    "weight": 0.3,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -274,7 +274,7 @@
    {
     "id": "cri-casa-prefabricada",
     "label": "Prefabricated post-and-panel concrete house",
-    "weight": 0.17,
+    "weight": 0.16,
     "eras": "1975-now",
     "note": "The panel joints of the real system run horizontally at about 0.5 m; concrete_panel stands for them.",
     "wall": {
@@ -396,7 +396,7 @@
    {
     "id": "cri-casa-dos-plantas",
     "label": "Two-storey rendered house",
-    "weight": 0.15,
+    "weight": 0.12,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -489,9 +489,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.7,
-      "standing_seam": 0.2,
-      "clay_barrel_tile": 0.1
+      "corrugated_metal": 0.8,
+      "standing_seam": 0.2
      },
      "fallback_palette": [
       {
@@ -541,7 +540,7 @@
    {
     "id": "cri-casa-urbanizacion",
     "label": "Single-storey suburban house with a garage wing",
-    "weight": 0.14,
+    "weight": 0.13,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -610,26 +609,26 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "standing_seam": 0.2,
-      "clay_barrel_tile": 0.2
+      "corrugated_metal": 0.7,
+      "standing_seam": 0.27,
+      "clay_barrel_tile": 0.03
      },
      "fallback_palette": [
       {
        "colour": "#a33a2e",
-       "weight": 0.4
+       "weight": 0.45
       },
       {
        "colour": "#7a3b32",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b4603c",
-       "weight": 0.2
+       "weight": 0.25
       },
       {
        "colour": "#9a9da0",
-       "weight": 0.2
+       "weight": 0.25
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.6
@@ -655,7 +654,7 @@
    {
     "id": "cri-casa-madera",
     "label": "Painted timber house",
-    "weight": 0.1,
+    "weight": 0.11,
     "eras": "1900-1970",
     "wall": {
      "material": "weatherboard_painted",
@@ -777,7 +776,7 @@
    {
     "id": "cri-casa-contemporanea",
     "label": "Contemporary house, white, grey or dark",
-    "weight": 0.07,
+    "weight": 0.06,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -835,9 +834,9 @@
     },
     "roof": {
      "materials": {
-      "standing_seam": 0.5,
-      "membrane": 0.3,
-      "corrugated_metal": 0.2
+      "standing_seam": 0.6,
+      "corrugated_metal": 0.35,
+      "membrane": 0.05
      },
      "fallback_palette": [
       {
@@ -869,108 +868,127 @@
     }
    },
    {
-    "id": "cri-casa-adobe-teja",
-    "label": "Old earth-walled house under clay tile",
-    "weight": 0.04,
-    "eras": "to 1930",
+    "id": "cri-casa-zocalo",
+    "label": "House with a masonry base and timber or fibre-cement sheet above",
+    "weight": 0.12,
+    "eras": "1950-2000",
+    "note": "New in 0.2.0: the survey counts this wall on 13% of dwellings (zocalo 7.7%, fibre-cement sheet 5.3%). It replaces cri-casa-adobe-teja, whose earth walls and tile roof are no longer found by the surveys.",
     "wall": {
-     "material": "adobe",
+     "material": "fibre_cement_sheet",
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.7
+       "weight": 0.22
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.14
       },
       {
        "colour": "#edd9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f0c9a0",
        "weight": 0.1
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.12
       }
      ]
     },
     "trim": {
-     "colour": "#274a6b"
+     "lightness": 0.15
     },
     "base": {
-     "material": "render_rough",
-     "height_m": 0.8,
-     "lightness": -0.35
+     "material": "render_smooth",
+     "height_m": 1.0,
+     "lightness": -0.1
     },
     "windows": {
-     "shape": "portrait",
-     "bay_m": 3.2,
-     "storey_m": 3.0,
-     "width": 0.28,
-     "height": 0.45,
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.4,
+     "height": 0.4,
      "sill_m": 1.0,
      "frame_m": 0.05,
      "panes": [
       2,
-      2
+      1
      ],
      "frame": {
-      "colour": "#274a6b"
-     },
-     "shutters": 0.5
+      "colour": "#f2f0ea"
+     }
     },
     "door": {
      "palette": [
       {
-       "colour": "#274a6b",
+       "colour": "#3a3d40",
        "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
       },
       {
        "colour": "#6b4a32",
-       "weight": 0.35
+       "weight": 0.2
       },
       {
        "colour": "#2f5a3a",
-       "weight": 0.3
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
       }
-     ],
-     "width_m": 1.2,
-     "height_m": 2.3,
-     "kind": "double"
+     ]
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.7,
-      "corrugated_metal": 0.3
+      "corrugated_metal": 1.0
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#9a9da0",
+       "weight": 0.4
       },
       {
-       "colour": "#8a5a44",
+       "colour": "#a33a2e",
        "weight": 0.3
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b8bcbd",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
       }
      ],
-     "eaves_m": 0.8
+     "eaves_m": 0.4
     },
     "porch": {
-     "kind": "veranda",
-     "depth_m": 1.8,
-     "width_share": 0.9
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.5
     },
     "typical": {
      "storeys": 1,
-     "width_m": 12.0,
-     "depth_m": 7.0,
+     "width_m": 7.0,
+     "depth_m": 8.0,
      "roof_form": "gable",
-     "pitch_deg": 25,
-     "plan": "L",
-     "wing_m": [
-      5.0,
-      4.0
-     ]
+     "pitch_deg": 15
     }
    }
   ],
@@ -978,7 +996,7 @@
    {
     "id": "cri-casa-adosada-urbanizacion",
     "label": "Single-storey estate house joined to its neighbours (one house of a row)",
-    "weight": 0.34,
+    "weight": 0.37,
     "eras": "1965-now",
     "wall": {
      "material": "render_smooth",
@@ -1209,8 +1227,7 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.95,
-      "concrete_slab": 0.05
+      "corrugated_metal": 1.0
      },
      "fallback_palette": [
       {
@@ -1255,7 +1272,7 @@
    {
     "id": "cri-casa-interes-social-adosada",
     "label": "Small subsidised house in a row (one house of a row)",
-    "weight": 0.18,
+    "weight": 0.2,
     "eras": "1986-now",
     "wall": {
      "material": "concrete_panel",
@@ -1361,7 +1378,7 @@
    {
     "id": "cri-casa-condominio",
     "label": "Townhouse in a gated condominium (one house of a row)",
-    "weight": 0.13,
+    "weight": 0.08,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1422,9 +1439,9 @@
     },
     "roof": {
      "materials": {
-      "standing_seam": 0.45,
-      "corrugated_metal": 0.35,
-      "membrane": 0.2
+      "standing_seam": 0.5,
+      "corrugated_metal": 0.45,
+      "membrane": 0.05
      },
      "fallback_palette": [
       {
@@ -1453,7 +1470,7 @@
    {
     "id": "cri-casa-barrio-antiguo",
     "label": "Old street-front house of timber or earth (one house of a row)",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "1890-1950",
     "wall": {
      "material": "weatherboard_painted",
@@ -1569,7 +1586,7 @@
    {
     "id": "cri-rancho-lata",
     "label": "Informal house of metal sheet (one house of a row)",
-    "weight": 0.05,
+    "weight": 0.03,
     "eras": "1980-now",
     "wall": {
      "material": "metal_ribbed",
@@ -1716,21 +1733,21 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.5,
-      "concrete_slab": 0.35,
-      "membrane": 0.15
+      "corrugated_metal": 0.75,
+      "concrete_slab": 0.15,
+      "membrane": 0.1
      },
      "fallback_palette": [
       {
        "colour": "#9a9da0",
-       "weight": 0.5
-      },
-      {
-       "colour": "#a39f97",
-       "weight": 0.3
+       "weight": 0.55
       },
       {
        "colour": "#a33a2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a39f97",
        "weight": 0.2
       }
      ],
@@ -2094,8 +2111,7 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.9,
-      "concrete_slab": 0.1
+      "corrugated_metal": 1.0
      },
      "fallback_palette": [
       {
@@ -2224,13 +2240,13 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.7,
-      "concrete_slab": 0.3
+      "corrugated_metal": 0.85,
+      "concrete_slab": 0.15
      },
      "fallback_palette": [
       {
        "colour": "#9a9da0",
-       "weight": 0.5
+       "weight": 0.55
       },
       {
        "colour": "#a33a2e",
@@ -2238,7 +2254,7 @@
       },
       {
        "colour": "#a39f97",
-       "weight": 0.2
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.2
@@ -2591,7 +2607,7 @@
      "width_share": 0.3
     },
     "typical": {
-     "storeys": 18,
+     "storeys": 22,
      "width_m": 24.0,
      "depth_m": 20.0,
      "roof_form": "flat"
@@ -2739,7 +2755,7 @@
    {
     "id": "cri-casa-finca-bloque",
     "label": "Rural block or panel house under a sheet roof",
-    "weight": 0.28,
+    "weight": 0.31,
     "eras": "1965-now",
     "wall": {
      "material": "render_smooth",
@@ -3147,7 +3163,7 @@
    {
     "id": "cri-casona-guanacasteca",
     "label": "Ranch house of the dry north-west with wide corridors",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "to 1950",
     "wall": {
      "material": "adobe",
@@ -3199,21 +3215,21 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.6,
-      "corrugated_metal": 0.4
+      "corrugated_metal": 0.7,
+      "clay_barrel_tile": 0.3
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#9a9da0",
+       "weight": 0.4
       },
       {
        "colour": "#8a5a44",
        "weight": 0.3
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.3
       }
      ],
      "eaves_m": 0.9

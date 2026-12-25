@@ -6,4 +6,9 @@ Looks whose id starts with `intl-` are the same building in many countries (a cu
 
 ## Country-wide packs
 
-Notes named `<iso3>-country.md` belong to country-wide packs for countries the survey does not cover yet. Those packs were written from general knowledge, with no sources consulted and no survey rows behind them: every weight, size and colour is judgement, confidence is low, and each note lists the regions that would need their own pack. They are first drafts for the owner's look, to be replaced by survey-based regional packs country by country.
+Notes named `<iso3>-country.md` belong to country-wide packs: one pack for a whole country.
+
+- **Version 0.2.0, surveyed (90 countries):** the pack was revised from the country's survey page (`../<ISO3>.md`, one region for the whole country). The note says what the survey changed, what is still judgement and why the confidence is low or medium. No photograph was viewed for any of them, so colours and windows are judgement throughout.
+- **Version 0.1.0, not yet surveyed (38 countries):** written from general knowledge, with no sources consulted and no survey rows behind them: every weight, size and colour is judgement and confidence is low.
+
+Every note lists the regions that would need their own pack. All are drafts for the owner's look.

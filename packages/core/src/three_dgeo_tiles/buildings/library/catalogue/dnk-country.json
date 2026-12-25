@@ -6,171 +6,177 @@
  "looks": {
   "dnk-bindingsvaerk-laenge": {
    "description": "Old farm of black or tarred timber framing with whitewashed or ochre panels, three low wings round a yard under thatch; Funen, the islands and east Jutland.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Timber framing ruled farm building until the late 1800s, tarred black on Funen and in Jutland and limewashed on Zealand (dnk-12, dnk-21); about 55,000 thatched buildings remain in the whole country (dnk-4), so the weight of 0.10 is probably still high. Judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-4;dnk-12;dnk-21)"
   },
   "dnk-bungalow-1930": {
-   "description": "Square one-storey house of the 1930s and 1940s on a high basement under a hipped roof, brick or rendered.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "description": "Small square one-storey house of the 1920s to 1940s on a high basement under a low pyramid roof of fibre cement or roofing felt, brick or rendered, with corner windows.",
+   "evidence": "Square plan, low pyramid roof, fibre cement or felt and corner windows are from dnk-5 and dnk-15 (the draft had mostly tile); 11% of houses date from 1931-1950 (dnk-1) and the bungalow's part of that is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-5;dnk-15)"
   },
   "dnk-butikstorv-mursten": {
    "description": "Single-storey brick row of shops with a projecting canopy, the suburban centre of the 1960s and 1970s.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (no source bears on this look)"
   },
   "dnk-byejendom-erhverv": {
    "description": "Five-storey rendered city building with shops below and offices above.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (no source bears on this look)"
   },
   "dnk-byhus-pudset": {
    "description": "One house of a street row in an old market town: low, colour-washed in ochre, white or red, on the pavement line under a steep red pantiled roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight cut from 0.13: 12% of row houses in the register are older than 1931 (dnk-1). Street fronts in solid masonry with timber framing behind, whitewash, yellow and red tones under red tile are from dnk-17 and dnk-18. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-17;dnk-18)"
   },
   "dnk-dobbelthus-mursten": {
    "description": "A pair of brick houses under one steep tiled roof, 1920s to 1950s. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight cut from 0.12: 13% of row, chain and paired houses date from 1931-1960 (dnk-1), shared with the red brick row. The form is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1)"
+  },
+  "dnk-etagehus-1980-mursten": {
+   "description": "Three-storey brick-faced block of urban renewal and public housing in the 1980s and 1990s, with a pitched tiled or fibre cement roof and balconies.",
+   "evidence": "New in 0.2.0: 10% of apartment buildings (and of their floor area) date from 1979-1998 (dnk-1) and the draft had no look for them. The look itself is judgement. Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1)"
   },
   "dnk-etagehus-gul-mursten": {
    "description": "Three- or four-storey yellow brick block set in lawns, low red tiled gable roof and recessed or projecting balconies.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Brick came back as the main material in the 1940s and 1950s, in open park layouts (dnk-19); 25% of apartment buildings date from 1931-1960 (dnk-1). The yellow colour is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-19)"
   },
   "dnk-etagehus-nyere-mursten": {
    "description": "Five- to seven-storey brick-faced block of the harbour and infill districts since 2000, tall windows and hung balconies.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight cut from 0.14: 6% of apartment buildings and 8% of the floor area date from after 1998 in the 2012 register (dnk-1); more has been built since. The look is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1)"
   },
   "dnk-etagehus-pudset-1880": {
    "description": "Five-storey stuccoed tenement of the bridge quarters, grey or pale render, slated mansard-like roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight raised from 0.12 with the other pre-1930 block (dnk-1); the tenements of 1850-1900 with their back buildings are described in dnk-19. Render colours and slate are judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-19)"
   },
   "dnk-etagehus-rod-mursten": {
-   "description": "Five-storey red brick street block with white windows and a red tiled roof: the inner districts of Copenhagen, Aarhus and Odense.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "description": "Five-storey red brick street block with white windows and a red tiled roof, from the tenements of 1890 to the large perimeter blocks of the 1920s and 1930s: the inner districts of Copenhagen, Aarhus and Odense.",
+   "evidence": "Weight raised from 0.26: 47% of apartment buildings in the register date from 1851-1930 and 19% from 1931-1950, though only 31% and 18% of the floor area (dnk-1). Perimeter blocks round large courts and balconies from the 1930s are from dnk-19. Brick colour and roof are judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-19)"
   },
   "dnk-koebstad-butikshus": {
    "description": "Two- or three-storey rendered or brick house on a market-town high street, shop below and flat above, red tiled roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (no source bears on this look)"
   },
   "dnk-kontor-mursten-midrise": {
    "description": "Four- to six-storey office faced in red or yellow brick with regular windows.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (no source bears on this look)"
   },
   "dnk-kontorhus-mursten": {
    "description": "Plain two-storey brick office or surgery building with bands of windows.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (no source bears on this look)"
   },
   "dnk-lade-traebeklaedt": {
    "description": "Barn clad in tarred black or red boards on a low masonry plinth.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (no source bears on this look)"
   },
   "dnk-laenge-rod-mursten": {
    "description": "Long brick wing of a courtyard farm with small stable windows and a grey fibre cement roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Farms of several wings round a yard are the Danish norm, four wings on Zealand, Funen and in east Jutland (dnk-21); corrugated fibre cement is on many farm buildings (dnk-10). The share is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-10;dnk-21)"
   },
   "dnk-murermestervilla": {
-   "description": "Compact red brick villa of the 1910s to 1930s on a raised basement, with a steep red tiled half-hipped or pyramid roof. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "description": "Compact, nearly square red brick villa of 1915 to 1930 on a full basement, one and a half or two storeys, with a steep red tiled half-hipped roof, a brick cornice and no eaves overhang; it also stands for the older brick houses of towns and villages. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "Weight raised from 0.13: 25% of single-family houses in the register date from 1851-1930 and 11% from 1931-1950 (dnk-1; farmhouses are counted there too). Form, red brick, red tile, half hip, cornice and about 45 degrees are from dnk-5, dnk-8 and dnk-14. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-5;dnk-8;dnk-14)"
   },
   "dnk-parcelhus-gul-mursten": {
-   "description": "Single-storey long yellow brick house under a low gable roof of fibre cement sheet or tile, with wide windows: the Danish suburb of the 1960s and 1970s.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The type and its dominance are well known.",
+   "description": "Single-storey long yellow brick house under a low gable roof of corrugated fibre cement, black or grey, with wide windows: the type house of the Danish suburb of the 1960s and 1970s.",
+   "evidence": "Weight: with the L-plan look it stands for the 46% of single-family houses built 1961-1998 in the building register (dnk-1). Form, yellow brick, low roof with overhang and black fibre cement are from the house-type literature (dnk-5, dnk-6, dnk-11); the fibre-cement share follows the register count of over 500,000 single-family houses with such roofs (dnk-2). The yellow-against-red split is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-2;dnk-5;dnk-6;dnk-7;dnk-10;dnk-11)"
   },
   "dnk-raekkehus-gul-mursten": {
-   "description": "One house of a row: yellow brick, one or two storeys, low gable roof; estates of the 1950s to 1970s.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "description": "One house of a row: yellow brick, one or two storeys, low gable roof; estates of the 1950s to 1990s.",
+   "evidence": "Weight: 31% of row houses in the register date from 1951-1978 and 35% from 1979-1998 (dnk-1); the brick looks share those years with the low-dense look by judgement. Fibre cement roofs follow dnk-2. No source gives the brick colour of rows. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-2)"
   },
   "dnk-raekkehus-nyere": {
-   "description": "One house of a row: two storeys, grey, dark or pale brick, flat or mono-pitch roof; since 2005.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "description": "One house of a row: two storeys, grey, dark or pale brick, flat or mono-pitch roof; since 2000.",
+   "evidence": "Weight doubled from 0.08: 16% of row houses were built after 1998 (dnk-1). The look is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1)"
   },
   "dnk-raekkehus-rod-mursten": {
    "description": "One house of a row: red brick, two storeys under a red tiled gable roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Row houses were revived in the 1920s and 1930s (dnk-19); weight by the register's periods (dnk-1) and judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-19)"
   },
   "dnk-sort-traehus": {
    "description": "Dark variant: house clad in black or tarred boards under a dark felt or metal roof; new houses, timber catalogue houses and the summer-house belt.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The national share is a guess; it is far higher in summer-house areas.",
+   "evidence": "Weight halved from 0.08: about one new single-family house in five was timber in the early 2000s (dnk-5), and houses since 1999 are only 7% of the stock (dnk-1). The black colour and the share are judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-5)"
   },
-  "dnk-straataekt-laengehus": {
-   "description": "Low whitewashed country house, long and narrow, under a steep thatched roof; village streets, the islands and the coasts.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+  "dnk-statslaanshus-1950": {
+   "description": "Small plain brick house of 1938 to 1960, red or yellow, at most about 110 m2, with a steep red tiled gable roof of about 45 degrees, white-painted rafter ends and bargeboards and a full basement. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "New in 0.2.0: the draft had no house of 1938-1960, yet 9% of single-family houses date from 1951-1960 alone (dnk-1) and the state-loan house (to 110 m2) and the 1950s master-builder's villa are standard types (dnk-5, dnk-7, dnk-9: one and a half storeys, about 45 degrees, red or yellow brick, red tile, white woodwork, overhang). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-5;dnk-7;dnk-9)"
   },
   "dnk-stuehus-hvidt": {
    "description": "Long single-storey whitewashed or red brick farmhouse with a steep half-hipped roof. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Brick replaced timber framing for farmhouses from the mid-1800s and tile replaced thatch about 1900 (dnk-12); walls were usually limewashed, bare brick in south and west Jutland (dnk-21). The share is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-12;dnk-21)"
   },
   "dnk-svinestald": {
    "description": "Very long low livestock house of pale panels or block under a shallow grey fibre cement roof; pig farming.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (no source bears on this look)"
   },
   "dnk-taet-lav-trae": {
-   "description": "One house of a row: the low-dense (taet-lav) estates of the 1970s and 1980s, dark stained boarding or fibre cement over a light structure, mono-pitch roofs. Dark variant.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "description": "One house of a row: the low-dense (taet-lav) estates of the 1970s to 1990s, one or two storeys, dark stained boarding or fibre cement over a light structure, mono-pitch roofs. Dark variant.",
+   "evidence": "Weight raised from 0.15: 35% of all row houses were built 1979-1998 and 10% in 1973-1978 (dnk-1), the years when low-dense building of one or two storeys dominated (dnk-16, dnk-19). Dark boarding and mono-pitch roofs are judgement; many such estates are brick. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-16;dnk-19)"
   },
   "dnk-typehus-nyere": {
    "description": "House of the 1990s onwards from a builder's catalogue: one storey, brick in buff, red or grey, black glazed or concrete tiles on a hipped roof, often with an angled wing.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight cut from 0.16: houses built since 1999 are 7% of the register's single-family houses (dnk-1). The large hipped tiled roof is named for the 1990s (dnk-7); brick colours and black tile are judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-7)"
   },
   "dnk-vaerksted-gul-mursten": {
    "description": "Small brick workshop or works building under a low grey fibre cement roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (no source bears on this look)"
   },
   "dnk-vinkelhus-rod-mursten": {
-   "description": "Single-storey red or brown brick house with a wing at right angles, low tiled gable roofs.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "description": "Single-storey red or brown brick house with a wing at right angles, low fibre cement or tiled gable roofs; the 1990s houses of this kind have red brick, white windows and a large hipped tiled roof.",
+   "evidence": "The L-plan (vinkelhus) and red or 'mocha' brick are named in the type-house literature (dnk-6, dnk-7, dnk-11); the weight is its share of the 1961-1998 houses (dnk-1) by judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DNK.md (sources dnk-1;dnk-6;dnk-7;dnk-11)"
   }
  }
 }

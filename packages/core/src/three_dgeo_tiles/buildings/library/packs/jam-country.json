@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "jam-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "jam-country",
  "name": "Jamaica",
  "description": "Jamaica as a whole: single-storey houses of reinforced concrete block, rendered and painted in creams and pastels, with louvre windows behind burglar bars and a grilled veranda, under hip or gable roofs of metal sheet (zinc) or under a flat concrete slab; older board houses with verandas; rows of small concrete scheme houses; town shops with a covered piazza over the pavement; few tall buildings outside New Kingston.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/JAM.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (Kingston, St Andrew, Portmore and Spanish Town most, then Montego Bay, May Pen, Mandeville and the country parishes). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (docs/reference/building-styles/JAM.md). Resting on statistics: block against board houses (2011 census, housing units by wall material, jam-2); the share of houses under a concrete slab (2011 household sample, not weighted, jam-5); block against board country dwellings (the same census table, ten country parishes, jam-2). Resting on literature: the gable roof, its pitch and one storey as the norm for the block house (jam-11); the height of new apartment buildings and towers (jam-13, jam-14, jam-17). Still judgement: every weight among attached houses, flats, shops, offices and sheds, hip against gable, and every colour, window and size. No photograph was viewed, nothing is measured from a built site and no person has checked it. The census is of 2011: the 2025 hurricane destroyed many board houses in the west. Weighted by where people live (Kingston, St Andrew, Portmore and Spanish Town most)."
  },
  "no_lidar": {
   "detached_house": {
@@ -19,13 +19,13 @@
    },
    "storey_m": 2.7,
    "roof_forms": {
-    "hip": 0.38,
-    "gable": 0.32,
-    "flat": 0.25,
-    "shed": 0.05
+    "gable": 0.42,
+    "hip": 0.3,
+    "flat": 0.24,
+    "shed": 0.04
    },
    "pitch_deg": [
-    12,
+    15,
     30
    ]
   },
@@ -137,7 +137,7 @@
    {
     "id": "jam-block-house-zinc",
     "label": "Rendered block house under a zinc roof",
-    "weight": 0.3,
+    "weight": 0.28,
     "eras": "1955-now",
     "wall": {
      "material": "render_smooth",
@@ -278,14 +278,14 @@
      "storeys": 1,
      "width_m": 9.0,
      "depth_m": 11.0,
-     "roof_form": "hip",
-     "pitch_deg": 20
+     "roof_form": "gable",
+     "pitch_deg": 22
     }
    },
    {
     "id": "jam-slab-roof-house",
     "label": "Rendered block house with a flat concrete roof",
-    "weight": 0.17,
+    "weight": 0.14,
     "eras": "1965-now",
     "wall": {
      "material": "render_smooth",
@@ -414,7 +414,7 @@
    {
     "id": "jam-two-storey-block-house",
     "label": "Two-storey rendered block house",
-    "weight": 0.15,
+    "weight": 0.13,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -572,7 +572,7 @@
    {
     "id": "jam-scheme-house",
     "label": "Small concrete scheme house",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1970-now",
     "wall": {
      "material": "concrete_panel",
@@ -685,7 +685,7 @@
    {
     "id": "jam-board-house",
     "label": "Timber board house with a veranda",
-    "weight": 0.1,
+    "weight": 0.2,
     "eras": "1880-1965",
     "wall": {
      "material": "weatherboard_painted",
@@ -762,8 +762,7 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.92,
-      "timber_shingle": 0.08
+      "corrugated_metal": 1.0
      },
      "fallback_palette": [
       {
@@ -813,7 +812,7 @@
    {
     "id": "jam-uptown-house",
     "label": "Large suburban house",
-    "weight": 0.1,
+    "weight": 0.09,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -1748,7 +1747,7 @@
     "id": "jam-government-housing-block",
     "label": "Plain concrete housing-estate block",
     "weight": 0.2,
-    "eras": "1962-1995",
+    "eras": "1962-2008",
     "wall": {
      "material": "render_smooth",
      "palette": [
@@ -2558,7 +2557,7 @@
    {
     "id": "jam-residential-tower",
     "label": "Painted concrete residential or hotel tower with balconies",
-    "weight": 0.3,
+    "weight": 0.35,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -2646,7 +2645,7 @@
      "width_share": 0.4
     },
     "typical": {
-     "storeys": 14,
+     "storeys": 18,
      "width_m": 24.0,
      "depth_m": 20.0,
      "roof_form": "flat"
@@ -2654,7 +2653,7 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.25
+    "weight": 0.2
    },
    {
     "use": "intl-glass-condo-tower",
@@ -2792,7 +2791,7 @@
    {
     "id": "jam-farm-block-house",
     "label": "Country block house with a veranda",
-    "weight": 0.3,
+    "weight": 0.38,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -2939,7 +2938,7 @@
    {
     "id": "jam-farm-board-house",
     "label": "Small board house on piers",
-    "weight": 0.25,
+    "weight": 0.17,
     "eras": "to 1970",
     "wall": {
      "material": "weatherboard_painted",

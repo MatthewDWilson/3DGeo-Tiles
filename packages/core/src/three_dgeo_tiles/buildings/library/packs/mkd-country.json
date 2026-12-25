@@ -1,27 +1,26 @@
 {
  "format": 1,
  "id": "mkd-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "mkd-country",
  "name": "North Macedonia",
- "description": "North Macedonia: self-built family houses of two or three storeys in hollow clay block under a low tiled hip roof, many unrendered; large multi-family houses in the north-west; old town houses with jettied upper floors; Skopje's concrete blocks built after the 1963 earthquake and a great deal of recent developer building.",
+ "description": "North Macedonia: self-built family houses in masonry tied with concrete under low tiled hip roofs, many unrendered; old single-storey village houses of earth and timber, and stone houses in the western mountains; large family houses in the north-west; concrete apartment estates built in Skopje and the larger towns after the 1963 earthquake, and recent developer blocks.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/MKD.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Skopje, the north-west (Polog), Pelagonia and the east are mixed at their national weight."
+  "note": "Revised from the country-level survey (MKD.md, 34 sources, 9 of them statistics or press reports of official figures). The survey found no statistics by type of building, floors, period or material, so the house and apartment weights do not rest on statistics and confidence stays low. What the survey supports: houses are by far the commonest building (1.57 dwellings a building; 71.2% of people in detached houses); masonry tied with concrete after 1963 and plain masonry before; an old earth-and-timber village house; concrete apartment estates with plastered and painted fronts; a third of buildings with an insulated facade. Every weight, colour, size and window figure is still judgement. No photograph could be viewed; nothing is measured from a built site and no person has checked it. Skopje, the north-west (Polog), the mountain west and the east are mixed at their national weight."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.3,
-    "2": 0.5,
-    "3": 0.2
+    "1": 0.36,
+    "2": 0.46,
+    "3": 0.18
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "hip": 0.55,
+    "hip": 0.6,
     "gable": 0.37,
-    "flat": 0.05,
     "shed": 0.03
    },
    "pitch_deg": [
@@ -274,7 +273,7 @@
    {
     "id": "mkd-unrendered-block-house",
     "label": "Unrendered hollow-block house",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1970-now",
     "note": "The grey concrete frame across the block cannot be drawn.",
     "wall": {
@@ -381,9 +380,106 @@
     }
    },
    {
+    "id": "mkd-old-village-house",
+    "label": "Old single-storey village house of earth and timber",
+    "weight": 0.12,
+    "eras": "pre-1960",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9b79a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.6,
+      "clay_pantile": 0.3,
+      "corrugated_metal": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5593c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 7.0,
+     "roof_form": "hip",
+     "pitch_deg": 22.0
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.35
+    }
+   },
+   {
     "id": "mkd-recent-house",
     "label": "Recent insulated house with a wing",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -493,7 +589,7 @@
    {
     "id": "mkd-large-family-house",
     "label": "Large three-storey house of several households",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -808,109 +904,13 @@
      "roof_form": "hip",
      "pitch_deg": 22.0
     }
-   },
-   {
-    "id": "mkd-dark-modern-house",
-    "label": "Recent house, anthracite render and panels",
-    "weight": 0.06,
-    "eras": "2010-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4a4a48",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f3033",
-       "weight": 0.15
-      },
-      {
-       "colour": "#5a4030",
-       "weight": 0.1
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.8,
-     "width": 0.45,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.5,
-      "standing_seam": 0.3,
-      "concrete_tile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#2f3033",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 9.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.2,
-     "width_share": 0.25
-    }
    }
   ],
   "attached_house": [
    {
     "id": "mkd-semi-detached-house",
     "label": "Pair of family houses under one roof",
-    "weight": 0.24,
+    "weight": 0.28,
     "eras": "1960-now",
     "wall": {
      "material": "render_rough",
@@ -1023,110 +1023,9 @@
     }
    },
    {
-    "id": "mkd-recent-row-house",
-    "label": "Recent row house",
-    "weight": 0.2,
-    "eras": "2000-now",
-    "note": "One house of a row.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f4f3ef",
-       "weight": 0.6
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.1
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.8,
-     "width": 0.45,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.5,
-      "clay_pantile": 0.5
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a5492f",
-       "weight": 0.35
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 6.5,
-     "depth_m": 10.0,
-     "roof_form": "gable",
-     "pitch_deg": 25.0
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.0,
-     "width_share": 0.3
-    }
-   },
-   {
     "id": "mkd-old-quarter-row-house",
     "label": "Old-quarter house in a closed street front",
-    "weight": 0.18,
+    "weight": 0.2,
     "eras": "pre-1920",
     "note": "One house of a row. The jettied upper floor cannot be drawn.",
     "wall": {
@@ -1222,7 +1121,7 @@
    {
     "id": "mkd-seventies-row-house",
     "label": "Row house of the 1970s and 1980s",
-    "weight": 0.16,
+    "weight": 0.2,
     "eras": "1965-1990",
     "note": "One house of a row.",
     "wall": {
@@ -1326,9 +1225,110 @@
     }
    },
    {
+    "id": "mkd-recent-row-house",
+    "label": "Recent row house",
+    "weight": 0.17,
+    "eras": "2000-now",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f3ef",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.45,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   },
+   {
     "id": "mkd-bitola-town-house",
     "label": "Town house with a moulded front, about 1900",
-    "weight": 0.14,
+    "weight": 0.15,
     "eras": "1880-1930",
     "note": "One house of a row.",
     "wall": {
@@ -1444,105 +1444,13 @@
      "roof_form": "hip",
      "pitch_deg": 28.0
     }
-   },
-   {
-    "id": "mkd-dark-row-house",
-    "label": "Recent row house, grey and anthracite",
-    "weight": 0.08,
-    "eras": "2010-now",
-    "note": "One house of a row.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.4
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.35
-      },
-      {
-       "colour": "#4a4a48",
-       "weight": 0.25
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.8,
-     "width": 0.45,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.6,
-      "standing_seam": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#2f3033",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 6.5,
-     "depth_m": 10.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.0,
-     "width_share": 0.3
-    }
    }
   ],
   "apartment_block": [
    {
     "id": "mkd-developer-block",
     "label": "Recent developer block",
-    "weight": 0.3,
+    "weight": 0.24,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1652,8 +1560,8 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.2,
-    "note": "The concrete slabs built in Skopje after the 1963 earthquake (Karpoš, Aerodrom, Čair) and in the industrial towns; bare or painted concrete.",
+    "weight": 0.22,
+    "note": "The slabs of the estates built in Skopje after the 1963 earthquake (Karpoš, Aerodrom) and in the industrial towns. At Aerodrom the concrete walls are plastered over insulation and the block infill is painted (MKD.md: mkd-13), so the palette is of painted and plastered fronts.",
     "wall_palette": [
      {
       "colour": "#c9c4b8",
@@ -1680,7 +1588,7 @@
    {
     "id": "mkd-rendered-block-sixties",
     "label": "Rendered block of the 1950s and 1960s",
-    "weight": 0.18,
+    "weight": 0.2,
     "eras": "1948-1975",
     "wall": {
      "material": "render_rough",
@@ -1900,9 +1808,35 @@
     }
    },
    {
+    "use": "intl-precast-apartment-block",
+    "weight": 0.12,
+    "wall_palette": [
+     {
+      "colour": "#c9c4b8",
+      "weight": 0.35
+     },
+     {
+      "colour": "#b8b2a6",
+      "weight": 0.25
+     },
+     {
+      "colour": "#d6d6d2",
+      "weight": 0.2
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.1
+     },
+     {
+      "colour": "#ead9a0",
+      "weight": 0.1
+     }
+    ]
+   },
+   {
     "id": "mkd-concrete-block-seventies",
     "label": "Exposed-concrete block of Skopje's rebuilding",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1965-1990",
     "note": "In-situ concrete has no material of its own; concrete_panel stands in.",
     "wall": {
@@ -1997,32 +1931,6 @@
      "depth_m": 14.0,
      "roof_form": "flat"
     }
-   },
-   {
-    "use": "intl-precast-apartment-block",
-    "weight": 0.08,
-    "wall_palette": [
-     {
-      "colour": "#c9c4b8",
-      "weight": 0.35
-     },
-     {
-      "colour": "#b8b2a6",
-      "weight": 0.25
-     },
-     {
-      "colour": "#d6d6d2",
-      "weight": 0.2
-     },
-     {
-      "colour": "#e8dcc0",
-      "weight": 0.1
-     },
-     {
-      "colour": "#ead9a0",
-      "weight": 0.1
-     }
-    ]
    }
   ],
   "shop_office_lowrise": [
