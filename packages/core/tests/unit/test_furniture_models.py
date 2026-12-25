@@ -74,8 +74,8 @@ def test_every_class_has_a_default_model() -> None:
     for row in fm.model_table().values():
         by_class.setdefault(row["class"], set()).add(row["variant"])
     assert set(by_class) == {
-        "bench", "bollard", "bus_stop", "parked_car", "power_pole", "street_lamp",
-        "waste_basket",
+        "bench", "bicycle_parking", "bollard", "bus_stop", "give_way", "parked_car",
+        "power_pole", "stop", "street_lamp", "waste_basket",
     }  # fmt: skip
     assert all("default" in v for v in by_class.values())
 
