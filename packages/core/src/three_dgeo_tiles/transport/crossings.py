@@ -26,7 +26,7 @@ from three_dgeo_tiles.transport.markings import Road
 
 #: Version of the crossing markings. It enters the transport fingerprint only where a
 #: style switches crossings on. Bump it when that output changes.
-CROSSINGS_VERSION = "2"
+CROSSINGS_VERSION = "3"
 
 ZEBRA = "zebra"
 LINES = "lines"

@@ -878,15 +878,18 @@ class TransportStage:
             if crossing_stats is not None:
                 crossing_stats["roads"] = len(cross)
                 crossing_stats["polygons"] = sum(len(v) for v in cross.values())
+        clear = shapely.union_all([a for v in areas.values() for a in v]) if areas else None
         out = {}
         for fid, line in lines.items():
             rec = rows[fid]
             extra = [robust_intersection(g, halo) for g in give.get(fid, [])]
             g = road_markings(line, rec, width_for(rec, cfg), spec, mouths.get(fid), extra)
-            if fid in cross:  # the road's own lines stop at a crossing (ADR 0119)
-                own = shapely.difference(g, shapely.union_all(areas[fid]))
+            # every road's lines stop at a crossing, also a neighbour's (ADR 0119)
+            if clear is not None and not g.is_empty and g.intersects(clear):
+                g = polygonal(shapely.difference(g, clear), min_area=0.0)
+            if fid in cross:
                 bars = [robust_intersection(c, halo) for c in cross[fid]]
-                g = polygonal(shapely.union_all([own, *bars]), min_area=0.0)
+                g = polygonal(shapely.union_all([g, *bars]), min_area=0.0)
             if not g.is_empty:
                 out[fid] = shapely.to_wkb(g, hex=True)
         return out
