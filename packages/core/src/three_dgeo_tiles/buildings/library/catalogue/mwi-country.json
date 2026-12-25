@@ -1,0 +1,212 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mwi-1970s-flats": {
+   "description": "A concrete-frame block of the first decades after independence in central Blantyre and Lilongwe's Capital City.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few exist.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-asian-quarter-shop": {
+   "description": "A deep shop of the old commercial streets of Limbe, Blantyre, Lilongwe Old Town and Zomba: a rendered front with a shaped parapet, a canopy over the pavement.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-brick-concrete-office": {
+   "description": "An office block of Blantyre's centre or Lilongwe's City Centre and Capital Hill: facing brick panels between concrete floors, bands of steel windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-brick-kitchen": {
+   "description": "The small second building of a homestead: kitchen, store or boys' house.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-brick-thatch-house": {
+   "description": "The village house: burnt or sun-dried brick, sometimes mud-plastered, under a hipped grass roof, with a low veranda (khonde) at the front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Kept below its rural share because the brief weights towns.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-brick-warehouse": {
+   "description": "A produce depot, maize store or factory of facing brick with high vents and steel trusses, at trading centres and in the industrial areas (Kanengo, Makata, Limbe).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-burnt-brick-house": {
+   "description": "The ordinary Malawian house of town and village alike: red bricks fired in a field kiln, laid in mud or cement mortar and left bare, small steel or timber windows, a gabled roof of iron sheets.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-corporation-flats": {
+   "description": "A walk-up block of face or plastered brick with open stairs, built by the housing corporation and for civil servants in Blantyre, Lilongwe and Zomba.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-corporation-semi": {
+   "description": "A pair of small houses in a planned estate of the housing corporation or a city council.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-estate-store": {
+   "description": "A grading shed or produce store on an estate or at a rural market depot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-estate-worker-line": {
+   "description": "One dwelling of a long line of estate workers' rooms in Thyolo, Mulanje or the central tobacco estates, brick or whitewashed.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-flue-barn": {
+   "description": "A tall narrow brick barn for flue-cured tobacco, in rows on the larger estates.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Many are disused; weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-glazed-midrise": {
+   "description": "A bank or office building since about 2008.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-granary": {
+   "description": "A round maize store of woven bamboo on a platform, with a grass cap.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-grocery-kiosk": {
+   "description": "A stall of planks or iron sheets selling groceries or phone credit.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-hostel-block": {
+   "description": "A long two-storey brick block of rooms at a secondary school, college, hospital or mission; the commonest multi-storey housing in the country.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-institutional-house": {
+   "description": "A standard house for civil servants, teachers, police or estate staff: face or plastered brick, steel windows, iron or fibre-cement roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-livestock-khola": {
+   "description": "A raised pen of poles under thatch for goats, pigs or poultry.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-maize-mill": {
+   "description": "A small brick building housing a diesel or electric mill, in every village and township.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-mud-brick-house": {
+   "description": "The poorer village house of unfired brick, rammed earth or mud on poles, smeared with earth plaster, under grass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-new-apartments": {
+   "description": "A recent private block of flats in Lilongwe or Blantyre: plastered frame, aluminium windows, balconies, a coloured sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-new-ibr-house": {
+   "description": "The house built by the salaried in the new areas of every town: plastered brick, large aluminium or steel windows, a many-hipped roof of blue, red, green or charcoal profiled sheets.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-new-town-house": {
+   "description": "One house of a small gated row in Lilongwe or Blantyre.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Still rare.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-open-workshop": {
+   "description": "A roof on posts for carpenters, welders or a garage.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-owner-flats": {
+   "description": "A two- or three-storey building with shops below and let rooms or a rest house above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-plastered-house-l": {
+   "description": "A town house of the medium-density areas of Lilongwe, Blantyre, Mzuzu and Zomba: cement-plastered brick, painted, steel windows with burglar bars, a hipped iron roof, in a brick-walled plot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-rental-room-row": {
+   "description": "One room of a row: rooms let singly along a plot in the high-density townships (Ndirande, Mbayani, Kawale, Mchesi), bare brick under a single-pitch iron roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-shop-dwelling-row": {
+   "description": "One unit of a row at a trading centre where the family lives behind the shop.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-staff-line": {
+   "description": "One house of a short row of institutional quarters, with a shared veranda.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-tobacco-barn": {
+   "description": "A long open frame of poles under grass where burley tobacco hangs to air-cure; one or several beside every tobacco grower's field in the centre and north.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-tobacco-floor-shed": {
+   "description": "A very large sheeted hall: tobacco auction floors and processing plants, tea factories on the Thyolo and Mulanje estates.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-trading-centre-shop": {
+   "description": "The shop of every trading centre and township street: a brick building with a plastered front and parapet painted in the red or green of a phone company or a brand, double doors and a veranda on brick pillars where tailors work.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-two-storey-shop-office": {
+   "description": "Shops behind a walkway with offices above, in the town centres.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mwi-two-storey-villa": {
+   "description": "A large two-storey house of the low-density areas (Lilongwe Area 10 and 43, Blantyre's Namiwawa); a few have grey or charcoal walls.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Malawi, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Rare; the dark share in the palette is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

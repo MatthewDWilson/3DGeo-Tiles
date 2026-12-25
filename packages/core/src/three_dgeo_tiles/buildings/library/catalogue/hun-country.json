@@ -1,0 +1,146 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "hun-berhaz": {
+   "description": "The pre-1914 tenement of inner Budapest, also in Szeged, Debrecen and Miskolc: four or five very tall storeys, an ornamented rendered street front in grey, ochre or cream, flats reached from open galleries round an inner court.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-berhaz-commercial": {
+   "description": "Pre-1914 city-centre building of four to six tall storeys, shopfronts below, an ornamented rendered or stone-faced front.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-brick-block-fifties": {
+   "description": "Three- or four-storey rendered brick block with regular windows and a hip or flat roof, in the new towns (Dunaújváros, Tatabánya, Kazincbarcika) and the estates before the panel years.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-brick-factory-hall": {
+   "description": "Brick or rendered-brick works hall from before 1950 with tall windows and a sawtooth or low gable roof.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-collective-stable": {
+   "description": "The long low rendered or bare-brick stable, sty and store of the collective farms, with a row of small windows and a shallow gable roof of fibre cement, at the edge of most villages.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-dark-modern-house": {
+   "description": "Dark variant, uncommon: a recent flat-roofed house in anthracite render or dark panels with white parts.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Dark houses are rare here; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-eighties-two-storey-house": {
+   "description": "Self-built two-storey house with a lived-in attic under a steep gable roof, rendered, with a wide balcony on the gable front and a garage in the ground floor.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-ikerhaz": {
+   "description": "Drawn as the pair. Two rendered houses under one roof; many are a divided family house.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-interwar-villa": {
+   "description": "Two-storey rendered villa under a steep hip roof, in the Buda hills and the garden suburbs of the larger towns.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-kockahaz": {
+   "description": "The Kádár-era cube house, the commonest house in the country: about ten metres square, one raised storey, rough render in cream, yellow or grey, two wide street windows, a pyramid roof of clay tile or fibre-cement slate, the door at the side.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-long-peasant-house": {
+   "description": "The old village house: a narrow whitewashed single-storey range, gable-end to the street with two small windows, running back along the plot with a columned veranda down the yard side; walls of adobe or brick, roof of clay tile.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-masonry-barn": {
+   "description": "Brick or stone barn, rendered or bare, with a tiled gable roof and a tall wagon door, behind the house in the villages of Transdanubia and the northern hills.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-old-town-house": {
+   "description": "One house of a row. Two-storey baroque or classicist town house with a yellow or pastel rendered front and an arched gateway, in the centres of Győr, Sopron, Eger, Pécs and the like.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-precast-concrete-hall": {
+   "description": "Hall of precast concrete frames and panels with strip windows and a low or flat roof.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-recent-bungalow": {
+   "description": "Recent single-storey house on an L plan: white render, anthracite frames, a low hip or gable roof of dark tile.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-recent-hip-house": {
+   "description": "The 'Mediterranean' house of the 2000s: yellow, peach or terracotta render, a low hip roof of red or brown concrete tile with wide eaves, an L plan with a covered terrace.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-recent-row-house": {
+   "description": "One house of a row. Recent two-storey row house with white render, anthracite frames and a low-pitched or flat roof.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-recent-tarsashaz": {
+   "description": "Recent block of three to five storeys: white, grey or warm-coloured render, balconies with glass or metal fronts, a flat or low hip roof; built on single plots in towns and suburbs.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-sorhaz": {
+   "description": "One house of a row. Two-storey rendered row house with a tiled gable roof, from the 1970s on.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-tanya": {
+   "description": "The isolated farmstead: a long whitewashed single-storey house of adobe with a tiled gable roof and a veranda along the yard side, stable and store in line under the same roof.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Many are abandoned; how many still stand is unsure.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-town-shop-house": {
+   "description": "One- or two-storey rendered building on a town main street with shopfronts below.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-town-street-house": {
+   "description": "One house of a row. The streets of every Hungarian town outside the centre: low rendered single-storey houses joined in a row, eaves to the street, three or four tall windows with plaster surrounds and a wide wooden gateway to the yard.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hun-yard-outbuilding": {
+   "description": "The low range of summer kitchen, sty, hen house and store behind every village house: rendered or bare block with a single-pitch or low gable roof.",
+   "evidence": "The writer's general knowledge of Hungary, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

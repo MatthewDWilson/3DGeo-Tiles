@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "dnk-bindingsvaerk-laenge": {
+   "description": "Old farm of black or tarred timber framing with whitewashed or ochre panels, three low wings round a yard under thatch; Funen, the islands and east Jutland.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-bungalow-1930": {
+   "description": "Square one-storey house of the 1930s and 1940s on a high basement under a hipped roof, brick or rendered.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-butikstorv-mursten": {
+   "description": "Single-storey brick row of shops with a projecting canopy, the suburban centre of the 1960s and 1970s.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-byejendom-erhverv": {
+   "description": "Five-storey rendered city building with shops below and offices above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-byhus-pudset": {
+   "description": "One house of a street row in an old market town: low, colour-washed in ochre, white or red, on the pavement line under a steep red pantiled roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-dobbelthus-mursten": {
+   "description": "A pair of brick houses under one steep tiled roof, 1920s to 1950s. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-etagehus-gul-mursten": {
+   "description": "Three- or four-storey yellow brick block set in lawns, low red tiled gable roof and recessed or projecting balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-etagehus-nyere-mursten": {
+   "description": "Five- to seven-storey brick-faced block of the harbour and infill districts since 2000, tall windows and hung balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-etagehus-pudset-1880": {
+   "description": "Five-storey stuccoed tenement of the bridge quarters, grey or pale render, slated mansard-like roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-etagehus-rod-mursten": {
+   "description": "Five-storey red brick street block with white windows and a red tiled roof: the inner districts of Copenhagen, Aarhus and Odense.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-koebstad-butikshus": {
+   "description": "Two- or three-storey rendered or brick house on a market-town high street, shop below and flat above, red tiled roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-kontor-mursten-midrise": {
+   "description": "Four- to six-storey office faced in red or yellow brick with regular windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-kontorhus-mursten": {
+   "description": "Plain two-storey brick office or surgery building with bands of windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-lade-traebeklaedt": {
+   "description": "Barn clad in tarred black or red boards on a low masonry plinth.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-laenge-rod-mursten": {
+   "description": "Long brick wing of a courtyard farm with small stable windows and a grey fibre cement roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-murermestervilla": {
+   "description": "Compact red brick villa of the 1910s to 1930s on a raised basement, with a steep red tiled half-hipped or pyramid roof. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-parcelhus-gul-mursten": {
+   "description": "Single-storey long yellow brick house under a low gable roof of fibre cement sheet or tile, with wide windows: the Danish suburb of the 1960s and 1970s.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The type and its dominance are well known.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-raekkehus-gul-mursten": {
+   "description": "One house of a row: yellow brick, one or two storeys, low gable roof; estates of the 1950s to 1970s.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-raekkehus-nyere": {
+   "description": "One house of a row: two storeys, grey, dark or pale brick, flat or mono-pitch roof; since 2005.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-raekkehus-rod-mursten": {
+   "description": "One house of a row: red brick, two storeys under a red tiled gable roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-sort-traehus": {
+   "description": "Dark variant: house clad in black or tarred boards under a dark felt or metal roof; new houses, timber catalogue houses and the summer-house belt.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The national share is a guess; it is far higher in summer-house areas.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-straataekt-laengehus": {
+   "description": "Low whitewashed country house, long and narrow, under a steep thatched roof; village streets, the islands and the coasts.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-stuehus-hvidt": {
+   "description": "Long single-storey whitewashed or red brick farmhouse with a steep half-hipped roof. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-svinestald": {
+   "description": "Very long low livestock house of pale panels or block under a shallow grey fibre cement roof; pig farming.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-taet-lav-trae": {
+   "description": "One house of a row: the low-dense (taet-lav) estates of the 1970s and 1980s, dark stained boarding or fibre cement over a light structure, mono-pitch roofs. Dark variant.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-typehus-nyere": {
+   "description": "House of the 1990s onwards from a builder's catalogue: one storey, brick in buff, red or grey, black glazed or concrete tiles on a hipped roof, often with an angled wing.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-vaerksted-gul-mursten": {
+   "description": "Small brick workshop or works building under a low grey fibre cement roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dnk-vinkelhus-rod-mursten": {
+   "description": "Single-storey red or brown brick house with a wing at right angles, low tiled gable roofs.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

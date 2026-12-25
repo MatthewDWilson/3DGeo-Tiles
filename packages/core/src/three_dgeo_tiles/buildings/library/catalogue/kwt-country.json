@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "kwt-beach-chalet-row": {
+   "description": "One chalet of a row along the southern coast: a single-floor or two-floor weekend house with a terrace towards the sea.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-block-farm-store": {
+   "description": "A plain flat-roofed block range on a farm in the northern or southern farming districts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-dark-modern-villa": {
+   "description": "A recent villa faced in dark grey or black stone or panels with large glazing; a visible minority in the newest areas.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The dark share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-farm-rest-house": {
+   "description": "The owner's weekend house on a farm: single-floor, rendered, with a reception room and a shaded terrace.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-flats-over-shops": {
+   "description": "Four or five floors of flats over a ground floor of shops, signs along the front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-government-house": {
+   "description": "A standard two-floor house of a state housing area, repeated along the street and since extended upward and outward by its owners.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-government-row-house": {
+   "description": "One house of a row in a state housing area: two floors, rendered, built wall to wall and much altered since.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-livestock-pen-shelter": {
+   "description": "A sheet-roofed shelter and store beside fenced pens for sheep, goats and camels on a desert livestock holding.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-modern-duplex": {
+   "description": "One house of a recent attached pair: white and grey render, large windows, a garage door at the ground.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-modern-villa": {
+   "description": "A recent three-floor villa of stacked white and grey boxes with large glazing and a projecting wing, as in the new suburbs south and west of Kuwait City.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-older-brick-block": {
+   "description": "A three to five floor block of the 1960s to 1980s faced in pale yellow sand-lime brick, with concrete balconies and stair towers.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-panel-clad-strip": {
+   "description": "A newer two-floor row of restaurants and shops faced in aluminium composite panels.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-poultry-house": {
+   "description": "A long closed, cooled poultry or dairy house of insulated panels.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-rendered-apartment-building": {
+   "description": "The investment apartment building of Hawalli, Salmiya, Farwaniya and Mahboula: six to twelve floors filling its plot, painted render, regular windows, parking at the ground.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-rendered-office-block": {
+   "description": "The ordinary commercial building: shops and a mezzanine below, six or more floors of offices above with bands of tinted windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-rendered-villa": {
+   "description": "The ordinary Kuwaiti house: a big two or three floor concrete villa built almost to the plot edges, off-white or beige render, with several family flats inside and a ground-floor reception (diwaniya).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-residential-tower": {
+   "description": "The apartment tower of Salmiya, Mahboula and the coast road: fifteen to twenty-five floors of painted concrete with tinted windows and some balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-sand-brick-villa": {
+   "description": "The two-floor villa of the 1960s to 1980s suburbs: pale yellow sand-lime brick facing, horizontal windows, concrete canopies and a projecting wing.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many survive rebuilding is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-shops-with-flats": {
+   "description": "Shops below and two floors of offices or flats above on an older commercial street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-stone-clad-apartments": {
+   "description": "A newer ten-floor or taller apartment building with its street front in beige stone, tile or stone-look panels and tinted glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-stone-clad-office": {
+   "description": "An office or bank building faced in pale stone with deep-set windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-stone-clad-twin-villa": {
+   "description": "One house of an attached pair or short row, the street front faced in beige stone.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-stone-clad-villa": {
+   "description": "The same large villa with its street fronts faced in sawn cream or beige stone, tall windows and a columned or framed entrance.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The stone-clad share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-strip-shops": {
+   "description": "A single-floor row of small shops, bakeries and laundries along a district street or beside a mosque.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-tiled-roof-villa": {
+   "description": "A villa in a Mediterranean manner with clay-tiled hip roofs or tiled parapet skirts over rendered walls.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess; many have only a tiled skirt on a flat roof.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-twin-villa": {
+   "description": "Two mirrored three-floor villas sharing a party wall on a subdivided plot; drawn as the pair.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "kwt-workshop-row": {
+   "description": "A row of car garages, spare-parts stores and small workshops behind roller shutters in the industrial areas, with signs above each bay.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Kuwait, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "fra-commerce-brique": {
+   "description": "A shopfront under a red-brick front: the north, Picardy, Toulouse and Albi (pink brick).",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-commerce-enduit": {
+   "description": "The shop of every high street: a shopfront across the ground floor of a rendered house, two floors of shuttered windows above.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-commerce-pierre": {
+   "description": "A shopfront under a dressed-limestone front, in the centres of stone-built towns.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-ferme-brique-cour": {
+   "description": "The closed brick farm of Flanders, Artois and Picardy: low ranges round a yard under pantiles, some whitewashed.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. U plan stands for the closed yard.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-ferme-pierre": {
+   "description": "The long stone farmhouse with house and byre in one range (the longère of the west and its cousins elsewhere).",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The roof mix stands for several regions.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-grange-pierre": {
+   "description": "The rubble-stone barn with one tall cart door, in every farmyard of the stone regions.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-hangar-bardage-bois": {
+   "description": "The modern cattle shed: a steel or timber frame, spaced vertical boards above a block base, a grey fibre-cement roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-immeuble-ancien-enduit": {
+   "description": "The plaster-fronted building of old town centres and faubourgs (Lyon, Marseille, Toulouse, the Paris faubourgs): four or five floors of shuttered windows, shops below.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-immeuble-brique-hbm": {
+   "description": "The red or buff brick social housing block (HBM) of the Paris ring and the northern cities: six or seven floors around a court.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. U plan stands for the court.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-immeuble-commercial-pierre": {
+   "description": "Offices, banks and stores in the stone buildings of city centres: the Haussmann type with larger windows and a zinc mansard.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-immeuble-haussmannien": {
+   "description": "The cut-limestone apartment building of Paris and the big provincial cities: six floors, tall French windows, iron balconies on the second and fifth floors, a zinc mansard.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Zinc is drawn as standing-seam metal.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-maison-brique-nord": {
+   "description": "One house of a row: the red-brick house of Lille, the mining basin (corons), Picardy and Upper Normandy, narrow and deep, with a pantile roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Weight follows the population of the north, by judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-maison-contemporaine-toit-plat": {
+   "description": "The architect's or builder's cube of the last twenty years: smooth white render with anthracite frames; a share is dark grey or has dark panels.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Dark houses are rare in France; this look carries the dark share (about 0.3 of its palette).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-maison-de-bourg-pierre": {
+   "description": "One house of a row: the limestone street house of market towns from the Loire to Burgundy and Bordeaux, dressed stone front, tall shuttered windows.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Stone street fronts of other stones (granite, sandstone) are folded in.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-maison-de-ville-ardoise": {
+   "description": "One house of a row: the white rendered town house of Brittany, the Loire and Normandy, with granite or tuffeau surrounds and a steep slate roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-maison-de-ville-crepi": {
+   "description": "One house of a row: the two-storey rendered house built wall to wall along the streets of towns and inner suburbs, door straight onto the pavement.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-maison-de-ville-sud": {
+   "description": "One house of a row: the tall narrow rendered house of southern towns and villages, three floors, shutters on every window, a low barrel-tile roof with a tiled eaves course.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-maison-pierre-rurale": {
+   "description": "The long stone house of villages and hamlets all over the country: rubble limestone, granite or sandstone, small shuttered windows, a roof of whatever the region uses.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The roof mix stands for several regions at once and is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-maisons-en-bande": {
+   "description": "One house of a row: rendered rows of identical houses in post-war and recent estates, each with a garage door beside the front door.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-mas-enduit": {
+   "description": "The mas or bastide of the south: thick rendered walls, small shuttered windows facing south, low barrel-tile roofs, wings added over time.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-pavillon-crepi-ardoise": {
+   "description": "The house of Brittany, the Loire country, Normandy and much of the north-west: white render, a steep slate gable roof, often stone-coloured surrounds.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The share stands for the slate-roofed west and north-west and is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-pavillon-crepi-tuile": {
+   "description": "The ordinary French suburban and village house since the 1950s: rendered block walls in cream or beige, one floor with rooms in the roof, a tiled gable roof, shuttered windows.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Its national share is judgement; no count was looked up.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-pavillon-en-l": {
+   "description": "The catalogue house of recent estates (lotissements): two floors, smooth render, a garage wing forward of the front making an L.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The wing stands for the attached garage, which the format cannot name.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-pavillon-meuliere": {
+   "description": "The house of the older Paris suburbs: brown millstone (meulière) walls with brick bands, two floors on a raised basement, a steep tiled roof with deep eaves.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Common around Paris; its national weight is judgement. Millstone is drawn as rubble stone.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-residence-balcons": {
+   "description": "The private or social residence of the 1960s to 1980s: a rendered concrete block of four to six floors with balconies running along the front and roller shutters.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-residence-recente": {
+   "description": "The apartment block of recent urban schemes: four or five floors, white render with grey or dark panels, grey frames, projecting or recessed balconies, a set-back top floor.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The set-back attic floor cannot be stated.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-usine-brique-sheds": {
+   "description": "The older brick factory and workshop of the textile and metal towns (the north, Lyon, the east), under saw-tooth or tiled roofs.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. How many remain in use is not known to the writer.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "fra-villa-sud-tuile-canal": {
+   "description": "The house of Provence, Languedoc, the Côte d'Azur and the south-west: ochre or pink render, a low-pitched barrel-tile roof, an L plan with a covered terrace in the angle.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. L plan and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "isr-arab-town-family-house": {
+   "description": "The family house of the Arab towns and villages of the Galilee, the Triangle and the Negev: two to four floors added a generation at a time, limestone-clad or rendered, an open or parking ground floor, a flat roof with tanks and columns for the next floor.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-basalt-house": {
+   "description": "The dark variant: a house of black basalt with pale joints and trim, in the Golan, the eastern Galilee and round the Sea of Galilee. Dark houses are otherwise rare in Israel.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-bauhaus-block": {
+   "description": "The block of central Tel Aviv, Haifa's Carmel and Ramat Gan: three or four floors of white render, long balconies with rounded ends, a strip stair window, often on columns.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-concrete-industrial-building": {
+   "description": "The two to four floor concrete building of the older industrial zones, let floor by floor to workshops and offices: precast or rendered bands with strip windows, loading doors at the ground.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-cottage-row": {
+   "description": "One house of a row. The 'cottage' row of the 1980s and after in every town: two floors and a roof room, white render, a red tiled roof, a small front garden and a parking space.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-flat-roof-rendered-house": {
+   "description": "A one or two floor rendered house with a flat roof and a solar water heater, from the small early houses of the towns to plain later ones.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-jerusalem-stone-block": {
+   "description": "The apartment building of Jerusalem and the hill towns: four to eight floors faced in pale limestone, deep-set windows, often stepped on the slope.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-jerusalem-stone-villa": {
+   "description": "A house faced in pale Jerusalem limestone, as required in Jerusalem and common in the hill towns round it, with a tiled or flat roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-kibbutz-row-house": {
+   "description": "One house of a row. A small members' dwelling in a kibbutz row of three or four under one low roof, set in lawns.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-modern-cubic-villa": {
+   "description": "A recent house in the neo-Bauhaus manner: white cubes, dark-framed full-height glazing, a flat roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-modern-townhouse": {
+   "description": "One house of a row. A recent three-floor town house: white render, dark frames, a roof terrace.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-moshav-block-store": {
+   "description": "A plain concrete-block store or old cowshed behind a moshav house, under a low sheet or asbestos-cement roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-moshav-small-house": {
+   "description": "The small first house of the moshavim, kibbutzim and early garden suburbs: one floor of rendered block under a red tiled gable, a porch on posts.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-new-balcony-block": {
+   "description": "The building of new districts since about 2000: eight or nine floors over a lobby, cladding of pale stone or large tile with grey accents, large open 'sun balconies' staggered up the front.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-old-flat-roof-row-house": {
+   "description": "One house of a row. A plain state-built row or patio house of the development towns and older estates, one or two floors.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-open-cowshed": {
+   "description": "The dairy shed of kibbutzim and moshavim: a very wide high roof on steel posts with an open ridge, open on all sides for air.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-packing-house": {
+   "description": "The fruit, vegetable or flower packing house with cold rooms, on a kibbutz yard or a moshav plot.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-poultry-house": {
+   "description": "The long low poultry house (lul) found beside most moshav farms: sheet or block walls with a ventilation band and curtains, a low sheet roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-rendered-block-1980s": {
+   "description": "The lift-served building of the 1970s to 1990s: a compact H or square plan of six to nine floors, sprayed render or small mosaic, deep balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-rendered-tile-roof-house": {
+   "description": "The private house of suburbs, moshavim, community villages and 'build your own home' districts: two floors of white or cream render, an L plan, a red tiled roof, roller blinds, a solar water heater.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-residential-balcony-tower": {
+   "description": "The residential tower of the coastal plain's new districts and renewal sites: fifteen to forty floors, pale tile or stone cladding, staggered open balconies, glass balustrades.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-shikun-block": {
+   "description": "The state housing block (shikun) of the 1950s to 1970s in every town: three or four floors, long and shallow, two flats to a stair, often raised on columns, grey-cream render, balconies since closed in with shutters, solar heaters in rows on the roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-shop-strip": {
+   "description": "The neighbourhood commercial centre or main-street row: glass shopfronts under a concrete canopy and a band of signs.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-stone-clad-office": {
+   "description": "An office, public building or hotel faced in pale limestone with bands of glazing: the rule in Jerusalem, common elsewhere.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-stone-clad-terrace-house": {
+   "description": "One house of a row. A stone-faced house in a stepped hillside terrace, in Jerusalem's neighbourhoods and the hill towns.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "isr-two-family-house": {
+   "description": "The pair, drawn as the pair: two mirrored houses on one plot under one tiled roof, the commonest form of new private house.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

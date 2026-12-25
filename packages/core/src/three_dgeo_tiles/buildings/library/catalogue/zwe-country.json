@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "zwe-avenues-flats": {
+   "description": "A three- or four-storey block of the 1950s to 1970s in the Avenues of Harare, central Bulawayo and Mutare: plastered brick, steel windows, cantilevered balconies, open stairs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-brick-factory-sawtooth": {
+   "description": "The factory of the old industrial areas (Workington, Southerton, Graniteside, Belmont, Kelvin): face-brick walls with high steel windows and a north-light roof of asbestos cement.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-cluster-house": {
+   "description": "One house of a row in a gated complex of cluster homes or garden flats, the usual new housing of Harare's middle-income suburbs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-face-brick-flats": {
+   "description": "A walk-up block in red face brick with concrete balcony and stair slabs, council, railway, police or private.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-farm-compound-row": {
+   "description": "A row of brick rooms for farm workers in the farm compound.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-farmhouse-veranda": {
+   "description": "The homestead of a commercial farm: a long plastered bungalow with a deep veranda under painted iron or thatch.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-flat-slab-tower": {
+   "description": "A 12- to 18-storey slab of the 1960s and 1970s: flats in the Avenues, hotels and plain office slabs in the centre of Harare.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The split between tower types is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-general-dealer": {
+   "description": "The store, grinding mill or bottle store of a rural business centre: a plain brick box with a stepped front gable painted with the owner's name, and a veranda.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-homestead-brick-house": {
+   "description": "The rectangular brick house of a rural homestead, with an asbestos or zinc roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-homestead-round-hut": {
+   "description": "The kitchen or sleeping hut of a homestead: round, of brick or pole and daga, with a conical thatch roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-hostel-row": {
+   "description": "One room of a long barrack-like row built for single workers in the old townships and at mines, now family housing.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How much of this survives is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-iron-roof-veranda-house": {
+   "description": "A house of the first half of the twentieth century in the older suburbs of Bulawayo, Harare, Mutare and Gweru: brick, a painted corrugated-iron hip roof and a veranda across the front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-kitchen-hut": {
+   "description": "The round brick or pole-and-daga hut under a conical thatch roof that stands in every rural homestead as kitchen and gathering room.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-lodger-room-row": {
+   "description": "One room of a row: brick rooms for lodgers along the back of a high-density stand, each with a door and a window under a single-pitch roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-modernist-office": {
+   "description": "The office block of the Federation and UDI years in central Harare and Bulawayo: a concrete frame with mosaic or painted spandrels, window hoods and shops under a canopy.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-new-apartment-block": {
+   "description": "A private three- or four-storey block in a walled complex in Harare's suburbs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-owner-built-brick-house": {
+   "description": "A larger house built in stages on a new stand at the edge of town: unplastered common brick for years, later plastered, with a chromadek or IBR roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-pavement-veranda-shop": {
+   "description": "One- and two-storey shops of the early town centres (Bulawayo above all, Gweru, Mutare, Masvingo) with a covered pavement on posts and a parapet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-poultry-house": {
+   "description": "A long chicken run with low brick walls, wire mesh above and a sheet roof, on plots and small farms around the towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-rural-brick-house": {
+   "description": "The rectangular 'four-corner' house of a communal-area homestead: farm brick, often plastered and painted on the front, an asbestos or zinc roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-suburban-bungalow-l": {
+   "description": "The bungalow of the leafy low-density suburbs of Harare and Bulawayo: a long plastered brick house with a bedroom wing, steel windows, a veranda and a tiled or asbestos hip roof, on an acre behind a wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-suburban-duplex": {
+   "description": "A plastered pair of houses with tiled or asbestos roofs in the inner suburbs and the Avenues of Harare and in Bulawayo's suburbs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-tall-flats": {
+   "description": "A taller lift block of the 1960s and 1970s in the Avenues and central Bulawayo.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-tiled-villa-l": {
+   "description": "A large new house of the northern suburbs of Harare or of a gated estate: two storeys, plastered, big windows, a complex tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-tobacco-barn": {
+   "description": "A tall, narrow, windowless brick barn for flue-curing tobacco, usually in a joined row of several with a furnace lean-to, on farms across Mashonaland.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-township-core-house": {
+   "description": "The house of the high-density suburbs (Highfield, Glen View, Chitungwiza, Luveve, Sakubva): a four-room house of common brick, bare or plastered, steel windows, a low asbestos-cement gable roof, on a small fenced stand.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-township-flats": {
+   "description": "Long three- and four-storey blocks of small rooms on access galleries, built as workers' hostels (the Mbare flats, the Bulawayo hostels) and now crowded family housing.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-township-semi": {
+   "description": "A pair of two- or four-room houses under one asbestos roof, the commonest unit of the older municipal townships (Mbare, Mufakose, Mzilikazi, Mpopoma).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-township-shop-row": {
+   "description": "A row of shops, butchery and bottle store behind a continuous veranda on steel or brick posts, at the centre of every high-density suburb.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zwe-township-terrace": {
+   "description": "One house of a row: the single-storey terraces of the oldest townships (Makokoba, Mbare National, Sakubva).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

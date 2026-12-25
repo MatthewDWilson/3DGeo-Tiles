@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ven-bloque-mision-vivienda": {
+   "description": "A plain four- to six-storey block of the Gran Mision Vivienda programme, painted in panels of strong colour, in groups on city edges and infill sites.",
+   "evidence": "The programme is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-bloque-vivienda-publica": {
+   "description": "A four-storey walk-up block of the public housing estates of the 1950s to 1980s, long and thin, with open stairs.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-casa-campo-bloque": {
+   "description": "A farm family's house: a small block house, painted or bare, under zinc, with a roofed front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-casa-colonial-continua": {
+   "description": "A house of the old town centres (Coro, Petare, La Guaira, the Andean towns): a tall single storey on the street line, painted, with tall windows behind projecting grilles and a clay-tile roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-casa-de-hato": {
+   "description": "The main house of a hato or hacienda of the plains and valleys: long, low and white, with deep roofed corridors on posts and a tile or zinc roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-casa-frisada": {
+   "description": "The ordinary town house on its own plot: one storey of rendered block painted in a pastel or strong colour, iron grilles at windows and porch, a flat slab (platabanda) or a low sheet roof.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-casa-interes-social": {
+   "description": "A small single-storey house of a public housing estate, one of a pair or a short row, under a low sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-casa-moderna": {
+   "description": "A recent box-like house with large dark-framed windows. The dark share of the palette is the pack's only dark house; dark houses are rare in Venezuela.",
+   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-casa-popular-frisada": {
+   "description": "A finished house of a popular district, wall to wall on the street: painted render, iron grilles, often a balcony over the door.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-casa-zuliana": {
+   "description": "The house of Maracaibo and the hot lowland towns: one tall airy storey painted in strong contrasting colours with the openings picked out, a covered front terrace.",
+   "evidence": "The strong colour of Maracaibo is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-casa-zuliana-continua": {
+   "description": "A house of the old districts of Maracaibo: one tall storey on the street, each front a different strong colour with white surrounds.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-comercio-casco": {
+   "description": "A colonial or republican house on a town-centre street turned into shops.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-edificio-autoconstruido": {
+   "description": "A barrio house grown to four or five floors and let as flats, still in bare block.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-edificio-obra-limpia": {
+   "description": "An apartment building of the 1970s and 1980s with a concrete frame filled with facing brick (obra limpia).",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-edificio-oficinas-moderno": {
+   "description": "A city-centre building of the oil-boom decades: shops at the street, floors of offices or flats behind bands of windows and sun-breakers, sometimes faced in small mosaic tile.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-edificio-residencial": {
+   "description": "The apartment building of the 1950s to 1980s that fills the valleys of Caracas and the centres of the other cities: a painted concrete frame, bands of windows, balconies, screen-block stair walls.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-galpon-bloque": {
+   "description": "The ordinary galpon of an industrial zone: block walls, rendered or bare, steel trusses, a ribbed sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-galpon-finca": {
+   "description": "A roof on posts for cattle, poultry, drying or machinery.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-local-comercial": {
+   "description": "A one-storey shop, bakery or workshop on the street: painted render and a steel roller shutter.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-local-con-vivienda": {
+   "description": "A two- or three-storey building with a shuttered shop on the street and flats above.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-quinta-platabanda": {
+   "description": "A modern house of the 1950s to 1970s: long and low under a flat slab with deep overhangs, wide windows, screen-block walls at the carport.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-quinta-tejas": {
+   "description": "A middle-class house in an urbanizacion: white or cream render, dark timber or iron at the windows, a roof of red clay tile, behind a wall and gate.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-rancho-adosado": {
+   "description": "One house of the packed hillside barrios: two to four storeys of bare clay block in a concrete frame, wall to wall with its neighbours, each floor added when money allowed.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-rancho-bahareque": {
+   "description": "An old country house of bahareque (cane and mud on a timber frame) or adobe, now mostly under zinc.",
+   "evidence": "Still present but falling in number; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-rancho-bloque": {
+   "description": "A house built in stages of red hollow clay block between concrete columns, left unrendered, under zinc sheet or a slab ready for the next floor. The house of the barrios around every city.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-superbloque": {
+   "description": "A long fifteen-storey slab of the 1950s public housing estates of Caracas, its front a grid painted in panels of colour.",
+   "evidence": "The Caracas superblocks are well known; the weight in the country as a whole is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-torre-residencial": {
+   "description": "A residential tower of the 1970s and 1980s, the commonest tall building of Caracas, Maracay, Valencia and Maracaibo: painted concrete, long balconies, a water tank and lift house on top.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-townhouse": {
+   "description": "A two-storey house in a row inside a gated estate, rendered and painted in one scheme, with a tile roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ven-vivienda-rural": {
+   "description": "The small three-room block house of the rural housing programmes and their successors, with a low gable of fibre cement or zinc and a small porch at one corner. Found in every small town and village.",
+   "evidence": "The programme houses are well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

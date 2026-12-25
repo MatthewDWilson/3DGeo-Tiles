@@ -14,7 +14,7 @@ Regional building style packs and the materials they draw on (ADR 0115; workstre
 | `shared.json` | Looks that are the same in many countries (ids start `intl-`): a curtain-wall tower, a steel portal shed. A pack takes one with `{"use": id, "weight": w}` and may override `typical`, `wall_palette` and `roof`. |
 | `national/<iso3>.json` | Looks used in more than one region of a country, taken the same way by that country's packs. |
 | `pack.schema.json`, `shared.schema.json`, `national.schema.json`, `materials.schema.json` | JSON Schemas. `three_dgeo_tiles.buildings.packs` validates every file and adds the cross-checks a schema cannot express. |
-| `catalogue.json` | What people write: for each look, a description, the evidence behind it and the survey page; for each material, notes. |
+| `catalogue.json`, `catalogue/<pack_id>.json` | What people write: for each look, a description, the evidence behind it and the survey page; for each material, notes. Shared and national looks and the materials are in `catalogue.json`; each pack's own looks are in its file under `catalogue/`. |
 | `library.lock` | The sha256 of `VERSION`, `materials.json`, the shared and national looks and every pack. A unit test compares it with the files. |
 
 ## A pack

@@ -1,0 +1,62 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "che-ml-bernese-farmhouse": {
+   "description": "The multi-purpose farmhouse of Bern, Fribourg and central Aargau: dwelling, threshing floor and byre in one timber post-and-plank building about 20 m long, rows of small windows on the dwelling front, galleries (Lauben) under a very large half-hipped tile roof with deep eaves.",
+   "evidence": "Type, length and roof: literature (HLS Bauernhaus; Ballenberg Bernese Midlands, a 20 m example). Weight and colours: the survey's judged farm row (timber 0.35 shared with the barn look; half-hip plus hip 0.40).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-brick-house": {
+   "description": "The uncommon facing-brick house: yellow or red brick (also lime-sand brick of the 1960s and 1970s) under a tiled gable roof.",
+   "evidence": "Weight: the survey's judged brick share (0.03). Everything else: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-cooperative-courtyard-block": {
+   "description": "The housing-cooperative block of the 1920s to 1940s in Zurich, Basel and Bern: four plain roughcast storeys with shutters round a green courtyard, under a hipped plain-tile roof.",
+   "evidence": "Type: literature (HLS Wohnungsbau on cooperative building). Share is part of the GWS pre-1946 share (28%) by judgement. U plan, colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-dark-clad-block": {
+   "description": "Recent blocks clad in anthracite panels, dark fibre cement or dark-stained timber, with floor-height windows and loggias. A real but small type.",
+   "evidence": "Judgement throughout; no source gives a share for dark facades.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-flarz-row": {
+   "description": "One house of a row. The Flarz of the Zurich Oberland: a low row of joined weavers' cottages in timber, with long bands of small-paned windows on the sunny side and a shallow tiled roof.",
+   "evidence": "Type and window bands: literature (the Flarz article and HLS Bauernhaus). Weight (rare, one district): judgement. Wall material is the nearest in the library; many Flarz are boarded or rendered log.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-riegel-farmhouse": {
+   "description": "The half-timbered farmhouse of Zurich, Thurgau and Schaffhausen: dark or ox-blood red frame with white infill, shuttered windows, a steep plain-tile gable roof, house and barn in one line.",
+   "evidence": "Type and region: literature (Ballenberg East Midlands). Weight: the survey's judged half-timber share (0.15). Colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-riegel-village-house": {
+   "description": "Half-timbered houses of the villages of Zurich, Thurgau and Schaffhausen: a dark or ox-blood red frame with white infill on a rendered ground floor, shutters, a steep plain-tile gable roof.",
+   "evidence": "Weight: the survey's judged half-timber share for houses (0.04). Type: literature (Ballenberg East Midlands). Colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-sandstone-arcade-house": {
+   "description": "The Bernese old-town type: a grey-green sandstone front over a ground-floor arcade (Laube) with the shop behind, plain clay tiles and dormers above. Also Thun, Burgdorf, Fribourg.",
+   "evidence": "Roof tiles and sandstone dormer fronts: literature (Bern old-town roof guide). Arcade, wall colour, weight: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-stoeckli": {
+   "description": "The small dwelling beside a Bernese farmhouse for the retired generation: rendered or boarded, two storeys, shutters, a gallery, a half-hipped tile roof with deep eaves.",
+   "evidence": "Type: literature (HLS Bauernhaus; Ballenberg Bernese Midlands). Weight and colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  }
+ }
+}

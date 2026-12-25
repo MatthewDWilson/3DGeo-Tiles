@@ -1,0 +1,158 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ltu-alytus-house": {
+   "description": "The factory-made house of the Alytus works, in rows in collective-farm settlements: one storey and an attic under a gable roof of fibre-cement sheet, panel walls painted, later boarded, rendered or faced in white brick.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The original finish varies; render is a stand-in.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-boarded-barn": {
+   "description": "Large timber barn (kluonas) or shed in grey weathered vertical boards, with wagon doors.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-boarded-village-house": {
+   "description": "The village and small-town house: single-storey log walls under painted boards (yellow, green, brown, blue-grey) with white surrounds and corner boards, a gable roof of fibre cement, a small glazed porch on the long side.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-brick-factory": {
+   "description": "Red- or yellow-brick works building or warehouse of two to four storeys from before 1940.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-brick-walk-up": {
+   "description": "Four- or five-storey walk-up block of white sand-lime or red brick with a flat or very low roof, small balconies and several stair entrances; in every town, and in two- and three-storey form in the former collective-farm settlements.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The split between brick and panel walk-ups is unsure.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-city-rendered-building": {
+   "description": "Three- to five-storey rendered building of 1880 to 1940 on the main streets of Vilnius and Kaunas, shopfronts below.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-clinker-house": {
+   "description": "Dark variant, and a real type: a recent house faced in brown, grey or black clinker brick or slips, with a dark tiled gable roof without eaves.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. How common clinker facing is beside render is unsure.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-collective-farm-cowshed": {
+   "description": "The long low cowshed, sty or store of the collective and state farms: white sand-lime brick or concrete panels, a row of small windows, a shallow gable roof of fibre-cement sheet; many are ruinous, others re-roofed and in use.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-dark-row-house": {
+   "description": "Dark variant. One house of a row, faced in dark clinker slips or graphite panels, flat roof.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-interwar-house": {
+   "description": "Rendered brick or timber house of the 1920s and 1930s with a hip or gable roof of clay tile or sheet metal, in Kaunas (Žaliakalnis) and the older suburbs of other towns.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-log-granary": {
+   "description": "Small log granary (klėtis), bath-house or store in the farmyard, grey unpainted logs.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-masonry-byre": {
+   "description": "Byre of white brick, block, red brick or fieldstone with a fibre-cement gable roof, in the farmyard.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-new-apartment-block": {
+   "description": "Block of four to nine storeys built since 2000, the commonest new housing in Vilnius: white and grey render with clinker-slip or dark panelled parts, a flat roof, glass-fronted balconies.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-new-hip-house": {
+   "description": "Larger house of the first post-Soviet years on an L plan under a hipped roof of red or brown tile, in cream or yellow render or yellow facing brick.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-new-render-house": {
+   "description": "The house of the new suburbs round Vilnius, Kaunas and Klaipėda: white or grey render, often with clinker-slip or boarded parts, a gable or hip roof of dark clay, concrete or metal tile, an L plan with a garage wing.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-new-row-house": {
+   "description": "One house of a row. Two-storey row house of the new suburbs, built in great numbers round Vilnius and Kaunas: white or grey render with clinker-slip or boarded panels, a flat or low-pitched roof.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-old-tenement": {
+   "description": "Three- to five-storey rendered tenement along the street: ornamented fronts of about 1900 in Vilnius, plain white modernist fronts of the 1930s in Kaunas.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-old-town-house": {
+   "description": "One house of a row. Two- or three-storey rendered brick house with a pastel front, an arched gateway and a clay-tiled roof with its eaves to the street: the old towns of Vilnius, Kaunas, Klaipėda and Kėdainiai.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-paired-house": {
+   "description": "Drawn as the pair. Two houses under one roof, of white or yellow brick or render.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-precast-concrete-hall": {
+   "description": "Factory or depot hall of precast concrete frames and wall panels with strip windows and a flat or very low roof; many stand part empty.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-silicate-brick-workshop": {
+   "description": "Workshop, repair hall or garage block of white sand-lime brick with a flat or low roof and tall doors, in every industrial quarter and former collective-farm yard.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-soviet-brick-house": {
+   "description": "The private house of the 1960s to 1980s, in every town, suburb and larger village: two full storeys of bare white sand-lime or yellow brick, a low gable roof of fibre-cement sheet, a garage below and a balcony over the door.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-soviet-row-house": {
+   "description": "One house of a row. Two-storey row house of white or yellow brick with a flat or low roof.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-stalin-era-block": {
+   "description": "Two- to five-storey rendered brick block of the first post-war years, with tall storeys, plaster surrounds and cornice and a hip roof of sheet metal or fibre cement.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ltu-town-shop-house": {
+   "description": "One- or two-storey rendered or brick house on a small-town square or main street with a shop below.",
+   "evidence": "The writer's general knowledge of Lithuania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

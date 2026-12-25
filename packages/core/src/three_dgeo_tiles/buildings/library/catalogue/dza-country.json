@@ -1,0 +1,206 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "dza-bare-block-apartment-building": {
+   "description": "A privately built block of four to six floors still in bare hollow block and concrete, shops at the ground, upper floors partly empty.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-bare-block-frame-house": {
+   "description": "The self-built family house on a subdivision plot: a concrete frame filled with bare red hollow clay block, two to four floors, garages or a shop at the ground, a flat roof with starter bars left for another floor. It stands unrendered for years.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-bare-block-row-building": {
+   "description": "One house of a row. The family building of the urban fringe, wall to wall with its neighbours: bare hollow block in a concrete frame, three or four floors, roller-shuttered garages or shops at the ground.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-block-and-frame-workshop": {
+   "description": "A workshop or depot in a small-industry zone: a concrete frame filled with bare hollow block under a low sheet roof, steel doors to the yard.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-block-farm-store": {
+   "description": "A store, stable or pump house of bare concrete or hollow block with a slab roof, beside the farmhouse.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-block-shed-sheet-roof": {
+   "description": "A byre or store of bare hollow block under corrugated fibre-cement or metal sheet.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-colonial-apartment-block": {
+   "description": "The city-centre block of Algiers, Oran, Annaba and Constantine: five or six floors, white render with mouldings, blue shutters and iron balconies on every window.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-colonial-arcade-shops": {
+   "description": "Shops under a street arcade with two floors of shuttered windows above, on the main streets of colonial-era centres.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-colonial-cite-row-house": {
+   "description": "One house of a row. A small house of the 1950s housing estates and resettlement villages: one floor, render, a low tiled gable; most are now extended.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-colonial-commercial-block": {
+   "description": "A city-centre block of the colonial period used as offices, a bank or a hotel over shops: white mouldings, tall windows, iron balconies, often over an arcade.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-colonial-farmstead": {
+   "description": "The farm of the colonial plains (Mitidja, the Oran and Annaba plains): long rendered ranges under red tile around a yard, later a state farm.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-colonial-town-house": {
+   "description": "One house of a row. The street house of colonial-era town centres: two floors of white or cream render, tall shuttered windows, an iron balcony, a tile roof to the street.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-colonial-villa": {
+   "description": "The colonial-era house of the northern towns: rendered masonry, tall shuttered windows, a hipped roof of red Marseille tile, a small garden behind a wall.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-grand-ensemble-bar": {
+   "description": "The long slab of the late-colonial and early-independence estates: eight or more floors, a grid of loggias and landscape windows, worn pale render.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-haouch-courtyard-house": {
+   "description": "The older one-storey house of villages and small towns (haouch): rooms around a yard, lime-washed or rendered walls nearly blank to the street, a flat or low tiled roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-kabyle-stone-house": {
+   "description": "The mountain house of Kabylie and the Aures: rubble stone, small openings, a low gabled roof of red clay tile.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. Its national share is a guess; most such villages are now mostly concrete houses.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-ksar-earth-row-house": {
+   "description": "One house of a row. Earth and stone houses packed along the lanes of the oasis towns and the M'zab, blank to the street, with roof terraces.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-lotissement-twin-villa": {
+   "description": "The pair, drawn as the pair: two mirrored rendered houses of two floors on a planned subdivision.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-market-stall-row": {
+   "description": "A low row of lock-up shops and workshops, each behind a steel shutter, at markets and along roads out of town.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-medina-house": {
+   "description": "One house of a row. The house of the old towns (the Casbah of Algiers, Constantine, Tlemcen): lime-washed walls with few small windows, built around a patio, a roof terrace.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-mixed-use-rendered-block": {
+   "description": "A private commercial building on a main street: shops and showrooms below, offices, clinics and a hotel above, painted render with wide windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-oasis-earth-store": {
+   "description": "A store or animal shelter of earth brick in the palm groves of the south.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-poultry-house": {
+   "description": "A long, low poultry house with a band of mesh openings under the eaves, common across the northern plains and high plateaux.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-private-apartment-block": {
+   "description": "A developer's block on a city street: five to seven floors of painted render with wide balconies over a ground floor of shops.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-rendered-row-building": {
+   "description": "One house of a row. The same building rendered and painted, with a balcony to each floor.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-rendered-shop-house": {
+   "description": "Shops behind roller shutters under two floors of painted render with balconies, along every main street.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-rendered-villa-flat-roof": {
+   "description": "The same house finished: cement render painted cream, ochre, pink or white, balconies with balusters, roller shutters or louvred shutters, a flat roof terrace.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-saharan-ochre-house": {
+   "description": "The house of the Saharan towns (Ghardaia, Biskra, Ouargla, Adrar): block or earth under ochre, sand or red-earth render, small windows, a walled roof terrace.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-shutter-shop-house": {
+   "description": "The commonest shop: a row of roller shutters at the foot of an unfinished family building, one floor of block above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-social-housing-block": {
+   "description": "The block of the state housing programmes (social rental, AADL, LPP) that ring every city: five floors or more of rendered concrete in cream with bands of ochre, pink or pale green, small loggias, satellite dishes.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-state-housing-tower": {
+   "description": "The tower of the AADL and LPP estates: twelve to sixteen floors of concrete rendered cream with coloured bands, small loggias.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-stone-farm-building": {
+   "description": "An older store or stable of rubble stone under clay tile, in Kabylie, the Aures and the Tell hills.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "dza-villa-tile-roof": {
+   "description": "A villa of the northern coast and the Tell: two floors of render under a low hipped roof of red interlocking tile, an L plan with a porch in the angle.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

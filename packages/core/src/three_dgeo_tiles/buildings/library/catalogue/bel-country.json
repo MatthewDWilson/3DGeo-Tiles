@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bel-appartement-brique-1960": {
+   "description": "The post-war Belgian apartment building: a concrete frame faced in yellow or red brick, wide windows, concrete balcony slabs across the front, a flat roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-appartement-crepi-blanc": {
+   "description": "The white rendered block with long terraces, common at the coast and in new town-centre schemes.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-appartement-recent-brique": {
+   "description": "The three- or four-storey brick block of recent years, in town and village alike, with glazed balconies and a set-back top floor; a share is dark brick.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The dark share is in the palette (0.15).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-bungalow-brique": {
+   "description": "The single-storey brick bungalow of 1960s and 1970s ribbon development, with wide windows and a low roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-ferme-carree": {
+   "description": "The closed square farm of Hesbaye, Brabant and Hainaut: house, barn and stables round a yard behind a gate, brick often whitewashed, on a stone plinth.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. U plan stands for the closed square.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-ferme-pierre-ardenne": {
+   "description": "House and byre under one slate roof in grey sandstone or schist, in the Ardennes and the Condroz.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-fermette": {
+   "description": "The 'fermette' of the Flemish and Brabant countryside: a long, low house in reclaimed-looking or whitewashed brick, small-paned shuttered windows, a steep pantile roof, a wing making an L.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. L plan and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-halfopen-brique": {
+   "description": "A semi-detached pair ('halfopen bebouwing', 'trois façades'), drawn as the pair: brick, two floors, a tiled gable roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-hoeve-langgevel": {
+   "description": "The Flemish and Kempen long farm: house, byre and barn in one low brick range under a steep pantile roof, sometimes whitewashed, with green or red-and-white shutters.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-immeuble-ancien-enduit": {
+   "description": "The older rendered or stone-fronted apartment building of the city centres and boulevards (Brussels, Antwerp, Liège), four to six floors under a mansard.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-immeuble-commercial-ancien": {
+   "description": "Banks, stores and offices in the stone-fronted buildings of the city centres.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-kantoor-brique-laag": {
+   "description": "A two-storey flat-roofed brick office, bank branch or practice.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-maison-bourgeoise": {
+   "description": "One house of a row: the tall three-bay town house of Brussels and the other cities, high ceilings, a rendered, painted or stone-trimmed brick front, a raised ground floor.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-maison-ouvriere": {
+   "description": "One house of a row: the small two-up two-down brick house of the industrial and mining districts (Charleroi, Liège, the Borinage, Ghent's mill quarters), in darkened brick.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-maison-pierre-ardenne": {
+   "description": "The grey sandstone or limestone house of southern Wallonia under a slate roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Its share follows the population of the stone districts, by judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-rijwoning-brique": {
+   "description": "One house of a row: the brick terraced house that lines Belgian streets in town and along the roads, two bays wide, two or three floors, every house a little different from its neighbour.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The commonest Belgian house type by the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-rijwoning-facade-peinte": {
+   "description": "One house of a row: the same terraced house with its brick front painted or rendered white or grey.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-rijwoning-recente-sombre": {
+   "description": "One house of a row: the recent infill or estate row house in dark or grey brick with a flat roof and black frames.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-schuur-brique": {
+   "description": "The brick barn with a tall cart door that stands beside the farmhouse.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-usine-brique": {
+   "description": "The older brick factory, mill or workshop of the textile and metal towns, under a saw-tooth roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. How many remain in use is not known to the writer.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-villa-brique-claire": {
+   "description": "The same house in yellow, buff or sand-coloured brick, usually with a dark roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-villa-brique-rouge": {
+   "description": "The ordinary Belgian detached house ('open bebouwing', 'quatre façades'): facing brick in red-brown shades, two floors or one with a tall roof, a tiled gable roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Belgium builds mostly in facing brick; the share is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-villa-brique-sombre": {
+   "description": "The recent house in dark brown, grey-black or anthracite long-format brick with black frames and a dark tile or flat roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Dark brick is a real fashion in recent Flemish building; the weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-villa-moderne-crepi": {
+   "description": "The recent cubic house: white render or white-painted brick, black frames, a flat roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-winkelhuis-brique": {
+   "description": "A shopfront in the ground floor of a brick terraced house, with flats above: the shop of every Belgian shopping street.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "bel-winkelhuis-enduit": {
+   "description": "The same with a rendered or painted front.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  }
+ }
+}

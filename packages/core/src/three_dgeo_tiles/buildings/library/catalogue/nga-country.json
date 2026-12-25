@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "nga-apartment-tower": {
+   "description": "The twelve- to twenty-storey apartment towers of Ikoyi, Victoria Island and Abuja: rendered concrete with balconies.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-bank-branch": {
+   "description": "A bank branch, telecom shop or car showroom: a two-storey block faced with aluminium composite panels in the company's colours and tinted glass.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-block-bungalow": {
+   "description": "The ordinary owner-built bungalow: sandcrete block, rendered and painted, sliding aluminium windows behind grilles, a fairly steep hipped roof of long-span aluminium sheet with a deep fascia, and a small front porch.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-block-of-flats": {
+   "description": "The owner-built block of four to eight flats on two to four floors: rendered block, sliding windows, balconies with block balustrades, an outside or central stair and a hipped long-span roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-block-warehouse": {
+   "description": "The usual warehouse or factory: rendered or bare block walls with high-level vent blocks, steel trusses and a long-span sheet roof, big steel doors.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-brazilian-storey-house": {
+   "description": "The storey house of the older Yoruba towns and Lagos Island: two floors of plastered mud or brick, moulded window surrounds and shutters, an upper veranda and a rusted hipped roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-container-shop": {
+   "description": "A shop in a converted shipping container or a welded steel kiosk at the roadside.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-duplex": {
+   "description": "The two-storey detached house of the planned estates: rendered block, a columned entrance with a balcony over it, and a tall many-hipped roof of stone-coated or long-span sheet.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-lockup-shop-row": {
+   "description": "A row of lock-up shops along a road or a compound wall: block cells of about three metres, each closed by steel double doors, under a zinc roof that overhangs the front.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-low-cost-estate-flats": {
+   "description": "Two- to four-storey walk-up blocks of the state low-cost estates of the 1980s, plain and repetitive, with open stairs and a low-pitched sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-modern-flats": {
+   "description": "The four- to six-storey apartment block of the 2010s on: white and grey render with dark accents, large sliding windows, glass balustrades, the roof hidden behind a parapet.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-mud-house-zinc": {
+   "description": "The older village and small-town house of the south and middle belt: laterite mud walls, sometimes cement-plastered, timber shutters, a hipped roof of rusted corrugated sheet.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-mud-thatch-house": {
+   "description": "The rectangular mud room under a hipped grass roof, of middle-belt and northern farm compounds.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and colours are judgement. The round thatched rooms and granaries that make up most such compounds are not included because a round plan cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-northern-compound": {
+   "description": "The walled family compound of the far north: mud-plastered rooms with few openings around a courtyard, flat mud roofs with water spouts, increasingly re-roofed in zinc.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-northern-farm-compound": {
+   "description": "Rooms of a walled farm compound in the far north: mud walls and flat mud roofs, a few re-roofed in zinc.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-old-town-mud-row": {
+   "description": "One house of a run: the close-packed mud houses of the old city cores such as Ibadan, wall to wall under a sea of rusted roofs.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-poultry-house": {
+   "description": "A long, low poultry house: a block dwarf wall with wire mesh above, under a zinc roof with deep eaves.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-quarters-semi-bungalow": {
+   "description": "The pair: the low-cost and staff-quarters bungalows of government estates of the 1960s to 1980s.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-rendered-office-block": {
+   "description": "The four- to seven-storey office or government secretariat block of the 1960s to 1980s: a concrete frame with louvre windows between projecting fins and slabs.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-rooming-house": {
+   "description": "The single-storey rooming house called face-me-I-face-you: a long block of rooms on either side of a central passage, door in the narrow front, louvre windows, a rusted zinc roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-row-of-rooms": {
+   "description": "The whole row: single rooms or room-and-parlour units side by side under one mono-pitch zinc roof, each with its own door to the yard.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-semi-detached-duplex": {
+   "description": "The pair: two mirrored two-storey houses under one tall hipped roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-shopping-plaza": {
+   "description": "The plaza: shops opening off access balconies on two or three floors round a small forecourt, rendered and painted, with signboards across the front.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-storey-building-shops": {
+   "description": "A two- or three-storey building on a commercial street with shops on the ground floor and rooms or offices above, with a front balcony.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-storey-rooming-block": {
+   "description": "Two- and three-storey rooming houses with rooms along a central passage on each floor and shared facilities behind.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-storey-rooming-row": {
+   "description": "One house of a row: a two-storey rooming house filling its narrow plot in the dense older districts, with a front balcony.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-terrace-duplex": {
+   "description": "One house of a row: the two- and three-storey terrace duplexes of the new estates of Lagos and Abuja.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-unrendered-block-house": {
+   "description": "A sandcrete-block house occupied before it is rendered, grey and streaked, with a zinc or aluminium roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-unrendered-flats": {
+   "description": "A block of flats left in bare sandcrete block, or with old render gone grey and streaked.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-village-block-house": {
+   "description": "The newer village house in block, rendered or not, under a hipped zinc or aluminium roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nga-village-mud-house": {
+   "description": "The farming family's house in the south and middle belt: mud walls, a veranda at the front, a hipped rusted zinc roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

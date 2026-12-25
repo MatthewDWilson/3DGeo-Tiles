@@ -6,6 +6,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Country-wide building style packs (workstream I, library 0.4.0): 128 packs `<iso3>-country` (6,028 looks) for countries the survey does not cover yet, across Europe, Asia, the Pacific, Latin America and the Caribbean, Africa and the Middle East, at the owner's request (hub #41, 2026-12-23 21:51 UTC). They are first drafts from general knowledge with no sources consulted: confidence is low, and each pack's note in `docs/reference/building-styles/packs/` says which regions would need their own pack. The library now holds 199 packs.
 - Contact sheets: a strip is cropped to its buildings without the sky.
+- The library's catalogue is split: each pack's entries are in `catalogue/<pack_id>.json` (`packs.load_catalogue()`), because the single file passed the 2 MB limit on tracked files.
 - Nothing in a build uses the library yet, so products are unchanged.
 
 ## [0.123.0] — 2026-12-25

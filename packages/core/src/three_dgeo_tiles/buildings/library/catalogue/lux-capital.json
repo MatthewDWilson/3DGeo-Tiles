@@ -1,0 +1,50 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "capital-quarter-terrace-house": {
+   "description": "The street house of the city's older quarters (Bonnevoie, Limpertsberg and the like): two storeys, two or three window axes, built to the street line, cream or off-white render with sandstone-coloured surrounds, portrait windows with roller blinds, a slate roof with almost no eaves. Drawn as one house of a row.",
+   "evidence": "New look. Form, colours, surrounds and eaves: one photograph (lux-36) and an aerial view (lux-37). Roof colours: measured (the Luxembourg City site's orthophoto palette, lux-2, pooled over all buildings and seen from above). Weight: the survey's gable share (0.70) split with the other gable looks, judgement; the national census puts 49% of terraced houses before 1946. Windows, door and sizes: judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "capital-stone-clad-office": {
+   "description": "The Kirchberg office or institution building: a flat-roofed slab of about six storeys clad in pale stone or stone-coloured panels, with long bands of dark glass.",
+   "evidence": "New look. Weight: the survey's stone share for offices (0.20), judgement. Pale stone and banding: one distant aerial view (lux-38) and the description of the district (lux-21). Roof materials, windows and sizes: judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "capital-stone-clad-tower": {
+   "description": "A Kirchberg tower of about twenty storeys in pale stone or stone-coloured panels with bands of dark glass.",
+   "evidence": "New look. That towers of twenty storeys or more stand on Kirchberg, in glass and pale stone or precast: one distant aerial view (lux-38) and literature (lux-21). Weight and everything else: judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "capital-stone-front-town-house": {
+   "description": "A town house whose street front is in dressed Luxembourg sandstone, three storeys under a slate roof. Drawn as one house of a row.",
+   "evidence": "New look. Weight: the survey's stone share for rows (0.10) less a little, judgement. The stone: literature (lux-25). Colours and windows: judgement; roof colours measured (lux-2). Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "capital-three-storey-town-house": {
+   "description": "The taller street house of the inner quarters and the station district: three storeys, two or three axes, cream render, stone surrounds, a double door, French balconies, a slate roof. Drawn as one house of a row.",
+   "evidence": "New look. Storeys (2-3): the survey row. Weight, windows, door, balconies: judgement; colours as the terrace house (lux-36); roof colours measured (lux-2). Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "capital-town-apartment-house": {
+   "description": "The apartment house of 1900 to 1950 in a city street: four storeys of flats built like a tall town house, cream render with stone surrounds, a double door, French balconies and a slate roof.",
+   "evidence": "New look. That older blocks are town-house rows of three to five storeys with pitched or mansard slate roofs: the survey text, from an aerial view (lux-37) and the city's rules (lux-13). Weight: the survey's gable share (0.25) split with the plain post-war block, judgement. Roof colours: measured (lux-2). Windows, door, colours: judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "capital-villa": {
+   "description": "The villa or large house of 1920 to 1960 in the city's outer quarters and the first suburbs: two storeys and an attic under a hipped slate roof, pale render, stone or render surrounds, a projecting wing or bay, a porch at the door.",
+   "evidence": "New look. That such houses are in the city: the survey text (villas and houses of 1920-1960), which rests on no photograph. Weight: the survey's hip share (0.25) less the bungalow, judgement. The L plan, porch, windows and colours: judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  }
+ }
+}

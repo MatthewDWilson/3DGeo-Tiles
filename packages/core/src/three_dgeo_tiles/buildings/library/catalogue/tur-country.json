@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "tur-apartman": {
+   "description": "The building most people in Türkiye live in: a concrete-frame apartment house (apartman) of four to six storeys, one of an unbroken street front, rendered and painted cream, white or a pastel, a balcony to every flat, shops on the ground floor in main streets, a low hip roof of red tile with solar heaters and satellite dishes.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-betonarme-ev": {
+   "description": "The ordinary house of villages and small towns: reinforced-concrete frame with hollow-brick infill, two storeys, rendered and painted, a balcony across the upper floor, a low hip roof of red interlocking clay tile carrying a solar water heater.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-bitisik-aile-evi": {
+   "description": "One building of a continuous street front in a town or older city district: concrete frame, two or three storeys with a flat for each generation of a family, balconies to the street, sometimes a shop or garage below.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-briket-ahir": {
+   "description": "Low shed for cattle, sheep or poultry of unrendered concrete block or hollow brick with small high openings and a sheet-metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-dukkan": {
+   "description": "One- or two-storey concrete-frame building of small shops with roller shutters and large signs, an office, tea house or store above. The ordinary commercial building of small towns and neighbourhood streets.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-eski-carsi": {
+   "description": "Row of small stone or timber-fronted shops in an old market quarter (çarşı, arasta), each a single bay with wooden shutters under a continuous tiled roof with deep eaves.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-eski-sira-ev": {
+   "description": "One house of an old Ottoman-period quarter (Safranbolu, Beypazarı, Bursa, old Ankara): stone ground floor, timber-framed and plastered upper floor that juts over the street with rows of tall windows, wide eaves, barrel-tile roof. Boarded versions stand in Istanbul.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-gecekondu": {
+   "description": "One of the closely packed self-built houses (gecekondu) on the hillsides of the big cities: brick or block, roughly rendered and colour-washed, a low tiled or sheet roof. Many have been replaced by apartment blocks.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-ikiz-villa": {
+   "description": "Semi-detached pair of estate villas (ikiz villa), two storeys and a roof room, white or cream render, balconies, red tile hip roof. Drawn as the pair.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-is-hani": {
+   "description": "Five- to seven-storey concrete block of small offices, surgeries and workshops over ground-floor shops and an arcade (iş hanı, pasaj), in the street front of every city centre: bands of windows, render or mosaic between them, the facade crowded with signs.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-karadeniz-ahsap-ev": {
+   "description": "Scattered hillside farmhouse of the eastern Black Sea (Rize, Trabzon, Artvin): stone ground floor, upper floor of dark chestnut boards or timber frame filled with stone, wide hip roof; a raised timber granary stands beside it.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-kerpic-ahir": {
+   "description": "Mud-brick stable, store or straw barn of the interior plateau with a flat earth roof, the walls eroding where they are not replastered each year.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-kerpic-ev": {
+   "description": "Single-storey mud-brick house of central, eastern and south-eastern Anatolian villages with a flat earth roof on poplar beams, now often covered by a low sheet-metal roof; few small windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-konut-kulesi": {
+   "description": "Point block of twelve to twenty storeys in a mass-housing or developer estate: tunnel-form concrete, pastel render with a few coloured bands, a balcony to each flat and, characteristically, a red hip roof on top.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-koy-evi": {
+   "description": "Two-storey village farmhouse: store, stable or tractor space on the ground floor and the dwelling above, reached by an outside stair to a balcony; rendered or part-rendered block and brick, tiled hip roof, an outbuilding wing making an L.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-koyu-modern-villa": {
+   "description": "Anthracite-rendered or dark stone-clad flat-roofed villa with large glazing. Rare: dark houses are unusual in Türkiye, where white and pastel render dominate.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-mozaik-apartman": {
+   "description": "Apartment building of the 1960s to 1980s faced in small glass mosaic tile (BTB) in beige, pale blue or green, with long balconies and wide windows; typical of the middle-class districts of Istanbul, Ankara and İzmir.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-prefabrik-fabrika": {
+   "description": "Factory or warehouse of an organised industrial zone (OSB): precast concrete columns and roof beams, precast wall panels or brick infill with a band of high windows, a low double-pitched sheet roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-sanayi-sitesi": {
+   "description": "Long concrete-frame row of identical small workshops, each a five-metre bay with a roller door and a sign: car repairers, metalworkers and joiners in the small-industry estate of every town.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-sira-villa": {
+   "description": "One house of a row of three-storey estate villas (tripleks), rendered, with a small front garden and balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-site-blok": {
+   "description": "Free-standing block of eight to ten storeys in a walled estate (site) or urban-renewal plot: insulated render in two or three colours, glass-fronted balconies, PVC windows, usually still a tiled hip roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-site-villa": {
+   "description": "Two- or three-storey villa in a gated estate (site) on the coasts and city edges: white or cream render, stone-faced base, balconies and a terrace, broken hip roof of red tile, on an L plan.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-sivasiz-apartman": {
+   "description": "Apartment house occupied but never rendered, the concrete frame and red hollow brick bare, starter bars standing on the roof slab. Commonest in the east and south-east and on city fringes.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-sivasiz-tugla-ev": {
+   "description": "Self-built house left without render: the concrete frame and red hollow-brick infill show, the flat slab on top keeps its starter bars for another storey or carries a light sheet roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-tas-dam": {
+   "description": "Rubble-stone barn, hay store or animal house of the Aegean, Taurus and Anatolian uplands, almost windowless, with a low tile, earth or sheet roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-tas-koy-evi": {
+   "description": "Two-storey rubble-stone house of Aegean, Mediterranean-mountain and central Anatolian villages, sometimes limewashed, small shuttered windows, a timber balcony, low roof of old barrel tile.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-tas-sira-ev": {
+   "description": "One house of a stone-built old town: the cut-stone houses of the Aegean coast (Ayvalık, Foça, Alaçatı) and of Kayseri, Mardin and Gaziantep, the latter with flat roofs.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-toki-blok": {
+   "description": "Block of a state mass-housing estate (TOKİ), tunnel-form concrete, five to eight storeys in its lower variants: plain pastel render with a few bands, small balconies, red hip roof; identical blocks in rows on the edge of every city.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-yazlik": {
+   "description": "Whitewashed two-storey holiday house of the Aegean and Mediterranean coasts (Bodrum and the like): cubic, flat roof terrace with a water tank, blue or white shutters, a pergola at the door.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "tur-yazlik-apartman": {
+   "description": "Three- or four-storey white block of holiday and resort-town flats, deep balconies on every floor, a flat roof crowded with solar water heaters and tanks.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  }
+ }
+}

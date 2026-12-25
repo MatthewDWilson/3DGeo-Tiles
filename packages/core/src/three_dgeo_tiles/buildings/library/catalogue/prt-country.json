@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "prt-armazem-agricola": {
+   "description": "A store, winery shed, poultry or pig house of bare or whitewashed concrete block or hollow brick under a fibre-cement or metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-casa-emigrante": {
+   "description": "The house built across the north and centre from the 1970s to the 1990s, often by returning emigrants: living floors raised over a garage and store, an outside stair to a first-floor veranda, rendered or part tiled, a steeper tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-casa-granito": {
+   "description": "A two-storey house of exposed granite blocks, with the living floor above a store and an outside stone stair, in Minho, Trás-os-Montes and the Beiras.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-casa-rural-granito": {
+   "description": "The farmhouse of Minho, Trás-os-Montes and the Beiras: rubble granite, animals and store below, living floor above reached by an outside stair and veranda, sheds forming an L.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-casa-rural-rebocada": {
+   "description": "A plain rendered and whitewashed farmhouse with a tiled gable roof, found throughout the centre and the coast.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-casa-terrea": {
+   "description": "A low, whitewashed single-storey house with a blue or ochre band round the base and the openings, and a prominent chimney: the house of the Alentejo, Algarve and the central coast.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-casa-terrea-banda": {
+   "description": "One house of a row: the single-storey whitewashed street house of southern towns and villages, with a coloured band at the base and round the door.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-casa-urbana-azulejo": {
+   "description": "One house of a row: the narrow, tall town house of Porto, Lisbon, Aveiro and Ovar, its front covered in glazed tile, with granite or limestone surrounds and iron balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-casa-urbana-granito": {
+   "description": "One house of a row: a town house of exposed granite in the towns of the north and the Beiras.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-casa-urbana-rebocada": {
+   "description": "One house of a row: a two- or three-storey rendered town house, white or pastel, with stone surrounds to tall windows and iron balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-casa-xisto": {
+   "description": "A small house and byre of dark schist in the hills of the centre and the Douro, with a slate or tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-escritorios-pedra": {
+   "description": "A bank, ministry or company office of the 1940s to 1970s faced in pale limestone, with a regular grid of windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-escritorios-rebocado": {
+   "description": "A five-storey block of a historic commercial street (the Lisbon Baixa and its like) used for shops and offices.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-fabrica-antiga": {
+   "description": "A rendered brick factory, cork works, cannery or textile mill of 1900 to 1960 with large multi-pane windows and a sawtooth or tiled gable roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-loja-rebocada": {
+   "description": "A single-storey white rendered café, restaurant or shop beside a road, with a glazed front and an awning.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-monte-alentejano": {
+   "description": "The long, low, whitewashed single-storey farm of the Alentejo and inland Algarve, with a blue or ochre band, few small windows and big chimneys.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-moradia-azulejo": {
+   "description": "A house whose street front is covered in patterned or plain glazed tile (azulejo), common on the northern and central coast.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-moradia-em-banda": {
+   "description": "One house of a row: a row house of the housing estates since the 1980s, two storeys over a garage, white render, tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-moradia-escura": {
+   "description": "A recent house in dark grey render, panels or slate cladding. Dark houses are rare in Portugal; this look keeps the small share they have.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-moradia-geminada": {
+   "description": "A pair of semi-detached houses drawn as the pair: white render, hipped tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-moradia-moderna": {
+   "description": "A recent house of white flat-roofed volumes with large dark-framed openings, common in new suburbs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-moradia-rebocada": {
+   "description": "The ordinary Portuguese family house (moradia) since the 1970s: one or two storeys of rendered brick, white or pale, stone or painted window surrounds, roller shutters, a hipped roof of red clay tile. Drawn with an L plan.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-pavilhao-prefabricado": {
+   "description": "The industrial-estate unit (pavilhão): precast concrete frame and wall panels, or panels below and metal sheet above, a high strip of windows, a low-pitched metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-predio-antigo": {
+   "description": "A four- or five-storey block of the eighteenth and nineteenth-century streets of Lisbon, Porto and the older towns: regular tall windows, limestone or granite surrounds, an iron balcony at each, shops below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-predio-azulejo": {
+   "description": "A block faced in small glazed or ceramic tile in beige, brown, green or blue, built everywhere from the 1960s to the 1980s.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-predio-loja": {
+   "description": "A two-storey rendered building on a town street with a shop or café below and a flat above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-predio-moderno": {
+   "description": "A block built since 2000: white and grey insulated render or stone cladding, deep balconies with glass fronts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-predio-rebocado": {
+   "description": "The ordinary block of the towns and suburbs, 1960s to 1990s: four to six storeys, rendered and painted, balconies (many since glazed in), roller shutters, shops below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-predio-suburbano-alto": {
+   "description": "An eight- to twelve-storey rendered slab of the dormitory suburbs of Lisbon and Porto.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "prt-torre-habitacao": {
+   "description": "A twelve- to twenty-storey residential tower of the suburbs of Lisbon and Porto: rendered or tiled concrete frame, balconies on every floor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Portugal, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  }
+ }
+}

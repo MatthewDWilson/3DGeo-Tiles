@@ -1,0 +1,200 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "jpn-alc-factory": {
+   "description": "A modern factory in an industrial estate: lightweight concrete or sandwich panel walls in off-white, a nearly flat metal roof, a band of windows.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-alc-three-storey-apartment": {
+   "description": "A three-storey steel-frame rental block walled in painted lightweight concrete panels, with an outside stair.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-apaato-two-storey": {
+   "description": "The cheap rental block ('apaato'): a long two-storey timber or light-steel building of four to ten small flats in siding, with an outside steel stair and an open gallery to the doors.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-danchi-slab": {
+   "description": "The post-war estate block: a five-storey walk-up concrete slab, painted cream or off-white with the block number on the gable, stairs between each pair of flats and balconies along the south.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-dark-metal-townhouse": {
+   "description": "One house of a row. A new narrow city house in black or charcoal ribbed metal sheet.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-farmhouse-kawara": {
+   "description": "The farmhouse of the rice plains: a broad house of plaster and dark timber under a big tiled roof with deep eaves, a wing at right angles, standing in a yard with stores and trees.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement. The hip stands in for the hip-and-gable (irimoya) roof.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-galvalume-box-house": {
+   "description": "The fashionable new house: a plain box in black, navy or charcoal ribbed galvanised-aluminium sheet with few, small windows to the street and a single low-pitched metal roof with almost no eaves. The dark house of Japan's new suburbs.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-kanban-shop-old": {
+   "description": "A pre-war or early post-war timber shop with a flat mortar or sheet-copper front that hides the roof (the front parapet cannot be drawn).",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-kura-storehouse": {
+   "description": "The thick-walled fireproof store of a farm or merchant: white plaster, a tiny shuttered window, a tiled gable roof.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-machiya-townhouse": {
+   "description": "One house of a row. The old merchant town house: a narrow, deep timber front with lattice screens, a low upper floor and a kawara roof with its eaves to the street.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-metal-covered-minka": {
+   "description": "A single-storey thatched farmhouse whose steep roof was later covered in red, blue or brown painted sheet metal; common in the north and the hills.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-mortar-kawara-house": {
+   "description": "The post-war timber house: sprayed mortar render in cream or grey-beige over a timber frame, a heavy roof of grey, silver or blue glazed kawara tile with deep eaves, often with a lower pent roof between the floors (which the format cannot draw).",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-mortar-nagaya": {
+   "description": "One house of a row. The post-war timber row house (nagaya) of the older inner suburbs, in weathered mortar render under tile or sheet metal.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-narrow-three-storey-house": {
+   "description": "One house of a row. The city-fringe mini-development house: three storeys on a tiny plot, wall almost touching its neighbours, a car space cut into the ground floor (not drawn).",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-pencil-building": {
+   "description": "The mixed-tenant building of every Japanese city centre: six to ten storeys on a plot one or two bays wide, tile or panel walls, a shop below and bars, clinics and offices above, signs up the whole height.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-render-mansion-lowrise": {
+   "description": "A three- or four-storey concrete block of flats on a small city plot, painted or sprayed in pale colours, with balconies on the sunny side.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-roadside-store": {
+   "description": "The convenience store, family restaurant or chemist on a main road: a low flat-roofed box of white or brown panels with a fully glazed front, standing behind its car park.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-sawtooth-factory": {
+   "description": "An old textile or machine works under a sawtooth roof, in weathered sheet or boards; found in the old weaving and engineering towns.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-sheet-implement-shed": {
+   "description": "A small open-fronted shed of sheet metal on steel pipe or timber for the tractor and rice machinery.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-shop-house-siding": {
+   "description": "The shop of a local shopping street: a two-storey house with the whole ground floor open as a shopfront under an awning and the family's rooms above.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-siding-house-gable": {
+   "description": "The ordinary Japanese house since about 1990: a compact two-storey timber-frame box clad in factory-made ceramic siding in cream, beige, pale grey or white, sliding aluminium windows, a low gable roof of thin slate-like sheets or metal. The front door sits under a small canopy.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-siding-house-hip": {
+   "description": "The same siding-clad two-storey house under a hip roof, common on builder estates of the 1980s to 2000s.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-siding-house-l": {
+   "description": "A larger siding-clad house with a projecting front wing, on wider suburban and provincial plots.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-terrace-house-siding": {
+   "description": "One house of a row. A two-storey rental or estate terrace ('terrace house') of three to six dwellings in siding, each with its own door and small balcony.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-three-storey-tile-shop": {
+   "description": "A narrow three-storey concrete or steel building near a station: a shop at street level, a clinic, school or bar above, tiled walls hung with signs.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-tile-clad-mansion": {
+   "description": "The owner-occupied concrete apartment block ('mansion'): seven to twelve storeys faced in small beige, brown or grey tiles, continuous balconies along the south side and an open access gallery along the north.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-tile-office-block": {
+   "description": "A plain tile-faced office block of the 1970s to 1990s with bands of windows.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-timber-barn": {
+   "description": "The barn beside the farmhouse: dark boards or sheet on a timber frame, a wide sliding door, tile or sheet roof.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-timber-kawara-house-l": {
+   "description": "The older house of country towns and villages: dark charred or stained cedar boards below white plaster (one material here), wide sliding openings, a big roof of grey kawara with deep eaves, and a wing at right angles. Many have one storey with a smaller upper floor.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement. The hip stands in for the hip-and-gable (irimoya) roof.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-tower-mansion": {
+   "description": "The residential tower of the bay areas and station redevelopments: thirty to fifty storeys, square in plan, ringed by continuous balconies with glass fronts.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-town-workshop": {
+   "description": "The small factory among houses: a two-storey steel-frame shed in corrugated or ribbed sheet, a wide shutter door to the lane, often with the owner's flat upstairs.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "jpn-white-cube-house": {
+   "description": "A modern white rendered or flat-panelled cube with a nearly flat roof and small square windows.",
+   "evidence": "The writer's general knowledge of Japan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  }
+ }
+}

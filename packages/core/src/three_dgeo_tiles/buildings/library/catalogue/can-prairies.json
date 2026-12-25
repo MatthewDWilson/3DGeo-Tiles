@@ -1,0 +1,68 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "on-dark-infill-house": {
+   "description": "A recent infill house: a flat-roofed box in charcoal or black cladding with large windows.",
+   "evidence": "Changed copy of the can-ontario look of the same id: dark fibre-cement panel instead of dark brick. Dark houses are rare on the Prairies outside recent infill in Calgary and Edmonton; the weight is judgement. Colours, windows and sizes: judgement, as in the Ontario pack. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-gambrel-barn": {
+   "description": "A timber barn under a gambrel roof, boarded and painted red or left to weather, with a hay loft above the stable.",
+   "evidence": "Changed copy of the can-ontario look of the same id: no stone foundation storey (a low concrete base), and a higher weight. Gambrel-roofed timber barns as the Prairie type: literature. Weight: judgement from the survey's gambrel share (0.35). Colours, windows and sizes: judgement, as in the Ontario pack. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "pr-arched-machine-shed": {
+   "description": "An arched shed of curved corrugated steel for machinery and grain, with flat end walls and a large sliding door.",
+   "evidence": "Arched machine sheds: literature. Weight: the survey's judgement share for barrel roofs (0.12). No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "pr-bi-level-house": {
+   "description": "A bi-level or split-entry house: the basement half out of the ground, the main floor half a flight up, in stucco with siding or brick trim under a low gable roof.",
+   "evidence": "Judgement throughout (the compiler's knowledge of Prairie suburbs of the 1960s to 1980s); the survey names bungalows and split-levels nationally. Weight: from the survey's render share (0.35). No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "pr-concrete-grain-terminal": {
+   "description": "A large inland grain terminal of slip-formed concrete silos or steel bins that replaced the country elevators: a blank grey mass about 40 m high.",
+   "evidence": "Timber elevators replaced by a few large concrete or steel terminals: literature. Weight, size and colours: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "pr-false-front-shop": {
+   "description": "The small-town main-street shop: a narrow timber building with its gable end to the street hidden behind a tall square false front, a shopfront below and one or two windows above.",
+   "evidence": "Timber shops with a boomtown false front hiding a gable roof on small-town main streets: literature. Weight: judgement from the survey's gable-roof share for shops (0.20). Colours: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "pr-foursquare-house": {
+   "description": "The Foursquare: a two-storey cube under a low-pitched hipped roof with dormers and a full-width front porch, in clapboard, wood shingle or brick, built from pattern-book and catalogue plans.",
+   "evidence": "Form (two storeys, low hipped roof with dormers, full-width porch, brick, clapboard or shingle walls, about 1907 to the 1920s): literature (Edmonton Historical Board). Weight: judgement from the survey's wood siding share (0.12). No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "pr-stucco-bungalow": {
+   "description": "The Prairie city bungalow: one storey over a raised basement, wood frame in stucco (often with glass or pebble dash) with wood trim and a band of horizontal siding, a picture window and a low hipped or gable roof with wide eaves.",
+   "evidence": "Post-war Winnipeg houses (stucco with wood trim, siding on the upper part, picture windows, low roofs with wide overhangs, asphalt shingles, colours): literature (Winnipeg Architecture Foundation). Weight: the survey's judgement share for render (0.35), split. One storey as the commonest height: the survey. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "pr-terracotta-office-block": {
+   "description": "An early steel-framed office building of six to twelve storeys faced in cream glazed terracotta, with large regular windows and a heavy cornice.",
+   "evidence": "Early Winnipeg office buildings faced in terracotta: literature. Weight and colours: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "pr-timber-grain-elevator": {
+   "description": "The Prairie landmark: a tall, nearly windowless timber elevator beside the railway, 24 m or more to a gable roof with a gable-roofed cupola, painted red until the late 1960s and in company colours after, with a low driveway shed and annex at its foot.",
+   "evidence": "Form, height, material and colour (timber, 24 m or taller, gable roof and cupola, 'CPR red' then company colours; 5,758 in 1933, far fewer now): literature (The Canadian Encyclopedia). Weight: judgement; they are few but tall and stand alone, so the weight is deliberately above their share of buildings. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  }
+ }
+}

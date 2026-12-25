@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "gha-apartment-tower": {
+   "description": "The twelve- to twenty-storey apartment towers of central Accra: rendered concrete with glazed balconies.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-block-bungalow": {
+   "description": "The owner-built family bungalow: rendered and painted sandcrete block, sliding or louvre windows behind grilles, a hipped or gabled aluminium-sheet roof and a front porch.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-block-warehouse": {
+   "description": "The usual warehouse or small factory: rendered or bare block walls with high-level vent blocks, steel trusses and a sheet roof, big steel doors.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-colonial-trading-house": {
+   "description": "The merchant's house of the old centres of Accra, Cape Coast and Kumasi: a store behind an arcade at street level, living rooms behind a shuttered veranda above.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-commercial-block": {
+   "description": "The four- to six-storey town-centre block of shops and offices: a rendered concrete frame with wide windows of blue or bronze tinted glass and signboards.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-compound-house": {
+   "description": "The compound house, home to several households: rows of single rooms with a veranda facing a shared courtyard on three sides, sandcrete block or rendered mud, louvre windows, low rusted sheet roofs.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-container-shop": {
+   "description": "A shop in a converted shipping container or a painted kiosk on the road verge, the commonest small business premises.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-estate-flats": {
+   "description": "Four-storey walk-up blocks built in groups by the pension fund and the state from the 1970s on, with open stair wells and a low-pitched sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-estate-house": {
+   "description": "The repeated two- and three-bedroom bungalow of the state and private housing estates.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-estate-semi": {
+   "description": "The pair: semi-detached bungalows of the state, company and pension-fund estates.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-modern-apartments": {
+   "description": "The five- to eight-storey apartment block of the better-off districts of Accra: white and grey render, large sliding windows and glass balustrades.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-mud-house-zinc": {
+   "description": "The village and old-quarter house of the forest and coastal belt: coursed mud (atakpame) or mud brick, the base often cement-plastered, timber shutters, a rusted two-pitch sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-mud-thatch-house": {
+   "description": "The rectangular mud or wattle-and-daub house under grass or palm thatch, of remoter forest, Volta and savanna villages.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and colours are judgement. The round thatched rooms of northern compounds are not included because a round plan cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-multi-storey-compound": {
+   "description": "Three- and four-storey rooming blocks of Kumasi and central Accra with rooms opening on continuous verandas at every floor and shops at street level.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-northern-compound": {
+   "description": "Rectangular rooms of a savanna compound in the northern regions: mud walls and flat mud or low sheet roofs round a yard.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-northern-farm-compound": {
+   "description": "Rectangular rooms of a savanna farm compound in the northern regions, mud-walled, with flat mud or low sheet roofs.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-old-town-row": {
+   "description": "One house of a run: the close-built plastered mud and block houses of the old coastal and market quarters, wall to wall under rusted roofs.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-poultry-house": {
+   "description": "A long, low poultry house: a block dwarf wall with wire mesh above, under a sheet roof with deep eaves.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-row-of-rooms": {
+   "description": "The whole row: single rooms and chamber-and-hall units for rent, side by side with a narrow veranda, under a mono-pitch sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-store-row": {
+   "description": "A row of stores along a road or the edge of a house plot: block cells closed by steel double doors under an overhanging sheet roof, painted with a paint or telecom brand's colours.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-storey-compound": {
+   "description": "The storey family house of Kumasi and the older towns: two floors of rooms behind continuous verandas with moulded balustrades, shops often let into the street side, a rusted hipped roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-storey-house": {
+   "description": "The two-storey family house of the newer suburbs: rendered block, a columned porch with a balcony above, balustrades, a hipped coloured-sheet or stone-coated roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-storey-shop-building": {
+   "description": "A two- to four-storey commercial building on a main road with shops below and offices or rooms off balconies above.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-townhouse": {
+   "description": "One house of a row: the two-storey townhouses of the gated communities of Accra and Tema.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-unrendered-block-house": {
+   "description": "A block house lived in before it is rendered, common on the growing edges of every town.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-unrendered-flats": {
+   "description": "A block of flats occupied in bare sandcrete block, often with the top floor unfinished.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-village-block-house": {
+   "description": "The newer village house in sandcrete block, rendered or not, under a sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-village-mud-house": {
+   "description": "The farming family's house in the forest belt: ranges of mud rooms round a swept yard under rusted two-pitch roofs.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gha-walkup-flats": {
+   "description": "The owner-built block of flats on two to four floors: rendered block, sliding windows, balconies with balustrades, an open stair and a hipped sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

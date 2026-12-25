@@ -1,0 +1,224 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "cod-adobe-house": {
+   "description": "A house of unfired earth bricks, bare or mud-plastered: the commonest house of Lubumbashi's outer districts, Mbuji-Mayi, Kananga and the towns of the interior.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-adobe-room-row": {
+   "description": "One room of a row of earth-brick rooms in the towns of Kasai and Katanga.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-adobe-store": {
+   "description": "A store of sun-dried brick for maize, cassava or tools.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-block-house": {
+   "description": "The house of a Kinshasa plot (parcelle) and of most city districts: cement block, plastered and painted at the front or left bare, steel windows with grilles, a low roof of corrugated sheets (toles), behind a wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-boutique-row": {
+   "description": "A line of one-room shops on the front of a plot, opening by steel doors, painted all over in the colours of a phone company, a beer or a paint brand.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-brick-depot": {
+   "description": "A warehouse, workshop or works building of the colonial years at river ports, railway yards and in Limete and the Katanga works: brick or rendered walls, steel trusses, rusted sheets.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-burnt-brick-house": {
+   "description": "A house of locally fired red brick, unplastered, as built in Katanga, the Kivus, Ituri and at missions everywhere.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-cite-maisonette": {
+   "description": "One house of a two-storey row in the same planned townships.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-cite-row-house": {
+   "description": "One house of a row in a planned township of the 1950s housing office (Lemba, Matete, Bandalungwa in Kinshasa; Ruashi in Lubumbashi): small rendered houses under fibre-cement sheets.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-colonial-modernist-block": {
+   "description": "A slab block of the 1950s in Gombe, central Lubumbashi and Bukavu: concrete frame, galleries, pierced screens, weathered paint.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-colonial-veranda-shop": {
+   "description": "The trading building of the old commercial streets (Kinshasa's Avenue du Commerce, Lubumbashi, Kisangani, Mbandaka): shops behind a colonnade, a flat or store above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-colonial-villa": {
+   "description": "A one-storey villa of the 1930s to 1950s in the former European quarters (Gombe, Lubumbashi, Bukavu, Kisangani): rendered brick, a deep veranda, wide eaves.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-depot-shop": {
+   "description": "A deep store for drinks, cement or flour with a wide shuttered front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-kiosk": {
+   "description": "A small stall of planks or sheets, or a container, selling phone credit, bread or drinks, at every corner.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-mine-plant-shed": {
+   "description": "A tall sheeted steel building of the copper and cobalt works of Katanga.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-mining-camp-semi": {
+   "description": "A pair of company houses in a workers' camp of the Katanga copper towns, the railways or a plantation: brick, bare or limewashed.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-modernist-office": {
+   "description": "An office block of the Boulevard du 30 Juin and of central Lubumbashi: concrete frame, ribbon windows behind sun-breakers.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-modernist-tower": {
+   "description": "An office or residential tower of the late colonial and Mobutu years in Gombe: concrete frame with fins or precast panels.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-new-gombe-block": {
+   "description": "A recent guarded apartment building in Gombe, Ngaliema or the Lubumbashi golf district.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-new-residential-tower": {
+   "description": "An apartment tower built in Gombe since about 2010.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-new-town-house": {
+   "description": "One house of a row in a new gated estate at Kinshasa or Lubumbashi.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Still rare; the weight may be too high.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-open-workshop": {
+   "description": "A roof of sheets on posts over a garage, timber yard or carpentry shop.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-palm-shelter": {
+   "description": "A roof of palm leaves on posts for meeting, cooking or drying.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-panel-glass-midrise": {
+   "description": "A bank, telecom or ministry building since about 2008.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-parcelle-room-row": {
+   "description": "One room of a row: several households rent one or two rooms each along the side of a plot, sharing the yard; block or adobe, tin roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-plank-barn": {
+   "description": "A shed of rough planks under tin on the dairy farms and smallholdings of the Kivus and Ituri.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Counted for the east only.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-plank-house": {
+   "description": "A house of sawn eucalyptus or forest planks on a timber frame under tin, the ordinary house of Goma, Bukavu, Butembo and the Kivu highlands, often on a base of dark lava stone.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The national weight is a guess; in Goma it is the main type.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-plantation-building": {
+   "description": "A long brick store, drying house or workshop of a colonial palm-oil, coffee or rubber plantation or a mission farm, many now half used.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many remain in use is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-rendered-walkup": {
+   "description": "An older or plainer block of flats or rooms, plastered and painted.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-shop-house": {
+   "description": "A frame building with shuttered shops below and rooms, a clinic, a church or a small hotel above; tiled or plastered front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-tiled-frame-block": {
+   "description": "The new building of every Kinshasa commune and of Lubumbashi and Goma: a concrete frame of three to six storeys with flats over shops, the front faced in ceramic tiles with blue or green glass and steel balustrades, the sides bare block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-tiled-frame-midrise": {
+   "description": "A commercial building of five to eight storeys in central Kinshasa or Lubumbashi: shops and galleries below, offices, a hotel or flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-township-flats": {
+   "description": "A walk-up block of the planned townships of the 1950s, with open stairs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-villa-l": {
+   "description": "A one- or two-storey villa of the better districts and new allotments: plastered block, columns at the porch, tiled trim, a steep roof of blue, red or green sheets.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-wattle-daub-house": {
+   "description": "The rectangular village house of the forest and savanna: a frame of poles filled with mud under a roof of palm leaf or grass, in a line along the road.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Kept low because the brief weights towns; it is the majority house in the countryside.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cod-wattle-daub-outbuilding": {
+   "description": "The small second building of a village household: kitchen, store or goat house.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

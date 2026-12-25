@@ -1,0 +1,44 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "brick-bungalow": {
+   "description": "Brick houses of the Great Lakes cities: the Chicago bungalow (one and a half storeys, narrow and deep on a lot about 7.5 m wide, hipped roof, limestone sills) and later brick-veneer ranches. Red, brown and buff face brick; a share is dark brown.",
+   "evidence": "Type: literature (over 80,000 Chicago bungalows). Weight: judgement guided by the Survey of Construction (brick 23% of new Midwest houses in 1973, 4% in 2025); the survey's 19% brick comes from the RECS microdata and was not used. Colours: judgement; the two darkest bricks (18% of the palette) are the dark share.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "brick-courtyard-block": {
+   "description": "Three- and four-storey brick walk-up blocks of the 1910s and 1920s wrapped around a planted court open to the street, with several entries off the court.",
+   "evidence": "Type: the survey's text. Weight and all appearance: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "brick-flats": {
+   "description": "The Chicago two- or three-flat and its Milwaukee and St. Louis cousins: a narrow, deep brick building of stacked flats with a projecting bay, a face-brick front, common-brick sides and a flat roof behind a parapet. Timber back porches.",
+   "evidence": "Type: literature and the survey's text. Weight: judgement (the survey's 58% brick for apartments is RECS microdata and was set aside). Colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "foursquare": {
+   "description": "The American Foursquare and its relatives of the 1890s to 1930s: a near-square two-and-a-half-storey box under a hipped roof with a centre dormer, wood or re-sided walls, wide eaves and a full-width front porch.",
+   "evidence": "Type: literature (American Foursquare, common in the Midwest). Weight: judgement. Colours and windows: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "greystone-flats": {
+   "description": "Chicago greystones: two- and three-flats of the 1890s to 1920s with a front of grey Indiana limestone, brick sides and a flat roof.",
+   "evidence": "Type: the survey's text. Weight and colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "split-level": {
+   "description": "Split-level, bi-level and raised-ranch houses of the 1955 to 1985 suburbs: a half-sunk lower floor with the garage, the entry between floors, siding above a brick or block lower wall, a low gable roof.",
+   "evidence": "Judgement throughout; the type is common knowledge, not in the survey's sources.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

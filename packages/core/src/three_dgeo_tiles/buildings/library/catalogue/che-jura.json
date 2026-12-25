@@ -1,0 +1,68 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "che-ju-farmhouse-type-flats": {
+   "description": "The small-town multi-family house that grew out of the farmhouse, one flat per floor: a broad three-storey rendered house under a hipped tiled roof.",
+   "evidence": "Type: literature (HLS, survey source che-6, for Le Locle). Size, roof form, weight and colours: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ju-grid-town-block": {
+   "description": "The block of La Chaux-de-Fonds and Le Locle: a plain rendered house of flats of three to five storeys on the street grid, regular stacked portrait windows with shutters, a limestone base, a tiled gable roof with the ridge along the street.",
+   "evidence": "Era and storeys: statistics (GWS: 37% of multi-family houses built before 1919, 38% three storeys, 23% four, 17% five or more). Type: literature (survey sources che-27, che-6). Window pattern and shutters: the survey's judgement. Weight, wall and roof shares and all colours: judgement; the survey gives no colours for the Jura. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ju-grid-town-shop-block": {
+   "description": "A grid-town block with shop fronts on the ground floor and flats above, as on the main streets of La Chaux-de-Fonds and Le Locle.",
+   "evidence": "The survey has no regional evidence for shops. Derived from the grid-town block (literature, che-27); everything else is judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ju-limestone-village-house": {
+   "description": "The old house of the Jura villages: thick limestone walls under pale lime render, two storeys, small portrait windows with shutters and stone surrounds, a wide tiled roof of moderate pitch with clipped gables.",
+   "evidence": "Era and storeys: statistics (GWS, cantons NE and JU). Type: literature (survey: 24% of houses predate 1946; rendered limestone is the region's old stock). Weight, wall and roof shares and all colours: judgement; the survey gives no colours for the Jura. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ju-long-stone-farmhouse": {
+   "description": "The later Jura farm with the ridge turned along the slope, about 30 m by 15 m, here in bare limestone under a tiled or fibre-cement roof.",
+   "evidence": "Size and turned ridge: literature (survey source che-41). Bare stone wall share: the survey's judgement (stone 0.25 of farm buildings). Roof form, weight and colours: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ju-old-town-street-house": {
+   "description": "One house of a row in the old towns (Porrentruy, Delemont, Neuchatel, Le Landeron): three storeys of rendered limestone, narrow front, portrait windows with shutters, steep tiled roof with the eaves to the street.",
+   "evidence": "The survey found no evidence on row houses in the Jura; this look and its weight are judgement from the agent's general knowledge of the old towns. Colours: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ju-pasture-barn": {
+   "description": "A low stone shelter and hay barn on the wooded pastures (loge), without windows, under a fibre-cement or sheet-metal roof.",
+   "evidence": "Not in the survey; judgement from the agent's general knowledge. Weight, materials and colours: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ju-plateau-farmhouse": {
+   "description": "The farmhouse of the high Jura: dwelling, byre and barn under one wide, low-pitched roof that holds the snow, rendered limestone walls with few small windows, a large barn door in the gable front.",
+   "evidence": "Type, low pitch and gable front: literature (survey sources che-9, che-41). Fibre cement replacing tile: literature (che-41). Size, pitch value, weight, shares and colours: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ju-stone-house": {
+   "description": "A house of bare pale Jura limestone, two storeys under a tiled gable roof. The survey puts stone walls at about 6% of houses.",
+   "evidence": "Wall share: the survey's judgement (stone 0.06). Weight, wall and roof shares and all colours: judgement; the survey gives no colours for the Jura. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ju-watch-factory": {
+   "description": "A watch factory of the Jura towns: a long, narrow rendered block of two to four storeys with tall windows set close together to light the benches, under a low hipped or flat roof.",
+   "evidence": "The survey notes that watch factories with large windows are known in the towns but that no source was read. The whole look, its weight and colours are judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  }
+ }
+}
