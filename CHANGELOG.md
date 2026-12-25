@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.139.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.8.0): wall and roof colours of 15 more country packs (Italy, Poland, the Netherlands, India, China, Indonesia, Türkiye, Egypt, Nigeria, Viet Nam, Thailand, the Philippines, Pakistan, Bangladesh, South Korea) checked against Wikimedia Commons photographs and corrected; notes and provenance in `docs/reference/building-styles/photos/`. Products unchanged.
+
 ## [0.137.0] — 2026-12-25
 
 - Roof relief as an optional style key (workstream H, ADR 0118 amended; the owner's request on hub #41): `building.roof_texture.relief` gives each listed roof pattern a normal map of its ribs, courses, seams or stones, and `relief_px` sets how sharp it is from very close. Off in every shipped style, so default products are unchanged. Plan §5.4 gains one bullet for it.
