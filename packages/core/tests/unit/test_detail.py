@@ -205,3 +205,43 @@ def test_style_schema_accepts_detail_and_no_style_sets_it() -> None:
     for doc in bad:
         with pytest.raises(jsonschema.ValidationError):
             jsonschema.validate(doc, schema)
+
+
+def test_wave_normal_map_matches_the_ripple_texture() -> None:
+    """ADR 0117: the water's normal map is the slope of its own ripple pattern."""
+    from three_dgeo_tiles import textures
+
+    png = detail.wave_normal_png(128, 24.0, 0.12, 0)
+    assert png == detail.wave_normal_png(128, 24.0, 0.12, 0)
+    assert len(png) < 30_000  # every water tile carries a copy
+    n = _rgb(png) / 255 * 2 - 1
+    assert n.shape == (128, 128, 3)
+    np.testing.assert_allclose(np.linalg.norm(n, axis=2), 1.0, atol=0.02)
+    assert (n[..., 2] > 0.5).all()
+    assert abs(n[..., 0].mean()) < 0.01 and abs(n[..., 1].mean()) < 0.01  # it tiles
+    assert (_rgb(detail.wave_normal_png(128, 24.0, 0.0, 0)) == (128, 128, 255)).all()
+    # red falls where the ripple field rises to the east, green where it rises with the rows
+    h = textures.water_waves(0, 256).reshape(128, 2, 128, 2).mean(axis=(1, 3))
+    east = np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)
+    rows = np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)
+    assert np.corrcoef(east.ravel(), n[..., 0].ravel())[0, 1] < -0.95
+    assert np.corrcoef(rows.ravel(), n[..., 1].ravel())[0, 1] < -0.95
+    other = _rgb(detail.wave_normal_png(128, 24.0, 0.12, 1))
+    assert (other != _rgb(png)).any()
+
+
+def test_style_schema_accepts_water_waves_and_no_style_sets_them() -> None:
+    schema = json.loads((STYLES / "schema.json").read_text())
+    for path in sorted(STYLES.glob("*.json")):
+        if path.name != "schema.json":
+            assert "waves" not in json.loads(path.read_text()).get("water", {}), path.name
+    jsonschema.validate(_style(water={"waves": {"relief_m": 0.12, "roughness": 0.1}}), schema)
+    jsonschema.validate(_style(water={"waves": {"relief_m": 0.12}}), schema)
+    for waves in (
+        {"roughness": 0.1},
+        {"relief_m": 0.0},
+        {"relief_m": 2.0},
+        {"relief_m": 0.1, "x": 1},
+    ):
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(_style(water={"waves": waves}), schema)

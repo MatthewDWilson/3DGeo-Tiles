@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "rwa-adobe-house-sheet": {
+   "description": "The ordinary Rwandan house, in the countryside and on the hillsides of the towns: sun-dried mud brick (rukarakara) with a mud or thin cement plaster, steel door and windows, a low iron-sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-adobe-house-tile": {
+   "description": "The same mud-brick house roofed with locally fired clay tiles, as is common in the south and west.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The share of tile against sheet is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-brick-apartments": {
+   "description": "A block of flats in fired face brick with exposed concrete floor bands, as in Kigali's affordable-housing schemes and estates.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-brick-house": {
+   "description": "A house of fired brick left as face brick with struck joints, a finish much liked in Rwanda for houses as well as schools and offices.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-brick-office": {
+   "description": "A ministry, district office or institute in fired face brick with concrete bands.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-brick-room-row": {
+   "description": "One unit of a row of rented rooms in unplastered fired brick.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-brick-shop-row": {
+   "description": "A row of shops or a small market block in face brick.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-brick-warehouse": {
+   "description": "A warehouse or small factory with plastered or bare brick walls and a steel-trussed sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-commercial-complex": {
+   "description": "The newer commercial building of central Kigali: five to eight storeys of shops and offices clad in aluminium composite panel and blue or green glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-commercial-house": {
+   "description": "Shops below and offices or lodgings above on a concrete frame, faced in plaster, tile or aluminium panel with tinted glass; towns have replaced many old shop rows with these.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-cow-shed": {
+   "description": "A zero-grazing stall for one or two cows, of poles under sheets or tiles, beside the house.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-craft-workshop": {
+   "description": "A long steel-framed roof with part-open sides where carpenters, welders and mechanics work, as built in each district's craft centre.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-eight-in-one": {
+   "description": "Eight dwellings on two storeys with outside stairs and an access balcony, in a government model village.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-estate-town-house": {
+   "description": "One house of a row in a planned Kigali estate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-farm-adobe-house": {
+   "description": "The farmhouse of the terraced hills: mud brick, mud-plastered, among bananas.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-farm-store": {
+   "description": "A cooperative's store for maize, beans or coffee, in fired brick with a wide door.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-farm-tile-house": {
+   "description": "A mud-brick farmhouse with a hipped roof of local clay tiles.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-four-in-one": {
+   "description": "Four dwellings in one two-storey block of fired brick with an outside stair, the standard unit of the newer model villages.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-kitchen-block": {
+   "description": "A small mud-brick kitchen, store or latrine block behind the house.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-modern-apartments": {
+   "description": "A newer block with lifts on a Kigali ridge: plaster, tinted glass and glazed balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-plastered-house": {
+   "description": "The house of Kigali's planned plots and the secondary cities: plastered brick or block, painted cream or beige, a porch on columns, a hipped roof of blue, red or plain sheets, behind a compound wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-pole-mud-house": {
+   "description": "A small house of mud packed on a pole frame, the poorest rural house. Thatch has all but gone from houses.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-room-row": {
+   "description": "One unit of a row: rented rooms on the steep unplanned hillsides of Kigali and the towns, mud brick with a cement plaster, a steel door and one window each.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-shop-row": {
+   "description": "The row of shops of a trading centre or town street: plastered brick, double steel doors, a covered veranda, the front painted in brand colours.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-two-in-one": {
+   "description": "A pair of dwellings under one roof, as built in numbers in government model villages.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-villa": {
+   "description": "The two-storey villa of Kigali's better districts (Nyarutarama, Kibagabaga, Gacuriro): plastered and painted, with stone or brick trim, balconies and a hipped roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-village-house": {
+   "description": "One of the identical small houses set in rows along a road in a planned village: mud brick or block, plastered, an iron-sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "rwa-walkup-apartments": {
+   "description": "A three- or four-storey rental block in Kigali: plastered brick on a concrete frame, railed balconies, a low hipped sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Rwanda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

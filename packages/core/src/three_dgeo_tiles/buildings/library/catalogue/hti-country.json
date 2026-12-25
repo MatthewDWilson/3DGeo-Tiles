@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "hti-batiman-blok": {
+   "description": "A family building grown floor by floor to three or four storeys of rooms and flats, bare block between concrete columns, bars standing on the roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-boutik": {
+   "description": "A one-storey shop, lottery booth, bar or workshop: a block front painted in strong colours with a hand-painted sign and steel double doors.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-depo-blok": {
+   "description": "The ordinary depot or factory: block walls, bare or painted, steel trusses and a sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-immeuble-appartements": {
+   "description": "A rendered concrete apartment building of three to five floors in Petion-Ville, Delmas or Turgeau.",
+   "evidence": "Apartment buildings are few in the country; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-immeuble-commercial": {
+   "description": "An office, bank, school or shop building of three to five floors in Port-au-Prince, Petion-Ville or Cap-Haitien: painted concrete with bands of windows.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-blok-dal": {
+   "description": "The ordinary town house: one storey of grey block between concrete columns, bare or painted on the front, under a flat concrete slab with the column bars left standing for a floor to come.",
+   "evidence": "That bare block and the concrete slab roof dominate the towns is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-blok-kole": {
+   "description": "One house of the dense quarters that cover the slopes and ravines of Port-au-Prince, Petion-Ville, Carrefour and Cap-Haitien: bare block and concrete, two or three floors, a slab roof with bars standing, the front sometimes painted.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-blok-kole-tol": {
+   "description": "A one- or two-room block house under a single slope of sheet, built against its neighbours.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-blok-tol": {
+   "description": "A small block house, rendered or bare, under a gabled sheet roof, with a roofed gallery across the front; in the provincial towns, the plains and the edges of the cities.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-chanm-galri": {
+   "description": "A long two-storey building of single rooms let separately, each door on a gallery reached by an outside stair.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-de-etaj": {
+   "description": "A two- or three-storey concrete and block house with a slab roof, a balcony with moulded balusters over the entrance and a steel gate; the front rendered and painted, the sides bare.",
+   "evidence": "Weight and the L plan (a room built forward beside the balcony) are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-gingerbread": {
+   "description": "A tall house of the years around 1900 in the Bois Verna, Pacot and Turgeau districts of Port-au-Prince and in a few other towns: timber frame and boards, sometimes with brick filling, very high ceilings, louvred doors on every side, fretwork galleries on two floors, steep sheet roofs with turrets.",
+   "evidence": "The houses are famous and few; the weight is deliberately small and is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-klisad": {
+   "description": "The traditional two-room house (kay): walls of woven split wood plastered with mud and lime, boarded shutters instead of glass, doors and trim painted in strong colours, a gallery on posts, a steep sheet roof.",
+   "evidence": "The type is well known; how many stand in the small towns as against the farms, and so the weight, is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-koridor": {
+   "description": "A one-room dwelling of sheet, boards and some block, reached by a footpath between its neighbours, in the low-lying quarters by the sea and along the ravines.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-lotisman": {
+   "description": "A small house repeated in rows or pairs on a public, aid-built or workers' estate, painted in bright colours by the scheme.",
+   "evidence": "Estates of this kind are a small share of housing; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-pay": {
+   "description": "The oldest form of the country house: wattle-and-mud walls with a door and shuttered openings under a steep hipped roof of grass or palm thatch; now mostly in remote districts.",
+   "evidence": "Thatch is known to have given way to sheet; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-planch": {
+   "description": "A two-room house of upright palm or sawn boards, painted or weathered, with a gallery, under sheet.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-riral-blok": {
+   "description": "A block house on a farm plot, keeping the two rooms and gallery of the older house, bare or painted, under sheet.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-riral-klisad": {
+   "description": "The country house of the plains and hills: two rooms of woven wattle plastered with mud and limewashed, boarded shutters, a gallery on posts, a steep roof of sheet where it was once thatch.",
+   "evidence": "The type is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-roch": {
+   "description": "A house of field stone laid in earth or lime mortar, bare or plastered and limewashed, in the mountains of the south and south-east and the northern hills.",
+   "evidence": "Stone walling is known to be common in the mountain districts; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-kay-tol": {
+   "description": "A one-room house of rusting corrugated sheet on a timber frame, or a plywood shelter left from the relief effort after the 2010 earthquake, in the poorest quarters of the capital and other towns.",
+   "evidence": "Known to be a real share of the poorest housing; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-magazen-ak-kay": {
+   "description": "A two- to four-storey concrete and block building on a busy street with shops behind steel doors below and flats above.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-maison-de-commerce": {
+   "description": "A two-storey masonry store of the commercial streets of Port-au-Prince, Cap-Haitien and Jacmel: tall iron doors along the ground floor, the upper gallery carried over the pavement on posts.",
+   "evidence": "Weight is judgement; many in the capital were lost in 2010. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-maison-de-ville": {
+   "description": "A house of the grid of Cap-Haitien, of Jacmel, Jeremie or old Port-au-Prince: two storeys of rendered brick or stone on the street, tall louvred doors below and above, an iron or timber balcony over the pavement, a steep sheet roof.",
+   "evidence": "The look of Cap-Haitien and Jacmel is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-residence-neuve": {
+   "description": "A new gated apartment residence of Petion-Ville or Pelerin: white and grey render, dark frames, deep balconies.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-tonnel": {
+   "description": "A roof of sheet or palm on posts beside the house, for cooking, stores, animals or a market stall.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-tour-beton": {
+   "description": "A painted concrete office or hotel building of about eight to ten floors.",
+   "evidence": "Haiti has hardly any building over ten floors; the class is nearly empty in reality and the three looks are there only because the format asks for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hti-villa": {
+   "description": "A large rendered concrete house behind a high wall in Petion-Ville, Thomassin or Laboule: two storeys, terraces and wide openings, a flat roof. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
+   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

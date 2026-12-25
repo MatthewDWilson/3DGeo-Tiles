@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "zmb-block-house-iron": {
+   "description": "The ordinary Zambian town house: concrete block, plastered and painted, steel window frames with burglar bars, a low gable of corrugated or IBR sheets, on its own walled plot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-brick-factory": {
+   "description": "The older factory, mine workshop or railway depot: brick or plastered walls with high steel windows and a trussed roof of asbestos cement or iron.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-burnt-brick-village-house": {
+   "description": "A rectangular house of kiln-burnt farm bricks in mud or cement mortar, with a sheet roof (or grass thatch): the house villagers build when they can, all over rural Zambia.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-compound-house": {
+   "description": "The small owner-built house of the unplanned compounds of Lusaka and the Copperbelt towns: bare concrete block, two to four rooms, a nearly flat sheet roof held down with stones or blocks.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-converted-house-office": {
+   "description": "An old suburban bungalow used as an office, clinic, lodge or restaurant, as along the main roads of inner Lusaka.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-council-terrace": {
+   "description": "One house of a row: single-storey terraces of the older council and railway townships (Lusaka, Kabwe, Livingstone).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Terraces are less common than pairs; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-council-walkup-flats": {
+   "description": "Three or four storeys of plastered brick with open stairs and access balconies, built by councils, the mines, the National Housing Authority and government from the 1950s to the 1980s.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-developer-flats": {
+   "description": "A small private block of six to twelve flats on a suburban plot of Lusaka or Kitwe: plastered frame, aluminium windows, balconies, a hip roof of coloured sheet or pressed tile.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-face-brick-flats": {
+   "description": "A three-storey block of red face brick with concrete balcony slabs, common in the 1960s and 1970s parts of Lusaka and the Copperbelt.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-farm-store-brick": {
+   "description": "A plain brick or block store for maize, fertiliser and tools, with a wide steel door and ventilation slots.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-farm-worker-row": {
+   "description": "A row of one- or two-room dwellings for the workers of a commercial farm or estate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-farmhouse-veranda": {
+   "description": "The homestead of a commercial farm (Mkushi, Mazabuka, Chisamba): a long whitewashed bungalow with a deep veranda under a painted iron or thatch roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-flatlet-row": {
+   "description": "One unit of a row of two- or three-room rental flats built on a suburban plot: plastered block, a shared iron roof, a door and a window to a common yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-gated-townhouse": {
+   "description": "One house of a row in a gated complex of two-storey townhouses, the usual new middle-class housing of Lusaka.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-hostel-block": {
+   "description": "A long plain block of small rooms off a corridor or gallery: student hostels, police and army flats, nurses' homes.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-mine-township-house": {
+   "description": "The standard house of the mine and council townships of Kitwe, Ndola, Mufulira, Chingola and Luanshya: a small plastered brick or block house under an asbestos-cement roof, repeated along straight streets.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-mud-thatch-house": {
+   "description": "The traditional village house: sun-dried brick or pole-and-mud walls, a thick grass-thatch roof, one small door and almost no windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Its national share is a guess; many are round, which cannot be drawn.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-poultry-house": {
+   "description": "A long, narrow chicken house with half-height block walls, wire mesh above and an iron roof, very common on the smallholdings around Lusaka and along the line of rail.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-rented-room-row": {
+   "description": "One room of a row: rooms for rent built along a plot boundary, block walls, one door and one window each, a single-pitch sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-shop-row-veranda": {
+   "description": "The ordinary shop row of townships, markets and small towns: a line of block shops with steel doors, painted in advertisers' colours, behind a parapet or a veranda on posts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-slab-tower": {
+   "description": "A slab-shaped office or government tower of the 1970s with ribbed concrete and sun fins, the kind that makes up most of central Lusaka's skyline.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Zambia has only a few dozen towers; the split between types is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-suburban-bungalow-l": {
+   "description": "The bungalow of the low-density suburbs (Kabulonga, Woodlands, Parklands in Kitwe): a long plastered house with a bedroom wing, a veranda and a wide-eaved hip roof on a large walled plot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-sunscreen-office": {
+   "description": "The office block of the years after independence, on Cairo Road and in Ndola and Kitwe: a concrete frame with projecting fins, grilles or deep window hoods against the sun, shops under a canopy at street level.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-thatched-hut": {
+   "description": "The round or square hut of a village homestead, used for sleeping, cooking or storage: mud walls, a conical grass roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-tiled-villa-l": {
+   "description": "A new house of the better-off suburbs and housing estates of Lusaka: one or two storeys, plastered, large aluminium windows, a many-hipped roof of stone-coated or pressed steel tiles.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-township-semi": {
+   "description": "A pair of small houses under one asbestos-cement or iron roof, as built by councils and mining companies in Lusaka (Matero, Chilenje) and the Copperbelt.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-two-storey-shop": {
+   "description": "A concrete-frame shop building of town centres: shopfronts under a canopy, offices, lodging or storage above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zmb-village-brick-house": {
+   "description": "The main house of a smallholder's homestead: burnt farm brick, two or three rooms, an iron or thatch roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Zambia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

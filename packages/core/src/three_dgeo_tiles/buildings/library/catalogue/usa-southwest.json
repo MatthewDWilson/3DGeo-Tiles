@@ -1,0 +1,116 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "adobe-ranch-house": {
+   "description": "The ranch headquarters of southern Arizona and New Mexico: a long one-storey house of plastered adobe (later of block), thick walls and small windows, a flat roof behind a parapet or a low metal roof, and a deep portal on posts along the front; rooms were added in a line or round a yard.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "casino-hotel-tower": {
+   "description": "The Las Vegas, Reno and Laughlin hotel tower: a long slab or a three-winged tower of twenty-five to fifty storeys, faced in tinted or gold-bronze glass bands or in painted stucco panels with a grid of identical room windows, above a low casino podium.",
+   "evidence": "Type: judgement (the compiler's knowledge; the survey has no tower types by region). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pueblo-revival-house": {
+   "description": "The New Mexico house, required in central Santa Fe and common in Albuquerque, Taos and Tucson: a low flat-roofed block (or stepped blocks) in brown earth-coloured stucco with rounded corners and parapets, projecting roof beams, small deep-set windows with blue, white or brown frames, and a timber portal along the front. Territorial versions have a brick coping and white window surrounds.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pueblo-style-apartments": {
+   "description": "Two- and three-storey apartment and condominium blocks in the Pueblo or Santa Fe manner (New Mexico, Tucson, Scottsdale): brown or sand stucco, flat roofs behind parapets, stepped upper floors with roof terraces, small windows and timber balcony rails.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pueblo-style-shop": {
+   "description": "The Santa Fe and Old Town commercial building, copied across New Mexico and in Arizona's tourist streets: one or two storeys in brown stucco or plastered adobe, a flat roof behind a rounded parapet, and a timber portal (a covered walk on posts with carved brackets) over the pavement along the whole front.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pueblo-townhouse": {
+   "description": "One house of a row. Townhouses and condominium rows in New Mexico and Tucson in the Pueblo manner: brown stucco, flat roofs behind parapets at stepped heights, small windows, and walled courtyards with timber gates; the historic rows of plastered adobe at the street line are their model.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sw-block-court-apartments": {
+   "description": "The post-war apartment court of Phoenix, Tucson, Las Vegas and Albuquerque: one or two storeys of painted block or slump block round three sides of a court with a pool or parking, doors opening straight outside, a flat or very low roof with a deep overhang.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sw-block-duplex": {
+   "description": "A plain one-storey duplex in painted block or slump block with a very low gable roof or a flat roof, two doors to the street and evaporative coolers on the roof.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sw-block-ranch": {
+   "description": "The post-war ranch house of central Phoenix, Tucson, Las Vegas and Albuquerque: one storey of painted concrete block, slump block or brick on a slab, a very low gable or hip roof in shingle (or white rolled roofing), steel-framed windows, a carport at one end and a wall of the same block round the yard.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sw-patio-home": {
+   "description": "Two one-storey stucco homes sharing a wall, common in the retirement and golf communities of Arizona and Nevada: earth-coloured stucco, a low tile or flat roof, a walled entry court and a garage each.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sw-stucco-flex-unit": {
+   "description": "The one-storey multi-tenant building of a desert business park: block or tilt-up walls finished in tan stucco or split-face block, glazed office fronts facing the street, roller doors at the back, a flat roof behind a parapet carrying the cooling units.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sw-stucco-office-block": {
+   "description": "Three- to five-storey offices, medical buildings and hotels in sand, tan or terracotta stucco (often over foam insulation), with deep-set or tinted windows in a regular grid, a shaded entry and a flat roof behind a parapet; in New Mexico in the Pueblo or Territorial manner.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sw-stucco-tile-house": {
+   "description": "The house of the newer tracts of Phoenix, Tucson, Las Vegas and Albuquerque: one storey of timber frame or block under tan, sand or earth-brown stucco, a low hip or gable roof in concrete S-tile or clay barrel tile, a few small windows to the street and a two- or three-car garage wing in front; gravel and desert plants instead of lawn.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sw-stucco-townhouse": {
+   "description": "One house of a row. Stucco townhouses in groups, tan to earth-brown, with concrete or clay tile on low gable or hip roofs, small windows, a walled patio in front or a garage door at street level.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sw-stucco-two-storey": {
+   "description": "The two-storey house of the tight newer subdivisions of Las Vegas, the Phoenix suburbs and Rio Rancho: tan or earth stucco, concrete tile on a low hip roof, small windows and a garage door filling most of the ground-floor front.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sw-tile-roof-shop": {
+   "description": "The free-standing pad building of a south-western commercial road: a bank, pharmacy or restaurant in tan stucco with a hipped concrete- or clay-tile roof (or a tile skirt round a flat roof), deep shaded entry and small tinted windows.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "territorial-adobe-house": {
+   "description": "The adobe houses of the old districts: Tucson's barrios, Old Town Albuquerque, Mesilla, Santa Fe and the villages. One storey of mud-plastered or lime-plastered adobe at the street line, a few small deep windows, a flat roof behind a parapet drained by spouts; in the north, a pitched corrugated roof added later.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "tin-roof-adobe-farmhouse": {
+   "description": "The farmhouse of the northern New Mexico villages and the high valleys: one storey of mud-plastered adobe under a steep corrugated-metal gable roof (added over the old flat roof after the railway came), with a boarded gable end, a small porch and often a loft door.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

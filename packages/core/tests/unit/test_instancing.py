@@ -562,6 +562,39 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
         "ficus_religiosa",
         "vachellia_xanthophloea",
     }  # 1.18.0
+    genus |= {
+        "sequoiadendron_giganteum",
+        "sequoiadendron_giganteum_small",
+        "quercus_suber",
+        "tectona_grandis",
+        "tectona_grandis_small",
+        "sclerocarya_birrea",
+        "colophospermum_mopane",
+        "colophospermum_mopane_small",
+        "durio_zibethinus",
+        "durio_zibethinus_small",
+    }  # 1.19.0
+    genus |= {
+        "combretum_imberbe",
+        "embothrium_coccineum",
+        "cassia_fistula",
+        "paubrasilia_echinata",
+        "macadamia_integrifolia",
+        "pterocarpus_indicus",
+        "cyrtophyllum_fragrans",
+    }  # 1.20.0
+    genus |= {
+        "garcinia_mangostana",
+        "artocarpus_heterophyllus",
+        "artocarpus_altilis",
+        "pinus_thunbergii",
+        "pinus_thunbergii_small",
+        "pinus_thunbergii_upright",
+        "pinus_thunbergii_small_upright",
+        "ficus_sycomorus",
+        "khaya_senegalensis",
+        "shorea_robusta",
+    }  # 1.21.0
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
@@ -1061,11 +1094,23 @@ def test_fruit_needs_its_part_and_a_profile_window(tmp_path: Path) -> None:
         inst.data_kinds([{**models[0], "fruit": {"part": "jack", "profile": "metrosideros"}}])
     assert inst.fruit_profiles(models) == {"a": "metrosideros"}
     assert inst.fruit_part_of(models[0]) == "fruit_jack" and inst.fruit_part_of({}) is None
-    # nothing in the library has fruit yet: no kinds, no materials, no textures
-    assert inst.data_kinds()["fruit"] == {} and inst.fruit_profiles() == {}
-    # materials and textures (also for the M12 agent's kinds) only once a model has fruit
-    assert not [k for k in inst.MATERIALS if k.startswith(inst.FRUIT_PREFIX)]
-    assert not [k for k in inst.texture_files().files if k.startswith(inst.FRUIT_PREFIX)]
+    # the shipped library (M12 fruit, library 1.21.0): trunk-borne fruit first
+    assert inst.data_kinds()["fruit"] == {
+        "durian": "#7F7A35",
+        "fig": "#B8783F",
+        "jackfruit": "#A8A040",
+    }
+    assert inst.fruit_profiles() == {
+        "artocarpus_heterophyllus": "artocarpus-heterophyllus",
+        "durio_zibethinus": "durio-zibethinus",
+        "durio_zibethinus_small": "durio-zibethinus",
+        "ficus_sycomorus": "ficus-sycomorus",
+    }
+    # materials and textures exactly for the kinds the shipped models name
+    kinds = ["fruit_durian", "fruit_fig", "fruit_jackfruit"]
+    assert sorted(k for k in inst.MATERIALS if k.startswith(inst.FRUIT_PREFIX)) == kinds
+    tex = sorted(k for k in inst.texture_files().files if k.startswith(inst.FRUIT_PREFIX))
+    assert tex == [f"{k}.png" for k in kinds]
     jack = [{**models[0], "fruit": {"part": "fruit_jackfruit", "profile": "metrosideros"}}]
     with pytest.raises(ValueError, match="no fruit window"):  # a known kind still needs one
         inst.data_kinds(jack)

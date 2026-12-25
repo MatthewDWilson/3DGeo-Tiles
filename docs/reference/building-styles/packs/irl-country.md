@@ -1,0 +1,11 @@
+# irl-country (Ireland): first draft, writer's general knowledge, no sources, not from the survey
+- Looks: 46 (24 own `irl-`, 22 shared `intl-`). Check: OK.
+- Houses: rendered bungalow (L) .27, two-storey rendered .22, dormer house .14, traditional farmhouse .10, recent L-plan render and slate .10 (carries the dark share; dark houses are rare), brick-fronted .09, pebbledashed .08.
+- Attached: rendered semi-detached pair .32, brick-fronted pair .18, pebbledashed terrace .18, red-brick terrace .14, painted street house .12, Georgian town house .06.
+- Apartments: brick block .34, rendered block with a pitched roof .22, mid-century brick flats .12, three shared blocks. Towers: three shared looks, lowered (towers are few).
+- Non-residential is mostly shared; own: painted main-street shop, brick shop, brick office, and four farm looks (block cattle shed, round-roofed hay barn, stone outbuilding, whitewashed cottage).
+- Most characteristic: painted render on block walls, the one-off rural bungalow, semi-detached estates, main streets of painted shopfronts.
+- Regions needing their own pack: Dublin (brick, Georgian, apartments); the west and north-west (stone, cottages) perhaps later.
+- Least sure of: weights throughout; concrete tile against slate and fibre-cement slate; the bungalow share; the thatch share; the weight of mid-century brick flats outside Dublin.
+- Materials missing: none essential; fibre-cement slate is taken as `fibre_cement`; wet-dash (roughcast) as `render_rough`.
+- Not expressible: brick below and render above, dormers and roof lights, the curved hay-barn roof and open sides, parapets and basement areas, sheeting above a block wall, stone-clad feature panels.

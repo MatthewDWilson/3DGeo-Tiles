@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ken-apartment-tower": {
+   "description": "The fifteen- to twenty-five-storey apartment towers of the inner Nairobi suburbs, rendered concrete with glazed balconies.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-arcade-shophouse": {
+   "description": "The bazaar-street shop of the older town centres: a shop behind an arcade over the pavement and the family's rooms above, with a dated parapet.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-block-bungalow": {
+   "description": "A plastered and painted block or brick bungalow under a hipped roof of box-profile sheet in blue, maroon or green.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-brick-house": {
+   "description": "A house of locally fired red brick, common in western Kenya, with a two-pitch or hipped iron-sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-commercial-plaza": {
+   "description": "The five- to eight-storey town-centre plaza of shops and offices, with bands of blue or green reflective glass between tiled or painted spandrels.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-council-estate-row": {
+   "description": "One house of a row: the single-storey terraces of the 1940s to 1970s municipal and railway estates.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-council-flats": {
+   "description": "Three- and four-storey walk-up flats of the 1950s to 1970s council, railway and civil-service estates.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-cow-shed": {
+   "description": "The zero-grazing unit and store of a highland smallholding: off-cut timber on poles under a mono-pitch iron-sheet roof, open on one side.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-farm-block-house": {
+   "description": "The permanent farmhouse that replaces the mud one: stone, brick or block, plastered at least at the front, a hipped coloured sheet roof and a small porch.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-farm-mud-house": {
+   "description": "The main house of a smallholding: mud on poles, smoothed or plastered, under a hipped iron-sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-farm-store-mabati": {
+   "description": "A store, kitchen or poultry house of iron sheet beside the farmhouse.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-godown": {
+   "description": "The godown: a warehouse with stone or block walls, high-level vents or windows, a steel-trussed iron-sheet roof and a sliding or roller door.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-jua-kali-shed": {
+   "description": "The informal-sector workshop: a pole or steel frame with an iron-sheet roof and part-sheeted sides.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-mabati-house": {
+   "description": "A house with walls and roof of iron sheet on a timber frame, in town settlements and on smallholdings.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-mabati-kiosk": {
+   "description": "A small shop, food stall or workshop of iron sheet on a timber frame at the roadside.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-maisonette": {
+   "description": "The two-storey family house of town estates: stone or block, plastered, with a tiled or stone-coated roof, a balcony over the entrance and a perimeter wall.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-makuti-house": {
+   "description": "The rectangular mud house under a hipped roof of palm-leaf (makuti) or grass thatch, of the coast and of the remoter west and north.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and colours are judgement. Round thatched houses and the dome and hide houses of the pastoral north are not included because a round plan cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-modern-apartments": {
+   "description": "The newer city apartment block with glazed balconies and sliding doors, white and grey render.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-mud-house-mabati": {
+   "description": "The commonest rural house: mud on a pole frame, sometimes plastered, small shuttered windows, a hipped or two-pitch iron-sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-plastered-flats-tiled": {
+   "description": "The four- and five-storey middle-income apartment block in a walled compound, plastered and painted, with a hipped clay-tile roof and balconies.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-row-maisonette": {
+   "description": "One house of a row: the two-storey maisonettes of gated estates and older housing schemes.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-row-rooms-mabati": {
+   "description": "The whole row: rental rooms of iron sheet on a timber frame, the ordinary building of the informal settlements.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-row-rooms-mud": {
+   "description": "The whole row: rooms of mud on poles under rusted iron sheet, in the older parts of the settlements and in small trading centres.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-row-rooms-stone": {
+   "description": "The whole row: a line of single rental rooms on a plot, each with a door and one window, stone or block under a mono-pitch iron-sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-shop-row-veranda": {
+   "description": "The row of small shops of every market centre: block or stone, a parapet front painted in a brand's colours, steel double doors and a veranda on posts.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-shop-with-rooms-above": {
+   "description": "A two- to four-storey building on a town plot with shops on the ground floor and rooms or offices above, often with reinforcing bars left standing for another floor.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-stone-bungalow": {
+   "description": "A single-storey house of machine-cut or hand-dressed grey stone, left bare with pointed joints or plastered at the front, steel windows with grilles, a hipped roof of coloured sheet or tile.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-stone-flats": {
+   "description": "Four- to six-storey blocks of flats filling a whole plot: machine-cut stone left bare at the sides and plastered or painted at the front, open stairs, small balconies, water tanks on the roof slab.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-swahili-town-house": {
+   "description": "One house of a row: the lime-plastered coral-stone houses of the old towns of Mombasa and Lamu, two storeys on a narrow street, with a carved door and a stone bench beside it.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-tenement-highrise": {
+   "description": "Seven- to nine-storey tenements of single rooms and bedsitters on one plot in the dense estates of Nairobi, brightly painted or faced with ceramic tile at the front.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ken-timber-house": {
+   "description": "The house of the central highlands and the Rift Valley uplands: vertical sawmill off-cuts on a pole frame, weathered dark brown, under an iron-sheet roof. This is the country's dark house.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "are-balcony-developer-block": {
+   "description": "A mid-rise building in a planned community: six to ten floors round a pool court, beige and white render, a balcony to every flat, parking beneath.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-balcony-residential-tower": {
+   "description": "The apartment tower of Dubai Marina, Jumeirah Lake Towers, Al Reem and Sharjah's lagoons: twenty to fifty floors of painted concrete in beige and white with stacked balconies and tinted glass, on a parking podium.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-compound-row-house": {
+   "description": "One house of a row. An older single-floor rendered house in a walled compound of rental villas.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-developer-townhouse": {
+   "description": "One house of a row. The town house of the master-planned communities: two floors of beige render, a garage or carport in front, a small garden behind.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-farm-block-store": {
+   "description": "A plain painted block store or pump house on a date or fodder farm (Al Ain, Liwa, the northern plains).",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-farm-rest-house": {
+   "description": "The owner's one-floor rendered house and sitting room (majlis) on a farm, with a shaded front.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-farm-workers-block": {
+   "description": "A row of single rooms for farm workers: painted block, a door and a small window each.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-livestock-shade-shed": {
+   "description": "A steel-framed shade roof over pens for camels, goats or cattle, with low or no walls.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-lowrise-rendered-block": {
+   "description": "The ordinary rental building of Deira, Bur Dubai, Sharjah, Ajman and central Abu Dhabi: ground and four to seven floors filling its plot, beige render, sliding windows, shops at the ground.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-modern-white-townhouse": {
+   "description": "One house of a row. A recent town house of two or three floors: white render, dark-framed full-height glazing, a roof terrace.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-modern-white-villa": {
+   "description": "A recent villa in a contemporary manner: white cubic volumes, large dark-framed glazing, flat roofs.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-old-block-house": {
+   "description": "A plain one-floor rendered block house of the 1960s to 1980s in the older districts and the northern emirates' villages.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-rendered-office-block": {
+   "description": "The older office building: beige render or mosaic tile with bands of tinted glass, shops and a mezzanine at the ground.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-shaabi-house": {
+   "description": "The government-built house (sha'bi) given to citizens from the 1970s: one floor of rendered block, rooms in ranges round a walled yard, much added to since.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-shop-strip": {
+   "description": "A row of glass-fronted shops, groceries, cafeterias and typing centres under a band of signs, along a district road.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-staff-accommodation-block": {
+   "description": "The long plain block of a labour camp in the industrial areas: two to four floors of painted block, rooms off open access galleries.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-stone-clad-office": {
+   "description": "A ministry, municipality or bank faced in pale stone with Arabic detail.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-townhouse-tile-roof": {
+   "description": "One house of a row. The same town house under a low tiled roof, in the Mediterranean-style communities.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-twin-villa": {
+   "description": "The pair, drawn as the pair: two mirrored villas under one flat roof, in compounds and developer communities.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-villa-beige-flat": {
+   "description": "The ordinary villa of citizens' districts and private plots in every emirate: two tall floors of beige or cream render, a flat roof behind a parapet with water tanks and air-conditioning units, a columned porch, all behind a high boundary wall.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-villa-dark-clad": {
+   "description": "The dark variant: a contemporary villa clad in dark grey or bronze panels or dark stone. Dark houses are rare in the Emirates, and this look carries their whole share.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-villa-stone-clad": {
+   "description": "A large villa faced in pale limestone or sandstone-coloured slabs with classical or Arabic detail, common in Abu Dhabi and Al Ain.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "are-villa-tile-roof": {
+   "description": "The villa of the master-planned communities of Dubai and Abu Dhabi in a Mediterranean or 'Spanish' manner: beige render and a low hipped roof of red-brown tile.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

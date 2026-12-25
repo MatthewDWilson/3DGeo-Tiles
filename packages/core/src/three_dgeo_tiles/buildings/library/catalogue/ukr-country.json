@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ukr-carpathian-timber-house": {
+   "description": "Log house of the Hutsul, Boyko and Transcarpathian valleys, walls dark or boarded, a gallery along the front and a tall hip roof of shingle or sheet.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-dacha": {
+   "description": "Small house on a garden-cooperative plot around every city: boarded timber or brick, one room and an attic under a steep gambrel or gable roof, a glazed verandah.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-dark-modern-house": {
+   "description": "Graphite-rendered or dark-boarded house with a plain gable or flat roof in the newest cottage settlements around Kyiv and Lviv. Rare.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-farmstead-house": {
+   "description": "The house of a village household plot: single-storey, white brick or whitewashed, with a verandah and a summer kitchen or store making an L.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-frame-and-brick-tower": {
+   "description": "Residential tower of twenty to twenty-six storeys in a new housing complex: concrete frame with brick infill, rendered in blocks of colour or left as facing brick, every balcony glazed.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-khata-mazanka": {
+   "description": "The old village house of central, eastern and southern Ukraine: clay or adobe walls whitewashed, small windows with blue or green painted frames and shutters, a tall hip roof once of thatch and now of fibre-cement sheet.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-khrushchovka-brick": {
+   "description": "Five-storey walk-up of white silicate or red brick with four entrances, small balconies glazed in by the owners; flat roof or a low fibre-cement hip.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-klunia": {
+   "description": "Boarded timber barn (klunia, stodola) with tall double doors and a steep hip roof, commonest in the west and north.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-kolhosp-ferma": {
+   "description": "Long low shed of a collective farm (ferma): white brick or concrete panel walls with a row of small windows, a wide fibre-cement roof; many stand derelict.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-kotedzh": {
+   "description": "Two-storey brick or block house (kotedzh) of the town edges and cottage settlements: insulated and rendered or faced in yellow brick, PVC windows, a broken hip roof of metal tile, a garage wing making an L, a balcony over the door.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-mahazyn": {
+   "description": "Single-storey village or neighbourhood shop (mahazyn, produkty) of silicate brick or render, wide windows, plastic signs, a low roof of fibre-cement or metal sheet.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-novobudova": {
+   "description": "Nine- to ten-storey block of the new housing complexes: concrete frame with brick or block infill, insulated and rendered in blocks of colour or faced in yellow and brown brick, glazed balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-old-brick-factory": {
+   "description": "Red-brick mill, factory or depot of before the 1930s with tall arched windows and brick pilasters.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-old-brick-town-house": {
+   "description": "One house of an old street in the towns of central, eastern and southern Ukraine: a single high storey of patterned red brick (the so-called brick style) or painted stucco, tall windows with moulded heads, the entrance from a side gate.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-old-shop-house": {
+   "description": "Two-storey merchant building of an old main street, patterned red brick or painted stucco, shops below.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-old-town-house-west": {
+   "description": "One house of a closed street front in Lviv, Chernivtsi, Ivano-Frankivsk or Uzhhorod: two or three storeys, stuccoed front with cornices, eaves to the street, roof of seamed metal or tile.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-panel-nine-storey": {
+   "description": "Nine-storey panel block of several entrances, the panels faced in small white, grey, blue or brown tile with dark joints between panels; balconies and loggias glazed in piecemeal, some flats insulated in patches.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-prewar-commercial": {
+   "description": "Four-storey stuccoed building of an old city centre, shops below and offices or flats above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-prewar-tenement": {
+   "description": "Three- or four-storey tenement of a closed street block in Lviv, Chernivtsi, Odesa or central Kyiv and Kharkiv, stuccoed front with iron balconies, a carriage entrance to the courtyard.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-red-brick-house": {
+   "description": "House of unrendered red brick, one storey with an attic room in the gable, built from the 1950s to now and often never rendered; fibre-cement or metal-tile roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-sarai": {
+   "description": "Low brick or block shed along the side of the yard for animals, fuel and a cellar entrance, under a single slope of fibre-cement sheet.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-silicate-brick-house": {
+   "description": "The ordinary private house of villages and the single-storey districts of towns: white silicate brick, sometimes with red-brick patterns at corners and window heads, three-part windows, a glazed entrance verandah and a hip or gable roof of grey wavy fibre-cement sheet.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-silicate-brick-workshop": {
+   "description": "Workshop, depot, boiler house or machinery garage of white silicate brick with a band of high windows and steel doors.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-soviet-panel-hall": {
+   "description": "Hall of a Soviet-era works: precast concrete frame on a six-metre grid in several spans, ribbed wall panels with long bands of glazing or glass block, flat roof with roof lights.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-stalinist-office": {
+   "description": "Symmetrical rendered administrative, institute or railway building of the 1930s to 1950s with a columned entrance, cornice and tall windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-stalinka": {
+   "description": "Four- or five-storey brick block of the 1930s to 1950s along the main avenues: high storeys, stucco cornices and rusticated ground floor painted yellow or cream, small balconies, hip roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-townhouse-brick": {
+   "description": "One house of a new row faced in yellow, red or dark clinker brick with dark windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-townhouse-new": {
+   "description": "One house of a row in a developer settlement at the edge of Kyiv, Lviv, Odesa or Dnipro: two storeys and an attic, rendered, dark PVC windows, a parking space in front.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-two-family-house": {
+   "description": "Single-storey house for two families, built by farms and factories: silicate or red brick, mirrored about the middle, a door and verandah at each end, fibre-cement roof. Drawn as the pair.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-two-storey-postwar-flats": {
+   "description": "Two-storey rendered block of eight or twelve flats built just after the war in industrial towns, yellow or cream with white stucco trim and a fibre-cement hip roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "ukr-univermah": {
+   "description": "Two-storey department store, service centre or canteen at the centre of a district or small town (univermah, budynok pobutu): glazed ground floor, blank or ribbon-glazed upper storey in concrete panel or tile, flat roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  }
+ }
+}

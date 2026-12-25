@@ -24,7 +24,7 @@ def test_shipped_library_is_consistent() -> None:
 
 
 def test_every_pack_loads_and_is_catalogued() -> None:
-    catalogue = json.loads((packs.LIBRARY_DIR / "catalogue.json").read_text(encoding="utf-8"))
+    catalogue = packs.load_catalogue()
     ids = packs.pack_ids()
     assert ids and sorted(catalogue["packs"]) == ids
     for pid in ids:

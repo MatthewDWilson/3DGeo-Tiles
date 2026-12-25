@@ -1,0 +1,10 @@
+# blr-country (Belarus): first draft, writer's general knowledge only, no sources consulted
+- Looks, 49: 32 own, 17 shared (`intl-`). Houses 7 (2 L-plan, 1 gambrel dacha), rows 5, apartments 7, shops 7, mid-rise 6, towers 5, sheds 7, farms 5.
+- Most characteristic: nine-storey panel slabs and five-storey white-brick walk-ups; Minsk's recent painted-panel estates and 20-storey frame towers; Stalin-era rebuilt centres; the white sand-lime-brick private house; the boarded, painted log house with three gable-end windows; houses re-clad in siding; two-family houses and long cowsheds of farms that are still worked.
+- Dark variants: the bare weathered log house (0.10, dark by nature), the recent black "barnhouse" (0.06, rare), dark-brick townhouse row (0.10).
+- Regions that would need their own pack: Minsk and its ring (towers, new estates, cottage settlements); the west (Grodno, Brest: older brick and rendered town houses, tiled roofs, Polish-era streets); Polesia in the south (more bare log houses). The rest is uniform.
+- Least sure of: every share, above all log against boarded against siding against brick houses; whether dachas appear in a site's footprints; brick against panel in the walk-ups; tower heights (16 and 20 storeys are middle guesses).
+- Left out as unsure or not drawable: the standard agro-town house of 2005 to 2015 as its own look (folded into the two-family and cottage looks); arched steel hangars (no curved roof).
+- Five Soviet-era looks (walk-up, Stalin-era block, precast hall, white-brick workshop, cowshed) match those of the Russia and Baltic drafts but for weight and text: candidates for shared looks.
+- Materials missing: sand-lime brick (white `brick`); vinyl and metal siding (`weatherboard_painted`); profiled steel roof sheet (`corrugated_metal`); aerated block is always faced, so not needed.
+- Format cannot express: carved and painted window surrounds; painted colour fields on panel blocks; brick-faced and rendered variants of one look; glazed loggias as a wall surface; a row of garage doors; dormers.

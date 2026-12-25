@@ -1,0 +1,20 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "sandstone-terrace": {
+   "description": "Early terrace in dressed Sydney sandstone (The Rocks, Millers Point, Balmain), warm yellow-brown, two storeys under slate or iron. Drawn as one house of a row, 5 m wide.",
+   "evidence": "Survey stone share 0.02 (judgement). Sandstone as inner Sydney's stone is literature (aus-28); the colours are judgement from the survey's stone colour.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, attached_house)"
+  },
+  "sydney-sandstone-building": {
+   "description": "Victorian or Edwardian bank, office or public building in warm yellow-brown Sydney sandstone, three to five tall storeys with an arcaded or colonnaded ground floor.",
+   "evidence": "Literature that sandstone public buildings give central Sydney its colour (aus-28); the survey's stone share (0.05) and colour (#c9a66b) are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, commercial_midrise)"
+  }
+ }
+}

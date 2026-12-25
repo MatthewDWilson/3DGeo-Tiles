@@ -1,0 +1,56 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "brick-duplex-pair": {
+   "description": "Two dwellings in one low double-brick or rendered building with a shared wall under a hipped tile or metal roof (drawn as the pair).",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'brick-villa-units'). Judgement: the survey names duplexes as part of the class without a share. Same id as the look in aus-queensland. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-western-australia, attached_house)"
+  },
+  "brick-villa-units": {
+   "description": "Single-storey double-brick villas along a shared driveway, 1970 to now, face brick or rendered.",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, roof materials, roof colours, eras and weight). The survey: the class is mostly post-1970 villas, duplexes and townhouses in double brick (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-western-australia, attached_house)"
+  },
+  "contemporary-render-house": {
+   "description": "Single-storey rendered double-brick house of the new estates in off-white, cream and light grey, under an off-white or light grey metal hip roof or terracotta-coloured tile, built almost boundary to boundary.",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, roof materials, roof colours, typical building, balcony, eras and weight). New-estate renders and light metal roofs are survey photographs (aus-48, aus-53); the survey gives render 0.13 of house walls, raised here because newer brick is often rendered (judgement). In Perth the type is single-storey, unlike the New South Wales copy. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-western-australia, detached_house)"
+  },
+  "double-brick-tile-house": {
+   "description": "Single-storey double-brick (cavity masonry) house on a sand pad under a hipped clay or concrete tile roof with extended eaves, in red, cream and brown face brick: Perth's ordinary suburban house.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'brick-veneer-tile-house'). Double brick was 87% of new Western Australian dwellings in 1993-94 (statistic, aus-12; aus-41); the look is the appearance of the national 'brick-veneer-tile-house' but 'veneer' would be wrong here, so it has its own id. Roof shares (clay tile 0.28 of houses) are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-western-australia, detached_house)"
+  },
+  "federation-brick-bungalow": {
+   "description": "Federation or inter-war house in red brick with roughcast or stucco bands on limestone footings, terracotta (Marseilles) tile or iron roof, wide veranda.",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, roof materials, base and weight). Literature (aus-39); limestone footings around Fremantle are the survey's judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-western-australia, detached_house)"
+  },
+  "fremantle-limestone-building": {
+   "description": "Convict-era and gold-boom warehouse, bank or public building in pale coastal limestone with stucco dressings, two to four storeys (Fremantle's west end, central Perth).",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'sydney-sandstone-building'). Judgement and the compiler's knowledge; the survey names limestone in Fremantle and gives stone 5% of office walls nationally. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-western-australia, commercial_midrise)"
+  },
+  "limestone-cottage": {
+   "description": "Single-storey cottage in pale Fremantle or coastal limestone rubble, often with brick quoins, under a hipped corrugated-iron roof with a front veranda.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'weatherboard-cottage'). The survey: limestone in Fremantle (judgement), stone 0.02 of house walls and pale limestone #e3d8bc 3% of colours. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-western-australia, detached_house)"
+  },
+  "stucco-terrace-iron-lace": {
+   "description": "Stuccoed gold-boom terrace of the 1890s-1900s with a high parapet (one house of a row; few, in Perth, Fremantle and Kalgoorlie).",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: typical building, eras and weight). Literature (aus-19). Weight is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-western-australia, attached_house)"
+  }
+ }
+}

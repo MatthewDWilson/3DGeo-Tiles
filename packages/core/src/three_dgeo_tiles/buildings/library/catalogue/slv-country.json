@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "slv-apartamentos-nuevos": {
+   "description": "A new apartment building of the west of San Salvador and Antiguo Cuscatlan: white and grey render, dark frames, glass-railed balconies.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-bodega-mixto": {
+   "description": "The ordinary bodega: walls of block or brick between concrete columns, bare or painted, steel trusses and a sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-adobe-teja": {
+   "description": "The older house of small towns and villages: adobe or bahareque walls, limewashed or painted, a corridor on timber posts, a tile roof. Many fell in the earthquakes of 2001.",
+   "evidence": "Known to be a falling share; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-bloque-visto": {
+   "description": "A house of grey block between concrete columns, never rendered, under sheet on steel purlins.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-comunidad": {
+   "description": "A small house of bare block and sheet built wall to wall in a settled comunidad.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-condominio": {
+   "description": "A two-storey house in a repeated row inside a walled estate on the edges of the capital, with a parking space in front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-de-colonia": {
+   "description": "A middle-class row house of San Salvador, Santa Ana or San Miguel: a painted front with a carport behind a steel gate and a grilled window.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-de-lamina": {
+   "description": "A house of corrugated sheet nailed to a timber frame, in the informal settlements along railways, ravines and roadsides and in the countryside after the earthquakes.",
+   "evidence": "Sheet-walled houses are known to be a real share of the poorest housing; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-de-pueblo": {
+   "description": "A house of Suchitoto, Ataco, Juayua or the older streets of any town: one tall storey of rendered adobe or bahareque on the pavement, painted white or a colour with a darker base, under tile.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-de-urbanizacion": {
+   "description": "One house of the long rows of the estates of Soyapango, Ilopango, Apopa and San Martin: a front about five metres wide with a door, a window and a grilled porch, one storey under fibre-cement or sheet.",
+   "evidence": "The type is very familiar and houses a large share of the capital; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-dos-plantas": {
+   "description": "A two-storey painted house with a balcony with balusters and a wide steel gate, common in the towns of the east and north where families receive money from abroad.",
+   "evidence": "The type is well known; the weight and the L plan are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-fila-dos-plantas": {
+   "description": "An estate house given a second floor on a concrete slab, with a balcony or a grilled window above.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-ladrillo-visto": {
+   "description": "A house of red fired brick between grey concrete columns and beams, left without render.",
+   "evidence": "Fired clay brick is known to be a main walling material; the bare share and the weight are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-mixto-pintada": {
+   "description": "The ordinary finished house: one storey of clay brick or block between concrete columns, rendered and painted, steel door and window grilles, under zinc-coated sheet or fibre-cement.",
+   "evidence": "That this construction is the commonest is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-residencial": {
+   "description": "A house of the western districts of San Salvador, Santa Tecla and Antiguo Cuscatlan: smooth render, a tiled hipped roof, a carport behind a wall. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
+   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-rural-adobe": {
+   "description": "The farmhouse of the northern hills and the coffee country: adobe, bare or limewashed, almost windowless, a corridor on posts under the same tile roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-rural-bahareque": {
+   "description": "A frame of poles and cane filled and plastered with mud, under tile or sheet.",
+   "evidence": "Known to survive in the countryside; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-rural-lamina": {
+   "description": "A house of corrugated sheet on a timber frame, the commonest replacement for an earth house lost to an earthquake or for a first house on a new plot.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-casa-rural-mixto": {
+   "description": "A small house of brick or block on a farm plot, painted on the front, under sheet, with a roofed corridor.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-comercio-portal": {
+   "description": "An old house on the square or a main street of a town, used as shops, its tile roof carried over the pavement on posts or arches (portal).",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-edificio-apartamentos": {
+   "description": "A rendered concrete-frame apartment building of four to seven floors in the capital.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-edificio-comercial": {
+   "description": "An office and shop building of San Salvador, Santa Ana and San Miguel: painted concrete with bands of windows and shops at the street.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-galera": {
+   "description": "A sheet roof on posts for drying, livestock or stores.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-local-con-vivienda": {
+   "description": "A two-storey building on a market street with shuttered shops below.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-multifamiliar": {
+   "description": "A long four-storey block of flats without lifts, in rows on the estates of Mejicanos (Zacamil), Soyapango and Ciudad Delgado: painted render, open stairs, washing on the balconies.",
+   "evidence": "The four-storey estates are well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-tienda-local": {
+   "description": "A one-storey shop, workshop or eating place on the street: a front painted in a strong colour, often a brand's, with a steel shutter.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slv-torre-apartamentos": {
+   "description": "A residential tower of the west of San Salvador: painted concrete walls with wide windows and balconies.",
+   "evidence": "Towers are few and only in the capital; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

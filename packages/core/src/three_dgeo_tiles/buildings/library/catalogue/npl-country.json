@@ -1,0 +1,230 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "npl-apartment-complex-block": {
+   "description": "A block in one of the gated apartment complexes built in Kathmandu and Lalitpur since about 2005.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-bare-frame-flats": {
+   "description": "A frame-and-brick block never plastered, let room by room.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-bazaar-row-house": {
+   "description": "One house of a row along a hill-town street: shop or store below, rooms above with a timber balcony, tin roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-bazaar-shop-tin-roof": {
+   "description": "A two-storey shop-house in a hill or plains bazaar with folding timber or steel shop doors and a tin roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-brick-face-flats": {
+   "description": "The Kathmandu Valley version: red brick between painted concrete bands.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-brick-faced-hotel": {
+   "description": "A hotel, campus or office faced in red brick with dark timber or timber-look windows, a nod to the old towns that is common in Kathmandu, Lalitpur and Pokhara.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-brick-shed-tin-roof": {
+   "description": "The usual factory, mill or warehouse of the Terai industrial corridors and the valley: brick walls under steel trusses and a tin roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-cattle-shed": {
+   "description": "A low open-fronted shelter of dry stone or timber posts beside the house, with fodder stored in the loft.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-commercial-complex-lowrise": {
+   "description": "Shops, banks, consultancies and restaurants on three floors, with a front of glass, panels and signboards.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-commercial-rendered-midrise": {
+   "description": "Shops, banks, colleges and offices in five or six storeys of painted concrete with window bands and hoardings.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-glass-panel-complex": {
+   "description": "A bank head office, mall or business complex with a blue-glass and panel front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-glass-panel-tower": {
+   "description": "A business or hotel tower with tinted glass bands and composite panels.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-highway-tin-shop": {
+   "description": "A tea shop, workshop or stall of tin sheet on a timber or steel frame beside the highway.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-hill-farmhouse": {
+   "description": "The two-storey farmhouse of the middle hills with a front veranda, grain and maize hung under the eaves.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-hill-stone-house": {
+   "description": "The farmhouse of the middle hills: two low storeys of rubble stone in mud mortar, plastered with ochre-red clay below and white above, small timber windows, a veranda along the front, roof now mostly tin where it was slate or thatch.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Many were destroyed in 2015; the present share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-modern-bungalow": {
+   "description": "A housing-colony or suburban villa in the Kathmandu Valley and Pokhara: plaster and stone or brick accents under pitched roofs of tile-pattern metal or concrete tile.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-mountain-flat-roof-house": {
+   "description": "The whitewashed stone house of Mustang, Manang and Dolpo: animals below, living rooms above, a flat roof of beaten earth edged with stacked firewood.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. A small share of the country; an earth roof has no material, so slab stands in.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-newar-shopfront-house": {
+   "description": "One house of a row: a low open shop behind timber posts and shutters at the street, latticed windows above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-newar-town-house": {
+   "description": "One house of a row in the old towns of the Kathmandu Valley: three or four low storeys of red brick, dark carved or latticed timber windows, a steep tiled roof with deep eaves on struts, a low shop or door at the street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Small jhingati tiles have no material; half-round tile stands in.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-poultry-shed": {
+   "description": "A long mesh-sided broiler shed with a tin roof, common in Chitwan and around the valley.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-quarters-block": {
+   "description": "A long three-storey block of government, army, campus or hospital quarters.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-raised-old-house": {
+   "description": "One house of a row: a traditional house whose roof was taken off and one or two concrete storeys added, the usual fate of old-town houses.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-rcc-factory-block": {
+   "description": "A flat-roofed block of two to four storeys for carpets, garments, noodles or bottling.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-rcc-house-brick-face": {
+   "description": "The same house as built in the Kathmandu Valley: machine-made or pointed red brick left bare, painted concrete bands, a stepped plan with corner balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-rcc-house-painted": {
+   "description": "The 'pillar house' that fills Nepal's towns and roadsides: a concrete frame with brick infill, two and a half or three storeys, plastered and painted in strong colours, balconies with steel railings, a flat roof with a stair cover and water tank.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-rcc-street-house": {
+   "description": "One house of a row: four or five storeys on a small plot, built against its neighbours, painted front with balconies, blank brick or cement side walls.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-reconstruction-house": {
+   "description": "A one-storey, two- or three-room house of stone or brick in cement mortar with concrete bands and a light tin roof, built to the reconstruction designs after 2015.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-rental-flat-house": {
+   "description": "Most flats in Nepal are floors of an owner's house: four or five storeys, one or two flats a floor, painted, with balconies, shops sometimes below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-residential-tower": {
+   "description": "The few towers Nepal has are apartment blocks of twelve to eighteen storeys in the Kathmandu Valley, in painted concrete with balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-shopping-mall": {
+   "description": "A city mall or department store clad in panels and hoardings.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-shutter-house": {
+   "description": "The roadside building everywhere: steel shutters at street level, the family and tenants above, hoardings on the balcony rails.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-terai-brick-house": {
+   "description": "The house of Terai towns and villages: one storey of plastered or bare brick with a flat slab or tin roof and a front veranda, like those across the Indian border.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-terai-farmhouse": {
+   "description": "A long low house of mud-plastered wattle or sun-dried brick round a swept yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-terai-mud-house": {
+   "description": "A long, low Tharu or Maithil village house of bamboo or reed wattle plastered with mud, under thatch, country tiles or tin.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-terai-row-house": {
+   "description": "One house of a row in a Terai bazaar town: two storeys of plastered brick with a balcony and flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-tin-farm-store": {
+   "description": "A block or brick store, mill house or collection centre with a tin roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "npl-tin-workshop": {
+   "description": "A vehicle workshop, furniture works or store wholly of tin sheet on steel tube.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Nepal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

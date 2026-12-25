@@ -1,0 +1,200 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "arg-almacen-antiguo": {
+   "description": "The old general store or bar on a street corner: one very tall storey of rendered brick with a moulded parapet and tall double doors, the corner cut off for the entrance.",
+   "evidence": "Weight is judgement. The cut-off corner (ochava) cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-autoconstruccion-hueco": {
+   "description": "Two storeys of bare hollow brick and concrete filling a narrow lot in a self-built district.",
+   "evidence": "Share is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-casa-cajon-losa": {
+   "description": "A plain box of rendered brick under a flat slab, on a lot 8.66 m wide, with a garage door beside the front door.",
+   "evidence": "Weight is judgement; the lot width is the traditional ten-vara lot. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-casa-chapa": {
+   "description": "A modest house of rendered hollow brick under a low roof of galvanised or painted sheet (chapa); the commonest new house of the outer suburbs, the interior towns and state housing plans.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-casa-chorizo": {
+   "description": "The 'casa chorizo': one tall storey on the street line with an Italianate rendered front, a parapet and tall shuttered windows; rooms in a line along a side patio behind. In every city and town founded before 1930.",
+   "evidence": "Type and lot width are well known; weight is judgement. The side patio and parapet mouldings cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-casa-de-campo-chapa": {
+   "description": "The farm worker's or small farmer's house of the pampas: a single row of rooms in brick, bare or limewashed, a corrugated-iron roof carried forward over a gallery, green or brown shutters.",
+   "evidence": "Type is familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-casa-hueco-sin-revocar": {
+   "description": "A self-built house left in bare orange hollow brick between concrete posts, under sheet or a slab awaiting another floor. Common in the outer rings of Greater Buenos Aires, Rosario and Cordoba.",
+   "evidence": "Share is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-casa-ladrillo-visto": {
+   "description": "A house of exposed red common brick with dark timber joinery, under tile or sheet.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-casa-medianeras-ladrillo": {
+   "description": "A two-storey city house with a facing-brick front and timber joinery.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-casa-moderna": {
+   "description": "A recent house of the gated estates (countries, barrios cerrados): flat-roofed white or grey volumes with large dark-framed openings; a share are charcoal or black. This is the pack's dark house.",
+   "evidence": "Dark houses are uncommon; this look carries them at about 0.02 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-casa-patagonica": {
+   "description": "The house of the Andean lake district and Tierra del Fuego: boarded timber over a stone base, a steep painted sheet roof for snow.",
+   "evidence": "Small share nationally (Patagonia has few people); weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-casco-estancia": {
+   "description": "The main house of an estancia: a long low range of rendered brick, white or pink, with tall shuttered windows and a gallery on posts along the front, under iron or tile.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-chalet-teja": {
+   "description": "The suburban 'chalet': one storey of rendered brick under a pitched roof of red clay tiles, a projecting front room and a small porch, roller blinds at the windows. The house of the mid-century suburbs across the pampas.",
+   "evidence": "The type is very familiar; its weight and the colours are judgement. Roller blinds are drawn as shutters. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-duplex-teja": {
+   "description": "A mirrored pair (duplex) of two-storey houses under one pitched roof, built by developers on suburban lots.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-edificio-academico-comercial": {
+   "description": "A bank, insurance office or department store of about 1900 to 1930, faced in stone or imitation stone, with tall windows and a mansard or dome.",
+   "evidence": "Weight is judgement; concentrated in central Buenos Aires. Domes cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-edificio-frances": {
+   "description": "A five- to seven-storey building of about 1900 to 1930 in the French academic manner: stone-coloured render with mouldings, tall shuttered windows with iron balconies, a slate or zinc mansard.",
+   "evidence": "Weight is judgement; concentrated in central Buenos Aires and Rosario. Mouldings cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-edificio-ladrillo-visto": {
+   "description": "The same building faced in red brick with concrete balcony fronts, a fashion of the 1970s to 1990s, strongest in Cordoba and Rosario.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-edificio-medianeras-balcones": {
+   "description": "The Argentine apartment building: eight to twelve storeys on a single 8.66 m lot, a front of continuous balconies with roller blinds behind, blind party walls at the sides, a glazed entrance hall.",
+   "evidence": "The type is the commonest building of every city centre; weight and colours are judgement. Blank party walls cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-edificio-racionalista": {
+   "description": "A six- to ten-storey building of the 1930s to 1950s: smooth cream render, steel windows, small curved balconies.",
+   "evidence": "Weight is judgement; strongest in Buenos Aires. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-fabrica-sheds": {
+   "description": "A mid-century factory of brick with steel-framed windows and a north-light roof, in the old industrial belts.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-galpon-chapa": {
+   "description": "A shed clad wholly in galvanised corrugated iron on a timber or steel frame: shearing sheds, grain and machinery stores.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-galpon-ladrillo-chapa": {
+   "description": "The 'galpon': walls of common brick, bare or rendered, with a parapet front and a sheet roof, often arched. Workshops, stores and small factories in every town.",
+   "evidence": "Weight is judgement. The arched sheet roof cannot be drawn; a low gable stands for it. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-local-con-vivienda": {
+   "description": "Two or three storeys between party walls with a shop below and a balconied flat above.",
+   "evidence": "Weight is judgement. The format gives one window pattern for all floors. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-local-cortina": {
+   "description": "A shop on one lot: a glazed front behind a roll-down metal shutter, a rendered parapet for the sign.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-monoblock": {
+   "description": "A three- or four-storey slab block (monoblock) of a state housing estate, rendered or in bare concrete and brick.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-oficinas-medianeras": {
+   "description": "An office building of the city-centre grid, eight to twelve storeys on one or two lots, with bands of windows in a rendered or stone-faced front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-ph-dos-plantas": {
+   "description": "The ordinary city house between party walls: a garage and door below, a balcony and bedrooms above, rendered or part-faced in stone or brick, a flat terrace roof.",
+   "evidence": "Weight is judgement. Mixed facing materials cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-rancho-adobe": {
+   "description": "A low house of bare adobe with few small openings and a near-flat roof of sheet or earth on cane, in the valleys and puna of Jujuy, Salta, Catamarca and La Rioja.",
+   "evidence": "Weight is judgement. An earth roof is missing from the materials; a slab stands for it. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-tinglado": {
+   "description": "A roof of sheet on posts for hay, machinery or stock, open on one or more sides.",
+   "evidence": "Weight is judgement. Open sides cannot be drawn; sheet walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-torre-ladrillo": {
+   "description": "A tower faced in red brick with concrete balcony bands, mostly of the 1970s and 1980s.",
+   "evidence": "Weight is judgement; strongest in Cordoba. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-torre-residencial-balcones": {
+   "description": "A free-standing apartment tower of 18 to 35 storeys, painted concrete with glazed balconies on every floor.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "arg-vivienda-social-hilera": {
+   "description": "A small one-storey house of a provincial housing plan, repeated in rows or pairs, rendered, with a low sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

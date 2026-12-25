@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mkd-bitola-town-house": {
+   "description": "One house of the street fronts built around 1900 in Bitola, Skopje and Štip: two storeys, tall windows with moulded surrounds, a central balcony, pastel render.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-carsija-shop": {
+   "description": "The one- or two-storey shop of an old bazaar, as in Skopje's Old Bazaar, Bitola and Ohrid: a whitewashed front almost all shop opening, timber shutters, a low barrel-tile roof with eaves.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-city-centre-block": {
+   "description": "The four- or five-storey block of a city centre: shops below, offices or flats above, rendered or stone-faced; in central Skopje many were given new classical fronts in the 2010s.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-concrete-block-seventies": {
+   "description": "The in-situ concrete block of the 1970s and 1980s in Skopje's centre: exposed grey concrete, deep balconies and strong horizontal bands.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-cooperative-farm-hall": {
+   "description": "The long low livestock or store hall of a socialist-era agricultural combine (Pelagonia, the Vardar valley, Ovče Pole): rendered masonry, a row of small windows, a low fibre-cement roof.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-dark-modern-house": {
+   "description": "A recent architect-designed house in anthracite render with a flat roof; rare, seen on the slopes of Vodno above Skopje.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Dark houses are rare here; the look is kept at a low weight as the brief asks.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-dark-row-house": {
+   "description": "One house of a recent row in grey and anthracite render with a flat roof.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Rare; a guess at a low weight.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-developer-block": {
+   "description": "The block built since 2000 on every free plot of Skopje and the larger towns: five to eight storeys on a concrete frame, insulated render in white, grey and an accent colour, balconies with glass or metal fronts.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-family-house": {
+   "description": "The family house built from the 1960s on: two storeys of hollow clay block on a concrete frame, rendered white, cream, yellow or a stronger colour, a low hip roof of red tile, balconies with balusters or metal rails.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-large-family-house": {
+   "description": "The large house of the north-west (Tetovo, Gostivar, Struga) and of Skopje's edges: three full storeys for the households of one family, strong render colours, long balconies with balusters, a low hip roof; often with a shop or garage below.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-masonry-byre": {
+   "description": "The byre and store beside a village house: hollow clay or concrete block, mostly unrendered, small high windows, a low tiled or sheet-metal roof.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-old-factory": {
+   "description": "An older factory or workshop hall of rendered masonry with large metal-framed windows and a low gable roof; textile and tobacco works of the eastern towns and Prilep.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-old-quarter-row-house": {
+   "description": "One house of the dense old quarters of Ohrid, Bitola, Veles and Skopje's old town: two storeys wall to wall along a narrow lane, whitewashed, dark timber windows, a low barrel-tile roof with deep eaves.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-old-town-house": {
+   "description": "The old house of Ohrid, Kruševo, Kratovo and the mountain villages: a stone ground floor, a whitewashed timber-framed upper floor that juts out over it, dark timber, a low roof of barrel tile or, in the west, stone slab.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Few are ordinary dwellings today; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-open-drying-barn": {
+   "description": "A barn open on one long side for hay, maize, peppers and tobacco strings: block or boarded back and end walls, posts in front, a low tiled or sheet-metal roof.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Much tobacco is dried on frames under plastic, which are not buildings.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-precast-concrete-hall": {
+   "description": "The precast concrete hall of the socialist-era industrial zones (Skopje, Veles, Bitola, Štip, Tetovo); many stand empty or are let in parts.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-recent-house": {
+   "description": "The house of the last twenty years: insulated and rendered white or light grey, large windows, a low tiled hip roof, a wing with a garage or terrace.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-recent-row-house": {
+   "description": "One house of a recent developer row at the edge of Skopje or a larger town: two storeys and an attic, white or pastel render, a low tiled roof.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-rendered-block-sixties": {
+   "description": "The four- or five-storey block of rendered masonry or in-situ concrete: plain window rows, small balconies, a flat roof or a low hip roof.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-semi-detached-house": {
+   "description": "Two family houses built as a pair, each of two storeys, rendered, under one low tiled hip roof; drawn as the pair.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-seventies-row-house": {
+   "description": "One house of a planned row in a socialist-era estate of family houses, common in Skopje's rebuilt suburbs: two storeys, rendered, a low roof, a recessed balcony.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-small-apartment-house": {
+   "description": "A four-storey apartment house on what was one house plot, built by a small developer in place of a family house: rendered in a warm colour, balconies across the front, a low tiled hip roof.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-small-hip-house": {
+   "description": "The small single-storey house of the 1950s to 1970s, among them the houses put up in Skopje after the 1963 earthquake: rendered, a low hip roof, since enlarged by a wing.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-stone-byre": {
+   "description": "The rubble-stone byre and hay store of the western and mountain villages (Mavrovo, Reka, Mariovo): few openings, a low roof of stone slab, barrel tile or sheet metal.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-town-shop-house": {
+   "description": "The two- or three-storey building of a town's main street: shops at street level, a dwelling above, render in a warm colour, a low tiled roof or a flat one.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-unrendered-block-house": {
+   "description": "The same house never rendered: orange hollow block between grey concrete columns and bands, sometimes with an unfinished top floor; common in every town edge and village.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The share of unrendered houses is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mkd-yard-outbuilding": {
+   "description": "The small outbuilding of a house yard: summer kitchen, store or garage, of block under a single-pitched sheet roof.",
+   "evidence": "The writer's general knowledge of North Macedonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

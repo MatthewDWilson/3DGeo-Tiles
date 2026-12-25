@@ -1,0 +1,50 @@
+{
+ "_note": "Giant sequoia (Sequoiadendron giganteum), young 'spire-top' tree (open-grown, planted park tree): EZ-Tree 'Pine Small' (evergreen mode: a monopodial stem tapering to the tip, branch length falling with height) with a straight stem (length 30, radius 0.4: DBH about 0.8 m), 96 short, slightly ascending branches (76 deg) from 3% of the height so the foliage reaches the ground, dense small ropy scale-leaf cards (20 per branch, size 0.66): a narrow, dense, sharply conical crown (H:W 3.1, crown width 0.32 x H). Seed 12345 (iconic species batch 14, ADR 0111).",
+ "branch": {
+  "levels": 1,
+  "length": {
+   "0": 30,
+   "1": 4.8
+  },
+  "radius": {
+   "0": 0.4,
+   "1": 0.45
+  },
+  "angle": {
+   "1": 76
+  },
+  "children": {
+   "0": 96
+  },
+  "start": {
+   "1": 0.03
+  },
+  "gnarliness": {
+   "0": 0,
+   "1": 0.05
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.004
+  },
+  "sections": {
+   "0": 10,
+   "1": 4
+  },
+  "segments": {
+   "0": 8,
+   "1": 4
+  }
+ },
+ "leaves": {
+  "count": 20,
+  "size": 0.66,
+  "angle": 35,
+  "start": 0.05,
+  "sizeVariance": 0.3
+ }
+}

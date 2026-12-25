@@ -1,0 +1,200 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mli-banco-flat-roof-house": {
+   "description": "The earth house of Malian towns and villages from Segou to Mopti, and of the old quarters of Bamako: thick banco walls replastered each year, few and small openings, a flat roof of earth on timber with spouts through a low parapet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. An earth roof has no material; a slab in earth colours stands in.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-banco-house-tole": {
+   "description": "An earth-walled house, often with a cement render on the weather side, under a single-pitch roof of corrugated sheet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-banco-store": {
+   "description": "A flat-roofed banco store, kitchen or animal house in the compound.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-banco-street-row": {
+   "description": "One house of a row in an old earth-built quarter: houses and yard walls run together along the lane, nearly blank, each with one door.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-block-farm-store": {
+   "description": "A village cotton, cereal or seed store of cement block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-block-house-flat": {
+   "description": "The 'maison en dur' of Bamako and the regional towns: cement block, plastered in sand colours, steel shuttered windows, a concrete slab or a low sheet roof behind a parapet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-block-warehouse": {
+   "description": "A store or factory hall in the Sotuba industrial zone of Bamako, or a cotton or cereal store in the regional towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-concession": {
+   "description": "A concession: ranges of rooms for the households of one family round a yard with a tree, a well and a kitchen, behind a wall and a steel gate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-flats-over-shops": {
+   "description": "A block on a main road with shops behind steel doors below and flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-frame-midrise": {
+   "description": "Shops, offices or a hotel in one painted block in central Bamako.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-glazed-midrise": {
+   "description": "A bank or telecom office of the ACI 2000 quarter.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-granary": {
+   "description": "The banco granary of every farming compound, round or square, raised on stones under a conical straw cap.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-market-hangar": {
+   "description": "A sheet roof on steel or timber posts over market stalls or a bus stand.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-neo-sudanese-midrise": {
+   "description": "A ministry, bank or hotel of four to six floors in earth-coloured render with strong vertical piers.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-neo-sudanese-office": {
+   "description": "An administrative building, market hall or bank dressed in ochre render with pilasters, arcades and a crested parapet, from the colonial period to the present.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-open-workshop": {
+   "description": "A mechanic's, welder's or joiner's shed of used sheet on a steel or timber frame.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-owner-immeuble": {
+   "description": "An R+2 or R+3 block on a house plot in Bamako: concrete frame and block, plastered, balconies, a flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-poultry-house": {
+   "description": "A low block shed with mesh sides on the edge of Bamako.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-rented-room-row": {
+   "description": "One lodging of a row of two-room units let to tenants along a compound wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-residence-block": {
+   "description": "A five- to seven-storey block of flats of the ACI 2000 quarter and the river bank in Bamako.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-round-hut": {
+   "description": "The round earth hut under conical thatch of the southern and western villages.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-shop-house-row": {
+   "description": "One house of a row on a commercial street: shop to the road, rooms and yard behind.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-shop-row": {
+   "description": "A line of lock-up shops with steel doors and a sheet awning on posts over the pavement.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-shop-with-floor": {
+   "description": "A two-storey block: shops below, offices or flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-social-house": {
+   "description": "A small three-room house of the public estates built round Bamako and the regional capitals since the 2000s, in ranks of identical plots.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-social-housing-pair": {
+   "description": "A semi-detached pair of small houses in a public or developer's estate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-stalk-shelter": {
+   "description": "An open shade of forked posts roofed with stalks, for animals, fodder and people.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-sudanese-style-block": {
+   "description": "A concrete block dressed in ochre render with vertical pilasters and a crested parapet, after the earth architecture of the river towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-sudanese-tower": {
+   "description": "A bank or public tower in ochre concrete with tapering piers, after the mosques of the river towns; the tallest buildings of Bamako are of this kind.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Very few exist; the class itself is nearly empty in Mali.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-sudanese-town-house": {
+   "description": "One house of a row in Djenne, Mopti, Segou or Timbuktu: a tall earth front with buttress pilasters, a moulded door bay and small screened openings.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Typical of the river towns only; the national weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-tiled-immeuble": {
+   "description": "A newer block whose street front is faced in ceramic tile.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How common tiled fronts are is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mli-villa": {
+   "description": "A villa of the newer quarters of Bamako (ACI 2000, Baco-Djicoroni, Kalaban-Coura): plastered block on a concrete frame, balconies, a roof terrace.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

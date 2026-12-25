@@ -1,0 +1,206 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mng-brick-farm-house": {
+   "description": "A small brick or plastered house of a crop farm or a settled herding household.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-brick-house": {
+   "description": "A red-brick house of one storey, sometimes with an attic room, under a coloured metal roof, with an enclosed entrance lobby against the cold.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-brick-industrial-hall": {
+   "description": "A factory, depot, boiler house or garage hall of red or silicate brick with tall windows, in the industrial districts of Ulaanbaatar, Darkhan, Erdenet and the aimag centres.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-brick-row-house": {
+   "description": "One dwelling of a brick row of the socialist period in a provincial or mining town.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The writer is not sure how common this is.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-brick-townhouse": {
+   "description": "One house of a row faced in red or buff brick, as built in the estates of the 2000s and 2010s.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-brick-walkup-block": {
+   "description": "Three- to five-storey blocks of red or silicate brick, and the two-storey blocks of eight or twelve flats in aimag centres.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-concrete-panel-hall": {
+   "description": "A Soviet-type precast frame and panel hall with strip windows, for wool, carpet, meat, flour and building-material works and power plants.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-estate-townhouse": {
+   "description": "One house of a row: two- or three-storey rendered townhouses with a garage, in the developer estates on the southern and eastern edges of Ulaanbaatar.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-five-storey-panel-block": {
+   "description": "The five-storey walk-up of the 1960s to 1980s: grey or painted concrete panels with visible joints, four or more stair entrances, balconies since glazed in.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-garage-row": {
+   "description": "A long row of brick or steel garages with metal doors beside the apartment districts; many now serve as stores and workshops.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-hay-store-shed": {
+   "description": "A boarded store for hay, fodder and tools beside the shelter and pens.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-l-plan-house": {
+   "description": "A plot house extended with a kitchen, garage or lobby wing at right angles.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-log-house": {
+   "description": "A squared-log house with painted window frames, usual in the forested north (Selenge, Khovsgol, Bulgan, Khentii) and found in older ger-district plots; the bare logs weather dark brown.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-neighbourhood-shop": {
+   "description": "A food shop, canteen or karaoke in block or brick under a metal roof with a large printed signboard over the door, along ger-district roads and in soum centres.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-new-rendered-block": {
+   "description": "The apartment block of the 2000s onwards: nine to sixteen storeys, a concrete frame with block infill and external insulation, rendered in white with ochre, brick-red or grey panels, glazed-in balconies, shops on the ground floor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-panel-front-shop": {
+   "description": "A bank branch, supermarket or restaurant behind composite panels and glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-panel-glass-office": {
+   "description": "A company or bank building with a panel and blue-glass front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-rendered-block-house": {
+   "description": "A house of cinder block or brick, insulated and plastered in white, cream or yellow, under a coloured metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-rendered-office-midrise": {
+   "description": "A six- to ten-storey office building of the 2000s with shops, banks and restaurants below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-residential-tower": {
+   "description": "The Ulaanbaatar apartment tower of sixteen to thirty storeys: insulated render in white, ochre and grey, glazed-in balconies, a shop and office podium.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-sandwich-panel-warehouse": {
+   "description": "A warehouse or trade centre in white or blue insulated sandwich panels, along the roads out of Ulaanbaatar.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-semi-detached-house": {
+   "description": "A pair under one roof: staff housing of soum and aimag centres (teachers, doctors, railway workers) and of state farms.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-socialist-era-office": {
+   "description": "A stuccoed three- to five-storey ministry, institute, school or hospital of the 1950s to 1980s, the earlier ones with columns and cornices.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-soum-timber-house": {
+   "description": "A small boarded or log house with a coloured metal roof at a winter camp or on the edge of a soum centre.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-stalin-era-stucco-block": {
+   "description": "The two- to four-storey brick apartment houses of central Ulaanbaatar from the 1940s and 1950s: yellow, pink or pale green stucco with white cornices and window surrounds, a pitched metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-state-farm-barn": {
+   "description": "A long brick cattle barn, grain store or machinery shop of the former state farms in the wheat country of Selenge, Tov and Darkhan-Uul; many stand derelict.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-suburban-villa": {
+   "description": "A large house in the gated estates south of the Tuul river (Zaisan, Yarmag) and the Bogd Khan foothills: render, facing brick or stone cladding, big windows, a dark metal-tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-timber-barrack-row": {
+   "description": "One dwelling of a row: long single-storey timber or plastered blocks of four to eight dwellings, each with its own door and lobby, built as workers' housing in Ulaanbaatar, the mining and railway towns and the aimag centres.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many survive is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-timber-board-house": {
+   "description": "The ordinary fixed house (baishin) of the ger districts of Ulaanbaatar and of every aimag and soum centre: a small timber-framed, boarded or plastered house with few and small windows, an entrance lobby, a stove chimney and a bright green, red or blue metal roof, inside a plank fence and usually beside a ger.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Many are plastered over the timber; the board against plaster split is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-timber-shop": {
+   "description": "A one-room boarded shop on a ger-district street corner or a soum main street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-two-storey-brick-house": {
+   "description": "A newer, larger house in the better ger-district plots and the summer-house valleys north of Ulaanbaatar: two storeys of facing brick or render with plastic windows and a steep metal-tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-two-storey-service-building": {
+   "description": "A plain two-storey block of shops, a bank branch, a pub and offices, covered in signboards.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mng-winter-livestock-shelter": {
+   "description": "The fixed building of the herding camp (the family itself lives in a ger): a low, long lean-to of boards, logs, stone or dung-plastered walls with an attached pen, sheltering sheep, goats and cattle in winter and spring.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mongolia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Wall materials vary by region (timber in the north, stone and mud in the Gobi); one is shown.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

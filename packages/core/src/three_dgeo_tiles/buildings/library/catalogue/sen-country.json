@@ -1,0 +1,218 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "sen-banco-outbuilding": {
+   "description": "A rectangular store or stable of banco with a zinc roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-baraque": {
+   "description": "One house of a row in the oldest quarters of Dakar, Rufisque and Saint-Louis: planks on a timber frame, tin or old tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few remain; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-block-farm-store": {
+   "description": "A village seed store, mill house or farm store of cement block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-block-house-sheet-roof": {
+   "description": "A cheaper block house, often unplastered, under a single-pitch roof of zinc or fibre-cement sheet held down with blocks.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-block-house-terrace-roof": {
+   "description": "The ordinary 'maison en dur' of Senegalese towns: cement block, plastered and painted in sand colours, steel shuttered windows, a flat concrete roof used as a terrace and built on later, behind a plot wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-block-warehouse": {
+   "description": "A store or factory hall in the port and Rufisque road zones, or a groundnut and rice store inland.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-boutique-row": {
+   "description": "A line of block-built shops, workshops and eating places, each a room with a double steel door painted green or blue.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-cantine": {
+   "description": "A small metal shop box on the pavement or in a market.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-cite-duplex-row": {
+   "description": "One house of a row in a developer's 'cite' on the edge of Dakar, Thies or Mbour.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-colonial-town-house": {
+   "description": "One house of the old trading towns (Saint-Louis, Goree, Rufisque): plastered brick, tall shuttered openings, a timber balcony on the street, a tile roof round a court.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-compound-house": {
+   "description": "A concession: ranges of rooms for the households of one family round a sandy yard, each opening onto a veranda.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-estate-row-house": {
+   "description": "One house of a row in an HLM or SICAP estate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-estate-villa": {
+   "description": "A planned-estate villa of the 1950s to 1980s in Dakar and the regional capitals, low and plastered, with a porch in the angle.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-family-immeuble": {
+   "description": "The R+4 block that fills Dakar's plots: a concrete frame with block infill, plastered and painted, a balcony to each flat, a shop or garage door below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-frame-midrise": {
+   "description": "Shops, offices, a hotel or flats in one painted block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-glazed-lowrise": {
+   "description": "A bank, showroom or clinic with a front of tinted glass and composite panel.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-glazed-midrise": {
+   "description": "A bank or company office of the last twenty years.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-hlm-block": {
+   "description": "A long four-storey block of an HLM or SICAP estate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-house-r-plus-one": {
+   "description": "The block house raised a floor or two as the family grows: balconies with concrete balusters, part of the front often tiled, starter bars left on the roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-modern-villa": {
+   "description": "A two-storey villa of the well-off coastal quarters of Dakar and of Saly, with large openings and tiled canopies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-open-workshop": {
+   "description": "A mechanic's, welder's or joiner's shed of sheet and salvaged timber.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-plateau-block": {
+   "description": "A concrete block of flats over shops on the Dakar Plateau, with deep loggias and concrete fins.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-poultry-house": {
+   "description": "A low block shed with wire-mesh sides, in the market-garden belt north of Dakar and round the towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-quarter-row-house": {
+   "description": "One house of a row in the dense popular quarters (the Medina, Pikine, Guediawaye): the plot filled to its walls, a steel door and a shuttered window to the sandy street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-raised-row-house": {
+   "description": "One house of a row: the same plot built up, with balconies and a part-tiled front, blank block side walls.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-residence-block": {
+   "description": "A taller block of flats for sale, with glazed balconies and a tiled base.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-residential-tower": {
+   "description": "A tower of flats of twelve to eighteen floors on the Dakar Plateau or the corniche.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-shops-under-house": {
+   "description": "The family block on a commercial street, its ground floor let as shops.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-stock-shelter": {
+   "description": "An open shade of posts roofed with stalks or thatch, for animals and for people.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-sunbreaker-office": {
+   "description": "An administrative or commercial block of the 1950s and 1960s with a grid of fins and louvres.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-thatched-case": {
+   "description": "The round or square village 'case' of banco or woven stalks under a conical thatch roof, several to a fenced compound.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Block rooms with sheet roofs have replaced many; the share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-thatched-store-hut": {
+   "description": "A small round or square hut of banco or stalks under thatch in the compound.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-tiled-immeuble": {
+   "description": "The same block with its street front covered in glazed wall tile, a finish much liked because it needs no repainting in the sea air.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-trading-house": {
+   "description": "A colonial-period merchant's store in the groundnut towns (Rufisque, Kaolack, Thies, Saint-Louis): tall doors, a veranda on iron or timber posts, Marseille tiles.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sen-unfinished-immeuble": {
+   "description": "Bare block and frame, built floor by floor over years.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Senegal, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

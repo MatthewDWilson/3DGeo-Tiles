@@ -1,0 +1,98 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "back-to-back-terrace": {
+   "description": "One house of a row. A surviving Leeds or Bradford back-to-back: one room deep, sharing its back wall with the house behind, two storeys with an attic.",
+   "evidence": "Survey text (back-to-backs survive in Leeds and Bradford). Weight is judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "brick-textile-mill": {
+   "description": "Five- or six-storey Lancashire cotton-spinning mill in red brick, close-set large windows on every floor, flat roof (Oldham, Bolton, Rochdale, Stockport).",
+   "evidence": "Survey note (more surviving multi-storey brick and stone mills than elsewhere; judgement, no count). Weight is judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "converted-mill-flats": {
+   "description": "Five- or six-storey cotton or woollen mill or warehouse converted to apartments, red brick (stone in West Yorkshire) with close-set large windows (Ancoats, Castlefield, Leeds waterfront, Saltaire).",
+   "evidence": "Judgement; weight taken out of the brick share. The survey notes more surviving mills here than elsewhere, without a count. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "dales-field-barn": {
+   "description": "Two-storey field barn (hay over cattle) standing alone in a walled meadow in the Yorkshire Dales and north Pennines, limestone or gritstone under stone slates.",
+   "evidence": "Weight is the rest of the survey's stone share, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "gritstone-house": {
+   "description": "Coursed gritstone or sandstone house of the Pennine towns, the Dales and the Peak fringe, with stone window surrounds and a shallow stone-slate or slate roof; also recent houses built in stone to match.",
+   "evidence": "Literature (survey text). Weight is the survey's stone share for houses (0.14) less the soot-darkened look, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "gritstone-terrace": {
+   "description": "One house of a row. Coursed millstone-grit or sandstone terrace of the Pennine towns (Halifax, Huddersfield, Burnley, Sheffield's west side), stone lintels and sills, stone-slate or slate roof.",
+   "evidence": "Survey text. Weight is the survey's stone share for terraces (0.18) less the darkened look, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "lakeland-roughcast-house": {
+   "description": "White roughcast farmhouse-like house of Cumbria and the north Pennines, long and low with small windows, under a grey-green Lake District slate roof.",
+   "evidence": "Survey text (slate-stone, white roughcast, green slate roofs in the Lake District). Weight is the rest of the render share, judgement; the green slate colour is judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "soot-darkened-stone-house": {
+   "description": "The same stone house left uncleaned: millstone grit blackened by a century of coal smoke, in the mill towns of West Yorkshire and east Lancashire.",
+   "evidence": "Weight is the survey's dark stone colour share for houses (#5e574c, 0.06), judgement. The region's dark house type. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "soot-darkened-stone-terrace": {
+   "description": "One house of a row. The same stone terrace left uncleaned, near-black with soot (Bradford, Halifax, the Calder and Colne valleys).",
+   "evidence": "Weight is the survey's dark stone colour share for terraces (#5e574c, 0.08), judgement. The region's dark terrace. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stone-barn": {
+   "description": "Mass-walled barn and byre range of the uplands in gritstone, limestone or Lakeland slate-stone, with a cart entrance and a stone-slate or slate roof, set round a yard.",
+   "evidence": "Literature (gbr-52). Weight is the larger part of the survey's stone share for farm buildings (0.40), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stone-farmhouse": {
+   "description": "Long low farmhouse of the Pennines and Dales with the barn under the same roof (a laithe house), in gritstone or limestone; whitewashed roughcast in Cumbria.",
+   "evidence": "Literature (gbr-52). Weight is part of the survey's stone (0.40) plus its render share (0.03), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stone-high-street-shop": {
+   "description": "Stone-fronted shop with rooms over in the West Yorkshire, east Lancashire, Dales and Cumbrian towns (Halifax, Skipton, Hebden Bridge, Kendal), part cleaned and part still dark.",
+   "evidence": "Weight is the survey's stone share for shops (0.17); the dark share (0.30) follows its #5e574c colour share, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stone-woollen-mill": {
+   "description": "Four- or five-storey West Yorkshire woollen or worsted mill in coursed gritstone, often still dark, with rows of regular windows under a slate roof (Bradford, Huddersfield, the Calder valley).",
+   "evidence": "Weight is the survey's stone share for industry (0.07), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "tyneside-flats-row": {
+   "description": "One pair of flats in a row. A two-storey brick terrace in which each bay holds a ground-floor and an upper flat, with two front doors side by side (Newcastle, Gateshead, South Shields).",
+   "evidence": "Survey text (counted under terraces). Weight is judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "victorian-red-brick-terrace": {
+   "description": "One house of a row. The by-law terrace house of the northern towns: two storeys, two rooms deep, hard red brick (smooth Accrington red in Lancashire), straight onto the street, under a Welsh slate roof running along the row.",
+   "evidence": "Copied from gbr-south-east-east with the same id and label; changed here: weight, wall.palette, porch, roof.materials, roof.fallback_palette, typical. Statistics for terraces as a dwelling type; literature (gbr-15), photo gbr-62. Weight is the survey's pre-1919 share (0.42) of terraces less the stone and Tyneside looks, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  }
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mar-arcaded-shop-row": {
+   "description": "Shops under a continuous arcade along a main street or a market square, in the planned town centres.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-art-deco-block": {
+   "description": "The white block of the colonial-era new towns, above all central Casablanca: five to seven floors, rounded corners, long balconies, an arcade at the ground.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-block-animal-shed": {
+   "description": "A low shed for sheep, goats or cattle of bare block under a single-pitch sheet roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-block-farmhouse": {
+   "description": "The newer farm house: rendered concrete block, one floor and a flat roof, with a wing of stores.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-economic-row-house": {
+   "description": "One house of a row. A small two-floor house in a state or developer low-cost estate, identical down the street.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-garage-shop-row": {
+   "description": "Small shops, cafes and workshops behind steel garage doors, one bay each, with a floor of rooms above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-hollow-block-unfinished-house": {
+   "description": "The same house not yet finished: bare red hollow brick or grey block in a concrete frame, rendered only on the street side or not at all.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-ksar-earth-row-house": {
+   "description": "One house of a row. A rammed-earth house built against its neighbours inside a ksar of the southern valleys.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-medina-courtyard-house": {
+   "description": "One house of a row. The house of the medina: blank lime-washed walls to the lane, one studded door, rooms opening onto an inner court, a roof terrace.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-modern-moroccan-house": {
+   "description": "One house of a row. The commonest town house in the country: ground and two floors on a plot of about 80 to 120 square metres, wall to wall, a garage or shop door at the ground, a projecting upper front with wide windows, a roof terrace with a wash room.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. The writer is confident of the type; the share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-north-white-blue-house": {
+   "description": "One house of a row. The lime-washed house of Tangier, Tetouan, Chefchaouen and Asilah: white, with blue doors, shutters and lower walls.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-ochre-apartment-block": {
+   "description": "The apartment building of Marrakech and the south, in the required red-pink ochre, usually no more than five floors.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-ochre-hotel-office": {
+   "description": "A hotel or office of Marrakech, Agadir's hinterland and the south in red-pink ochre, kept low.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-ochre-row-house": {
+   "description": "One house of a row. The same house in Marrakech, Ouarzazate and the south, where rules require the red-pink earth colour.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-pise-farmstead": {
+   "description": "The farmstead of the plains and the south: low rammed-earth ranges of rooms, stores and byres round a walled yard, blank to the outside.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-pise-house": {
+   "description": "The earth house of the Atlas foothills, the Haouz and the Draa, Dades and Ziz valleys: thick rammed-earth walls the colour of the ground, rooms round a small court, few and small openings, a flat earth roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-poultry-house": {
+   "description": "The long narrow poultry house of the Atlantic plains: block walls, a ventilation band, a low sheet roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-rendered-block-with-shops": {
+   "description": "The ordinary city apartment building on a boulevard: five or six floors of white or cream render over shops and cafes, wide windows and balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-rendered-office-block": {
+   "description": "The ordinary office, bank branch or administration: white or cream render, bands of windows, shops at the ground.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-rendered-residential-tower": {
+   "description": "A white rendered tower of twelve to eighteen floors with balconies, in Casablanca, Rabat and Tangier. Towers are few in Morocco.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-rendered-workshop": {
+   "description": "A small factory, garage or store in an industrial quarter: rendered block walls, a wide steel door, a slab roof, sometimes a floor of offices or rooms above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-rif-pitched-roof-house": {
+   "description": "The house of the rainy Rif and the north-west: whitewashed walls under a pitched roof of sheet metal (once thatch or tile).",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. The writer is least sure of this look's share.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-rural-block-house": {
+   "description": "The house of the villages and small towns: concrete block or hollow brick, rendered and painted white, cream or the local earth colour, one or two floors, a flat roof with a stair hut, small grilled windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-social-housing-block": {
+   "description": "The low-cost block built in very large numbers round every city since the 1990s: ground and four floors without a lift, plain render in white, cream and one accent colour, small windows with grilles.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-standing-residence-block": {
+   "description": "A recent middle-class 'residence': white and beige render with stone or timber-look panels, glazed balconies, a guarded entrance.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-stone-farm-building": {
+   "description": "A rubble-stone byre or store in the Atlas, flat-roofed and nearly windowless.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-stone-mountain-house": {
+   "description": "The house of the High and Middle Atlas villages: dry or earth-mortared rubble stone, dark against the slope, stepped on the hillside, a flat earth roof. It also carries the dark share: dark houses are otherwise rare in Morocco.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-unrendered-row-house": {
+   "description": "One house of a row. A house in a new or informal district, still in bare hollow brick, waiting for its next floor and its render.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-villa-green-tile": {
+   "description": "A villa in the neo-Moroccan manner: white walls and low roofs of green glazed tile, arched openings.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mar-villa-rendered": {
+   "description": "The villa of the planned districts of Rabat, Casablanca, Fes and Tangier: two floors of white or cream render, an L plan, a flat roof with a terrace, behind a garden wall.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "civ-banco-house-tole": {
+   "description": "The village and small-town house: red earth on a frame of poles, or earth blocks, sometimes cement-washed, rectangular, under rusting corrugated sheet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-bare-block-house": {
+   "description": "A house of bare cement block on a new plot at the edge of town, lived in before it is finished.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-block-house-tole": {
+   "description": "The ordinary 'maison en dur' of Ivorian towns: cement block, plastered and painted, louvred or steel-shuttered windows, a low hipped or gabled roof of corrugated sheet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-block-warehouse": {
+   "description": "A store or factory hall in the port and industrial zones (Vridi, Yopougon, San-Pedro), or a cocoa and coffee exporter's warehouse.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-cocoa-store": {
+   "description": "A cooperative's or buyer's store for cocoa, coffee or cashew: block walls, double steel doors, sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-colonial-trading-house": {
+   "description": "A two-storey trading house of the colonial period, as in Grand-Bassam and the old centres of the southern towns: shop below, shuttered rooms and a veranda above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few survive; kept at a low weight.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-cour-commune": {
+   "description": "The commonest dwelling of Abidjan's popular quarters (Abobo, Yopougon, Adjame, Koumassi): ranges of one- and two-room lodgings round a shared yard with common taps and wash places, under long sheet roofs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-cour-commune-row": {
+   "description": "One house of a row: a 'chambre-salon' of two rooms in a line of lodgings along the side of a shared yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-estate-band-house": {
+   "description": "One house of a row in the public estates of the 1960s to 1980s (SICOGI, SOGEFIHA) in Yopougon, Port-Bouet, Koumassi and the inland towns: one storey, small yard, since much altered.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-estate-block": {
+   "description": "A long four- or five-storey block of the public housing estates of the 1960s to 1980s, with open stairs, galleries and pierced concrete screens.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-estate-duplex-row": {
+   "description": "One house of a row of duplexes in a developer's 'cite' of the last thirty years.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-flats-over-shops": {
+   "description": "A block on a main road with shops behind roller doors below and flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-frame-midrise": {
+   "description": "Shops, offices, a hotel or flats in one painted block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-glazed-midrise": {
+   "description": "A bank or company office of the last twenty years.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-kitchen-hut": {
+   "description": "A small earth outbuilding behind the house for cooking and stores.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-maquis": {
+   "description": "A maquis: a roof of sheet or palm thatch on posts over tables, with a low wall or screen and a small block kitchen.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-midcentury-flats": {
+   "description": "A slab of flats of the 1950s to 1970s in the Plateau, Treichville or Marcory, with loggias, fins and louvres.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-northern-granary": {
+   "description": "The raised earth granary of the northern savanna villages.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-northern-round-hut": {
+   "description": "The round earth hut under a conical thatch roof of Senoufo and Malinke villages.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The share is a guess; sheet-roofed rectangular houses have replaced many.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-open-workshop": {
+   "description": "A mechanic's, welder's or joiner's shed of used sheet on a timber or steel frame.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-owner-immeuble": {
+   "description": "An R+3 or R+4 'immeuble' put up by a private owner on a house plot: concrete frame and block, plastered, balconies, a flat roof with water tanks and dishes.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-plantation-shelter": {
+   "description": "An open shelter at a plantation camp or beside a field.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-plateau-concrete-tower": {
+   "description": "A tower of the 1970s and early 1980s in the Abidjan Plateau: ribbed or finned concrete with bands of tinted glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-poultry-house": {
+   "description": "A low block shed with wire-mesh sides, round Abidjan and the towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-residence-block": {
+   "description": "A recent block of flats with a lift in Cocody, Marcory or the Riviera: white and grey plaster, glazed balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-residential-tower": {
+   "description": "A tower of flats of twelve to twenty floors in Abidjan.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-shop-house-row": {
+   "description": "One house of a row along a commercial street: a shop or workshop with a steel door to the pavement, rooms behind.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-shop-row": {
+   "description": "A line of lock-up shops with steel doors under a sheet roof and a canopy, along every commercial street and market edge.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-shop-with-floor": {
+   "description": "A two-storey block: shops below, offices, a clinic or flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-sunbreaker-office": {
+   "description": "An office or administrative block of the 1960s and 1970s in the Abidjan Plateau, its fronts a grid of fins and louvres.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-tiled-immeuble": {
+   "description": "A newer owner-built block whose street front is faced in ceramic tile.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How common tiled fronts are is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-twin-villa": {
+   "description": "A semi-detached pair of three-room villas in a planned estate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-villa-basse": {
+   "description": "A one-storey villa on its own walled plot, in the planned quarters and estates: plastered block, a terrace in the angle, a roof of coloured profiled sheet or tile.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "civ-villa-duplex": {
+   "description": "The 'duplex' of Cocody, Riviera, Angre and Bingerville: two storeys, white or cream with a stone or coloured accent, balcony, roof of coloured sheet or tile.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

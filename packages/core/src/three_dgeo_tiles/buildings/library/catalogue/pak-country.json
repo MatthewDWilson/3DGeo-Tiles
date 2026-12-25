@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "pak-bare-brick-flats": {
+   "description": "A four-floor building of rented rooms and small flats in the dense unplanned parts of Lahore, Faisalabad and Rawalpindi, the brick never plastered.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-bazaar-shop-row": {
+   "description": "A row of narrow shops with roller shutters under signboards, a floor of stores or rooms above; rendered and painted, much weathered.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-block-house": {
+   "description": "The cheap house of Karachi's and Peshawar's unplanned settlements and of new rural building: grey block walls left bare, flat slab or sheet roof, steel door on the lane.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-brick-courtyard-house": {
+   "description": "The house of Punjab and Sindh villages and small towns: one or two floors of unplastered fired red brick around a walled yard, flat roof used for sleeping and storage, a veranda on the yard side.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The split between bare brick and rendered houses is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-brick-factory-shed": {
+   "description": "The older and smaller factory, godown or mill: brick walls, sometimes rendered, steel trusses under sheet roofing.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-brick-farm-store": {
+   "description": "A plain flat-roofed brick room or two on the farm for fodder, a tube-well engine or animals, with an open veranda in front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-brick-shop-row": {
+   "description": "Single-floor unplastered brick shops along a road in a town or village, steel shutters, a tin or cloth awning.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-commercial-plaza": {
+   "description": "The ordinary plaza: shops on the lower floors, offices or flats above, painted render with bands of sliding windows, signs across the front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-concrete-frame-factory": {
+   "description": "The garment, textile or sports-goods factory of Karachi, Faisalabad and Sialkot: two to four floors of concrete frame with brick infill and rows of windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-dark-modern-villa": {
+   "description": "A recent architect-designed house in the new schemes of Lahore, Islamabad and Karachi: dark grey render or stone-look cladding with timber-look panels and large glazing. Rare.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Dark houses are rare; kept as the one low-weight dark look.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-dera-farmhouse": {
+   "description": "The landholder's outlying compound: a single-floor brick range with a deep veranda and a wing of stores, inside a brick wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-government-flats": {
+   "description": "Long three or four floor blocks of staff quarters in cantonments, railway colonies and Islamabad's sectors: facing brick or brick with rendered bands, open stairs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-karachi-block-row": {
+   "description": "One house of a row: the 80 or 120 square yard house of Karachi and Hyderabad, concrete block rendered and painted in greys and creams, an upper floor often added later.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-kothi-villa": {
+   "description": "The one or two kanal house of the defence and private housing schemes: a broad two-floor villa with a projecting wing, big windows, stone or tile panels on the front and a wide porch.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-lowrise-plaza": {
+   "description": "A three-floor commercial building in a scheme's market: shops below, offices, clinics or academies above, the front in tile or coloured panels covered with signs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-mohalla-brick-row": {
+   "description": "One house of a row: narrow, deep and two to four floors high on a lane of a town mohalla, unplastered brick, steel or timber door straight on the street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-mud-cattle-shed": {
+   "description": "A low mud-walled shelter and store with an earth or thatch roof on poles, beside the house yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-mud-row": {
+   "description": "One house of a row in a village or desert-town lane: mud walls shared with the neighbours, a single door, flat earth roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-mud-village-house": {
+   "description": "The katcha house of rural Sindh, south Punjab and Balochistan: thick mud or mud-plastered walls, few small openings, a flat roof of timber and reeds under earth.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-panel-plaza": {
+   "description": "A newer plaza or shopping centre faced in aluminium composite panels with blue or green reflective glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-portion-block": {
+   "description": "A plot house built up to three or four floors and let floor by floor: painted render, a balcony on each floor, an outside or front stair.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-poultry-shed": {
+   "description": "A long low broiler or layer house with low brick walls, mesh or curtain sides and a sheet roof; common across Punjab.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-rendered-plot-house": {
+   "description": "The planned-scheme house of Pakistani cities: two floors of brick or block, rendered and painted cream, white or a pale colour, flat roof with a parapet and a stair room, a car porch behind a steel gate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-rendered-residential-tower": {
+   "description": "The apartment tower of Karachi and, more recently, Lahore and Islamabad: twelve to twenty-five floors of painted concrete with balconies, parking floors below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-rendered-row-house": {
+   "description": "One house of a row: the three to five marla house, wall to wall with its neighbours, two or three floors, rendered front with a gate and a small porch, flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-stone-hill-byre": {
+   "description": "A small dry-stone or mortared stone animal house with a flat or low sheet roof on a terraced hillside in the north.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-stone-hill-house": {
+   "description": "The house of the northern hills (Murree, Hazara, Swat, Kashmir): stone or rendered block walls under a galvanised or painted sheet roof, a timber veranda on the valley side.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-tiled-apartment": {
+   "description": "A recent seven to ten floor apartment project with a lift: tiled or painted front, blue or green tinted sliding windows, parking at the ground.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-tiled-front-row": {
+   "description": "One house of a row: the same small-plot house with its street front faced in glazed ceramic tile, common in Punjab towns since the 1990s.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How common tiled fronts are nationally is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-walkup-flats": {
+   "description": "The flat building of Karachi and the big cities: ground floor of shops and four or five floors of flats, weathered grey or cream render, galleries and balconies full of grilles and washing.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pak-walled-city-house": {
+   "description": "One house of a row in the old cores of Lahore, Peshawar and Multan: three or four floors of small old brick, tall shuttered openings and projecting timber balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Pakistan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

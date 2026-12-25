@@ -1,0 +1,56 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bluestone-and-freestone-building": {
+   "description": "Victorian-era bank, warehouse, town hall or public building in dark basalt 'bluestone' or pale freestone, three to four storeys (Melbourne, Ballarat, Bendigo, Geelong).",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'sydney-sandstone-building'). Judgement; the survey gives stone 5% of office walls nationally and names bluestone only for Western District farms. Bluestone in Melbourne is the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-victoria, commercial_midrise)"
+  },
+  "bluestone-farmhouse": {
+   "description": "Western District homestead or farmhouse in dark basalt rubble with a hipped iron or slate roof and a front veranda.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'brick-farmhouse'). The survey names bluestone farm buildings in the Western District (judgement) and gives stone 4% of farm walls. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-victoria, farm_building)"
+  },
+  "brick-sawtooth-factory": {
+   "description": "Red or polychrome brick factory, brewery or workshop of 1880-1960 with a sawtooth roof (Collingwood, Richmond, Footscray, Geelong).",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, eras and weight). The weight is judgement around the survey's wall-material shares for this region. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-victoria, industrial_shed)"
+  },
+  "cream-brick-veneer-house": {
+   "description": "Triple-fronted cream or salmon brick veneer house of Melbourne's post-war middle suburbs: single storey, stepped front (drawn as an L), big steel or timber windows, tiled hip roof.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'brick-veneer-tile-house'). Cream brick veneer as a post-war type is literature (aus-17, aus-35); that it marks Melbourne's middle suburbs and the 0.16 weight are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-victoria, detached_house)"
+  },
+  "federation-brick-bungalow": {
+   "description": "Edwardian, Queen Anne or inter-war red brick house with a street-facing gable, terracotta tile or slate roof and a veranda or porch.",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, roof materials and weight). The era types are literature (aus-35); the weight is judgement from the pre-1950 era share (0.16) split with the weatherboard look. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-victoria, detached_house)"
+  },
+  "polychrome-brick-terrace": {
+   "description": "Two-storey inner-Melbourne terrace (one house of a row) in brown brick patterned with cream and red, a rendered parapet hiding the iron roof, and a cast-iron veranda and balcony (Fitzroy, Carlton, Abbotsford).",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'stucco-terrace-iron-lace'). Type and colours are literature and the survey's photographs (aus-19, aus-31, aus-47, aus-51); the weight is judgement. The pattern is not drawable: the palette gives the brown body with cream and red as minority colours. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-victoria, attached_house)"
+  },
+  "single-fronted-timber-cottage": {
+   "description": "Narrow single-storey weatherboard worker's cottage of inner Melbourne and the goldfields cities (one house of a row or tight street), hipped or gabled iron roof, small front veranda.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'weatherboard-cottage'). Judgement from the survey's weatherboard share for the class (0.04) and the heritage guide's Victorian type (aus-35). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-victoria, attached_house)"
+  },
+  "victorian-shop-post-veranda": {
+   "description": "Two-storey Victorian shop of a row in polychrome or rendered brick with a parapet and a veranda on posts over the footpath (Ballarat, Bendigo, inner Melbourne strips).",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'high-street-brick-shop'). The type is literature (aus-31); the weight and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-victoria, shop_office_lowrise)"
+  }
+ }
+}

@@ -1,0 +1,9 @@
+# geo-country (Georgia, the country): first draft, writer's general knowledge, no sources consulted
+- Looks: 49 (31 own, 18 shared uses). detached 7, attached 5, apartment 7 (1 shared), shop 7 (4 shared), midrise 6 (4 shared), tower 5 (4 shared), shed 6 (4 shared), farm 6 (1 shared).
+- Most characteristic: the two-storey block house with a full-width upper balcony and outside stair under a hipped tin roof, rendered (0.27) or bare block (0.17); raised timber oda houses in the west; old Tbilisi brick houses with carved balconies and gallery courtyards; Soviet blocks with self-built extensions; new frame-and-block blocks and towers.
+- Non-rectangular houses: `geo-new-suburban-house` (L), `geo-single-storey-house` (L); attached `geo-courtyard-gallery-house` (U).
+- Dark: uncommon; `geo-dark-modern-house` (0.05).
+- Regions that would need their own pack: Tbilisi; western Georgia (Imereti, Samegrelo, Guria: timber, raised houses, wet climate); Adjara and Batumi; Kakheti and Kartli (brick and cobble, tile roofs); the highlands (Svaneti, Tusheti, Khevi: stone, slate) and Javakheti (basalt). Abkhazia and South Ossetia were not considered separately.
+- Least sure of: the share of bare block houses; how many oda houses remain as such; tile against tin roofs in Kakheti; the mix of apartment types; old commercial buildings' weight; farm buildings.
+- Materials missing: none essential. Seamed tin roofs use `standing_seam`; brick banded with river cobbles uses `brick`; chestnut boards use `weatherboard_painted`.
+- Cannot be expressed: a house raised on piers; the outside stair to the balcony; balconies as the main feature of a front (carved, glazed, or galleries on the yard side); self-built extensions on apartment blocks; brick and cobble banding; an unfinished upper floor; Svan towers.

@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "phl-apartment-row": {
+   "description": "One house of a row. What Filipinos call an apartment: a row of two-storey rental units, each with its own street door, in older parts of Manila and the provincial cities.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-block-walled-warehouse": {
+   "description": "The warehouse (bodega) of port districts and provincial towns: hollow-block walls to the eaves, painted or bare, high vents, steel trusses and an iron roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-boarding-house": {
+   "description": "A three- or four-storey building of rented rooms near a university or workplace, filling a narrow house lot.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-concrete-block-bungalow": {
+   "description": "The ordinary Filipino house in towns and barangays: one storey of plastered and painted concrete hollow block under a low galvanised iron roof, with jalousie or sliding windows behind steel grilles and a small covered terrace at the door.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-duplex-pair": {
+   "description": "Two houses under one roof, drawn as the pair: the duplex model of middle-income subdivisions.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-farm-block-house": {
+   "description": "The farm family's house today: the single-storey plastered hollow-block house with a terrace, beside the road or the rice fields.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-farm-light-material-house": {
+   "description": "The lighter farmhouse: a timber frame on short posts with board, plywood or woven bamboo walls and a galvanised iron roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-farm-nipa-hut": {
+   "description": "The bamboo and thatch hut in the fields or the yard, used as a house, a rest shelter or a store.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-informal-row-house": {
+   "description": "One house of a row. The house of the dense informal settlements of Metro Manila and other cities: a bare block ground floor and an upper floor of plywood or iron sheet, wall to wall with its neighbours.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-light-material-house": {
+   "description": "The house of \"light materials\" in rural barangays and informal settlements: a timber frame clad in boards, plywood or flattened iron, unpainted or patchily painted, under a galvanised iron roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-midrise-condominium": {
+   "description": "The developer's mid-rise condominium, usually one of a cluster round a pool: six to ten storeys of painted concrete with small balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-nipa-hut": {
+   "description": "The bahay kubo: a small house of bamboo and woven split-bamboo walls raised on posts under a steep nipa or cogon thatch roof, still built in the rural lowlands.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement. Least sure of: how many are still lived in.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-painted-condominium-tower": {
+   "description": "The condominium tower of Metro Manila and Cebu: 30 to 45 storeys of small units behind a painted concrete wall of punched windows and air-conditioner ledges, on a parking podium.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-piggery-poultry-shed": {
+   "description": "The long low shed of a commercial piggery or broiler farm: a block dwarf wall, open or curtained sides, an iron roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-public-market": {
+   "description": "The town's public market: a wide hall of concrete posts and low walls under a big metal roof, open stalls on all sides.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-rendered-apartment-building": {
+   "description": "A privately built block of rental apartments on a city lot: three or four storeys, rendered concrete, a gated driveway down one side.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-rendered-commercial-midrise": {
+   "description": "The older downtown commercial building: four to seven storeys of painted concrete with bands of aluminium windows and air-conditioner boxes, shops and a bank at street level.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-rice-mill-warehouse": {
+   "description": "The rice mill or grain store of the lowland farming towns: tall block walls and an iron roof beside a concrete drying yard.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-roadside-store-row": {
+   "description": "A single-storey strip of small stores, eateries and repair shops beside a highway, each a roller shutter under a shared lean-to metal roof and awning.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-single-storey-rowhouse": {
+   "description": "One house of a row. The socialised and low-cost housing rowhouse: a unit 3.5 to 4 m wide of plastered hollow block, one door and one window to the street, rows of them under one long metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-subdivision-house": {
+   "description": "The single-detached model house of a gated subdivision around Manila, Cebu or Davao: two storeys in cream or white render with an accent colour, a front gable wing, a tile-profile metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-three-storey-townhouse": {
+   "description": "One house of a row. The newer city townhouse on a tight lot: three storeys, the ground floor mostly garage, living floors above with a balcony, flat or hidden roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-two-level-block-and-timber-house": {
+   "description": "The older two-storey house of provincial towns, a descendant of the stone-and-timber town house: a plastered block or concrete ground floor and a boarded timber upper floor with wide sliding or jalousie windows, under a hipped iron roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-two-storey-commercial-building": {
+   "description": "The commercial building of every poblacion and city street: shops with roller shutters at pavement level, offices or rooms above, a concrete canopy over the footpath, the metal roof hidden behind a parapet.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-two-storey-concrete-house": {
+   "description": "The two-storey family house of city lots and provincial towns: rendered hollow block on a concrete frame, an upper balcony over a carport or terrace, a hipped or gabled long-span metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-two-storey-townhouse": {
+   "description": "One house of a row. The two-storey townhouse of subdivisions and inner-city compounds: rendered block, a carport or small yard in front, a window or balcony over the door.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-unplastered-block-house": {
+   "description": "A hollow-block house left grey and unplastered, built in stages as money allows; common at the edges of towns and in resettlement sites. The darkest ordinary house in the pack; black or charcoal houses are rare.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "phl-walkup-housing-block": {
+   "description": "The public and low-cost medium-rise building: four or five storeys of painted concrete reached by open stairs and corridors, small units, washing at every window.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

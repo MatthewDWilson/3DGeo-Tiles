@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mne-block-byre": {
+   "description": "The byre and store beside a family house: concrete or hollow clay block, mostly unrendered, small high windows, a sheet-metal or tiled roof.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-city-centre-block": {
+   "description": "The four- or five-storey block of central Podgorica and Nikšić from the post-war rebuilding: shops below, offices or flats above, render or stone facing, a flat roof.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-coastal-holiday-block": {
+   "description": "The block of holiday flats of Budva, Bečići, Bar, Petrovac and the Bay of Kotor: four to eight storeys stepped up a slope, white or cream render with stone facing, a deep balcony across every flat, a flat roof or low tiles.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-coastal-old-town-house": {
+   "description": "One house of the old towns of Kotor, Perast, Budva, Herceg Novi and Ulcinj: three storeys of pale limestone wall to wall along a lane, green shutters, a barrel-tile roof, a shop or store below.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-coastal-rooms-house": {
+   "description": "The house of the coast from Herceg Novi to Ulcinj, built or enlarged to let rooms and flats: three storeys in an L, white or cream render, a balcony or terrace along every floor, an outside stair, a low roof of red tile.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-coastal-stone-house": {
+   "description": "The house of the Bay of Kotor and the old coastal villages: squared pale limestone, two or three storeys, small windows with green shutters, a low roof of barrel tile; also the stone house of the karst inland with the same form, and new houses faced in stone to match.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-coastal-stone-shop-house": {
+   "description": "The two- or three-storey stone building of the coastal old towns and waterfronts with a shop, café or restaurant below: pale limestone, green shutters, barrel tiles.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-dark-modern-house": {
+   "description": "A recent villa in dark grey render and panels with a flat roof; rare, among the new villas above Budva and Tivat.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Dark houses are rare here; the look is kept at a low weight as the brief asks.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-dark-row-house": {
+   "description": "One house of a recent row in grey and anthracite render with a flat roof.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Rare; a guess at a low weight.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-developer-block": {
+   "description": "The block built since 2000 in Podgorica's new quarters and every larger town: five to eight storeys, insulated render in white, grey and an accent colour, some stone facing, balconies with glass or metal fronts.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-family-house": {
+   "description": "The family house built from the 1960s on around Podgorica, Nikšić and every town: two or three storeys of block on a concrete frame, rendered white, cream or a warm colour, a low tiled hip or gable roof, balconies and an outside stair.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-katun-hut": {
+   "description": "The small hut of a summer pasture settlement (katun) on the high mountains: low walls of stone or boards under a steep roof of shingle, boards or sheet metal that nearly reaches the ground.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Whether these appear as building footprints is uncertain.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-mountain-house": {
+   "description": "The house of the north (Žabljak, Kolašin, Pljevlja, Rožaje): a rendered or stone ground floor, often a boarded upper floor, under a steep roof of painted sheet metal, once of shingle, that sheds the snow; newer ones are A-shaped weekend houses.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-mountain-timber-barn": {
+   "description": "The barn and hay store of the northern mountains: a stone or block byre below, vertical boards above, a steep roof of sheet metal or old shingle.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-old-factory": {
+   "description": "An older factory or workshop hall of rendered masonry with large metal-framed windows and a low gable roof.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-old-town-low-house": {
+   "description": "One house of the old quarters of Podgorica (Stara Varoš), Cetinje, Nikšić and Pljevlja: one storey or two, rendered in white or a pastel, along the street with a gate to the yard, a tiled roof. Cetinje's are single-storey rows in soft colours.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-pitched-roof-block": {
+   "description": "A three- or four-storey block of flats on a house plot, rendered in a warm colour under a low tiled roof; common in the smaller towns and on the coast.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-precast-concrete-hall": {
+   "description": "The precast concrete hall of the socialist-era works (Nikšić's steelworks, Podgorica's aluminium plant, Pljevlja, Bijelo Polje); many stand empty.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-recent-house": {
+   "description": "The house of the last twenty years: insulated and rendered white or light grey, large windows and terraces, a low tiled or flat roof, a wing with a garage.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-recent-row-villa": {
+   "description": "One house of a recent terraced row above the coast or at the edge of Podgorica: two or three storeys, white render with some stone facing, terraces, a low tiled or flat roof.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-rendered-block-socialist": {
+   "description": "The four- or five-storey block of Podgorica (rebuilt as Titograd after 1945), Nikšić, Bar and the industrial towns: rendered masonry or concrete, plain window rows, loggias, a flat or low hip roof.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-semi-detached-house": {
+   "description": "Two family houses built as a pair, each of two storeys, rendered, under one low tiled roof; drawn as the pair.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-seventies-row-house": {
+   "description": "One house of a planned row in a socialist-era estate of family houses in Podgorica, Nikšić or Bar: two storeys, rendered, a low roof, a recessed balcony.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-stone-byre": {
+   "description": "The rubble-limestone byre and store of the karst and coastal villages: few openings, a low roof of barrel tile, stone slab or sheet metal.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-town-shop-house": {
+   "description": "The two-storey building of a town's main street, as in Cetinje, Nikšić and Podgorica: shops at street level, a dwelling above, pastel render, a tiled roof.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-unrendered-block-house": {
+   "description": "A family house never rendered: orange hollow clay block or grey concrete block between concrete bands, sometimes with an unfinished floor.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The share of unrendered houses is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mne-yard-outbuilding": {
+   "description": "The small outbuilding of a house yard: store, summer kitchen, smoke-house or garage, of block under a single-pitched sheet roof.",
+   "evidence": "The writer's general knowledge of Montenegro, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

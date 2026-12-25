@@ -1,0 +1,9 @@
+# ita-country (Italy): first draft, writer's general knowledge, no sources consulted
+- Looks: 49 (32 own, 17 shared uses). detached 7, attached 6, apartment 7 (1 shared), shop 6 (4 shared), midrise 6 (4 shared), tower 4 (3 shared), shed 6 (4 shared), farm 7 (1 shared).
+- Most characteristic: the rendered palazzina and the boom-years condominium with balconies and roller shutters; the ochre or cream villetta under a low hipped tile roof; the precast concrete capannone (40% of sheds); the stone casale and the brick courtyard cascina (drawn as a U).
+- Non-rectangular houses: `ita-villetta-intonaco` and `ita-villa-moderna` (L); farm `ita-casale-pietra` (L), `ita-cascina-mattoni` (U).
+- Dark: rare in Italy; one low-weight look, `ita-villa-scura` (0.03).
+- Regions that would need their own pack: the Alps (Trentino-Alto Adige, Aosta: broad gables, timber, steeper roofs); the Po plain (brick, cascine); the centre (stone, coppi); the south and islands (flat roofs, white render, unfinished concrete frames); Liguria and Venice (tall painted town houses) as possible sub-regions.
+- Least sure of: every weight; the national share of southern flat-roofed houses (0.13 detached, 0.14 attached); the split between rendered, clinker-tiled and facing-brick condominiums; hipped versus flat roofs on apartment blocks; farm shares.
+- Materials missing: none essential. Travertine cladding uses `stone_ashlar`; exposed-aggregate precast panels use `concrete_panel`; small mosaic or clinker tile uses `ceramic_tile`.
+- Cannot be expressed: roller-shutter boxes (given as `shutters`); render ground floor with a timber upper storey (Alpine house, maso); ground-floor shops under flats; half-sunk garages; attic set-backs; porticoed streets (Bologna, Turin) other than as `arcade`; vaulted and trullo roofs.

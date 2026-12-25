@@ -1,0 +1,9 @@
+# mlt-country (Malta): first draft, writer's general knowledge only, no sources consulted
+- Looks, 43: 26 own, 17 shared (`intl-`). Houses 6 (2 L-plan, 1 U-plan farmhouse), rows 6, apartments 5, shops 7, mid-rise 5, towers 3, sheds 6, farms 5 (working farmhouse L-plan).
+- Most characteristic: honey-coloured limestone everywhere and flat roofs only; the terraced house with a painted double door and a closed timber balcony (gallarija); stacked maisonettes; narrow four- to six-storey apartment blocks on former house plots with garage doors at the street; tall old town houses; farmhouses round a yard; field rooms; street garages used as workshops.
+- Dark variants: rare, since nearly everything is limestone. One dark-clad modern villa (0.06); recent rows and blocks have dark frames only.
+- Regions that would need their own pack: Gozo (lower, more houses and farmhouses, newer "farmhouse-style" building); Valletta and the harbour towns (tall old stock, stacked balconies); the Sliema to St Julian's coast (tall seafront blocks, the few towers).
+- Least sure of: every share; detached houses are a small minority and their six looks are the weakest part; infill blocks against older flats; whether field rooms appear in footprints; the tower mix (very few towers); all industrial and farm weights.
+- Left out as unsure: boathouses, greenhouses, quarry buildings; pre-war British military and dockyard buildings.
+- Materials missing: globigerina limestone ashlar in its own block size and weathering (drawn as `stone_ashlar` with a honey palette); the traditional stone-slab roof under lime screed (drawn as `concrete_slab` and `stone_slab`).
+- Format cannot express: the gallarija (closed timber balcony), the mark of the Maltese street; garage doors beside front doors; set-back penthouses; blank party walls above lower neighbours; parapets and stone waterspouts; washrooms and tanks on roofs; a second door on one front (maisonettes).

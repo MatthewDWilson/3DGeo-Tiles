@@ -1,0 +1,80 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "brick-bowfront-row": {
+   "description": "One house of a row. The brick rows of Boston (Beacon Hill, the South End, Back Bay, Charlestown) and of Providence, Portland and the older ports: three to five storeys of red brick with a swelling bow front, brownstone or granite lintels and steps, a flat roof or a slate mansard.",
+   "evidence": "Type: the survey's text (literature). Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "cape-cod-house": {
+   "description": "The Cape: a low one-and-a-half-storey house under a steep gable roof that comes down to the tops of the ground-floor windows, a centre door, clapboard on the front and often shingle on the sides; built by the thousand again in the 1940s and 1950s.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "cedar-shingle-house": {
+   "description": "Houses walled in unpainted cedar shingles weathered silver-grey or brown, with white trim: the Cape and island houses of the coast from Connecticut to Maine, Shingle Style houses, and older farmhouses with a rear ell.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "clapboard-commercial-block": {
+   "description": "Two- and three-storey timber commercial blocks of village and small-town centres: a gable front or a flat false front in clapboard, a glazed shopfront with a recessed door, sash windows and flats or a hall above.",
+   "evidence": "Type: the survey's text or the compiler's knowledge. Weight: judgement, guided by the survey's wall shares for this class, which scale the published CBECS 2018 tables by census division. Colours, windows and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "colonial-two-storey": {
+   "description": "The New England Colonial and its revivals and garrison versions: a two-storey gabled box with the ridge parallel to the street, a centre door, small-paned sash windows set symmetrically, decorative shutters, clapboard or vinyl in white, grey, yellow and muted colours, a steep roof and almost no eaves.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Wall colours: the survey's colour column, which is judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "connected-farmhouse": {
+   "description": "The connected farm of Maine, New Hampshire, Vermont and Massachusetts ('big house, little house, back house, barn'): a white clapboard Cape or two-storey house with a kitchen ell and sheds running back from it to the barn.",
+   "evidence": "Type: the survey's text (literature). Weight and colours: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "gambrel-colonial": {
+   "description": "Gambrel-roofed houses: early gambrel Capes and Georgians of the coast and the 'Dutch Colonial' suburban house of 1900 to 1940, with the upper floor inside the steep lower slope of the roof.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "mansard-row": {
+   "description": "One house of a row. Second Empire row houses of brick or clapboard with a steep slate mansard as the top floor: Boston's South End and Back Bay, and short rows in Providence, Hartford and the mill cities.",
+   "evidence": "Type: the compiler's knowledge; the survey gives mansards a tenth of the row houses by judgement. Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "shingled-outbuilding": {
+   "description": "Sugar houses, wood sheds, carriage sheds, corn cribs and small stables: one-storey timber buildings in weathered shingle, clapboard or board under a steep metal or shingle gable roof.",
+   "evidence": "Type, weight, colours and size: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sided-workshop": {
+   "description": "Small timber-framed workshops, repair garages, boat sheds, lumber sheds and contractors' buildings in clapboard, shingle, vinyl or board under a shingled gable roof, with one or two overhead doors.",
+   "evidence": "Type: the survey's text or the compiler's knowledge. Weight: judgement, guided by the survey's wall shares for this class, which scale the published CBECS 2018 tables by census division. Colours, windows and size: judgement. The survey's row gives sided walls about a quarter of this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "triple-decker": {
+   "description": "The New England three-decker (triple-decker): a free-standing three-storey timber apartment house on a narrow lot, one flat per floor, with three stacked porches on the front and often the back, a flat roof with a deep bracketed cornice or a hip or gable roof, clapboard, shingle or vinyl walls. Over 15,000 stood in Boston alone by 1920; they fill Worcester, Fall River, New Bedford, Providence and the mill towns.",
+   "evidence": "Type and the Boston count: the survey's text (literature). Weight: judgement. Colours: the survey's siding colours, which are judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "two-family-house": {
+   "description": "The two-family ('two-decker') and three-family houses of the New England cities and mill towns that are counted with houses: a narrow, deep, two-and-a-half-storey gable-front timber house, one flat per floor, with stacked front porches and clapboard, shingle or vinyl walls.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

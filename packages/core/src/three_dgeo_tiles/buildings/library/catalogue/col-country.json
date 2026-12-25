@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "col-bloque-vis": {
+   "description": "A five- or six-storey walk-up block of small subsidised flats in structural masonry or cast concrete, bare brick or painted, repeated across large estates on the city edge.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-bodega-ladrillo": {
+   "description": "A warehouse or workshop (bodega) with walls of brick or block and a roof of fibre-cement or metal sheet on steel trusses, with a large roller door on the street.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-autoconstruida-bloque": {
+   "description": "Three storeys of bare orange block and concrete on a narrow lot, each floor a separate home, the front sometimes rendered and painted while the sides stay bare.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-barrio-ladrillo": {
+   "description": "One house of a continuous street in a working- or middle-class barrio: two or three storeys of facing brick on a 6 m lot, a garage or shop door below, the upper floors stepping out slightly.",
+   "evidence": "The type is very familiar in Bogota; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-barrio-panete": {
+   "description": "A two-storey street-front house with a painted rendered front, sometimes tiled at the base, and a balcony; the usual finish outside the brick cities.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-bloque-sin-panete": {
+   "description": "A house built in stages of orange hollow clay block between concrete columns, unrendered, with a slab left ready for the next floor or a sheet roof held down with stones. Hillside districts of every city.",
+   "evidence": "The type is very familiar; the weight and the L plan (a room added at the front) are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-campesina-bloque": {
+   "description": "The small farmer's house of today: one storey of block or brick, painted or bare, under zinc or fibre cement, with a covered corridor at the front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-campestre": {
+   "description": "A large house in a gated estate on the edge of the city or on the savanna: facing brick or white render, dark timber, clay-tile hip roofs.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-colonial-continua": {
+   "description": "The continuous whitewashed front of an old town street: thick earth walls, tall grilled windows, a wide door to a patio, tile eaves over the pavement.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-conjunto-cerrado": {
+   "description": "One of a row of identical narrow brick houses of two or three storeys in a gated estate (conjunto cerrado), with white window frames and a pitched roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-costena": {
+   "description": "The house of Barranquilla, Cartagena's suburbs and the coastal towns: one airy storey of rendered block in bright colours, a covered terrace with rocking chairs at the front, a low fibre-cement roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-ladrillo-a-la-vista": {
+   "description": "A two-storey house of orange facing brick, the usual finish in Bogota, Medellin and the highland towns.",
+   "evidence": "That brick dominates the Andean cities is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-moderna": {
+   "description": "A recent flat-roofed house of plain white or grey volumes with dark frames; a share are charcoal. This is the pack's dark house.",
+   "evidence": "Dark houses are rare in Colombia; this look carries them at about 0.015 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-panete": {
+   "description": "The ordinary house of small and middle-sized towns: one or two storeys of rendered masonry painted in a strong or pastel colour with a contrasting base band, iron grilles at the windows, a low roof of corrugated fibre-cement or zinc.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-rural-madera": {
+   "description": "A house of sawn planks, bare or painted, under zinc, raised on posts above wet ground: the Pacific coast, the river lowlands and Amazonia.",
+   "evidence": "Weight is judgement. The stilts cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-casa-teja-de-barro": {
+   "description": "The traditional house of the coffee region, Boyaca, Santander and old towns everywhere: rammed earth or bahareque walls limewashed white, doors, shutters and a skirting band in strong colours, a clay-tile roof with deep eaves, rooms around a yard.",
+   "evidence": "The type is familiar; its weight is judgement. Bahareque (cane and mud on a timber frame) is not in the materials. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-comercio-centro-republicano": {
+   "description": "A two-storey building of the old town centre with shops in tall doorways below and a timber or iron balcony along the upper floor, under tile.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-edificio-autoconstruido": {
+   "description": "A house grown to four or five storeys of flats and rented rooms, in bare block with a painted front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-edificio-ladrillo": {
+   "description": "A five- to eight-storey apartment building wholly faced in orange brick, with white or dark window frames and small balconies: the characteristic building of Bogota's and Medellin's residential districts.",
+   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-edificio-panete": {
+   "description": "A four- to six-storey concrete-frame block with a painted rendered front and balconies, usual on the coast and in Cali.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-establo-ladrillo": {
+   "description": "A store, stable or dairy of bare brick under sheet or tile, on the highland dairy and flower farms.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-finca-cafetera": {
+   "description": "The farmhouse of the coffee region: white bahareque walls, a clay-tile hip roof, and a veranda all round with posts, railings, doors and shutters painted red, green or blue.",
+   "evidence": "The type is well known in Caldas, Quindio, Risaralda and Antioquia; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-galpon-zinc": {
+   "description": "A long low shed on posts with a zinc roof and mesh or half-height walls: poultry houses, milking sheds, coffee drying and stores.",
+   "evidence": "Weight is judgement. Open or mesh sides cannot be drawn; boarded walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-local-barrio": {
+   "description": "A shop, bakery or workshop in the ground floor of a barrio lot: a rendered and painted front, one or two steel roller shutters, a painted or printed sign.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-local-con-vivienda-ladrillo": {
+   "description": "Three storeys of facing brick on a barrio's commercial street, roller shutters at the pavement and two floors of homes above.",
+   "evidence": "Weight is judgement. The format gives one window pattern for all floors. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-oficinas-ladrillo": {
+   "description": "A five- to ten-storey office, clinic or university building faced in orange brick with bands of dark glazing.",
+   "evidence": "Brick public and commercial buildings are characteristic of Bogota; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-torre-residencial-concreto": {
+   "description": "A tower of small flats cast in concrete with thin walls, painted white with colour bands; the newer mass housing of the city edges and the usual tower on the coast.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-torre-residencial-ladrillo": {
+   "description": "A 15- to 30-storey apartment tower faced in orange brick from ground to roof, standing in groups on the hillsides of Medellin and across northern and western Bogota.",
+   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "col-vis-una-planta": {
+   "description": "One house of a row of very small state-subsidised houses in block or structural masonry, one storey to begin with.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

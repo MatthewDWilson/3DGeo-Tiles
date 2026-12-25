@@ -22,7 +22,7 @@ The building-style survey (`docs/reference/building-styles/`) records, per regio
 | `materials.json` | Wall and roof materials, shared by all packs. |
 | `packs/<region_id>.json` | One pack per survey region; ids as in `docs/reference/building-styles/data/regions.csv`. |
 | `pack.schema.json`, `materials.schema.json` | JSON Schemas; a unit test validates every file. |
-| `catalogue.json` | What people write: description, the survey rows and sources behind each look, credits, status. |
+| `catalogue.json` | What people write: description, the survey rows and sources behind each look, credits, status. Since library 0.4.0 each pack's entries are in `catalogue/<pack_id>.json`, because the single file passed the 2 MB limit on tracked files. |
 | `library.lock` | The sha256 of every file above that a build reads. |
 | `README.md`, `CHANGELOG.md`, `LICENCE.md` | Packs are CC BY 4.0. Any shipped asset keeps its own CC0 or CC BY 4.0 credit. |
 

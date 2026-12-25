@@ -2,6 +2,59 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.129.0] — 2026-12-26
+
+- Fruit on trees, library side (owner, hub #47: "Yes to fruit - these are a key feature of those species", 24 Dec 2026).
+  - Jackfruit, durian (village and orchard) and sycamore fig carry a separate `fruit_<kind>` part, which the near tiles' fruit node (#162) shows only in each species' fruiting window.
+  - The fruit hangs on the trunk and inner main limbs, placed from the sourced specs.
+  - The durians carry twice the fruit at the owner's request (25 Dec).
+- `eztree_export.mjs`: an optional `_fruit` object places the fruit from branch frames captured during generation. Without it, the output is byte-identical.
+- Fruit-skin textures: CC0, CC BY 4.0 and public domain. `skin` textures gain an opt-in `mean_colour` and separable tiling.
+- `docs/evidence/tree-library/fruit-jackfruit.jpg` and `fruit-fig.jpg`: renders in and out of season.
+
+## [0.128.0] — 2026-12-25
+
+- Water waves, as a style option (workstream H, ADR 0117): with `water.waves` (`relief_m`, optional `roughness`) the water material gains a normal map of its own ripple pattern and tangents, so the surface shows wave relief and glints. About 23 KB a water tile (+0.2% to +0.5% of a product at the three test sites); frame time unchanged in software rendering. No shipped style sets the key, so default products are unchanged. Plan §5.4 is amended.
+
+
+## [0.127.0] — 2026-12-25
+
+- Country-wide building style packs (workstream I, library 0.4.0): 128 packs `<iso3>-country` (6,028 looks) for countries the survey does not cover yet, across Europe, Asia, the Pacific, Latin America and the Caribbean, Africa and the Middle East, at the owner's request (hub #41, 2026-12-23 21:51 UTC). They are first drafts from general knowledge with no sources consulted: confidence is low, and each pack's note in `docs/reference/building-styles/packs/` says which regions would need their own pack. The library now holds 199 packs.
+- Contact sheets: a strip is cropped to its buildings without the sky.
+- The library's catalogue is split: each pack's entries are in `catalogue/<pack_id>.json` (`packs.load_catalogue()`), because the single file passed the 2 MB limit on tracked files.
+- Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.126.0] — 2026-12-25
+
+- Parked cars, as a style option (workstream H, ADR 0116): a `parked_cars` key in the style's `furniture` section puts generated cars in car-park bays, the same bays the ground texture paints (mapped parking spaces, and optionally generated rows in paved car parks). `occupancy` sets the share of bays filled, and `shapes` and `colours` the mix. Furniture library 0.2.0 adds 30 car models (hatchback, sedan, SUV, ute and van in six colours, 70 triangles each); the eight earlier models are byte-identical. Cars have `class` `parked_car`, ids `furniture:rule:car:...` and `synthetic_appearance` true. No shipped style has the key, and without it stage fingerprints and output are unchanged. Measured with 55% occupancy: Porirua 3,346 cars, product +3.4%; Christchurch 500 m 28 cars, +2.5%; Kaiapoi 905 cars, +1.0%.
+## [0.125.0] — 2026-12-25
+
+- Raised footpaths as a style option (workstream H, ADR 0112; the owner's answer to P2-34). No style file sets `road.footpath`, so default products are unchanged: on the fixture every stage fingerprint equals the release before.
+  - With `road.footpath`, mapped paved footpaths of the listed classes are lifted `raise_m`, to kerb height, with a face around their outer edge.
+  - No new feature, tile, metadata field or extension. Plan §5.4 says so.
+  - Measured at Porirua, Christchurch and Kaiapoi: +0.3% to +1.2% product size, validator 0 errors and 0 warnings. With furniture and kerbs as well, Christchurch 500 m is 0.2 points over the H2 size budget (+5.2% against +5%). That is inside the opt-in budget set since (ADR 0120, 25%). Approved by the owner on hub #57 (P2-37).
+## [0.124.0] — 2026-12-26
+
+- Tree library 1.20.0 and 1.21.0: iconic species, second list (3): 17 models of 14 species.
+  - Leadwood, tembusu and narra.
+  - Notro, golden shower tree, pau-brasil and macadamia, each with a flower card.
+  - Mangosteen, which also covers the other *Garcinia*.
+  - Jackfruit, breadfruit, sycamore fig, African mahogany and sal.
+  - Japanese black pine, with an upright variant at each size, so the pines don't all lean (owner, #47).
+- The macadamia and African mahogany use leafy-shoot spray cards, so their crowns read dense (owner, #47).
+- `make_textures.py`: opt-in `rotate`, `hole_max` and `min_area` keys. Every other texture is unchanged.
+- Tree gallery: model labels are drawn 6 m nearer the eye, so low shoots no longer cut through them.
+- `docs/evidence/tree-library/batch15-contact.jpg`: the batch's models.
+
+## [0.123.0] — 2026-12-25
+
+- ADR 0120: a budget for opt-in detail (the owner's decision, hub #41, 23 December 2026). With every opt-in option on, detailed vegetation included, a product may be up to 25% larger, and its mean frame time up to 25% longer, than the same style with the option keys removed. Default products are unchanged. Each option PR reports its own cost and the running total. Replaces the 5% and 10% of ADR 0109. Plan §5.8 gains one bullet. Documentation only.
+
+## [0.122.0] — 2026-12-26
+
+- Tree library 1.19.0: iconic species, second list (2). The models are giant sequoia (grove and young spire), cork oak, teak (natural and plantation), marula, mopane (cathedral and woodland) and durian (village and orchard), each tuned to a sourced form report. Marula, mopane and teak stay evergreen in `taxa.json`, and their dry-season leaf drop comes from the dry-season profiles.
+- `docs/evidence/tree-library/batch14-contact.jpg`: the batch's models.
+
 ## [0.121.0] — 2026-12-26
 
 - Tree library 1.18.0: iconic species, second list (1) (owner, hub #47, 24 Dec 2026). The models are rimu, alerce, mountain ash (old growth and regrowth), rainbow eucalyptus, sacred fig and fever tree, each tuned to a sourced form report. Rimu and alerce were drawn as a generic pine until now. "Acacia xanthophloea" now maps to the fever tree.
@@ -159,7 +212,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - ADR 0118 (workstream H): roof relief by normal maps was tried and is not adopted. It cost 1.3% to 3.0% of a product and changed nothing visible from street level. Documentation only; products are unchanged.
 
-## [0.94.0] — 2026-12-24
+## [0.126.0] — 2026-12-25
 
 - Building style library 0.1.0 (ADR 0115, step 1; workstream I): `buildings/library/` holds the material list (12 wall and 12 roof materials), the pack schema, a lock file, and the first style pack, `nzl-canterbury` (25 looks over 8 building classes, with `no_lidar` templates for 7 classes). House wall and roof shares follow the survey in `docs/reference/building-styles/`. Packs are CC BY 4.0 and ship no image files.
 - `buildings/templates.py` (flat, shed, gable and hip template shapes) and `buildings/packs.py` (load and check packs; `python -m three_dgeo_tiles.buildings.packs --write-lock`).
@@ -192,7 +245,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Building-style survey (workstream I, part 1): `docs/reference/building-styles/` with the method, ten pilot countries (NZL, AUS, USA, CAN, CHE, LUX, DEU, GBR, ESP, BRA; 71 regions, 497 region-and-class rows, 521 sources) and measured statistics from 12 of our own products. A first pass by desk research: no row has high confidence, and roof forms, colours and the non-residential classes are judgement almost everywhere. `scripts/catalogue/building_styles_join.py` joins and checks the tables; `scripts/catalogue/building_style_stats.py` reads the measured statistics from built products. No product changes.
 
-## [0.87.0] — 2026-12-23
+## [0.125.0] — 2026-12-25
 
 - Tree library 1.8.0, batch 3 of the genus models (hub #47; the owner's look: "1-4 OK"): Pyrus, Aesculus, Celtis, Robinia and Sorbus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false). The library zip `trees-1.8.0.zip` is attached to the release.
 - `taxa.json` 1.4.0: the Pyrus genus form changes from `small_round` to `broad_round` (Callery pear is a 10–15 m tree); the pear names found in the inventories (Callery pear spellings and cultivars) are listed on the pear models; `species_fixes` gains three misspellings (Carpinus caroliana, Carpinus turczaninovii, Picea omorica), which leave the model lists.
