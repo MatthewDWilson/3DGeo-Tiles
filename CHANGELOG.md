@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.117.0] — 2026-12-25
+
+- Mamirauá's water from ESA WorldCover 2021 (10 m), opt-in `features.worldcover_water` (ADR 0097 amendment; PR #160, replacing #142). WorldCover water touching the mapped water extends it out to WorldCover's bank (at most 500 m; mapped islands stay land), WorldCover water clear of it becomes lakes (at least 2,500 m²), land within 30 m of water gets a new `wet_bank` ground (Amazon style 0.3.0), the terrain is lowered under each extension with a 2-cell ramp, and the observed Sentinel-2 colour applies to the new water (two darker calibration samples). Mamirauá: river 2.74 → 3.29 km², an oxbow lake of 180,608 m², 313,969 m² of wet bank; validator 0 errors, terrain QA RMSE 0.052 m. Products change: Mamirauá (opt-in); Tapajós gets new terrain and water fingerprints from the style change.
+
 ## [0.116.0] — 2026-12-25
 
 - Generated models build to the same bytes on every CPU: the winding check (0.115.0) no longer flips zero-area triangles, whose cross product is rounding noise. Main's CI had failed on prickly pear's locked bytes; its hash is updated in the library 1.15.0 lock (nothing visible changes).
