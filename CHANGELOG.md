@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.128.0] — 2026-12-25
+
+- Building-style survey, country-wide (workstream I, library 0.5.0): survey pages and tables for 42 countries, each as one region `<iso3>-country` (294 rows, 1,124 sources, 251 of them statistics), in `docs/reference/building-styles/`.
+- Their 42 country-wide style packs are revised from the surveys (pack version 0.2.0): weights between looks follow census and register figures where they exist. 12 packs are at medium confidence and 30 at low. No photograph could be viewed, so colours and windows remain judgement.
+- Nothing in a build uses the library yet, so products are unchanged.
+
 ## [0.127.0] — 2026-12-25
 
 - Country-wide building style packs (workstream I, library 0.4.0): 128 packs `<iso3>-country` (6,028 looks) for countries the survey does not cover yet, across Europe, Asia, the Pacific, Latin America and the Caribbean, Africa and the Middle East, at the owner's request (hub #41, 2026-12-23 21:51 UTC). They are first drafts from general knowledge with no sources consulted: confidence is low, and each pack's note in `docs/reference/building-styles/packs/` says which regions would need their own pack. The library now holds 199 packs.

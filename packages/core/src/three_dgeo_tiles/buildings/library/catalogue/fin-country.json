@@ -6,177 +6,189 @@
  "looks": {
   "fin-elementtikerrostalo-pesubetoni": {
    "description": "Three- or four-storey block of precast sandwich panels with a brown or grey pebble finish, ribbon-like windows and recessed balconies; 1970s and 1980s.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Exposed aggregate is 26% of the precast facade samples of 1960-1996, behind painted panels at 37% (fin-11), so the weight fell from 0.18 to 0.13 below the painted slab block. A third of block dwellings are from 1970-1990 (fin-5, fin-6).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-hirsiaitta": {
    "description": "Small log granary, sauna or store, red or weathered grey.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Log outbuildings round the yard are from fin-23. Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-hirsitalo": {
    "description": "Log house, machined new logs in honey or brown stain or an old hewn farmhouse; the countryside and the north.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Log as one of the two usual ways of building a house is from fin-14 and fin-23. Weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-kivikaupunki-kerrostalo": {
    "description": "Five- to seven-storey rendered street block, Art Nouveau to 1920s classicism, sheet-metal roof; inner Helsinki, Turku, Tampere and Vyborg-style centres.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Only 6% of all buildings are from before 1921 (fin-1), so the weight fell from 0.10 to 0.07. The look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-kivinavetta": {
    "description": "Long cowhouse of split granite or red brick; the south and south-west.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Stone cowhouses were built from the 1860s to the 1910s (fin-21). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-konehalli-puu": {
    "description": "Open-fronted or doored shed for machines and firewood, red boards and a profiled metal roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Judgement; modern farm sheds are from fin-21.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
+  },
+  "fin-lato": {
+   "description": "Small unpainted timber barn for hay in a field or yard, of vertical boards or log on corner stones, with a gable roof now mostly of sheet metal.",
+   "evidence": "Added by the survey: log or board field barns with gable roofs, now under sheet metal, numbered over a million in the 1960s and are disappearing (fin-22). The weight and the grey colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-liikerakennus-tiili": {
    "description": "Single- or two-storey brick-faced shop, bank or local centre of the 1970s and 1980s.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Judgement; the statistics give counts and sizes only (fin-1).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-liiketalo-kivikaupunki": {
    "description": "Five- to seven-storey rendered or granite-based city building with shops below.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Judgement; only 6% of buildings are from before 1921 (fin-1).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-liiketalo-rapattu": {
    "description": "Plain rendered town-centre building of the 1950s and 1960s with shops below.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Judgement; no source on older commercial buildings was found.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
+  },
+  "fin-matala-puutalo-1970": {
+   "description": "Single-storey timber-framed house of the 1960s to 1980s with a gentle gable roof, clad in painted boards or fibre-cement board, in yellow, white, grey or brown stain.",
+   "evidence": "Added by the survey: the draft drew every house of 1965-1990 in brick, but timber and board facades were built through the 1960s to 1980s (fin-25), fibre-cement board was common (fin-20) and 85% of residential buildings have a timber frame (fin-3). Weight from the era shares (detached dwellings by period, derived from the 1990, 2007 and 2020 statistics (fin-5, fin-6)); colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-navetta-punamulta": {
    "description": "Long red boarded barn with white window frames, hay loft over the cowhouse, sheet-metal roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Timber cowhouses with a hay loft, later brick-lined with board cladding, are from fin-21; red ochre from fin-19. Farm buildings are not in the statistics (fin-1), so the weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-paarakennus": {
    "description": "Long one- or one-and-a-half-storey panelled farmhouse in yellow, white or red with a glazed porch; in Ostrobothnia two full storeys. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Log farmhouses, long in Ostrobothnia, are from fin-18 and fin-23. Colours and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-paritalo": {
    "description": "A pair of dwellings under one roof, timber-clad (some brick), mostly one storey.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Judgement: pairs are counted with detached houses in the statistics (fin-2), so no count exists.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
+  },
+  "fin-pienkerrostalo": {
+   "description": "Two-storey block of flats with a gentle gable roof, timber clad or brick faced; a third of the buildings registered as blocks of flats.",
+   "evidence": "Added by the survey: 20,603 of the 65,479 buildings registered as blocks of flats have one or two storeys (fin-2); the draft had none. The count is statistics; cladding, colours and size are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-punamultatalo": {
    "description": "Older long timber house painted red ochre with white trim, on a stone base; villages and the countryside. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Red ochre as the traditional paint of timber buildings is from fin-19 and fin-23; 6% of all buildings are from before 1921 (fin-1). Weight and form are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-puukaupunkitalo": {
    "description": "One house of a street in an old wooden town (Rauma, Porvoo, Kokkola, the old quarters of many towns): single-storey panelled house on the pavement line in pale oil colours, entered from the yard.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Surviving wooden towns are mostly nineteenth-century (fin-23); only 9% of terraced dwellings are from before 1970 (fin-6), so the weight fell from 0.06 to 0.04.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-puutalo-liike": {
    "description": "Long single-storey panelled town house with shop windows cut into the street front.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Judgement; wooden towns are from fin-23.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-puutalo-uusi": {
    "description": "One- or one-and-a-half-storey house from a house factory since the 1990s, horizontal boards in white, grey or yellow with white trim.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Timber cladding on houses since the 1990s is from fin-25; only 20% of detached dwellings are from after 1990 (detached dwellings by period, derived from the 1990, 2007 and 2020 statistics (fin-5, fin-6)), so the three recent looks were cut from 0.39 to 0.20 together and the black house became a share of this palette. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-rapattu-kerrostalo-1950": {
    "description": "Three- to five-storey rendered block in pale yellow or cream with a gable or hipped roof and small balconies.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Rendered brick blocks of four or five storeys before precast building are from fin-12 and fin-23; about 30% of block dwellings are from before 1970 (fin-5, fin-6), shared with the stone-city block and early precast. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-rapattu-kivitalo": {
    "description": "Two-storey rendered block or aerated-concrete house, white with dark window frames, mono-pitch or low hipped roof; new estates since 2000, mostly in the south.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "New masonry houses with very gentle roofs are from fin-26; weight cut from 0.12 to 0.05 because houses from after 1990 are a fifth of the stock (detached dwellings by period, derived from the 1990, 2007 and 2020 statistics (fin-5, fin-6)) and 85% of residential buildings are timber framed (fin-3).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-rintamamiestalo": {
    "description": "Nearly cubic boarded house of the 1940s and 1950s reconstruction on a high concrete base, pale yellow, white or green, steep gable roof of sheet metal or felt and a small porch: built by the hundred thousand to type plans. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The type and its great number are well known.",
+   "evidence": "About 200,000 were built in 1940-1956, a sixth of today's detached houses, on a near-square plan of one and a half storeys (fin-13, fin-2); roofs of concrete tile, sheet metal or felt (fin-26). The weight also covers other houses of the 1950s. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-rivitalo-puu": {
    "description": "One house of a row: two storeys in painted boards with white trim; 1980s onwards.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Row houses of one or two storeys (fin-15); terraced dwellings grew from 30,000 in 1970 to 420,000 in 2020 (fin-5). Material and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-rivitalo-rapattu-uusi": {
    "description": "One house of a row: two storeys, white render with dark frames, mono-pitch roof; since 2005.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Judgement, guided by the render share in new building (fin-10).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-rivitalo-tiili": {
    "description": "One house of a row: single-storey (some two-storey) brick-faced row house with dark boarded panels, low roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The row house (rivitalo) of this period is very common in every town.",
+   "evidence": "91% of terraced dwellings are from 1970 or later (fin-6); brick as the material of the 1970s and 1980s from fin-25 and fin-28. Its weight against timber rows is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-rivitalo-tumma": {
    "description": "One house of a row: dark variant, brown or black stained vertical boards, flat or mono-pitch felt roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Dark brown timber of the 1970s and 1980s is from fin-28; the row-house boom of those decades from fin-5 and fin-6. Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-tiilitalo-1970": {
    "description": "Single-storey brick-faced house, red, brown or white sand-lime brick, with dark brown fascias and window frames and a low roof, often L-shaped with a carport wing.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Brick and brick-faced low houses of the 1970s and 1980s are from fin-25 and fin-28; 35% of detached dwellings are from 1970-1990 (detached dwellings by period, derived from the 1990, 2007 and 2020 statistics (fin-5, fin-6)). The palette was moved to white and pale brick and roofs to dark, after fin-28; fibre-cement roofs added (fin-20, fin-26). The brick share is judgement guided by the stock-wide facade figures (fin-10).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-tiilitehdas": {
    "description": "Red brick factory of a mill town (Tampere, Forssa, the ironworks villages).",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Red-brick factory buildings are from fin-23; weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-tiiliverhottu-kerrostalo": {
    "description": "Three- to five-storey block faced in red, yellow or white brick or brick tile with a low pitched roof and glazed balconies.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Brick tile is 13% of the precast facade samples (fin-11) and brick the leading facade of new blocks in the 2000s (fin-10); the eras were widened to 1975-2015. Roof form is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-toimisto-tiili": {
    "description": "Four- to six-storey red or brown brick office with regular windows.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Judgement; weight lowered a little because metal leads in new commercial and office facades (fin-10).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "fin-tumma-puutalo": {
-   "description": "Dark variant: new house in black or dark grey boards under a black metal roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   },
   "fin-uusi-kerrostalo": {
    "description": "Six- to eight-storey block since 2005, white render with dark or brick parts and fully glazed balconies.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "36% of block dwellings are from after 1990 (fin-5); brick, concrete and render are about 80% of new block facades (fin-10). It now also stands for the shared rainscreen block, which was dropped. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FIN.md"
   }
  }
 }

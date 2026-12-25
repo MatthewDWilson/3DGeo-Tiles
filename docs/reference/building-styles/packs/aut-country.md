@@ -1,8 +1,12 @@
-# aut-country (Austria): first draft, writer's general knowledge, no sources consulted
-- Looks: 47 (26 own, 21 shared `intl-`). Houses 7, attached 6, apartments 6 (2 shared), shops 6 (4), mid-rise 6 (5), towers 4 (4), sheds 6 (5), farms 6 (1).
-- Most characteristic: the white rendered two-storey gable house; the Alpine house with a shallow wide-eaved roof and timber balcony; Vienna's Zinshaus and Gemeindebau; the Vierkanthof and the Alpine single-building farm.
-- Dark variants: weathered and dark timber cladding (house .08, row .06), real in Vorarlberg and the Alpine west.
+# aut-country (Austria) 0.2.0: revised from the country survey (AUT.md); confidence low
+- Looks: 48 (26 own, 22 shared `intl-`). Houses 7, attached 6, apartments 6 (2 shared), shops 6 (4), mid-rise 6 (5), towers 5 (5), sheds 6 (5), farms 6 (1). Written by `aut2_gen_aut_cze.py`.
+- Change 1, houses by era: added `aut-altes-landhaus` (.12) because 12% of houses with one or two dwellings date from before 1919 (aut-4) and the draft had no house older than 1930; the small steep-roofed house now covers 1919 to 1960 (.15, 18% of houses).
+- Change 2, recent houses: dropped `aut-bungalow-winkel` (no source supports it); the flat-roofed cube takes the L plan; timber-clad cut from .08 to .05, since only about a quarter of timber-built houses show timber (aut-10); recent hip .08 and flat .06 follow the roof forms of new houses in Lower Austria (aut-10).
+- Change 3, apartments by era: tenement .22, interwar and post-war court blocks .20, rendered blocks of 1961 to 1990 raised to .26, panel blocks cut to .08 (panel building was mostly Vienna's and ended in 1983: aut-18), from the register's periods (aut-4).
+- Also: the main house's roof gains standing-seam metal (.1) and less clay tile (clay under 30% of sales: aut-7); towers gain recent residential looks (about half of the buildings over 70 m are residential and recent: aut-20).
+- Strongest sources: the 2021 building census (aut-2), the register's building periods (aut-4), the TABULA typology of constructions by period (aut-5), the Lower Austrian permit study (aut-10).
+- Confidence stays low: the register has no wall or roof material, so only the era weights rest on statistics; the Alpine looks' national weight, the row-house weights, every colour, window and size, and all non-residential weights are judgement.
+- Unchanged for lack of evidence: attached houses, shops, mid-rise, sheds, farms (farm types are confirmed by literature, their weights are not).
 - Regions that would need their own pack: Vienna; the Alpine west (Tyrol, Salzburg, Vorarlberg, Carinthia); the Pannonian east (Burgenland, Weinviertel); the Danube foreland (Upper and Lower Austria, Styria) as the default.
-- Least sure: the national weight of the Alpine looks against the eastern ones; the timber-clad share outside Vorarlberg; the panel-block share; every non-residential weight.
 - Materials missing: none essential. Fibre-cement "Eternit" diamond slates use `fibre_cement`; sgraffito and painted fronts have no material.
-- Not expressible: rendered ground floor with boarded upper floor; a fourth range closing a courtyard (Vierkanthof drawn as U); straight front walls hiding the roof (Inn-Salzach towns); dormers and converted attics; stucco ornament; house and barn of different materials under one roof.
+- Not expressible: rendered ground floor with boarded upper floor; a fourth range closing a courtyard (Vierkanthof drawn as U); two parallel farm buildings (Paarhof); straight front walls hiding the roof (Inn-Salzach towns); dormers and converted attics; stucco ornament; mono-pitch roofs on a two-part plan.

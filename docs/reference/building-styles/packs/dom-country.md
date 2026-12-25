@@ -1,9 +1,14 @@
-# dom-country (Dominican Republic), first draft 0.1.0, writer's general knowledge, no sources
-- Looks: 48 (28 own `dom-`, 20 shared `intl-`). Houses 7, attached 6, apartments 6, shops 7, mid-rise 5, towers 5, sheds 6, farm 6.
-- Most characteristic: the brightly painted block house with a gallery and carport under a concrete slab (`dom-casa-plato`), its two-level self-extended form, painted palm-board houses under zinc (`dom-casa-madera-zinc`), the four-storey walk-up (`dom-edificio-cuatro-niveles`), the slim residential towers of Santo Domingo (`dom-torre-residencial`), the colmado, free-zone sheds.
-- Non-rectangular: `dom-casa-dos-niveles`, `dom-residencia`, `dom-plaza-comercial` (all L).
-- Dark: rare; a charcoal share of `dom-casa-contemporanea` (about 0.013 of houses) and small shares in recent apartment and tower palettes.
-- Regions needing their own pack: greater Santo Domingo (towers, walk-ups, dense barrios); Santiago and the Cibao (timber houses, tobacco ranchos, poultry farms); the east (resort building around Punta Cana, sugar bateyes); the dry south-west and the border.
-- Least sure of: slab against zinc shares on houses, how many board houses remain, the weight of state housing, the tower mix, and whether thatched ranchos are still common enough for 0.12 of farm buildings.
+# dom-country (Dominican Republic): second draft 0.2.0, revised from the country-level survey of 25 December 2026
+- Looks: 48 (28 own, 20 shared); one dropped (`dom-casa-victoriana`), one added (`dom-casa-zinc`). Houses 7, attached 6, apartments 6 (2 shared), shops 7 (4 shared), mid-rise 5 (4 shared), towers 5 (4 shared), sheds 6 (5 shared), farm 6 (1 shared).
+- Change 1, zinc over slab: the 2022 census has concrete on 51% of roofs and zinc on 47.5%; with apartments taken out, houses are about 58% zinc. The draft had 55% of houses under a slab; it is now 41%. The block house under zinc went from 0.24 to 0.35 and leads; the slab house from 0.30 to 0.20.
+- Change 2, walls: wood is on 13%, zinc on 2.8% and palm board on 1.6% of dwellings. The board house went from 0.12 to 0.16, and a zinc-walled house was added at 0.03 in place of the timber house with fretwork, which is real but far rarer. Thatch left the house roofs (0.1% of dwellings).
+- Change 3, farm and attached: rural dwellings are 65% block and 30% wood or palm board, so block went to 0.34 and board to 0.21; the thatched rancho went from 0.12 to 0.07. Duplex houses are 7% of dwellings, so the two-level barrio house went from 0.30 to 0.36; the colonial street house from 0.08 to 0.05.
+- Smaller: the residential tower went from 20 to 24 storeys (a 42-floor tower stands; the ten tallest are 110 m to 161 m).
+- Strongest sources: census 2022 walls, roofs and rooms by urban and rural (dom-1 to dom-3) and dwellings by type and region (dom-5), all as reproduced by two newspapers; the 2019 household sample (dom-7, dom-8).
+- Confidence stays low: house and farm-dwelling weights rest on statistics, but materials by dwelling type are the compiler's estimate, and nothing describes the ordinary apartment building, whose class is 18% of dwellings.
+- Still judgement: every colour, window, gallery and roof form (no photograph was viewed); the match of the census's duplex to the two-level barrio house; all apartment, tower, shop, office, shed and farm-shed weights.
+- Regions that would need their own pack: greater Santo Domingo (57% of the apartments, the towers, half the duplexes); Santiago and the Cibao; the east (resorts, bateyes); the dry south-west. The census figures read are national, urban and rural only.
+- Left out on purpose: cuartería rooms (2.5% of dwellings) and batey barracks (0.4%) as looks of their own; hotels and resorts.
+- Dark variants: rare; charcoal shares of `dom-casa-contemporanea` and of recent apartment and tower palettes.
 - Materials missing: palm board (drawn as `timber_board_vertical`); coral limestone and rammed earth of the Colonial City (drawn as `render_rough`).
-- Not expressible: iron grilles on every opening, the carport under the house slab, two-colour board houses beyond wall and trim, painted fronts with bare block sides, steel left standing for another storey, clay-tile strips edging a flat slab, parking floors under towers, open-sided sheds.
+- Not expressible: iron grilles on every opening, the carport under the house slab, two-colour board houses beyond wall and trim, painted fronts with bare block sides, steel left for another storey, clay-tile strips edging a slab, parking floors under towers, open-sided sheds.

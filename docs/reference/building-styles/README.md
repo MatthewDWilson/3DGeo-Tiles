@@ -132,3 +132,61 @@ These are open; the answers go into the next version of this page, and the table
 ### Joining and checking
 
 `scripts/catalogue/building_styles_join.py` writes `tables/regions.csv`, `tables/classes.csv` and `tables/sources.csv` from the per-country files and checks the rules above (headers, seven classes per region, share lists that sum to 1, colours, source ids). A unit test runs the same check.
+
+## Country-wide surveys (25 December 2026)
+
+The owner asked for country-wide style packs for as many countries as possible, each backed by a survey (hub #41, 2026-12-23). For these countries the survey treats **the whole country as one region**, `<iso3>-country`, with `units` left empty: one row per building class, seven rows a country. This is an exception to the region rule above, made to get a first pack for every country. Each page lists the regions the country would need.
+
+42 countries, 294 rows and 1,124 sources, of which 251 are statistics. Each page was compiled by desk research in one sitting, through web search and page reading only, and has **not been checked by a person**.
+
+| Country | Medium-confidence rows (of 7) | Rows resting on statistics | Sources | Statistics among them | Pack confidence |
+|---|---|---|---|---|---|
+| [Argentina](ARG.md) | 1 | 2 | 25 | 4 | low |
+| [Austria](AUT.md) | 2 | 5 | 21 | 3 | low |
+| [Belgium](BEL.md) | 3 | 3 | 24 | 6 | medium |
+| [Bulgaria](BGR.md) | 1 | 2 | 23 | 6 | low |
+| [Chile](CHL.md) | 2 | 3 | 22 | 6 | low |
+| [Colombia](COL.md) | 0 | 3 | 21 | 6 | low |
+| [Croatia](HRV.md) | 0 | 4 | 27 | 5 | low |
+| [Czechia](CZE.md) | 2 | 2 | 28 | 8 | medium |
+| [Denmark](DNK.md) | 1 | 3 | 24 | 3 | low |
+| [Dominican Republic](DOM.md) | 2 | 4 | 29 | 8 | low |
+| [Egypt](EGY.md) | 0 | 1 | 30 | 6 | low |
+| [Fiji](FJI.md) | 2 | 2 | 22 | 4 | low |
+| [Finland](FIN.md) | 3 | 6 | 34 | 9 | medium |
+| [France](FRA.md) | 2 | 2 | 34 | 8 | medium |
+| [Ghana](GHA.md) | 2 | 5 | 21 | 2 | low |
+| [Greece](GRC.md) | 2 | 5 | 28 | 11 | medium |
+| [Hungary](HUN.md) | 2 | 2 | 25 | 3 | medium |
+| [Iceland](ISL.md) | 2 | 2 | 31 | 8 | medium |
+| [Ireland](IRL.md) | 1 | 3 | 26 | 7 | low |
+| [Israel](ISR.md) | 1 | 3 | 28 | 8 | low |
+| [Italy](ITA.md) | 0 | 3 | 28 | 5 | low |
+| [Jamaica](JAM.md) | 1 | 3 | 35 | 9 | low |
+| [Kenya](KEN.md) | 1 | 3 | 30 | 12 | low |
+| [Mexico](MEX.md) | 1 | 3 | 20 | 4 | low |
+| [Morocco](MAR.md) | 2 | 4 | 28 | 8 | low |
+| [Netherlands](NLD.md) | 3 | 3 | 31 | 6 | medium |
+| [Nigeria](NGA.md) | 1 | 4 | 30 | 9 | low |
+| [Norway](NOR.md) | 3 | 4 | 36 | 6 | medium |
+| [Papua New Guinea](PNG.md) | 0 | 2 | 31 | 10 | low |
+| [Philippines](PHL.md) | 1 | 3 | 27 | 1 | low |
+| [Poland](POL.md) | 2 | 2 | 25 | 4 | low |
+| [Portugal](PRT.md) | 2 | 3 | 26 | 8 | medium |
+| [Romania](ROU.md) | 2 | 2 | 37 | 2 | low |
+| [Serbia](SRB.md) | 1 | 2 | 25 | 5 | low |
+| [South Africa](ZAF.md) | 1 | 2 | 30 | 10 | low |
+| [Sri Lanka](LKA.md) | 1 | 4 | 22 | 4 | medium |
+| [Sweden](SWE.md) | 2 | 3 | 18 | 5 | medium |
+| [Thailand](THA.md) | 1 | 4 | 31 | 5 | low |
+| [Türkiye](TUR.md) | 2 | 2 | 20 | 1 | low |
+| [Ukraine](UKR.md) | 1 | 2 | 20 | 3 | low |
+| [United Arab Emirates](ARE.md) | 0 | 5 | 26 | 9 | low |
+| [Vietnam](VNM.md) | 1 | 2 | 25 | 4 | low |
+
+- **No row has high confidence.** 60 rows are medium and 234 are low. 12 packs are medium and 30 are low.
+- **What the surveys changed in the packs:** mostly the weights between looks. The drafts, written from general knowledge, gave too much weight to recent houses, two-storey houses and large panel blocks; censuses by building period, storeys, and wall and roof material corrected that.
+- **No photograph was viewed.** The page reader returns a page's text, not its images, so photograph sources record the page, author and licence only. Every colour, window and roof-form share is still judgement.
+- **Shop, office and industrial rows** are mostly empty: almost no source describes ordinary commercial buildings.
+- **Statistics read at second hand:** where a statistics office refused the request, figures were taken from a report of them (press or a secondary paper), and the row says so. Some tables are unweighted sample counts from survey catalogues, marked in the notes.
+- **Confidence set by the styles agent:** the packs of Denmark, Chile, the Philippines and Türkiye were lowered from medium to low when staged; each note says why.
