@@ -1,0 +1,54 @@
+{
+  "_note": "Young or small Araucaria (young Norfolk Island pine; monkey puzzle A. araucana and bunya A. bidwillii as street trees in their first decades): EZ-Tree 'Pine Medium' (evergreen) with a straight slender trunk, 20 thick, near-horizontal limbs (82 deg) from 6% of the height that turn up at the tips (upward force on thin ends), short branchlets and small needle cards: an open, regular cone of layered limbs to near the ground. H/W 1.55. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 10,
+      "1": 5,
+      "2": 0.9
+    },
+    "radius": {
+      "0": 0.22,
+      "1": 0.45,
+      "2": 0.5
+    },
+    "angle": {
+      "1": 82,
+      "2": 55
+    },
+    "children": {
+      "0": 20,
+      "1": 16
+    },
+    "start": {
+      "1": 0.06,
+      "2": 0.05
+    },
+    "gnarliness": {
+      "0": 0,
+      "1": 0.02,
+      "2": 0.03
+    },
+    "force": {
+      "strength": 0.006
+    },
+    "sections": {
+      "0": 10,
+      "1": 5,
+      "2": 2
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3
+    }
+  },
+  "leaves": {
+    "count": 4,
+    "size": 0.28,
+    "angle": 40,
+    "start": 0.05,
+    "sizeVariance": 0.2
+  }
+}

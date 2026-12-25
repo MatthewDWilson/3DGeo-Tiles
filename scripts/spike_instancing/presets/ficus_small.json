@@ -1,0 +1,72 @@
+{
+  "_note": "Common fig (Ficus carica), the small form: EZ-Tree 'Oak Medium' in evergreen growth mode, a short low-branching stem (limbs from 15% of the height), 11 limbs at 66 degrees with a slight upward pull and large leaf cards (size 1.5, 7 per twig): a low spreading mound, wider than tall (H:W ~0.81), crown nearly to the ground, as fig trees in gardens and verges grow (genus batch 6, ADR 0111). Deciduous in the catalogue; the leaf texture is the genus (F. benjamina) leaf, not the lobed fig leaf.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 7,
+      "1": 13,
+      "2": 5,
+      "3": 2
+    },
+    "start": {
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 66,
+      "2": 48,
+      "3": 40
+    },
+    "children": {
+      "0": 11,
+      "1": 6,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.8,
+      "1": 0.65,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 6,
+      "1": 5,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.12,
+      "1": 0.15,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 1.5,
+    "start": 0.1,
+    "angle": 40
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "_note": "Broad black poplar: the native black poplar (Populus nigra) and the hybrid black poplars (P. x canadensis, 'euramericana'), mature park, river and avenue tree. EZ-Tree 'Aspen Medium' (deciduous, aspen leaf) with 3 branch levels: a short, massive trunk (16 long, radius 1.4) dividing at 30% into 8 heavy, gnarled limbs (gnarliness 0.2) ascending at 38 deg, with a slight downward force so the outer limbs arch out; 4 secondary branches (40 deg) and 3 twig sprays (35 deg) per branch, carrying 11 aspen-leaf cards each (size 1.25). The result is a broad, heavy, irregular, open crown with a lumpy outline. H 27.6, H/W 1.20, crown base 35% of H. Burrs on the trunk are not modelled. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 16,
+      "1": 10,
+      "2": 5,
+      "3": 1.8
+    },
+    "radius": {
+      "0": 1.4,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "angle": {
+      "1": 38,
+      "2": 40,
+      "3": 35
+    },
+    "children": {
+      "0": 8,
+      "1": 4,
+      "2": 3
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "gnarliness": {
+      "0": 0.08,
+      "1": 0.2,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "force": {
+      "strength": -0.006
+    },
+    "sections": {
+      "0": 12,
+      "1": 8,
+      "2": 5,
+      "3": 3
+    },
+    "segments": {
+      "0": 10,
+      "1": 6,
+      "2": 4,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 11,
+    "size": 1.25,
+    "angle": 30,
+    "start": 0.1,
+    "sizeVariance": 0.3
+  }
+}

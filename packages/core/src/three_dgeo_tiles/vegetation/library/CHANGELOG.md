@@ -2,6 +2,102 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.18.0]
+
+- **Iconic species, second list** (owner, hub #47, 24 Dec 2026): six species models, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked):
+  - `dacrydium_cupressinum` (rimu): an adult podocarp, 30 m, with a long bare bole, a few spreading limbs and hanging needle tassels. It was drawn as a generic pine.
+  - `fitzroya_cupressoides` (alerce): a straight columnar trunk, about 2 m thick, under a narrow crown of several leaders (form `columnar_conifer`). It was drawn as a generic pine.
+  - `eucalyptus_regnans` (mountain ash, old growth, 62–110 m) and `eucalyptus_regnans_small` (regrowth, a narrow cone, up to 68 m), one group: a long pole bole under a small, high crown, on the smooth pale upper bark. It was drawn as the river red gum.
+  - `eucalyptus_deglupta` (rainbow eucalyptus): the park tree, an open spreading crown on a long bole, with the multicoloured bark kept in its real colours.
+  - `ficus_religiosa` (sacred fig, peepal, bodhi tree): a broad, irregular, spreading dome on a short stout trunk, with its own heart-shaped, drip-tipped leaf and pale grey bark. It was drawn as the street fig.
+  - `vachellia_xanthophloea` (fever tree): a low fork into ascending limbs under a flat, open top, with the yellow bark. "Acacia xanthophloea" now maps to it; it was drawn as the Australian wattle.
+- Leaf and bark textures of each species from Wikimedia Commons, Auckland Museum herbarium sheets and iNaturalist research-grade observations (CC BY or CC0; credited in `library.json`).
+- The fever tree is drawn evergreen until its dry-season profile (#156) lands.
+- `make_textures.py`, three opt-in entry keys (existing textures unchanged): `"tile": "separable"` (tiling one axis at a time, no cross seam; on the rainbow eucalyptus and fever tree barks), `"mean_colour"` (a bark photo taken in shade scaled to its sourced colour; the fever tree's lemon-yellow, an estimate) and `"background": "green"` (a green key for leaves on a mixed background).
+- taxa 1.14.0: species rules for the six species, `Fitzroya` as `columnar_conifer`, and name fixes.
+
+## [1.17.0]
+
+- **Flower cards** (blossom level 2; owner's §5.4 approval on hub #47, 24 Dec 2026; impl's #153): 21 models name a `blossom_card`, so in their flowering window real flower photos replace part of the leaves up close. Kinds and models:
+  - `prunus_serrulata` (double pink 'Kanzan', with its bronze young leaves kept as leaf through `leaf_hue`), `prunus_cerasifera`, `magnolia_small`, `jacaranda` and `pohutukawa`, one model each;
+  - `pyrus`, `malus`, `cornus` (*C. florida* bracts), `aesculus` (horse chestnut candles), `sorbus`, `robinia`, `crataegus` and `sophora` (kōwhai), on each genus's `_medium` and `_small` models.
+  - The 13 card photos are of the species itself, from Wikimedia Commons and iNaturalist research-grade observations (CC0, CC BY or public domain; each credited in `library.json`). The library scales each card's flower pixels to the species' sourced blossom colour; leaves, buds and twigs keep the photo's colour.
+- `scripts/spike_instancing/blossom_cards.py`: the colour-preserving cutout for texture entries of kind `<kind>_blossom` (`make_textures.py`); an entry's `leaf_hue` is carried into `textures.json`.
+
+## [1.16.0]
+
+- Batch 11 (hub #47): the owner's iconic species. Every form was checked against published sources before modelling (the M12 agent's form reports: floras, monographs and measured trees; values without a source are marked as judgements in the generators' docstrings).
+  - **Generated forms** (impl's generators, `emergent_models`, `stiltpalm_models`, `baobab_models`), CC BY 4.0:
+    - `ceiba_emergent` (kapok, *Ceiba pentandra*: a tall clear bole on plank buttresses, a flat crown of whorled limbs above the canopy);
+    - `dinizia_emergent` (angelim vermelho, *Dinizia excelsa*: fluted buttresses, fine bipinnate foliage);
+    - `dipteryx_emergent` (cumaru, *Dipteryx micrantha*);
+    - `socratea_palm` (walking palm, *Socratea exorrhiza*: an open cone of stilt roots) and `iriartea_palm` (*Iriartea deltoidea*: a dense cone of spiny stilt roots, a swollen stem on some trees);
+    - `baobab_digitata` (African baobab; also *A. kilima*), `baobab_grandidieri` (a tall column with a flat crown; also *A. za*, *A. perrieri* and *A. suarezensis*) and `baobab_gregorii` (the bottle-shaped boab; also *A. rubrostipa* and *A. madagascariensis*).
+    - *Ceiba pentandra* and *Dinizia excelsa* leave the generic `umbrella_emergent`, which keeps *Parkia*.
+  - **Species models** (EZ-Tree, no group, every height): `swietenia_macrophylla` (big-leaf mahogany: a long clear bole, an umbrella crown on heavy rising limbs), `hevea_brasiliensis` (rubber tree, the wild form: a slender bole under an open, conical crown; also *H. guianensis* and *H. pauciflora*) and `carapa_guianensis` (andiroba: a long cylindrical bole under a dense, rounded crown; also *C. surinamensis*). Leaf and bark textures are of the species itself, from Wikimedia Commons, iNaturalist research-grade observations, the Auckland Museum herbarium and a public-domain 1828 plate (each credited in `library.json`).
+- `taxa.json` 1.13.0: a `baobab` form; genera Adansonia, Dinizia, Dipteryx, Socratea, Iriartea, Swietenia, Hevea and Carapa; *Swietenia mahagoni* and *S. humilis* (small, rounded crowns) go to the broad round form; four `species_fixes`. Kapok, the baobabs and mahogany are drawn evergreen until a dry-season leaf-off phase exists (impl's branch `dry-season`); a temperate deciduous profile would give them autumn colour and a winter leaf-off, which is wrong for them.
+- `scripts/spike_instancing/make_textures.py`: an opt-in `fill_holes` key for leaf cutouts (pale highlights on botanical plates); no existing texture changes.
+
+## [1.15.0]
+
+- Eight generated forms (impl's generators, 0.105.0, #146), registered as library models, CC BY 4.0:
+  - `norfolk_pine` (*Araucaria heterophylla* and *A. columnaris*: whorled tiers; off `araucaria_medium`);
+  - `terminalia` (tropical almond: pagoda tiers);
+  - `banyan` (*Ficus benghalensis*, Moreton Bay fig: prop roots);
+  - `mangrove` (*Rhizophora*: stilt roots);
+  - `bamboo` (*Phyllostachys*, *Bambusa*: a clump of arching culms, with a new generated culm texture `bark_bamboo.png`);
+  - `cholla` (*Cylindropuntia*: chains of jointed stems);
+  - `coconut_palm` (*Cocos*: a leaning, bowed trunk);
+  - `frangipani` (*Plumeria*: candelabra limbs with leaf tufts at the tips).
+- `taxa.json` 1.12.0: the araucaria_tiered, tiered_broadleaf, banyan, palm_coconut, frangipani and cholla_opuntia forms draw these models (the mangrove and bamboo are chosen by genus: grey mangrove, *Avicennia*, has no stilt roots and keeps the mangrove shape); *F. benghalensis* and *F. macrophylla* go to the banyan form; *Plumeria obtusa* is evergreen.
+
+## [1.14.0]
+
+- Batch 9 (hub #22, #47): species that look clearly different inside genera the library already draws, and the oaks.
+  - **Quercus** as a genus: `quercus_medium` (English oak, *Q. robur*, 329k inventory trees, and the other deciduous broad oaks) and `quercus_small`, in group `quercus`. *Q. robur* leaves the generic `oak_medium`, which stays the by-shape broadleaf.
+  - **Oak species models** (no group unless stated): `quercus_palustris` (pin oak, a pyramid with drooping lower limbs); `quercus_ilex` with `quercus_ilex_small` in group `quercus_ilex` (holm oak, and the other evergreen oaks: cork, Japanese white, ring-cup, canyon live, kermes and interior live oak); `quercus_virginiana` (live oak and coast live oak, a crown about twice as wide as tall).
+  - **Magnolia** as a genus: `magnolia_medium` (southern magnolia and the evergreen Michelia group) and `magnolia_small` (the deciduous saucer and star magnolias), in group `magnolia`. Magnolia leaves the generic `multistem`.
+  - **Salix**: `salix_medium` (white and crack willow) and `salix_small` (goat willow and the shrub willows), no group; `salix_babylonica` (weeping willow, a balanced crown of curtains that hang to about 5% of its height, with `"base": "trunk"` so the few whip tips below the trunk base lie on the ground), which leaves the generic `weeping` and joins the weeping form.
+  - **Cherries**: `prunus_serrulata` (Japanese flowering and Yoshino cherry, a flat-topped vase) and `prunus_cerasifera` (cherry plum, with a purple `crown_palette` for the 'Pissardii' and 'Nigra' that most inventories hold), off `prunus_small`.
+  - **Japanese maple**: `acer_palmatum`, a low, layered, wide crown, off `acer_small`.
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`).
+- `taxa.json` 1.11.0: leaf habit for the evergreen oaks (species rules `leaf` "E") and the deciduous magnolias (`leaf` "D"); the Magnolia genus form is `broad_round`; Michelia → Magnolia; *Q. × warei* goes to the column form; 'Tortuosa' no longer matches the weeping rule (corkscrew willow and contorted hazel are upright); the weeping form also draws `salix_babylonica`; 58 more `species_fixes`.
+
+## [1.13.0]
+
+- Batch 8 (hub #22, #47), the next trees by frequency across all layers:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Abies (fir), Sequoia (coast redwood; giant sequoia, *Sequoiadendron giganteum*, also uses it), Grevillea (silky oak), Banksia, Syzygium (lilly pilly, Java plum), Eugenia (pitanga), Myrcia, Umbellularia (California bay), Erythrina (coral tree), Delonix (flame tree; off the generic `raintree` model), Syringa (Japanese tree lilac; small: common lilac), Sambucus (elder), Mangifera (mango) and Tecoma (yellow bells).
+  - **Black pine:** `pinus_nigra` with `pinus_nigra_small`, in group `pinus_nigra`, on the library's needle leaf and pine bark.
+  - **Species model** (no group, every height): `picea_pungens` (blue spruce), on the picea textures; *Picea pungens* leaves `picea_medium`.
+  - **Crown colours:** blue spruce and black pine set `crown_palette` (impl's #143): blue-grey and dark green.
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`).
+- `taxa.json` 1.10.0: Eugenia, Erythrina, Mangifera and Myrcia join the genera; `genus_fixes` Tecomaria → Tecoma; 62 more `species_fixes`, among them the inventory "Eugenia" that are Syzygium (*E. myrtifolia* → *S. paniculatum* and 14 others), the current names *Acmena smithii* → *Syzygium smithii* and *Waterhousea floribunda* → *Syzygium floribundum*, *Syringa japonica* → *S. reticulata*, *Erythrina indica* → *E. variegata* and the old *Sequoia gigantea* names → *Sequoiadendron giganteum*.
+
+## [1.12.0]
+
+- Batch 7 (hub #22, #47), the next trees by frequency across all layers:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Cercis (redbud), Melia (chinaberry), Citrus, Ligustrum (tree privet; small: Japanese privet), Amelanchier (serviceberry), Castanea (sweet chestnut), Bauhinia, Brachychiton (kurrajong), Ostrya (hop-hornbeam), Catalpa (small: the globe-headed standard), Arbutus (madrone, strawberry tree) and Pseudotsuga (Douglas fir).
+  - **Scots pine:** `pinus_sylvestris` with `pinus_sylvestris_small`, in group `pinus_sylvestris`.
+  - **Species models** (no group, every height), where a genus has two forms: `schinus_medium` (weeping pepper tree, *S. molle*, now off the generic `weeping` model) and `schinus_small` (Brazilian pepper); `corylus_medium` (Turkish hazel, a cone) and `corylus_small` (common hazel, a clump); `brachychiton_rupestris` (bottle tree); `populus_nigra_broad` (the native and hybrid black poplars and cottonwood, *P. deltoides*: a broad crown; bare *Populus nigra* now resolves here, the Lombardy column keeps its Lombardy names).
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). The broad black poplar reuses the poplar bark and aspen leaf. The Ostrya leaf is an 1812 Michaux plate that Commons marks "No known copyright restrictions" (Flickr Commons); it is recorded as public domain by age.
+- `taxa.json` 1.8.0: 54 more `species_fixes` (misspellings and synonyms in the 15 genera, plus *Citrus citrinus* → *Melaleuca citrina*).
+
+## [1.11.0]
+
+- Batch 6 (hub #22, #47), the next items by frequency across all layers:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Ailanthus, Ilex (holly), Lagerstroemia (crape myrtle), Acacia, Albizia, Cornus (dogwood), Ficus (street figs), Morus (mulberry), Tsuga (hemlock), Thuja, Juniperus, Araucaria, Carya (hickory, pecan) and Melaleuca (paperbark; the small size also serves the bottlebrushes, *Callistemon*).
+  - **Species models** (no group, every height): `acer_negundo` (box elder), `populus_nigra` (Lombardy poplar, listed by its Lombardy names only: bare *Populus nigra* is often the broad native black poplar), and `ficus_small` (common fig, deciduous, chosen for *Ficus carica* only, so young street figs keep the evergreen model).
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Box elder uses the maple bark, the Lombardy poplar the aspen leaf.
+- `taxa.json` 1.7.0: about 70 more `species_fixes`:
+  - misspellings in Acacia, Araucaria, Carya, Cornus, Melaleuca and others;
+  - synonyms: *Acacia karroo* → *Vachellia*, *Albizia lophantha* → *Paraserianthes*, *Thuja orientalis* → *Platycladus*, the bottlebrushes → *Melaleuca*;
+  - "Acacia robinia" → *Robinia pseudoacacia* (Spanish and Italian "acacia").
+
+## [1.10.0]
+
+- Batch 5 (hub #22, #47): New Zealand natives and conifers, ranked by frequency across the city inventories, OSM and GBIF. Genus models in a medium and a small size (one size group each, chosen by tree height): Cupressus (C. macrocarpa), Taxus, Podocarpus (tōtara), Dacrycarpus (kahikatea), Pittosporum, Pseudopanax (lancewood; the small size is the juvenile "lollipop"), Plagianthus (ribbonwood; the small size is the divaricating juvenile), Hoheria (lacebark), Sophora (kōwhai), Liquidambar, Juglans, Liriodendron, Cedrus, Olea and Ginkgo. Species models whose shape differs from their genus: `cupressus_sempervirens` (Italian cypress, a column) and `pinus_pinea` with `pinus_pinea_small` (stone pine: umbrella crown; young globe). Each has leaf and bark textures from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`); Hoheria shares the ribbonwood bark, stone pine the library's needle leaf. Chosen by species input only (`by_shape` false).
+- `taxa.json` 1.6.0: `species_fixes` for *Fagus sylvaticia*, *F. grandiflora*, *Crataegus lavallei* (to the accepted *lavalleei*), *C. crusgalli*, *Cedrus deodora*, *C. libanii*, *Sophora microhylla* and *Olea europea* (impl's review of #125). *Fagus grandifolia* (American beech, a tall tree) moves to `fagus_medium`. Bare "Sophora" resolves to the kōwhai model again, now that *Sophora japonica* goes to *Styphnolobium*. Cultivar names that parse to their species (olive 'Little Ollie', ginkgo 'Princeton Sentry') are no longer listed: they collided with the species; the small sizes are reached by height.
+
 ## [1.9.0]
 
 - Batch 4 of the genus models (hub #47): Gleditsia, Crataegus, Alnus, Corymbia and Fagus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group (chosen by tree height), with its own leaf and bark texture from Wikimedia Commons (CC BY 2.0/3.0/4.0, CC0 or public domain; each credited in `library.json`). Corymbia is evergreen. Chosen by species input only (`by_shape` false), so products without species input draw the same models as before. With batches 1–4 the library has a medium and a small model for 20 genera.

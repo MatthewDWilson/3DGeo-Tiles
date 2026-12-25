@@ -1,0 +1,79 @@
+{
+  "_note": "Rimu (Dacrydium cupressinum), adult forest-grown canopy/emergent tree: EZ-Tree 'Ash Medium' in deciduous growth mode (terminal leader gives the round top) with a straight, stout, little-tapered bole (trunk length 24.5, radius 0.52: DBH about 1.0 m) clear to the first limb at about 12 m; 7 strong limbs at 34 degrees from the stem (about 45-55 degrees above horizontal after a slight downward force) from the upper half of the bole, 4 branches per limb, 4 short twigs per branch; the downward force (0.005, acting most on the thinnest shoots) makes the twigs hang, and 9 needle-card leaves (size 1.25, angle 10) per twig on the outer 75% of each twig form hanging tassels of scale-leaf branchlets. Open, irregular, round-topped crown of a few limb-end clumps: about 30.6 m tall, 13.0 m wide (H:W 2.36), leaf crown from 53% of H. The weeping juvenile (pyramidal) form is not modelled. Seed 12345 (iconic species batch 13, ADR 0111).",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 24.5,
+      "1": 5.0,
+      "2": 2.5,
+      "3": 1.5
+    },
+    "start": {
+      "1": 0.5,
+      "2": 0.35,
+      "3": 0.3
+    },
+    "angle": {
+      "1": 34,
+      "2": 50,
+      "3": 40
+    },
+    "children": {
+      "0": 7,
+      "1": 4,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.52,
+      "1": 0.55,
+      "2": 0.5,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 4,
+      "3": 3
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.15,
+      "2": 0.12,
+      "3": 0.05
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "strength": 0.005
+    }
+  },
+  "leaves": {
+    "count": 9,
+    "start": 0.25,
+    "size": 1.25,
+    "sizeVariance": 0.3,
+    "angle": 10
+  }
+}
