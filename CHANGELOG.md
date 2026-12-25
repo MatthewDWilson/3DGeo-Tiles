@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.121.0] — 2026-12-26
+
+- Tree library 1.18.0: iconic species, second list (1) (owner, hub #47, 24 Dec 2026). The models are rimu, alerce, mountain ash (old growth and regrowth), rainbow eucalyptus, sacred fig and fever tree, each tuned to a sourced form report. Rimu and alerce were drawn as a generic pine until now. "Acacia xanthophloea" now maps to the fever tree.
+- `docs/evidence/tree-library/batch13-contact.jpg`: the batch's models.
+
 ## [0.120.0] — 2026-12-26
 
 - Tree library 1.17.0: flower cards on 21 models (blossom level 2; the owner's §5.4 approval on hub #47, 24 Dec 2026, and #153). In their flowering window, real flower photos replace part of the leaf cards on `prunus_serrulata`, `prunus_cerasifera`, `magnolia_small`, `jacaranda` and `pohutukawa`, and on the `_medium` and `_small` models of `pyrus`, `malus`, `cornus`, `aesculus`, `sorbus`, `robinia`, `crataegus` and `sophora`. The photos are CC0, CC BY or public domain, credited in `library.json`.
