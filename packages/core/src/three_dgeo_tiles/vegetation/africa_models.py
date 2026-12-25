@@ -37,16 +37,17 @@ within the report's proposed value ± range (clipped to its range where it gives
     the report's estimate; PROTA's maximum is 100 x 18 cm), hanging vertically on a
     cord-like stalk 1.0 ± 0.5 m long (PROTA "peduncle up to 100 cm long"), one fruit a
     stalk (FZim), from the outer and lower branches of the crown (the report). The
-    fruits and their stalks are their own part, ``fruit_kigelia``, grey-brown ("grey-brown
-    when mature", PROTA; the tint a judgement), so they can be hidden out of season (they
-    hang December-June, SANBI).
+    fruits and their stalks are their own part, ``pods_kigelia``, grey-brown ("grey-brown
+    when mature", PROTA; the tint a judgement). They are drawn all year: the name is not
+    ``fruit_*``, which would make them a seasonal fruit node (§5.4 amendment, 0.118.0);
+    moving them there with a December-June window (SANBI) is a later step.
   The maroon flowers on long cords are left out.
 
 Each model is an :class:`instancing.Model` in metres, trunk base at the origin, y up; the
 library normalises it to ``REF_HEIGHT_M``. Materials (``instancing.MATERIALS``): ``bark``
 for the wood, ``leaves_succulent`` for the quiver tree's rosettes (the closed, opaque
 succulent surface the cholla uses, tinted), ``leaves_broadleaf`` for the sausage tree's
-foliage, and the new ``fruit_kigelia`` (:data:`MATERIALS`: the bark texture, tinted). No
+foliage, and the new ``pods_kigelia`` (:data:`MATERIALS`: the bark texture, tinted). No
 new textures.
 """
 
@@ -72,7 +73,7 @@ F = npt.NDArray[np.float64]
 BARK = "bark"
 LEAF = "leaves_broadleaf"
 ROSETTE = "leaves_succulent"
-FRUIT = "fruit_kigelia"
+FRUIT = "pods_kigelia"
 
 #: Materials these models add (merged into ``instancing.MATERIALS`` at registration): the
 #: sausage tree's fruit, the generic bark texture tinted grey-brown (as ``skirt_cabbage``

@@ -20,7 +20,7 @@ from three_dgeo_tiles.vegetation import instancing as inst
 SIZES = {"quiver_tree": "small", "kigelia_sausage": "medium"}
 MATERIALS = {
     "quiver_tree": {"bark", "leaves_succulent"},
-    "kigelia_sausage": {"bark", "leaves_broadleaf", "fruit_kigelia"},
+    "kigelia_sausage": {"bark", "leaves_broadleaf", "pods_kigelia"},
 }
 MAKERS = {"quiver_tree": af._quiver, "kigelia_sausage": af._kigelia}
 
@@ -52,8 +52,8 @@ def test_models_listed() -> None:
 
 
 def test_fruit_material_is_registered() -> None:
-    assert inst.MATERIALS["fruit_kigelia"] == af.MATERIALS["fruit_kigelia"]
-    assert not af.MATERIALS["fruit_kigelia"]["alpha"]
+    assert inst.MATERIALS["pods_kigelia"] == af.MATERIALS["pods_kigelia"]
+    assert not af.MATERIALS["pods_kigelia"]["alpha"]
 
 
 @pytest.mark.parametrize("name", sorted(SIZES))
@@ -147,7 +147,7 @@ def test_kigelia_fruit_hang_on_long_stalks_below_branches() -> None:
         for _, _, _, stalk, ln, rad in f["fruits"]:
             assert 0.5 <= stalk <= 1.5 and 0.33 <= ln <= 0.57 and 0.04 <= rad <= 0.06
     m, f = af._kigelia(341)
-    fruit = next(q for q in m.parts if q.name == "fruit_kigelia")
+    fruit = next(q for q in m.parts if q.name == "pods_kigelia")
     p = fruit.positions.astype(np.float64) * f["top"] / inst.REF_HEIGHT_M
     per = len(p) // len(f["fruits"])  # each fruit: a stalk then a capsule, the same size
     bark = _metres(m, f, "bark")
