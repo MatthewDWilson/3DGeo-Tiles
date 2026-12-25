@@ -1,0 +1,230 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "lka-animal-shed": {
+   "description": "A low shed with half-height walls and mesh, sheet roof on posts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-arcaded-shophouse": {
+   "description": "One house of a row in an old town (Galle, Kandy, Pettah, Jaffna): a pillared footpath arcade under the upper floor, shuttered windows, tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-bare-block-house": {
+   "description": "A small house built in stages and not yet plastered: cement block or brick, timber or no window sashes, sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-block-shed-sheet-roof": {
+   "description": "Rice mills, stores, workshops and small factories: plastered block walls under steel trusses and corrugated sheets.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-colonial-commercial": {
+   "description": "A stuccoed or red-and-white banded building of Colombo Fort and Pettah with tall storeys, arched windows and a street arcade.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-commercial-rendered-midrise": {
+   "description": "Shops, banks, tuition classes and offices in four to seven storeys of painted concrete.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-estate-bungalow": {
+   "description": "A planter's or manager's bungalow on a tea, rubber or coconut estate: a broad low house with a deep veranda and a red-painted tin or tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-estate-line-rooms": {
+   "description": "One room of a row: the barrack-like workers' housing of the tea and rubber estates, a long single-storey line of rooms under one tin roof with a shared veranda.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-farm-store-shed": {
+   "description": "A block store for paddy, fertiliser or a tractor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-garden-tenement-row": {
+   "description": "One house of a row in a Colombo 'watta': small rooms along a lane in block or plaster with sheet roofs, some with an added upper room.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-garment-factory": {
+   "description": "A wide, low, white factory with long window bands in an export zone or a rural town.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-government-flats": {
+   "description": "Long four- or five-storey blocks of public flats in Colombo and its suburbs, with open stairs and access galleries, faded and mould-streaked paint.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-housing-scheme-row": {
+   "description": "One house of a row: public housing-scheme and resettlement houses, one or two storeys, since altered by each owner.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-l-plan-veranda-house": {
+   "description": "A common plan: a room pushed forward at one end, a veranda on short columns in the angle.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-midrise-condominium": {
+   "description": "A lift-served block of six to ten storeys in Colombo's suburbs: white and grey paint, glass-railed balconies, parking below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-modern-box-house": {
+   "description": "An architect- or builder-designed suburban house: white and grey planes, large glazing, polished-cement finishes, a mono-pitch metal or flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-modern-townhouse": {
+   "description": "One house of a row: a three-storey town house on a small subdivided lot with a garage door, white and grey paint and glass-railed balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-old-veranda-bungalow": {
+   "description": "A colonial-period or walauwa-style house: thick lime-plastered walls, tall shuttered windows, a deep veranda on round columns, a big half-round tiled roof, sometimes wings round a rear court.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-older-office-tower": {
+   "description": "A bank or government tower of the 1970s to 1990s with concrete bands and ribbon windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-panel-front-shop": {
+   "description": "A bank branch, supermarket, pharmacy or phone shop behind composite panels and glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-panel-glass-office": {
+   "description": "A bank, insurer or retailer's building with a panel and glass front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-rehousing-block": {
+   "description": "The tall slab blocks built in Colombo to rehouse low-income settlements: plain repeating fronts in white with bright colour panels.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-rendered-warehouse": {
+   "description": "An older store or bonded warehouse near the port, railway or a market town.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-residential-tower": {
+   "description": "The Colombo apartment tower of twenty to forty storeys: white painted concrete, balconies with glass rails.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-roadside-kade": {
+   "description": "A one-room grocery or tea shop with an open counter front and a sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-rural-sheet-roof-house": {
+   "description": "A two- or three-room house of block or brick under asbestos or tin sheets, as built in the dry zone settlement schemes and the north and east.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-sheet-roof-house": {
+   "description": "The same house under corrugated asbestos-cement sheets, the cheaper and very common roof since the 1970s; newer ones use colour-coated metal.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-shop-flats": {
+   "description": "A town-centre block with shops along the ground floor and flats or lodgings above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-single-storey-shop-row": {
+   "description": "A village junction shop row: plastered rooms under a tiled or sheet roof that comes forward over the pavement on posts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-small-private-flats": {
+   "description": "A three- or four-storey block of a few flats or annexes on one house lot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-tea-factory": {
+   "description": "A long, tall, silver-painted building of four storeys with rows of many-paned windows for the withering lofts, clad in corrugated iron on a steel or timber frame.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-tile-roof-house": {
+   "description": "The ordinary village and suburban house: brick or cement-block walls, plastered and painted white or cream, a hipped or gabled roof of red flat clay (Calicut) tiles with wide eaves, timber windows with a fanlight, a small front veranda.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-two-storey-house": {
+   "description": "The town and suburban family house: two storeys, an upstairs balcony over the porch, tiled or sheet roof, boundary wall and gate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-two-storey-shophouse": {
+   "description": "The town-centre building: shops with roller doors and signboards under a concrete canopy, stores or dwellings above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-urban-row-house": {
+   "description": "One house of a row: houses built wall to wall on small lots in Colombo's inner suburbs and in town centres, with a grilled front and a balcony.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-village-farmhouse": {
+   "description": "A farmer's house among coconut and paddy: plastered walls, tiled roof, an open veranda with a low wall across the front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lka-wattle-daub-house": {
+   "description": "The old dry-zone and chena farmer's house of mud on a timber lattice, once under plaited coconut leaf (cadjan), now mostly tin; a small and shrinking share.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Sri Lanka, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Possibly rarer than the 8% given.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

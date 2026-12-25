@@ -1,0 +1,224 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "eth-bare-frame-flats": {
+   "description": "A concrete frame with bare block infill, lived in before it is finished.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-block-house": {
+   "description": "A one-storey house of hollow concrete block (HCB), plastered and painted, with steel-framed windows and a hipped corrugated roof, in a walled compound.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-block-room-row": {
+   "description": "One room of a row: rented rooms of plastered block along a compound wall, each with a steel door and one window under a single-pitch roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-block-warehouse": {
+   "description": "A grain, coffee or cooperative store: plastered block or stone walls with high vents, steel trusses and a tin roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-chika-house": {
+   "description": "The ordinary house of Ethiopian towns and of much of the countryside: eucalyptus poles plastered with mud and straw (chika), left earth-coloured or painted, small steel or timber windows, a low corrugated-iron roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-chika-house-l": {
+   "description": "The same mud-and-pole house, painted, with a service wing of kitchen and rented rooms set at a right angle in the compound.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-chika-outbuilding": {
+   "description": "A mud-and-pole building for animals, fodder and cooking beside the house.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-condominium-block": {
+   "description": "The government condominium of the integrated housing programme: a G+4 walk-up of hollow block on a concrete frame, plastered and painted in two-colour bands, open stairs and access galleries, a low tin roof. Whole districts of Addis Ababa and every regional town have them.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-condominium-tall": {
+   "description": "The later 20/80 and 40/60 condominium blocks with lifts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-cooperative-store": {
+   "description": "A block-walled store of a farmers' cooperative or union.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-cooperative-terrace": {
+   "description": "One house of a row built by a housing cooperative: two storeys of plastered block on a concrete frame.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-estate-apartment": {
+   "description": "A private apartment block in Addis Ababa: plaster, tinted glass, glazed balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-estate-town-house": {
+   "description": "One house of a row in a developer's estate on the edge of Addis Ababa: G+1 or G+2 with a small front yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-frame-midrise": {
+   "description": "A plastered block with rows of steel or aluminium windows: offices, a hotel or a college.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-glazed-midrise": {
+   "description": "The Addis Ababa commercial building of the last twenty years: a concrete frame faced in blue or green reflective glass with bands of aluminium composite panel, shops in the lower floors.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-glazed-mixed-lowrise": {
+   "description": "The same building dressed in reflective blue or green glass and aluminium composite panel, as built since about 2005.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-harar-town-house": {
+   "description": "One house of the walled town of Harar: stone and mud walls, limewashed in white or pastel colours, nearly blank to the lane, flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Counted for the east only; weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-hidmo": {
+   "description": "The traditional farmhouse of Tigray: thick dry or mud-mortared stone walls and a flat roof of timber and earth.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. An earth roof has no material; a slab in earth colours stands in.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-highland-stone-house": {
+   "description": "A house of rubble stone in mud mortar, as built in Tigray, Wollo and Gondar towns and villages, now roofed in corrugated iron.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-industrial-park-shed": {
+   "description": "One of the identical large steel sheds of the government industrial parks (garments, leather), in rows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-italian-arcade-shop": {
+   "description": "A two-storey plastered building with a ground-floor arcade or deep veranda, from the Italian years, in the Piazza quarter of Addis Ababa, Gondar, Jimma and Dire Dawa.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many survive is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-kebele-row-house": {
+   "description": "One house of a row: the old inner-city housing of Addis Ababa and other towns, a line of one- or two-room mud-and-pole dwellings sharing walls and a rusted roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-low-cost-row": {
+   "description": "One house of a row of low-cost or resettlement housing: unplastered block, tin roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-mixed-use-g2": {
+   "description": "The building of every main road: shops with steel shutters below, offices, a cafe or rooms above, a balcony across the front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-owner-flats": {
+   "description": "A small block of rented flats, often with a shop or the owner's flat below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-panel-glass-tower": {
+   "description": "A tower of fifteen to twenty-five storeys faced in tinted glass and aluminium composite panel.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-pole-cattle-shelter": {
+   "description": "A rough shelter of poles with a tin or thatch roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed; pole walls stand in.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-quarters-block": {
+   "description": "A long three-storey block of university, army or factory quarters.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-shop-row": {
+   "description": "A line of one-room shops, bars and workshops of chika or block facing the road, each with a double steel or timber door, the roof carried forward as a shade.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-stone-byre": {
+   "description": "A dry-stone or mud-mortared animal house and store.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-thatched-store-hut": {
+   "description": "A small round thatched hut used as kitchen, store or animal house.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-tin-kiosk": {
+   "description": "A small shop of sheet metal or a cut-down shipping container at the roadside.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-tin-workshop": {
+   "description": "A metalwork, wood or vehicle workshop of corrugated sheet on eucalyptus poles.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-tukul": {
+   "description": "The round country house of poles and mud, or of split bamboo in the south, under a conical thatch roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The national share is a guess; tin roofs have replaced thatch widely.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-unfinished-midrise": {
+   "description": "A frame with bare block infill, the lower floors trading while the rest waits.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "eth-villa-compound": {
+   "description": "A G+1 villa of the Addis Ababa suburbs and real-estate estates: plastered block on a concrete frame, stone-clad base, balcony, coloured sheet or tile-pattern roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

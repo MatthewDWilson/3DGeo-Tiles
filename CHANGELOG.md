@@ -2,9 +2,18 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.127.0] — 2026-12-25
+## [0.128.0] — 2026-12-25
 
 - Water waves, as a style option (workstream H, ADR 0117): with `water.waves` (`relief_m`, optional `roughness`) the water material gains a normal map of its own ripple pattern and tangents, so the surface shows wave relief and glints. About 23 KB a water tile (+0.2% to +0.5% of a product at the three test sites); frame time unchanged in software rendering. No shipped style sets the key, so default products are unchanged. Plan §5.4 is amended.
+
+
+## [0.127.0] — 2026-12-25
+
+- Country-wide building style packs (workstream I, library 0.4.0): 128 packs `<iso3>-country` (6,028 looks) for countries the survey does not cover yet, across Europe, Asia, the Pacific, Latin America and the Caribbean, Africa and the Middle East, at the owner's request (hub #41, 2026-12-23 21:51 UTC). They are first drafts from general knowledge with no sources consulted: confidence is low, and each pack's note in `docs/reference/building-styles/packs/` says which regions would need their own pack. The library now holds 199 packs.
+- Contact sheets: a strip is cropped to its buildings without the sky.
+- The library's catalogue is split: each pack's entries are in `catalogue/<pack_id>.json` (`packs.load_catalogue()`), because the single file passed the 2 MB limit on tracked files.
+- Nothing in a build uses the library yet, so products are unchanged.
+
 ## [0.126.0] — 2026-12-25
 
 - Parked cars, as a style option (workstream H, ADR 0116): a `parked_cars` key in the style's `furniture` section puts generated cars in car-park bays, the same bays the ground texture paints (mapped parking spaces, and optionally generated rows in paved car parks). `occupancy` sets the share of bays filled, and `shapes` and `colours` the mix. Furniture library 0.2.0 adds 30 car models (hatchback, sedan, SUV, ute and van in six colours, 70 triangles each); the eight earlier models are byte-identical. Cars have `class` `parked_car`, ids `furniture:rule:car:...` and `synthetic_appearance` true. No shipped style has the key, and without it stage fingerprints and output are unchanged. Measured with 55% occupancy: Porirua 3,346 cars, product +3.4%; Christchurch 500 m 28 cars, +2.5%; Kaiapoi 905 cars, +1.0%.

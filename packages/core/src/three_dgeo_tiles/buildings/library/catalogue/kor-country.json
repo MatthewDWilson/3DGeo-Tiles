@@ -1,0 +1,200 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "kor-apartment-slab-painted": {
+   "description": "The Korean apartment: a twelve- to twenty-storey concrete slab in an estate of identical blocks, painted cream or pale grey with coloured bands, the estate name and block number on the gable, and the balconies glazed in so the south face is all window.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-apartment-tower-painted": {
+   "description": "The apartment tower of estates built since about 2000: twenty-five to thirty-five storeys, painted in greys and beiges with darker accent bands and the brand name at the top, glazed-in balconies all the way up.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-block-store-sheet-roof": {
+   "description": "A bare block outbuilding under grey corrugated fibre-cement sheet.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-brick-factory-old": {
+   "description": "A red-brick workshop or mill of the 1960s to 1980s under fibre-cement sheet.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-brick-house-flat": {
+   "description": "The city house of the 1970s to 1990s: two storeys of red facing brick with a flat concrete roof used as a terrace (often painted green for waterproofing), an outside stair to the upper floor and a walled yard with a steel gate.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-brick-house-tile-roof": {
+   "description": "A two-storey brick house of the same years with a hipped roof of glazed blue, brown or grey tile, or of asphalt shingle.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-commercial-midrise-tile": {
+   "description": "The six- to ten-storey commercial building of a new-town centre or main road: every floor let to shops, clinics, academies and restaurants, tile or panel walls behind tiers of signs.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-corridor-walkup": {
+   "description": "A five-storey public or company housing block of the 1970s and 1980s, painted, with stairs between pairs of flats.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-country-house-l": {
+   "description": "The 'garden house' built for commuters and retirees outside the cities: a one-and-a-half or two-storey frame house in render, siding or brick slips with a shingle gable roof, a projecting wing and a deck.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-dark-modern-house": {
+   "description": "An architect-designed house of the new towns in charcoal brick, dark zinc or black sheet, with few windows to the street. Dark houses are a small share in Korea.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-farmhouse-metal-roof": {
+   "description": "The farmhouse rebuilt in the rural modernisation years and since: a long rendered single-storey house, often with a wing, under a blue, orange or green metal roof.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-granite-office": {
+   "description": "A bank, company or public office faced in polished granite with bands of dark glass.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-hanok-farmhouse": {
+   "description": "An old timber-and-plaster farmhouse on an L plan, its tile or former thatch roof often replaced with metal tile.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-hanok-l": {
+   "description": "The traditional house: an exposed timber frame with white plaster panels and paper-lined lattice doors on a stone plinth, an L-shaped plan round a yard, and a heavy roof of dark grey tile with deep, upturned eaves. Survives in old quarters and villages, and is built new.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement. The hip stands in for the hip-and-gable roof; the curved eaves cannot be drawn.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-livestock-shed": {
+   "description": "A long, low, open-sided cattle, pig or poultry house on steel frames under a sheet roof.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-multi-household-brick": {
+   "description": "One house of a row. The house of the dense low-rise districts: three storeys of red brick with a half-basement, one household to a floor, a stair on the outside and a flat green-painted roof, standing wall to wall with its neighbours.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-neighbourhood-commercial-brick": {
+   "description": "An older two- or three-storey red-brick shop and office building.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-neighbourhood-commercial-render": {
+   "description": "A commercial building finished in insulated render, the common cheap finish since the 1990s.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-neighbourhood-commercial-tile": {
+   "description": "The three-storey commercial building of every Korean street: shops at the pavement, then academies, clinics, cafes and churches above, the tiled front almost hidden by signboards.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-officetel-block": {
+   "description": "A block of studio flats near a station or university, with shops in the lower floors, faced in tile, stone or metal panel.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-officetel-tower": {
+   "description": "A fifteen- to twenty-five-storey tower of studio flats and small offices in metal panel and glass.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-old-rendered-row": {
+   "description": "One house of a row. A low block-and-cement house in the old hillside neighbourhoods, under fibre-cement sheet or patched metal.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-panel-farm-store": {
+   "description": "A cold store or machinery store of white insulated panels with a blue roof.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-panel-roadside-shop": {
+   "description": "A single-storey restaurant, cafe or mart beside a main road, built of insulated metal panels with a glazed front.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-rural-block-house": {
+   "description": "The village house rebuilt since the 1970s: a long single-storey block or brick house, rendered and painted, under a low roof of blue, orange, green or red metal tile.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-sandwich-panel-factory": {
+   "description": "The small Korean factory or warehouse: a steel frame walled in white or pale grey insulated panels under a blue metal roof, alone or in clusters at the edges of towns and among fields.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-shop-house": {
+   "description": "One house of a row. A three- or four-storey house with a shop or restaurant at street level and flats above, faced in stone or tile; the usual building of plotted streets in new towns.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-stone-clad-house": {
+   "description": "A city house of the 1980s and 1990s faced in pale grey or buff granite slabs.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-townhouse-modern": {
+   "description": "One house of a row. A three-storey town house in a gated estate at the edge of a new town, in render, brick slips and metal.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-urban-hanok-row": {
+   "description": "One house of a row. The small city hanok of the 1920s to 1960s, built in rows along lanes: a timber frame and plaster over a brick or stone base, grey tile roofs touching.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-villa-brick": {
+   "description": "The small walk-up block of the low-rise districts ('villa'): four storeys of brick, eight or so flats round one stair, tight to the plot lines.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "kor-villa-piloti-stone": {
+   "description": "The newer villa: four floors of flats raised on columns over a ground-level car park, faced in granite, dark tile or panels.",
+   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement. The open ground floor on columns cannot be drawn.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  }
+ }
+}

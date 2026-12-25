@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "slb-block-house": {
+   "description": "A single-storey rendered block house with louvres and a hipped iron roof; a minority, mostly in Honiara.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-block-walkup-flats": {
+   "description": "The ordinary block of flats in Solomon Islands's capital: 3 storeys of rendered concrete block with an open stair and access balconies under a low iron roof. There are few of them.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-chinatown-timber-store": {
+   "description": "The older trade store of Honiara's Chinatown and the provincial towns: timber frame, board or iron walls, one or two storeys, a deep footpath veranda and an iron roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-copra-drier-shed": {
+   "description": "A small iron-roofed drier and store for copra or cocoa beside the village or plantation.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-guesthouse-block": {
+   "description": "A two-storey guesthouse, motel or staff accommodation block with rooms off a front gallery; it stands in for flats, of which the country has few.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-high-set-duplex": {
+   "description": "Two sheet-clad dwellings on posts under one iron roof, drawn as the pair; government and company housing in Honiara.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-labour-line": {
+   "description": "One house of a row. Barrack rows of rooms for workers at oil palm and coconut plantations, logging camps and the cannery at Noro.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-large-high-set-house": {
+   "description": "A larger Honiara house on tall posts or over a block lower storey, with a projecting wing and a veranda along the upper floor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-leaf-house": {
+   "description": "The ordinary village house: a pole frame raised on short posts, walls and steep roof of sewn sago palm leaf panels, small shuttered openings. Most of the country's people are rural and live in leaf houses, some now with iron roofs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-leaf-kitchen-house": {
+   "description": "A small leaf building on the ground: the separate kitchen of a village household, a canoe house or a shelter at the gardens.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-new-house-dark-roof": {
+   "description": "A recent two-storey rendered house in a fenced Honiara plot with a dark colour-coated roof. The only dark variant: dark houses are rare in Solomon Islands.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-old-iron-shed": {
+   "description": "A timber or light steel framed store, copra shed or wharf shed clad and roofed in corrugated iron, weathered and often rusted.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-plantation-quarters": {
+   "description": "A sheet-clad staff house on posts at an oil palm or coconut plantation or a logging camp.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-rendered-concrete-office": {
+   "description": "The ordinary larger building of Solomon Islands's capital: a rendered concrete frame of 4 storeys with regular windows under sun hoods and shops or a banking hall at street level.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-rental-rooms-row": {
+   "description": "One house of a row. A low row of single rooms in timber, sheet or iron under one roof, let to workers in Honiara.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-settlement-iron-house": {
+   "description": "A small house of second-hand corrugated iron, offcut timber and ply on a pole frame, on the ridges and gullies around Honiara.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-sheet-clad-house": {
+   "description": "A fibre-cement or plywood sheet house on low posts or a slab: government, mission and housing authority housing in Honiara, Auki and Gizo.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-shop-with-dwelling-row": {
+   "description": "One house of a row. The Chinatown store of Honiara, Auki and Gizo: a two-storey building of timber, iron or concrete with the shop below, the family above and a footpath veranda.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-timber-house-on-stilts": {
+   "description": "The permanent house of town and village: sawn timber boards or plywood on a timber frame raised a storey or less on posts, louvres, a low iron roof, the space beneath used for shade, washing and storage.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-town-shop-with-awning": {
+   "description": "The main-street building of Solomon Islands's towns: two storeys of rendered concrete, shops below behind a post-supported or cantilevered footpath awning, offices, stores or flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-two-storey-flats": {
+   "description": "A two-storey block of small rental flats, an outside stair to an upper gallery, iron gable roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-two-storey-townhouse-row": {
+   "description": "One house of a row. A short fenced row of two-storey rendered units for rent in Honiara. Rare; the writer is not sure it deserves a look of its own.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-village-store": {
+   "description": "The small canteen or village store: a block, sheet or iron box with a counter hatch and a low iron roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "slb-village-timber-house": {
+   "description": "A sawn-timber house on posts with an iron roof at a village or smallholding.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

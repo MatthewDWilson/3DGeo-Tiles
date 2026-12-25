@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "twn-apartment-tower-block": {
+   "description": "A newer gated residential block with a lobby and guard, in tile and stone with a heavier base and a framed top.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-arcade-shop-row": {
+   "description": "Three shop-houses of a commercial street read as one building: shops behind the pavement arcade, two floors of offices, clinics and homes above, covered in vertical signs.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-brick-outbuilding": {
+   "description": "A small single-storey brick store or tobacco barn beside a farmhouse.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-country-villa": {
+   "description": "The 'farmhouse' villa built on farmland since about 2000: two and a half or three storeys, rendered or stone-faced in a loosely European style, under a hipped tile roof.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-country-villa-l": {
+   "description": "A larger new villa with a projecting wing and porch.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-dark-modern-villa": {
+   "description": "A new architect-designed house in dark grey tile, exposed concrete and black metal. Dark houses are rare in Taiwan.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-farmhouse-rc": {
+   "description": "A plain two-storey concrete farmhouse, rendered or tiled on the front only, with a concrete drying yard before it.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-lift-block-tile": {
+   "description": "The lift-served block ('huaxia') of the 1980s and 1990s: seven to twelve storeys in beige, pink-brown or grey tile, shops under an arcade.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-livestock-shed": {
+   "description": "A long low pig or poultry house with half-height block walls and a sheet roof.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-metal-roofed-house": {
+   "description": "The same concrete house with a whole pitched roof of red, green or blue ribbed sheet added over the flat roof against rain and heat.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-multistorey-factory": {
+   "description": "A three- to five-storey concrete-framed factory with bands of windows, in the older industrial districts and export zones.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-old-brick-shophouse": {
+   "description": "One house of a row. A two-storey red-brick or plastered shop-house of the early twentieth century with an arched arcade and an ornamented front, in the old streets of market towns.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement. The ornamented front parapet cannot be drawn.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-painted-old-block": {
+   "description": "A rendered and painted three- or four-storey block of early public, military or staff housing.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-public-housing-slab": {
+   "description": "A large public housing block of the 1970s to 1990s, painted or mosaic-tiled, with access galleries.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-rc-painted-house": {
+   "description": "An older or plainer two-storey concrete and brick house, cement-rendered and painted, stained by the weather.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-rc-tile-house": {
+   "description": "The free-standing house of villages and town edges: three storeys of reinforced concrete faced in small tiles, balconies to the front, a flat roof that often carries a sheet-metal shelter or shrine room (which the format cannot draw as a separate storey).",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-residential-tower-tile": {
+   "description": "The residential tower of the new districts: twenty to thirty storeys in grey and beige tile or stone with deep balconies and a crowned top.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-roadside-rc-shop": {
+   "description": "A free-standing two-storey concrete shop or small office.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-sanheyuan-farmstead": {
+   "description": "The old farmstead: a hall and two wings of red brick round a threshing yard, barrel-tile roofs, some wings re-roofed in sheet.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-sanheyuan-house": {
+   "description": "The traditional house: a single-storey main hall with two wings round a paved forecourt, red brick or rendered earth-brick walls, red barrel-tile roofs with swept ridges. Still common in the western plains.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement. The upswept ridge ends cannot be drawn.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-sheet-metal-factory": {
+   "description": "The small and medium factory of Taiwan: a steel frame wrapped in ribbed sheet in grey, pale green or blue, standing singly among rice fields or packed along rural roads.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-sheet-metal-farm-shed": {
+   "description": "A store or packing shed of ribbed sheet on a light steel frame.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-sheet-metal-shop": {
+   "description": "A single-storey shop, eatery, garage or market shed built of ribbed steel sheet on a light steel frame beside a main road.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-shophouse-arcade": {
+   "description": "One house of a row. A row house on a commercial street: the ground floor is a shop set back behind a covered pavement arcade (qilou) that runs the length of the block, with signs fixed across the floors above.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-stone-clad-office": {
+   "description": "A bank or company office faced in granite with dark glass.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-tile-commercial-block": {
+   "description": "The city-centre mixed building of the 1970s to 1990s: shops under the arcade, offices, cram schools and flats above, tiled walls streaked by rain and hung with signs and air conditioners.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-toutian-modern": {
+   "description": "One house of a row. A new estate row house, four storeys with a lift, faced in grey and dark tile or stone with glass balcony fronts and a garage door.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-toutian-painted": {
+   "description": "One house of a row. A plain cement-rendered and painted row house.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-toutian-pebble": {
+   "description": "One house of a row. An older two- or three-storey row house finished in grey washed pebble or terrazzo render, with steel-framed windows behind iron grilles.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-toutian-tile": {
+   "description": "One house of a row. The commonest house in Taiwan: a narrow, deep three- or four-storey concrete house owned from ground to roof, tiled front, a roller shutter or steel doors at ground level for the car or scooters, balconies above, and a sheet-metal room on the roof.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "twn-walkup-flats": {
+   "description": "The walk-up block ('gongyu') of the cities: four or five storeys round shared stairs, small tile or pebble finish gone grey, every window and balcony enclosed in an iron cage, and sheet-metal rooms added on the roof.",
+   "evidence": "The writer's general knowledge of Taiwan's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  }
+ }
+}

@@ -1,0 +1,9 @@
+# mda-country (Moldova): first draft, writer's general knowledge only, no sources consulted
+- Looks, 49: 32 own, 17 shared (`intl-`). Houses 7 (2 L-plan), rows 5, apartments 7, shops 7, mid-rise 6, towers 5, sheds 7, farms 5 (farmstead house L-plan).
+- Most characteristic: the single-storey rendered limestone house under a hip roof with a glazed veranda and cut sheet-metal eaves; old lime-washed adobe houses with blue trim and a post veranda; large new houses, many left in bare sawn limestone block; Chișinău's five-storey walk-ups of bare limestone, some with added attic storeys, and its recent rendered blocks of 10 to 20 storeys.
+- Dark variants: rare. One graphite-render house (0.03) and a dark townhouse row (0.08, Chișinău only).
+- Regions that would need their own pack: Chișinău (blocks and towers far above the national share); perhaps the north (Bălți, Soroca) against the south (Gagauzia, Bugeac steppe: lower, longer houses, more adobe). Transnistria is covered by the same looks, with more Soviet stock.
+- Least sure of: every share; rendered against bare limestone houses; how common added attic storeys are outside Chișinău; hip against gable roofs on village houses; tower heights.
+- Left out as unsure: wineries and their cellars as an industrial look; Gagauz and Bulgarian village house variants; the ornate houses of Soroca.
+- Materials missing: sawn shell-limestone block ("cotileț"), the country's main walling, drawn as `stone_ashlar` (the real block is larger, rougher and porous); galvanised sheet roofing (`standing_seam` or `corrugated_metal`); reed thatch is gone, so not needed.
+- Format cannot express: cut sheet-metal eaves and gable ornament; glazed verandas as a wall surface; balconies enclosed piecemeal by owners; windows in a mansard skirt; open-fronted sheds; gates and yard walls.

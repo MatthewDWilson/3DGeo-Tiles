@@ -1,0 +1,128 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "gal-gallery-block": {
+   "description": "The usual Galician block: five floors of white or cream render, columns of white aluminium or timber glazed galleries instead of open balconies, a pitched roof of slate, tile or fibre cement with attic flats.",
+   "evidence": "Survey judgement: render 0.45, pitched roofs 0.75 ('judged commoner than in the rest of Spain because of the rain; no statistic'), galleries stacked over several floors (esp-25, esp-41). Five storeys: census. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-gallery-town-house": {
+   "description": "One house of a row whose upper floors are one white-painted timber and glass gallery (galería) from wall to wall, small panes in a grid, over a granite ground floor. The mark of A Coruña, Ferrol and the coast towns.",
+   "evidence": "Literature (esp-25, esp-41): the gallery is the regional mark; its share of rows is judgement. The gallery is stood in for by very wide many-paned windows with white frames; the format has no glazed-front feature. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-granite-clad-block": {
+   "description": "A block faced with thin sawn granite slabs, with white glazed galleries; the city-centre block of Vigo, Santiago and Lugo.",
+   "evidence": "Survey judgement: stone 0.20 of apartment walls ('usually a thin cladding on post-1960 blocks'). Colours: survey column. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-granite-farmhouse": {
+   "description": "The Galician farmhouse: granite rubble, animals on the ground floor and the family above, reached by an outside stone stair to a balcony; a lower store wing; the raised granary stands beside it.",
+   "evidence": "Literature (esp-11, esp-12, esp-34); stone 0.55 of farm walls, gable 0.70 and clay tile 0.45 are survey judgement. L plan: judgement. The outside stair cannot be drawn. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-granite-house": {
+   "description": "The Galician stone house: grey granite walls with large dressed blocks round the openings, white window frames, a white-painted timber and glass gallery on the upper floor facing the sun, an outside stone stair, tile or slate above.",
+   "evidence": "Survey judgement: stone 0.30 of house walls, gable 0.55; galleries are literature (esp-25) and their share is judgement. Colours: survey column. L plan: judgement. The outside stair cannot be drawn. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-granite-town-house": {
+   "description": "One house of an old-town row (Santiago, Pontevedra, Ourense): a front of grey granite ashlar, white window frames, iron balconies, sometimes an arcade over the pavement.",
+   "evidence": "Photograph (esp-42) and survey judgement: stone 0.40 of rows, gable 0.85. Colours: survey column. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-granite-village-house": {
+   "description": "One house of a village row: granite rubble, the byre door below and the dwelling above, a short stone or timber balcony.",
+   "evidence": "Survey judgement: stone 0.40 of rows. Split between ashlar town fronts and rubble village houses: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-marina-gallery-block": {
+   "description": "The harbour-front block of A Coruña and Ferrol: four or five floors whose whole front above the granite arcade is white-painted glazed gallery.",
+   "evidence": "Literature (esp-25, esp-41); census: 4% of large-building units predate 1941. Weight: judgement. Drawn with very wide many-paned windows; the format has no glazed-front feature. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-rendered-farmhouse": {
+   "description": "A 20th-century farmhouse in white render with granite corners, a store or byre wing making an L.",
+   "evidence": "Survey judgement: render 0.20 of farm walls. It is close to the first pack's masia-rendered, which was not reused: other roof, eaves, windows and no porch. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-rendered-slate-house": {
+   "description": "The post-1960 house of the north and east: white or pale grey render with a granite plinth and granite corner and window strips, a hipped slate roof, a first-floor terrace.",
+   "evidence": "Survey judgement: render 0.50, slate 0.35, hip 0.35. The slate and tile zones are the survey's own judgement. Colours: survey column. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-rendered-slate-row-house": {
+   "description": "One house of a plain 20th-century row in the slate zone (Lugo, the northern coast).",
+   "evidence": "Survey judgement: render 0.50, slate 0.40 of rows. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-slate-mountain-farmhouse": {
+   "description": "The farmhouse of the Lugo and Ourense mountains: dark schist or granite rubble, very small openings, a hipped roof of thick irregular slate. The region's darkest building.",
+   "evidence": "Survey judgement: slate 0.30 of farm roofs, hip 0.25. The dark schist walls are the compiler's knowledge. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "gal-unrendered-block-house": {
+   "description": "A house built by its owners and never rendered: bare hollow clay block (or grey concrete block) between a concrete frame, a garage and store on the ground floor, the dwelling above.",
+   "evidence": "Literature (esp-21): 'many post-1960 houses are rendered block or brick and some stay unrendered'. Brick 0.10 plus concrete block 0.10 of house walls is survey judgement; the unrendered share is the compiler's. Grey block houses are folded in (one wall material per look). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "horreo-galician": {
+   "description": "The Galician granary: a long, very narrow slatted box of timber or granite on stone pillars, under a small gabled roof with a cross and a finial. About 100,000 stand in Galicia.",
+   "evidence": "Literature (esp-17) for the type and the count. Weight: judgement (they are small and may not be in the building outlines at all). The pillars cannot be expressed: it is drawn standing on the ground. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "med-brick-block": {
+   "description": "The same block in red-brown facing brick, strongest in Catalonia: white balcony fronts and roller-blind boxes against the brick.",
+   "evidence": "Copied from the esp-mediterranean pack (same id and label); changed here: weight, roof.materials, roof.fallback_palette, roof.eaves_m, typical.roof_form, typical.pitch_deg, balcony. Brick is 0.15 of apartment walls; gabled roof of tile and fibre cement. The weight is judgement from this region's survey row. Evidence of the original: Brick 0.35: survey judgement. Brick colour #a8553a: survey column. Storeys: census. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "med-ochre-gable-house": {
+   "description": "The house at the edge of a town or village: rough render in ochre, cream or pink, a simple tiled gable, few and smallish windows with shutters or roller blinds.",
+   "evidence": "Copied from the esp-mediterranean pack (same id and label); changed here: weight, roof.materials, roof.fallback_palette, typical.pitch_deg, windows.shutters. Cream and ochre render are 0.22 of house walls; pantiles and a steeper roof. The weight is judgement from this region's survey row. Evidence of the original: Render share and gable 0.50: survey judgement. Colours: the survey's wall colour column. Sizes from the survey's footprint range (90-220 m2). Everything else: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "med-rendered-balcony-block": {
+   "description": "The boom-years block: concrete frame, render in cream, ochre or white, a continuous balcony or terrace per floor with awnings, roller blinds, a flat terrace roof, shops at street level.",
+   "evidence": "Copied from the esp-mediterranean pack (same id and label); changed here: weight, wall.palette, typical.storeys, balcony. The flat-roofed share (0.25): white, cream and grey. The weight is judgement from this region's survey row. Evidence of the original: Class share 0.19 of residential buildings, storeys (median 5) and 41% of 5+ unit buildings from 1961-1980: census statistics. Render 0.50, flat 0.70, balconies 0.80, shutters 0.90: survey judgement. Colours: survey columns, which have no photograph behind them for this class. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "med-rendered-villa": {
+   "description": "The coastal-estate chalet: white or cream render, a low hipped roof of clay barrel tile, an L plan with a covered porch in the angle, roller blinds.",
+   "evidence": "Copied from the esp-mediterranean pack (same id and label); changed here: weight, wall.palette, roof.materials, roof.fallback_palette, typical.pitch_deg, windows.shutters. The same house in the tile zone of the west and south: white and cream, pantiles, steeper roof, fewer shutters (0.60). The weight is judgement from this region's survey row. Evidence of the original: Class share 0.36 of residential buildings and storeys: census statistics (the detached/row split is the survey's judgement). Render 0.75, clay tile 0.85 and hip 0.30: survey judgement. Wall and roof colours: the survey's colour columns (photographs and judgement). L plan, porch, windows, doors: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "med-terrace-residential-tower": {
+   "description": "The Benidorm kind of tower: a slim white or cream block of flats, twenty storeys or more, a terrace to every flat.",
+   "evidence": "Copied from the esp-mediterranean pack (same id and label); changed here: weight, wall.palette, typical.storeys, balcony. Grey and white; glazed-in terraces. The weight is judgement from this region's survey row. Evidence of the original: Judgement; the census shows 7-8% of units in buildings of ten or more storeys in Catalonia and Valencia, but has no class above that. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "med-town-house-white": {
+   "description": "One house of a row. The same row house in white or pale cream render, often two storeys, with roller blinds or louvred shutters.",
+   "evidence": "Copied from the esp-mediterranean pack (same id and label); changed here: weight, roof.materials, roof.fallback_palette, typical.pitch_deg, windows.shutters. Pantile and slate roof, steeper; fewer shutters and balconies. The weight is judgement from this region's survey row. Evidence of the original: Shares: survey judgement (white #f4f1e8 is 0.25 of terrace walls). Storeys: census. The rest: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  }
+ }
+}

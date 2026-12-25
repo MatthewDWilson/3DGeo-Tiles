@@ -1,0 +1,9 @@
+# arm-country (Armenia): first draft, writer's general knowledge, no sources consulted
+- Looks: 49 (31 own, 18 shared uses). detached 7, attached 5, apartment 7 (1 shared), shop 7 (4 shared), midrise 6 (4 shared), tower 5 (4 shared), shed 6 (4 shared), farm 6 (1 shared).
+- Most characteristic: tuff. Pink and orange tuff houses with low tin roofs (0.30), four and five-storey tuff walk-up blocks (0.28), Stalin-era tuff blocks and offices with arches, black tuff with red trim in Gyumri, and new towers faced with sawn tuff or travertine.
+- Non-rectangular houses: `arm-rendered-house` (L), `arm-new-stone-clad-house` (L).
+- Dark: a real regional type here. `arm-black-tuff-house` (0.10) and `arm-gyumri-black-tuff-town-house` (0.20 of attached), plus dark basalt rubble in `arm-basalt-village-house` (0.08) and farm buildings.
+- Regions that would need their own pack: Yerevan (pink tuff, panel estates, new towers); Gyumri and Shirak (black tuff); the Ararat valley (rendered block, new stone-clad houses); the north and south highlands (Lori, Tavush, Syunik: rubble stone, balconied village houses, some tile).
+- Least sure of: tuff against rendered houses nationally; the weight of black tuff outside Shirak; the split of attached-house types; tin against fibre-cement roofs; farm buildings.
+- Materials missing: tuff (cut volcanic stone in pink, orange, brown and black, with wide pointed joints) is drawn as `stone_ashlar` with tuff colours and deserves its own material; travertine facing also uses `stone_ashlar`.
+- Cannot be expressed: two stone colours on one building (black walls with red bands, corners and arches; `trim` gives only one accent colour); arched openings and carved stone bands; the outside stair and balcony; balconies built out flat by flat; a tuff front with rendered or rubble sides.

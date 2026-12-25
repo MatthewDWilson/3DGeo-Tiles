@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mex-bodega-rural": {
+   "description": "A store or animal house of bare block with a sheet roof and a wide steel door.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casa-adobe-teja": {
+   "description": "The older village house of the highlands and the south: thick adobe walls, bare or limewashed, few small openings, a clay-tile gable roof with deep eaves.",
+   "evidence": "Adobe is a shrinking share of the stock; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casa-block-aparente": {
+   "description": "A self-built house left unrendered: grey concrete block between concrete posts and beams, a slab or sheet roof. Common on the edges of every city and in villages.",
+   "evidence": "That many self-built houses stay unrendered for years is well known; the share is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casa-centro-una-planta": {
+   "description": "The traditional town house of historic centres and old barrios: one tall storey on the street line, tall windows with iron grilles, a painted front with a contrasting base band, rooms around a patio behind.",
+   "evidence": "Familiar from every colonial-era town centre; the weight is judgement. The patio cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casa-contemporanea": {
+   "description": "A newer architect- or developer-built house in gated estates: plain cubic volumes, large openings, white or grey render; a share are charcoal or black. This is the pack's dark house.",
+   "evidence": "Dark houses are rare in Mexico; this look carries them at about 0.02 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casa-lamina": {
+   "description": "A small one-storey house of block, sometimes painted, under a single slope of corrugated sheet. Common in the hot lowlands, the south and the poorest edges of cities.",
+   "evidence": "Share is judgement; it is higher in the south-east and the Gulf coast than nationally. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casa-losa-dos-plantas": {
+   "description": "The ordinary Mexican house: confined masonry of concrete block or brick, rendered and painted in a strong colour, with a flat slab roof carrying a water tank. Built in stages, so a room added at the front or side gives an L plan.",
+   "evidence": "The dominance of flat-slab masonry houses is well known; the weight, colours and L plan are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casa-losa-una-planta": {
+   "description": "The same house before its second storey: one storey, a flat slab with starter bars left for the next floor.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casa-residencial-teja": {
+   "description": "The suburban house of the better-off: two storeys, rendered in white, cream or terracotta, with low clay-tile roofs in a 'Mexican colonial' manner and a garage wing.",
+   "evidence": "Type is familiar from the suburbs of Guadalajara, Monterrey and Mexico City; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casa-rural-adobe": {
+   "description": "The older farmhouse of the highlands: adobe on a stone footing, a tile gable roof carried forward over a porch on posts, a kitchen wing at one end.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casa-rural-block": {
+   "description": "The farm or village house of today: one storey of concrete block, bare or painted, under a slab or sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-casco-hacienda": {
+   "description": "The main house and stores of an old estate: thick stone and rubble walls rendered and limewashed, one tall storey around a court, an arcade along the front.",
+   "evidence": "Haciendas are few but large and conspicuous in the countryside; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-colonia-block-aparente": {
+   "description": "The same house left in grey block and concrete, with bars standing from the roof for another storey.",
+   "evidence": "Share is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-colonia-popular-aplanado": {
+   "description": "A house filling its lot wall to wall in a self-built district: two or three storeys, a steel garage door at street level, a strongly coloured front, bare side walls.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-comercio-portal": {
+   "description": "A two-storey building on a town's main square or market street, with shops behind an arcade (portal) and tall balconied windows above.",
+   "evidence": "Arcaded squares are found in most old Mexican towns; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-duplex-interes-social": {
+   "description": "A pair of small two-storey houses, or one home above another with an outside stair, in state-financed estates.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-edificio-autoconstruido": {
+   "description": "A family house grown to three or four storeys of flats, with a shop or garage below and a painted front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-edificio-contemporaneo": {
+   "description": "A six- to eight-storey block of recent years in the central districts of the big cities: white, grey or charcoal render, floor-to-ceiling openings, deep balconies.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-edificio-departamentos": {
+   "description": "A four- to six-storey block on a city lot, concrete frame with rendered infill, wide steel or aluminium windows, some balconies, a garage entrance at street level.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-edificio-tabique-aparente": {
+   "description": "A block with red facing brick between exposed concrete floor bands, typical of the 1960s to 1980s estates and middle-class districts.",
+   "evidence": "Weight is judgement. The exposed concrete bands cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-fraccionamiento-teja": {
+   "description": "A middle-class row or semi-detached house in a gated estate: two storeys, cream or terracotta render, clay tiles on short slopes at the front over a slab.",
+   "evidence": "Weight is judgement. A tile skirt in front of a slab cannot be drawn; a low hip stands for it. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-interes-social-hilera": {
+   "description": "One house of a row in a large estate of state-financed housing: 4 to 6 m wide, one or two storeys, identical fronts painted in two or three estate colours, a car space in front.",
+   "evidence": "These estates ring every Mexican city; weight, width and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-local-con-vivienda": {
+   "description": "Two or three storeys on a commercial street: roller shutters below, the family's rooms above behind square windows and a small balcony.",
+   "evidence": "Weight is judgement. The format gives one window pattern for all floors, so the shop floor is drawn as the home's. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-local-cortina": {
+   "description": "The small shop or workshop of every street: a rendered box with one or two steel roller shutters, the wall painted with the trade's name or a brand's colours.",
+   "evidence": "Weight and colours are judgement. Painted signs cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-multifamiliar": {
+   "description": "A four- or five-storey walk-up block of a housing estate (unidad habitacional): rendered masonry, repeated square windows, painted in the estate's colours, water tanks on the roof.",
+   "evidence": "Type well known in Mexico City and other cities; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-nave-block-lamina": {
+   "description": "A warehouse or workshop (bodega, nave) with walls of concrete block, bare or painted, and a low steel roof of corrugated sheet, often arched.",
+   "evidence": "Weight is judgement. The arched sheet roof cannot be drawn; a low gable stands for it. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-oficinas-aplanado": {
+   "description": "A five- to eight-storey concrete-frame building of offices over shops, rendered and painted, with bands of steel-framed windows; the ordinary building of city-centre streets.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-plaza-comercial": {
+   "description": "A one- or two-storey row of glazed shop units with a covered walk in front, set back behind parking; built along main roads since the 1990s.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-tejaban": {
+   "description": "A shelter for animals, fodder or machinery: posts and a single slope of sheet or tile, open on one or more sides.",
+   "evidence": "Weight is judgement. Open sides cannot be drawn; boarded walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mex-torre-residencial": {
+   "description": "A 15- to 30-storey apartment tower of painted concrete with glazed balconies, as in Santa Fe, Polanco, Guadalajara's west and Monterrey's San Pedro.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

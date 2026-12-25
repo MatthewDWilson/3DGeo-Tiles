@@ -1,0 +1,68 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "creole-townhouse": {
+   "description": "One house of a row. The townhouses of the New Orleans French Quarter and its neighbours: two or three storeys at the street line in stuccoed or painted brick, tall shuttered French doors, a cast-iron balcony or a gallery over the pavement, a steep side-gabled or hipped slate roof, a carriage passage to a court.",
+   "evidence": "Type: the survey's text (literature). Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "dark-sided-modern": {
+   "description": "Recent houses in charcoal, navy or black board-and-batten or lap siding with black window frames and metal roofs (the 'modern farmhouse' in its dark form); rare.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, roof materials or colours. Dark houses are rare here; kept as the one low-weight dark look. Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "double-shotgun": {
+   "description": "Drawn as the pair. The New Orleans double: two shotgun houses under one hipped or gable-front roof with a shared middle wall, two doors and two shuttered windows on the front, raised on piers, with a porch or a deep bracketed overhang.",
+   "evidence": "Type: the survey's text (literature). Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "gable-timber-barn": {
+   "description": "Older gabled timber barns and cribs of east Texas, Arkansas, eastern Oklahoma and Louisiana, in weathered unpainted boards or barn red under metal roofs.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, roof materials or colours, wall colours. Type: the survey's text. Weight, colours and sizes: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "limestone-ranch": {
+   "description": "Houses of central Texas (Austin, San Antonio, the Hill Country) faced in cream or buff limestone, one or two storeys, under a low hip or gable roof, increasingly in standing-seam metal; an L or U plan with a deep porch.",
+   "evidence": "Type: the survey's text (stone veneer in central Texas). Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "main-street-brick-block": {
+   "description": "The one- and two-storey brick commercial block of the courthouse squares and main streets of Texas, Oklahoma, Arkansas and Louisiana: a glazed shopfront under a flat pavement canopy on posts or rods, upper windows, a corbelled cornice, a flat roof; limestone fronts in central Texas.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, porch, wall colours. Type: the survey's text. Weight: judgement, guided by the survey's wall shares for this class (published CBECS 2018 tables scaled by census division). Colours and sizes: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "shotgun-house": {
+   "description": "The shotgun house of New Orleans and the Gulf and river towns: one room wide and three or more deep, raised on brick piers, weatherboard walls in many colours, tall shuttered openings, a front porch or a deep bracketed overhang, a hipped or gable-front roof. Camelbacks have a second storey at the back.",
+   "evidence": "Type: the survey's text (literature). Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sided-ranch": {
+   "description": "The one-storey sided house on a slab or on piers: wood, hardboard, fibre-cement or vinyl lap siding, a low gable or hip roof in asphalt shingle (metal in the country), and a garage or carport wing.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, note, roof materials or colours, wall colours. Weight: judgement (the survey's RECS-based residential shares were not used). Colours and sizes: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sided-walk-up": {
+   "description": "Timber-framed three-storey apartment buildings since 1980: vinyl siding with some brick or stone at the base, open stair breezeways, stacked balconies, gable or hip shingle roofs.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, roof materials or colours. Weight: judgement (the survey's RECS-based residential shares were not used). Colours and sizes: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "white-farmhouse": {
+   "description": "The older farm and ranch house: a white timber house, one or two storeys, with a rear wing making a T or L, a full front porch or gallery and a metal roof.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, porch, roof materials or colours. Weight, colours and sizes: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

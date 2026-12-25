@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "afg-bazaar-shop-house": {
+   "description": "One building of a row on a city street: a concrete frame with brick infill, two or three shops with roller shutters below, rooms or stores above behind a strip of windows and a signboard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-bazaar-shop-row": {
+   "description": "A single-storey row of small shops, each a bay of brick or concrete closed by a roller shutter or folding metal doors, goods set out in front under an awning; the form of every town and roadside bazaar.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-brick-concrete-house": {
+   "description": "A city house of the planned districts of Kabul, Herat, Mazar-i-Sharif, Kandahar and Jalalabad: fired brick in a concrete frame, cement rendered, two storeys with a flat concrete roof used as a terrace, a glazed sun-room or balcony to the south, a walled yard with a metal gate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-brick-workshop": {
+   "description": "A workshop, store, mill or small factory of bare kiln brick with sheet-metal gates, inside a walled yard on the edge of a city.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-city-row-house": {
+   "description": "One house of a row in a densely built planned district: brick and concrete houses filling their plots from side wall to side wall, a metal gate and a small front yard to the street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-concrete-frame-tower": {
+   "description": "A new residential or mixed tower of ten to sixteen storeys in Kabul, and a few in Herat and Mazar-i-Sharif: a concrete frame with brick infill, painted render and tile, tinted glass, shops below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-container-shop": {
+   "description": "A shop, workshop or money-changer's stall made from one or two shipping containers set at the roadside with the doors or a cut-out side as the front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-domed-mud-house": {
+   "description": "The house of the timberless west and north (Herat, Farah, Badghis, Faryab, Jowzjan, Balkh): a row of square mud-brick rooms each roofed by its own mud dome, with few and small windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The domes cannot be drawn; the look stands in for the walls only.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-flats-over-market": {
+   "description": "A deep city block with two floors of shops round an inner hall and three or four floors of flats, offices or a guest house above, fronted in tile and tinted glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-hillside-mud-stone-house": {
+   "description": "A self-built house on the steep hillsides of Kabul and other cities: a base of rough stone cut from the slope, mud-brick walls above, a flat roof that is the terrace of the house behind; the houses step up the hill in tight tiers.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-market-building": {
+   "description": "A concrete-frame market of two to four storeys named a market, plaza or centre: shops on every floor round an inner hall or along galleries, a front of tile, composite panel and blue or green mirror glass covered in signboards.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-ministry-block": {
+   "description": "A ministry, university, hospital or bank block of the 1950s to 1980s: three to six storeys of rendered concrete and brick with long regular rows of windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-mirror-glass-business-centre": {
+   "description": "A concrete-frame office, shopping centre, bank or hotel of five to nine storeys built since 2002, fronted in blue or green mirror glass with bands of composite panel, shops on the lower floors.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-mud-animal-shelter": {
+   "description": "A low windowless mud shelter for cattle, sheep and goats with fodder and dung fuel stacked on its flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-mud-bazaar-shops": {
+   "description": "A row of small mud-brick shops and teahouses in a village or district bazaar, with timber double doors and a rough awning on poles.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-mud-brick-compound-house": {
+   "description": "The ordinary house of the villages and of the unplanned edges of the towns: one storey of sun-dried brick or rammed earth with a mud and straw plaster, a flat earth roof on poplar beams, rooms along one or two sides of a yard behind a high mud wall and a sheet-metal gate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-mud-store": {
+   "description": "A small thick-walled mud store for grain, straw and tools in a compound or at the field edge.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-mud-walled-store": {
+   "description": "A long mud-brick store, timber yard, fuel depot or vehicle shelter along the wall of a trading yard (sarai).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-new-concrete-frame-block": {
+   "description": "A block of five to eight storeys built since 2002 on a city plot: a concrete frame with brick infill, painted render or tile, bands of green or blue tinted glass, balconies with steel rails, shops on the ground floor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-old-city-courtyard-house": {
+   "description": "One house of a row in the old quarters of Kabul, Herat, Kandahar and the provincial towns: mud brick, in Kabul in a timber frame, built wall to wall along a narrow lane, nearly blank to the street with a low timber door, the rooms opening on an inner yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-ornate-new-villa": {
+   "description": "A large new house of three or four storeys in the wealthier districts of Kabul, Herat, Kandahar and Jalalabad: a concrete frame faced in coloured tile and marble, columns and curved balconies on every floor, mirror-tinted green or blue glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-prefabricated-panel-block": {
+   "description": "A four or five-storey walk-up block of large precast panels in the Soviet-built microdistricts (Makroyan) of Kabul, with balconies often glazed or walled in.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-raisin-drying-house": {
+   "description": "A tall, narrow mud building among the vineyards (kishmish khana) whose long walls are pierced by rows of slits so that air dries the grapes hung inside in shade; usual on the Shomali plain, round Kandahar and Herat.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The rows of ventilation slits are drawn as narrow windows.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-sheet-roofed-house": {
+   "description": "A brick, stone or mud house with a low pitched roof of corrugated sheet, added over the flat roof against rain and snow or built so from new; commoner in the wetter east and north-east.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-stone-mountain-byre": {
+   "description": "A low byre or summer-pasture shelter of dry or mud-laid stone with a flat earth roof, in the central highlands and the north-east.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-township-apartment-block": {
+   "description": "One of a group of identical four to six-storey blocks in a planned township on the edge of a city, set in rows with open ground between.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-township-row-house": {
+   "description": "One house of a row in a planned private township (shahrak) on the edge of Kabul, Herat, Mazar-i-Sharif or Kandahar.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-two-storey-mud-house": {
+   "description": "A larger village house of rammed earth: stores and animals below, the family's rooms and a guest room above with a timber-posted gallery on the yard side, a flat earth roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-village-lane-house": {
+   "description": "One house of a tight village cluster: single-storey mud houses and yard walls joined along a lane, with almost no openings but the gate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The earth roof is drawn with the nearest roof materials.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-walled-farm-compound": {
+   "description": "A farm family's compound (qala): rooms, stores and animal shelters built against the inside of a high mud wall round a yard, blank to the outside but for one gate; older and larger ones have corner towers.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The enclosing wall and corner towers cannot be drawn; the earth roof is drawn with the nearest roof materials.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "afg-wedding-hall": {
+   "description": "A wedding hall of the cities: a very large hall block of two or three tall storeys fronted in mirror glass and composite panel, with columns, a grand stair and lights over the whole front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Afghanistan, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  }
+ }
+}

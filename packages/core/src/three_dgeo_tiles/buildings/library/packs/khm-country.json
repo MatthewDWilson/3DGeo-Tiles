@@ -1,0 +1,3670 @@
+{
+ "format": 1,
+ "id": "khm-country",
+ "version": "0.1.0",
+ "region": "khm-country",
+ "name": "Cambodia",
+ "description": "All of Cambodia as one first draft: timber houses on stilts under steep tile or tin gables, plastered villas with coloured tiled hip roofs, the narrow row flat-house with a shop below, gated-estate link houses, Phnom Penh's condominium towers and the long white garment-factory sheds.",
+ "evidence": {
+  "survey": "none: the country is not in the building-style survey yet",
+  "confidence": "low",
+  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Cambodia, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. The roof-material split and the apartment and farm classes are the weakest."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.344,
+    "2": 0.504,
+    "3": 0.152
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.73,
+    "hip": 0.27
+   },
+   "pitch_deg": [
+    20.0,
+    35.0
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.184,
+    "2": 0.324,
+    "3": 0.332,
+    "4": 0.14,
+    "5": 0.02
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 0.5,
+    "gable": 0.36,
+    "shed": 0.14
+   },
+   "pitch_deg": [
+    10.0,
+    28.0
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.028,
+    "3": 0.104,
+    "4": 0.148,
+    "5": 0.2,
+    "6": 0.084,
+    "7": 0.096,
+    "8": 0.068,
+    "9": 0.072,
+    "10": 0.132,
+    "11": 0.024,
+    "12": 0.044
+   },
+   "storey_m": 3.1,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.336,
+    "2": 0.328,
+    "3": 0.268,
+    "4": 0.068
+   },
+   "storey_m": 3.6,
+   "roof_forms": {
+    "flat": 0.66,
+    "gable": 0.24,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    15.0,
+    28.0
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.02,
+    "4": 0.06,
+    "5": 0.108,
+    "6": 0.328,
+    "7": 0.308,
+    "8": 0.064,
+    "9": 0.084,
+    "11": 0.028
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "tower": {
+   "storeys": {
+    "18": 0.03,
+    "22": 0.09,
+    "24": 0.12,
+    "26": 0.03,
+    "28": 0.05,
+    "30": 0.36,
+    "35": 0.15,
+    "36": 0.12,
+    "42": 0.05
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.92,
+    "2": 0.06,
+    "3": 0.02
+   },
+   "storey_m": 5.8,
+   "roof_forms": {
+    "gable": 0.94,
+    "flat": 0.06
+   },
+   "pitch_deg": [
+    8.0,
+    18.0
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.56,
+    "2": 0.36,
+    "3": 0.08
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 1
+   },
+   "pitch_deg": [
+    15.0,
+    35.0
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "khm-timber-stilt-house",
+    "label": "Khmer timber house on stilts",
+    "weight": 0.24,
+    "eras": "to now",
+    "note": "The lower storey stands for the open space under the house, which the format cannot show; the unpainted brown timber is the pack's dark variant.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.308
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.231
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.154
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.154
+      },
+      {
+       "colour": "#3f7a8a",
+       "weight": 0.077
+      },
+      {
+       "colour": "#4f7a55",
+       "weight": 0.076
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.5,
+     "width": 0.35,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "clay_pantile": 0.3,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0
+    }
+   },
+   {
+    "id": "khm-stilt-house-walled-ground",
+    "label": "Stilt house with the ground floor walled in",
+    "weight": 0.16,
+    "eras": "1990-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.05
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "clay_pantile": 0.3,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 32.0
+    }
+   },
+   {
+    "id": "khm-rendered-villa",
+    "label": "Two-storey rendered villa with a tiled hip roof",
+    "weight": 0.18,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.05
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.2,
+     "width": 0.48,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c2552e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balustraded balcony"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.5,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 12.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "khm-single-storey-brick-house",
+    "label": "Single-storey plastered brick house, sheet roof",
+    "weight": 0.16,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.05
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.2,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 20.0
+    }
+   },
+   {
+    "id": "khm-l-plan-villa",
+    "label": "Villa with a projecting wing, L plan",
+    "weight": 0.09,
+    "eras": "2005-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.05
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.2,
+     "width": 0.48,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c2552e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "balustraded balcony"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.5,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
+     ]
+    }
+   },
+   {
+    "id": "khm-stilt-house-rear-wing",
+    "label": "Timber stilt house with a kitchen wing, L plan",
+    "weight": 0.09,
+    "eras": "to now",
+    "note": "The lower storey stands for the open space under the house.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.308
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.231
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.154
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.154
+      },
+      {
+       "colour": "#3f7a8a",
+       "weight": 0.077
+      },
+      {
+       "colour": "#4f7a55",
+       "weight": 0.076
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.5,
+     "width": 0.35,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "clay_pantile": 0.3,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0,
+     "plan": "L",
+     "wing_m": [
+      4.0,
+      4.0
+     ]
+    }
+   },
+   {
+    "id": "khm-palm-thatch-house",
+    "label": "Small house of palm leaf or sheet on low stilts",
+    "weight": 0.08,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a40",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.6,
+     "storey_m": 2.3,
+     "width": 0.28,
+     "height": 0.35,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "thatch": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "khm-flat-house",
+    "label": "Row flat-house (pteah lveng)",
+    "weight": 0.4,
+    "eras": "1980-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.05
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.4,
+     "width": 0.6,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.4,
+     "height_m": 2.9
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.4,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "balcony with grille"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 4.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "khm-borey-link-house",
+    "label": "Gated-estate link house with a tiled roof",
+    "weight": 0.26,
+    "eras": "2003-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.417
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.167
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.166
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.2,
+     "storey_m": 3.3,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c2552e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "balustraded balcony"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 4.2,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 28.0
+    }
+   },
+   {
+    "id": "khm-worker-rental-rooms",
+    "label": "Row of rental rooms",
+    "weight": 0.14,
+    "eras": "1998-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5b0a4",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.8,
+     "width": 0.22,
+     "height": 0.3,
+     "sill_m": 1.1,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 3.5,
+     "depth_m": 6.0,
+     "roof_form": "shed",
+     "pitch_deg": 10.0
+    }
+   },
+   {
+    "id": "khm-old-shophouse",
+    "label": "Older two-storey shophouse with a tiled roof",
+    "weight": 0.1,
+    "eras": "1900-1960",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#efe6cf",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.2,
+     "storey_m": 3.4,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 2.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 4.5,
+     "depth_m": 16.0,
+     "roof_form": "gable",
+     "pitch_deg": 28.0
+    }
+   },
+   {
+    "id": "khm-modern-townhouse",
+    "label": "Tall modern townhouse",
+    "weight": 0.1,
+    "eras": "2012-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.5,
+     "storey_m": 3.3,
+     "width": 0.65,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "glass-railed balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 4.5,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "khm-flats-over-shops",
+    "label": "Block of flats over shops",
+    "weight": 0.3,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.05
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.3,
+     "width": 0.55,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.4,
+     "height_m": 2.9
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "balcony with grille"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 24.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "khm-midrise-condominium",
+    "label": "Mid-rise condominium",
+    "weight": 0.22,
+    "eras": "2010-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "glass-railed balcony"
+    },
+    "typical": {
+     "storeys": 10,
+     "width_m": 26.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "khm-rental-room-block",
+    "label": "Walk-up block of rental rooms",
+    "weight": 0.14,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5b0a4",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.9,
+     "width": 0.3,
+     "height": 0.38,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 1.0,
+     "kind": "access gallery"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 30.0,
+     "depth_m": 8.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "khm-serviced-apartment",
+    "label": "Narrow serviced-apartment building",
+    "weight": 0.12,
+    "eras": "2008-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "railed balcony"
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 12.0,
+     "depth_m": 22.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "khm-1960s-municipal-flats",
+    "label": "1960s modernist walk-up flats",
+    "weight": 0.1,
+    "eras": "1958-1972",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8e2d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b5b0a4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.5,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "access gallery"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 40.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-glazed-apartment-block",
+    "weight": 0.12,
+    "typical": {
+     "storeys": 9
+    }
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "khm-shophouse-shop",
+    "label": "Flat-house with a shop on the ground floor",
+    "weight": 0.34,
+    "eras": "1980-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.05
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.4,
+     "width": 0.6,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.4,
+     "height_m": 2.9
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 4.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "khm-roadside-timber-shop",
+    "label": "Roadside shop or eating house",
+    "weight": 0.14,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8f7658",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a5a40",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f7a8a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.9,
+      "thatch": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "id": "khm-panel-front-shop",
+    "label": "Bank, mart or phone shop with a panel front",
+    "weight": 0.14,
+    "eras": "2005-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#c4c7c7",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a23a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.85,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.5,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "khm-market-hall",
+    "label": "Covered market",
+    "weight": 0.1,
+    "eras": "1960-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 5.0,
+     "storey_m": 4.5,
+     "width": 0.8,
+     "height": 0.2,
+     "sill_m": 3.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 3.5
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 30.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   },
+   {
+    "id": "khm-colonial-arcaded-shop",
+    "label": "French-period arcaded commercial building",
+    "weight": 0.1,
+    "eras": "1900-1950",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9b88a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.8,
+     "width": 0.4,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 2.8,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 18.0,
+     "depth_m": 14.0,
+     "roof_form": "hip",
+     "pitch_deg": 28.0
+    }
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.08,
+    "note": "Car and motorbike showrooms on the main roads."
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "khm-rendered-commercial-midrise",
+    "label": "Rendered concrete commercial building",
+    "weight": 0.3,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.4,
+     "width": 0.62,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.4,
+     "height_m": 2.9
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 16.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "khm-panel-glass-office",
+    "label": "Office in composite panel and tinted glass",
+    "weight": 0.2,
+    "eras": "2005-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#c4c7c7",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a23a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.6,
+     "storey_m": 3.5,
+     "width": 0.9,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.5,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 22.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "khm-guesthouse-hotel",
+    "label": "Narrow hotel or guesthouse",
+    "weight": 0.12,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.05
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.1,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "concrete_tile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c2552e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "balustraded balcony"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 12.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.14,
+    "typical": {
+     "storeys": 9
+    }
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.1,
+    "note": "Ministries and older offices."
+   }
+  ],
+  "tower": [
+   {
+    "id": "khm-condominium-tower",
+    "label": "Painted concrete condominium tower",
+    "weight": 0.35,
+    "eras": "2012-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "glass-railed balcony"
+    },
+    "typical": {
+     "storeys": 30,
+     "width_m": 30.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.25
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.25,
+    "typical": {
+     "storeys": 30
+    }
+   },
+   {
+    "id": "khm-panel-glass-tower",
+    "label": "Office and hotel tower in panel and glass",
+    "weight": 0.15,
+    "eras": "2008-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#c4c7c7",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9a23a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6a9a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.6,
+     "storey_m": 3.5,
+     "width": 0.9,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.5,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 22,
+     "width_m": 32.0,
+     "depth_m": 26.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "industrial_shed": [
+   {
+    "id": "khm-garment-factory",
+    "label": "Garment or footwear factory",
+    "weight": 0.28,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.8,
+     "height": 0.25,
+     "sill_m": 1.5,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 60.0,
+     "depth_m": 100.0,
+     "roof_form": "gable",
+     "pitch_deg": 10.0
+    }
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.26
+   },
+   {
+    "id": "khm-block-shed-sheet-roof",
+    "label": "Brick-walled warehouse or workshop, sheet roof",
+    "weight": 0.18,
+    "eras": "1980-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.4,
+     "height": 0.15,
+     "sill_m": 3.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 30.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.12
+   },
+   {
+    "id": "khm-rice-mill",
+    "label": "Rice mill",
+    "weight": 0.1,
+    "eras": "1990-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d9d6",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 4.5,
+     "width": 0.3,
+     "height": 0.15,
+     "sill_m": 3.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 20.0,
+     "depth_m": 36.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.06,
+    "typical": {
+     "width_m": 100.0,
+     "depth_m": 60.0
+    }
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "khm-farm-stilt-house",
+    "label": "Farmer's timber house on stilts",
+    "weight": 0.4,
+    "eras": "to now",
+    "note": "The lower storey stands for the open space under the house.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.308
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.231
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.154
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.154
+      },
+      {
+       "colour": "#3f7a8a",
+       "weight": 0.077
+      },
+      {
+       "colour": "#4f7a55",
+       "weight": 0.076
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.5,
+     "width": 0.35,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "clay_pantile": 0.3,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0
+    }
+   },
+   {
+    "id": "khm-farm-brick-house",
+    "label": "Farmer's brick house at ground level",
+    "weight": 0.18,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.05
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "concrete_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 20.0
+    }
+   },
+   {
+    "id": "khm-cattle-shelter",
+    "label": "Open cattle shelter",
+    "weight": 0.12,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8f7658",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7a5a40",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a8660",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "thatch": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 4.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    }
+   },
+   {
+    "id": "khm-palm-thatch-farm-hut",
+    "label": "Thatched field hut or poor farmhouse",
+    "weight": 0.1,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a40",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.6,
+     "storey_m": 2.3,
+     "width": 0.25,
+     "height": 0.32,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "thatch": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 4.5,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 32.0
+    }
+   },
+   {
+    "id": "khm-rice-store-shed",
+    "label": "Rice store and tool shed",
+    "weight": 0.1,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 4.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    }
+   },
+   {
+    "id": "khm-pig-poultry-shed",
+    "label": "Long pig or poultry shed",
+    "weight": 0.1,
+    "eras": "2000-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#a8a59c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f8a7d",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 4.0,
+     "storey_m": 2.6,
+     "width": 0.9,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.2,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   }
+  ]
+ }
+}

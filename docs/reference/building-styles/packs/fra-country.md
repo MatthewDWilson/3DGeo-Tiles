@@ -1,0 +1,11 @@
+# fra-country (France): first draft, writer's general knowledge, no sources, not from the survey
+- Looks: 49 (30 own `fra-`, 19 shared `intl-`). Check: OK.
+- Houses: rendered pavillon under tile .31, white render under slate .17, southern L-plan villa under barrel tile .16, L-plan estate house .13, stone village house .10, millstone house .07, recent flat-roofed house .06 (carries the dark share; dark houses are rare).
+- Attached: rendered town house, northern brick row, estate row, stone street house, southern town house, white town house under slate. Apartments: Haussmann stone, old rendered, grands-ensembles slab (shared), balcony residence, recent residence, brick HBM, rainscreen (shared).
+- Non-residential is mostly shared; own: three shop houses, a stone commercial building, a brick saw-tooth works, four farm looks (stone farmhouse, stone barn, mas, brick courtyard farm) and a timber-clad cattle shed.
+- Most characteristic: the cream rendered pavillon with shutters, and the north/west/south split of the roof (pantile, slate, barrel tile).
+- Regions needing their own pack: Île-de-France, the north (brick), Brittany and the west (slate, granite), the Mediterranean south, the south-west, Alsace and Lorraine (half-timber, sandstone), the Alps and Jura (chalets), the Massif Central (stone slab, lava stone), the overseas departments.
+- Left out for doubt or room: half-timbered houses (Alsace, Normandy), chalets, Basque houses, the detached northern brick house, Bordeaux single-storey stone rows.
+- Least sure of: every weight; the share of slate against tile; how many apartment dwellings are slabs against residences; the farm mix.
+- Materials missing: zinc sheet roofing (used `standing_seam`), millstone (used `stone_rubble`), tuffeau and brick-and-stone striped fronts.
+- Not expressible: brick bands on stone, shutter colour, dormers in mansards, the set-back attic floor, attached garages, tiled eaves courses (génoise).

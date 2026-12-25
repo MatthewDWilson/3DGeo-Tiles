@@ -1,0 +1,122 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "citrus-packing-house": {
+   "description": "The citrus and vegetable packing house beside a railway or highway: a long, wide, low shed in corrugated metal (timber boards on the oldest), loading doors and a dock along one side, roof vents, and a low gable roof.",
+   "evidence": "Type: judgement (the compiler's knowledge; the survey names metal farm sheds only). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "cracker-farmhouse": {
+   "description": "The old Florida timber house: one storey of unpainted or white-painted boards raised on brick or limestone piers, a steep metal roof that runs out over a deep porch on the front or all round, tall shuttered windows and a central hall for the breeze.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-beach-hotel-block": {
+   "description": "The slab hotel of the Florida coasts and the Orlando resort strips: six to twelve storeys of painted concrete and stucco in white, sand or coral, every room with a balcony or a sliding door facing the water, a porte-cochere at the entrance and a flat roof.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-block-duplex": {
+   "description": "A plain painted concrete-block duplex: one storey on a slab, two doors on the long side, jalousie or awning windows, a very low gable or hip roof or a flat roof with white gravel.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-block-flex-warehouse": {
+   "description": "The Florida small-business warehouse: a long one-storey concrete-block building, stuccoed or painted white, beige or grey, cut into bays that each have a roller door and a glazed office door, under a flat or low-slope roof; whole estates of them stand near airports and highways.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-block-ranch": {
+   "description": "The post-war Florida house: a long low concrete-block box on a slab, painted white or a pastel with the block joints showing or thinly stuccoed, awning or jalousie windows, a very low hip or gable roof in shingle (white gravel or flat tile on some), and a carport or garage at one end.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-block-walkway-apartments": {
+   "description": "The motel-like apartment building of post-war Florida: two storeys of painted concrete block, every flat opening onto an outside walkway with a steel or block-screen railing and open stairs at the ends, a flat or very low roof with a wide overhang.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-concrete-condo-midrise": {
+   "description": "The four- to eight-storey condominium slab of the coasts and the retirement districts: a concrete frame with block infill, stuccoed and painted white, cream or pastel, continuous balconies along the water side and open access galleries along the other, a flat roof.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-concrete-condo-tower": {
+   "description": "The tower that lines the Florida coasts from Miami Beach to Naples, Clearwater and Daytona: fifteen to forty storeys of painted concrete in white or cream, wrapped in continuous balconies with glass or aluminium rails so that the slab edges read as white bands, on a parking podium.",
+   "evidence": "Type: the survey's region row (concrete apartment towers on the coasts). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-deco-walk-up": {
+   "description": "The two- and three-storey apartment and hotel buildings of Miami Beach and the older parts of Miami, St. Petersburg and Hollywood: a symmetrical stucco box in white with pastel bands, a flat roof behind a stepped parapet, corner windows, thin concrete sunshades ('eyebrows') over the windows and a small front terrace.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-horse-barn": {
+   "description": "Central Florida's horse and cattle country: a long centre-aisle stable or barn in painted concrete block, built to stand hurricanes, with stall windows or shutters along the sides, wide end doors and a low gable roof in metal.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-mediterranean-house": {
+   "description": "South Florida's Mediterranean look, from the Spanish-revival houses of the 1920s (Coral Gables, Palm Beach, St. Petersburg) to today's gated tracts: stucco in warm white, cream, ochre or terracotta pink, barrel or S-tile roofs on low hips, arched entries and a front wing.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-stucco-hip-house": {
+   "description": "The Florida tract house since the 1980s: one storey of concrete block on a slab, stuccoed and painted cream, beige or a pale pastel, a low hip roof in shingle or flat concrete tile, a recessed entry, and a two-car garage wing facing the street; a screened pool enclosure often stands behind.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-stucco-main-street-block": {
+   "description": "The older Florida downtown and beach-town shopping street: one- and two-storey stucco buildings at the pavement line, Mediterranean-revival or Art Deco, in white and pastels, with shopfronts under awnings or an arcade, a few windows above and a flat roof behind a parapet.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-stucco-townhouse": {
+   "description": "One house of a row. Block-and-stucco townhouses in groups of four to eight: two storeys in beige, cream or pastel, a hip or gable roof in shingle or tile running over the whole group, a one-car garage or parking court in front and a screened patio behind.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-stucco-two-storey": {
+   "description": "The two-storey house of the newer Florida subdivisions: concrete block below and timber frame above, all stuccoed in beige, cream or grey, a hip roof in shingle or concrete tile, and a garage wing in front.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-tile-roof-shop": {
+   "description": "The free-standing building on a Florida commercial road: a bank branch, pharmacy, restaurant or medical office in beige or cream stucco under a hipped roof of concrete tile, barrel tile or standing-seam metal, with a drive-through or entry canopy.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-urban-townhouse": {
+   "description": "One house of a row. Recent infill townhouses in Miami, Fort Lauderdale, Tampa and Orlando: three storeys of white or grey stucco with dark window frames, a garage at street level, a flat roof with a terrace and glass or cable-railed balconies.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "fl-villa-duplex": {
+   "description": "The 'villa' of Florida's retirement communities: two (or four) one-storey block-and-stucco homes under one low hip roof, each with a garage or carport, a small entry and a screened lanai at the back.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "irl-apartment-brick": {
+   "description": "The four- to six-storey brick-faced apartment block built in Dublin and the other cities from the 1990s on, with bolt-on steel or glass balconies.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-apartment-render": {
+   "description": "The three- or four-storey rendered block of suburban and small-town schemes, with a tiled roof and small balconies.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-brick-front-detached": {
+   "description": "The estate detached house of Dublin and the commuter towns, with a red or buff brick front. The rendered sides cannot be stated.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-brick-office": {
+   "description": "The brick-clad office of the 1980s and 1990s in Dublin and the regional cities, with bands of tinted windows.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-brick-shop": {
+   "description": "A shopfront under a red-brick front, in the cities and larger towns.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-bungalow-render": {
+   "description": "The one-off rural bungalow of the 1970s to 1990s: a long rendered block house, plastered and painted white or cream, a concrete-tile roof, often one room projecting at the front.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The L stands for the common front projection; sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-corporation-flats": {
+   "description": "The four-storey brick flat block of Dublin Corporation and its like: long ranges with rendered bands and deck access at the back.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Mostly Dublin; the national weight is judgement. Deck access cannot be stated.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-council-terrace-dash": {
+   "description": "One house of a row: the local-authority terrace of the mid century, grey dashed or painted, in every town.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-dormer-bungalow": {
+   "description": "The dormer bungalow: one floor with rooms in a steeper roof. The dormers and roof lights cannot be stated.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-farm-cottage": {
+   "description": "The single-storey, one-room-deep cottage of the old farm: whitewashed rubble walls, small windows, slate, sheeting or (now rarely) thatch.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Thatch share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-farmhouse-rendered": {
+   "description": "The three-bay two-storey farmhouse, one room deep, lime-rendered rubble stone, a slate roof with chimneys on the gables.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-georgian-townhouse": {
+   "description": "One house of a row: the tall brick terraced house of Georgian Dublin and Limerick, four floors over a basement, a fanlight door, the roof hidden behind a parapet.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The parapet and basement area cannot be stated.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-hay-barn": {
+   "description": "The steel hay barn with a curved corrugated roof, red oxide or galvanised, often with a lean-to; open-sided or part sheeted.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The curved roof and open sides cannot be stated; drawn as a low gable.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-main-street-shop": {
+   "description": "The shop or pub of the Irish main street: a painted timber shopfront with a name board under two floors of plain painted render.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-modern-l-plan": {
+   "description": "The recent architect-designed or builder's house: narrow gabled ranges at right angles, smooth white render, dark grey frames, a dark slate roof with clipped eaves; a few are dark grey or dark-clad.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Dark houses are rare in Ireland; this look carries the dark share (0.15 of its palette).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-pebbledash-house": {
+   "description": "The grey dry-dashed or pebbledashed house of the mid century, unpainted.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-redbrick-terrace": {
+   "description": "One house of a row: the Victorian and Edwardian red-brick terrace of Dublin, Cork, Limerick and the larger towns, sash windows, a slate roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-semi-d-brick-front": {
+   "description": "The semi-detached pair with a brick front, at least on the ground floor: the Dublin region and newer estates. Drawn as the pair, all brick.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Brick below and render above cannot be stated.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-semi-d-render": {
+   "description": "The semi-detached pair of suburban estates everywhere, drawn as the pair: rendered or dashed walls, a hipped or gabled concrete-tile roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The commonest house of Irish towns by the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-slatted-shed": {
+   "description": "The slatted cattle house: bare or plastered concrete-block walls to head height, sheeting above, a low-pitched sheeted roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Sheeting above the block wall cannot be stated.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-stone-outbuilding": {
+   "description": "The low rubble-stone byre, stable or barn of the old farmyard, bare or whitewashed, under slate or rusted sheeting.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-town-terrace-painted": {
+   "description": "One house of a row: the plain two-storey rendered house of the main streets of country towns and villages, painted in many colours.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The colour mix is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "irl-two-storey-render": {
+   "description": "The plain two-storey rendered detached house of estates and country roads, three bays wide with the door in the middle.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  }
+ }
+}

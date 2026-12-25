@@ -1,0 +1,62 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "casa-de-colono": {
+   "description": "Small two-pitch house of a smallholder or farm worker: whitewashed, a door and two windows, clay tiles, often in a row of identical houses (colonia) on the old coffee estates. In this region: a front veranda (alpendre) across most of the front, clay tile only, and whitewash with some colour.",
+   "evidence": "Changed copy of the bra-southeast look of the same id. Changed here: a front veranda (alpendre) across most of the front, clay tile only, and whitewash with some colour. Evidence: the survey's farm row (clay tile 0.88; judgement). Evidence of the original: Judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-de-taipa": {
+   "description": "Small house of earth on a pole frame (taipa de mao), walls left bare, a clay-tile two-pitch roof, a board door and a board shutter. Now rare.",
+   "evidence": "One photograph (bra-40); earth walls housed 0.6% of Brazilians in 2022 (statistics, bra-5). The survey's 0.10 adobe share of farm buildings is judgement; 0.08 is used. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-fachada-azulejo": {
+   "description": "Small-town house of the sertao whose parapet front is covered in ceramic floor or wall tiles, plain or patterned, where earlier fronts were painted with moulded relief.",
+   "evidence": "Literature (bra-25, read only in part) for Uaua, Curaca and Monte Santo in Bahia; the weight and colours are judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-platibanda-colorida": {
+   "description": "Single-storey house whose street front rises into a parapet (platibanda), painted yellow, blue, green or pink with white trim; behind it a two-pitch clay-tile roof with the ridge along the street.",
+   "evidence": "The form and the strong colours are in the survey text (judgement, with bra-25 for the parapet fronts of Bahia). The stronger hexes added to the survey's colour column, the weight and the roof split are the writer's judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-porta-e-janela": {
+   "description": "One house of a row: a narrow single-storey house flush with the street, one door and one or two windows, a painted parapet front, a clay-tile roof with the ridge along the street. The row house of interior towns and old suburbs.",
+   "evidence": "The type is in the survey text (bra-22 for the Sao Luis names; interior rows are judgement). Weight, colours and sizes: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-terrea-telha": {
+   "description": "The ordinary formal and programme house: one storey of rendered hollow clay block on a narrow, deep lot, two-pitch clay-tile roof over a slab, a small covered entry, steel or aluminium sliding windows behind grilles. In this region: the Northeast's wall colours; clay tile only, with no concrete tile.",
+   "evidence": "Changed copy of the bra-southeast look of the same id. Changed here: the Northeast's wall colours; clay tile only, with no concrete tile. Evidence: clay tile 0.70 of house roofs (survey judgement on PNAD's tile class). Evidence of the original: Wall: statistics (PNAD 2025, rendered masonry 0.94 of Southeast dwellings). Roof: clay tile at about 35% slope is the programme-house specification (literature, bra-10, bra-24); the 0.45 clay share and the barrel/pantile split are judgement. Wall colours from the survey's colour column, which is itself judgement from photographs. Windows, door, porch, eaves: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "sobrado-azulejado": {
+   "description": "The same town house with its street front faced in patterned glazed tiles (azulejos), blue and white, green or yellow; the mark of Sao Luis.",
+   "evidence": "Literature (bra-22; the survey's tile_hung 0.05 stands for this and is judgement). Colours are the writer's knowledge. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "sobrado-colonial": {
+   "description": "One house of a row in the old centres (Sao Luis, Olinda, Salvador, Recife): two or three tall storeys flush with the street, thick earth or stone walls rendered and limewashed, upright shuttered openings with coloured joinery, a barrel-tile roof with the ridge along the street.",
+   "evidence": "Literature (bra-22, bra-23) and one photograph (bra-39). Weight and colours: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "sobrado-colonial-comercial": {
+   "description": "Old-centre town house of two or three storeys with shops behind a row of tall arched doors at street level and shuttered windows above.",
+   "evidence": "Survey text (bra-22: shops occupy the ground floors of colonial townhouses). Weight, sizes and colours: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  }
+ }
+}

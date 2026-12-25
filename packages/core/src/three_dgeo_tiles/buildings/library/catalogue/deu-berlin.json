@@ -1,0 +1,56 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "berlin-block-edge-office": {
+   "description": "The office and commercial building of the rebuilt centre since 1991: a block-edge building to the traditional 22 m eaves line with a regular grid of upright windows in sandstone, limestone or render.",
+   "evidence": "Share and all values: judgement (the writer's knowledge of the city's building rules); the survey gives national figures only (stone 0.06, render 0.61). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "berlin-geschaeftshaus": {
+   "description": "A commercial building (Geschäftshaus) of 1890 to 1918 in the old centre: tall stone or stuccoed piers with large windows between them over five high storeys, a steep slated or metal roof.",
+   "evidence": "Share and all values: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "berlin-mietskaserne": {
+   "description": "The Berlin tenement (Mietskaserne) built under the 1858 rules and the 1862 plan: five high storeys, a stuccoed street front divided by cornices, a carriage passage, side wings and rear buildings round a sequence of courtyards.",
+   "evidence": "Form: literature (deu-29); five storeys is the survey compiler's knowledge. Share: judgement within the survey row (render 0.72, flat-reading roofs 0.55); no Berlin statistics. Colours: the survey row's colours. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "berlin-settlers-house": {
+   "description": "The small house of the settlers' estates at the city's edge (1920s to 1950s): one storey and a steep converted gable roof, rough render, a long garden.",
+   "evidence": "Type: the survey (deu-36) and its Berlin section. Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "berlin-stripped-tenement": {
+   "description": "A Berlin tenement whose stucco was knocked off in the 20th century (Entstuckung): the same high storeys and upright windows in a flat grey or beige rough-rendered front.",
+   "evidence": "The survey row's note names 'stuccoed or stripped render fronts'. Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "berlin-twenties-estate-block": {
+   "description": "A long three- or four-storey block of the modernist estates (Siemensstadt, Weiße Stadt, Carl Legien, Britz): smooth white or coloured render, horizontal windows, loggias, a flat roof.",
+   "evidence": "Named in the survey's Berlin section (inter-war estates). Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "berlin-twenties-estate-row": {
+   "description": "One house of a row in the estates of the 1920s (Hufeisensiedlung, Onkel Toms Hütte, Falkenberg, Siemensstadt's edge): narrow two-storey houses in white, ox-blood red, yellow and blue render with flat or low roofs and brightly painted doors.",
+   "evidence": "Type and coloured render: the survey row's note (rows in the 1920s estates, some with flat roofs and coloured render) and its colours (#a86a4f, #b8c7d6). Share: judgement, within the row's flat-roof share (0.28). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "berlin-villa": {
+   "description": "A villa or country house of the western and south-western suburbs (Grunewald, Lichterfelde, Zehlendorf, Frohnau) and of Potsdam's edge: two high storeys of render on a raised basement, a projecting wing, a tiled hip roof.",
+   "evidence": "Type: named in the survey's Berlin section. Share and all values: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  }
+ }
+}

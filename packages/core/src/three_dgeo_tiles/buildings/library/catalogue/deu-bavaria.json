@@ -1,0 +1,134 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bavaria-boarded-row-house": {
+   "description": "One house of a row: a recent row house clad in vertical boards, greyed larch or dark-stained.",
+   "evidence": "Share: the survey row's timber boarding share (0.04, judgement). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "bavaria-hip-roof-putz-office": {
+   "description": "A rendered office, bank or administration building with punched upright windows and a tiled hip roof: the usual office building of Bavarian towns outside the big centres.",
+   "evidence": "Share: judgement, from the national finding that 55% of service buildings have pitched roofs (deu-8). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "bavaria-pitched-roof-apartment-house": {
+   "description": "A three-storey apartment house of the towns and villages of the south: white render, long balconies with boarded balustrades, a gable roof with wide eaves that keeps the building in the local form.",
+   "evidence": "Share: judgement. Eaves: within the survey row's 0.3-0.8 m. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "bavaria-putz-double-house": {
+   "description": "A semi-detached pair (Doppelhaus) in white or pale render under one gable roof with a moderate pitch and generous eaves.",
+   "evidence": "Share: judgement; nationally semi-detached houses are as common as row houses (deu-6). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "bavaria-recent-hip-roof-house": {
+   "description": "A two-storey house of the estates built since 2000: white render, a shallow hip roof in anthracite or brown tiles, dark frames, a wing or garage block making an L.",
+   "evidence": "Share: the survey row's hip share (0.08, judgement). Rest: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "bavaria-rendered-sawtooth-works": {
+   "description": "An older factory hall with rendered walls and tall steel-framed windows under a north-light roof (Augsburg's textile works, Nuremberg's engineering works, breweries); the rendered counterpart of the brick works hall further north.",
+   "evidence": "Share: judgement; the survey's sawtooth share is 0.04 of industrial roofs. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "bavaria-twenties-putz-estate": {
+   "description": "A housing-association block of the 1920s and 1930s in Munich, Nuremberg and Augsburg: yellow or ochre rough render, small-paned windows, a hipped tiled roof, wings round a planted court.",
+   "evidence": "Share and all values: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "bavarian-boarded-barn": {
+   "description": "A barn or the barn end of a farm in sun-darkened vertical boarding over a masonry byre, under a shallow wide-eaved roof.",
+   "evidence": "Share: the survey row's timber boarding share (0.25, judgement). Colours: the survey's #3b2e25 and #6b4a3a. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "bavarian-gasthof": {
+   "description": "The village or small-town inn (Gasthof) and its kin, the old brewery tap and the post hotel: a broad two- or three-storey rendered building with shuttered windows under a large half-hipped or gable roof.",
+   "evidence": "Share: judgement; nationally hotels and restaurants are the third-largest group of non-residential buildings (270,000, three quarters built before 1979, deu-9). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "franconian-fachwerk-farmhouse": {
+   "description": "A half-timbered house of the Franconian villages: a red or brown frame with white infill over a sandstone ground floor, steep plain-tiled roof.",
+   "evidence": "Share: the survey row's half-timber share (0.07, judgement). Frame colour: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "franconian-old-town-row-house": {
+   "description": "One house of a row: a town or village-core house of Franconia, rendered or half-timbered over a sandstone ground floor, under a very steep red plain-tiled roof.",
+   "evidence": "Form and materials: literature (deu-13). Share: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "franconian-steep-roof-farmyard": {
+   "description": "A Franconian yard: a rendered house with sandstone base and surrounds and a barn at a right angle, both under very steep red plain-tiled roofs with almost no overhang.",
+   "evidence": "Form and materials: literature (deu-13). Share: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "franconian-steep-roof-house": {
+   "description": "The house of Franconia: rendered masonry in warm pale colours on a sandstone base, upright windows with stone surrounds, and a steep gable roof of 45 degrees or more in natural red plain tiles with almost no overhang.",
+   "evidence": "Roof, tile and overhang: literature (deu-13). Share: judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "inn-salzach-town-house": {
+   "description": "One house of a row: a town house of the Inn and Salzach towns (Wasserburg, Burghausen, Passau, Landshut), deep and narrow, with a flat pastel front rising above a hidden shallow roof and an arcade at street level.",
+   "evidence": "Share and all values: judgement; the survey does not name the type. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "jurahaus": {
+   "description": "The house of the Altmühl Jura: thick limestone walls under pale lime render, few small windows, and a roof of about 28 degrees in thin limestone slabs with almost no overhang.",
+   "evidence": "Form, pitch and roof: literature (deu-34). Share: judgement, above the survey's stone-slab roof share (0.01) so that the type appears at all. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "nuremberg-sandstone-block": {
+   "description": "A tenement of 1870 to 1918 in Nuremberg, Fürth and other Franconian towns, faced in red or yellow sandstone with a steep tiled roof.",
+   "evidence": "Named in the survey row's note; share: the row's stone share (0.03, judgement), rounded. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "rhine-ruhr-discounter-market": {
+   "description": "The single-storey discount supermarket built since the 1990s: a long hall under a low tiled gable roof with a deep canopy at the entrance. Rendered white in the south.",
+   "evidence": "Changed copy of the look of the same id in deu-rhine-ruhr (changed here: weight, wall.material, wall.palette, note); the look itself is judgement there. Weight here: judgement; no source. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "upper-bavarian-boarded-house": {
+   "description": "A house of the Alpine foothills with a white rendered ground floor and an upper floor and gable in weathered dark brown boarding, under the same shallow wide-eaved roof; also the recent timber house.",
+   "evidence": "Share: the survey row's timber boarding share (0.07, judgement). Colours: the survey's dark timber colour (#3b2e25) and judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "upper-bavarian-single-roof-farm": {
+   "description": "The farm of the Alpine foreland: dwelling, byre and barn in one long building under a shallow roof with eaves over a metre wide; the dwelling end is white render with timber balconies and green shutters.",
+   "evidence": "Form: the survey (Bavarian guidance and pitch gradient, deu-14, deu-18; reference photographs deu-43, deu-44 not inspected). Share: the survey row's render share (0.45) split by judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "upper-bavarian-wide-eaves-house": {
+   "description": "The house of Upper Bavaria, the Allgäu and the Bavarian Forest: two storeys of white render under a broad gable roof of 22 to 30 degrees with eaves about a metre wide, a timber balcony across the front, brown frames and shutters.",
+   "evidence": "Pitch and eaves: literature (deu-14, deu-18; survey eaves 0.4-1.2 m). Share: judgement (the survey gives no split between south and Franconia). Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "waldlerhaus": {
+   "description": "The old farmhouse of the Bavarian Forest: a dwelling part in dark squared logs with a gallery across the gable, a masonry byre behind, a shallow roof once shingled.",
+   "evidence": "Form: literature (deu-17). Share: the survey row's log share (0.06, judgement). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  }
+ }
+}

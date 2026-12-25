@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "svn-alpine-house": {
+   "description": "House of Gorenjska and the upper Savinja and Koroška valleys: white rendered masonry below, the gable and a long balcony in dark timber, a broad gable roof with very wide eaves, grey or dark tile or slates.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-barn-with-timber-loft": {
+   "description": "The usual farm building beside the house: a rendered or stone byre below and a hay loft above walled in dark vertical boards, under a steep tiled gable roof with wide eaves.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Whether a base this tall draws well is not known.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-blok-sixties": {
+   "description": "Four- or five-storey block of rendered brick or cast concrete with loggias or balconies and a flat or low-pitched roof, in every town; many now insulated and repainted.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-city-centre-block": {
+   "description": "Four- or five-storey city-centre building of about 1890 to 1940 with shopfronts below and a rendered front, Secession ornament or plain modernist.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-dark-modern-house": {
+   "description": "Dark variant. Recent architect or prefabricated timber house: a plain gabled form with no eaves in dark-stained boards or anthracite render with white, or a flat-roofed box.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-dark-row-house": {
+   "description": "Dark variant. One house of a row, in dark boards or anthracite panels.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-dvojcek": {
+   "description": "Drawn as the pair. Two rendered houses under one gable roof, old and recent.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-karst-stone-house": {
+   "description": "House of the Karst, the Vipava valley, the Brda hills and Slovenian Istria: two storeys of pale limestone, bare or rendered in ochre and pink, small shuttered windows, a low-pitched roof of barrel tile with almost no eaves.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-littoral-village-row": {
+   "description": "One house of a row. Two- or three-storey stone or rendered house in the tight rows of the Karst and coastal villages and of Piran, Koper and Izola, with shutters and a barrel-tile roof.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-old-factory": {
+   "description": "Two- or three-storey rendered works or mill building with rows of tall many-paned windows.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-old-farmhouse": {
+   "description": "The older farmhouse of central Slovenia, Dolenjska and Štajerska: a broad one-and-a-half-storey rendered house with small windows in stone or painted surrounds under a steep roof with clipped gables.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-old-town-house": {
+   "description": "One house of a row. Two- or three-storey rendered town house with a pastel front and plaster surrounds, eaves to the street, shop or gateway below: Ljubljana, Ptuj, Škofja Loka, Kranj, Celje and the market towns.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-pannonian-house": {
+   "description": "Single-storey house of Prekmurje, Prlekija and the Drava plain: a long low rendered range, often bent into an L round the yard, under a gable or half-hipped roof of clay tile.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-precast-concrete-hall": {
+   "description": "Hall of precast concrete frames and panels with strip windows and a low or flat roof, in the industrial zones laid out under socialism; many now half used.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-prewar-tenement": {
+   "description": "Three- or four-storey rendered tenement of about 1880 to 1940 in a closed street row, ornamented or plain modernist: Ljubljana, Maribor, Celje.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-recent-block": {
+   "description": "Block of three to six storeys built since 2000: white render with grey, anthracite or timber parts, a flat roof, deep loggias with glass fronts.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-recent-cowshed": {
+   "description": "Long rendered block cowshed or machine shed of the family farm, with small windows and a gable roof of fibre cement, tile or sheet metal.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-recent-house": {
+   "description": "House built since the 1990s: one storey and a lived-in attic, or two storeys, under a gable roof of the pitch the local plan demands, white or pale render, an L plan with a garage or carport wing.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-self-built-house": {
+   "description": "The house that makes the Slovenian settled landscape: built by its owners in the 1960s to 1980s, two full storeys and an attic over a half-sunk garage basement, white or cream render, a steep gable roof of red or grey tile or fibre-cement slates, a long balcony with a timber rail and flower boxes.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-toplar-hayrack": {
+   "description": "The Slovenian hayrack: an open timber frame of posts and horizontal rails, here the double form joined under one tiled gable roof with a boarded loft, used for drying hay and keeping carts; on farms through most of the country except the coast and the north-east.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Whether hayracks appear as building footprints at all depends on the source data.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-town-shop-house": {
+   "description": "Two- or three-storey rendered building on a town street or square with shopfronts below and flats above, pastel front, steep tiled roof.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-vila-blok": {
+   "description": "Three-storey block of six to twelve flats under a tiled gable roof with wide eaves and balconies, looking like a very large house; common in small towns and the Alpine resorts.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-vrstna-hisa-recent": {
+   "description": "One house of a row. Recent two-storey row house with white render, grey or timber parts, a gable or flat roof.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-vrstna-hisa-seventies": {
+   "description": "One house of a row. Two-storey rendered row house with an attic under a gable or stepped single-pitch roof, a garage in the front and a small balcony: the planned estates of Ljubljana, Maribor and the larger towns.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-yard-outbuilding": {
+   "description": "Small shed, wood store or garage of block or boards beside the house.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "svn-zidanica": {
+   "description": "Small rendered or timber cottage with a cellar on a vineyard slope, under a steep tiled gable roof: Dolenjska, Bela krajina, Posavje, Haloze and the Slovenske gorice hills, where they stand in hundreds.",
+   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

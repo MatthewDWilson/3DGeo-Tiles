@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "pan-casa-adosada-barriada": {
+   "description": "One house of the joined pairs and rows of the big estates around the capital: a narrow rendered front, a porch with a parking space, a shared low roof.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-autoconstruida": {
+   "description": "A house built by its owners in stages on an informal plot (San Miguelito, the city's outer districts): grey block, part painted, under zinc.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-autoconstruida-adosada": {
+   "description": "A self-built house grown to two storeys and to the plot's edges in a dense informal district.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-barriada": {
+   "description": "A small single-storey house repeated by the hundred in the estates of Panama Oeste, Panama Este and Colon: rendered block, a low roof of zinc or tile-profile metal, a carport bay beside a front room built forward.",
+   "evidence": "The estates are very familiar; the weight and the L plan are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-bloque-zinc": {
+   "description": "The ordinary Panamanian house: one storey of rendered block painted a light or strong colour, louvred or sliding windows behind iron grilles, a low gable of zinc sheet, often painted red, and a roofed front porch.",
+   "evidence": "That block and zinc are the usual house materials is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-campo-bloque": {
+   "description": "A country family's house: a small block house, painted or bare, under zinc, with a roofed front porch.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-campo-quincha": {
+   "description": "The country house of the Azuero peninsula and Cocle: walls of quincha (mud and straw on a cane frame), limewashed or bare, a tile roof run forward over a porch.",
+   "evidence": "The type is well known; how many remain, and so the weight, is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-casco": {
+   "description": "A three-storey house of the old quarter of Panama City: rendered masonry, tall shuttered doors opening to iron balconies on every floor, shops at the street.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-de-madera-dos-altos": {
+   "description": "A timber rooming house of the canal-building years in Colon and the old districts of the capital: boarded walls and a continuous upper balcony over the pavement. Many are gone.",
+   "evidence": "The type is well known; how many remain, and so the weight, is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-de-pueblo-portal": {
+   "description": "A house on the street of a town of the central provinces, joined to its neighbours, its tile roof carried forward over a porch on posts along the pavement.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-interiorana": {
+   "description": "The house of the towns of Los Santos, Herrera, Cocle and Veraguas: earth (quincha) or block walls, limewashed, timber doors and shutters in a strong colour, a tile roof that runs out over a porch on posts.",
+   "evidence": "The type is well known in the central provinces; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-madera": {
+   "description": "A painted board house raised on short posts, with a front veranda and a zinc roof: Bocas del Toro, Colon, the Caribbean coast and Darien.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-residencial": {
+   "description": "A larger house of the better suburbs and gated estates, with a tiled hip roof and a garage wing. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
+   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-casa-zona-del-canal": {
+   "description": "A house of the former Canal Zone townsites (Balboa, Ancon, Albrook, Clayton, Gamboa): two storeys in cream or white with long bands of screened windows and a hipped roof with very wide eaves.",
+   "evidence": "The type is distinctive and well known; its share of the country is small and the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-edificio-apartamentos": {
+   "description": "An apartment building of five to twelve floors in the capital's inner districts, over an open parking floor.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-edificio-comercial": {
+   "description": "An office and shop building of the capital's older business streets and of Colon and David.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-edificio-de-renta-antiguo": {
+   "description": "A three- or four-storey apartment house of the 1920s to 1950s in the capital's first suburbs, with balconies and a tiled roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-galera-bloque": {
+   "description": "The ordinary galera: block walls, painted or bare, with sheet above, steel trusses and a zinc roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-galera-finca": {
+   "description": "A zinc roof on posts for cattle, milking or stores.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-local-comercial": {
+   "description": "A one-storey shop, mini-super or workshop of painted block with a steel shutter and a roofed pavement.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-local-con-vivienda": {
+   "description": "A two- or three-storey building with shuttered shops below and flats above.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-multifamiliar": {
+   "description": "A four-storey block of a state housing estate, long and thin with open stairs and access galleries, painted in pastel colours.",
+   "evidence": "The type is very familiar in the capital and Colon; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-plaza-comercial": {
+   "description": "A row of glazed shop units with a parapet sign band and a covered walk, facing a car park beside a main road.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-rancho-de-penca": {
+   "description": "A house of the indigenous territories and remote countryside (Ngabe-Bugle, Guna Yala, Embera, Darien): walls of cane, poles or boards, sometimes raised, under a steep roof of palm leaf.",
+   "evidence": "Still common in the comarcas; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-torre-residencial": {
+   "description": "The usual tower of Panama City: a slim residential tower of thirty to sixty floors, white or cream painted concrete with tinted glass and balconies, above a podium of parking floors.",
+   "evidence": "The city's skyline is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pan-townhouse": {
+   "description": "A two-storey house in a row in a gated development, with a tiled or tile-profile roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

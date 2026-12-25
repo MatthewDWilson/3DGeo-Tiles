@@ -1,0 +1,206 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "chn-arcade-shophouse": {
+   "description": "One house of a row. The shop-house of Guangdong, Guangxi, Fujian and Hainan towns: a narrow deep house over a covered pavement arcade, rendered and painted, three or four storeys.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-brick-factory-old": {
+   "description": "A tall single-storey red-brick workshop of a state factory from the 1950s to the 1980s, with high windows between brick piers.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-brick-livestock-shed": {
+   "description": "A long low brick pig or poultry house with small windows.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-brick-old-shop": {
+   "description": "A one- or two-storey brick shop, canteen or supply-and-marketing store of the 1960s to 1980s.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-brick-walkup-old": {
+   "description": "A bare red-brick work-unit block of three to five storeys, from the 1950s to the 1980s.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-colour-steel-farm-shed": {
+   "description": "A blue-roofed steel store or machinery shed on a newer farm.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-colour-steel-shed": {
+   "description": "The factory or warehouse of the last thirty years: a steel portal frame in white or grey coated sheet with a bright blue roof, by the hundred in every development zone.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-courtyard-house-l": {
+   "description": "A main house with a kitchen or store wing at right angles, closing two sides of the yard.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-earth-farm-store": {
+   "description": "An old mud-brick or rammed-earth store, animal shed or kitchen under grey tile.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-earth-house": {
+   "description": "A rammed-earth or mud-brick house with a grey tile roof and deep eaves, surviving in the south-west, the loess country and the hills; many now stand empty.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-estate-townhouse": {
+   "description": "One house of a row. A three-storey developer-built town house in a gated suburban estate, painted or brick-tiled in ochres and browns under a tiled roof.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-farmhouse-north-l": {
+   "description": "The northern farmstead: a south-facing single-storey brick house with a side wing for stores and animals, round a walled yard.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-farmhouse-south-two-storey": {
+   "description": "A plain two-storey brick or block farmhouse of the rice-growing south, bare or cement-rendered, with an open loggia or balcony on the upper floor.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-flat-roof-courtyard-house": {
+   "description": "A single-storey brick house with a flat roof used for drying grain, rendered or tiled on the front; the usual house of the North China Plain, the loess country and the north-west.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-grey-brick-courtyard": {
+   "description": "The traditional house: grey brick walls and dark grey tile roofs round a courtyard, timber fronts painted dark red or left brown. In the Yangtze region the walls are whitewashed instead. This is also the dark house of the pack: dark modern houses are rare in China.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-lane-house-brick": {
+   "description": "One house of a row. A two- or three-storey grey- and red-brick terraced house of the treaty-port lanes (Shanghai, Tianjin, Wuhan).",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-midrise-slab-painted": {
+   "description": "A lift-served slab of eleven to eighteen storeys in an estate since about 2000: painted render in beige with a brown base, projecting bay windows and glazed balconies.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-multistorey-factory": {
+   "description": "A four- to six-storey concrete-framed factory with bands of windows, painted or tiled; the workshop building of the coastal manufacturing towns.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-north-brick-house": {
+   "description": "The village house of the north and north-east: a long single-storey red-brick house of three to five rooms in a line, big windows and the door on the south side, a blank north wall, a tiled or sheet gable roof, set at the back of a walled yard.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement. The tiled south front over bare brick sides cannot be drawn.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-north-single-storey-row": {
+   "description": "One house of a row. A single-storey grey- or red-brick house in the lanes of an old northern city or a work-unit housing row.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-podium-shops": {
+   "description": "The two- or three-storey band of shops and restaurants along the street edge of a housing estate, faced in stone, tile or panel with large signs.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-residential-tower-painted": {
+   "description": "The home of most new urban households: a twenty-six- to thirty-three-storey concrete tower, one of a dozen alike in a gated estate, painted beige and ochre with brown or grey bands, bay windows and glazed balconies in tall stacks.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-residential-tower-tile": {
+   "description": "An earlier residential tower of the 1990s and 2000s faced in small tile, commonest in the southern cities.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-stone-clad-office": {
+   "description": "A government, bank or company building faced in dry-hung granite with regular upright windows and a grand door.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-street-shop-row": {
+   "description": "The street-front shops of every town: a two-storey row of identical bays, each a roller door under a signboard, with a store room or flat above.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-tile-office-block": {
+   "description": "The county-town office, bank, hotel or hospital block of the 1990s: white tile walls and bands of blue or green tinted glass.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-town-row-house-tile": {
+   "description": "One house of a row. The self-built row house lining the street of every small town and urban village: three or four storeys, a roller-door shop or garage at the bottom, white-tiled front and aluminium windows above.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-urban-village-block": {
+   "description": "A six- to nine-storey rental block built by villagers on a house plot in a city-edge village, tiled, a shop at the bottom, an arm's length from the next one.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-village-tile-house": {
+   "description": "The house villagers have built since the 1990s across the east, centre and south: two to four storeys of brick and concrete, the front faced in white or cream ceramic tile (the sides often left bare brick or cement), a balcony over the door and a flat roof or a low tiled one.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-village-villa-pitched": {
+   "description": "The newer and richer village house: three storeys, painted render or facing tile in cream and ochre with columns at the door, under a hipped roof of glazed red, blue or grey tile.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-walkup-pitched-roof": {
+   "description": "A walk-up slab repainted and given a tiled or metal-tile pitched roof in a city renovation programme, or built so around 2000.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-walkup-slab-painted": {
+   "description": "The ordinary urban home of the 1980s to 2000s: a six-storey walk-up slab of three or four stair units in a row, rendered and painted cream, ochre or pink-beige, the south balconies glazed in and every window with its cage and air conditioner.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  },
+  "chn-walkup-slab-tile": {
+   "description": "The same walk-up slab faced in small white, cream or pink ceramic tiles, with blue-tinted glass; the look of the 1990s, especially in the south and east.",
+   "evidence": "The writer's general knowledge of China's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the survey yet"
+  }
+ }
+}

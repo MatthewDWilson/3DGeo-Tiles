@@ -1,0 +1,80 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "brick-business-park-office": {
+   "description": "Three- to five-storey suburban office of 1975 to 2010 in red, brown or yellow brick with bands of tinted windows (Croydon, Uxbridge, Hammersmith).",
+   "evidence": "Copied from gbr-south-east-east with the same id and label; changed here: weight, wall.palette, typical. Weight is the rest of the survey's brick share for London offices (0.25), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "brick-warehouse-office": {
+   "description": "Five- or six-storey stock-brick warehouse or works with large metal-framed windows, now offices or studios (Shoreditch, Clerkenwell, Southwark).",
+   "evidence": "Weight is the larger part of the survey's brick share for London offices (0.25), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "council-deck-access-block": {
+   "description": "Four- to six-storey London County Council and borough block of the 1920s to 1960s in brown, red or stock brick, reached by open access balconies on the courtyard side, with a hipped tiled or flat roof; usually ranged round a yard.",
+   "evidence": "Type from the survey note for London flats. Weight follows its 1919-1980 era shares (0.46) less the precast blocks, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "dark-brick-infill-house": {
+   "description": "Architect-designed mews or back-land house of the last twenty years in dark brick, blackened timber or zinc, flat-roofed, with large dark-framed windows.",
+   "evidence": "Judgement throughout: the survey has no dark wall colour for London houses. Dark houses are rare (about 2%); this is the low-weight dark look the brief asks for. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "georgian-stock-brick-townhouse": {
+   "description": "One house of a row. Three- and four-storey Georgian and early Victorian terrace house in stock brick (some still soot-darkened), often with a stuccoed ground floor, tall sashes diminishing upward and a parapet hiding a valley roof (Bloomsbury, Islington, Spitalfields).",
+   "evidence": "Literature (gbr-16). Weight is the survey's 'complex' (valley roof) share of 0.25 less the stucco terraces, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "portland-stone-store": {
+   "description": "Corner bank, large pub or inter-war chain store faced in Portland stone or faience above a shopfront.",
+   "evidence": "Weight is the survey's stone share for London shops (0.08), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "red-brick-mansion-block": {
+   "description": "Five- to seven-storey late Victorian and Edwardian mansion block in red brick with white stone or stucco bands, bay windows, small balconies and a slate mansard (Maida Vale, Battersea, Marylebone).",
+   "evidence": "Type from the survey note. Weight is the survey's mansard share for London flats (0.12) plus part of its pre-1919 share (0.22), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stock-brick-villa": {
+   "description": "Detached or paired Victorian villa in yellow London stock brick with stucco window surrounds, sash windows, a shallow hipped slate roof and a rear wing (Camberwell, Islington, Ealing).",
+   "evidence": "Literature (gbr-16) for stock brick. Weight is two thirds of the survey's pre-1919 share (0.15), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stock-brick-warehouse": {
+   "description": "Four- or five-storey Victorian warehouse or works in dark yellow stock brick with small segment-headed windows and loading doors (the riverside, the canals, the East End).",
+   "evidence": "Judgement; weight taken out of the survey's brick share (0.30). Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stucco-fronted-shop": {
+   "description": "Painted stucco or painted-brick shop building of the inner high streets (Portobello Road, Upper Street, Marylebone), white, cream or pastel, with a parapet hiding the roof.",
+   "evidence": "Weight is the survey's render share for London shops (0.17), judgement. Pastel shares are judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stucco-seaside-terrace": {
+   "description": "One house of a row. White and cream stucco terraces of inner west London (Belgravia, Kensington, Notting Hill, Regent's Park) with columned porches and iron balconies. The id is the national look's; in London the type is not seaside.",
+   "evidence": "Copied from gbr-south-east-east with the same id and label; changed here: weight, wall.palette, typical, porch, note. Weight is the survey's render share for London terraces (0.22) less the stucco-fronted part of the Georgian look, judgement. The balcony share is judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stucco-villa": {
+   "description": "White or cream stuccoed villa with a columned porch and a shallow slate roof behind wide eaves (St John's Wood, Kensington, Blackheath).",
+   "evidence": "Weight is the rest of the survey's render share (0.32) and pre-1919 share, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  }
+ }
+}

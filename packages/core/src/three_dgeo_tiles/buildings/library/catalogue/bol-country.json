@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bol-casa-adobe": {
+   "description": "A low narrow house of sun-dried earth blocks, bare or mud-plastered, sometimes with a whitewashed front, under corrugated sheet or old tile: highland villages, small towns and the older edges of the cities.",
+   "evidence": "The type is well known; its weight (falling as people rebuild in brick) is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-adobe-altiplano": {
+   "description": "The smallholder's house of the high plateau and valleys: small bare adobe ranges with a door and one or two tiny windows, set round a walled yard, roofed in corrugated sheet or grass thatch.",
+   "evidence": "The type is well known; the weight and the roof shares are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-adobe-pueblo": {
+   "description": "One house of a village or small-town street on the high plateau or in the valleys: a low adobe front, bare or whitewashed, with a wide door to the yard behind.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-campo-ladrillo": {
+   "description": "The newer rural house: one storey of clay block, bare or painted, under corrugated sheet, many built by state rural housing schemes.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-colonial": {
+   "description": "One house of an old street in Sucre, Potosi, Tarija or the centre of Cochabamba: two storeys of thick adobe whitewashed (in Sucre always white), timber balconies, a great door to a patio, tile eaves.",
+   "evidence": "The type is well known; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-crucena-teja": {
+   "description": "The house of Santa Cruz de la Sierra and the eastern towns: one storey of rendered brick under a broad clay-tile roof whose eaves come forward on posts to shade a gallery.",
+   "evidence": "Tile roofs and galleries are known to mark Santa Cruz; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-fila-ladrillo-visto": {
+   "description": "One house of a street in El Alto or on the slopes of La Paz: two to four storeys of bare orange block between concrete frames, a wide metal gate or shop shutters below, the front sometimes plastered while the sides stay bare.",
+   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-fila-revocada": {
+   "description": "A two- or three-storey house in a continuous street with a rendered and painted front, a garage or shop door, and sometimes a small balcony.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-ladrillo-visto": {
+   "description": "A house of orange six-hole clay block between concrete columns, unrendered on every side, under a low roof of corrugated sheet, built in stages inside a walled lot: El Alto, the slopes of La Paz and the edges of every city.",
+   "evidence": "The type is very familiar; the weight and the L plan (a second range added in the lot) are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-madera-oriente": {
+   "description": "A house of sawn planks under corrugated sheet or palm thatch in the towns of Beni and Pando.",
+   "evidence": "Weight is judgement; the writer is less sure of this type than of the others. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-moderna": {
+   "description": "A recent flat-roofed house of plain white or grey volumes with dark frames, mostly in the gated estates of Santa Cruz; a share are charcoal. This is the pack's dark house.",
+   "evidence": "Dark houses are rare in Bolivia; this look carries them at under 0.02 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-oriente-galeria": {
+   "description": "A long low house of the eastern plains: mud-and-cane or brick walls, whitewashed, under a tile, sheet or palm-leaf roof carried forward on timber posts as a gallery.",
+   "evidence": "Weight is judgement. Mud-and-cane walls and palm leaf are not in the materials (render and thatch stand for them). The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-revocada": {
+   "description": "The same brick and concrete house finished: rendered and painted, with metal-framed windows behind grilles and a low sheet roof.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-casa-urbanizacion": {
+   "description": "One of a row of identical two-storey houses in a gated estate on the edge of Santa Cruz or Cochabamba, rendered in a pale colour under a tile roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-chalet": {
+   "description": "A two-storey house in a garden behind a wall, rendered or part facing brick, with a tiled roof and a wing over the garage: Cochabamba, the southern valley of La Paz, the residential rings of Santa Cruz.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-cholet": {
+   "description": "A five- to seven-storey building of El Alto with shops below, a two-storey party hall, flats, and the owner's house on the roof, its street front in strong colours, mirror glass and patterns drawn from Andean weaving; the sides are bare block.",
+   "evidence": "The type is well known and found almost only in El Alto; the weight is judgement. The patterned front, the double-height hall windows and the house on the roof cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-comercio-centro": {
+   "description": "A two-storey rendered building of a highland city centre, republican or early 1900s, with shops in tall doorways and balconies above, the tile roof often replaced by sheet.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-comercio-galeria-oriente": {
+   "description": "A one-storey building of the centre of Santa Cruz or an eastern town whose tile roof runs forward on timber or brick columns to cover the pavement, with shops in tall doorways behind.",
+   "evidence": "The covered pavement is well known in Santa Cruz and the old mission towns; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-condominio-bloques": {
+   "description": "A four- or five-storey walk-up block of small flats, one of a group, built by a state scheme or a cooperative.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-deposito-adobe": {
+   "description": "A windowless adobe store, kitchen or animal shelter with a single-pitch sheet roof beside the farmhouse or against the wall of a corral.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-edificio-comercial-ladrillo": {
+   "description": "A four- to seven-storey building of shops, galleries of stalls, stores and offices in a market district, with wide tinted windows to the street and bare block elsewhere.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-edificio-ladrillo-gambote": {
+   "description": "A mid-rise apartment building faced in solid red-orange brick with concrete bands, in the middle-class districts of La Paz and Cochabamba.",
+   "evidence": "Weight is judgement; the writer is less sure of this type's share than of the others. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-edificio-ladrillo-hueco": {
+   "description": "A four- to six-storey building of flats, rented rooms and stores, in bare orange block between concrete frames with a plastered or glazed front: El Alto and the popular districts of La Paz, Oruro and Cochabamba.",
+   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-edificio-revocado": {
+   "description": "A five- to ten-storey concrete-frame apartment building with a painted rendered front, wide windows and balconies, and blank brick side walls.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-galpon-calamina": {
+   "description": "A long low roof on posts with mesh or half-height walls: poultry houses around Cochabamba and Santa Cruz, milking sheds and stores.",
+   "evidence": "Weight is judgement. Open or mesh sides cannot be drawn; boarded walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-galpon-ladrillo": {
+   "description": "A warehouse, factory or workshop (galpon) with walls of bare or painted brick and a corrugated sheet roof on steel trusses, with a large metal gate.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-local-con-vivienda-ladrillo": {
+   "description": "Three storeys of bare orange block on a market street or avenue, a row of roller shutters at the pavement, homes and stores above.",
+   "evidence": "Weight is judgement. The format gives one window pattern for all floors. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-tienda-barrio": {
+   "description": "A grocery, eating place, pharmacy or workshop behind one or two steel roller shutters in a rendered and painted front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-torre-residencial": {
+   "description": "A 12- to 25-storey apartment tower of concrete frame and brick, rendered and painted, with wide windows and balconies: central and southern La Paz, the ring roads of Santa Cruz, northern Cochabamba.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bol-vivienda-social": {
+   "description": "A very small one-storey brick house of a government housing scheme, rendered and painted, in pairs or rows under a sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "hnd-apartamentos-nuevos": {
+   "description": "A new apartment building of the better districts of the two big cities: white and grey render, dark frames, glass-railed balconies.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-bodega-bloque": {
+   "description": "The ordinary bodega: block walls, bare or painted, steel trusses and a zinc sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-adobe-teja": {
+   "description": "The older house of the west (Copan, Lempira, Intibuca), the south and the interior towns: thick adobe walls, limewashed or bare, few small openings, a roofed corridor on timber posts, a tile roof more and more replaced by zinc sheet.",
+   "evidence": "Adobe is known to be a large and falling share of housing outside the two big cities; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-barrio-ladera": {
+   "description": "A block house built wall to wall on the steep slopes of Tegucigalpa and Comayaguela, bare or painted on the front only, one or two storeys stepping down the hill.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-bloque-repellada": {
+   "description": "The ordinary finished house: one storey of concrete block, rendered and painted in a pastel or strong colour, steel door and window grilles, under zinc sheet.",
+   "evidence": "That block and zinc sheet are the commonest materials is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-bloque-visto": {
+   "description": "A house built in stages of grey block between concrete columns and never rendered, under zinc sheet on timber or steel purlins.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-centro-dos-plantas": {
+   "description": "A two-storey house of the centre of Tegucigalpa and of the older towns, with tall shuttered openings and a balcony over the street.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-colonial-centro": {
+   "description": "A house of Comayagua, Gracias, Santa Rosa de Copan and the old streets of Tegucigalpa: one tall storey on the pavement, rendered adobe painted white or a colour with a darker base, a tile roof over the eaves.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-de-colonia": {
+   "description": "One house of the rows of the planned colonias of both big cities: a painted block front with a grilled porch or carport, one storey, under a low sheet roof.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-de-colonia-dos-plantas": {
+   "description": "A colonia house raised to two storeys, a steel gate below and a balcony or grilled window above.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-dos-plantas": {
+   "description": "A two-storey town house with a slab or a low sheet roof, a wide steel gate at the ground floor, the front painted and the sides often bare block; many are paid for from abroad.",
+   "evidence": "Weight and the L plan (a room built forward beside the gate) are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-madera-costa": {
+   "description": "A boarded house of La Ceiba, Tela, Puerto Cortes, Trujillo and the Bay Islands, from the banana-company years onward: painted horizontal boards, raised on posts, a front veranda, a steep zinc roof.",
+   "evidence": "The type is well known on the north coast and islands; how many are left, and so the weight, is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-madera-tabla": {
+   "description": "A small house of rough boards under zinc sheet on the steep barrios of Tegucigalpa, the edges of towns and the timber country of Olancho.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-residencial": {
+   "description": "A house in a walled residencial of Tegucigalpa or San Pedro Sula: smooth render, a hipped roof of tile or tile-profiled sheet, a carport. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
+   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-residencial-fila": {
+   "description": "A small repeated house in a walled estate on the edge of San Pedro Sula, Choloma or Tegucigalpa, with a parking space in front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-rural-adobe": {
+   "description": "The farmhouse of the hills: adobe, bare or limewashed, almost windowless, a corridor on posts under the same tile or zinc roof.",
+   "evidence": "Adobe and tile are known to be common in rural Honduras; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-rural-bahareque": {
+   "description": "The poorest rural house of the south and west: a frame of poles and cane filled and plastered with mud, under tile, zinc or thatch.",
+   "evidence": "Known to survive in the dry south and the western hills; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-rural-bloque": {
+   "description": "A small block house on a farm plot, bare or painted on the front, under zinc sheet, with a roofed corridor.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-casa-rural-madera": {
+   "description": "A house of rough boards under zinc sheet in Olancho, Atlantida, Colon and La Mosquitia, in the east often raised on posts.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-comercio-centro-antiguo": {
+   "description": "An old adobe house on the square or a main street of a town, used as shops, with several tall doors on the pavement.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-edificio-apartamentos": {
+   "description": "A rendered concrete-frame apartment building of three to six floors in Tegucigalpa or San Pedro Sula.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-edificio-bloque-por-etapas": {
+   "description": "A family building grown to three floors of rented rooms and flats, block left bare on the sides.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-edificio-comercial": {
+   "description": "An office and shop building of the centres of Tegucigalpa and San Pedro Sula: painted concrete with bands of windows and shops at the street.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-galera": {
+   "description": "A zinc roof on posts for drying coffee or maize, for livestock or for stores.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-local-con-vivienda": {
+   "description": "A two- or three-storey block building on a market street with shuttered shops below.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-pulperia-local": {
+   "description": "A one-storey shop (pulperia), workshop or eating place on the street: a block front painted in a strong colour, often a brand's, with a steel shutter or a grilled counter.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "hnd-torre-apartamentos": {
+   "description": "A residential tower of the eastern hills of Tegucigalpa or of San Pedro Sula: painted concrete walls with wide windows and balconies.",
+   "evidence": "Towers are few and only in the two big cities; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

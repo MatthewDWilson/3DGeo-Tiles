@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "alb-berat-hillside-house": {
+   "description": "One house of the old hillside quarters of Berat and, in stone, Gjirokastër: a stone base, a whitewashed upper floor with a close row of windows, a low tiled or stone roof, each house stepping above the next.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-block-byre": {
+   "description": "The byre and store beside a village house: concrete block or hollow brick, unrendered, small openings, a low roof of sheet metal or tile.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-coastal-holiday-block": {
+   "description": "The block of holiday flats along the beaches of Durrës, Golem, Vlorë, Sarandë and Shëngjin: six to ten storeys, white or cream render, a deep balcony across every flat.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-communist-brick-block": {
+   "description": "The block of the 1960s to 1980s in every town: four to six storeys without a lift, of red or pale silicate brick left bare, plain window rows, small balconies since glazed in, a flat roof; many have been rendered or painted since.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-communist-factory-hall": {
+   "description": "The brick and concrete hall of a state factory, mine works or machine station from before 1990: bare brick between concrete frames, large metal windows, a low gable or vaulted roof; many derelict, some reused.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-communist-row-house": {
+   "description": "One house of a one- or two-storey row built for workers of a state farm, mine or factory: brick, bare or rendered, a low tiled roof, since altered house by house.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. How many survive as rows is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-cooperative-stable": {
+   "description": "The long low stable or store of a communist-era cooperative or state farm on the lowland (Myzeqe, the Shkodër and Korçë plains): brick, bare or limewashed, a row of small windows, a low tiled or fibre-cement roof; many are ruins.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-dark-modern-house": {
+   "description": "A recent architect-designed villa in dark grey render and panels with a flat roof; rare, seen in the new suburbs south and east of Tirana.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Dark houses are rare here; the look is kept at a low weight as the brief asks.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-dark-row-house": {
+   "description": "One house of a recent row in grey and anthracite render with a flat roof, in the newest developments around Tirana.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Rare; a guess at a low weight.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-developer-block": {
+   "description": "The block built since the late 1990s wherever land was free in Tirana, Durrës, Vlorë and every town centre: eight to twelve storeys on a concrete frame, render in two or three strong colours, a balcony to every flat, shops below.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-flat-roof-house": {
+   "description": "A rendered frame house finished with a flat slab used as a terrace, with a water tank and a solar heater on it; the commonest form on the coast and in the south.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-frame-house-tiled": {
+   "description": "The family house built since the 1990s across the lowland and around every town: two or three storeys on a concrete frame with hollow-brick infill, rendered in cream, yellow, peach or a stronger colour, long balconies with balusters, a low hip roof of red tile.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-italian-era-civic-block": {
+   "description": "The three- or four-storey building of the 1930s and 1940s along Tirana's main boulevard and in the centres of Durrës, Vlorë and Korçë: plain rendered fronts in ochre, yellow and dark red, regular windows, a low hip roof.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Mostly public buildings; whether it belongs in this class is uncertain.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-old-bazaar-shop": {
+   "description": "The one- or two-storey shop row of an old bazaar, as in Korçë, Krujë, Gjirokastër and Shkodër: stone or render, timber shutters and doors, a low tiled roof with eaves.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-open-pole-shed": {
+   "description": "A light open shed of poles and boards under sheet metal for hay, maize and tools.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-painted-block": {
+   "description": "A communist-era block whose front was painted in strong colours, stripes and shapes, as begun in Tirana after 2000 and copied in other towns.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-recent-villa": {
+   "description": "The villa of the suburbs of Tirana and the coast: two storeys in an L, smooth render in white or a warm colour, a low tiled hip roof, terraces and a walled garden with a gate.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-resort-row-villa": {
+   "description": "One house of a recent row in a gated suburb near Tirana or a resort on the coast: two storeys, white render, a low tiled or flat roof, a terrace.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-shop-below-house": {
+   "description": "The two- or three-storey frame building along every main road and town street: shops, a café or a workshop behind wide openings at street level, the family's dwellings above with balconies, a flat roof or low tiles.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-small-old-house": {
+   "description": "The small house of the villages and old town edges, built before 1990: one storey of brick or stone, rendered or whitewashed, a low tiled roof, often enlarged since by a wing.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-stone-byre": {
+   "description": "The rubble-stone byre of the hill and mountain villages, north and south: few openings, hay above, a low roof of stone slab, tile or sheet metal.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-stone-house": {
+   "description": "The stone house of the southern and mountain towns and villages (Gjirokastër, Përmet, Korçë's hills, the northern highlands): grey or pale limestone, two storeys, small windows, a low roof of stone slab in the south and of tile or sheet metal elsewhere.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-town-row-house": {
+   "description": "One house of the old street fronts of Shkodër, Korçë, Elbasan and Tirana's old lanes: two storeys, rendered, timber shutters, a low tiled roof with eaves, a shop or a gate below.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-two-family-house": {
+   "description": "Two households of one family, typically brothers, in a pair of joined frame houses of two or three storeys, each with its own stair and balconies, rendered in different colours; drawn as the pair.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Attached houses are not a strong type in Albania; the class is thin.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-unfinished-frame-house": {
+   "description": "The same house unfinished: a grey concrete frame filled with red hollow brick, bare, sometimes with an open ground floor or an empty upper floor, and columns standing above the flat slab for a floor to come.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The share of unfinished houses is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "alb-yard-outbuilding": {
+   "description": "The small outbuilding of a house yard: store, kitchen, hen house or garage, of block under a single-pitched sheet roof or a slab.",
+   "evidence": "The writer's general knowledge of Albania, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

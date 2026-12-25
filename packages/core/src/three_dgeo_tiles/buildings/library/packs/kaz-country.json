@@ -1,0 +1,3273 @@
+{
+ "format": 1,
+ "id": "kaz-country",
+ "version": "0.1.0",
+ "region": "kaz-country",
+ "name": "Kazakhstan",
+ "description": "Kazakhstan as a whole: single-storey whitewashed and sand-lime brick houses of the 'private sector' under fibre-cement or metal roofs, new brick and stone-faced cottages, five-storey and nine-storey Soviet panel and brick blocks, and the new concrete-frame housing complexes of Astana, Almaty and Shymkent.",
+ "evidence": {
+  "survey": "none (the country is not in the building-style survey yet)",
+  "confidence": "low",
+  "note": "A first draft from the writer's general knowledge of ordinary buildings in Kazakhstan. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.28,
+    "3": 0.02
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "gable": 0.55,
+    "hip": 0.4,
+    "shed": 0.03,
+    "flat": 0.02
+   },
+   "pitch_deg": [
+    20,
+    35
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.6,
+    "2": 0.4
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "gable": 0.7,
+    "hip": 0.25,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    20,
+    30
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.08,
+    "3": 0.04,
+    "4": 0.08,
+    "5": 0.38,
+    "9": 0.3,
+    "12": 0.12
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "flat": 0.75,
+    "gable": 0.13,
+    "hip": 0.12
+   },
+   "pitch_deg": [
+    15,
+    30
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.27,
+    "3": 0.03
+   },
+   "storey_m": 4.0,
+   "roof_forms": {
+    "flat": 0.55,
+    "shed": 0.2,
+    "gable": 0.15,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    5,
+    22
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.15,
+    "4": 0.2,
+    "5": 0.25,
+    "6": 0.15,
+    "8": 0.15,
+    "10": 0.1
+   },
+   "storey_m": 3.6,
+   "roof_forms": {
+    "flat": 0.95,
+    "hip": 0.05
+   },
+   "pitch_deg": [
+    15,
+    25
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 7.5,
+   "roof_forms": {
+    "flat": 0.5,
+    "gable": 0.45,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.95,
+    "2": 0.05
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "gable": 0.7,
+    "shed": 0.25,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    8,
+    30
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "kaz-whitewashed-house",
+    "label": "Whitewashed single-storey house",
+    "weight": 0.28,
+    "eras": "1950 to 1995",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8e4d8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#dfe6ea",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e6dcc0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.32,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5f7a8a"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "corrugated_metal": 0.3,
+      "pressed_metal_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "kaz-silicate-brick-house",
+    "label": "Sand-lime brick house, hipped roof",
+    "weight": 0.18,
+    "eras": "1965 to 2000",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#d9d6cc",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c8c5bb",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e4e1d8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.34,
+     "height": 0.44,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.4,
+      "corrugated_metal": 0.3,
+      "pressed_metal_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.3846
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.2308
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.1538
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2308
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 28
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "kaz-kottedzh-brick",
+    "label": "New cottage of facing brick",
+    "weight": 0.2,
+    "eras": "1995 to today",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#d8b878",
+       "weight": 0.3
+      },
+      {
+       "colour": "#cfa862",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8563c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e0c690",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.36,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3324",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.3
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.7,
+      "corrugated_metal": 0.2,
+      "asphalt_shingle": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a3a30",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a3028",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4a5a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6a4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 30,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "kaz-stone-faced-cottage",
+    "label": "Stone-faced cottage",
+    "weight": 0.1,
+    "eras": "2000 to today",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e6d8b4",
+       "weight": 0.4
+      },
+      {
+       "colour": "#dccba0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#efe4c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d0bc8c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.2,
+     "width": 0.3,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#4a3324"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3324",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.7,
+      "asphalt_shingle": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a3a30",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a3028",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4a5a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6a4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 28,
+     "plan": "T",
+     "wing_m": [
+      6.0,
+      3.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.5,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "kaz-adobe-house-south",
+    "label": "Adobe house of the south",
+    "weight": 0.1,
+    "eras": "before 1990",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8c8a4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8b48c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0ece0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.3,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5f7a8a"
+     },
+     "shutters": 0.2
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 22,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      5.0
+     ]
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.5
+    }
+   },
+   {
+    "id": "kaz-timber-house-north",
+    "label": "Timber house of the north and east",
+    "weight": 0.08,
+    "eras": "before 1970",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#6b5a48",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a7460",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5f7a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a8a6a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4036",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.8,
+     "width": 0.3,
+     "height": 0.44,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.4,
+      "pressed_metal_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.6,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "kaz-dark-brick-cottage",
+    "label": "Dark brown brick cottage",
+    "weight": 0.06,
+    "eras": "2010 to today",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#5a3a2e",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a2f26",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6a4636",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2a24",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.6,
+      "standing_seam": 0.2,
+      "asphalt_shingle": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3a3838",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3a34",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a3028",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 28
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "kaz-two-flat-house",
+    "label": "Two-flat state-farm house",
+    "weight": 0.4,
+    "eras": "1955 to 1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3846
+      },
+      {
+       "colour": "#e8e4d8",
+       "weight": 0.2308
+      },
+      {
+       "colour": "#dfe6ea",
+       "weight": 0.0769
+      },
+      {
+       "colour": "#e6dcc0",
+       "weight": 0.0769
+      },
+      {
+       "colour": "#d9d6cc",
+       "weight": 0.2308
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.32,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5f7a8a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 28
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.6,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "kaz-townhouse-new",
+    "label": "New townhouse",
+    "weight": 0.25,
+    "eras": "2005 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3333
+      },
+      {
+       "colour": "#f0e8d4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d8c8a4",
+       "weight": 0.1667
+      },
+      {
+       "colour": "#e0c8a8",
+       "weight": 0.0833
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1667
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.5,
+      "standing_seam": 0.3,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a3a30",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a3028",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4a5a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6a4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "kaz-brick-duplex-new",
+    "label": "New brick semi-detached pair",
+    "weight": 0.15,
+    "eras": "2000 to today",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#d8b878",
+       "weight": 0.3077
+      },
+      {
+       "colour": "#cfa862",
+       "weight": 0.2308
+      },
+      {
+       "colour": "#e0c690",
+       "weight": 0.1538
+      },
+      {
+       "colour": "#c49a5a",
+       "weight": 0.0769
+      },
+      {
+       "colour": "#a8563c",
+       "weight": 0.2308
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.36,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3324",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.8,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a3a30",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a3028",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4a5a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6a4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 28
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.6,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "kaz-four-flat-row",
+    "label": "Single-storey row of four flats",
+    "weight": 0.12,
+    "eras": "1955 to 1985",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#d9d6cc",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c8c5bb",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e4e1d8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.32,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 28.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 28
+    }
+   },
+   {
+    "id": "kaz-merchant-brick-house",
+    "label": "Old brick town house",
+    "weight": 0.08,
+    "eras": "1870 to 1917",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8563c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a4634",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.6,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3324",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8aaac",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a6a5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 25
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "kaz-khrushchevka-panel",
+    "label": "Five-storey panel block",
+    "weight": 0.22,
+    "eras": "1958 to 1985",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.3333
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1667
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.0833
+      },
+      {
+       "colour": "#d8c8a4",
+       "weight": 0.1667
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "small balcony, mostly glazed in"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 60.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.08
+    }
+   },
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.2,
+    "note": "The nine-storey panel block of the 1970s and 1980s micro-districts.",
+    "typical": {
+     "storeys": 9,
+     "width_m": 70.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "kaz-new-frame-block",
+    "label": "New concrete-frame housing block",
+    "weight": 0.22,
+    "eras": "2005 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2667
+      },
+      {
+       "colour": "#f0e8d4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8c8a4",
+       "weight": 0.1333
+      },
+      {
+       "colour": "#e0c8a8",
+       "weight": 0.0667
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.0667
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.0666
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.48,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "glazed loggia"
+    },
+    "typical": {
+     "storeys": 9,
+     "width_m": 55.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.8,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "kaz-khrushchevka-brick",
+    "label": "Five-storey sand-lime brick block",
+    "weight": 0.12,
+    "eras": "1958 to 1980",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#d9d6cc",
+       "weight": 0.4167
+      },
+      {
+       "colour": "#c8c5bb",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e4e1d8",
+       "weight": 0.1667
+      },
+      {
+       "colour": "#a8563c",
+       "weight": 0.1666
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.48,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "membrane": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "small balcony, mostly glazed in"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 50.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.08
+    }
+   },
+   {
+    "id": "kaz-two-storey-flats",
+    "label": "Two-storey post-war flats",
+    "weight": 0.1,
+    "eras": "1945 to 1960",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f0e0a8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f1ead8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0b8a8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c8d0b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8c8a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 26.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 30
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "kaz-stalinka",
+    "label": "Stalin-era rendered block",
+    "weight": 0.07,
+    "eras": "1935 to 1958",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f0e0a8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f1ead8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0b8a8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c8d0b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8c8a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.3,
+     "width": 0.36,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3324",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.5,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8aaac",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a6a5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.2,
+     "kind": "small balcony with balusters"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 50.0,
+     "depth_m": 14.0,
+     "roof_form": "hip",
+     "pitch_deg": 25
+    }
+   },
+   {
+    "use": "intl-rainscreen-apartment-block",
+    "weight": 0.07,
+    "note": "Newer mid-rise blocks faced with a ventilated panel or porcelain-tile front.",
+    "typical": {
+     "storeys": 9,
+     "width_m": 40.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "kaz-magazin",
+    "label": "Small shop with a panelled front",
+    "weight": 0.24,
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#e8e4d8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a84a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8b878",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.7,
+     "height": 0.55,
+     "sill_m": 0.6,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.2,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 10.0,
+     "roof_form": "shed",
+     "pitch_deg": 8
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.15
+   },
+   {
+    "id": "kaz-toikhana",
+    "label": "Banquet hall",
+    "weight": 0.13,
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3077
+      },
+      {
+       "colour": "#f0e8d4",
+       "weight": 0.2308
+      },
+      {
+       "colour": "#d8c8a4",
+       "weight": 0.1538
+      },
+      {
+       "colour": "#e0c8a8",
+       "weight": 0.0769
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2308
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 4.5,
+     "storey_m": 4.5,
+     "width": 0.4,
+     "height": 0.6,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#4a3324"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3324",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.5,
+      "membrane": 0.3,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a3a30",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a3028",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4a5a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6a4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 36.0,
+     "depth_m": 24.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 3.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.12
+   },
+   {
+    "id": "kaz-soviet-department-store",
+    "label": "Soviet shop or service building",
+    "weight": 0.12,
+    "eras": "1960 to 1990",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 4.2,
+     "width": 0.85,
+     "height": 0.5,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ],
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 36.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.12
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.25
+   },
+   {
+    "id": "kaz-soviet-admin-block",
+    "label": "Soviet administrative block",
+    "weight": 0.17,
+    "eras": "1960 to 1990",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d8d0bc",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c8c0ac",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e4dcc8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b0a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.6,
+     "width": 0.45,
+     "height": 0.6,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      2
+     ],
+     "frame": {
+      "colour": "#6b5a48"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 60.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 3.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.15,
+    "note": "Business centres faced with composite panel and tinted glass.",
+    "typical": {
+     "storeys": 5,
+     "width_m": 33.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.13
+   }
+  ],
+  "tower": [
+   {
+    "id": "kaz-new-residential-tower",
+    "label": "New concrete-frame residential tower",
+    "weight": 0.35,
+    "eras": "2005 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f0e8d4",
+       "weight": 0.1875
+      },
+      {
+       "colour": "#d8c8a4",
+       "weight": 0.125
+      },
+      {
+       "colour": "#e0c8a8",
+       "weight": 0.0625
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1875
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.125
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.0625
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.5,
+     "height": 0.55,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "glazed loggia"
+    },
+    "typical": {
+     "storeys": 20,
+     "width_m": 30.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.3,
+    "note": "Soviet twelve to sixteen-storey panel and frame towers."
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.1,
+    "typical": {
+     "storeys": 30,
+     "width_m": 28.0,
+     "depth_m": 28.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-rainscreen-tower",
+    "weight": 0.1
+   }
+  ],
+  "industrial_shed": [
+   {
+    "id": "kaz-soviet-panel-hall",
+    "label": "Soviet precast factory hall",
+    "weight": 0.28,
+    "eras": "1955 to 1990",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 7.2,
+     "width": 0.9,
+     "height": 0.2,
+     "sill_m": 4.0,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ],
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8d8d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3f",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.5,
+     "height_m": 4.8
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 72.0,
+     "depth_m": 36.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.27,
+    "note": "Sandwich-panel sheds are the usual new building."
+   },
+   {
+    "id": "kaz-brick-workshop",
+    "label": "Sand-lime brick workshop or garage",
+    "weight": 0.13,
+    "eras": "1950 to 1995",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#d9d6cc",
+       "weight": 0.4167
+      },
+      {
+       "colour": "#c8c5bb",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e4e1d8",
+       "weight": 0.1667
+      },
+      {
+       "colour": "#a8563c",
+       "weight": 0.1666
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.5,
+     "storey_m": 4.5,
+     "width": 0.5,
+     "height": 0.3,
+     "sill_m": 2.0,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a3f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.5,
+     "height_m": 3.8
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.1
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "kaz-village-farmstead-house",
+    "label": "Village house with yard buildings",
+    "weight": 0.28,
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8e4d8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#dfe6ea",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e6dcc0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.3,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5f7a8a"
+     },
+     "shutters": 0.2
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 28,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      6.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "kaz-state-farm-livestock-shed",
+    "label": "State-farm livestock shed",
+    "weight": 0.25,
+    "eras": "1955 to 1990",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.3077
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.2308
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1538
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.0769
+      },
+      {
+       "colour": "#d9d6cc",
+       "weight": 0.2308
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 3.6,
+     "width": 0.6,
+     "height": 0.2,
+     "sill_m": 2.0,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a3f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.2,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 72.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   },
+   {
+    "id": "kaz-adobe-outbuilding",
+    "label": "Adobe or block byre and store",
+    "weight": 0.17,
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#c8b48c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8c8a4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8a078",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 2.5,
+     "width": 0.15,
+     "height": 0.24,
+     "sill_m": 1.2,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#6b5a48"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b5a48",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a4036",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 5.0,
+     "roof_form": "shed",
+     "pitch_deg": 10
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.12
+   },
+   {
+    "id": "kaz-sheep-wintering-shed",
+    "label": "Steppe sheep-wintering shed",
+    "weight": 0.1,
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#c8b48c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8a078",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8c8a4",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 2.8,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#6b5a48"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b5a48",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a4036",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.6,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 15,
+     "plan": "U",
+     "wing_m": [
+      8.0,
+      14.0
+     ]
+    }
+   },
+   {
+    "id": "kaz-grain-store",
+    "label": "Grain store",
+    "weight": 0.08,
+    "eras": "1955 to 1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#d9d6cc",
+       "weight": 0.3846
+      },
+      {
+       "colour": "#c8c5bb",
+       "weight": 0.2308
+      },
+      {
+       "colour": "#e4e1d8",
+       "weight": 0.1538
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.2308
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 6.0,
+     "storey_m": 6.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a3f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 4.0,
+     "height_m": 4.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 60.0,
+     "depth_m": 20.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    }
+   }
+  ]
+ }
+}

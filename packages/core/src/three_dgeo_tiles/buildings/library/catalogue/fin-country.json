@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "fin-elementtikerrostalo-pesubetoni": {
+   "description": "Three- or four-storey block of precast sandwich panels with a brown or grey pebble finish, ribbon-like windows and recessed balconies; 1970s and 1980s.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-hirsiaitta": {
+   "description": "Small log granary, sauna or store, red or weathered grey.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-hirsitalo": {
+   "description": "Log house, machined new logs in honey or brown stain or an old hewn farmhouse; the countryside and the north.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-kivikaupunki-kerrostalo": {
+   "description": "Five- to seven-storey rendered street block, Art Nouveau to 1920s classicism, sheet-metal roof; inner Helsinki, Turku, Tampere and Vyborg-style centres.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-kivinavetta": {
+   "description": "Long cowhouse of split granite or red brick; the south and south-west.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-konehalli-puu": {
+   "description": "Open-fronted or doored shed for machines and firewood, red boards and a profiled metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-liikerakennus-tiili": {
+   "description": "Single- or two-storey brick-faced shop, bank or local centre of the 1970s and 1980s.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-liiketalo-kivikaupunki": {
+   "description": "Five- to seven-storey rendered or granite-based city building with shops below.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-liiketalo-rapattu": {
+   "description": "Plain rendered town-centre building of the 1950s and 1960s with shops below.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-navetta-punamulta": {
+   "description": "Long red boarded barn with white window frames, hay loft over the cowhouse, sheet-metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-paarakennus": {
+   "description": "Long one- or one-and-a-half-storey panelled farmhouse in yellow, white or red with a glazed porch; in Ostrobothnia two full storeys. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-paritalo": {
+   "description": "A pair of dwellings under one roof, timber-clad (some brick), mostly one storey.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-punamultatalo": {
+   "description": "Older long timber house painted red ochre with white trim, on a stone base; villages and the countryside. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-puukaupunkitalo": {
+   "description": "One house of a street in an old wooden town (Rauma, Porvoo, Kokkola, the old quarters of many towns): single-storey panelled house on the pavement line in pale oil colours, entered from the yard.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-puutalo-liike": {
+   "description": "Long single-storey panelled town house with shop windows cut into the street front.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-puutalo-uusi": {
+   "description": "One- or one-and-a-half-storey house from a house factory since the 1990s, horizontal boards in white, grey or yellow with white trim.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-rapattu-kerrostalo-1950": {
+   "description": "Three- to five-storey rendered block in pale yellow or cream with a gable or hipped roof and small balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-rapattu-kivitalo": {
+   "description": "Two-storey rendered block or aerated-concrete house, white with dark window frames, mono-pitch or low hipped roof; new estates since 2000, mostly in the south.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-rintamamiestalo": {
+   "description": "Nearly cubic boarded house of the 1940s and 1950s reconstruction on a high concrete base, pale yellow, white or green, steep gable roof of sheet metal or felt and a small porch: built by the hundred thousand to type plans. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The type and its great number are well known.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-rivitalo-puu": {
+   "description": "One house of a row: two storeys in painted boards with white trim; 1980s onwards.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-rivitalo-rapattu-uusi": {
+   "description": "One house of a row: two storeys, white render with dark frames, mono-pitch roof; since 2005.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-rivitalo-tiili": {
+   "description": "One house of a row: single-storey (some two-storey) brick-faced row house with dark boarded panels, low roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The row house (rivitalo) of this period is very common in every town.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-rivitalo-tumma": {
+   "description": "One house of a row: dark variant, brown or black stained vertical boards, flat or mono-pitch felt roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-tiilitalo-1970": {
+   "description": "Single-storey brick-faced house, red, brown or white sand-lime brick, with dark brown fascias and window frames and a low roof, often L-shaped with a carport wing.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-tiilitehdas": {
+   "description": "Red brick factory of a mill town (Tampere, Forssa, the ironworks villages).",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-tiiliverhottu-kerrostalo": {
+   "description": "Three- to five-storey block faced in red, yellow or white brick or brick tile with a low pitched roof and glazed balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-toimisto-tiili": {
+   "description": "Four- to six-storey red or brown brick office with regular windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-tumma-puutalo": {
+   "description": "Dark variant: new house in black or dark grey boards under a black metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "fin-uusi-kerrostalo": {
+   "description": "Six- to eight-storey block since 2005, white render with dark or brick parts and fully glazed balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

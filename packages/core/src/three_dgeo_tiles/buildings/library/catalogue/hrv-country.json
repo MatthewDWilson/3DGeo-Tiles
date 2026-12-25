@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "hrv-betonska-hala": {
+   "description": "A factory or warehouse hall of precast concrete frames and panels with a strip of high windows, built from the 1960s to the 1980s and still in use.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-dalmatinska-kamena-kuca": {
+   "description": "A house of pale limestone blocks with green shutters and a barrel-tile (or, on some islands and in the hinterland, stone-slab) roof; old, or new and stone-faced.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-dalmatinska-kuca-u-nizu": {
+   "description": "One house of a row: a narrow three-storey limestone house on a lane of a Dalmatian or island town, green shutters, barrel-tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-drvena-staja": {
+   "description": "A boarded timber barn, hay store or maize crib on a low masonry base, in central Croatia, Zagorje, Posavina and Gorski kotar.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-dvojna-kuca": {
+   "description": "A pair of semi-detached family houses drawn as the pair: rendered, gabled tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-gospodarska-zgrada": {
+   "description": "The outbuilding behind an inland farmhouse: byre below and hay loft above, of brick or bare hollow block under a steep tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-gradska-kuca-zbukana": {
+   "description": "One house of a row: a one- or two-storey rendered house of the Central European kind, eaves to the street, moulded window surrounds and a carriage door, in Zagreb's older streets, Varaždin, Osijek, Karlovac and the small towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-kamena-gospodarska": {
+   "description": "A stone house, wine store (konoba) or byre of rubble limestone under barrel tile or stone slab, in Dalmatia, the islands, Istria and Lika.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-kuca-cetverostresna": {
+   "description": "A newer or enlarged family house with a hipped roof and an L-shaped plan, rendered and insulated in white or pale colours.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-kuca-nezbukana": {
+   "description": "The same family house left without render for years or for good, its orange hollow clay block and concrete ring beams showing; common in villages and town edges inland.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-kuca-s-lokalom": {
+   "description": "A two-storey family house whose ground floor is a shop, café or workshop, with the flat and its balcony above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-kuca-u-nizu": {
+   "description": "One house of a row: a row house of the suburban developments since the 1980s, rendered white, with a garage, a small balcony and a tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-lokal-zbukani": {
+   "description": "A single-storey rendered shop, café-bar, bakery or restaurant with a glazed front and a covered terrace, under a tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-moderna-kuca-tamna": {
+   "description": "A recent house of flat-roofed or low-pitched volumes in anthracite render or panels. Dark houses are uncommon; anthracite roofs and details on white houses are commoner than this all-dark look.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-najamna-zgrada": {
+   "description": "A three- to five-storey perimeter block of 1870 to 1930 in the centres of Zagreb, Rijeka, Osijek and Pula: tall storeys, stucco ornament in yellow, cream or grey, a carriage entrance.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-novogradnja": {
+   "description": "A block built since 2000: white insulated render with anthracite or wood-effect panels, loggias with glass fronts, flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-obiteljska-kuca-fasada": {
+   "description": "The family house of inland Croatia since the 1960s: ground floor, upper floor and a used attic under a steep gabled tile roof, hollow-block walls rendered cream, yellow or white, a balcony on the gable.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-panonska-kuca": {
+   "description": "The village house of Slavonia, Baranja and Podravina: single-storey, long and narrow, its gable end with two windows on the street and a covered porch (ganjak) along the yard side.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-panonska-kuca-u-nizu": {
+   "description": "One house of a row: a long single-storey house with its eaves along the street and a wide gateway to the yard, forming the continuous street fronts of Slavonian towns and villages.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-poslovna-palaca": {
+   "description": "A four-storey stuccoed block of 1870 to 1930 in a city centre, with shops below and banks, offices or public bodies above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-primorska-kuca-apartmani": {
+   "description": "The house of the Adriatic coast and islands since the 1970s: three storeys of white or cream render, a balcony or terrace on every floor (many flats let to visitors), green or brown shutters, a low roof of barrel tile.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-primorska-kuca-u-nizu": {
+   "description": "One house of a row: a narrow rendered house in yellow, pink or red ochre with shutters, on the harbour fronts and lanes of Istria and the Kvarner (Rovinj, Poreč, Lošinj).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-seoska-kuca": {
+   "description": "A low rendered farmhouse with its store and byre continuing in a wing along the yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-staja-blok": {
+   "description": "A long, low cattle, pig or poultry shed of the former co-operative farms and of today's larger holdings.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-stambena-zgrada-50e": {
+   "description": "A long four- or five-storey walk-up block of the first post-war decades: rendered brick, small balconies or loggias, a shallow tiled gable or hipped roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-stara-tvornica": {
+   "description": "A brick or rendered factory, mill, brewery or railway workshop of 1880 to 1940 with large multi-pane windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "hrv-urbana-vila": {
+   "description": "A three- or four-storey building of six to twelve flats (the 'urban villa') on a house plot, rendered, with balconies or loggias and a tiled roof; built everywhere since the 1990s, and along the coast as holiday flats.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Croatia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  }
+ }
+}

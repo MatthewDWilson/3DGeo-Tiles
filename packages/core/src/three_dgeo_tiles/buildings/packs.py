@@ -211,17 +211,28 @@ def pack_sha256(pack_id: str) -> str:
     return hashlib.sha256(parts.encode()).hexdigest()
 
 
+def load_catalogue(library: Path = LIBRARY_DIR) -> dict[str, Any]:
+    """The catalogue: ``catalogue.json`` (materials, shared and national looks) with one
+    ``catalogue/<pack_id>.json`` per pack under the key ``packs``."""
+    catalogue: dict[str, Any] = json.loads((library / "catalogue.json").read_text(encoding="utf-8"))
+    entries = dict(catalogue.get("packs") or {})
+    for path in sorted((library / "catalogue").glob("*.json")):
+        entries[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+    catalogue["packs"] = entries
+    return catalogue
+
+
 def check_library(library: Path = LIBRARY_DIR) -> list[str]:
     """Validate everything; returns the pack ids. Raises :class:`PackError`, also when
     ``library.lock`` does not match the files or ``catalogue.json`` misses a look."""
     materials = load_materials(library)
     ids = pack_ids(library)
-    catalogue = json.loads((library / "catalogue.json").read_text(encoding="utf-8"))
+    catalogue = load_catalogue(library)
     for pid in ids:
         pack = load_pack(pid, library)
         entry = (catalogue.get("packs") or {}).get(pid)
         if entry is None:
-            raise PackError(f"catalogue.json: no entry for pack {pid!r}")
+            raise PackError(f"catalogue/{pid}.json is missing")
         described = (
             set(entry.get("looks") or {})
             | set(catalogue.get("shared") or {})
