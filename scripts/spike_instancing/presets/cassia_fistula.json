@@ -120,5 +120,45 @@
       }
     ],
     "_source": "Cassia/notes.md, Pods: 45 +/- 10 cm x 2 cm (ICRAF, PROSEA, Flora of China), hanging vertically below the foliage, singly or in loose bunches of 2-6 [unsourced]; about 60 on an 11 m tree [unsourced], outer half of the crown, 15-60 % of the crown height (4.7-8.1 m with the crown base at 3.6 m); a 3-sided open tube of 2 sections (12 triangles) keeps the tree under 20k"
+  },
+  "_flower": {
+    "kind": "cassia",
+    "seed": 2,
+    "tree_height_m": 11,
+    "count": 45,
+    "shape": "cross",
+    "taper": 1.0,
+    "size_m": [
+      0.38,
+      0.38
+    ],
+    "size_jitter": 0.2,
+    "hang": "pendant",
+    "tilt_deg": 5,
+    "cluster": [
+      1,
+      3
+    ],
+    "placement": [
+      {
+        "on": "tips",
+        "share": 1,
+        "levels": [
+          3
+        ],
+        "along": [
+          0.6,
+          1.0
+        ],
+        "min_m": 4.0,
+        "max_m": 10.5,
+        "outer": 0.4,
+        "stalk_m": [
+          0.0,
+          0.05
+        ]
+      }
+    ],
+    "_source": "Cassia/notes.md, Racemes: 35 +/- 10 cm (20-60), hanging straight down from the outer twigs, golden yellow; 50-300 per tree [unsourced], 45 drawn (budget: 2 crossed cards = 4 triangles each, 180 in all, tree 19,948)"
   }
 }

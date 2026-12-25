@@ -146,6 +146,7 @@ def needle(
     green: float | None = None,
     min_area: int = 0,
     hole_max: int = 0,
+    yellow: float | None = None,
 ) -> bytes:
     """A leaf or needle cutout. ``border``: the background is the crop's edge colour (use
     it for a scan on pure white, where the sheet estimate finds nothing). ``contrast`` < 1
@@ -167,6 +168,18 @@ def needle(
         from scipy.ndimage import binary_fill_holes
 
         mask = binary_fill_holes(mask)
+    if yellow is not None:  # yellow flowers against foliage and sky (``"background": "foliage"``)
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        key = (r - b > yellow) & (r > 0.45) & (r - g > -0.08)
+        med = Image.fromarray(key.astype(np.uint8) * 255).filter(ImageFilter.MedianFilter(3))
+        mask = np.asarray(med) > 127
+        if min_area:
+            from scipy.ndimage import label
+
+            lab, _ = label(mask)
+            sizes = np.bincount(lab.ravel())
+            sizes[0] = 0
+            mask = sizes[lab] >= min_area
     if green is not None:  # the green key in place of the sheet
         key = (rgb[..., 1] - rgb[..., 0] > green) & (rgb[..., 1] - rgb[..., 2] > green / 2)
         med = Image.fromarray(key.astype(np.uint8) * 255).filter(ImageFilter.MedianFilter(3))
@@ -199,7 +212,8 @@ def needle(
     canvas[y0 : y0 + h, x0 : x0 + w, :3] = np.round(rgb * 255).astype(np.uint8)
     canvas[y0 : y0 + h, x0 : x0 + w, 3] = alpha
     canvas[canvas[..., 3] == 0, :3] = 0
-    return inst._png(inst._neutral(canvas))
+    # Flower geometry is untinted: its texture keeps the photo's colour.
+    return inst._png(canvas if yellow is not None else inst._neutral(canvas))
 
 
 def main() -> None:
@@ -215,7 +229,7 @@ def main() -> None:
         src = crop(fetch(t["url"], t["sha1"], a.cache), t["crop"])
         if t.get("rotate"):  # degrees anticlockwise, e.g. 180 for a leaf photographed tip-down
             src = src.rotate(t["rotate"], expand=True)
-        if t["kind"] in ("needle", "cutout"):
+        if t["kind"] in ("needle", "cutout", "flower"):
             blob = needle(
                 src,
                 border=t.get("background") == "border",
@@ -224,6 +238,7 @@ def main() -> None:
                 green=t.get("green_key", 0.04) if t.get("background") == "green" else None,
                 min_area=t.get("min_area", 0),
                 hole_max=t.get("hole_max", 0),
+                yellow=t.get("yellow_key", 0.3) if t.get("background") == "foliage" else None,
             )
         elif t["kind"] == "skin":
             separable = t.get("tile") == "separable"
