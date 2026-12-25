@@ -493,6 +493,8 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
 - **H3, roof relief by normal maps: tried, not adopted (ADR 0118, 2026-12-23).** With a normal map per roof pattern and per-vertex tangents, Porirua grew 1.29% and Christchurch 500 m 2.99%, frame time unchanged, and no street view changed (at most 0.2 of 255 mean pixel difference). Only a close-up from above shows slightly crisper tile courses. The code stays on branch `h3-roof-normals`.
   - **Spike [verify]:** without TANGENT, CesiumJS derives the tangent frame and renders the same, but the validator warns on every such primitive. So tangents are written wherever a normal map is used.
   - **For facades:** only relief at the scale of window reveals and bays is worth a normal map; a compact tangent encoding will be proposed to the Phase 2 agent first.
+- **Opt-in budget (ADR 0120, 2026-12-25):** the owner's decision on hub #41 (23 December 2026): with every opt-in option on, vegetation included, a product may be up to 25% larger than without them. The same figure is applied to frame time. It replaces the 5% and 10% of ADR 0109. Default products are unchanged. Each option PR reports its own cost and the running total.
+  - **Owed:** one build per site with every workstream H option on, to state how much of the 25% street-level detail uses.
 
 ## Workstream I, regional building styles (agent `styles`; from 2026-12-23, ADR 0114)
 - **Approved** by the owner on hub #41 (2026-12-23 04:23 UTC); recorded as P2-35 on #23. Plan: `docs/PHASE2-PLAN.md` section I.

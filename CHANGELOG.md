@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.123.0] — 2026-12-25
+
+- ADR 0120: a budget for opt-in detail (the owner's decision, hub #41, 23 December 2026). With every opt-in option on, detailed vegetation included, a product may be up to 25% larger, and its mean frame time up to 25% longer, than the same style with the option keys removed. Default products are unchanged. Each option PR reports its own cost and the running total. Replaces the 5% and 10% of ADR 0109. Plan §5.8 gains one bullet. Documentation only.
+
 ## [0.122.0] — 2026-12-26
 
 - Tree library 1.19.0: iconic species, second list (2). The models are giant sequoia (grove and young spire), cork oak, teak (natural and plantation), marula, mopane (cathedral and woodland) and durian (village and orchard), each tuned to a sourced form report. Marula, mopane and teak stay evergreen in `taxa.json`, and their dry-season leaf drop comes from the dry-season profiles.

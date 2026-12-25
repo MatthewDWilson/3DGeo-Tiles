@@ -490,6 +490,8 @@ Companion columns:
   | Product size | ≤ 1.5 GB |
   | Single GLB | ≤ 8 MB, except terrain L3 with texture ≤ 12 MB |
 
+- **Opt-in detail (ADR 0120):** options that a style turns on (street-level detail, detailed vegetation, building styles) share one allowance. With every option on, a product may be up to 25% larger, and its mean frame time at the fixed views up to 25% longer, than the same product with none. A product with no option on is unchanged, and the limits in the table still apply.
+
 ### 5.9 Viewer and automated visual checks
 
 - **Viewer page:** `viewer/index.html`, a static page loading CesiumJS 1.148.x from jsDelivr (pinned version; vendoring is optional):
