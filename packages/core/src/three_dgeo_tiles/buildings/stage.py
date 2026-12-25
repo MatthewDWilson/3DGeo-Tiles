@@ -1355,6 +1355,7 @@ class BuildingsStage:
         rt = style_of(ctx).section("building").get("roof_texture") or {}
         if not rt.get("relief"):
             return None
+        # the default sizes are code, not style, so a change to them must change the fingerprint
         return {"roof_normal": detail.ROOF_NORMAL_VERSION, "roof_normal_px": dict(ROOF_NORMAL_PX)}
 
     def run(
