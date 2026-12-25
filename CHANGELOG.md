@@ -2,12 +2,17 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.131.0] — 2026-12-25
+## [0.132.0] — 2026-12-25
 
 - Mapped pedestrian crossings as road markings (workstream H, ADR 0119): with the style key `road.markings.crossings`, crossings that the map tags as zebra or as two lines (signal crossings) are painted on the road, and the road's other lines stop there. Off in every shipped style, so default products are unchanged; plan §5.4 is unchanged (the marks are part of the road feature, as its other lines are).
 - Cost with the key on (Porirua, Christchurch 500 m, Kaiapoi): transport layer +0.1% to +0.3%, product under +0.1%, frame time unchanged.
 - Evidence: roof relief seen from about 10 m up (ADR 0118), for the owner's question on hub #41.
 - Fix: two older headings in this file (0.94.0 and 0.87.0) had been renumbered by mistake in 0.125.0 and 0.126.0; they are restored.
+
+## [0.131.0] — 2026-12-26
+
+- Building gallery contact sheets (workstream I): the crop no longer treats pale walls and roofs below the horizon as sky, so large low buildings (retail sheds, warehouses, factories) are drawn whole instead of as a thin strip. The 20 committed sheets in `docs/evidence/building-gallery/` are re-rendered.
+- Products are unchanged.
 
 ## [0.130.0] — 2026-12-26
 
