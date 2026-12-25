@@ -1,0 +1,45 @@
+{
+  "_note": "Young or small cypress (young C. macrocarpa, C. arizonica, C. lusitanica, C. torulosa): EZ-Tree 'Pine Small' (evergreen, one branch level, branch length falling with height) with a straight leader, 60 ascending branches (52 deg) from 4% of the height and dense scale-leaf sprays: a dense, broad cone to near the ground. H/W 1.63. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 14,
+      "1": 5.5
+    },
+    "radius": {
+      "0": 0.4,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 52
+    },
+    "children": {
+      "0": 60
+    },
+    "start": {
+      "1": 0.04
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.06
+    },
+    "force": {
+      "strength": 0.006
+    },
+    "sections": {
+      "0": 8,
+      "1": 5
+    },
+    "segments": {
+      "0": 7,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 32,
+    "size": 1.0,
+    "angle": 35,
+    "start": 0.08,
+    "sizeVariance": 0.35
+  }
+}

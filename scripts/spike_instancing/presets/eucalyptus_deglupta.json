@@ -1,0 +1,79 @@
+{
+  "_note": "Rainbow eucalyptus (Eucalyptus deglupta), open-grown park / plantation-edge tree (form.md; Forms_iconic/sea_emergents.md section 3): EZ-Tree 'Ash Medium' in deciduous growth mode (a terminal leader), with a straight, smooth, unbuttressed bole (trunk length 19, radius 0.4: DBH about 0.8-0.9 m at 30 m) clear of leaves for about 47% of the height; 9 limbs at 45 degrees from the upper half of the bole, with a slight upward force (0.004) so the ends turn up, form an open, spreading, rather flat-topped crown; 5 branches per limb at 55 degrees and 4 twigs per branch; leaves in tufts of 7 modest cards (size 0.45) on the outer 65% of each twig, for the opposite ovate leaves held near-horizontal. About 27 m tall and 15.4 m wide in model units (H:W 1.76; target 2.0, range 1.67-2.5), crown base 47% of H. Buttresses (only sometimes, 3-4 m) are not modelled. Seed 12345 (species item, batch 13, ADR 0111).",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 19,
+      "1": 7.5,
+      "2": 3.2,
+      "3": 1.2
+    },
+    "start": {
+      "1": 0.47,
+      "2": 0.3,
+      "3": 0.3
+    },
+    "angle": {
+      "1": 45,
+      "2": 55,
+      "3": 40
+    },
+    "children": {
+      "0": 9,
+      "1": 5,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.4,
+      "1": 0.4,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.18,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "start": 0.35,
+    "size": 0.45,
+    "sizeVariance": 0.3,
+    "angle": 30
+  }
+}

@@ -271,6 +271,169 @@
     "lightness": -0.12
    }
   },
+  "timber_board_vertical": {
+   "kind": "wall",
+   "label": "Vertical timber boards (board and batten, barn boarding)",
+   "generator": "boards",
+   "params": {
+    "course_m": 0.2,
+    "relief_m": 0.02,
+    "direction": "vertical"
+   },
+   "repeat_m": [
+    0.2,
+    3.0
+   ],
+   "tintable": true,
+   "roughness": 0.88,
+   "legacy_pattern": "cladding",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.2
+   }
+  },
+  "tile_hung": {
+   "kind": "wall",
+   "label": "Hung clay tile or slate on a wall",
+   "generator": "brick",
+   "params": {
+    "length_m": 0.165,
+    "course_m": 0.1,
+    "joint_m": 0.008,
+    "bond": "running",
+    "relief_m": 0.012
+   },
+   "repeat_m": [
+    0.33,
+    0.2
+   ],
+   "tintable": true,
+   "roughness": 0.88,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.18
+   },
+   "note": "Drawn as small overlapping courses; the wall colour is the tile's."
+  },
+  "flint": {
+   "kind": "wall",
+   "label": "Knapped or cobbled flint",
+   "generator": "rubble",
+   "params": {
+    "stone_m": 0.1,
+    "joint_m": 0.015,
+    "relief_m": 0.015
+   },
+   "repeat_m": [
+    1.2,
+    1.2
+   ],
+   "tintable": true,
+   "roughness": 0.9,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": 0.25
+   },
+   "note": "The mortar is lighter than the flint."
+  },
+  "metal_panel": {
+   "kind": "wall",
+   "label": "Flat metal or composite panels (zinc, rainscreen cassettes)",
+   "generator": "panels",
+   "params": {
+    "panel_m": [
+     1.2,
+     3.0
+    ],
+    "joint_m": 0.015,
+    "relief_m": 0.004
+   },
+   "repeat_m": [
+    1.2,
+    3.0
+   ],
+   "tintable": true,
+   "roughness": 0.45,
+   "legacy_pattern": "cladding",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.2
+   }
+  },
+  "adobe": {
+   "kind": "wall",
+   "label": "Earth wall: adobe, rammed earth or mud plaster",
+   "generator": "render",
+   "params": {
+    "grain_m": 0.04,
+    "relief_m": 0.008
+   },
+   "repeat_m": [
+    2.0,
+    2.0
+   ],
+   "tintable": true,
+   "roughness": 0.97,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles"
+  },
+  "hollow_clay_block": {
+   "kind": "wall",
+   "label": "Bare hollow clay block with a concrete frame",
+   "generator": "brick",
+   "params": {
+    "length_m": 0.29,
+    "course_m": 0.19,
+    "joint_m": 0.015,
+    "bond": "running",
+    "relief_m": 0.004
+   },
+   "repeat_m": [
+    0.3,
+    0.4
+   ],
+   "tintable": true,
+   "roughness": 0.93,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": 0.2
+   },
+   "note": "The frame's columns and beams are not drawn yet."
+  },
+  "ceramic_tile": {
+   "kind": "wall",
+   "label": "Small ceramic or mosaic tile cladding (pastilha, azulejo)",
+   "generator": "panels",
+   "params": {
+    "panel_m": [
+     0.1,
+     0.1
+    ],
+    "joint_m": 0.004,
+    "relief_m": 0.001
+   },
+   "repeat_m": [
+    0.1,
+    0.1
+   ],
+   "tintable": true,
+   "roughness": 0.4,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": 0.12
+   }
+  },
   "corrugated_metal": {
    "kind": "roof",
    "label": "Corrugated metal (long-run steel, iron)",
@@ -536,6 +699,177 @@
    "joint": {
     "lightness": -0.06
    }
+  },
+  "plain_clay_tile": {
+   "kind": "roof",
+   "label": "Plain (flat) clay tile",
+   "generator": "tiles",
+   "params": {
+    "length_m": 0.165,
+    "course_m": 0.1,
+    "relief_m": 0.012,
+    "profile": "flat"
+   },
+   "repeat_m": [
+    0.33,
+    0.1
+   ],
+   "tintable": true,
+   "roughness": 0.85,
+   "legacy_pattern": "tile",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.18
+   }
+  },
+  "timber_shingle": {
+   "kind": "roof",
+   "label": "Timber shingle or shake",
+   "generator": "tiles",
+   "params": {
+    "length_m": 0.12,
+    "course_m": 0.13,
+    "relief_m": 0.012,
+    "profile": "flat"
+   },
+   "repeat_m": [
+    0.6,
+    0.13
+   ],
+   "tintable": true,
+   "roughness": 0.92,
+   "legacy_pattern": "tile",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.2
+   }
+  },
+  "thatch": {
+   "kind": "roof",
+   "label": "Thatch (straw or reed)",
+   "generator": "grain",
+   "params": {
+    "grain_m": 0.01,
+    "relief_m": 0.03
+   },
+   "repeat_m": [
+    2.0,
+    2.0
+   ],
+   "tintable": true,
+   "roughness": 0.98,
+   "legacy_pattern": "gravel",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "note": "Drawn with the gravel texture until a generator exists; thick eaves are not drawn."
+  },
+  "stone_slab": {
+   "kind": "roof",
+   "label": "Stone slab or stone tile (lauze, Piode, sandstone flag)",
+   "generator": "tiles",
+   "params": {
+    "length_m": 0.4,
+    "course_m": 0.3,
+    "relief_m": 0.03,
+    "profile": "flat"
+   },
+   "repeat_m": [
+    0.8,
+    0.3
+   ],
+   "tintable": true,
+   "roughness": 0.92,
+   "legacy_pattern": "tile",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.2
+   }
+  },
+  "green_roof": {
+   "kind": "roof",
+   "label": "Planted (green) flat roof",
+   "generator": "grain",
+   "params": {
+    "grain_m": 0.03,
+    "relief_m": 0.03
+   },
+   "repeat_m": [
+    2.0,
+    2.0
+   ],
+   "tintable": true,
+   "roughness": 0.98,
+   "legacy_pattern": "gravel",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles"
+  },
+  "timber_log": {
+   "kind": "wall",
+   "label": "Squared or round log wall",
+   "generator": "boards",
+   "params": {
+    "course_m": 0.22,
+    "relief_m": 0.03,
+    "direction": "horizontal"
+   },
+   "repeat_m": [
+    2.4,
+    0.22
+   ],
+   "tintable": true,
+   "roughness": 0.9,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.18
+   }
+  },
+  "timber_shingle_wall": {
+   "kind": "wall",
+   "label": "Timber shingles on a wall",
+   "generator": "brick",
+   "params": {
+    "length_m": 0.12,
+    "course_m": 0.14,
+    "joint_m": 0.004,
+    "bond": "running",
+    "relief_m": 0.01
+   },
+   "repeat_m": [
+    0.36,
+    0.28
+   ],
+   "tintable": true,
+   "roughness": 0.92,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.18
+   },
+   "note": "Drawn as small overlapping courses; the wall colour is the shingle's."
+  },
+  "render_pebbledash": {
+   "kind": "wall",
+   "label": "Pebbledash",
+   "generator": "render",
+   "params": {
+    "grain_m": 0.012,
+    "relief_m": 0.008
+   },
+   "repeat_m": [
+    2.0,
+    2.0
+   ],
+   "tintable": true,
+   "roughness": 0.97,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles"
   }
  }
 }

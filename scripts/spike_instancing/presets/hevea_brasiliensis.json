@@ -1,0 +1,79 @@
+{
+  "_note": "Para rubber tree (Hevea brasiliensis), wild Amazon forest form: EZ-Tree 'Ash Medium' in deciduous growth mode (terminal leader) with a straight, slender, unbuttressed bole (trunk length 19, radius 0.32: DBH about 0.6 m) clear of branches for about half the height; 9 slender limbs at 42 degrees from the upper half of the bole form a narrow, conical-to-ovoid, open crown; 5 branches per limb and 4 twigs per branch; leaves in tufts of 7 small cards (size 0.42) on the outer 40% of each twig only, for the tiers of trifoliate leaves at the shoot ends. About 30 m tall and 11.5 m wide (H:W 2.65), clear bole 49% of H. Seed 12345 (genus batch 11, ADR 0111).",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 19,
+      "1": 7.5,
+      "2": 3.0,
+      "3": 1.1
+    },
+    "start": {
+      "1": 0.5,
+      "2": 0.35,
+      "3": 0.3
+    },
+    "angle": {
+      "1": 42,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 9,
+      "1": 5,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.32,
+      "1": 0.45,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "taper": {
+      "0": 0.75,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "start": 0.6,
+    "size": 0.42,
+    "sizeVariance": 0.3,
+    "angle": 40
+  }
+}

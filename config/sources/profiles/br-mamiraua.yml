@@ -1,0 +1,46 @@
+# Mamirauá várzea (ADR 0097; plan M14 item 5; the owner's option (a), hub #24): the second
+# site without LiDAR, built like Tapajós from Copernicus GLO-30, the Meta/WRI 1 m canopy height
+# and Overture, in zone 20S. INPE's EBA transect 1012 (CC BY 4.0) crosses the AOI and is the
+# LiDAR comparison, not a build input.
+id: br-mamiraua
+description: Mamirauá várzea on EBA transect 1012, Amazonas, Brazil, about 8.7 km² AOI; modelled from GLO-30 and Meta/WRI canopy height (no LiDAR) and Overture
+aoi_id: mamiraua-eba-1012
+region: br-utm20
+halo_m: 50
+sources:
+  - model.mam_eba1012_dtm
+  - model.mam_eba1012_dsm
+  - model.mam_eba1012_points
+  - copernicus.sentinel2_tci_20mkb_20240818   # ground colour evidence (10 m)
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.egm2008
+  - esa.worldcover_2021   # the context layer's land cover (ADR 0057), and the water and wet banks below
+overrides: {}
+pipeline:
+  prepare:
+    ortho: {res_m: 2.0}   # a 10 m source: no finer ortho
+  features:
+    # Overture's Solimões bank is a few straight lines and the oxbow lake is missing:
+    # WorldCover 2021 class 80 extends the mapped river to its bank, adds unmapped
+    # lakes, and marks a wet bank along the water (ADR 0097 amendment, hub #24).
+    worldcover_water: true
+  vegetation:
+    # Closed forest from the smooth 1 m modelled canopy (ADR 0100): a watershed crown
+    # bigger than allometric is replaced by trees on a jittered 8 m lattice, with crown
+    # radius 0.25 x height (about 150 crowns/ha).
+    crown_fill: {radius_per_m: 0.25, spacing_m: 8.0}
+    # Low regrowth patches without the raster's stair-steps (ADR 0106).
+    patch_smooth_m: 2.0
+    # Close up, regrowth patches as instanced shrubs when instancing is on (ADR 0107);
+    # the smoothed patch from the mid distance. Ignored while instancing is off.
+    instancing:
+      patch_shrubs:
+        models: [canopy_filler_0, canopy_filler_1, canopy_filler_2, canopy_filler_3]
+        spacing_m: 3.0
+        min_height_m: 1.5
+        crown_overlap: 0.6

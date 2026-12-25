@@ -1,0 +1,66 @@
+{
+  "_note": "Prunus cerasifera (cherry plum; in streets mostly the purple-leaved 'Pissardii' and 'Nigra'; also P. x blireana): a dense, rounded, twiggy small tree, 6-9 m, about as wide as tall (W/H ~0.9-1.0), on a short trunk (clear stem ~0.18 H) that forks low into many limbs; short level-1 limbs with laterals from their base so twigs and leaves fill the crown to its edge (no bare limbs); small leaf cards (leaves are 4-6 cm). Crown colour comes from the model's purple crown_palette. EZ-Tree 'Oak Small' + overrides.",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 52,
+      "2": 55,
+      "3": 50
+    },
+    "children": {
+      "0": 8,
+      "1": 6,
+      "2": 4
+    },
+    "start": {
+      "1": 0.4,
+      "2": 0.1,
+      "3": 0.1
+    },
+    "length": {
+      "0": 12,
+      "1": 15,
+      "2": 7,
+      "3": 2.5
+    },
+    "radius": {
+      "0": 1.1,
+      "1": 0.6
+    },
+    "taper": {
+      "1": 0.6
+    },
+    "gnarliness": {
+      "0": 0.06,
+      "1": 0.12,
+      "2": 0.18,
+      "3": 0.12
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    },
+    "sections": {
+      "0": 5,
+      "1": 4,
+      "2": 2,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 2,
+      "3": 2
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 1.55,
+    "angle": 40,
+    "start": 0.1
+  }
+}

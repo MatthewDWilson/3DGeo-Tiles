@@ -1,0 +1,59 @@
+{
+  "_note": "Monterey cypress (Cupressus macrocarpa), mature park and shelterbelt tree as in NZ: EZ-Tree 'Oak Medium' (deciduous type, so a leader plus full-length limbs) with a short, thick trunk, 12 heavy limbs rising at 60 deg from 20% of the trunk and spreading (slight downward force), and horizontal branchlet sprays (68 deg) carrying dense scale-leaf cards: a broad, low, flat-domed crown wider than tall. H/W 0.84, crown base 13% of H. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 11,
+      "1": 14,
+      "2": 5.5
+    },
+    "radius": {
+      "0": 1.5,
+      "1": 0.55,
+      "2": 0.55
+    },
+    "angle": {
+      "1": 60,
+      "2": 68
+    },
+    "children": {
+      "0": 12,
+      "1": 9
+    },
+    "start": {
+      "1": 0.2,
+      "2": 0.15
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.1,
+      "2": 0.12
+    },
+    "force": {
+      "strength": -0.005
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3
+    },
+    "segments": {
+      "0": 7,
+      "1": 5,
+      "2": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.6,
+      "2": 0.7
+    }
+  },
+  "leaves": {
+    "count": 24,
+    "size": 1.8,
+    "angle": 50,
+    "start": 0.1,
+    "sizeVariance": 0.4
+  }
+}

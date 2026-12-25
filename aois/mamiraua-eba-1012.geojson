@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "name": "mamiraua-eba-1012",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "aoi_id": "mamiraua-eba-1012",
+        "note": "The várzea site (plan M14, ADR 0097; the owner's option (a), hub #24): about 8.7 km2 (3.6 x 2.4 km) on the north bank of the Rio Solimões, Amazonas, Brazil, around km 6-10 of INPE's EBA LiDAR transect 1012: river, bank and sand bars, várzea forest and an oxbow lake. The land and the lake (two thirds of the AOI) lie in the Mamirauá Sustainable Development Reserve; the river channel is outside it. The transect inside the AOI is the LiDAR comparison."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.2473,
+              -2.7488
+            ],
+            [
+              -65.2148,
+              -2.7488
+            ],
+            [
+              -65.2148,
+              -2.7271
+            ],
+            [
+              -65.2473,
+              -2.7271
+            ],
+            [
+              -65.2473,
+              -2.7488
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

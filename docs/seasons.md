@@ -107,6 +107,46 @@ vegetation:
 - The URL parameter `season=` sets the start: a date as `MM-DD`, `clock` to follow the
   clock, or `off` to leave the trees uncoloured.
 
+## Spring blossom
+
+Flowering trees show their flowers in season (hub #47). The owner judged (24 December 2026) that a colour tint on the leaves looks wrong up close. So the tint (level 1) is only a distant view of large trees, and near flowers come from flower cards with real flower textures (level 2, to follow).
+
+- **Which trees:** a profile in `phenology_profiles.json` may carry `blossom`: a colour, a window (`start`, `end`, in days from the site's blossom base) and a `strength`, the share of the crown it covers.
+  - **Deciduous profiles with blossom:** cherry (`prunus`, blush white; `prunus-serrulata`, pink; `prunus-cerasifera`, cherry plum), magnolia, Callery pear, apple, dogwood, horse chestnut, rowan, black locust and jacaranda.
+  - **Hawthorn** (`crataegus`, creamy white), counted from the solstice (about 50 days before it; New Zealand early November, UK early May).
+  - **Evergreens:** a profile with `habit: evergreen` carries blossom only, with no autumn and no winter: the pōhutukawa (`Metrosideros`, crimson at Christmas) and the kōwhai (`Sophora`, golden yellow, mid-August to mid-October, from the solstice). Kōwhai often flower on a part-bare crown; that thinning is not drawn. An evergreen tree of a deciduous genus, such as cherry laurel, gets no seasons.
+- **The blossom base:** the spring base. Where the daily mean never falls below 10 °C (Auckland), it is the coldest day of the 31-day smoothed series plus 50 days. There is no blossom in the tropics yet.
+- **Summer flowering:** a profile with `"anchor": "solstice"` counts from the summer solstice instead. The pōhutukawa uses it and flowers from late November to late January.
+- **Sources:** the m12 agent checked the cherry (Yoshino, Kanzan type, cherry plum), magnolia, jacaranda, pōhutukawa, hawthorn and kōwhai values against published flowering dates (floras, NZPCN, Nature's Calendar, iNaturalist flowering records). Expect about ±10 days at any one site.
+- **Which trees tint:** only `"tint": "distant"` profiles, large trees whose flowers read from afar: horse chestnut, black locust, jacaranda and pōhutukawa. Their tint fades in from 300 m to 600 m from the eye (`BLOOM_NEAR_M`, `BLOOM_FAR_M`), so it shows on far trees and the canopy surfaces, never on a tree close by. Every other flowering profile (`"tint": "none"`: the cherries, magnolia, Callery pear, apple, dogwood, rowan) never tints its leaves. Its flowers are cards only.
+- **How it shows:** the colour ramps up over the first 30% of the window and fades over the last 30%. Where a large tree's crown is still bare (the jacaranda flowers almost leafless), the flowers show at that share of the crown.
+- **The URL:** `bloom=<day>` moves the blossom base for one view, and `bloom=-1` turns blossom off. `bloomnear=<m>` and `bloomfar=<m>` move the distance fade, for example `bloomnear=0&bloomfar=1` to see the tint up close when checking colours.
+- **Values:** the colours and dates are estimates, marked `[U]` in the table. Real flower textures for selected species are level 2 (the tree library).
+- **Flower cards (level 2):** a model whose `models.json` entry names `blossom_card` gets a third node in the near detail tiles: flower photos (`leaf_<kind>_blossom.png`, cut out by the m12 agent) on the same geometry as its leaves.
+  - **Where they show:** in the flowering window, cards replace leaves where a per-cell hash falls under the flowering weight, so a crown in full flower is mostly flowers and the rest stays leaf.
+  - **Close and far:** cards are drawn at every distance in the near tiles; large species also tint from afar (above).
+  - **Colour:** each card's flower pixels are scaled to the profile's sourced colour when the textures load; leaves, buds and twigs in the photo keep their colour. Photos carry their own shading, so without this they render far too dark.
+  - **Lighting:** a crown seen against the sun (looking north in New Zealand) looks much darker than from the sunlit side. That is the viewer's lighting, for leaves and flowers alike.
+  - **Which models:** the m12 agent assigns cards in a library batch.
+
+![Flower cards: cherry, jacaranda and pōhutukawa through the year, Christchurch, seen from the sunlit side](evidence/vegetation-flower-cards.jpg)
+
+## Fruit
+
+Near trees can show their fruit in season, for example jackfruit and durian hanging from the trunk, or sycamore figs in clusters on it (plan §5.4 amendment, ADR 0092 amendment, 0.118.0).
+
+- **Which trees:** only models whose `models.json` entry names `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`. Their library model has a part `fruit_<kind>` with every fruit of one tree, from the m12 agent's fruit exports (first kinds: jackfruit, durian, fig). The m12 agent adds these in a library batch. No model has fruit yet.
+- **When:** the profile's `fruit` window, `{"start": <days>, "end": <days>, "anchor": "base" | "solstice"}`.
+  - The window counts from the site's blossom base (`base`, the default) or from the summer solstice (`solstice`). It may run over the year's end, and each tree's jitter shifts it by a few days.
+  - Fruit is on or off: there is no ramp.
+  - In the tropics there is no blossom base, so use `solstice` there.
+- **Where:** only in the near detail tiles of a product built with the time slider. The fruit is a node of its own, so it shows or hides without touching the leaves. Mid-range twins, the far form and products without the slider never show fruit.
+- **The URL:** `bloom=-1` also turns off fruit whose window counts from the blossom base. `season=off` removes the seasonal shader, so fruit then shows all year, as flower cards do.
+
+![Stand-in test fruit on a test tree, inside and outside its window, and a format check with the m12 agent's jackfruit test export: not species data](evidence/vegetation-fruit-node.jpg)
+
+![Flowering profiles through the year, Christchurch and Auckland](evidence/vegetation-blossom-year.jpg)
+
 ## Driving the season from live weather
 
 The tiles hold no weather. A seasonal product carries the site's **climate-normal** dates

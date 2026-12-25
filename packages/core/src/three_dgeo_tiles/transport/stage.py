@@ -50,7 +50,6 @@ from three_dgeo_tiles.layout import at_grade_parts
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
-    StageError,
     StageResult,
     Workspace,
     _lock_inputs,
@@ -587,8 +586,9 @@ class TransportStage:
             for cell, piece in split_by_cells(geom, grid, LEVEL, within=aoi).items():
                 by_cell.setdefault(cell, []).append((fid, piece, deck))
                 placed.setdefault(fid, []).append((cell, piece))
-        if not by_cell:
-            raise StageError("no road surfaces inside the AOI")
+        if not by_cell:  # a roadless AOI (Mamirauá, ADR 0097): an empty layer, as for water
+            log.info("no road surfaces inside the AOI; the transport layer is empty")
+            return {"transport": 0}
 
         rail_lines = {
             fid: shapely.intersection(rec["geometry"], halo)

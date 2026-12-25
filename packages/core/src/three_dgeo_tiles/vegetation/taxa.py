@@ -38,6 +38,9 @@ class Taxon:
     genus: str
     epithet: str = ""
     cultivar: str = ""
+    #: An unquoted form after the epithet (``var. italica``), read by the cultivar rules
+    #: only; not part of the taxon's identity (review on #140).
+    form_word: str = field(default="", compare=False)
 
     @property
     def species(self) -> str:
@@ -94,6 +97,7 @@ def parse(
     g = (fixes or {}).get(g, g)
     rest = [w for w in words[1:] if w.lower() != g.lower()]  # genus repeated in species
     epithet = ""
+    w = ""
     for w in rest:
         lw = w.lower().strip(",")
         if lw in _RANKS:
@@ -108,7 +112,21 @@ def parse(
             epithet = lw
             break
         break  # an author (capitalised) or anything else: no epithet
-    return Taxon(g, epithet, cv)
+    form = "" if cv or not epithet else _unquoted_form(rest[rest.index(w) + 1 :])
+    return Taxon(g, epithet, cv, form)
+
+
+def _unquoted_form(words: list[str]) -> str:
+    """The word after the epithet (after a rank such as ``var.``), offered to the
+    cultivar rules only (review on #140): "Populus nigra var. italica" and "Populus nigra
+    Italica" are the Lombardy poplar as much as "Populus nigra 'Italica'". An author
+    abbreviation (``L.``) is skipped; a word no cultivar rule matches changes nothing."""
+    for w in words:
+        lw = w.lower().strip(",")
+        if lw in _RANKS:
+            continue
+        return w.strip(",") if _EPITHET.fullmatch(w.strip(",")) else ""
+    return ""
 
 
 @dataclass(frozen=True)
@@ -181,7 +199,7 @@ def resolve(
         return NONE
     if taxon.epithet and taxon.species in table.species_fixes:
         g, e = table.species_fixes[taxon.species].split(" ", 1)
-        taxon = Taxon(g, e, taxon.cultivar)
+        taxon = Taxon(g, e, taxon.cultivar, taxon.form_word)
     genus = table.genera.get(taxon.genus, {})
     leaf = str(genus.get("leaf", "")).replace("-", "")
     rule = table.species.get(taxon.species, {}) if taxon.epithet else {}
@@ -198,9 +216,10 @@ def resolve(
         ms = tuple(m for m in f["models"] if arch is not None and arch in shapes.get(m, ()))
         return Resolution(None, form, arch, ms, leaf, via)
 
-    if taxon.cultivar:  # a fastigiate or pendulous cultivar overrides its species
+    cultivar = taxon.cultivar or taxon.form_word
+    if cultivar:  # a fastigiate or pendulous cultivar overrides its species
         for form, pat in table.cultivars.items():
-            if pat.search(taxon.cultivar):
+            if pat.search(cultivar):
                 return by_form(form, "rule")
     if taxon.epithet and taxon.species in index:
         return by_model(index[taxon.species], "species")

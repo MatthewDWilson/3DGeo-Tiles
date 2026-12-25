@@ -54,6 +54,28 @@ def test_models_are_normalised(tmp_path: Path) -> None:
     assert "MIT" in m.licence
 
 
+def _part(ys: list[float]) -> inst.Part:
+    pos = np.array([[0.0, y, 0.0] for y in ys], np.float32)
+    return inst.Part(
+        "bark",
+        pos,
+        np.zeros_like(pos),
+        np.zeros((len(ys), 2), np.float32),
+        np.array([0, 1, 2], np.uint32),
+    )
+
+
+def test_trunk_base_keeps_the_origin_and_grounds_low_curtains() -> None:
+    """m12 batch 9: weeping curtains below the trunk base must not lift the tree."""
+    parts = [_part([0.0, 20.0, -4.0])]  # trunk base 0, top 20, a curtain tip 4 below
+    (low,) = inst._normalised(parts)
+    assert low.positions[:, 1].tolist() == pytest.approx([40 / 24, 10.0, 0.0])  # lifted, shrunk
+    (trunk,) = inst._normalised(parts, "trunk")
+    assert trunk.positions[:, 1].tolist() == pytest.approx([0.0, 10.0, 0.0])  # tip grounded
+    with pytest.raises(ValueError, match="expected"):
+        inst._normalised(parts, "roots")
+
+
 def test_cabbage_tree_is_deterministic() -> None:
     a, b = inst.cabbage_tree(7), inst.cabbage_tree(7)
     assert a.triangles == b.triangles > 100
@@ -377,6 +399,13 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "desert_models.py",
         "rosette_models.py",
         "amazon_models.py",
+        "clump_models.py",
+        "root_models.py",
+        "tiered_models.py",
+        "tropical_models.py",
+        "emergent_models.py",
+        "stiltpalm_models.py",
+        "baobab_models.py",
     }
     # ADR 0095: the far season codes re-run seasonal products only
     assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
@@ -429,8 +458,11 @@ def test_detail_models_are_data() -> None:
         grouped = m.get("group") and any(
             o.get("species") for o in TREE_MODELS if o.get("group") == m["group"]
         )
+        # library 1.14.0: a model drawn by shape may name no taxon (oak_medium, multistem:
+        # their taxa moved to the Quercus and Magnolia models)
+        by_shape = m.get("by_shape", True) and m.get("source") == "exported"
         assert m["shapes"] and (
-            m.get("species") or m.get("state") in ("dying", "dead", "cut") or grouped
+            m.get("species") or m.get("state") in ("dying", "dead", "cut") or grouped or by_shape
         ), m["name"]
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
@@ -508,9 +540,28 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     amazon = set(inst.GENERATED_MODELS) - {"cabbage_tree", "saguaro", "prickly_pear",
                                             "ocotillo", "fan_palm", "feather_palm",
                                             "crownshaft_palm", "tree_fern"}  # fmt: skip
+    amazon -= {n for names in inst.FORM_MODULES.values() for n in names}
     assert len(amazon) == 17  # ADR 0096: in the library, chosen by species or state only
     # library 1.6.0 on: the genus models (a size group per genus) are species-only too
     genus = {m["name"] for m in TREE_MODELS if m.get("group")}
+    genus |= {"cupressus_sempervirens"}  # library 1.10.0: a species model outside any group
+    genus |= {"acer_negundo", "ficus_small", "populus_nigra"}  # 1.11.0: the same
+    genus |= {"brachychiton_rupestris", "corylus_medium", "corylus_small", "populus_nigra_broad"}
+    genus |= {"schinus_medium", "schinus_small"}  # 1.12.0: species models, no group
+    genus |= {"picea_pungens"}  # 1.13.0: blue spruce, a species model with no group
+    genus |= {"quercus_palustris", "quercus_virginiana", "salix_medium", "salix_small"}  # 1.14.0
+    genus |= {"salix_babylonica", "prunus_serrulata", "prunus_cerasifera", "acer_palmatum"}
+    genus |= {n for names in inst.FORM_MODULES.values() for n in names}  # 1.15.0
+    genus |= {"swietenia_macrophylla", "hevea_brasiliensis", "carapa_guianensis"}  # 1.16.0
+    genus |= {
+        "dacrydium_cupressinum",
+        "fitzroya_cupressoides",
+        "eucalyptus_regnans",
+        "eucalyptus_regnans_small",
+        "eucalyptus_deglupta",
+        "ficus_religiosa",
+        "vachellia_xanthophloea",
+    }  # 1.18.0
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
@@ -610,6 +661,87 @@ def test_seasonal_glb_splits_leaves_and_carries_phenology(tmp_path: Path) -> Non
     )
 
 
+def test_flower_cards_add_a_third_node_with_flagged_codes(tmp_path: Path) -> None:
+    """Blossom level 2 (owner's §5.4 approval, hub #47, 24 Dec 2026): a model with a
+    flower card gets a third node, its leaf geometry with the untinted card material;
+    the card node's codes add BLOSSOM_FLAG, its leaf node's add CARD_FLAG (a tree with
+    no seasons stays 0); models without a card and non-seasonal tiles are unchanged."""
+    from three_dgeo_tiles.vegetation import phenology as ph
+
+    write_model(tmp_path, "m")
+    lib = inst.write_library([inst.load_exported(tmp_path, "m", "broadleaf")], tmp_path / "a")
+    tex = inst.TextureSet(
+        {**inst.texture_files().files, "leaf_t_blossom.png": inst.flower_texture("#EBA9C3")}, {}
+    )
+    pl = [
+        inst.Placement("m", (0.0, 0.0, 0.0), 0.5, (1.0, 1.0, 1.0), 0, phenology=130),
+        inst.Placement("m", (9.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 1, phenology=0),
+    ]
+    rows = [{"feature_id": f"tree:t:{k}", "feature_type": "tree"} for k in range(2)]
+    path = tmp_path / "t" / "c.glb"
+    inst.instanced_glb(path, pl, rows, lib, library_uri="../a/", seasonal=True,
+                       texture_set=tex, blossom_cards={"m": "t"})  # fmt: skip
+    doc = _glb_json(path)
+    data = path.read_bytes()
+    (n,) = struct.unpack("<I", data[12:16])
+    blob = data[20 + n + 8 :]
+    assert [nd["name"] for nd in doc["nodes"]] == ["m_leaves", "m_bark", "m_blossom"]
+
+    def values(node: dict[str, Any]) -> list[float]:
+        acc = node["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]["_FEATURE_ID_1"]
+        a = doc["accessors"][acc]
+        v = doc["bufferViews"][a["bufferView"]]
+        return np.frombuffer(blob, "<f4", a["count"], v["byteOffset"]).tolist()
+
+    leaves, bark, card = doc["nodes"]
+    assert values(leaves) == [130.0 + ph.CARD_FLAG, 0.0]
+    assert values(bark) == [0.0, 0.0]
+    assert values(card) == [130.0 + ph.BLOSSOM_FLAG, float(ph.BLOSSOM_FLAG)]
+    assert max(ph.CARD_FLAG, ph.BLOSSOM_FLAG) * 2 < 2**24  # exact as float feature IDs
+    mats = {doc["materials"][p["material"]]["name"] for p in doc["meshes"][2]["primitives"]}
+    assert mats == {"leaves_t_blossom"}
+    (mat,) = [m for m in doc["materials"] if m["name"] == "leaves_t_blossom"]
+    assert mat["pbrMetallicRoughness"].get("baseColorFactor", [1, 1, 1, 1]) == [1, 1, 1, 1]
+    # without the card the tile is the plain seasonal one
+    inst.instanced_glb(tmp_path / "t" / "s.glb", pl, rows, lib, library_uri="../a/",
+                       seasonal=True, texture_set=tex, blossom_cards={"other": "t"})  # fmt: skip
+    assert [nd["name"] for nd in _glb_json(tmp_path / "t" / "s.glb")["nodes"]] == [
+        "m_leaves",
+        "m_bark",
+    ]
+
+
+def test_blossom_card_kinds_come_from_models_json() -> None:
+    """``blossom_card`` in models.json: material and texture names, and a generated
+    fallback in the flowering colour of the model's first species with a blossom."""
+    models = [
+        {"name": "a", "source": "exported", "leaf": "prunus", "species": ["Prunus serrulata"],
+         "blossom_card": "prunus_serrulata"},
+        {"name": "b", "source": "generated", "species": ["Metrosideros excelsa"],
+         "blossom_card": "pohutukawa"},
+        {"name": "c", "source": "exported", "leaf": "oak", "species": ["Quercus robur"]},
+        {"name": "d", "source": "exported", "leaf": "x", "species": ["Nonesuch"],
+         "blossom_card": "plain"},
+    ]  # fmt: skip
+    kinds = inst.data_kinds(models)["blossom"]
+    assert kinds == {"plain": "#FFFFFF", "pohutukawa": "#C41E3A", "prunus_serrulata": "#EBA9C3"}
+    assert inst.blossom_cards(models) == {"a": "prunus_serrulata", "b": "pohutukawa",
+                                          "d": "plain"}  # fmt: skip
+    clash = [*models, {"name": "e", "species": ["Prunus cerasifera"], "blossom_card": "pohutukawa"}]
+    with pytest.raises(ValueError, match="two colours"):
+        inst.data_kinds(clash)
+    png = inst.flower_texture("#C41E3A", seed=3)
+    assert png == inst.flower_texture("#C41E3A", seed=3)  # deterministic
+    from io import BytesIO
+
+    from PIL import Image
+
+    im = np.asarray(Image.open(BytesIO(png)).convert("RGBA")).astype(int)
+    opaque = im[im[..., 3] > 0]
+    assert 0.05 < len(opaque) / (im.shape[0] * im.shape[1]) < 0.7  # cut out
+    assert (opaque[:, 0] > opaque[:, 1] + 60).mean() > 0.9  # crimson, not tinted green
+
+
 def test_instanced_materials_take_the_style_roughness(tmp_path: Path) -> None:
     """ADR 0095 (owner, hub #24): the instanced leaves and bark use the style's tree
     roughness, as the merged crowns do, so the switch from far to near stays seamless;
@@ -660,7 +792,7 @@ def test_tree_output_is_unchanged_by_the_new_parameters(
     monkeypatch.setattr(inst, "__version__", "0.0.0")
     # only the built-in kinds: a library batch adding kinds to models.json must not move
     # the pin (each kind adds its fallback textures to every library written)
-    monkeypatch.setattr(inst, "_DATA_KINDS", {"leaf": {}, "bark": {}})
+    monkeypatch.setattr(inst, "_DATA_KINDS", {"leaf": {}, "bark": {}, "blossom": {}})
     monkeypatch.setattr(inst, "MATERIALS", dict(inst._BUILTIN_MATERIALS))
     lib = inst.write_library([inst.cabbage_tree()], tmp_path / "assets", "9.9.9")
     pl = [
@@ -726,3 +858,261 @@ def test_untextured_materials_from_a_given_table(tmp_path: Path, embed: bool) ->
         inst.instanced_glb(
             tmp_path / "t" / "g.glb", pl, rows, lib, library_uri="../lib/", materials={}
         )
+
+
+def test_generated_forms_are_registered_with_their_materials() -> None:
+    """Library 1.15.0: every generator module's model is in GENERATED_MODELS, and the
+    materials and textures it adds are merged into the instancing ones."""
+    from three_dgeo_tiles.vegetation import clump_models
+
+    for mod, names in inst.FORM_MODULES.items():
+        module = __import__(f"three_dgeo_tiles.vegetation.{mod}", fromlist=["MODELS"])
+        assert set(module.MODELS) == set(names), mod
+        assert all(n in inst.GENERATED_MODELS for n in names)
+    assert clump_models.MATERIALS.items() <= inst.MATERIALS.items()
+    assert not set(clump_models.MATERIALS) & set(inst._BUILTIN_MATERIALS)  # never overrides
+    assert set(clump_models.TEXTURES) <= set(inst.texture_files().files)
+
+
+def test_card_photos_take_the_profile_colour() -> None:
+    """A flower-card photo's opaque mean is scaled to the sourced blossom colour, so the
+    card and the distant tint agree and a dark photo does not render near black."""
+    from io import BytesIO
+
+    from PIL import Image
+
+    im = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+    for x in range(4):
+        for y in range(8):
+            im.putpixel((x, y), (80 + 4 * y, 70, 95, 255))  # a dark lavender photo
+    for y in range(8):
+        im.putpixel((4, y), (60, 120, 50, 255))  # a leaf in the card
+    buf = BytesIO()
+    im.save(buf, "PNG")
+    out = np.asarray(Image.open(BytesIO(inst.card_to_colour(buf.getvalue(), "#8B7ECF"))))
+    flowers = out[:, :4]
+    assert np.allclose(flowers[..., :3].reshape(-1, 3).mean(axis=0), [0x8B, 0x7E, 0xCF], atol=1.5)
+    assert (out[:, 4] == [60, 120, 50, 255]).all()  # the leaf keeps its own colour
+    assert (out[:, 5:, 3] == 0).all()  # alpha untouched
+    assert (out[:, 5:, :3] == [0x8B, 0x7E, 0xCF]).all()  # the mip bleed takes the colour
+    assert flowers[..., 0].std() > 0  # detail kept
+
+
+def test_card_leaf_hue_is_opt_in() -> None:
+    """A card's ``leaf_hue`` keeps non-green leaves (bronze, hue about 25 degrees) out of
+    the flower mean; without the key they count as flower."""
+    rgba = np.zeros((1, 3, 4))
+    rgba[0, 0] = [240, 180, 200, 255]  # pink petal, hue about 340
+    rgba[0, 1] = [150, 90, 40, 255]  # bronze young leaf, hue about 27
+    rgba[0, 2] = [220, 180, 40, 255]  # gold (kowhai-like), hue about 47
+    assert inst.card_flowers(rgba).tolist() == [[True, True, True]]
+    assert inst.card_flowers(rgba, [10, 40]).tolist() == [[True, False, True]]
+
+
+def test_generated_forms_wind_towards_their_normals() -> None:
+    """Every generated form's triangles face the way their vertex normals do (zero-area
+    triangles aside), like the exported models, so single-sided bark is lit outside."""
+    for module in inst._form_modules():
+        for name, make in module.MODELS.items():
+            for q in make().parts:
+                p = q.positions.astype(np.float64)
+                t = q.indices.astype(np.int64).reshape(-1, 3)
+                face = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
+                real = np.linalg.norm(face, axis=1) > 1e-12
+                facing = np.einsum("ij,ij->i", face, q.normals[t].sum(axis=1))[real]
+                assert (facing > 0).all(), (name, q.name)
+
+
+def test_form_materials_do_not_depend_on_import_order() -> None:
+    """Importing a form module before ``instancing`` still registers its materials: no
+    form module may import ``instancing`` at module level (a cycle would read the
+    module's ``MATERIALS`` before it is defined)."""
+    import subprocess
+    import sys
+
+    for mod in inst.FORM_MODULES:
+        code = (
+            f"import three_dgeo_tiles.vegetation.{mod} as m\n"
+            "from three_dgeo_tiles.vegetation import instancing as inst\n"
+            "assert set(getattr(m, 'MATERIALS', {})) <= set(inst.MATERIALS), m.__name__\n"
+        )
+        subprocess.run([sys.executable, "-c", code], check=True)
+
+
+def _write_fruit(directory: Path, name: str, ys: tuple[float, float] = (20, 22)) -> None:
+    """:func:`write_model` plus an exported ``fruit_test`` part (the M12 agent's fruit
+    export layout): one quad on the trunk from ``ys[0]`` to ``ys[1]``."""
+    write_model(directory, name)
+    meta = json.loads((directory / f"{name}.json").read_text())
+    files = {}
+    y0, y1 = ys
+    for key, arr in (
+        ("position", np.array([[0, y0, 1], [2, y0, 1], [2, y1, 1], [0, y1, 1]], "<f4")),
+        ("normal", np.tile(np.array([0, 0, 1], "<f4"), (4, 1))),
+        ("uv", np.array([[0, 0], [1, 0], [1, 1], [0, 1]], "<f4")),
+        ("index", np.array([0, 1, 2, 0, 2, 3], "<u4")),
+    ):
+        f = f"{name}.fruit_test.{key}.bin"
+        (directory / f).write_bytes(arr.tobytes())
+        files[key] = f
+    meta["parts"]["fruit_test"] = {"vertices": 4, "triangles": 2, "files": files,
+                                   "fruit": True, "kind": "test", "count": 1}  # fmt: skip
+    (directory / f"{name}.json").write_text(json.dumps(meta))
+
+
+def _instance_codes(path: Path) -> dict[str, list[float]]:
+    """Node name to its instances' phenology codes (``_FEATURE_ID_1``)."""
+    doc = _glb_json(path)
+    data = path.read_bytes()
+    (n,) = struct.unpack("<I", data[12:16])
+    blob = data[20 + n + 8 :]
+    out = {}
+    for node in doc["nodes"]:
+        acc = node["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]["_FEATURE_ID_1"]
+        a = doc["accessors"][acc]
+        v = doc["bufferViews"][a["bufferView"]]
+        out[node["name"]] = np.frombuffer(blob, "<f4", a["count"], v["byteOffset"]).tolist()
+    return out
+
+
+def test_fruit_part_is_its_own_node_in_seasonal_tiles_only(tmp_path: Path) -> None:
+    """§5.4 amendment (0.118.0): a model's ``fruit_<kind>`` part is never drawn with the
+    tree; a seasonal tile gives a model with a fruit profile one more node, only the fruit,
+    sharing the transforms, codes = the fruit profile's code with the tree's jitter +
+    FRUIT_FLAG (the flag alone for a tree with no seasons). Static tiles, mid-range twins
+    and models without a fruit profile draw no fruit."""
+    from three_dgeo_tiles.vegetation import phenology as ph
+
+    _write_fruit(tmp_path, "f")
+    m = inst.load_exported(tmp_path, "f", "broadleaf", fruit_part="fruit_test")
+    assert [q.name for q in m.parts] == ["bark", "leaves_broadleaf", "fruit_test"]
+    twin = inst.mid_model(m)
+    assert not [q for q in twin.parts if q.name.startswith(inst.FRUIT_PREFIX)]
+    leafless = inst.Model("bare", tuple(q for q in m.parts if q.name != "leaves_broadleaf"),
+                          "test", "test")  # fmt: skip
+    assert [q.name for q in inst.mid_model(leafless).parts] == ["bark"]
+    lib = inst.write_library([m, twin], tmp_path / "a")
+    elm = ph.code("ulmus", -3)  # a deciduous tree: its own profile, jitter -3
+    pl = [
+        inst.Placement("f", (0.0, 0.0, 0.0), 0.5, (1.0, 1.0, 1.0), 0, phenology=elm),
+        inst.Placement("f", (9.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 1, phenology=0),
+        inst.Placement("f_mid", (5.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 2, phenology=elm),
+    ]
+    rows = [{"feature_id": f"tree:t:{k}", "feature_type": "tree"} for k in range(3)]
+    fruits = {"f": "metrosideros", "f_mid": "metrosideros"}
+    path = tmp_path / "t" / "s.glb"
+    inst.instanced_glb(path, pl, rows, lib, library_uri="../a/", seasonal=True, fruits=fruits)
+    doc = _glb_json(path)
+    assert [nd["name"] for nd in doc["nodes"]] == [
+        "f_leaves", "f_bark", "f_fruit", "f_mid_leaves", "f_mid_bark",
+    ]  # fmt: skip
+    codes = _instance_codes(path)
+    assert codes["f_leaves"] == [float(elm), 0.0]
+    assert codes["f_fruit"] == [
+        float(ph.code("metrosideros", -3) + ph.FRUIT_FLAG),
+        float(ph.FRUIT_FLAG),
+    ]
+
+    def mats(node: str) -> set[str]:
+        (nd,) = [x for x in doc["nodes"] if x["name"] == node]
+        return {doc["materials"][p["material"]]["name"]
+                for p in doc["meshes"][nd["mesh"]]["primitives"]}  # fmt: skip
+
+    assert mats("f_fruit") == {"fruit_test"}
+    assert "fruit_test" not in mats("f_bark") | mats("f_leaves")
+    (fm,) = [x for x in doc["materials"] if x["name"] == "fruit_test"]
+    assert "alphaMode" not in fm and fm["doubleSided"] is False  # opaque
+    assert fm["pbrMetallicRoughness"]["baseColorFactor"] == [1, 1, 1, 1]  # not tinted
+    img = doc["images"][doc["textures"][fm["pbrMetallicRoughness"]["baseColorTexture"]["index"]]
+                        ["source"]]  # fmt: skip
+    assert img["uri"] == "../a/fruit_test.png"
+    # the transforms are the tree's
+    (fr,) = [x for x in doc["nodes"] if x["name"] == "f_fruit"]
+    (lv,) = [x for x in doc["nodes"] if x["name"] == "f_leaves"]
+    a, b = (x["extensions"]["EXT_mesh_gpu_instancing"]["attributes"] for x in (fr, lv))
+    assert {k: a[k] for k in ("TRANSLATION", "ROTATION", "SCALE")} == {
+        k: b[k] for k in ("TRANSLATION", "ROTATION", "SCALE")
+    }
+    # a static tile, or a model without a fruit profile: no fruit anywhere
+    for name, kw in (("static.glb", {}), ("nofruit.glb", {"seasonal": True})):
+        inst.instanced_glb(tmp_path / "t" / name, pl, rows, lib, library_uri="../a/",
+                           fruits=fruits if name == "static.glb" else None, **kw)  # fmt: skip
+        d = _glb_json(tmp_path / "t" / name)
+        used = {d["materials"][p["material"]]["name"]
+                for mesh in d["meshes"] for p in mesh["primitives"]}  # fmt: skip
+        assert "fruit_test" not in used and not [x for x in d["nodes"] if "fruit" in x["name"]]
+    # the triangle count leaves the fruit out (it is drawn only in season)
+    assert inst.tile_triangles(pl[:1], lib) == 4
+
+
+def test_fruit_needs_its_part_and_a_profile_window(tmp_path: Path) -> None:
+    write_model(tmp_path, "m")
+    with pytest.raises(ValueError, match="no such part"):
+        inst.load_exported(tmp_path, "m", "broadleaf", fruit_part="fruit_x")
+    with pytest.raises(ValueError, match="must start with"):
+        inst.load_exported(tmp_path, "m", "broadleaf", fruit_part="berries")
+    models = [{"name": "a", "source": "exported", "leaf": "x",
+               "fruit": {"part": "fruit_jack", "profile": "metrosideros"}}]  # fmt: skip
+    with pytest.raises(ValueError, match="no fruit window"):
+        inst.data_kinds(models)
+    with pytest.raises(ValueError, match="unknown fruit profile"):
+        inst.data_kinds([{**models[0], "fruit": {"part": "fruit_jack", "profile": "nope"}}])
+    with pytest.raises(ValueError, match="fruit_<kind>"):
+        inst.data_kinds([{**models[0], "fruit": {"part": "jack", "profile": "metrosideros"}}])
+    assert inst.fruit_profiles(models) == {"a": "metrosideros"}
+    assert inst.fruit_part_of(models[0]) == "fruit_jack" and inst.fruit_part_of({}) is None
+    # nothing in the library has fruit yet: no kinds, no materials, no textures
+    assert inst.data_kinds()["fruit"] == {} and inst.fruit_profiles() == {}
+    # materials and textures (also for the M12 agent's kinds) only once a model has fruit
+    assert not [k for k in inst.MATERIALS if k.startswith(inst.FRUIT_PREFIX)]
+    assert not [k for k in inst.texture_files().files if k.startswith(inst.FRUIT_PREFIX)]
+    jack = [{**models[0], "fruit": {"part": "fruit_jackfruit", "profile": "metrosideros"}}]
+    with pytest.raises(ValueError, match="no fruit window"):  # a known kind still needs one
+        inst.data_kinds(jack)
+
+
+def test_fruit_parts_load_and_never_move_the_tree(tmp_path: Path) -> None:
+    """Every ``fruit_<kind>`` part of an export loads, scaled and shifted with the tree,
+    but the base and the height come from branches and leaves only; a model without
+    fruit loads exactly as before."""
+    write_model(tmp_path, "plain")
+    _write_fruit(tmp_path, "f", ys=(-5, 60))  # below the base and above the top
+    plain = inst.load_exported(tmp_path, "plain", "broadleaf")
+    f = inst.load_exported(tmp_path, "f", "broadleaf")  # fruit parts load without the key
+    assert [q.name for q in plain.parts] == ["bark", "leaves_broadleaf"]
+    assert [q.name for q in f.parts] == ["bark", "leaves_broadleaf", "fruit_test"]
+    for a, b in zip(plain.parts, f.parts[:2], strict=True):
+        assert np.array_equal(a.positions, b.positions)  # the tree is untouched
+    k = inst.REF_HEIGHT_M / 50.0
+    ys = f.parts[2].positions[:, 1]
+    assert ys.min() == pytest.approx(-5 * k) and ys.max() == pytest.approx(60 * k)
+    assert (
+        inst.library_model(plain).blob
+        == inst.library_model(inst.Model("plain", f.parts[:2], f.licence, f.source)).blob
+    )
+    assert f.crown_radius_m == pytest.approx(plain.crown_radius_m)
+
+
+def test_fruit_kinds_with_a_profile_window(monkeypatch: pytest.MonkeyPatch) -> None:
+    import copy
+
+    from three_dgeo_tiles.vegetation import phenology as ph
+
+    doc = copy.deepcopy(ph.profiles())
+    doc["profiles"]["metrosideros"]["fruit"] = {"start": 0, "end": 30, "colour": "#a0b030"}
+    monkeypatch.setattr(ph, "profiles", lambda: doc)
+    models = [{"name": "a", "source": "exported", "leaf": "x",
+               "fruit": {"part": "fruit_jack", "profile": "metrosideros"}}]  # fmt: skip
+    assert inst.data_kinds(models)["fruit"] == {"jack": "#A0B030"}
+    # a kind of the M12 agent's exports takes its own colour over the window's
+    known = [{**models[0], "fruit": {"part": "fruit_jackfruit", "profile": "metrosideros"}}]
+    assert inst.data_kinds(known)["fruit"] == {"jackfruit": "#A8A040"}
+    png = inst.fruit_texture("#A0B030", seed=4)
+    assert png == inst.fruit_texture("#A0B030", seed=4)
+    from io import BytesIO
+
+    from PIL import Image
+
+    im = np.asarray(Image.open(BytesIO(png)).convert("RGBA")).astype(float)
+    assert (im[..., 3] == 255).all()  # opaque
+    assert np.allclose(im[..., :3].reshape(-1, 3).mean(axis=0), [0xA0, 0xB0, 0x30], atol=4)

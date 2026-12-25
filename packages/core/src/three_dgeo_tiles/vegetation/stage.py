@@ -131,6 +131,26 @@ FALLBACK_REASON = (
 )
 
 
+def drop_seam_duplicates(results: dict[Any, dict[str, Any]], lidar_source: str) -> int:
+    """Drop trees whose ID another cell already gave (in step order), in place; returns
+    how many. Cells segment their own windows, so one cell can keep a crown as a
+    watershed tree while its neighbour fills the same crown from the lattice (ADR 0100),
+    and two trees on raster centres 0.5 m apart across the seam round to one ID."""
+    seen: set[str] = set()
+    dropped = 0
+    for step in sorted(results):
+        kept = []
+        for t in results[step]["trees"]:
+            fid = tree_id(lidar_source, t.get("peak_x", t["x"]), t.get("peak_y", t["y"]))
+            if fid in seen:
+                dropped += 1
+                continue
+            seen.add(fid)
+            kept.append(t)
+        results[step]["trees"] = kept
+    return dropped
+
+
 def tree_id(lidar_source: str, x: float, y: float) -> str:
     """§5.5: ``tree:<lidar source id>:<E>_<N>`` with E and N rounded to 0.5 m."""
     return f"tree:{lidar_source}:{round(x * 2) / 2:.1f}_{round(y * 2) / 2:.1f}"
@@ -311,13 +331,13 @@ def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
 #: The closed-canopy code's version (ADR 0099), in the stage fingerprint when it is on.
 CLOSED_CANOPY_ALGORITHM = "3"
 #: The crown-fill code's version (ADR 0100), in the stage fingerprint when it is on.
-CROWN_FILL_ALGORITHM = "3"
+CROWN_FILL_ALGORITHM = "4"  # 4: full-cell, decorrelated lattice jitter
 #: ADR 0106: smoothed patch outlines (``vegetation.patch_smooth_m``); in the fingerprint
 #: only where the setting is on.
 PATCH_SMOOTH_ALGORITHM = "1"
 #: ADR 0107: patches drawn as instanced shrubs in the near tiles; in the fingerprint only
 #: where ``vegetation.instancing.patch_shrubs`` is set.
-PATCH_SHRUBS_ALGORITHM = "3"  # 2: low-poly twins by default; 3: also at mid range
+PATCH_SHRUBS_ALGORITHM = "4"  # 2: low-poly twins by default; 3: also at mid range; 4: jitter
 #: Closed canopy colour (ADR 0099): one palette colour per cell of this size, and the
 #: lowest vertex of a patch shaded to this share of its colour.
 CANOPY_COLOUR_CELL_M = 6.0
@@ -709,10 +729,47 @@ EVERGREEN: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("e
 #: Models drawn at their own proportions, not stretched to the measured crown (ADR 0089).
 NO_STRETCH: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("stretch") is False)
 
+#: Crown colour gains (``"crown_gain"``, under 1 darker) of the models that set one:
+#: a drawn taxon's crown colour is scaled by its first model's gain (yew, #126).
+CROWN_GAIN: dict[str, float] = {
+    m["name"]: float(m["crown_gain"]) for m in TREE_MODELS if m.get("crown_gain") is not None
+}
+#: Crown palettes (``"crown_palette"``, ``[{colour, weight}]``) of the models that set
+#: one: a drawn taxon's crown colour comes from its first model's palette instead of the
+#: style's, for species whose hue differs (blue spruce). The gain still applies after.
+CROWN_PALETTE: dict[str, list[dict[str, Any]]] = {
+    m["name"]: [dict(c) for c in m["crown_palette"]]
+    for m in TREE_MODELS
+    if m.get("crown_palette") is not None
+}
+
+
+def _crown_colours_sha() -> str:
+    """The models' crown gains and palettes, in the fingerprint of products that draw
+    species, so their crowns rebuild whenever a model's colour changes."""
+    blob = json.dumps({"gain": CROWN_GAIN, "palette": CROWN_PALETTE}, sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
+def scaled_hex(colour: str, gain: float) -> str:
+    """``#rrggbb`` with each channel scaled by ``gain`` (clipped)."""
+    c = colour.lstrip("#")
+    rgb = [min(255, round(int(c[i : i + 2], 16) * gain)) for i in (0, 2, 4)]
+    return "#{:02x}{:02x}{:02x}".format(*rgb)
+
+
 #: Height ranges [min, max] (m) of the models that have one (ADR 0088).
 MODEL_HEIGHTS: dict[str, list[float]] = {
     m["name"]: m["height_m"] for m in TREE_MODELS if m.get("height_m")
 }
+
+
+def _draws_species(tree: Mapping[str, Any]) -> bool:
+    """Whether a style's tree section (or any of its context rules) has species weights."""
+    rules = tree.get("context_rules") or []
+    return bool(tree.get("species_weights")) or any(
+        (r.get("tree") or r).get("species_weights") for r in rules if isinstance(r, Mapping)
+    )
 
 
 @lru_cache(maxsize=32)
@@ -736,6 +793,24 @@ def _leaf_of_key(key: str) -> dict[str, str]:
 def _leaf_of(weights: Mapping[str, float]) -> dict[str, str]:
     """Each weighted taxon's leaf habit ("E", "D" or "" unknown), cached per set."""
     return _leaf_of_key(json.dumps(weights, sort_keys=True))
+
+
+#: Model name to fruit profile id, for the models in ``models.json`` with a ``fruit``
+#: (§5.4 amendment, 0.118.0).
+FRUIT_PROFILES: dict[str, str] = {
+    m["name"]: str(m["fruit"]["profile"]) for m in TREE_MODELS if m.get("fruit")
+}
+
+
+def _evergreen_fruit_profile(models: Sequence[str]) -> str | None:
+    """The fruit profile of the first of ``models`` (a tree's candidates) with a fruit
+    part, where it is evergreen: it codes a tree that has no other profile, so the
+    fruit node can show; a deciduous profile would give an evergreen tree an autumn."""
+    for name in models:
+        pid = FRUIT_PROFILES.get(name)
+        if pid is not None and phenology.profile(pid).get("habit") == "evergreen":
+            return pid
+    return None
 
 
 def candidate_models(
@@ -944,6 +1019,8 @@ class VegetationStage:
         # ADR 0104: only products that draw seasons or name species areas change
         if season_cfg:
             out["leaf_habit"] = LEAF_HABIT_VERSION
+        if _draws_species(style_of(ctx).section("tree")):
+            out["crown_colours"] = _crown_colours_sha()
         sa = ctx.config["vegetation"].get("species_areas")
         if sa:
             out["species_areas"] = leaf_habit.file_sha256(Path(str(sa["path"])).expanduser())
@@ -1074,6 +1151,7 @@ class VegetationStage:
                 ),
             }
         results = ws.parallel_steps(cjobs, vegetation_cell, ctx.workers)
+        seam_dups = drop_seam_duplicates(results, lidar_src)
 
         style = style_of(ctx)
         tree_style = style.section("tree")
@@ -1196,7 +1274,11 @@ class VegetationStage:
                 palette = (sec.get("crown_palette_by_archetype") or {}).get(
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
+                if taxon_models and taxon_models[0] in CROWN_PALETTE:
+                    palette = CROWN_PALETTE[taxon_models[0]]  # same draws as the style's
                 crown_hex = pick_colour(rng, palette)
+                if taxon_models and taxon_models[0] in CROWN_GAIN:  # after the draw
+                    crown_hex = scaled_hex(crown_hex, CROWN_GAIN[taxon_models[0]])
                 leaf_off = False
                 deciduous = False
                 if season_cfg:
@@ -1222,9 +1304,18 @@ class VegetationStage:
                         leaf_off = True
                         leaf_off_trees += 1
                 pheno_code = 0
-                if slider and deciduous:
+                bloom_pid = (
+                    phenology.blossom_profile_of(taxon) if slider and not deciduous else None
+                )
+                if slider and not deciduous and bloom_pid is None:
+                    # an evergreen that fruits needs a code for its fruit node (§5.4
+                    # amendment, 0.118.0); its leaves never change
+                    bloom_pid = phenology.fruit_profile_of(taxon) or _evergreen_fruit_profile(
+                        taxon_models or DETAIL_MODELS.get(kind, ())
+                    )
+                if slider and (deciduous or bloom_pid):
                     # its own stream: a tree's dates shift by a few days, nothing else moves
-                    pid = phenology.profile_of(taxon)
+                    pid = bloom_pid if bloom_pid is not None else phenology.profile_of(taxon)
                     jit = style.rng(f"{fid}/phenology").integers(
                         -phenology.JITTER_DAYS, phenology.JITTER_DAYS + 1
                     )
@@ -1541,6 +1632,7 @@ class VegetationStage:
             ),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
+            "seam_duplicates_dropped": seam_dups,
             "merged_into_canopy": sum(r.get("merged_into_canopy", 0) for r in results.values()),
             "off_street": {
                 "moved": sum(r.get("off_street", {}).get("moved", 0) for r in results.values()),
@@ -1752,7 +1844,14 @@ class VegetationStage:
 
         mdir = Path(str(cfg["models_dir"])).expanduser()
         models = [
-            inst.load_exported(mdir, m["name"], m["leaf"], m["bark"])
+            inst.load_exported(
+                mdir,
+                m["name"],
+                m["leaf"],
+                m["bark"],
+                m.get("base", "lowest"),
+                fruit_part=inst.fruit_part_of(m),
+            )
             if m["source"] == "exported"
             else inst.GENERATED_MODELS[m["name"]]()
             for m in TREE_MODELS
@@ -1980,6 +2079,8 @@ class VegetationStage:
                     ws.path / uri, placements + shrubs, rows, lib,
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
                     seasonal=seasonal, roughness=material.roughness,
+                    blossom_cards=inst.blossom_cards(TREE_MODELS),  # near models (level 2)
+                    fruits=FRUIT_PROFILES,  # near models (§5.4 amendment, 0.118.0)
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)

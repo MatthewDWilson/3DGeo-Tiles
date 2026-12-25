@@ -1,0 +1,73 @@
+{
+  "_note": "Ligustrum medium: tree privet (L. lucidum, glossy privet; a common street tree in Argentina, Uruguay, Brazil, Spain and Australia), about 8-12 m: EZ-Tree 'Oak Medium' in evergreen growth mode with a short trunk (crown base ~0.3 H), 15 ascending-spreading limbs at 52 deg from 15% of the trunk, dense twigs and medium leaf cards: a dense, rounded-oval evergreen crown, W/H ~0.95, widest at mid height. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 15,
+      "1": 15,
+      "2": 5.5,
+      "3": 2.2
+    },
+    "start": {
+      "1": 0.15,
+      "2": 0.12,
+      "3": 0.08
+    },
+    "angle": {
+      "1": 52,
+      "2": 48,
+      "3": 42
+    },
+    "children": {
+      "0": 15,
+      "1": 6,
+      "2": 5
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.1,
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.006
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 1.0,
+    "start": 0.0,
+    "angle": 40,
+    "sizeVariance": 0.3
+  }
+}

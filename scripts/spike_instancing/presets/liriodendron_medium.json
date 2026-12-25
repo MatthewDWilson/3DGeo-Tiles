@@ -1,0 +1,72 @@
+{
+  "_note": "Tulip tree / tulip poplar, mature street or park tree (Liriodendron tulipifera, 20-35 m; also L. chinense): EZ-Tree 'Oak Medium' (deciduous growth mode) with a tall, straight, barely tapering trunk that runs up through the crown as a central leader (length 50, gnarliness 0.02, slight upward force), 18 short ascending-spreading limbs at 58 degrees from ~25% of the height and short twigs with mid-size leaves: a tall, oblong-oval crown about twice as tall as wide (H:W 2.0), clear stem ~28% of the height, nearly even width over its middle (genus batch 5, ADR 0111). Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 50,
+      "1": 17,
+      "2": 7,
+      "3": 3.5
+    },
+    "start": {
+      "1": 0.25,
+      "2": 0.25,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 58,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 18,
+      "1": 4,
+      "2": 3
+    },
+    "radius": {
+      "0": 1.5,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.005
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 1.9,
+    "start": 0.0,
+    "angle": 40
+  }
+}
