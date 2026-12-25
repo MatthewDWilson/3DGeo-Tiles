@@ -2,9 +2,203 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.94.0] — 2026-12-23
+## [0.127.0] — 2026-12-25
 
 - Water waves, as a style option (workstream H, ADR 0117): with `water.waves` (`relief_m`, optional `roughness`) the water material gains a normal map of its own ripple pattern and tangents, so the surface shows wave relief and glints. About 23 KB a water tile (+0.2% to +0.5% of a product at the three test sites); frame time unchanged in software rendering. No shipped style sets the key, so default products are unchanged. Plan §5.4 is amended.
+## [0.126.0] — 2026-12-25
+
+- Parked cars, as a style option (workstream H, ADR 0116): a `parked_cars` key in the style's `furniture` section puts generated cars in car-park bays, the same bays the ground texture paints (mapped parking spaces, and optionally generated rows in paved car parks). `occupancy` sets the share of bays filled, and `shapes` and `colours` the mix. Furniture library 0.2.0 adds 30 car models (hatchback, sedan, SUV, ute and van in six colours, 70 triangles each); the eight earlier models are byte-identical. Cars have `class` `parked_car`, ids `furniture:rule:car:...` and `synthetic_appearance` true. No shipped style has the key, and without it stage fingerprints and output are unchanged. Measured with 55% occupancy: Porirua 3,346 cars, product +3.4%; Christchurch 500 m 28 cars, +2.5%; Kaiapoi 905 cars, +1.0%.
+## [0.125.0] — 2026-12-25
+
+- Raised footpaths as a style option (workstream H, ADR 0112; the owner's answer to P2-34). No style file sets `road.footpath`, so default products are unchanged: on the fixture every stage fingerprint equals the release before.
+  - With `road.footpath`, mapped paved footpaths of the listed classes are lifted `raise_m`, to kerb height, with a face around their outer edge.
+  - No new feature, tile, metadata field or extension. Plan §5.4 says so.
+  - Measured at Porirua, Christchurch and Kaiapoi: +0.3% to +1.2% product size, validator 0 errors and 0 warnings. With furniture and kerbs as well, Christchurch 500 m is 0.2 points over the H2 size budget (+5.2% against +5%). That is inside the opt-in budget set since (ADR 0120, 25%). Approved by the owner on hub #57 (P2-37).
+## [0.124.0] — 2026-12-26
+
+- Tree library 1.20.0 and 1.21.0: iconic species, second list (3): 17 models of 14 species.
+  - Leadwood, tembusu and narra.
+  - Notro, golden shower tree, pau-brasil and macadamia, each with a flower card.
+  - Mangosteen, which also covers the other *Garcinia*.
+  - Jackfruit, breadfruit, sycamore fig, African mahogany and sal.
+  - Japanese black pine, with an upright variant at each size, so the pines don't all lean (owner, #47).
+- The macadamia and African mahogany use leafy-shoot spray cards, so their crowns read dense (owner, #47).
+- `make_textures.py`: opt-in `rotate`, `hole_max` and `min_area` keys. Every other texture is unchanged.
+- Tree gallery: model labels are drawn 6 m nearer the eye, so low shoots no longer cut through them.
+- `docs/evidence/tree-library/batch15-contact.jpg`: the batch's models.
+
+## [0.123.0] — 2026-12-25
+
+- ADR 0120: a budget for opt-in detail (the owner's decision, hub #41, 23 December 2026). With every opt-in option on, detailed vegetation included, a product may be up to 25% larger, and its mean frame time up to 25% longer, than the same style with the option keys removed. Default products are unchanged. Each option PR reports its own cost and the running total. Replaces the 5% and 10% of ADR 0109. Plan §5.8 gains one bullet. Documentation only.
+
+## [0.122.0] — 2026-12-26
+
+- Tree library 1.19.0: iconic species, second list (2). The models are giant sequoia (grove and young spire), cork oak, teak (natural and plantation), marula, mopane (cathedral and woodland) and durian (village and orchard), each tuned to a sourced form report. Marula, mopane and teak stay evergreen in `taxa.json`, and their dry-season leaf drop comes from the dry-season profiles.
+- `docs/evidence/tree-library/batch14-contact.jpg`: the batch's models.
+
+## [0.121.0] — 2026-12-26
+
+- Tree library 1.18.0: iconic species, second list (1) (owner, hub #47, 24 Dec 2026). The models are rimu, alerce, mountain ash (old growth and regrowth), rainbow eucalyptus, sacred fig and fever tree, each tuned to a sourced form report. Rimu and alerce were drawn as a generic pine until now. "Acacia xanthophloea" now maps to the fever tree.
+- `docs/evidence/tree-library/batch13-contact.jpg`: the batch's models.
+
+## [0.120.0] — 2026-12-26
+
+- Tree library 1.17.0: flower cards on 21 models (blossom level 2; the owner's §5.4 approval on hub #47, 24 Dec 2026, and #153). In their flowering window, real flower photos replace part of the leaf cards on `prunus_serrulata`, `prunus_cerasifera`, `magnolia_small`, `jacaranda` and `pohutukawa`, and on the `_medium` and `_small` models of `pyrus`, `malus`, `cornus`, `aesculus`, `sorbus`, `robinia`, `crataegus` and `sophora`. The photos are CC0, CC BY or public domain, credited in `library.json`.
+
+## [0.119.0] — 2026-12-25
+
+- Tree library batch 11, the first iconic list (library 1.16.0; PRs #154 and #155; owner's approval on hub #47, 03:02 UTC 25 Dec). Generated forms from the M12 agent's sourced form reports: Ceiba, Dinizia and Dipteryx emergents (plank buttresses, tiered or domed crowns), Socratea and Iriartea stilt-root palms, and three baobabs (A. digitata, A. grandidieri, A. gregorii); plus the M12 agent's mahogany, rubber tree and andiroba exports. Species bark and leaf materials (bark_ceiba, leaves_ceiba, bark_dinizia, bark_dipteryx, leaves_dipteryx, bark_adansonia, bark_grandidieri, leaves_adansonia, bark_stiltpalm), with fallbacks; baobab foliage as small spray cards; registration in models.json, taxa and the catalogue. Products change where these species are placed (the Amazon and dry-tropics styles).
+
+## [0.118.0] — 2026-12-25
+
+- Seasonal fruit on near trees (plan §5.4 amendment, approved by the owner on hub #47; ADR 0092 amendment; PR #162). A `models.json` entry may carry `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`; the export's `fruit_*` part loads with the tree (normalised by branches and leaves only) and is drawn only in seasonal near tiles, as one more instanced node `<label>_fruit` with codes + FRUIT_FLAG (2^22), shown by the shader inside the profile's `fruit` window. Never in the tree's own node, mid twins, leaf-off trees, static builds or triangle budgets. Fruit windows (solstice-anchored, estimates from published months): jackfruit Mar–Sep north, durian Jun–Aug north (a compromise near the equator), sycamore fig Jul–Dec south. Fruit materials `fruit_<kind>`, opaque, with generated fallbacks. Products change: time-slider builds' `extras.phenology` gains three profile rows and `fruit_flag`; tree content unchanged until the M12 agent's fruit models are added.
+
+## [0.117.0] — 2026-12-25
+
+- Mamirauá's water from ESA WorldCover 2021 (10 m), opt-in `features.worldcover_water` (ADR 0097 amendment; PR #160, replacing #142). WorldCover water touching the mapped water extends it out to WorldCover's bank (at most 500 m; mapped islands stay land), WorldCover water clear of it becomes lakes (at least 2,500 m²), land within 30 m of water gets a new `wet_bank` ground (Amazon style 0.3.0), the terrain is lowered under each extension with a 2-cell ramp, and the observed Sentinel-2 colour applies to the new water (two darker calibration samples). Mamirauá: river 2.74 → 3.29 km², an oxbow lake of 180,608 m², 313,969 m² of wet bank; validator 0 errors, terrain QA RMSE 0.052 m. Products change: Mamirauá (opt-in); Tapajós gets new terrain and water fingerprints from the style change.
+
+## [0.116.0] — 2026-12-25
+
+- Generated models build to the same bytes on every CPU: the winding check (0.115.0) no longer flips zero-area triangles, whose cross product is rounding noise. Main's CI had failed on prickly pear's locked bytes; its hash is updated in the library 1.15.0 lock (nothing visible changes).
+
+## [0.115.0] — 2026-12-25
+
+- Generated tree bark no longer renders near black: every generated form (and the mid-range twin of every model) was wound against its normals, so the viewer culled the lit outside; `Builder.add` now orients each triangle to its normals. Leaf lobes also tile their texture every metre (`LEAF_TILE_M`), so lobe crowns no longer draw leaves metres across. Library 1.15.0 lock rebuilt (generated models only). PR #159.
+
+## [0.114.0] — 2026-12-25
+
+- Flower cards, blossom level 2 (hub #47; owner approved the §5.4 change, 24 December): a model with `blossom_card` in models.json gets a third instanced node in the near detail tiles, flower photos on its leaf geometry, codes flagged with blossom_flag (2^20) and the carded leaf with card_flag (2^21); cards replace leaves in the flowering window and are never tinted. Card photos' flower pixels are scaled to the profile's sourced colour at load (leaves, buds and twigs in the card keep theirs; the m12 agent's mask rule), and transparent pixels take the colour so mip levels don't darken distant cards. Generated flower texture as a fallback. Plan §5.4 amendment; ADR 0092 amendment; docs/seasons.md.
+
+## [0.113.0] — 2026-12-25
+
+- Spring blossom, level 1 (hub #47): flowering dates and colours in the phenology profiles (1.2.0) for cherries (Yoshino, Kanzan type, cherry plum), magnolia, Callery pear, apple, dogwood, horse chestnut, rowan, black locust, jacaranda and hawthorn, and the evergreens pōhutukawa (Christmas) and kōwhai (September). Only the large trees (horse chestnut, black locust, jacaranda, pōhutukawa) tint their crowns, and only from 300 to 600 m away (owner: a tint looks wrong up close); the others wait for flower cards (ADR 0092 amendment; docs/seasons.md). Viewer URL bloom=<day>, bloomnear=<m>, bloomfar=<m>. Products built with the slider get new fingerprints.
+
+## [0.112.0] — 2026-12-25
+
+- Modelled terrain algorithm 6 (sites without LiDAR): ground = GLO-30 minus 0.85 × canopy height, fitted on the Tapajós and Mamirauá LiDAR comparisons. Under forest, the ground error falls from 12.9 m to 5.4 m RMSE at Tapajós and from 8.4 m to 7.6 m at Mamirauá. Locks resolved earlier keep the open fill. ADR 0097 amendment; hub #24.
+
+## [0.111.0] — 2026-12-25
+
+- Water colour from the imagery (water stage algorithm 12): opt-in style option `water.observed_colour` tints each water body towards its median Sentinel-2 colour, calibrated by measured render samples; on in `styles/amazon.json` (0.2.0). Mamirauá's river renders brown, (123, 107, 89) against the observed (123, 109, 82). ADR 0097 amendment; hub #24 item 3.
+
+## [0.110.0] — 2026-12-25
+
+- Tree library 1.15.0, batch 10 (hub #47): impl's eight generated forms (0.105.0, #146) registered as library models, so the right trees draw them: `norfolk_pine` (Norfolk and Cook pine, off the generic araucaria), `terminalia` (tropical almond), `banyan` (Indian banyan, Moreton Bay fig), `mangrove` (red mangrove, with stilt roots; grey mangrove, *Avicennia*, keeps the plain mangrove shape), `bamboo` (with a new generated culm texture), `cholla`, `coconut_palm` and `frangipani`. The library zip `trees-1.15.0.zip` is attached to the release.
+- `vegetation/instancing.py`: `FORM_MODULES` lists the generated form modules; their factories join `GENERATED_MODELS`, and their materials and textures are merged after the built-in ones, only where a model uses them (agreed with impl).
+- `taxa.json` 1.12.0: the Norfolk pine, tiered broadleaf, banyan, coconut palm, frangipani and cholla forms draw these models; *Ficus benghalensis* and *F. macrophylla* go to the banyan form; *Plumeria obtusa* is evergreen.
+- `docs/evidence/tree-library/batch10-contact.jpg`: the batch's eight models.
+
+## [0.109.0] — 2026-12-25
+
+- Tree library 1.14.0, batch 9 of the models (hub #22, #47): species that look clearly different inside genera the library already draws, and the oaks:
+  - **Oaks:** `quercus_medium` and `quercus_small` (English oak, *Q. robur*, 329k inventory trees, and the other deciduous broad oaks; off the generic `oak_medium`); `quercus_palustris` (pin oak); `quercus_ilex` and `quercus_ilex_small` (holm oak and the other evergreen oaks, cork oak among them); `quercus_virginiana` (live oak and coast live oak, a crown about twice as wide as tall).
+  - **Magnolia:** `magnolia_medium` (southern magnolia, evergreen) and `magnolia_small` (saucer and star magnolias, deciduous), off the generic `multistem`.
+  - **Willows:** `salix_medium`, `salix_small` and `salix_babylonica` (weeping willow, whose curtains hang to about 5% of its height, with `"base": "trunk"` from 0.106.0).
+  - **Cherries:** `prunus_serrulata` (Japanese flowering cherry) and `prunus_cerasifera` (cherry plum, purple crown), off `prunus_small`; **Japanese maple** `acer_palmatum`, off `acer_small`.
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). The library zip `trees-1.14.0.zip` is attached to the release.
+- `taxa.json` 1.11.0: leaf habit for the evergreen oaks and the deciduous magnolias; Michelia → Magnolia; *Q. × warei* goes to the column form; 'Tortuosa' no longer counts as weeping; 58 more `species_fixes`.
+- `docs/evidence/tree-library/batch9-contact.jpg`: the batch's 14 models.
+
+## [0.108.0] — 2026-12-25
+
+- Tree library 1.13.0, batch 8 of the genus models (hub #22, #47), the next trees by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Abies (fir), Sequoia (coast redwood; giant sequoia uses it too), Grevillea (silky oak), Banksia, Syzygium (lilly pilly), Eugenia, Myrcia, Umbellularia (California bay), Erythrina (coral tree), Delonix (flame tree, which leaves the generic `raintree` model), Syringa (tree lilac), Sambucus (elder), Mangifera (mango) and Tecoma (yellow bells).
+  - **Black pine** (`pinus_nigra`, `pinus_nigra_small`) and **blue spruce** (`picea_pungens`, a species model), with crown colours from `crown_palette` (0.104.0).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only. The library zip `trees-1.13.0.zip` is attached to the release.
+- `taxa.json` 1.10.0: Eugenia, Erythrina, Mangifera and Myrcia join the genera; Tecomaria → Tecoma; 62 more `species_fixes`, among them the inventory "Eugenia" that are Syzygium and the current names *Acmena smithii* and *Waterhousea floribunda* → Syzygium.
+- `scripts/phenology/build_profiles.py` writes version 1.1.0, so regenerating from the table reproduces `phenology_profiles.json` (impl's ginkgo colours, #139).
+- `docs/evidence/tree-library/batch8-contact.jpg`: the batch's 31 models.
+
+## [0.107.0] — 2026-12-24
+
+- Water layer always loads, like the terrain (ADR 0015 amendment; water algorithm 11): far water tiles were dropped beyond about 2 km, leaving tile-shaped dark steps on wide rivers (Mamirauá, hub #24). Water products get new fingerprints.
+
+## [0.106.0] — 2026-12-24
+
+- Tree library: optional models.json key `base` for exported models; `"trunk"` keeps the trunk base as the origin and lays geometry below it on the ground, so weeping curtains can hang low without lifting the tree (m12, batch 9). No model uses it yet; no product change.
+
+## [0.105.0] — 2026-12-24
+
+- Tree library gallery: a model's own `crown_palette` and `crown_gain` now colour it, as in the products (blue spruce, yew).
+- Tree library generators for eight new forms (hub #47): Norfolk Island pine and tropical almond (tiered whorls), banyan and mangrove (aerial and stilt roots), bamboo and cholla, coconut palm and frangipani; a procedural bamboo culm texture. Code only: m12 registers and builds them into the library later. Instanced products get new fingerprints once, because the generator files are part of them (ADR 0090).
+
+## [0.104.0] — 2026-12-24
+
+- Tree library: optional per-model `crown_palette` (`[{colour, weight}]`), drawn instead of the style's crown palette for a hue the style can't give (blue spruce, m12 batch 8). The vegetation fingerprint of species-drawing products now hashes every model's crown gain and palette (ADR 0111 amendment).
+
+## [0.103.0] — 2026-12-24
+
+- Tree library follow-up to batch 5 (#126): the stone-pine form draws the `pinus_pinea` models; a new `columnar_conifer` form (Italian and Leyland cypress, *Calocedrus*, *Libocedrus*) draws `cupressus_sempervirens`, while broadleaf fastigiate cultivars keep `columnar`, which now also draws the Lombardy poplar model `populus_nigra` (so *Populus nigra* 'Italica' reaches it, and so do the unquoted spellings "var. italica", "Italica" and "cv. Italica": `taxa.parse` now offers the word after the epithet to the cultivar rules only); Ginkgo's autumn colours are a uniform golden yellow (phenology profiles 1.1.0); yew crowns are 30% darker through a new model field `crown_gain` (taxa 1.9.0). Changes the trees where styles draw these taxa (Canterbury, eastern Ontario).
+
+## [0.102.0] — 2026-12-24
+
+- Tree library 1.12.0, batch 7 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), the next trees by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Cercis (redbud), Melia (chinaberry), Citrus, Ligustrum (tree privet), Amelanchier (serviceberry), Castanea (sweet chestnut), Bauhinia, Brachychiton (kurrajong), Ostrya (hop-hornbeam), Catalpa, Arbutus (madrone, strawberry tree) and Pseudotsuga (Douglas fir), plus Scots pine (`pinus_sylvestris`, `pinus_sylvestris_small`).
+  - **Species models** (no group, every height), where a genus has two forms: the weeping pepper tree (`schinus_medium`, *S. molle*, now off the generic `weeping` model) and Brazilian pepper (`schinus_small`); Turkish hazel (`corylus_medium`, a cone) and common hazel (`corylus_small`, a clump); the bottle tree (`brachychiton_rupestris`); and the broad black poplars and cottonwood (`populus_nigra_broad`). Bare *Populus nigra* now resolves to the broad form; the Lombardy column keeps its Lombardy names.
+  - **After the owner's look:** smaller leaf cards on Catalpa and Arbutus, and shorter, slimmer main limbs on the weeping pepper tree (hub #47).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). The Ostrya leaf is an 1812 Michaux plate that Commons marks "No known copyright restrictions" (Flickr Commons); it is recorded as public domain by age. Chosen by species input only. The library zip `trees-1.12.0.zip` is attached to the release.
+- `taxa.json` 1.8.0: 54 more `species_fixes` (misspellings and synonyms in the 15 genera, plus *Citrus citrinus* → *Melaleuca citrina*).
+- `docs/evidence/tree-library/batch7-contact.jpg`: the batch's 34 views, including autumn serviceberry and chestnut.
+
+## [0.101.0] — 2026-12-24
+
+- Tree library 1.11.0, batch 6 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), the next items by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Ailanthus, Ilex (holly), Lagerstroemia (crape myrtle), Acacia, Albizia, Cornus (dogwood), Ficus (street figs), Morus (mulberry), Tsuga (hemlock), Thuja, Juniperus, Araucaria, Carya (hickory, pecan) and Melaleuca (paperbark; the small size also serves the bottlebrushes, *Callistemon*).
+  - **Species models** (no group, every height): `acer_negundo` (box elder), `populus_nigra` (Lombardy poplar, chosen by its Lombardy names only) and `ficus_small` (common fig, chosen for *Ficus carica* only).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only. The library zip `trees-1.11.0.zip` is attached to the release.
+- `taxa.json` 1.7.0: about 70 more `species_fixes` (misspellings, and synonyms such as *Acacia karroo* → *Vachellia*, *Thuja orientalis* → *Platycladus* and the bottlebrushes → *Melaleuca*).
+- `docs/evidence/tree-library/batch6-contact.jpg`: the batch's views, including autumn dogwood and a winter Lombardy poplar.
+
+## [0.100.0] — 2026-12-24
+
+- Tree library 1.10.0, batch 5 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), ranked by frequency across the city inventories, OSM and GBIF:
+  - **New Zealand natives:** tōtara (Podocarpus), kahikatea (Dacrycarpus), Pittosporum, lancewood (Pseudopanax; its small size is the juvenile), ribbonwood (Plagianthus), lacebark (Hoheria) and kōwhai (Sophora).
+  - **Conifers:** macrocarpa (Cupressus), yew (Taxus) and Cedrus.
+  - **Broadleaves:** sweetgum (Liquidambar), walnut (Juglans), tulip tree (Liriodendron), olive (Olea) and Ginkgo.
+  - **Species models:** `cupressus_sempervirens` (Italian cypress, a column) and `pinus_pinea` with `pinus_pinea_small` (stone pine).
+
+  Each genus is a medium and a small EZ-Tree model in one size group, with its own Wikimedia Commons leaf and bark textures (CC BY, CC0 or public domain; credited in `library.json`). Chosen by species input only.
+- `taxa.json` 1.6.0: eight more `species_fixes` (impl's notes on #125); bare "Sophora" maps to kōwhai again.
+- `docs/evidence/tree-library/batch5-contact.jpg`: the batch's 35 views, including autumn ginkgo and sweetgum.
+
+## [0.99.0] — 2026-12-24
+
+- Vegetation lattice without rows (ADR 0100 amendment; the owner, hub #24): the crown-fill and shrub lattice now has independent x and y jitter (SplitMix64) over the middle 70% of each cell, instead of tied jitters that put every filled tree on one of four diagonal lines per cell. Cell-seam duplicate trees are dropped and counted (`seam_duplicates_dropped`). Changes the trees at the Amazon sites (Tapajós: 50,555 → 50,439 trees); other sites are unchanged.
+
+## [0.98.0] — 2026-12-24
+
+- Mamirauá várzea site (ADR 0097; plan M14 item 5, the owner's option (a), hub #24): profile `br-mamiraua` and AOI `mamiraua-eba-1012`, about 8.7 km² on the north bank of the Rio Solimões around km 6–10 of INPE's EBA LiDAR transect 1012. It is built like Tapajós from Copernicus GLO-30, the Meta/WRI 1 m canopy height, Sentinel-2 (20MKB, 2024-08-18) and Overture, in region `br-utm20`. Two fixes it needed: an Overture record that spans the globe no longer reaches GEOS with infinite coordinates (its far parts are dropped in the region's projection), and a roadless AOI gets an empty transport layer, as an AOI without water already gets an empty water layer. The modelled terrain (algorithm 5) no longer takes GLO-30's flattened water as ground (it is the water surface, with a nominal bed 1 m below and modelled water returns at it): at Mamirauá the river had pulled the várzea floor down (ground under forest against the EBA LiDAR: −8.2 m before, −5.0 m after). `scripts/evaluate/mamiraua_lidar.py` measures it. Existing sites are unchanged.
+
+## [0.97.0] — 2026-12-24
+
+- Building style packs for every region of the survey (workstream I): 71 packs and 3,425 looks across New Zealand, Australia, Brazil, Canada, Switzerland, Germany, Spain, the United Kingdom, Luxembourg and the United States. Confidence is low for most: weights are judgement from the survey.
+- National looks: `library/national/<iso3>.json` holds the looks used in more than one region of a country (321 in all). A pack takes one like a shared look, with `{"use": id, "weight": w}`, and may now also override `roof` (`materials`, `fallback_palette`, `eaves_m`). The 3,425 looks come from 1,126 definitions.
+- Three wall materials: `timber_log`, `timber_shingle_wall`, `render_pebbledash`.
+- Gallery preview, from the owner's look (hub #41, 2026-12-23 21:01 UTC): walls above the line where the roof slope begins are plain (no windows cut by a roof), the wall is carried up where wide eaves would cut the top windows, and the bay a front door stands in has no ground-floor window.
+- Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.96.0] — 2026-12-24
+
+- Building style library 0.2.0 (ADR 0115; workstream I): ten style packs with 446 looks, one region for each pilot country of the survey (Canterbury, New South Wales, South East and East England, Rhine-Ruhr, Swiss Mittelland, Luxembourg, Mediterranean Spain, Southeast Brazil, Ontario, US Midwest). Each class has five to seven looks (three to seven for towers), at the owner's request.
+- Shared looks: `library/shared.json` holds 27 buildings that are the same in many countries (curtain-wall tower, precast office, steel portal shed and others). A pack takes one with `{"use": id, "weight": w}` and may override `typical` and `wall_palette`; 116 of the 446 looks are taken this way.
+- Pack format additions, all optional: `typical.plan` (rect, L, T, U) and `typical.wing_m`, `porch`, `door.kind`, `door.width_m`, `door.height_m`; roof forms half_hip, gambrel, mansard and sawtooth; seven wall and five roof materials.
+- Gallery preview: doors with frame, leaf, glass and step; porches, verandas, canopies, arcades and balconies; eaves overhang; non-rectangular plans; each look in two colours; a row view. `scripts/catalogue/building_gallery_shots.py --sheets` writes contact sheets (`docs/evidence/building-gallery/`).
+- The owner looked at the contact sheets and approved the merge (hub #41, 2026-12-23 21:01 UTC). Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.95.0] — 2026-12-24
+
+- ADR 0118 (workstream H): roof relief by normal maps was tried and is not adopted. It cost 1.3% to 3.0% of a product and changed nothing visible from street level. Documentation only; products are unchanged.
+
+## [0.126.0] — 2026-12-25
+
+- Building style library 0.1.0 (ADR 0115, step 1; workstream I): `buildings/library/` holds the material list (12 wall and 12 roof materials), the pack schema, a lock file, and the first style pack, `nzl-canterbury` (25 looks over 8 building classes, with `no_lidar` templates for 7 classes). House wall and roof shares follow the survey in `docs/reference/building-styles/`. Packs are CC BY 4.0 and ship no image files.
+- `buildings/templates.py` (flat, shed, gable and hip template shapes) and `buildings/packs.py` (load and check packs; `python -m three_dgeo_tiles.buildings.packs --write-lock`).
+- Building gallery: `scripts/catalogue/building_gallery.py` writes a static CesiumJS page (`viewer/building-gallery/`) with every look of a pack on a grid, a region switch and a 1.8 m figure. Walls are a plain preview until the facade renderer draws them. `docs/catalogue/building-gallery.md`; screenshots in `docs/evidence/building-gallery/`.
+- The owner looked at the gallery and approved the merge (hub #41, 2026-12-23 17:01 UTC). Nothing in a build uses the library yet, so products are unchanged.
 
 ## [0.93.0] — 2026-12-23
 
@@ -32,7 +226,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Building-style survey (workstream I, part 1): `docs/reference/building-styles/` with the method, ten pilot countries (NZL, AUS, USA, CAN, CHE, LUX, DEU, GBR, ESP, BRA; 71 regions, 497 region-and-class rows, 521 sources) and measured statistics from 12 of our own products. A first pass by desk research: no row has high confidence, and roof forms, colours and the non-residential classes are judgement almost everywhere. `scripts/catalogue/building_styles_join.py` joins and checks the tables; `scripts/catalogue/building_style_stats.py` reads the measured statistics from built products. No product changes.
 
-## [0.87.0] — 2026-12-23
+## [0.125.0] — 2026-12-25
 
 - Tree library 1.8.0, batch 3 of the genus models (hub #47; the owner's look: "1-4 OK"): Pyrus, Aesculus, Celtis, Robinia and Sorbus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false). The library zip `trees-1.8.0.zip` is attached to the release.
 - `taxa.json` 1.4.0: the Pyrus genus form changes from `small_round` to `broad_round` (Callery pear is a 10–15 m tree); the pear names found in the inventories (Callery pear spellings and cultivars) are listed on the pear models; `species_fixes` gains three misspellings (Carpinus caroliana, Carpinus turczaninovii, Picea omorica), which leave the model lists.

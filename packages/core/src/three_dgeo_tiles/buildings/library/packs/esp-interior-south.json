@@ -1,0 +1,1280 @@
+{
+ "format": 1,
+ "id": "esp-interior-south",
+ "version": "0.1.0",
+ "region": "esp-interior-south",
+ "name": "Southern Meseta: La Mancha and Extremadura, Spain",
+ "description": "Low whitewashed village rows of one and two storeys under pale curved tile, with barred windows and large yard doors; the smallest and lowest apartment blocks in Spain; white farmsteads round a yard.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/ESP.md",
+  "confidence": "low",
+  "note": "Shares of the three housing classes, storeys and eras come from the 2011 building census. Every share of wall material, roof material and roof form is the survey's judgement, because no Spanish statistic records them. Colours are the survey's (a few photographs) or the compiler's. Every non-residential look copies one national pattern and is judgement. National looks (library/national/esp.json) and shared looks are taken by reference. Nothing is measured: there is no built site in Spain. Not yet checked by a person. No web request was made: survey in the repository and the compiler's own knowledge."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "use": "med-rendered-villa",
+    "weight": 0.3,
+    "wall_palette": [
+     {
+      "colour": "#f4f1e8",
+      "weight": 0.75
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.2
+     },
+     {
+      "colour": "#d9b36c",
+      "weight": 0.05
+     }
+    ]
+   },
+   {
+    "id": "man-whitewashed-low-house",
+    "label": "Single-storey whitewashed house with window grilles",
+    "weight": 0.28,
+    "eras": "pre-1941 to 1980",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f7f5ee",
+       "weight": 0.85
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "base": {
+     "height_m": 0.9,
+     "colour": "#8f8a80"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.24,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.6,
+     "frame": {
+      "colour": "#3b2a1e"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.9,
+      "concrete_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9c5a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d2a57c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 13.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 18,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      6.0
+     ]
+    }
+   },
+   {
+    "use": "med-ochre-gable-house",
+    "weight": 0.12,
+    "wall_palette": [
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.6
+     },
+     {
+      "colour": "#d9b36c",
+      "weight": 0.4
+     }
+    ]
+   },
+   {
+    "use": "med-brick-house",
+    "weight": 0.12,
+    "typical": {
+     "storeys": 1
+    },
+    "wall_palette": [
+     {
+      "colour": "#a8553a",
+      "weight": 0.6
+     },
+     {
+      "colour": "#c9a36b",
+      "weight": 0.25
+     },
+     {
+      "colour": "#b9694a",
+      "weight": 0.15
+     }
+    ]
+   },
+   {
+    "use": "med-stone-house",
+    "weight": 0.08,
+    "wall_palette": [
+     {
+      "colour": "#b0a898",
+      "weight": 0.6
+     },
+     {
+      "colour": "#9a9a94",
+      "weight": 0.25
+     },
+     {
+      "colour": "#c9a77a",
+      "weight": 0.15
+     }
+    ],
+    "note": "Granite and quartzite houses of the hills of north Cáceres and the Toledo mountains."
+   },
+   {
+    "use": "med-flat-white-house",
+    "weight": 0.07,
+    "typical": {
+     "storeys": 1
+    }
+   },
+   {
+    "use": "med-dark-modern-villa",
+    "weight": 0.03
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "man-whitewashed-row-house",
+    "label": "Two-storey whitewashed row house with a yard door",
+    "weight": 0.3,
+    "eras": "pre-1941 to 1980",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f7f5ee",
+       "weight": 0.85
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "base": {
+     "height_m": 0.9,
+     "colour": "#8f8a80"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.24,
+     "height": 0.45,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.5,
+     "frame": {
+      "colour": "#3b2a1e"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.2,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.9,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9c5a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d2a57c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "iron balcony at the upper door"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "man-whitewashed-low-row-house",
+    "label": "Single-storey whitewashed row house",
+    "weight": 0.27,
+    "eras": "pre-1941 to 1980",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f7f5ee",
+       "weight": 0.85
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "base": {
+     "height_m": 0.9,
+     "colour": "#8f8a80"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.2,
+     "width": 0.22,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.5,
+     "frame": {
+      "colour": "#3b2a1e"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.9,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9c5a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d2a57c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.15
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 13.0,
+     "roof_form": "gable",
+     "pitch_deg": 17
+    }
+   },
+   {
+    "use": "med-rendered-adosado",
+    "weight": 0.15
+   },
+   {
+    "use": "med-town-house-white",
+    "weight": 0.15,
+    "wall_palette": [
+     {
+      "colour": "#f7f5ee",
+      "weight": 0.85
+     },
+     {
+      "colour": "#f4f1e8",
+      "weight": 0.1
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.05
+     }
+    ]
+   },
+   {
+    "use": "med-brick-adosado",
+    "weight": 0.08,
+    "wall_palette": [
+     {
+      "colour": "#a8553a",
+      "weight": 0.6
+     },
+     {
+      "colour": "#c9a36b",
+      "weight": 0.25
+     },
+     {
+      "colour": "#b9694a",
+      "weight": 0.15
+     }
+    ]
+   },
+   {
+    "id": "man-hill-stone-row-house",
+    "label": "Stone or slate village house of the hills",
+    "weight": 0.05,
+    "eras": "pre-1941",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#4f4a44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b0a898",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.6,
+     "width": 0.2,
+     "height": 0.3,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.3,
+     "frame": {
+      "colour": "#5a4030"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.0,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.55,
+      "slate": 0.45
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.55
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.45
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "med-tiled-low-block",
+    "weight": 0.3,
+    "typical": {
+     "storeys": 3
+    },
+    "wall_palette": [
+     {
+      "colour": "#f4f1e8",
+      "weight": 0.75
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.2
+     },
+     {
+      "colour": "#d9b36c",
+      "weight": 0.05
+     }
+    ]
+   },
+   {
+    "id": "man-brick-tiled-low-block",
+    "label": "Three-storey facing-brick block under a tiled roof",
+    "weight": 0.25,
+    "eras": "1961-2011",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8553a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#c9a36b",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b9694a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "shutters": 0.9,
+     "frame": {
+      "colour": "#e6e6e0"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "concrete_tile": 0.3,
+      "clay_barrel_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9c5a3c",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.55,
+     "kind": "small projecting balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 18.0,
+     "depth_m": 13.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "use": "med-brick-block",
+    "weight": 0.2,
+    "typical": {
+     "storeys": 4
+    },
+    "wall_palette": [
+     {
+      "colour": "#a8553a",
+      "weight": 0.6
+     },
+     {
+      "colour": "#c9a36b",
+      "weight": 0.25
+     },
+     {
+      "colour": "#b9694a",
+      "weight": 0.15
+     }
+    ]
+   },
+   {
+    "use": "med-rendered-balcony-block",
+    "weight": 0.2,
+    "typical": {
+     "storeys": 4
+    },
+    "wall_palette": [
+     {
+      "colour": "#f4f1e8",
+      "weight": 0.5
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.5
+     }
+    ]
+   },
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.05,
+    "typical": {
+     "storeys": 6
+    },
+    "note": "Judgement (concrete 0.05)."
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.3,
+    "note": "Judgement: national pattern (precast 0.30)."
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.25,
+    "note": "Judgement: national pattern (metal cladding 0.25)."
+   },
+   {
+    "use": "med-rendered-shop",
+    "weight": 0.2
+   },
+   {
+    "use": "med-brick-shop",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.1,
+    "typical": {
+     "storeys": 1
+    },
+    "note": "Judgement: national pattern (glass 0.10)."
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.35,
+    "note": "Judgement: national pattern (glass curtain 0.35)."
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.25,
+    "note": "Judgement: national pattern (precast 0.15 plus concrete 0.10)."
+   },
+   {
+    "use": "med-brick-office",
+    "weight": 0.2
+   },
+   {
+    "use": "med-stone-clad-office",
+    "weight": 0.1
+   },
+   {
+    "use": "med-rendered-office",
+    "weight": 0.1
+   }
+  ],
+  "tower": [
+   {
+    "use": "med-brick-residential-tower",
+    "weight": 0.35,
+    "typical": {
+     "storeys": 12
+    }
+   },
+   {
+    "use": "med-terrace-residential-tower",
+    "weight": 0.3,
+    "typical": {
+     "storeys": 12
+    }
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.2,
+    "typical": {
+     "storeys": 12
+    },
+    "note": "Judgement."
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.15,
+    "typical": {
+     "storeys": 14
+    },
+    "note": "Judgement: towers are rare here (Albacete, Badajoz)."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "esp-panel-and-sheet-nave",
+    "weight": 0.25
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.25,
+    "note": "Judgement: national pattern (metal cladding 0.25)."
+   },
+   {
+    "use": "med-block-workshop",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.15,
+    "note": "Judgement: national pattern (the rest of precast 0.40)."
+   },
+   {
+    "use": "med-brick-factory",
+    "weight": 0.15
+   },
+   {
+    "use": "med-sawtooth-factory",
+    "weight": 0.05
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "man-whitewashed-farmstead",
+    "label": "Whitewashed farmstead round a yard",
+    "weight": 0.32,
+    "eras": "pre-1941 to 1960",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f7f5ee",
+       "weight": 0.85
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "base": {
+     "height_m": 0.9,
+     "colour": "#8f8a80"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 4.5,
+     "storey_m": 3.2,
+     "width": 0.16,
+     "height": 0.35,
+     "sill_m": 1.1,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.4,
+     "frame": {
+      "colour": "#3b2a1e"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.8,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9c5a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d2a57c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 34.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 18,
+     "plan": "U",
+     "wing_m": [
+      9.0,
+      18.0
+     ]
+    }
+   },
+   {
+    "use": "masia-rendered",
+    "weight": 0.18,
+    "wall_palette": [
+     {
+      "colour": "#f7f5ee",
+      "weight": 0.85
+     },
+     {
+      "colour": "#f4f1e8",
+      "weight": 0.1
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.05
+     }
+    ],
+    "note": "Stands for the two-storey whitewashed farmhouse with a wing."
+   },
+   {
+    "use": "med-block-farm-shed",
+    "weight": 0.15
+   },
+   {
+    "id": "man-stone-farm-building",
+    "label": "Bare stone farm building of the dehesa and the hills",
+    "weight": 0.15,
+    "eras": "pre-1941 to 1960",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#b0a898",
+       "weight": 0.55
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4f4a44",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.5,
+     "storey_m": 3.0,
+     "width": 0.12,
+     "height": 0.2,
+     "sill_m": 1.5,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      1
+     ],
+     "shutters": 0.2,
+     "frame": {
+      "colour": "#5a4030"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.2,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.85,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9c5a3c",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "man-white-farm-range",
+    "label": "Long whitewashed store or sheep shed",
+    "weight": 0.1,
+    "eras": "1941-1980",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.8
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 5.0,
+     "storey_m": 3.5,
+     "width": 0.1,
+     "height": 0.15,
+     "sill_m": 2.0,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      1
+     ],
+     "shutters": 0.0,
+     "frame": {
+      "colour": "#5a4030"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.5,
+      "fibre_cement": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8f8f8a",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.1,
+    "note": "Judgement (metal cladding 0.10)."
+   }
+  ]
+ },
+ "no_lidar": {
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.75,
+    "2": 0.2,
+    "3": 0.05
+   },
+   "storey_m": 4.5,
+   "roof_forms": {
+    "flat": 0.75,
+    "gable": 0.15,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.15,
+    "4": 0.2,
+    "5": 0.25,
+    "6": 0.2,
+    "8": 0.12,
+    "10": 0.05,
+    "12": 0.03
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 8.0,
+   "roof_forms": {
+    "gable": 0.8,
+    "shed": 0.1,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    6,
+    15
+   ]
+  },
+  "detached_house": {
+   "storeys": {
+    "1": 0.55,
+    "2": 0.43,
+    "3": 0.02
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "gable": 0.6,
+    "hip": 0.3,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    15,
+    25
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.4,
+    "2": 0.57,
+    "3": 0.03
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.88,
+    "shed": 0.07,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    15,
+    25
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.72,
+    "4": 0.13,
+    "5": 0.07,
+    "6": 0.04,
+    "7": 0.02,
+    "8": 0.02
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.4,
+    "gable": 0.3,
+    "hip": 0.3
+   },
+   "pitch_deg": [
+    15,
+    25
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.3
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "gable": 0.75,
+    "shed": 0.15,
+    "flat": 0.05,
+    "hip": 0.05
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  }
+ }
+}

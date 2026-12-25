@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- 3DGeo-Tiles building style gallery (ADR 0115). SPDX-License-Identifier: AGPL-3.0-or-later
+     Static: reads gallery.json, written with the models by scripts/catalogue/building_gallery.py.
+     CesiumJS from jsDelivr, pinned as in the viewer; no Cesium ion token. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3DGeo-Tiles building style gallery</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+  <aside id="controls" class="panel">
+    <h1>Building styles <span id="version"></span></h1>
+    <section>
+      <h2>Region</h2>
+      <select id="pack" aria-label="Region (style pack)"></select>
+    </section>
+    <section>
+      <h2>Look</h2>
+      <select id="look" aria-label="Zoom to a look"><option value="">Overview (all classes)</option></select>
+    </section>
+    <section>
+      <label class="inline"><input id="shadows" type="checkbox"> shadows</label>
+      <label class="inline"><input id="labels" type="checkbox" checked> labels</label>
+    </section>
+    <p class="hint">One row per building class. Each look stands as its typical building, once per wall colour, with a 1.8 m figure beside it. Click a building to select its look.</p>
+    <p id="status" class="hint">Loading…</p>
+  </aside>
+  <aside id="info" class="panel">
+    <div id="details"><p class="hint">Choose a look in the list, or click a building.</p></div>
+    <details id="rules" open>
+      <summary>How the gallery is made</summary>
+      <p id="rendererNote"></p>
+      <p>A style pack is a prior from the building-style survey, not a measurement of any one building. Shares are the look's weight within its class.</p>
+      <div id="packEvidence"></div>
+    </details>
+  </aside>
+  <script src="gallery.js"></script>
+</body>
+</html>

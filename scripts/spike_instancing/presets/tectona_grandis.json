@@ -1,0 +1,79 @@
+{
+  "_note": "Teak (Tectona grandis), a dominant tree of natural mixed deciduous forest or a large old open-grown park tree (form report 30 +/- 6 m tall, clear bole 15 +/- 5 m, crown 10 +/- 3 m [unsourced], DBH 0.9 m): EZ-Tree 'Oak Large' (type deciduous, so the trunk tip continues as a crown limb) with a long, straight, cylindrical bole (length 34, radius 0.75, gnarliness 0.02; DBH ~3% of H, ~0.9 m on a 30 m tree) clear for about half the height, then 9 limbs from the top half rising at 40 degrees from the trunk (~50 degrees above horizontal) and length 9, each with 5 branches and 4 twigs per branch (Troup: 'many small branches'): a rounded, fairly open crown 2.8x as tall as wide, base ~0.5 H. Leaf cards size 0.95 (~0.6 m at 30 m: one 40-50 cm leaf with its petiole, true to scale), 8 per twig. Not modelled: buttresses / fluted base, the white flower panicles above the crown (wet season), the brown fruit panicles. Dry-season deciduous (impl's profile 'tectona'). Seed 12345 (batch 14, iconic species, ADR 0111).",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 34,
+      "1": 9,
+      "2": 4.5,
+      "3": 2
+    },
+    "start": {
+      "1": 0.5,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 40,
+      "2": 45,
+      "3": 45
+    },
+    "children": {
+      "0": 9,
+      "1": 5,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.75,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 7,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.6,
+      "1": 0.6,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.005
+    }
+  },
+  "leaves": {
+    "size": 0.95,
+    "count": 8,
+    "start": 0.1,
+    "angle": 40,
+    "sizeVariance": 0.3
+  }
+}

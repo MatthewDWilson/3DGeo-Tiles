@@ -1,0 +1,2237 @@
+{
+ "format": 1,
+ "id": "che-prealps",
+ "version": "0.1.0",
+ "region": "che-prealps",
+ "name": "Central and north-eastern Pre-Alps, Switzerland",
+ "description": "Uri, Schwyz, Obwalden, Nidwalden, Glarus and both Appenzell: timber country. Squared-log houses with the gable to the valley, shingled and panelled Appenzell houses, separate barns, timber-clad chalets and blocks, and rendered masonry in the valley towns.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/CHE.md",
+  "confidence": "low",
+  "measured": [
+   "Nothing is measured in this region. Flat and grey roof colours of the national looks come from one Zurich product (survey source che-55)."
+  ],
+  "note": "Storeys and building periods of houses and apartment buildings are federal statistics (GWS 2025, by canton). The survey has no statistics on roof form, material or colour: wall and roof shares and the colours of houses and farm buildings follow the survey's che-prealps rows, which are the compiler's judgement from literature. Shops, offices, industry and row houses have no regional evidence and follow che-mittelland. Batch 3: written without web requests, from the survey and the agent's own knowledge. Not yet checked by a person."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "use": "che-ml-rendered-gable-house",
+    "weight": 0.3,
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.55,
+      "fibre_cement": 0.25,
+      "concrete_tile": 0.12,
+      "standing_seam": 0.08
+     },
+     "eaves_m": 0.8
+    },
+    "note": "More fibre cement on the roof and wider eaves than in the Mittelland."
+   },
+   {
+    "id": "che-pa-timber-clad-chalet",
+    "label": "Timber-clad gabled house on a rendered ground floor",
+    "weight": 0.2,
+    "eras": "1946-now",
+    "note": "Timber over a rendered ground floor: the base is set to one storey, the nearest the format allows.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6f55",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b79a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 2.4,
+     "colour": "#efeadc"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.8,
+     "storey_m": 2.6,
+     "width": 0.42,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "lightness": 0.25
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.55,
+      "fibre_cement": 0.25,
+      "concrete_tile": 0.12,
+      "standing_seam": 0.08
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 1.2
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "timber balcony across the gable front"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.5,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 26
+    }
+   },
+   {
+    "use": "che-ml-new-gable-house-l-plan",
+    "weight": 0.12,
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.55,
+      "fibre_cement": 0.25,
+      "concrete_tile": 0.12,
+      "standing_seam": 0.08
+     },
+     "eaves_m": 0.8
+    }
+   },
+   {
+    "id": "che-pa-log-house-klebdach",
+    "label": "Old squared-log house, gable to the valley, sun-darkened",
+    "weight": 0.12,
+    "eras": "pre-1900",
+    "note": "The region's dark house. Pent roofs (Klebdaecher) over the window rows cannot be drawn. The masonry ground floor is given as a one-storey base.",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#5c4433",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3f3128",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 2.4,
+     "colour": "#efeadc"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 1.4,
+     "storey_m": 2.4,
+     "width": 0.6,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#efeadc"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.45,
+      "fibre_cement": 0.35,
+      "timber_shingle": 0.08,
+      "standing_seam": 0.12
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 1.2
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "side gallery (Laube) under the eaves"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.25
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 10.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 40
+    }
+   },
+   {
+    "id": "che-pa-appenzell-shingled-house",
+    "label": "Appenzell house: panelled front, shingled sides, painted",
+    "weight": 0.1,
+    "eras": "pre-1920",
+    "note": "The front is panelled with continuous bands of windows and the other sides are shingled; one wall material only, so the whole house is drawn shingled.",
+    "wall": {
+     "material": "timber_shingle_wall",
+     "palette": [
+      {
+       "colour": "#efeadc",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0d8c6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a6f55",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5c4433",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9b79a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2e22",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 1.2,
+     "colour": "#e0d8c6"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 1.2,
+     "storey_m": 2.3,
+     "width": 0.7,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#efeadc"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.55,
+      "fibre_cement": 0.3,
+      "timber_shingle": 0.05,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.9
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 9.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 42
+    }
+   },
+   {
+    "use": "che-ml-flat-roof-house",
+    "weight": 0.08
+   },
+   {
+    "use": "che-ml-dark-timber-house",
+    "weight": 0.08,
+    "typical": {
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
+     ]
+    },
+    "roof": {
+     "eaves_m": 0.9
+    },
+    "note": "Drawn here with a low wing, as the second non-rectangular house of the pack."
+   }
+  ],
+  "attached_house": [
+   {
+    "use": "che-ml-rendered-row-house",
+    "weight": 0.34,
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.55,
+      "fibre_cement": 0.25,
+      "concrete_tile": 0.12,
+      "standing_seam": 0.08
+     }
+    }
+   },
+   {
+    "use": "che-ml-semi-detached-pair",
+    "weight": 0.2,
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.55,
+      "fibre_cement": 0.25,
+      "concrete_tile": 0.12,
+      "standing_seam": 0.08
+     }
+    }
+   },
+   {
+    "use": "che-ml-flat-roof-row-house",
+    "weight": 0.14
+   },
+   {
+    "use": "che-ml-timber-clad-row-house",
+    "weight": 0.12
+   },
+   {
+    "id": "che-pa-valley-town-street-house",
+    "label": "Rendered street house of a valley town",
+    "weight": 0.12,
+    "eras": "pre-1919",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f0ece2",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e0d8c6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9b79a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.6,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 2.8,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.85
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "plain_clay_tile": 0.25,
+      "fibre_cement": 0.15,
+      "slate": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.5,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    }
+   },
+   {
+    "id": "che-pa-village-row-timber-house",
+    "label": "Gable-fronted timber house in a village row, painted",
+    "weight": 0.08,
+    "eras": "pre-1900",
+    "note": "One house of a row. The gable faces the street; the format draws the ridge along the width, so the house is given as 7 m wide and 10 m deep.",
+    "wall": {
+     "material": "timber_shingle_wall",
+     "palette": [
+      {
+       "colour": "#efeadc",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0d8c6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a6f55",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5c4433",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9b79a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2e22",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 1.2,
+     "colour": "#e0d8c6"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 1.2,
+     "storey_m": 2.3,
+     "width": 0.7,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#efeadc"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "fibre_cement": 0.3,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 42
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "che-ml-postwar-gable-block",
+    "weight": 0.24,
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.55,
+      "fibre_cement": 0.25,
+      "concrete_tile": 0.2
+     }
+    }
+   },
+   {
+    "use": "che-ml-pitched-block-1980s",
+    "weight": 0.2
+   },
+   {
+    "use": "che-ml-insulated-flat-roof-block",
+    "weight": 0.2
+   },
+   {
+    "id": "che-pa-timber-clad-block",
+    "label": "New timber-clad block of flats",
+    "weight": 0.14,
+    "eras": "2000-now",
+    "note": "A quarter of the palette is dark stained or grey weathered timber: the dark variant of this class.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8a6f55",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f8a80",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3a3632",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "concrete_panel",
+     "height_m": 0.3,
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.9,
+     "width": 0.55,
+     "height": 0.7,
+     "sill_m": 0.3,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a4f54",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 1.4,
+     "height_m": 2.3,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.3,
+      "fibre_cement": 0.25,
+      "gravel": 0.2,
+      "green_roof": 0.15,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5653",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f6a62",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "recessed or projecting timber balcony"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.1
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 22.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    }
+   },
+   {
+    "id": "che-pa-chalet-style-block",
+    "label": "Chalet-style block: timber upper floors, wide gable",
+    "weight": 0.1,
+    "eras": "1960-now",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6f55",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b79a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 2.4,
+     "colour": "#efeadc"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.42,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "lightness": 0.25
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a4f54",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 1.2,
+     "height_m": 2.2,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.55,
+      "fibre_cement": 0.25,
+      "concrete_tile": 0.12,
+      "standing_seam": 0.08
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 1.4
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "timber balcony along each floor"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.1
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 20.0,
+     "depth_m": 13.0,
+     "roof_form": "gable",
+     "pitch_deg": 24
+    }
+   },
+   {
+    "use": "che-ml-block-edge-tenement",
+    "weight": 0.06,
+    "note": "Few: the centres of Glarus, Herisau and Schwyz."
+   },
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.06
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "che-ml-old-town-shop-house",
+    "weight": 0.22
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.22
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.16
+   },
+   {
+    "use": "che-ml-postwar-shop-and-flats",
+    "weight": 0.14
+   },
+   {
+    "id": "che-pa-painted-timber-shop-house",
+    "label": "Painted timber gable house with a shop",
+    "weight": 0.1,
+    "eras": "pre-1920",
+    "note": "Painted panelled fronts are drawn as vertical boards; curved and broken gables cannot be drawn.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#efeadc",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e3d2a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9d0c0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d9b9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2e22",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9b79a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 2.6,
+     "colour": "#efeadc"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 1.3,
+     "storey_m": 2.5,
+     "width": 0.68,
+     "height": 0.44,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#efeadc"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a4f54",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 2.6,
+     "height_m": 2.4,
+     "kind": "shopfront"
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.65,
+      "fibre_cement": 0.25,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 9.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 42
+    }
+   },
+   {
+    "use": "che-ml-village-inn",
+    "weight": 0.08
+   },
+   {
+    "id": "che-pa-timber-inn",
+    "label": "Large timber inn, gable to the road",
+    "weight": 0.08,
+    "eras": "pre-1920",
+    "note": "Pent roofs (Klebdaecher) over the window rows cannot be drawn. The masonry ground floor is given as a one-storey base.",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#5c4433",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3f3128",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 2.4,
+     "colour": "#efeadc"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 1.5,
+     "storey_m": 2.6,
+     "width": 0.6,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#efeadc"
+     },
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 1.6,
+     "height_m": 2.3,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.45,
+      "fibre_cement": 0.35,
+      "timber_shingle": 0.08,
+      "standing_seam": 0.12
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 1.3
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "side gallery (Laube)"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 14.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    }
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.25
+   },
+   {
+    "use": "che-ml-rendered-office",
+    "weight": 0.25
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.1
+   },
+   {
+    "id": "che-pa-lakeside-hotel",
+    "label": "Hotel of around 1900, rendered, mansard roof",
+    "weight": 0.1,
+    "eras": "1870-1914",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f0ece2",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e3d2a8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0d8c6",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 0.8,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.3,
+     "width": 0.4,
+     "height": 0.58,
+     "sill_m": 0.8,
+     "frame_m": 0.1,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a4f54",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 2.0,
+     "height_m": 2.8,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.4,
+      "standing_seam": 0.3,
+      "plain_clay_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#56514d",
+       "weight": 0.4
+      },
+      {
+       "colour": "#706a63",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "iron balcony on the lake or valley side"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 0.2
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 36.0,
+     "depth_m": 16.0,
+     "roof_form": "mansard",
+     "pitch_deg": 70
+    }
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.55
+   },
+   {
+    "use": "che-ml-new-residential-tower",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.1
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.25
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.22
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.2
+   },
+   {
+    "use": "che-ml-rendered-trade-building",
+    "weight": 0.15
+   },
+   {
+    "id": "che-pa-textile-mill",
+    "label": "Old valley textile mill: tall rendered block, regular windows",
+    "weight": 0.06,
+    "eras": "1820-1920",
+    "note": "A multi-storey mill beside the river, not a shed.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f0ece2",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e0d8c6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9b79a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.4,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 1.0,
+     "frame_m": 0.08,
+     "panes": [
+      3,
+      4
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 2.4,
+     "height_m": 3.0,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.55,
+      "fibre_cement": 0.3,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 40.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   },
+   {
+    "id": "che-pa-timber-clad-workshop",
+    "label": "Timber-clad joinery or sawmill hall",
+    "weight": 0.06,
+    "eras": "1950-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8a6f55",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f8a80",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "base": {
+     "material": "concrete_panel",
+     "height_m": 0.8,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.5,
+     "height": 0.2,
+     "sill_m": 2.5,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ],
+     "width_m": 4.0,
+     "height_m": 4.0,
+     "kind": "roller"
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.4,
+      "corrugated_metal": 0.3,
+      "standing_seam": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5653",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f6a62",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 16.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "use": "che-ml-sawtooth-brick-factory",
+    "weight": 0.06
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "che-pa-log-farmhouse",
+    "label": "Squared-log farmhouse, gable front with rows of windows",
+    "weight": 0.28,
+    "eras": "pre-1900",
+    "note": "Pent roofs (Klebdaecher) over the window rows cannot be drawn. The masonry ground floor is given as a one-storey base.",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#5c4433",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3f3128",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 2.4,
+     "colour": "#efeadc"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 1.4,
+     "storey_m": 2.4,
+     "width": 0.62,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#efeadc"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.15,
+      "timber_shingle": 0.05,
+      "standing_seam": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 1.4
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "side gallery (Laube) under the eaves"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.25
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 11.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    }
+   },
+   {
+    "id": "che-pa-stall-barn",
+    "label": "Separate byre and hay barn, boarded",
+    "weight": 0.22,
+    "eras": "pre-1980",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#5c4433",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6f55",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3f3128",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2e22",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8f8a80",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 1.2,
+     "colour": "#d9d0bb"
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 3.5,
+     "height_m": 3.5,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.15,
+      "timber_shingle": 0.05,
+      "standing_seam": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 1.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   },
+   {
+    "id": "che-pa-appenzell-farmhouse",
+    "label": "Appenzell farm: shingled house with the barn attached at right angles",
+    "weight": 0.14,
+    "eras": "pre-1920",
+    "note": "The wing is the barn, which is boarded, not shingled; one wall material only. The panelled window front cannot be drawn.",
+    "wall": {
+     "material": "timber_shingle_wall",
+     "palette": [
+      {
+       "colour": "#efeadc",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0d8c6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a6f55",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5c4433",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9b79a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2e22",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 1.0,
+     "colour": "#e0d8c6"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 1.2,
+     "storey_m": 2.3,
+     "width": 0.7,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#efeadc"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.15,
+      "timber_shingle": 0.05,
+      "standing_seam": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.28
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.9
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 40,
+     "plan": "L",
+     "wing_m": [
+      8.0,
+      12.0
+     ]
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.11
+   },
+   {
+    "id": "che-pa-log-hay-barn",
+    "label": "Small log hay barn in the meadows (Gaden)",
+    "weight": 0.1,
+    "eras": "pre-1946",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#3f3128",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5c4433",
+       "weight": 0.35
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.5,
+     "colour": "#8f8a80"
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 1.6,
+     "height_m": 1.9,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.3,
+      "timber_shingle": 0.2,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5653",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f6a62",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 6.5,
+     "roof_form": "gable",
+     "pitch_deg": 28
+    }
+   },
+   {
+    "use": "che-ml-rendered-farmhouse",
+    "weight": 0.09,
+    "note": "Stands for the masonry farmhouses of the valley floors."
+   },
+   {
+    "id": "che-pa-alp-hut",
+    "label": "Alp hut and byre, stone walls, low roof",
+    "weight": 0.06,
+    "eras": "pre-1946",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#8f8a80",
+       "weight": 0.45
+      },
+      {
+       "colour": "#a39a8c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f6a62",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 2.4,
+     "width": 0.15,
+     "height": 0.3,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 1.4,
+     "height_m": 1.9
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.3,
+      "timber_shingle": 0.25,
+      "stone_slab": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5653",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f6a62",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4d4038",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    }
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.12,
+    "2": 0.58,
+    "3": 0.3
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.87,
+    "hip": 0.03,
+    "flat": 0.08,
+    "shed": 0.02
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "2": 0.65,
+    "3": 0.35
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.8,
+    "flat": 0.16,
+    "shed": 0.04
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.19,
+    "3": 0.45,
+    "4": 0.26,
+    "5": 0.07,
+    "6": 0.03
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.64,
+    "flat": 0.28,
+    "hip": 0.08
+   },
+   "pitch_deg": [
+    20,
+    40
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.3,
+    "2": 0.35,
+    "3": 0.25,
+    "4": 0.1
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.5,
+    "gable": 0.4,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.15,
+    "4": 0.2,
+    "5": 0.25,
+    "6": 0.2,
+    "7": 0.1,
+    "8": 0.06,
+    "10": 0.04
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.85,
+    "gable": 0.08,
+    "hip": 0.07
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.75,
+    "2": 0.2,
+    "3": 0.05
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "flat": 0.6,
+    "gable": 0.27,
+    "shed": 0.13
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.2,
+    "2": 0.55,
+    "3": 0.25
+   },
+   "storey_m": 2.5,
+   "roof_forms": {
+    "gable": 0.94,
+    "shed": 0.04,
+    "hip": 0.02
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  }
+ }
+}

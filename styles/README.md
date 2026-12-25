@@ -76,6 +76,19 @@ Kerbs are a style option too: without `road.kerb` there are none, and the transp
 - **Keys:** `classes`, `height_m`, `width_m` and `gap_m` are required. `min_length_m` (default 1) drops shorter pieces. `colour` (default `#b9b6ae`) is the kerb's colour.
 - **Features:** a kerb is part of its road. Clicking it selects the road.
 
+## Raised footpaths (workstream H, ADR 0112)
+
+Also a style option: without `road.footpath`, footpaths lie at road level as before.
+
+```json
+"road": {
+  "footpath": {"classes": ["footway", "pedestrian"], "raise_m": 0.12}
+}
+```
+
+- **What you get:** every mapped, paved footpath of the listed classes is lifted `raise_m` and gains a face around its outer edge. Use the kerb's `height_m` so the two tops meet.
+- **Not raised:** unpaved paths, bridges, and anything that is not mapped as a footpath. The grass strip between a kerb and a footpath stays at ground level.
+
 ## Street furniture (workstream H, ADR 0112)
 
 A `furniture` section adds a furniture layer to the product: lamps, power poles, benches, bollards, bins and bus stops. **No profile in this folder has the section**, so products have no such layer unless your own style file adds it.
@@ -109,4 +122,23 @@ A `furniture` section adds a furniture layer to the product: lamps, power poles,
 - **`face_road_within_m`:** an object with no `direction` tag faces the nearest street within this distance, and otherwise a direction fixed by its ID.
 - **`rule_lamps`:** lamps placed by rule along streets of the listed classes, one side, every `spacing_m`, `setback_m` behind the road edge. None is placed within `mapped_clear_m` of a mapped lamp, within `min_gap_m` of another, or on a building, water or road surface. Leave the key out to place mapped objects only.
 - **Told apart in the data:** each object's `reconstruction_method` starts with `mapped` or `rule`.
+
+### Parked cars (ADR 0116)
+
+A `parked_cars` key inside the `furniture` section puts generated cars in car-park bays. **No profile in this folder has it.**
+
+```json
+"parked_cars": {
+  "occupancy": 0.55,
+  "bays": "mapped_and_generated",
+  "shapes": {"hatch": 0.30, "sedan": 0.15, "suv": 0.30, "ute": 0.17, "van": 0.08},
+  "colours": {"white": 0.27, "silver": 0.17, "grey": 0.20, "black": 0.15, "blue": 0.12, "red": 0.09}
+}
+```
+
+- **`occupancy`:** the share of bays with a car, from 0 to 1. Which bays are filled depends only on the bay, so a rebuild gives the same cars.
+- **`bays`:** `mapped` (the default) uses only mapped parking spaces. `mapped_and_generated` also fills the rows that the ground texture draws in paved car parks with no mapped space.
+- **`shapes` and `colours`:** weights. Leave either out for an even mix. A shape too long for its bay is swapped for the hatchback.
+- **Not placed:** cars along streets, in unpaved car parks, or in bays for buses and lorries.
+- **In the data:** `class` is `parked_car`, the ID is `furniture:rule:car:...`, and `synthetic_appearance` is true. A car is never evidence of a real vehicle.
 

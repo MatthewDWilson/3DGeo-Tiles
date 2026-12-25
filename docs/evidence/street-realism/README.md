@@ -108,4 +108,43 @@ Before: the same code and style without the key. After: `relief_m` 0.12, `roughn
 - **Seen:** wave relief that follows the ripple colour, and small glints towards the light, on the Porirua stream and the Kaiapoi River. The change on the narrow Avon is slight.
 - **Limits:** see ADR 0117.
 - `water/report.json` holds the poses and frame times, before and after.
+## Parked cars (ADR 0116; style key `furniture.parked_cars`)
+
+Before: the same code and style without the key. After: `occupancy` 0.55, mapped and generated bays.
+
+![before and after](cars/before-after.jpg)
+
+| Site | Cars | Car models used | Furniture tiles | Largest tile | Product | Frame time (software) | Validator |
+|---|---|---|---|---|---|---|---|
+| Porirua | 3,346 | 30 | 1.09 → 3.72 MB | 34 → 189 KB | 120.9 → 125.0 MB (+3.4%) | +4.8% | 0 errors, 0 warnings |
+| Christchurch, 500 m | 28 | 15 | 0.13 → 0.18 MB | 31 → 51 KB | 6.97 → 7.15 MB (+2.5%) | +1.3% | 0 errors, 0 warnings |
+| Kaiapoi | 905 | 30 | 0.96 → 1.94 MB | 21 → 123 KB | 166.1 → 167.8 MB (+1.0%) | +1.2% | 0 errors, 0 warnings |
+
+- **Seen:** cars stand between the painted lines of mapped bays (Porirua) and of generated rows (Kaiapoi), in five shapes and six colours. From 20 m a car park reads as in use. Up close the cars are plainly simple blocks.
+- **Limits:** see ADR 0116.
+- `cars/report.json` holds the poses and frame times.
+## Raised footpaths (H2, ADR 0112)
+
+Before is the kerbs set above. After adds `road.footpath` (`footway` and `pedestrian`, 0.12 m) to the same style.
+
+![before and after](footpaths/before-after.jpg)
+
+| Site | Raised footpaths | Face triangles | Transport layer | Share of the product | Frame time (software) | Validator |
+|---|---|---|---|---|---|---|
+| Porirua | 558 | 32,952 | 8.13 → 8.54 MB | +0.3% | −2.2% | 0 errors, 0 warnings |
+| Christchurch, 500 m | 193 | 7,022 | 0.81 → 0.89 MB | +1.2% | +2.0% | 0 errors, 0 warnings |
+| Kaiapoi | 367 | 59,186 | 8.47 → 9.18 MB | +0.4% | −0.3% | 0 errors, 0 warnings |
+
+- **All of H2 together (furniture, kerbs, raised footpaths) on the H1 "after" set:** size +2.3% at Porirua, **+5.2% at Christchurch** and +1.8% at Kaiapoi; frame time +3.6%, +5.5% and +4.2%.
+- **Christchurch is over the +5% size budget by 0.2 points.** It is the smallest and densest product (6.6 MB), where the three options add 345 KB. One attempt to cut the cost (side faces follow the edge to 3 cm, with fewer and longer faces) took the footpath share there from 101 KB to 81 KB. The overrun is put to the owner with the merge question; the budget is not changed here. Since then the owner has set the opt-in budget at 25% with every option on (ADR 0120), so this is inside it.
+
+- **Seen at 1.7 m:** footpaths stand as slabs level with the kerb top. The grass strip beside them stays lower. Limits: see ADR 0112.
+- `footpaths/report.json` holds the poses and frame times.
+## Roof relief by normal maps: tried, not adopted (ADR 0118)
+
+![roofs from 16 m up, before and with roof relief](roofs/close-up.jpg)
+
+- **Measured:** Porirua +1.29% and Christchurch 500 m +2.99% in product size; frame time unchanged; validator clean.
+- **Seen:** nothing changes in the 16 fixed street views or in eight views turned towards houses. From 16 m up, looking down on roofs, tile courses are slightly crisper (above).
+- **Result:** not adopted. See ADR 0118 for the reasons and what carries over to facades.
 

@@ -1,0 +1,72 @@
+{
+  "_note": "Tulip tree, young street tree (Liriodendron tulipifera of 6-12 m): EZ-Tree 'Oak Medium' in evergreen growth mode (child length falls with height, giving the strongly pyramidal crown of a young tulip tree with a dominant leader), slim straight stem, 22 limbs at 62 degrees from ~20% of the height: a narrow pyramidal crown about 2.1 times as tall as wide, clear stem ~30% of the height (genus batch 5, ADR 0111). Deciduous in the library; 'type: evergreen' is EZ-Tree's branching mode only.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 32,
+      "1": 18,
+      "2": 6,
+      "3": 3
+    },
+    "start": {
+      "1": 0.2,
+      "2": 0.25,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 62,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 22,
+      "1": 4,
+      "2": 3
+    },
+    "radius": {
+      "0": 0.8,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 1.6,
+    "start": 0.0,
+    "angle": 40
+  }
+}

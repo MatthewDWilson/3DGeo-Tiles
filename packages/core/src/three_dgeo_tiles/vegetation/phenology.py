@@ -11,6 +11,18 @@ source or region profile) and its latitude:
   a year, so their dates fall in the opposite months.
 * **Spring base** (leaf-out of the earliest genera; lower confidence): the day the
   daily mean rises through 10 °C, plus seven days.
+* **Blossom base** (hub #47, level 1): the spring base, or where the daily mean never
+  crosses 10 °C (a mild winter) the coldest day of the 31-day smoothed series plus
+  ``MILD_BLOOM_LAG`` days. A profile's optional ``blossom`` window counts from it, or
+  with ``"anchor": "solstice"`` from the summer solstice (pōhutukawa flower in summer).
+  Only blossoms with ``"tint": "distant"`` (large trees whose flowers read from afar)
+  colour the crown, and only beyond ``BLOOM_NEAR_M`` from the eye; near trees, and every
+  other flowering species, show their flowers as cards (level 2).
+* **Fruit** (§5.4 amendment, 0.118.0): a profile's optional ``fruit`` window (days,
+  anchored like ``blossom``: from the blossom base, or with ``"anchor": "solstice"`` from
+  the summer solstice) is when a tree whose library model has a fruit part shows it, in
+  the near detail tiles only (:func:`fruit_on`). No window in the tropics for the base
+  anchor (no blossom base there).
 * **Regime**, by the coldest month: ``continental`` (full colour), ``maritime``
   (weaker), ``mild`` (weak, drawn out) or ``tropical`` (no autumn colour).
 
@@ -28,6 +40,7 @@ the viewer. A future "live" view would pass observed temperatures in place of no
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
@@ -58,6 +71,21 @@ THRESHOLD_B = 0.2
 #: Spring base: the daily mean rises through this (°C), plus SPRING_LAG days.
 SPRING_C = 10.0
 SPRING_LAG = 7
+#: Blossom base where the daily mean never crosses SPRING_C: the coldest day plus this.
+MILD_BLOOM_LAG = 50  # from the smoothed minimum (M12's check against sources, 24 Dec)
+#: Days of the running mean the mild-site minimum is taken on: the interpolated series
+#: is nearly flat in winter, and its raw minimum flips between months (Northland).
+BLOOM_SMOOTH_DAYS = 31
+#: The summer solstice (0-based day of year): 21 June in the north, 21 December south.
+SOLSTICE_NORTH = 171
+SOLSTICE_SOUTH = 354
+#: Share of a blossom window spent opening (and again fading): a linear ramp each end.
+BLOOM_RAMP = 0.3
+#: A ``"tint": "distant"`` blossom colours the crown only from afar (owner, hub #47, 24
+#: Dec 2026: a tint looks wrong up close): none nearer than BLOOM_NEAR_M from the eye,
+#: full beyond BLOOM_FAR_M, smoothstep between. Near trees show flowers as cards only.
+BLOOM_NEAR_M = 300.0
+BLOOM_FAR_M = 600.0
 #: Search for the autumn crossing from this north-equivalent day (mid July).
 SEARCH_FROM = 200
 
@@ -120,6 +148,23 @@ def spring_day(series: np.ndarray, lat: float, celsius: float = SPRING_C) -> int
     return _calendar((int(days[up[0] + 1]) + SPRING_LAG) % YEAR, lat)
 
 
+def bloom_day(series: np.ndarray, lat: float, spring: int | None) -> int:
+    """The blossom base (0-based day): the spring base, else the coldest day of the
+    (north-equivalent) series plus MILD_BLOOM_LAG."""
+    if spring is not None:
+        return spring
+    n = _north(series, lat)
+    half = BLOOM_SMOOTH_DAYS // 2
+    padded = np.concatenate([n[-half:], n, n[:half]])
+    smooth = np.convolve(padded, np.ones(BLOOM_SMOOTH_DAYS) / BLOOM_SMOOTH_DAYS, "valid")
+    return _calendar((int(np.argmin(smooth)) + MILD_BLOOM_LAG) % YEAR, lat)
+
+
+def solstice_day(lat: float) -> int:
+    """The summer solstice (0-based day of year) at latitude ``lat``."""
+    return SOLSTICE_SOUTH if lat < 0 else SOLSTICE_NORTH
+
+
 def regime(monthly: Sequence[float]) -> tuple[str, float, float]:
     """(name, colour intensity, spread factor) from the coldest month."""
     cold = min(monthly)
@@ -141,6 +186,7 @@ class Site:
     spread: float
     threshold_c: float
     source: str
+    bloom: int | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -152,6 +198,8 @@ class Site:
             "spread": self.spread,
             "threshold_c": round(self.threshold_c, 2),
             "source": self.source,
+            "bloom_day": self.bloom,
+            "solstice_day": solstice_day(self.lat),
         }
 
 
@@ -173,15 +221,20 @@ def site(cfg: Mapping[str, Any], lat: float) -> Site:
     spring = cfg.get("spring_day")
     if spring is None:
         spring = spring_day(series, lat, float(cfg.get("spring_c", SPRING_C)))
+    spring = None if spring is None else int(spring)
+    bloom = cfg.get("bloom_day")
+    if bloom is None and peak is not None:  # no blossom in the tropics (level 1)
+        bloom = bloom_day(series, lat, spring)
     return Site(
         lat=lat,
         peak=peak,
-        spring=None if spring is None else int(spring),
+        spring=spring,
         regime=name,
         intensity=intensity,
         spread=spread,
         threshold_c=threshold(lat, a, b),
         source=str(cfg.get("source", "")),
+        bloom=None if bloom is None else int(bloom),
     )
 
 
@@ -209,6 +262,28 @@ GENERIC_PROFILE: dict[str, Any] = {
 }
 
 
+def blossom_profile_of(taxon: str | None) -> str | None:
+    """The profile for an evergreen tree that flowers (``habit: evergreen`` with a
+    ``blossom``), else None: an evergreen of a deciduous genus (cherry laurel) gets no
+    deciduous seasons."""
+    pid = profile_of(taxon)
+    p = profile(pid)
+    return pid if p.get("habit") == "evergreen" and p.get("blossom") else None
+
+
+def fruit_profile_of(taxon: str | None) -> str | None:
+    """The profile for a non-deciduous tree that fruits (a ``fruit`` window and no
+    autumn, ``peak`` None: evergreen or a dry-season semi-evergreen), else None: such a
+    tree needs a phenology code for its fruit node, though it never colours (as
+    :func:`blossom_profile_of`). A profile with an autumn never codes one, which would
+    give it an autumn."""
+    pid = profile_of(taxon)
+    if pid == GENERIC:
+        return None
+    p = profile(pid)
+    return pid if p.get("fruit") and p.get("peak") is None else None
+
+
 def profile_of(taxon: str | None) -> str:
     """The profile id for a taxon name (``Genus`` or ``Genus species``): the species
     group where named, else the genus, else GENERIC."""
@@ -231,8 +306,70 @@ def _hex(c: str) -> np.ndarray:
     return np.array([int(c[i : i + 2], 16) for i in (0, 2, 4)], dtype=float) / 255.0
 
 
+def blossom_weight(day: int, s: Site, pid: str | None, jitter: int = 0) -> float:
+    """How far into flower a tree of profile ``pid`` is on ``day`` (0-1): the profile's
+    ``strength`` through its window, ramping up and down over the first and last
+    BLOOM_RAMP of it; 0 outside it, without a blossom, or without a blossom base (the
+    tropics). Whatever the tint: flower cards follow this too."""
+    if pid is None:
+        return 0.0
+    b = profile(pid).get("blossom")
+    if not b or s.bloom is None:
+        return 0.0
+    base = solstice_day(s.lat) if b.get("anchor") == "solstice" else s.bloom
+    start = base + jitter + int(b["start"])
+    span = max(1, (int(b["end"]) - int(b["start"])) % YEAR)
+    t = (day - start) % YEAR
+    if t > span:
+        return 0.0
+    ramp = max(1.0, BLOOM_RAMP * span)
+    return max(0.0, float(b["strength"]) * min(1.0, t / ramp, (span - t) / ramp))
+
+
+def fruit_window(pid: str) -> Mapping[str, Any] | None:
+    """The ``fruit`` window of profile ``pid`` (``start``, ``end``: days, within a year
+    either way; ``anchor``: ``"base"``, the default, or ``"solstice"``), checked; None
+    without one."""
+    f = profile(pid).get("fruit")
+    if not f:
+        return None
+    for key in ("start", "end"):
+        if not -YEAR < int(f[key]) < YEAR:
+            raise ValueError(f"phenology profile {pid!r}: fruit {key} {f[key]} out of range")
+    if f.get("anchor", "base") not in ("base", "solstice"):
+        raise ValueError(f"phenology profile {pid!r}: fruit anchor {f.get('anchor')!r}")
+    return dict(f)
+
+
+def fruit_on(day: int, s: Site, pid: str | None, jitter: int = 0) -> bool:
+    """Whether a tree of profile ``pid`` shows its fruit on ``day`` (0-based): inside the
+    profile's ``fruit`` window, counted from the blossom base or the summer solstice
+    (``anchor``) and shifted by the tree's ``jitter``, ends included; the window may run
+    over the year's end. False without a window, or for the base anchor without a
+    blossom base (the tropics). No ramp: fruit is on or off; the trees' jitter staggers
+    it. The viewer's shader does the same sum on the fruit node."""
+    if pid is None:
+        return False
+    f = fruit_window(pid)
+    if f is None:
+        return False
+    base = solstice_day(s.lat) if f.get("anchor", "base") == "solstice" else s.bloom
+    if base is None:
+        return False
+    start = base + jitter + int(f["start"])
+    span = max(1, (int(f["end"]) - int(f["start"])) % YEAR)
+    return (day - start) % YEAR <= span
+
+
+def distance_fade(distance_m: float) -> float:
+    """The share of a distant blossom tint shown at ``distance_m`` from the eye: 0 up to
+    BLOOM_NEAR_M, 1 from BLOOM_FAR_M, smoothstep between (as GLSL's)."""
+    x = min(1.0, max(0.0, (distance_m - BLOOM_NEAR_M) / (BLOOM_FAR_M - BLOOM_NEAR_M)))
+    return x * x * (3.0 - 2.0 * x)
+
+
 def tree_state(
-    day: int, s: Site, pid: str | None, jitter: int = 0
+    day: int, s: Site, pid: str | None, jitter: int = 0, distance_m: float = math.inf
 ) -> tuple[np.ndarray | None, float]:
     """A tree's leaves on ``day`` (0-based), with ``pid`` its profile (None: evergreen):
     (colour as RGB 0-1, or None for summer green; leaf cover 0-1). ``jitter`` (days)
@@ -242,12 +379,34 @@ def tree_state(
     site's peak (offsets stretched by the regime's spread); colours blend through the
     profile's list by the regime's intensity, and cover falls from the peak to zero at
     the end of leaf fall. Leaves are back from the spring base plus the profile's
-    leaf-out offset. Without a site peak (tropics) the tree stays green."""
+    leaf-out offset. Without a site peak (tropics) the tree stays green.
+
+    A profile's ``blossom`` with ``"tint": "distant"`` then lays its colour over the
+    leaves by :func:`blossom_weight` times :func:`distance_fade` of ``distance_m`` (the
+    eye's distance; the default, infinity, is the far view); on a bare crown the flowers
+    show at that share of the leaf cover. Other blossoms (``"tint": "none"``) never tint
+    the leaves: they show as flower cards."""
     if pid is None or s.peak is None:
         return None, 1.0  # evergreen, or no autumn (the tropics): never changes
     p = profile(pid)
+    colour, cover = _leaf_state(day, s, p, jitter)
+    b = p.get("blossom")
+    if not b or b.get("tint", "none") != "distant":
+        return colour, cover  # flowers as cards only (level 2)
+    w = blossom_weight(day, s, pid, jitter) * distance_fade(distance_m)
+    if w <= 0:
+        return colour, cover
+    leaf = SUMMER if colour is None else colour
+    return leaf * (1 - w) + _hex(b["colour"]) * w, max(cover, w)
+
+
+def _leaf_state(
+    day: int, s: Site, p: Mapping[str, Any], jitter: int
+) -> tuple[np.ndarray | None, float]:
+    """The autumn and winter part of :func:`tree_state` (``s.peak`` is set)."""
+    assert s.peak is not None
     if p.get("colour_start") is None or p.get("fall_end") is None:
-        return None, 1.0  # no autumn window (e.g. jacaranda: spring thinning only)
+        return None, 1.0  # no autumn window (evergreen blossom, jacaranda)
     k = s.spread
     start = s.peak + jitter + round(k * p["colour_start"])
     peak = s.peak + jitter + round(k * (p.get("peak") or 0))
@@ -279,6 +438,16 @@ LABEL = "phenology"
 #: a tree that never changes (evergreen). Integers below 2^24, exact as float feature IDs.
 CODE_BASE = 64
 JITTER_OFFSET = 32
+#: Blossom cards (level 2, spike): the card node's code is the tree's code plus
+#: BLOSSOM_FLAG; the leaf node of a model with a card adds CARD_FLAG. Both far above any
+#: plain code ((profiles + 1) * CODE_BASE) and exact as float feature IDs.
+BLOSSOM_FLAG = 1 << 20
+CARD_FLAG = 1 << 21
+#: Fruit (§5.4 amendment, 0.118.0): the fruit node's code is the code of the model's
+#: fruit profile with the tree's jitter, plus FRUIT_FLAG (FRUIT_FLAG alone: a tree with
+#: no seasons, no fruit). Never added to another flag: at most 2^22 + a plain code, below
+#: 2^24. The largest flag, so the shader strips it first.
+FRUIT_FLAG = 1 << 22
 #: A tree's own shift of its dates (days), drawn uniformly in ±JITTER_DAYS.
 JITTER_DAYS = 6
 
@@ -365,6 +534,8 @@ def viewer_table(s: Site) -> dict[str, Any]:
     rows = []
     for pid in profile_ids():
         p = profile(pid)
+        b = p.get("blossom")
+        f = fruit_window(pid)
         rows.append(
             {
                 "id": pid,
@@ -373,6 +544,28 @@ def viewer_table(s: Site) -> dict[str, Any]:
                 "colour_start": p.get("colour_start"),
                 "peak": p.get("peak"),
                 "fall_end": p.get("fall_end"),
+                "blossom": None
+                if not b
+                else {
+                    "colour": str(b["colour"]).upper(),
+                    "start": int(b["start"]),
+                    "end": int(b["end"]),
+                    "strength": float(b["strength"]),
+                    "anchor": str(b.get("anchor", "base")),
+                    "tint": str(b.get("tint", "none")),
+                },
+                # only where a profile has one, so the other rows stay as they were
+                **(
+                    {}
+                    if not f
+                    else {
+                        "fruit": {
+                            "start": int(f["start"]),
+                            "end": int(f["end"]),
+                            "anchor": str(f.get("anchor", "base")),
+                        }
+                    }
+                ),
             }
         )
     return {
@@ -380,6 +573,16 @@ def viewer_table(s: Site) -> dict[str, Any]:
         "site": s.as_dict(),
         "summer": "#4A6B35",
         "mild_bare_days": MILD_BARE_DAYS,
-        "code": {"base": CODE_BASE, "jitter_offset": JITTER_OFFSET},
+        "bloom_ramp": BLOOM_RAMP,
+        "bloom_near_m": BLOOM_NEAR_M,
+        "bloom_far_m": BLOOM_FAR_M,
+        "code": {
+            "base": CODE_BASE,
+            "jitter_offset": JITTER_OFFSET,
+            "blossom_flag": BLOSSOM_FLAG,
+            "card_flag": CARD_FLAG,
+            # only where a profile has a fruit window, so other products stay as they were
+            **({"fruit_flag": FRUIT_FLAG} if any("fruit" in r for r in rows) else {}),
+        },
         "profiles": rows,
     }

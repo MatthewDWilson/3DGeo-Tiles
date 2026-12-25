@@ -1,0 +1,72 @@
+{
+  "_note": "Turkish hazel, mature street tree (Corylus colurna, 89% of species-identified Corylus in the inventories; 15-25 m): EZ-Tree 'Oak Medium' in evergreen growth mode (child length falls with height, so the crown tapers to a point; the library model stays deciduous) with a straight central leader (trunk length 40, gnarliness 0.02), 36 near-horizontal limbs (76 degrees) from 8% of the height (limb length 24) and 5 leaves per twig (size 1.8, for the broad cordate leaf): a dense, symmetrical broad-pyramidal crown (H:W 1.73, widest at a third of the height, clear stem ~17%), the typical German and Austrian avenue tree (genus batch 7, ADR 0111). Deciduous.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 40,
+      "1": 24,
+      "2": 7,
+      "3": 3
+    },
+    "start": {
+      "1": 0.08,
+      "2": 0.25,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 76,
+      "2": 48,
+      "3": 40
+    },
+    "children": {
+      "0": 36,
+      "1": 5,
+      "2": 3
+    },
+    "radius": {
+      "0": 1.6,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 9,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.15,
+      "2": 0.18,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 1.8,
+    "start": 0.0,
+    "angle": 40
+  }
+}

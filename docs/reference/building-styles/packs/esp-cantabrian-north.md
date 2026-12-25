@@ -1,0 +1,11 @@
+# esp-cantabrian-north: style pack 0.1.0, report
+- Check: `OK esp-cantabrian-north: 48 looks`. No web requests: survey and own knowledge only.
+- Shared (`intl-`): 12. Copies of esp-mediterranean with only the weight changed: 10. Changed copies: 10 (wider eaves, pantiles, cream palettes, taller blocks: med-rendered-villa, med-town-house-white, med-town-house-ochre, med-rendered-adosado, med-brick-adosado, med-brick-block, med-rendered-balcony-block, med-tiled-low-block, med-rendered-shop, med-stone-clad-office). New: 16.
+- New looks: neo-basque-villa, can-stone-balcony-house (L), can-indiano-villa, can-slate-roof-house, can-half-timbered-house, can-balcony-row-house, can-stone-row-house, can-mirador-town-house, can-brick-tiled-block, can-rendered-tiled-block, can-ensanche-mirador-block (mansard), caserio, casa-montanesa, casa-de-corredor (L), can-timber-front-caserio, horreo-asturian.
+- Distinct: eaves of 0.5-0.9 m, timber balconies, dark red woodwork, three-storey farmhouses and rows, glazed bays, tiled pitched roofs on 0.53 of apartment weight, blocks of 6-7 storeys.
+- Confidence: low. Census gives class shares, storeys and eras; the rest is survey judgement and literature.
+- Dark variants: rare; med-dark-modern-villa 0.03 and can-timber-front-caserio 0.05 (dark boarded front, from one museum photograph).
+- Materials missing: none. The timber colour of `timber_frame_infill` cannot be set (Basque dark red or green wanted).
+- Not expressible: glazed bays (miradores) and timber balconies as geometry; projecting side walls; stone ground floor under a timber or rendered front beyond `base` (3 m limit); granary on pillars; pyramid roof (hip on a square plan).
+- can-indiano-villa is my own addition, not in the survey. South Navarre (Ebro brick) is not covered by any look.
+- Look first: the houses split (0.32 white villa, 0.25 stone, 0.20 plain modern) and whether horreo-asturian belongs in a pack at all.

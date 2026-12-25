@@ -1,0 +1,12 @@
+# bra-northeast: report (batch 2, staged, not checked by a person)
+- Looks: 47 (9 shared `intl-`, 18 copies of bra-southeast, 13 changed copies, 7 new).
+- Copies (same id, only the weight differs): casa-contemporanea-escura, predio-popular, predio-antigo-rebocado, predio-autoconstruido, predio-pastilha, predio-concreto-varanda, edificio-comercial-rebocado, edificio-pastilha-comercial, edificio-granito, torre-pastilha, torre-residencial-vidro, loja-pastilha, comercio-bloco-aparente, galpao-bloco, galpao-rebocado, galpao-tijolo, galpao-rural-telha, casa-de-fazenda.
+- Changed copies (same id and label): casa-terrea-telha, casa-laje, sobrado-telha, casa-bloco-aparente, autoconstrucao-laje, casa-geminada-telha, autoconstrucao-bloco-aparente, sobrado-geminado-fibrocimento, torre-residencial-varanda, sobrado-comercial, loja-terrea, casa-de-colono, casa-rural-tijolo.
+- New: casa-platibanda-colorida, casa-fachada-azulejo, casa-porta-e-janela, sobrado-colonial, sobrado-azulejado, sobrado-colonial-comercial, casa-de-taipa.
+- Distinct: clay tile on timber with no slab (tile looks 0.7 of houses), strong wall colours with white trim, parapet-front houses and door-and-window rows, ceramic-tile fronts, colonial town houses (limewashed and azulejo), slim seafront towers, veranda farmhouse and a wattle-and-daub house (`adobe`).
+- Confidence: low. Render 0.91, tiles-without-slab 0.71 and favela storeys (71% one storey) are statistics; all weights between looks, roof forms and colours are judgement. The strong hexes are the writer's, added to the survey's pastel column. No web requests made.
+- Dark variants: rare; one low-weight dark look kept (`casa-contemporanea-escura`, 0.02).
+- Materials missing: none. Glazed azulejo fronts use `ceramic_tile` (a patterned glazed tile would be closer).
+- Cannot express: parapet (platibanda) in front of a pitched roof, which is the region's commonest street front; a tiled front with rendered sides; moulded relief on fronts; arched ground-floor doors.
+- Flats, offices and industry copy the national pattern; the coast and the sertao are one pack, as in the survey.
+- Look first at: the weight of parapet fronts (0.22 detached, 0.26 rows) and whether Maranhao and Piaui need more bare block.

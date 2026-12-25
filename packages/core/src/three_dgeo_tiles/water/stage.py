@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -220,6 +220,80 @@ def _blurred_ortho(path: Path, sigma_m: float) -> tuple[npt.NDArray[np.uint8], A
     return np.clip(np.rint(out), 0, 255).astype(np.uint8), tf
 
 
+def observed_colour(
+    geom: BaseGeometry,
+    ortho: npt.NDArray[np.uint8] | None,
+    ortho_transform: Any,
+    inset_m: float,
+    max_value: int,
+    min_pixels: int,
+) -> tuple[tuple[int, int, int] | None, int]:
+    """(median RGB or None, usable pixels) of the imagery inside a water body (hub #24
+    item 3): ``inset_m`` inside the outline (or the whole outline where the inset is
+    empty), without pixels at 0 (no data) or with any channel above ``max_value``
+    (cloud, glint). None below ``min_pixels``."""
+    from rasterio.features import geometry_mask
+
+    if ortho is None or ortho_transform is None or geom.is_empty:
+        return None, 0
+    inner = geom.buffer(-inset_m) if inset_m > 0 else geom
+    if inner.is_empty:
+        inner = geom
+    inside = geometry_mask(
+        [inner], out_shape=ortho.shape[1:], transform=ortho_transform, invert=True
+    )
+    px = ortho[:3][:, inside].T
+    ok = (px.max(axis=1) <= max_value) & (px.min(axis=1) > 0)
+    px = px[ok]
+    if len(px) < min_pixels:
+        return None, len(px)
+    med = np.median(px.astype(float), axis=0)
+    r, g, b = (round(float(v)) for v in med)
+    return (r, g, b), len(px)
+
+
+RGBA = tuple[int, int, int, int]
+
+
+def shifted(colour: RGBA | None, by: npt.NDArray[np.float64]) -> RGBA | None:
+    """``colour`` (RGBA) with ``by`` added to its RGB, clipped; alpha kept."""
+    if colour is None:
+        return None
+    r, g, b = (int(v) for v in np.clip(np.rint(np.asarray(colour[:3], float) + by), 0, 255))
+    return (r, g, b, colour[3])
+
+
+def solve_render(
+    observed: npt.NDArray[np.float64], samples: Sequence[Mapping[str, Sequence[int]]]
+) -> npt.NDArray[np.float64]:
+    """The colour (0-255 RGB) whose render shows ``observed``, interpolated per channel
+    from measured (built colour, rendered colour) samples. Raises if a channel's samples
+    are not increasing (the viewer's response is).
+
+    An observed colour outside the rendered range is first moved into it by the same
+    amount on every channel (ADR 0097 amendment, WorldCover water), so its hue survives:
+    clamping each channel on its own turned Mamirauá's dark green oxbow lake, (33, 47,
+    38), into a bright olive, because blue was in range and red and green were not."""
+    built = np.asarray([s["colour"] for s in samples], float)
+    shown = np.asarray([s["rendered"] for s in samples], float)
+    observed = np.asarray(observed, float)
+    lo, hi = shown.min(axis=0), shown.max(axis=0)
+    up, down = float(np.max(lo - observed)), float(np.max(observed - hi))
+    if up > 0 and down <= 0:
+        observed = observed + min(up, float(np.min(hi - observed)))
+    elif down > 0 and up <= 0:
+        observed = observed - min(down, float(np.min(observed - lo)))
+    out = np.empty(3)
+    for c in range(3):
+        order = np.argsort(shown[:, c], kind="stable")
+        xs, ys = shown[order, c], built[order, c]
+        if (np.diff(xs) <= 0).any() or (np.diff(ys) <= 0).any():
+            msg = f"water.observed_colour.render: channel {'RGB'[c]} samples are not increasing"
+            raise ValueError(msg)
+        out[c] = np.interp(float(observed[c]), xs, ys)
+    return out
+
+
 def water_level(
     poly: BaseGeometry, pts: FloatArray, dem: Any, min_points: int
 ) -> tuple[float, str, int]:
@@ -369,8 +443,9 @@ class WaterStage:
     # 6: shore-to-deep colour gradient and a ripple texture (review on #13);
     # 7: far colour and river-mouth sediment (#52)
     # 10: Sentinel-2 water evidence (ADR 0067); 9: dry beds (ADR 0066);
-    # 8: licence_refs list every source (#62)
-    algorithm_version = "10"
+    # 8: licence_refs list every source (#62); 11: the layer root always refines (hub
+    # #24); 12: observed colour (hub #24 item 3)
+    algorithm_version = "12"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("satellite_series",)
@@ -471,9 +546,15 @@ class WaterStage:
         )
 
         def shade(
-            geom: BaseGeometry, xyz: FloatArray, channel: bool, mouths: FloatArray
+            geom: BaseGeometry,
+            xyz: FloatArray,
+            channel: bool,
+            mouths: FloatArray,
+            rgba: RGBA = rgba,
+            shore: RGBA | None = shore,
+            far: RGBA | None = far,
         ) -> tuple[Any, Any]:
-            """(vertex RGBA or None, UV or None) for one piece."""
+            """(vertex RGBA or None, UV or None) for one piece, from the given colours."""
             vrgba = None
             if shore is not None or texture is not None:
                 if shore is not None and not channel:
@@ -512,6 +593,14 @@ class WaterStage:
             if any(st["state"] == DRY for st in states.values()) and "ortho" in prep.outputs
             else (None, None)
         )
+        # Hub #24 item 3: each water body tinted towards its observed colour (opt-in)
+        obs_cfg = cfg.get("observed_colour")
+        obs_img, obs_tf = (
+            _blurred_ortho(prep.dir / prep.outputs["ortho"]["file"], 0.0)
+            if obs_cfg and "ortho" in prep.outputs
+            else (None, None)
+        )
+        n_observed = 0
 
         off = float(cfg["surface_offset_m"])
         drape_cfg = {
@@ -558,6 +647,23 @@ class WaterStage:
                     else np.zeros((0, 2))
                 )
                 n_mouths += len(mouths) > 0
+                f_rgba, f_shore, f_far = rgba, shore, far
+                obs: tuple[int, int, int] | None = None
+                obs_n = 0
+                if obs_cfg and not channel and not dry:
+                    obs, obs_n = observed_colour(
+                        geom, obs_img, obs_tf, float(obs_cfg.get("inset_m", 30.0)),
+                        int(obs_cfg.get("max_value", 200)), int(obs_cfg.get("min_pixels", 100)),
+                    )  # fmt: skip
+                    if obs is not None:
+                        n_observed += 1
+                        target = np.asarray(obs, float)
+                        rend = obs_cfg.get("render")
+                        if rend:  # solve so the rendered water shows the observed colour
+                            target = solve_render(target, rend["samples"])
+                        by = float(obs_cfg["strength"]) * (target - np.asarray(rgba[:3], float))
+                        f_rgba = shifted(rgba, by) or rgba
+                        f_shore, f_far = shifted(shore, by), shifted(far, by)
                 zs = []
                 draped_v = total_v = 0
                 for cell, piece in pieces.items():
@@ -577,9 +683,9 @@ class WaterStage:
                         continue
                     if not channel:
                         draped_v += int((xyz[:, 2] > level + off + 1e-3).sum())
-                    vrgba, uv = shade(geom, xyz, channel, mouths)
+                    vrgba, uv = shade(geom, xyz, channel, mouths, f_rgba, f_shore, f_far)
                     by_cell.setdefault(cell, []).append(
-                        FeatureMesh(row, xyz, tris, rgba, vertex_rgba=vrgba, uv=uv)
+                        FeatureMesh(row, xyz, tris, f_rgba, vertex_rgba=vrgba, uv=uv)
                     )
                 if dry:
                     level = float("nan")
@@ -623,7 +729,8 @@ class WaterStage:
                             if source == "lidar_class9_median" or (dry and state.get("lidar"))
                             else None,
                             provenance.role_ids(ctx.lock, "imagery")
-                            if dry and (state.get("imagery") or ortho is not None)
+                            if (dry and (state.get("imagery") or ortho is not None))
+                            or obs is not None
                             else None,
                             provenance.role_ids(ctx.lock, "satellite_series")
                             if dry and "sentinel2" in str(state.get("basis", ""))
@@ -669,6 +776,17 @@ class WaterStage:
                                 ),
                                 **({"sediment": sed} if sed and len(mouths) else {}),
                                 **({"ripple": ripple} if ripple else {}),
+                                **(
+                                    {
+                                        "observed_colour": {
+                                            **obs_cfg,
+                                            "rgb": "#{:02x}{:02x}{:02x}".format(*obs),
+                                            "pixels": obs_n,
+                                        }
+                                    }
+                                    if obs_cfg and obs is not None
+                                    else {}
+                                ),
                             },
                             sort_keys=True,
                         ),
@@ -710,6 +828,7 @@ class WaterStage:
 
         qa = self._qa(recs, surfaces, companion, coverage, c9, aoi, cfg, sizes)
         qa["sediment"] = {"enabled": sed is not None, "bodies_with_mouths": n_mouths}
+        qa["observed_colour"] = {"enabled": bool(obs_cfg), "bodies_tinted": n_observed}
         # Every wet-or-dry decision with its evidence (ADR 0066), wet ones included.
         qa["wet_or_dry"] = [{"feature_id": fid, **st} for fid, st in sorted(states.items())]
         if any("s2_only" in st for st in states.values()):

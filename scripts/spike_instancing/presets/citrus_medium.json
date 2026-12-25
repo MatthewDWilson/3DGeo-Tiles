@@ -1,0 +1,73 @@
+{
+  "_note": "Citrus medium: a mature street, park or grove citrus (C. x aurantium, the Seville bitter orange street tree; also sweet orange, lemon, mandarin, grapefruit), about 4-8 m: EZ-Tree 'Oak Medium' in evergreen growth mode (child length falls with height, so a domed top, no leader spike) with a short straight trunk (clear ~0.2-0.3 H), 15 limbs at 54 deg, dense twigs and many medium leaf cards: a dense, rounded, evergreen globe about as wide as tall (W/H ~1.0). Fruit is not modelled. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 12,
+      "1": 14,
+      "2": 6,
+      "3": 2.5
+    },
+    "start": {
+      "1": 0.18,
+      "2": 0.08,
+      "3": 0.05
+    },
+    "angle": {
+      "1": 54,
+      "2": 50,
+      "3": 45
+    },
+    "children": {
+      "0": 15,
+      "1": 6,
+      "2": 5
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.1,
+      "1": 0.18,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0.05,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 0.85,
+    "start": 0.0,
+    "angle": 40,
+    "sizeVariance": 0.3
+  }
+}

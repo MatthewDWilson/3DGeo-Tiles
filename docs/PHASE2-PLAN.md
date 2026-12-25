@@ -238,8 +238,7 @@ Approved by the owner on hub #41 (P2-29 on #23). A third agent, `procgen`, runs 
 **H1 exit:**
 - before and after screenshots from the fixed viewpoints;
 - validator 0 errors, and the viewer suite green;
-- product size at most 5% larger;
-- frame rate within 10% at the fixed views;
+- product size and frame time within the opt-in budget (ADR 0120: 25% with every option on; it replaces the first rule, 5% and 10%);
 - every asset CC0 or generated, and recorded in `docs/licences.md`;
 - a style switch that turns it off.
 

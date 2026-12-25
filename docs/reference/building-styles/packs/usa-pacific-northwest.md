@@ -1,0 +1,11 @@
+# usa-pacific-northwest: report (batch 3)
+- **Looks:** 53 (18 shared `intl-`, 26 national, 9 regional). Check: `OK usa-pacific-northwest: 53 looks`.
+- **Regional (new):** pnw-craftsman-bungalow, pnw-split-entry, pnw-cedar-shingle-house, pnw-northwest-modern-house, pnw-panel-townhouse, pnw-shingled-townhouse, pnw-gallery-walk-up, pnw-false-front-shop, pnw-timber-mill-shed.
+- **Distinct:** all-timber houses in greys, greens, blues and earth colours with deep eaves (0.5 to 0.8 m); no brick or stucco house look; cedar shingle walls (`timber_shingle_wall`); shed-roofed cedar houses; panel townhouses lead the attached class; podium blocks at 0.26; unpainted weathered barns.
+- **National looks with overrides:** sided-ranch, sided-two-storey, sided-townhouse-row, sided-duplex, sided-twin-home, sided-walk-up, sided-gable-shop (regional wall and roof palettes, eaves); brick looks take a darker brick and cream palette.
+- **Dark:** dark-sided-modern 0.06 and panel-townhouse-dark 0.12 (a real, growing type in Seattle and Portland); dark shares in the siding palette.
+- **Confidence:** low. Every weight is judgement; no survey share (RECS or other) is used or cited.
+- **Materials missing:** none. Terracotta is drawn as light brick.
+- **Not expressible:** false fronts, brackets and dormers, garage doors, mixed panel and lap siding on one front.
+- **Proposals:** a national `craftsman-bungalow` (now regional in usa-california and here under two ids); a national `false-front-shop` (here, Alaska, Mountain West); a national `split-entry-house` (here, Alaska, Midwest).
+- **Look first at:** the east of the Cascades (dry, more metal roofs) is not separated; mobile-home was left out for lack of room in the seven.

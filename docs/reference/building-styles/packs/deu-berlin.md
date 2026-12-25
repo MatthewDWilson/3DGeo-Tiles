@@ -1,0 +1,12 @@
+# Report: `deu-berlin` pack 0.1.0 (Berlin), batch 2
+- **Looks:** 51 (detached 7, attached 6, apartment 7, shop 7, office 7, tower 4, industrial 7, farm 6). Shared `intl-` looks: 15. Copies from `deu-rhine-ruhr`: 10 unchanged but for weight, 8 changed (render colours, roof mix). New to the country's first pack: 18, of which 9 are the same looks as in this batch's `deu-east` and 9 are Berlin's own.
+- **Berlin's own looks:** `berlin-settlers-house`, `berlin-villa` (L), `berlin-twenties-estate-row`, `berlin-mietskaserne` (U), `berlin-stripped-tenement`, `berlin-twenties-estate-block`, `berlin-block-edge-office`, `berlin-geschaeftshaus`, and the eleven-storey drawing of `gdr-renovated-plattenbau`.
+- **Distinct, as the survey asks:** the five-storey tenement with courtyard wings and its stripped variant are 0.48 of apartment buildings, with 3.6 m storeys and flat-reading roofs; panel and estate blocks 0.22; coloured 1920s estates as a row and a block look; houses only as edge types; block-edge offices to the 22 m eaves line.
+- **Dark variants:** dark houses are rare in Berlin: one low-weight dark clinker house (0.04) and row (0.04), and the 1920s dark clinker office (0.06).
+- **Non-rectangular:** villa (L), bungalow (L), dark clinker house (L), tenement (U).
+- **Confidence: low.** The survey found no Berlin statistics; every weight is judgement. No web request was made.
+- **Farm class:** the survey row is empty and says to use `deu-east`; the six farm looks are that pack's, for the old village cores at the edge. The class could be dropped if the format allowed a pack without it.
+- **Differences from `deu-east` under one id:** `gdr-renovated-plattenbau` is drawn with 11 storeys here (6 there) and `east-multi-storey-brick-works` has a yellower brick palette. If one id must mean one definition, these need a second id or a shared national look.
+- **Left out:** brick apartment blocks (survey 0.08), the single-storey shop row, S-Bahn arches, post-war West Berlin slab blocks as their own look.
+- **Materials missing:** none.
+- **Not expressible:** the sequence of courtyards and rear buildings behind a tenement, cornices and stucco relief, set-back storeys above the eaves line, a palette for window frames (the 1920s estates), a pack without a farm class.

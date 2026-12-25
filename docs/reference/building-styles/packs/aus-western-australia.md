@@ -1,0 +1,11 @@
+# aus-western-australia: batch 2 report
+- Looks: 47 in 8 classes (7, 6, 6, 7, 6, 4, 5, 6); shared `intl-` 15, plain copies of aus-new-south-wales 17, changed copies 10, new 5.
+- Plain copies: dark-clad-contemporary-house, contemporary-townhouse-render, brick-semi-detached-pair, brick-walk-up-flat-roof, rendered-balcony-block, high-street-brick-shop, high-street-rendered-shop, corner-pub-veranda-hotel, block-shop-or-office, rendered-concrete-office, brick-office-block, brick-sawtooth-factory, fibro-factory-shed, corrugated-machinery-shed, corrugated-shearing-shed, fibro-farm-cottage, weatherboard-homestead.
+- Changed copies: contemporary-render-house, federation-brick-bungalow, fibro-cottage, weatherboard-cottage, brick-villa-units, brick-townhouse-row, stucco-terrace-iron-lace, brick-walk-up-tiled, apartment-tower-balconies, brick-farmhouse.
+- New: double-brick-tile-house, limestone-cottage, brick-duplex-pair, fremantle-limestone-building, stone-farmhouse.
+- Distinct: double brick as the house (own id, 0.46) with clay tile, single-storey rendered estate houses under light metal roofs (0.22), hip roofs at 0.75 in no_lidar, limestone cottages and a Fremantle limestone commercial look, limestone footings on Federation houses, villas and duplexes instead of terraces, gold-boom parapeted terraces and hotels.
+- Dark variants: uncommon under Perth's sun; dark-clad-contemporary-house at 0.02 and the dark share in the contemporary townhouse palette.
+- Confidence: low. Only the state wall-material figures (2008, 1993-94) and census dwelling shares are statistics; every look split, colour and non-residential weight is judgement. No web requests.
+- Materials missing: none; double brick and brick veneer look the same (`brick`).
+- Not expressible: two wall materials on one building, parapets in front of pitched roofs, cast-iron lace, bay windows, dormers, garages, limestone walls with brick quoins.
+- For the owner: `double-brick-tile-house` is `brick-veneer-tile-house` in appearance; I gave it a new id because the label 'veneer' is wrong in Western Australia. `contemporary-render-house` is changed to one storey. Two-storey-brick-project-home left out for room.

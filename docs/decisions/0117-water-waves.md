@@ -1,6 +1,6 @@
 # ADR 0117: Water waves, a normal map of the ripple pattern, as a style option (H3)
 
-- **Status:** proposed. The option is off in every shipped style. It amends plan §5.4, so the merge waits for the owner (P2-39 on #23).
+- **Status:** accepted (P2-39, approved by the owner on hub #57, 25 December 2026). The option is off in every shipped style. It amends plan §5.4.
 - **Date:** 2026-12-23
 - **Related:** ADR 0109 (workstream H), ADR 0110 (normal maps and east tangents on the ground and the roads), issue #13 (the ripple texture), plan §5.4 (water)
 

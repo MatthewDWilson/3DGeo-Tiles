@@ -1,0 +1,11 @@
+# che-romandie: batch 2 report
+- Looks: 47 (detached_house 7, attached_house 6, apartment_block 7, shop_office_lowrise 6, commercial_midrise 6, tower 4, industrial_shed 5, farm_building 6).
+- Shared `intl-` looks: 14. Copies of che-mittelland looks (same id and label): 22 unchanged apart from weight, 3 changed. New regional looks: 8.
+- Changed copies: che-ml-rendered-gable-house, che-ml-block-edge-tenement, che-ml-insulated-flat-roof-block.
+- New: che-ro-hipped-house, che-ro-vigneron-house, che-ro-village-street-house, che-ro-stone-front-block, che-ro-postwar-flat-roof-block, che-ro-stone-shop-house, che-ro-stone-farmhouse, che-ro-half-hipped-farmhouse.
+- Distinct: taller apartments (5 to 7-storey typical buildings, a 12-storey slab, 26-storey towers; storeys from GWS), stone-fronted mansard blocks, more hipped houses, stone and half-hipped farmhouses, wine-growers' houses; no Riegel, Flarz, brick or Bernese looks.
+- Confidence: low. Only storeys and eras are statistics; the survey gives no colours for this region, so they are judgement.
+- Dark: rare; one copied dark timber house (0.05). The dark-clad block of che-mittelland was dropped for room.
+- Materials missing: none needed. Shops, offices, towers and industry follow che-mittelland (no regional evidence).
+- Not expressible: stone ground floor under render, iron balconies as a drawn feature, dormers in mansards, arched barn doors.
+- Candidate shared look: none new. `che-ro-stone-front-block` is close to French Haussmann-type blocks (FRA).

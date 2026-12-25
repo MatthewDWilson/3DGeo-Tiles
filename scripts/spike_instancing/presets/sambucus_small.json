@@ -1,0 +1,64 @@
+{
+  "_note": "Sambucus small: elder as a multistem shrub-tree (young or coppiced S. nigra; S. racemosa), about 2.5-5 m: EZ-Tree 'Ash Small' with a very short base (2.5) and 9 stems from ground level at 38 deg, a downward force so the stems arch outward, short twigs, leaf cards almost to the ground: an arching, rounded clump a little wider than tall (W/H ~1.15). Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 2.5,
+      "1": 9.5,
+      "2": 5.0,
+      "3": 1.6
+    },
+    "radius": {
+      "0": 0.5,
+      "1": 0.65
+    },
+    "angle": {
+      "1": 38,
+      "2": 52,
+      "3": 40
+    },
+    "children": {
+      "0": 9,
+      "1": 5,
+      "2": 3
+    },
+    "start": {
+      "1": 0.0,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.008
+    },
+    "sections": {
+      "0": 6,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 1.0,
+    "angle": 50,
+    "start": 0.0,
+    "sizeVariance": 0.3
+  }
+}

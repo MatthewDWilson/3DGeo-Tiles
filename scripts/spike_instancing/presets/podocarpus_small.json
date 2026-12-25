@@ -1,0 +1,45 @@
+{
+  "_note": "Young tōtara (P. totara) or a small-form podocarp (P. macrophyllus, P. acutifolius, P. hallii), about 6-9 m: EZ-Tree 'Pine Small' (evergreen, one branch level) with 68 short ascending branches (55 deg) from 4% of the height, so the dense foliage reaches the ground, branch length falling with height (EZ-Tree evergreen rule) for a narrow conical-columnar outline, many small leaf cards (28 per branch, size 0.55). H/W ~1.9. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 8,
+      "1": 2.6
+    },
+    "radius": {
+      "0": 0.22,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 55
+    },
+    "children": {
+      "0": 68
+    },
+    "start": {
+      "1": 0.04
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.1
+    },
+    "force": {
+      "strength": 0.01
+    },
+    "sections": {
+      "0": 8,
+      "1": 5
+    },
+    "segments": {
+      "0": 6,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 28,
+    "size": 0.55,
+    "sizeVariance": 0.3,
+    "angle": 40,
+    "start": 0.05
+  }
+}
