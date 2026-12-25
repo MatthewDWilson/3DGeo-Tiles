@@ -795,6 +795,24 @@ def _leaf_of(weights: Mapping[str, float]) -> dict[str, str]:
     return _leaf_of_key(json.dumps(weights, sort_keys=True))
 
 
+#: Model name to fruit profile id, for the models in ``models.json`` with a ``fruit``
+#: (§5.4 amendment, 0.118.0).
+FRUIT_PROFILES: dict[str, str] = {
+    m["name"]: str(m["fruit"]["profile"]) for m in TREE_MODELS if m.get("fruit")
+}
+
+
+def _evergreen_fruit_profile(models: Sequence[str]) -> str | None:
+    """The fruit profile of the first of ``models`` (a tree's candidates) with a fruit
+    part, where it is evergreen: it codes a tree that has no other profile, so the
+    fruit node can show; a deciduous profile would give an evergreen tree an autumn."""
+    for name in models:
+        pid = FRUIT_PROFILES.get(name)
+        if pid is not None and phenology.profile(pid).get("habit") == "evergreen":
+            return pid
+    return None
+
+
 def candidate_models(
     tree: Mapping[str, Any], sets: Mapping[str, Sequence[str]], lib: Container[str]
 ) -> list[str]:
@@ -1289,6 +1307,12 @@ class VegetationStage:
                 bloom_pid = (
                     phenology.blossom_profile_of(taxon) if slider and not deciduous else None
                 )
+                if slider and not deciduous and bloom_pid is None:
+                    # an evergreen that fruits needs a code for its fruit node (§5.4
+                    # amendment, 0.118.0); its leaves never change
+                    bloom_pid = phenology.fruit_profile_of(taxon) or _evergreen_fruit_profile(
+                        taxon_models or DETAIL_MODELS.get(kind, ())
+                    )
                 if slider and (deciduous or bloom_pid):
                     # its own stream: a tree's dates shift by a few days, nothing else moves
                     pid = bloom_pid if bloom_pid is not None else phenology.profile_of(taxon)
@@ -1820,7 +1844,14 @@ class VegetationStage:
 
         mdir = Path(str(cfg["models_dir"])).expanduser()
         models = [
-            inst.load_exported(mdir, m["name"], m["leaf"], m["bark"], m.get("base", "lowest"))
+            inst.load_exported(
+                mdir,
+                m["name"],
+                m["leaf"],
+                m["bark"],
+                m.get("base", "lowest"),
+                fruit_part=inst.fruit_part_of(m),
+            )
             if m["source"] == "exported"
             else inst.GENERATED_MODELS[m["name"]]()
             for m in TREE_MODELS
@@ -2049,6 +2080,7 @@ class VegetationStage:
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
                     seasonal=seasonal, roughness=material.roughness,
                     blossom_cards=inst.blossom_cards(TREE_MODELS),  # near models (level 2)
+                    fruits=FRUIT_PROFILES,  # near models (§5.4 amendment, 0.118.0)
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)

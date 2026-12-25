@@ -147,3 +147,37 @@ def test_season_blossom_cards(season_cards_page: ViewerPage) -> None:
     assert dark[0] > 0.7 * dark[1], f"carded tree lost its leaves in summer: {dark}"
     plain = _changed(summer, flower)[1]
     assert plain["red_shift"] < 10, f"the plain cherry tinted up close: {plain}"
+
+
+def _cyan(frame: np.ndarray) -> list[int]:
+    """Per third of the frame: pixels of the cyan stand-in test fruit (blue and green
+    high, red low), which no leaf, bark, ground or sky colour gives."""
+    _, w, _ = frame.shape
+    out = []
+    for k in range(3):
+        p = frame[:, k * w // 3 : (k + 1) * w // 3]
+        r, g, b = p[..., 0], p[..., 1], p[..., 2]
+        out.append(int(((b > 90) & (g > 70) & (r < 0.35 * np.minimum(g, b))).sum()))
+    return out
+
+
+def test_season_fruit_node(season_fruit_page: ViewerPage) -> None:
+    """Fruit (§5.4 amendment, 0.118.0), with a STAND-IN test fruit on a test tree: the
+    fruit node shows in its own colour inside the profile's window only (here from the
+    solstice); the same model on a tree with no seasons and a model without fruit never
+    show it; the tree's leaves are the same in and out of the window."""
+    vp = season_fruit_page
+    vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
+    sol = ph.solstice_day(LAT)
+    inside, before, after = (sol + 90) % ph.YEAR, (sol + 40) % ph.YEAR, (sol + 160) % ph.YEAR
+    f_in, f_before, f_after = _frame(vp, inside), _frame(vp, before), _frame(vp, after)
+    errors = vp.page.evaluate("window.__test.errors")
+    assert not errors and not [e for e in vp.console_errors if "shader" in e.lower()]
+    c_in = _cyan(f_in)
+    assert c_in[0] > 150, f"no fruit on the fruiting tree in its window: {c_in}"
+    assert c_in[1] < 10 and c_in[2] < 10, c_in  # no seasons; no fruit part
+    for f in (f_before, f_after):
+        assert max(_cyan(f)) < 10, _cyan(f)
+    # only the fruit changed: the other trees are identical in and out of the window
+    ch = _changed(f_before, f_in)
+    assert ch[1]["n"] < 20 and ch[2]["n"] < 20, ch

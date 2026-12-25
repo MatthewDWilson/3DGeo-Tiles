@@ -712,7 +712,7 @@ Materials in `styles/default.json` (colour, evidence weight, detail, noise octav
 
 `garden` and `auto` have no entry of their own: they always resolve to their split pair. The `land` mapping sends, for example, park, pitch, cemetery and golf classes to grass; meadow, farmland and orchard to pasture; residential, school and hospital to garden; industrial, commercial and retail to paved; parking and parking_space to asphalt; parking_unpaved, railway and quarry to gravel; and forest, wood, scrub and heath to woodland. The full table is in `styles/default.json`.
 
-**Other styles.** `canterbury.json` has the same `ground` section as the default. `switzerland.json` and `luxembourg.json` differ only in woodland and wetland: they have no `canopy_shade`, and woodland drops the 8 m noise octave ([ADR 0047](decisions/0047-northland-rural-appearance.md)).
+**Other styles.** `canterbury.json` has the same `ground` section as the default. `switzerland.json` and `luxembourg.json` differ only in woodland and wetland: they have no `canopy_shade`, and woodland drops the 8 m noise octave ([ADR 0047](decisions/0047-northland-rural-appearance.md)). `amazon.json` (0.3.0) adds a thirteenth material, `wet_bank` (`#4f5a36`, evidence 0.35, detail 0.3; after wetland in the priority order), for the `wet_bank` land polygons that the features stage makes along water where a site turns on `features.worldcover_water` (ADR 0097 amendment): land within 30 m of water and WorldCover herbaceous wetland. A style without `wet_bank` in its priority list draws nothing with it.
 
 #### 4.10 Car-park bay lines (ADR 0036)
 
