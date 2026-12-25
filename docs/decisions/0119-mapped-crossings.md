@@ -58,11 +58,22 @@ The kind comes from the tags, the newer tag first:
 
 - **Source:** the lock's `infrastructure` entry, as the furniture stage uses. A product whose profile has no such source gets no crossings, and the build does not fail.
 - **Fingerprint:** with the key set, the transport stage's fingerprint gains the crossings code version and the infrastructure lock entry. With the key off, every fingerprint is as before.
-- **QA:** `transport_qa.json` gains `crossings` (`mapped`, `by_kind`, `roads`, `polygons`) only when the key is set.
+- **QA:** `transport_qa.json` gains `crossings` (`mapped`, `by_kind`, `drawn`, `roads`, `polygons`) only when the key is set.
 
 ## Results (2026-12-25)
 
-RESULTS
+Builds of the three evidence sites at 0.121.0 with the street style, without and with `"crossings": {"kinds": ["zebra", "lines"], "depth_m": 3.0, "bar_m": 0.5, "gap_m": 0.6}`. All six builds pass the validator with 0 errors and 0 warnings.
+
+| Site | Mapped (zebra / lines) | Drawn | Roads | Transport layer, MB | Largest transport tile, KB | Product, MB | Mean frame, ms |
+|---|---|---|---|---|---|---|---|
+| Porirua | 58 (57 / 1) | 22 | 19 | 8.114 → 8.122 | 1,128 → 1,130 | 120.85 → 120.88 | 748 → 729 |
+| Christchurch, 500 m | 38 (3 / 35) | 37 | 29 | 0.794 → 0.796 | 659 → 662 | 6.97 → 6.97 | 315 → 319 |
+| Kaiapoi | 23 (20 / 3) | 10 | 9 | 8.449 → 8.452 | 670 → 671 | 166.07 → 166.07 | 1,385 → 1,398 |
+
+- **Counts include the build's halo,** so they are a little above the table in Context, which counts inside the AOI only.
+- **Mapped against drawn:** a crossing is not drawn when it is not on a paved road of the product, when it is on a bridge or in a tunnel, or when it is within `min_gap_m` of another on the same road. Porirua maps most zebras as two or three nodes across one road (one per kerb and one per island), which is why 58 mapped give 22 drawn.
+- **Cost (ADR 0120):** the transport layer grows by 0.1% to 0.3% and the product by less than 0.1%. The frame times differ by less than the spread between two runs of the same product (about 3%).
+- **What it looks like:** `docs/evidence/street-realism/crossings/pairs.jpg`. Zebra bars span the road between its edge lines. A signal crossing is two lines across the road. Centre, lane and edge lines stop at the crossing.
 
 ## Limits
 
