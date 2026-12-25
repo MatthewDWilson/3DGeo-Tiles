@@ -1,0 +1,8 @@
+{
+  "_note": "The traffic-signal model by country (ADR 0122). Keys of by_country are ISO 3166-1 alpha-2 codes, as a region's country; a country not listed gets the default. A style may override the model (furniture.signals.model).",
+  "default": "traffic_signal",
+  "by_country": {
+    "FR": "traffic_signal_fr",
+    "US": "traffic_signal_us"
+  }
+}

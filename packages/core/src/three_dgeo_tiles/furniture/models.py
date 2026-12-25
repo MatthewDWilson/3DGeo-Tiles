@@ -44,6 +44,11 @@ MATERIALS: dict[str, dict[str, Any]] = {
     # Road signs (ADR 0121): the red and the white of a give-way or stop sign.
     "sign_red": {"texture": None, "alpha": False, "color": [0.72, 0.08, 0.08, 1.0]},
     "sign_white": {"texture": None, "alpha": False, "color": [0.93, 0.93, 0.91, 1.0]},
+    # Traffic signals (ADR 0122): the three lenses, unlit, and the yellow of a US housing.
+    "lens_red": {"texture": None, "alpha": False, "color": [0.70, 0.10, 0.08, 1.0]},
+    "lens_amber": {"texture": None, "alpha": False, "color": [0.85, 0.55, 0.08, 1.0]},
+    "lens_green": {"texture": None, "alpha": False, "color": [0.10, 0.55, 0.28, 1.0]},
+    "signal_yellow": {"texture": None, "alpha": False, "color": [0.88, 0.70, 0.10, 1.0]},
     # Parked cars (ADR 0116): one body material per paint colour, and one dark
     # material for the glass and the tyres (a third material costs 0.6 KB per model per tile).
     "glass": {"texture": None, "alpha": False, "color": [0.10, 0.13, 0.16, 1.0]},
@@ -246,6 +251,64 @@ def stop_sign() -> Model:
     return _model("stop_sign", m)
 
 
+def _signal_head(
+    m: _Mesh, body: str, x: float, y: float, z: float, size: float = 0.2, across: bool = False
+) -> None:
+    """A three-lens signal head facing +z: a ``body`` box whose bottom centre is at
+    (``x``, ``y``) and whose back is at ``z``, with red, amber and green lenses ``size``
+    across on its front. Red is on top, or at -x with ``across`` (a head lying on its
+    side)."""
+    long, short, depth = 3 * size + 0.14, size + 0.1, 0.18
+    w, h = (long, short) if across else (short, long)
+    m.box(body, (x - w / 2, y, z), (x + w / 2, y + h, z + depth))
+    r, front = size / 2, z + depth + 0.004
+    for k, lens in enumerate(("lens_red", "lens_amber", "lens_green")):
+        step = (size + 0.02) * (k - 1)
+        cx, cy = (x + step, y + h / 2) if across else (x, y + h / 2 - step)
+        m.face(
+            lens,
+            [
+                (cx + r * math.cos(math.pi / 8 + j * math.pi / 4),
+                 cy + r * math.sin(math.pi / 8 + j * math.pi / 4), front)
+                for j in range(8)
+            ],
+        )  # fmt: skip
+
+
+def traffic_signal() -> Model:
+    """A generic traffic signal: a 3.4 m dark post beside the road with one three-lens
+    head on top, facing +z."""
+    m = _Mesh()
+    m.post("dark", 0.0, 2.7, 0.06)
+    _signal_head(m, "dark", 0.0, 2.7, -0.09)
+    return _model("traffic_signal", m)
+
+
+def traffic_signal_us() -> Model:
+    """A signal as in the USA: a 6 m steel pole with a mast arm reaching 7 m over the
+    road (towards -x, the driver's left where traffic keeps right) and two yellow
+    heads hanging from it, facing +z."""
+    m = _Mesh()
+    m.post("steel", 0.0, 6.0, 0.13, 0.1)
+    m.box("steel", (-7.0, 5.6, -0.06), (0.0, 5.72, 0.06))
+    for x in (-3.2, -6.4):
+        _signal_head(m, "signal_yellow", x, 4.6, -0.09, size=0.3)
+    return _model("traffic_signal_us", m)
+
+
+def traffic_signal_fr() -> Model:
+    """A signal as in France: a 3.4 m post with the main head on a black backboard
+    with a white edge, and a small repeater head at the driver's eye height. It faces
+    +z."""
+    m = _Mesh()
+    m.post("dark", 0.0, 2.45, 0.05)
+    m.box("sign_white", (-0.3, 2.37, -0.1), (0.3, 3.4, -0.09))
+    m.box("dark", (-0.27, 2.4, -0.09), (0.27, 3.37, -0.08))
+    _signal_head(m, "dark", 0.0, 2.5, -0.08)
+    _signal_head(m, "dark", 0.0, 1.25, 0.05, size=0.08)
+    return _model("traffic_signal_fr", m)
+
+
 def _hoop(m: _Mesh, z: float) -> None:
     for x in (-0.35, 0.35):
         m.post("steel", 0.0, 0.78, 0.025, x=x, z=z)
@@ -396,8 +459,30 @@ GENERATED_MODELS: dict[str, Callable[[], Model]] = {
     "power_pole": power_pole,
     "stop_sign": stop_sign,
     "street_lamp": street_lamp,
+    "traffic_signal": traffic_signal,
+    "traffic_signal_fr": traffic_signal_fr,
+    "traffic_signal_us": traffic_signal_us,
     "waste_basket": waste_basket,
 }
+
+
+SIGNALS_PATH = LIBRARY_DIR / "signals.json"
+
+
+def signal_models() -> Mapping[str, Any]:
+    """``library/signals.json``: the signal model by country (ADR 0122)."""
+    doc: Mapping[str, Any] = json.loads(SIGNALS_PATH.read_text(encoding="utf-8"))
+    return doc
+
+
+def signal_model(country: str, override: str | None = None) -> str:
+    """The signal model for a region's ``country`` (ISO 3166-1 alpha-2): the style's
+    ``override``, or the country's entry of ``signals.json``, or its default."""
+    doc = signal_models()
+    name = override or doc["by_country"].get(country.upper(), doc["default"])
+    if name not in GENERATED_MODELS:
+        raise ValueError(f"furniture: unknown signal model {name!r}")
+    return str(name)
 
 
 def model_table() -> Mapping[str, Mapping[str, Any]]:

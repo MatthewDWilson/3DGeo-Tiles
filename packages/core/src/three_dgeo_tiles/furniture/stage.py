@@ -115,6 +115,13 @@ class FurnitureStage:
             fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
         if style_of(ctx).section(SECTION).get("signs") is not None:
             fp["signs"] = rules.SIGNS_VERSION  # only with the key (ADR 0121)
+        signals = style_of(ctx).section(SECTION).get("signals")
+        if signals is not None:  # only with the key (ADR 0122)
+            # the country map is library data: a change to it must rebuild
+            fp["signals"] = {
+                "version": rules.SIGNALS_VERSION,
+                "model": fm.signal_model(crs.region().country, signals.get("model")),
+            }
         return fp
 
     def run(
@@ -145,6 +152,17 @@ class FurnitureStage:
                 it
                 for it in rules.sign_items(
                     records, sign_spec, aoi, lines, crs.region().traffic_side
+                )
+                if it.feature_id not in taken
+            ]
+        signal_spec = spec.get("signals")
+        if signal_spec:  # ADR 0122
+            taken = {it.feature_id for it in items}
+            model = fm.signal_model(crs.region().country, signal_spec.get("model"))
+            items += [
+                it
+                for it in rules.signal_items(
+                    records, signal_spec, aoi, lines, model, crs.region().traffic_side
                 )
                 if it.feature_id not in taken
             ]
