@@ -138,7 +138,7 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
 
 ## Amendment (25 December 2026): seasonal fruit (plan §5.4, 0.117.0)
 
-- **Owner's decision:** the owner approved this §5.4 change on 25 December 2026: fruit on near trees in season, for example jackfruit and durian hanging from the trunk, or sycamore figs in clusters on it.
+- **Owner's decision:** the owner approved this §5.4 change on the agent hub (#47, 23:16 UTC 24 December 2026: "Yes to fruit - these are a key feature of those species"; and 23:40 UTC: "fruit on trunk for these species is important"): fruit on near trees in season, for example jackfruit and durian hanging from the trunk, or sycamore figs in clusters on it.
 - **`models.json`:** an entry may add `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`.
   - The model's part `fruit_<kind>` holds every fruit of one tree, in model coordinates.
   - **Exports:** the m12 agent's fruit exporter writes `parts.fruit_<kind>` in `<name>.json` (`files`: position, normal, uv and index, the same formats and coordinates as branches and leaves; plus `fruit: true`, `kind` and `count`). `load_exported` loads every `fruit_*` part as a part of that name. A model without one loads exactly as before.
