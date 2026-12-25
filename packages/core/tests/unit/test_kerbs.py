@@ -80,3 +80,33 @@ def test_mesh_is_a_raised_strip_with_faces_on_the_road_surface() -> None:
     off, _ = kerbs.kerb_mesh(shapely.affinity.translate(band, 0, 500), xyz, tris, 0.12)
     assert len(off) == 0
     assert kerbs.kerb_mesh(shapely.Polygon(), xyz, tris, 0.12)[1].shape == (0, 3)
+
+
+def test_raised_edges_are_the_outer_edge_only() -> None:
+    a = box(0, 0, 10, 2)
+    b = box(10, 0, 15, 2)  # joins a end to end; cut by the area at x = 15
+    road = box(0, -8, 20, 0)  # not raised, touches both along y = 0
+    edges = kerbs.raised_edges([("a", a), ("b", b), ("r", road)], ["a", "b"], box(-5, -20, 15, 20))
+    assert set(edges) == {"a", "b"}
+    # no wall where the two footpaths join, none on the area cut at x = 15
+    assert not edges["a"].intersects(box(9.9, 0.2, 10.1, 1.8))
+    assert edges["b"].length == pytest.approx(2 * 5 - 2 * 0.05, abs=0.02)
+    assert edges["a"].length == pytest.approx(10 + 10 + 2, abs=0.02)  # the road side too
+    assert kerbs.raised_edges([("r", road)], [], road) == {}
+
+
+def test_edge_faces_look_outwards_and_hang_from_the_surface() -> None:
+    piece = box(0, 0, 10, 2)
+    xyz = np.array([[0, 0, 5.0], [10, 0, 5.0], [10, 2, 5.0], [0, 2, 5.0]])
+    tris = np.array([[0, 1, 2], [0, 2, 3]], dtype=np.int64)
+    edges = kerbs.raised_edges([("a", piece)], ["a"], box(-50, -50, 50, 50))["a"]
+    fxyz, ftris = kerbs.edge_faces(edges, piece, xyz, tris, 0.22, segment_m=5.0)
+    assert len(ftris) == 2 * (2 + 2 + 1 + 1)
+    assert fxyz[:, 2].max() == pytest.approx(5.0) and fxyz[:, 2].min() == pytest.approx(4.78)
+    a, b, c = (fxyz[ftris[:, k]] for k in range(3))
+    n = np.cross(b - a, c - a)
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    centre = (a + b + c) / 3 - np.array([5.0, 1.0, 0.0])
+    assert (np.abs(n[:, 2]) < 1e-9).all()
+    assert ((n[:, :2] * centre[:, :2]).sum(axis=1) > 0).all()  # away from the middle
+    assert kerbs.edge_faces(shapely.MultiLineString(), piece, xyz, tris, 0.2)[1].shape == (0, 3)
