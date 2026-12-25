@@ -806,6 +806,7 @@ class TransportStage:
                     k: sum(1 for p in crossing_points if p[3] == k)
                     for k in sorted({p[3] for p in crossing_points})
                 },
+                "drawn": crossing_stats.get("drawn", 0),
                 "roads": crossing_stats.get("roads", 0),
                 "polygons": crossing_stats.get("polygons", 0),
             }
@@ -876,6 +877,7 @@ class TransportStage:
             ]
             cross = crossings_mod.crossing_marks(crossing_points, ground, spec["crossings"], areas)
             if crossing_stats is not None:
+                crossing_stats["drawn"] = sum(len(v) for v in areas.values())
                 crossing_stats["roads"] = len(cross)
                 crossing_stats["polygons"] = sum(len(v) for v in cross.values())
         clear = shapely.union_all([a for v in areas.values() for a in v]) if areas else None

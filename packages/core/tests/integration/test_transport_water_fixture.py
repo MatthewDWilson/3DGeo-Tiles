@@ -694,7 +694,13 @@ def test_mapped_crossings_only_with_the_style_key(
     res = default_pipeline().run(ctx, until="transport")
     assert res["transport"].fp != old["transport"].fp and not res["transport"].skipped
     qa = json.loads((res["transport"].dir / "transport_qa.json").read_text())
-    assert qa["crossings"] == {"mapped": 0, "by_kind": {}, "roads": 0, "polygons": 0}
+    assert qa["crossings"] == {
+        "mapped": 0,
+        "by_kind": {},
+        "drawn": 0,
+        "roads": 0,
+        "polygons": 0,
+    }
     assert qa["markings"] == built["tqa"]["markings"]
 
     # one zebra crossing mapped at the middle of a marked road
@@ -718,6 +724,7 @@ def test_mapped_crossings_only_with_the_style_key(
     assert res2["transport"].fp != res["transport"].fp and not res2["transport"].skipped
     qa2 = json.loads((res2["transport"].dir / "transport_qa.json").read_text())
     assert qa2["crossings"]["mapped"] == 1 and qa2["crossings"]["by_kind"] == {"zebra": 1}
+    assert qa2["crossings"]["drawn"] == 1
     assert qa2["crossings"]["roads"] == 1 and qa2["crossings"]["polygons"] >= 3
     grew = qa2["markings"]["area_m2"] - qa["markings"]["area_m2"]
     # bars of 3.0 m x 0.5 m, less the centre line cut out of the crossing
