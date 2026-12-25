@@ -2,6 +2,20 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.19.0]
+
+- **Iconic species, second list, continued** (owner, hub #47, 24 Dec 2026; "keep all those you have suggested … ensure the forms are appropriate (from an ecologist's perspective)"): ten models of six species, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked):
+  - `sequoiadendron_giganteum` (giant sequoia, old grove tree, 55–100 m) and `sequoiadendron_giganteum_small` (young spire, up to 60 m), one group: a massive column, flared at the base, with cinnamon bark under a rounded crown high up, and the narrow young cone. It was drawn as the coast redwood.
+  - `quercus_suber` (cork oak): a short trunk in thick grey furrowed cork under a broad, irregular dome, on its own cork bark, with the holm oak's leaf spray (the two leaves are alike; the single-leaf cork oak card read 5–10× too large) and a grey-green crown palette (an estimate). It was drawn as the holm oak.
+  - `tectona_grandis` (teak, natural tree, 26–60 m) and `tectona_grandis_small` (plantation and street tree): a straight clear bole under an open crown of very large leaves, the leaf card at true size.
+  - `sclerocarya_birrea` (marula): a single grey trunk under a broad round crown of pinnate leaves.
+  - `colophospermum_mopane` (cathedral mopane) and `colophospermum_mopane_small` (woodland mopane): an upright, narrow crown of butterfly-shaped leaves on dark, deeply fissured bark.
+  - `durio_zibethinus` (durian, village tree, 16–45 m) and `durio_zibethinus_small` (orchard tree): a single straight trunk to the top, with near-horizontal limbs.
+- Before this release teak, marula, mopane and durian matched no model and were drawn by crown shape alone.
+- Leaf and bark textures from Wikimedia Commons, the Wellcome Collection and iNaturalist research-grade observations (CC BY 4.0, CC0 or public domain; credited in `library.json`).
+- Teak, marula and mopane lose their leaves in the dry season. As agreed with the Phase 2 agent, they are evergreen in `taxa.json` and `models.json`, and their bare spell comes only from their dry-season profiles (#156).
+- taxa 1.15.0: genus rules for `Sclerocarya`, `Colophospermum`, `Tectona` and `Durio`, and name fixes, including the synonyms *Sclerocarya caffra*, *Hardwickia mopane*, *Copaifera mopane* and *Wellingtonia gigantea*. "Sequoiadendron giganteum" leaves `sequoia_medium`, and "Quercus suber" leaves `quercus_ilex`.
+
 ## [1.18.0]
 
 - **Iconic species, second list** (owner, hub #47, 24 Dec 2026): six species models, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked):

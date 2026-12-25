@@ -1,0 +1,79 @@
+{
+  "_note": "Marula (Sclerocarya birrea, mainly subsp. caffra), a mature open-grown savanna/parkland tree of about 11 m (form.md): EZ-Tree 'Oak Medium' in evergreen growth mode for geometry only (no terminal leader shoot; child length falls with height, so the top closes as a dome; the model is deciduous: leaf habit comes from taxa/phenology, not from the EZ-Tree type). A short, stout trunk (radius 0.32: DBH about 53 cm at 11 m, form 45 +/- 15 cm) forks at about 30-35% of the height (bole about 4 m) into 12 heavy, crooked (gnarliness 0.22) limbs at 48 deg, length 16, with 6 and 7 children per level, spreading level-2 branches (50 deg) and no upward force: a broad, rounded, fairly dense dome about as wide as tall (percentile W/H 0.94, full spread W/H about 1.2), crown base at 38% of the height. 7 modest leaf cards per twig (size 1.05) from 35% along the twig, as the pinnate leaves cluster at the ends of stout branchlets; the card is a terminal tuft of pinnate leaves. Seed 12345 (Batch 14, iconic species).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 48,
+      "2": 50,
+      "3": 45
+    },
+    "children": {
+      "0": 12,
+      "1": 5,
+      "2": 7
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0
+    },
+    "gnarliness": {
+      "0": 0.06,
+      "1": 0.22,
+      "2": 0.22,
+      "3": 0.12
+    },
+    "length": {
+      "0": 9,
+      "1": 16,
+      "2": 6,
+      "3": 2.5
+    },
+    "radius": {
+      "0": 0.32,
+      "1": 0.7,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.22,
+      "2": 0.3,
+      "3": 0.3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0.05,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 1.05,
+    "sizeVariance": 0.3,
+    "angle": 40,
+    "start": 0.35
+  }
+}
