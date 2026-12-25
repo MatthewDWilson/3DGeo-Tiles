@@ -663,3 +663,31 @@ def test_kerbs_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) ->
     if validator_main() is not None:
         rep = run_validator(res["transport"].dir / "tileset.json")
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+
+def test_raised_footpaths_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) -> None:
+    """ADR 0112: with ``road.footpath`` mapped footpaths go up by ``raise_m`` and gain
+    side faces; the default build's QA file does not mention them."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+    from three_dgeo_tiles.validator import run_validator, validator_main
+
+    old = built["res"]
+    assert "raised_footpaths" not in built["tqa"]
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["id"] = "test-footpath"
+    doc["road"]["footpath"] = {"classes": ["footway", "pedestrian", "path"], "raise_m": 0.12}
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "footpath.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "footpath.json"))
+    res = default_pipeline().run(ctx, until="transport")
+    assert res["transport"].fp != old["transport"].fp
+    qa = json.loads((res["transport"].dir / "transport_qa.json").read_text())
+    assert qa["raised_footpaths"]["features"] >= 1
+    assert qa["raised_footpaths"]["face_triangles"] > 20
+    if validator_main() is not None:
+        rep = run_validator(res["transport"].dir / "tileset.json")
+        assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]

@@ -61,6 +61,19 @@ Kerbs are a style option too: without `road.kerb` there are none, and the transp
 - **Keys:** `classes`, `height_m`, `width_m` and `gap_m` are required. `min_length_m` (default 1) drops shorter pieces. `colour` (default `#b9b6ae`) is the kerb's colour.
 - **Features:** a kerb is part of its road. Clicking it selects the road.
 
+## Raised footpaths (workstream H, ADR 0112)
+
+Also a style option: without `road.footpath`, footpaths lie at road level as before.
+
+```json
+"road": {
+  "footpath": {"classes": ["footway", "pedestrian"], "raise_m": 0.12}
+}
+```
+
+- **What you get:** every mapped, paved footpath of the listed classes is lifted `raise_m` and gains a face around its outer edge. Use the kerb's `height_m` so the two tops meet.
+- **Not raised:** unpaved paths, bridges, and anything that is not mapped as a footpath. The grass strip between a kerb and a footpath stays at ground level.
+
 ## Street furniture (workstream H, ADR 0112)
 
 A `furniture` section adds a furniture layer to the product: lamps, power poles, benches, bollards, bins and bus stops. **No profile in this folder has the section**, so products have no such layer unless your own style file adds it.

@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.125.0] — 2026-12-25
+
+- Raised footpaths as a style option (workstream H, ADR 0112; the owner's answer to P2-34). No style file sets `road.footpath`, so default products are unchanged: on the fixture every stage fingerprint equals the release before.
+  - With `road.footpath`, mapped paved footpaths of the listed classes are lifted `raise_m`, to kerb height, with a face around their outer edge.
+  - No new feature, tile, metadata field or extension. Plan §5.4 says so.
+  - Measured at Porirua, Christchurch and Kaiapoi: +0.3% to +1.2% product size, validator 0 errors and 0 warnings. With furniture and kerbs as well, Christchurch 500 m is 0.2 points over the H2 size budget (+5.2% against +5%). That is inside the opt-in budget set since (ADR 0120, 25%). Approved by the owner on hub #57 (P2-37).
 ## [0.124.0] — 2026-12-26
 
 - Tree library 1.20.0 and 1.21.0: iconic species, second list (3): 17 models of 14 species.
@@ -214,7 +220,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Building-style survey (workstream I, part 1): `docs/reference/building-styles/` with the method, ten pilot countries (NZL, AUS, USA, CAN, CHE, LUX, DEU, GBR, ESP, BRA; 71 regions, 497 region-and-class rows, 521 sources) and measured statistics from 12 of our own products. A first pass by desk research: no row has high confidence, and roof forms, colours and the non-residential classes are judgement almost everywhere. `scripts/catalogue/building_styles_join.py` joins and checks the tables; `scripts/catalogue/building_style_stats.py` reads the measured statistics from built products. No product changes.
 
-## [0.87.0] — 2026-12-23
+## [0.125.0] — 2026-12-25
 
 - Tree library 1.8.0, batch 3 of the genus models (hub #47; the owner's look: "1-4 OK"): Pyrus, Aesculus, Celtis, Robinia and Sorbus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false). The library zip `trees-1.8.0.zip` is attached to the release.
 - `taxa.json` 1.4.0: the Pyrus genus form changes from `small_round` to `broad_round` (Callery pear is a 10–15 m tree); the pear names found in the inventories (Callery pear spellings and cultivars) are listed on the pear models; `species_fixes` gains three misspellings (Carpinus caroliana, Carpinus turczaninovii, Picea omorica), which leave the model lists.
