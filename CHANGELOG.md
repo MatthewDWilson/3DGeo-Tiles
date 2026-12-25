@@ -6,6 +6,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Building styles (workstream I, library 0.8.0): wall and roof colours of 15 more country packs (Italy, Poland, the Netherlands, India, China, Indonesia, Türkiye, Egypt, Nigeria, Viet Nam, Thailand, the Philippines, Pakistan, Bangladesh, South Korea) checked against Wikimedia Commons photographs and corrected; notes and provenance in `docs/reference/building-styles/photos/`. Products unchanged.
 
+## [0.138.0] — 2026-12-26
+
+- Fruit at the twig tips: breadfruit and the golden shower tree's dark pods, and Cassia's flowering season (library 1.22.0; PR #170; the owner's approval on hub #47). New fruit windows (solstice-anchored, from the M12 agent's sourced notes): breadfruit's main crop −30..+120 (an estimate from maturation times), Cassia's dark pods +163..+101 (Dec–Sep in India); Cassia's blossom −75..−10 (Apr–Jun), gold from afar. Fruit kinds breadfruit and cassia_pod. Cassia's close-up flower card is off until its hanging racemes come with the flower node. Fix: a blossom window counted from the solstice now works at sites with no autumn peak (the tropics); the viewer had drawn flower cards there all year, and the Python side had never drawn the bloom (no shipped product affected: only the eastern-ontario style is seasonal). Fix: the durian, fig and jackfruit fruit now ship their photo textures (0.129.0 shipped the generated stand-ins); a new test guards it. Products change where breadfruit or Cassia are placed, and in seasonal builds' phenology table.
+
 ## [0.137.0] — 2026-12-25
 
 - Roof relief as an optional style key (workstream H, ADR 0118 amended; the owner's request on hub #41): `building.roof_texture.relief` gives each listed roof pattern a normal map of its ribs, courses, seams or stones, and `relief_px` sets how sharp it is from very close. Off in every shipped style, so default products are unchanged. Plan §5.4 gains one bullet for it.

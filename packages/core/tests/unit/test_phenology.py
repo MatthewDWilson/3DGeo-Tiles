@@ -227,7 +227,7 @@ def test_only_large_trees_tint_and_only_from_afar() -> None:
         for pid in ph.profile_ids()
         if (ph.profile(pid).get("blossom") or {}).get("tint") == "distant"
     }
-    assert tinted == {"aesculus", "robinia", "jacaranda", "metrosideros"}
+    assert tinted == {"aesculus", "robinia", "jacaranda", "metrosideros", "cassia-fistula"}
     for pid in ph.profile_ids():  # every blossom says which it is
         b = ph.profile(pid).get("blossom")
         assert b is None or b["tint"] in ("distant", "none")
@@ -434,3 +434,20 @@ def test_viewer_table_rows_carry_fruit_only_where_a_profile_has_it(
     assert top < ph.BLOSSOM_FLAG < ph.CARD_FLAG < ph.FRUIT_FLAG
     assert ph.FRUIT_FLAG + top < 2**24
     assert len({ph.BLOSSOM_FLAG, ph.CARD_FLAG, ph.FRUIT_FLAG}) == 3
+
+
+def test_solstice_blossom_works_in_the_tropics() -> None:
+    """A blossom window counted from the solstice needs no blossom base or autumn peak:
+    Cassia fistula at 13.7°N (tropical, no peak) flowers about 7 Apr to 11 Jun, and its
+    distant tint shows there (the M12 agent's bloom check, 26 Dec 2026)."""
+    s = ph.site(
+        {"monthly_c": [26.5, 28.0, 29.5, 30.5, 30.0, 29.5, 29.0, 29.0, 28.5, 28.0, 27.5, 26.0]},
+        13.7,
+    )
+    assert s.peak is None and s.bloom is None
+    assert ph.blossom_weight(_doy(5, 15), s, "cassia-fistula") > 0.5
+    assert ph.blossom_weight(_doy(2, 15), s, "cassia-fistula") == 0.0
+    assert ph.blossom_weight(_doy(11, 1), s, "cassia-fistula") == 0.0
+    far, _ = ph.tree_state(_doy(5, 15), s, "cassia-fistula")
+    assert far is not None  # tinted towards gold from afar
+    assert ph.tree_state(_doy(2, 15), s, "cassia-fistula") == (None, 1.0)
