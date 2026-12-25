@@ -142,6 +142,22 @@ A `furniture` section adds a furniture layer to the product: lamps, power poles,
 - **Told apart in the data:** each object's `reconstruction_method` starts with `mapped` or `rule`.
 
 
+## Road signs and bicycle stands (workstream H, ADR 0121)
+
+Both are style options inside `furniture`; without them there are none.
+
+```json
+"furniture": {
+  "classes": {"bicycle_parking": {"default": "bike_rack", "single": "bike_stand"}},
+  "signs": {"classes": {"give_way": "give_way_sign", "stop": "stop_sign"}, "side": "left", "setback_m": 0.6}
+}
+```
+
+- **Signs:** each mapped give-way or stop point becomes a sign beside the road, `setback_m` beyond its edge, facing the drivers it is for.
+- **`side`:** the side of the road drivers keep to (`left` or `right`). It is required, because it differs by country.
+- **Bicycle stands:** placed like other mapped furniture. `single` is used where the map gives a capacity of 1 or 2; everything else gets `default`.
+- **Not drawn:** traffic signals.
+
 ## Pedestrian crossings (workstream H, ADR 0119)
 
 Mapped pedestrian crossings are a style option: without `road.markings.crossings` there are none, and the transport layer is what it was.

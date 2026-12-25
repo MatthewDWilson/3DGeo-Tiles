@@ -68,7 +68,17 @@ All four are generated in `furniture/models.py`, like the rest of the library, a
 
 ## Results (2026-12-25)
 
-RESULTS
+Builds of the three evidence sites with every workstream H option on (ADR 0120), without and with the signs and the bicycle stands. All builds pass the validator with 0 errors and 0 warnings.
+
+| Site | Furniture layer, MB | Share of the product | Mean frame, ms |
+|---|---|---|---|
+| Porirua | 3.97 → 4.13 | +0.13% | 754 → 771 |
+| Christchurch, 500 m | 0.32 → 0.37 | +0.71% | 319 → 327 |
+| Kaiapoi | 2.18 → 2.45 | +0.16% | 1,402 → 1,400 |
+
+- **Cost (ADR 0120):** at most +0.7% of product size. The frame times differ by less than the spread between two runs (about 3%). Running total with every workstream H option but roof relief: size +8.8%, +15.0% and +6.4%.
+- **The two builds are three versions apart** (0.132.0 and 0.135.0), so the comparison is of the furniture layer, which is the only layer the options touch.
+- **What it looks like:** `docs/evidence/street-realism/signs/pairs.jpg`. Each sign stands on the left of its approach and faces the driver; a sign for the other direction shows its grey back. Racks and single stands sit at their mapped points.
 
 ## Limits
 
