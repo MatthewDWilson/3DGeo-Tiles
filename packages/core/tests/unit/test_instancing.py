@@ -947,7 +947,7 @@ def _instance_codes(path: Path) -> dict[str, list[float]]:
 
 
 def test_fruit_part_is_its_own_node_in_seasonal_tiles_only(tmp_path: Path) -> None:
-    """§5.4 amendment (0.117.0): a model's ``fruit_<kind>`` part is never drawn with the
+    """§5.4 amendment (0.118.0): a model's ``fruit_<kind>`` part is never drawn with the
     tree; a seasonal tile gives a model with a fruit profile one more node, only the fruit,
     sharing the transforms, codes = the fruit profile's code with the tree's jitter +
     FRUIT_FLAG (the flag alone for a tree with no seasons). Static tiles, mid-range twins

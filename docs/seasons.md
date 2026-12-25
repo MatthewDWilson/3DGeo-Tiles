@@ -133,7 +133,7 @@ Flowering trees show their flowers in season (hub #47). The owner judged (24 Dec
 
 ## Fruit
 
-Near trees can show their fruit in season, for example jackfruit and durian hanging from the trunk, or sycamore figs in clusters on it (plan §5.4 amendment, ADR 0092 amendment, 0.117.0).
+Near trees can show their fruit in season, for example jackfruit and durian hanging from the trunk, or sycamore figs in clusters on it (plan §5.4 amendment, ADR 0092 amendment, 0.118.0).
 
 - **Which trees:** only models whose `models.json` entry names `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`. Their library model has a part `fruit_<kind>` with every fruit of one tree, from the m12 agent's fruit exports (first kinds: jackfruit, durian, fig). The m12 agent adds these in a library batch. No model has fruit yet.
 - **When:** the profile's `fruit` window, `{"start": <days>, "end": <days>, "anchor": "base" | "solstice"}`.

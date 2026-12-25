@@ -140,7 +140,7 @@ U32 = 5125
 ARRAY_BUFFER = 34962
 ELEMENT_ARRAY_BUFFER = 34963
 #: A part whose name starts with this is fruit (``fruit_<kind>``; §5.4 amendment,
-#: 0.117.0): never drawn with its tree, only as the fruit node of seasonal near tiles.
+#: 0.118.0): never drawn with its tree, only as the fruit node of seasonal near tiles.
 FRUIT_PREFIX = "fruit_"
 #: A generated fruit texture's colour for a kind not in FRUIT_KINDS whose profile's
 #: fruit window names none.
@@ -839,7 +839,7 @@ def data_kinds(models: list[dict[str, Any]] | None = None) -> dict[str, dict[str
     ``leaf_<kind>_blossom.png``, its generated fallback in the blossom colour of the
     first of the model's species with a flowering phenology profile (white without).
     An entry's optional ``fruit`` (``{"part": "fruit_<kind>", "profile": <id>}``; §5.4
-    amendment, 0.117.0) names its fruit part, material ``fruit_<kind>`` (opaque, not
+    amendment, 0.118.0) names its fruit part, material ``fruit_<kind>`` (opaque, not
     tinted) and texture ``fruit_<kind>.png``, generated in the kind's colour in
     :data:`FRUIT_KINDS`, else the profile's fruit ``colour``, else :data:`FRUIT_COLOUR`;
     the profile must have a fruit window.
@@ -903,7 +903,7 @@ def fruit_part_of(entry: Mapping[str, Any]) -> str | None:
 
 def fruit_profiles(models: list[dict[str, Any]] | None = None) -> dict[str, str]:
     """Model name to fruit profile id, for the models in ``models.json`` with a
-    ``fruit`` (§5.4 amendment, 0.117.0; :func:`instanced_glb` ``fruits``)."""
+    ``fruit`` (§5.4 amendment, 0.118.0; :func:`instanced_glb` ``fruits``)."""
     if models is None:
         models = json.loads(MODELS_PATH.read_text(encoding="utf-8"))["models"]
     return {m["name"]: str(m["fruit"]["profile"]) for m in models if m.get("fruit")}
@@ -942,7 +942,7 @@ for _k in _DATA_KINDS["blossom"]:  # untinted: a flower card keeps its own colou
         "alpha": True,
         "color": [1, 1, 1, 1],
     }
-# fruit (§5.4 amendment, 0.117.0): opaque, untinted; a material and a generated texture
+# fruit (§5.4 amendment, 0.118.0): opaque, untinted; a material and a generated texture
 # only once a model in models.json has that fruit, so other libraries stay as they were
 for _k in _DATA_KINDS.get("fruit", {}):
     MATERIALS[f"{FRUIT_PREFIX}{_k}"] = {
@@ -1306,7 +1306,7 @@ class Placement:
 
 def _parts(lm: LibraryModel, leaf_off: bool) -> list[tuple[str, Any]]:
     """The parts drawn with the tree: no leaves when leaf-off, and never fruit (only the
-    fruit node of seasonal near tiles draws it; §5.4 amendment, 0.117.0)."""
+    fruit node of seasonal near tiles draws it; §5.4 amendment, 0.118.0)."""
     return [
         (part, e)
         for part, e in lm.views
@@ -1398,7 +1398,7 @@ def instanced_glb(
     ``leaves_<kind>_blossom`` (texture ``leaf_<kind>_blossom.png``), codes plus
     ``phenology.BLOSSOM_FLAG``; its leaf node's codes add ``phenology.CARD_FLAG``.
 
-    ``fruits`` (§5.4 amendment, 0.117.0; seasonal only): model name to fruit profile id
+    ``fruits`` (§5.4 amendment, 0.118.0; seasonal only): model name to fruit profile id
     (:func:`fruit_profiles`). A model's ``fruit_<kind>`` parts are never drawn with the
     tree; in a seasonal tile such a model gets one more node holding only them (opaque
     material ``fruit_<kind>``, texture ``fruit_<kind>.png``), with codes

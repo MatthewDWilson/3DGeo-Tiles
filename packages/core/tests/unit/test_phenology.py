@@ -360,7 +360,7 @@ def _with_fruit(monkeypatch: pytest.MonkeyPatch, **windows: dict[str, object]) -
 
 
 def test_fruit_window_from_the_base_and_the_solstice(monkeypatch: pytest.MonkeyPatch) -> None:
-    """§5.4 amendment (0.117.0): a profile's ``fruit`` window counts from the blossom
+    """§5.4 amendment (0.118.0): a profile's ``fruit`` window counts from the blossom
     base, or the solstice; the tree's jitter shifts it; ends included; no ramp."""
     _with_fruit(
         monkeypatch,

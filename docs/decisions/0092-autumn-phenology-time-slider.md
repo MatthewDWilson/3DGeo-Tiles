@@ -136,7 +136,7 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
   - a trial with the m12 agent's cherry, pōhutukawa and jacaranda cards on the real models (`docs/evidence/vegetation-flower-cards.jpg`).
 
 
-## Amendment (25 December 2026): seasonal fruit (plan §5.4, 0.117.0)
+## Amendment (25 December 2026): seasonal fruit (plan §5.4, 0.118.0)
 
 - **Owner's decision:** the owner approved this §5.4 change on the agent hub (#47, 23:16 UTC 24 December 2026: "Yes to fruit - these are a key feature of those species"; and 23:40 UTC: "fruit on trunk for these species is important"): fruit on near trees in season, for example jackfruit and durian hanging from the trunk, or sycamore figs in clusters on it.
 - **`models.json`:** an entry may add `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`.

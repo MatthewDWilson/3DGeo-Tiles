@@ -34,7 +34,7 @@
   // Profiles as an N x 8 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
   // flags (autumn window, colour count), row 6 blossom colour (alpha: strength), row 7
   // blossom window (start, end +128; blue 255: tints from afar, 128: cards only; alpha
-  // 128: from the solstice), row 8 the fruit window (§5.4 amendment, 0.117.0): start and
+  // 128: from the solstice), row 8 the fruit window (§5.4 amendment, 0.118.0): start and
   // end as days 0-364 (low bytes in red and green; blue: bit 0 the start's high bit,
   // bit 1 the end's, bit 2 set: from the solstice; alpha 255 where the profile has one).
   function profileTexture(table) {
@@ -79,7 +79,7 @@
     #if defined(HAS_INSTANCING) || defined(HAS_FEATURE_ID_1)
       float code = float(fsInput.featureIds.phenology);
       if (u_enabled < 0.5 || code < 0.5) return;
-      // fruit (§5.4 amendment, 0.117.0): the fruit node's code carries u_fflag, the
+      // fruit (§5.4 amendment, 0.118.0): the fruit node's code carries u_fflag, the
       // largest flag, so it is stripped first; never with another flag. Fruit shows
       // inside its profile's window (also in the tropics, from the solstice), in its own
       // colour; products without fruit have no flag (0)
@@ -232,7 +232,7 @@
         // blossom card flags (level 2); 0 in products without them
         u_bflag: { type: Cesium.UniformType.FLOAT, value: table.code.blossom_flag || 0 },
         u_cflag: { type: Cesium.UniformType.FLOAT, value: table.code.card_flag || 0 },
-        // the fruit flag (§5.4 amendment, 0.117.0); 0 in products without fruit
+        // the fruit flag (§5.4 amendment, 0.118.0); 0 in products without fruit
         u_fflag: { type: Cesium.UniformType.FLOAT, value: table.code.fruit_flag || 0 },
         u_summer: { type: Cesium.UniformType.VEC3, value: new Cesium.Cartesian3(...summer) },
         u_enabled: { type: Cesium.UniformType.FLOAT, value: 1.0 },
