@@ -5670,7 +5670,12 @@
    "licence": "CC0 1.0",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "author": "Gaurav Singh",
-   "contrast": 0.75
+   "contrast": 0.75,
+   "mean_colour": [
+    168,
+    160,
+    64
+   ]
   },
   {
    "file": "fruit_durian.png",
@@ -5691,7 +5696,12 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "author": "Abdul Hanif Arromy",
-   "contrast": 0.65
+   "contrast": 0.65,
+   "mean_colour": [
+    127,
+    122,
+    53
+   ]
   },
   {
    "file": "fruit_fig.png",
@@ -5713,7 +5723,12 @@
    "licence_url": null,
    "author": "Eitan f (איתן פרמן)",
    "contrast": 0.7,
-   "tile": "separable"
+   "tile": "separable",
+   "mean_colour": [
+    184,
+    120,
+    63
+   ]
   }
  ]
 }
