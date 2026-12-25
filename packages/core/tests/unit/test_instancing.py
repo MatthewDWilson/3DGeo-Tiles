@@ -1166,3 +1166,187 @@ def test_fruit_kinds_with_a_profile_window(monkeypatch: pytest.MonkeyPatch) -> N
     im = np.asarray(Image.open(BytesIO(png)).convert("RGBA")).astype(float)
     assert (im[..., 3] == 255).all()  # opaque
     assert np.allclose(im[..., :3].reshape(-1, 3).mean(axis=0), [0xA0, 0xB0, 0x30], atol=4)
+
+
+def _write_flower(directory: Path, name: str, ys: tuple[float, float] = (30, 26)) -> None:
+    """:func:`_write_fruit` plus an exported ``flower_test`` part (the M12 agent's flower
+    export layout, ``flower: true``): two crossed vertical cards hanging from ``ys[0]``
+    down to ``ys[1]``."""
+    _write_fruit(directory, name)
+    meta = json.loads((directory / f"{name}.json").read_text())
+    y0, y1 = ys
+    pos = np.array(
+        [[-1, y0, 0], [1, y0, 0], [1, y1, 0], [-1, y1, 0],
+         [0, y0, -1], [0, y0, 1], [0, y1, 1], [0, y1, -1]], "<f4",
+    )  # fmt: skip
+    files = {}
+    for key, arr in (
+        ("position", pos),
+        ("normal", np.array([[0, 0, 1]] * 4 + [[1, 0, 0]] * 4, "<f4")),
+        ("uv", np.tile(np.array([[0, 0], [1, 0], [1, 1], [0, 1]], "<f4"), (2, 1))),
+        ("index", np.array([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7], "<u4")),
+    ):
+        f = f"{name}.flower_test.{key}.bin"
+        (directory / f).write_bytes(arr.tobytes())
+        files[key] = f
+    meta["parts"]["flower_test"] = {"vertices": 8, "triangles": 4, "files": files,
+                                    "flower": True, "kind": "flower_test", "count": 1}  # fmt: skip
+    (directory / f"{name}.json").write_text(json.dumps(meta))
+
+
+def test_flower_part_is_its_own_node_in_seasonal_tiles_only(tmp_path: Path) -> None:
+    """§5.4 amendment (owner, hub #47, 25 Dec 2026): a model's ``flower_<kind>`` part is
+    never drawn with the tree; a seasonal tile gives a model with a flower profile one
+    more node, only the flowers, sharing the transforms, codes = the flower profile's code
+    with the tree's jitter + FLOWER_FLAG (the flag alone for a tree with no seasons);
+    material alpha-cut, double-sided, untinted. Static tiles, mid-range twins, leaf-off
+    trees and models without a flower profile draw no flowers; a model may have fruit
+    and flowers."""
+    from three_dgeo_tiles.vegetation import phenology as ph
+
+    _write_flower(tmp_path, "f")
+    m = inst.load_exported(tmp_path, "f", "broadleaf", fruit_part="fruit_test",
+                           flower_part="flower_test")  # fmt: skip
+    assert [q.name for q in m.parts] == ["bark", "leaves_broadleaf", "fruit_test", "flower_test"]
+    twin = inst.mid_model(m)
+    assert not [q for q in twin.parts if q.name.startswith(inst.SEASONAL_PREFIXES)]
+    bare = inst.Model("bare", tuple(q for q in m.parts if q.name != "leaves_broadleaf"),
+                      "test", "test")  # fmt: skip
+    assert [q.name for q in inst.mid_model(bare).parts] == ["bark"]
+    lib = inst.write_library([m, twin], tmp_path / "a")
+    elm = ph.code("ulmus", -3)
+    pl = [
+        inst.Placement("f", (0.0, 0.0, 0.0), 0.5, (1.0, 1.0, 1.0), 0, phenology=elm),
+        inst.Placement("f", (9.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 1, phenology=0),
+        inst.Placement("f", (3.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 2, phenology=elm,
+                       leaf_off=True),
+        inst.Placement("f_mid", (5.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 3, phenology=elm),
+    ]  # fmt: skip
+    rows = [{"feature_id": f"tree:t:{k}", "feature_type": "tree"} for k in range(4)]
+    fruits = {"f": "metrosideros", "f_mid": "metrosideros"}
+    flowers = {"f": "cassia-fistula", "f_mid": "cassia-fistula"}
+    path = tmp_path / "t" / "s.glb"
+    inst.instanced_glb(path, pl, rows, lib, library_uri="../a/", seasonal=True, fruits=fruits,
+                       flowers=flowers)  # fmt: skip
+    doc = _glb_json(path)
+    assert [nd["name"] for nd in doc["nodes"]] == [
+        "f_leaves", "f_bark", "f_fruit", "f_flower",
+        "f_leafoff_bark", "f_leafoff_fruit",
+        "f_mid_leaves", "f_mid_bark",
+    ]  # fmt: skip
+    codes = _instance_codes(path)
+    flower = ph.code("cassia-fistula", -3) + ph.FLOWER_FLAG
+    assert codes["f_flower"] == [float(flower), float(ph.FLOWER_FLAG)]
+    assert codes["f_fruit"] == [float(ph.code("metrosideros", -3) + ph.FRUIT_FLAG),
+                                float(ph.FRUIT_FLAG)]  # fmt: skip
+    # the flag alone on each: below 2^24 and exact as a float
+    assert all(c < 2**24 and float(np.float32(c)) == c for c in codes["f_flower"])
+
+    def mats(node: str) -> set[str]:
+        (nd,) = [x for x in doc["nodes"] if x["name"] == node]
+        return {doc["materials"][p["material"]]["name"]
+                for p in doc["meshes"][nd["mesh"]]["primitives"]}  # fmt: skip
+
+    assert mats("f_flower") == {"flower_test"}
+    others = [x["name"] for x in doc["nodes"] if x["name"] != "f_flower"]
+    assert all("flower_test" not in mats(n) for n in others)
+    (fm,) = [x for x in doc["materials"] if x["name"] == "flower_test"]
+    assert fm["alphaMode"] == "MASK" and fm["alphaCutoff"] == 0.5 and fm["doubleSided"] is True
+    assert fm["pbrMetallicRoughness"]["baseColorFactor"] == [1, 1, 1, 1]  # not tinted
+    # brightened: its own texture as an emissive term; no other material has one
+    assert fm["emissiveFactor"] == [inst.FLOWER_EMISSIVE] * 3
+    assert fm["emissiveTexture"] == fm["pbrMetallicRoughness"]["baseColorTexture"]
+    assert all("emissiveFactor" not in x for x in doc["materials"] if x is not fm)
+    img = doc["images"][doc["textures"][fm["pbrMetallicRoughness"]["baseColorTexture"]["index"]]
+                        ["source"]]  # fmt: skip
+    assert img["uri"] == "../a/flower_test.png"
+    (fl,) = [x for x in doc["nodes"] if x["name"] == "f_flower"]
+    (lv,) = [x for x in doc["nodes"] if x["name"] == "f_leaves"]
+    a, b = (x["extensions"]["EXT_mesh_gpu_instancing"]["attributes"] for x in (fl, lv))
+    assert {k: a[k] for k in ("TRANSLATION", "ROTATION", "SCALE")} == {
+        k: b[k] for k in ("TRANSLATION", "ROTATION", "SCALE")
+    }
+    # a static tile, or a model without a flower profile: no flowers anywhere
+    for name, kw in (("static.glb", {}), ("noflower.glb", {"seasonal": True})):
+        inst.instanced_glb(tmp_path / "t" / name, pl, rows, lib, library_uri="../a/",
+                           flowers=flowers if name == "static.glb" else None, **kw)  # fmt: skip
+        d = _glb_json(tmp_path / "t" / name)
+        used = {d["materials"][p["material"]]["name"]
+                for mesh in d["meshes"] for p in mesh["primitives"]}  # fmt: skip
+        assert "flower_test" not in used and not [x for x in d["nodes"] if "flower" in x["name"]]
+    # the triangle count leaves the flowers (and the fruit) out
+    assert inst.tile_triangles(pl[:1], lib) == 4
+
+
+def test_flower_parts_load_and_never_move_the_tree(tmp_path: Path) -> None:
+    """Every ``flower_<kind>`` part loads, scaled and shifted with the tree, but the base
+    and the height come from branches and leaves only."""
+    write_model(tmp_path, "plain")
+    _write_flower(tmp_path, "f", ys=(70, -8))  # above the top and below the base
+    plain = inst.load_exported(tmp_path, "plain", "broadleaf")
+    f = inst.load_exported(tmp_path, "f", "broadleaf")  # flower parts load without the key
+    assert [q.name for q in f.parts] == ["bark", "leaves_broadleaf", "fruit_test", "flower_test"]
+    for a, b in zip(plain.parts, f.parts[:2], strict=True):
+        assert np.array_equal(a.positions, b.positions)
+    k = inst.REF_HEIGHT_M / 50.0
+    ys = f.parts[3].positions[:, 1]
+    assert ys.min() == pytest.approx(-8 * k) and ys.max() == pytest.approx(70 * k)
+    assert f.crown_radius_m == pytest.approx(plain.crown_radius_m)
+
+
+def test_flower_needs_its_part_and_a_blossom_window(tmp_path: Path) -> None:
+    write_model(tmp_path, "m")
+    with pytest.raises(ValueError, match="no such part"):
+        inst.load_exported(tmp_path, "m", "broadleaf", flower_part="flower_x")
+    with pytest.raises(ValueError, match="must start with"):
+        inst.load_exported(tmp_path, "m", "broadleaf", flower_part="racemes")
+    models = [{"name": "a", "source": "exported", "leaf": "x",
+               "flower": {"part": "flower_cassia", "profile": "cassia-fistula"}}]  # fmt: skip
+    assert inst.data_kinds(models)["flower"] == {"cassia": "#F2C200"}  # the blossom colour
+    with pytest.raises(ValueError, match="no blossom window"):
+        inst.data_kinds([{**models[0], "flower": {"part": "flower_x", "profile": "ulmus"}}])
+    with pytest.raises(ValueError, match="unknown flower profile"):
+        inst.data_kinds([{**models[0], "flower": {"part": "flower_x", "profile": "nope"}}])
+    for part in ("racemes", "flower_", "fruit_x"):
+        with pytest.raises(ValueError, match="flower_<kind>"):
+            inst.data_kinds([{**models[0], "flower": {"part": part, "profile": "sophora"}}])
+    assert inst.flower_profiles(models) == {"a": "cassia-fistula"}
+    assert inst.flower_part_of(models[0]) == "flower_cassia" and inst.flower_part_of({}) is None
+    # a model may have both fruit and flowers
+    both = [{**models[0], "fruit": {"part": "fruit_cassia_pod", "profile": "cassia-fistula"}}]
+    kinds = inst.data_kinds(both)
+    assert kinds["flower"] == {"cassia": "#F2C200"} and "cassia_pod" in kinds["fruit"]
+    # the shipped library (M12, library 1.23.0): the golden shower tree's racemes
+    assert inst.data_kinds()["flower"] == {"cassia": "#F2C200"}
+    assert inst.flower_profiles() == {"cassia_fistula": "cassia-fistula"}
+    assert [k for k in inst.MATERIALS if k.startswith(inst.FLOWER_PREFIX)] == ["flower_cassia"]
+    flower_tex = [k for k in inst.texture_files().files if k.startswith(inst.FLOWER_PREFIX)]
+    assert flower_tex == ["flower_cassia.png"]
+
+
+def test_flower_texture_fallback_and_known_photo(tmp_path: Path) -> None:
+    """The generated fallback is alpha-cut flowers in the blossom colour; a photo
+    ``flower_<kind>.png`` is accepted for a known flower kind (the M12 agent's exports)
+    before a model names it; an unknown kind is not."""
+    import hashlib
+    from io import BytesIO
+
+    from PIL import Image
+
+    png = inst.flower_texture("#F2C200", seed=inst._kind_seed("flower_cassia"))
+    im = np.asarray(Image.open(BytesIO(png)).convert("RGBA")).astype(float)
+    assert set(np.unique(im[..., 3])) <= {0.0, 255.0} and (im[..., 3] == 0).any()
+    opaque = im[im[..., 3] > 0][:, :3]
+    assert abs(opaque[:, 0].mean() - opaque[:, 2].mean()) > 100  # yellow, not grey
+    for name, ok in (("flower_cassia.png", True), ("flower_nope.png", False)):
+        d = tmp_path / name.removesuffix(".png")
+        d.mkdir()
+        (d / name).write_bytes(png)
+        rec = {"sha256": hashlib.sha256(png).hexdigest(), "licence": "CC BY 4.0"}
+        (d / "textures.json").write_text(json.dumps({"textures": {name: rec}}))
+        if ok:
+            ts = inst.texture_files(d)
+            assert ts.files[name] == png and ts.records[name] == {"licence": "CC BY 4.0"}
+        else:
+            with pytest.raises(ValueError, match="unknown texture"):
+                inst.texture_files(d)

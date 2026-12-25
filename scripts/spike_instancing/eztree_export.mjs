@@ -191,6 +191,19 @@ function podMesh(sides, sections, curve) {
   return { pos, uv, idx };
 }
 
+// Two crossed vertical cards (4 triangles) for a hanging raceme: half-width 1 at the top
+// (y = 1), `taper` times that at the bottom (y = -1); v runs top (0) to bottom (1).
+function crossMesh(taper) {
+  const pos = [], uv = [], idx = [];
+  for (const [ax, az] of [[1, 0], [0, 1]]) {
+    const b = pos.length;
+    pos.push([-ax, 1, -az], [ax, 1, az], [-ax * taper, -1, -az * taper], [ax * taper, -1, az * taper]);
+    uv.push([0, 0], [1, 0], [0, 1], [1, 1]);
+    idx.push([b, b + 2, b + 1], [b + 1, b + 2, b + 3]);
+  }
+  return { pos, uv, idx };
+}
+
 // Lumpy icosahedron (20 triangles) for a fig cluster.
 function icoMesh() {
   const g = (1 + Math.sqrt(5)) / 2;
@@ -236,6 +249,7 @@ function buildFruit(spec, frames, H, rngSeed) {
 
   const proto = shape === 'blob' ? icoMesh()
     : shape === 'pod' ? podMesh(segs, rings, spec.curve ?? 0)
+      : shape === 'cross' ? crossMesh(spec.taper ?? 0.4)
       : ellipsoidMesh(segs, rings, spec.pear ?? 0);
   // Twigs and branches above the limbs, for 'tips' placement (frames of every level).
   const maxLevel = Math.max(...all.map((f) => f.level));
@@ -419,7 +433,8 @@ for (const arg of presets) {
   // Frames and fruit only when the overrides ask for fruit; otherwise the output is exactly
   // eztree_export.mjs's (same files, same meta).
   const fruitSpec = overrides && overrides._fruit;
-  const frames = fruitSpec ? installFrameCapture(t) : null;
+  const flowerSpec = overrides && overrides._flower;
+  const frames = fruitSpec || flowerSpec ? installFrameCapture(t) : null;
   t.generate();
   const name = outName || preset.toLowerCase().replace(/\s+/g, '_');
   const meta = { preset, seed: Number(seedArg), generator: '@dgreenheck/ez-tree@1.1.0', parts: {} };
@@ -445,30 +460,37 @@ for (const arg of presets) {
     files.index = fi;
     meta.parts[part] = { vertices: g.attributes.position.count, triangles: idx.length / 3, files };
   });
-  if (fruitSpec) {
+  if (frames) {
     // Frames of the trunk (level 0 and its leader continuations) and the level-1 limbs.
     const all = frames.map(frameRecord);
     const fr = all.filter((f) => f.level <= 1);
     const frFile = `${name}.frames.json`;
     writeFileSync(join(outDir, frFile), JSON.stringify({ export_height: H, frames: fr }));
     meta.frames = frFile;
-    const r = buildFruit(fruitSpec, all, H, Number(seedArg));
-    const part = `fruit_${fruitSpec.kind}`;
-    const files = {};
-    const flat = { position: r.P.flatMap((v) => [v.x, v.y, v.z]), normal: r.N.flatMap((v) => [v.x, v.y, v.z]), uv: r.UV.flat() };
-    for (const a of ['position', 'normal', 'uv']) {
-      const f = `${name}.${part}.${a}.bin`;
-      writeFileSync(join(outDir, f), Buffer.from(Float32Array.from(flat[a]).buffer));
-      files[a] = f;
+    // The fruit part, then the flower part (a raceme or other flower geometry shown in the
+    // blossom window), each with its own seeded RNG.
+    for (const [spec, prefix, flag] of [[fruitSpec, 'fruit', 'fruit'], [flowerSpec, 'flower', 'flower']]) {
+      if (!spec) continue;
+      const r = buildFruit(spec, all, H, Number(seedArg));
+      const part = `${prefix}_${spec.kind}`;
+      const files = {};
+      const flat = { position: r.P.flatMap((v) => [v.x, v.y, v.z]), normal: r.N.flatMap((v) => [v.x, v.y, v.z]), uv: r.UV.flat() };
+      for (const a of ['position', 'normal', 'uv']) {
+        const f = `${name}.${part}.${a}.bin`;
+        writeFileSync(join(outDir, f), Buffer.from(Float32Array.from(flat[a]).buffer));
+        files[a] = f;
+      }
+      const fi = `${name}.${part}.index.bin`;
+      writeFileSync(join(outDir, fi), Buffer.from(Uint32Array.from(r.I.flat()).buffer));
+      files.index = fi;
+      meta.parts[part] = { vertices: r.P.length, triangles: r.I.length, files, [flag]: true,
+        kind: spec.kind,
+        count: r.placed, requested: spec.count, by_placement: r.counts };
+      meta[prefix] = { spec, ...r.info };
     }
-    const fi = `${name}.${part}.index.bin`;
-    writeFileSync(join(outDir, fi), Buffer.from(Uint32Array.from(r.I.flat()).buffer));
-    files.index = fi;
-    meta.parts[part] = { vertices: r.P.length, triangles: r.I.length, files, fruit: true, kind: fruitSpec.kind,
-      count: r.placed, requested: fruitSpec.count, by_placement: r.counts };
-    meta.fruit = { spec: fruitSpec, ...r.info };
   }
   writeFileSync(join(outDir, `${name}.json`), JSON.stringify(meta, null, 2));
   console.log(name, ...Object.entries(meta.parts).map(([k, v]) => `${k}=${v.triangles}`),
-    fruitSpec ? JSON.stringify(meta.parts[`fruit_${fruitSpec.kind}`].by_placement) : '');
+    ...[[fruitSpec, 'fruit'], [flowerSpec, 'flower']].filter(([sp]) => sp)
+      .map(([sp, p]) => JSON.stringify(meta.parts[`${p}_${sp.kind}`].by_placement)));
 }

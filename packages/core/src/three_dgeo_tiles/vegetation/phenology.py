@@ -23,6 +23,11 @@ source or region profile) and its latitude:
   the summer solstice) is when a tree whose library model has a fruit part shows it, in
   the near detail tiles only (:func:`fruit_on`). No window in the tropics for the base
   anchor (no blossom base there).
+* **Flowers** (§5.4 amendment, the owner's approval on hub #47, 25 Dec 2026): a tree
+  whose library model has a flower part (flowers clear of the leaves, such as the hanging
+  racemes of *Cassia fistula*) shows it in the near detail tiles through its profile's
+  ``blossom`` window, exactly as a flower card does (:func:`blossom_weight`, the ramp
+  and the shader's hash dither).
 * **Regime**, by the coldest month: ``continental`` (full colour), ``maritime``
   (weaker), ``mild`` (weak, drawn out) or ``tropical`` (no autumn colour).
 
@@ -450,8 +455,14 @@ CARD_FLAG = 1 << 21
 #: Fruit (§5.4 amendment, 0.118.0): the fruit node's code is the code of the model's
 #: fruit profile with the tree's jitter, plus FRUIT_FLAG (FRUIT_FLAG alone: a tree with
 #: no seasons, no fruit). Never added to another flag: at most 2^22 + a plain code, below
-#: 2^24. The largest flag, so the shader strips it first.
+#: 2^24. The shader strips it after FLOWER_FLAG.
 FRUIT_FLAG = 1 << 22
+#: Flowers (§5.4 amendment, the owner's approval on hub #47, 25 Dec 2026): the flower
+#: node's code is the code of the model's flower profile with the tree's jitter, plus
+#: FLOWER_FLAG (FLOWER_FLAG alone: a tree with no seasons, no flowers). Never added to
+#: another flag: at most 2^23 + a plain code, below 2^24. The largest flag, so the shader
+#: strips it first.
+FLOWER_FLAG = 1 << 23
 #: A tree's own shift of its dates (days), drawn uniformly in ±JITTER_DAYS.
 JITTER_DAYS = 6
 
@@ -532,9 +543,12 @@ def latitude_site(lat: float) -> dict[str, Any]:
     }
 
 
-def viewer_table(s: Site) -> dict[str, Any]:
+def viewer_table(s: Site, flowers: bool = False) -> dict[str, Any]:
     """What the viewer's shader needs (``extras.phenology`` of the vegetation layer
-    tileset): the site's dates, the code layout, and every profile in code order."""
+    tileset): the site's dates, the code layout, and every profile in code order.
+    ``flowers``: some tree of the product has a flower node, so the code layout lists
+    ``flower_flag`` (absent otherwise, so other products stay as they were). The flower
+    node reads the profiles' blossom windows, which every row already carries."""
     rows = []
     for pid in profile_ids():
         p = profile(pid)
@@ -587,6 +601,8 @@ def viewer_table(s: Site) -> dict[str, Any]:
             "card_flag": CARD_FLAG,
             # only where a profile has a fruit window, so other products stay as they were
             **({"fruit_flag": FRUIT_FLAG} if any("fruit" in r for r in rows) else {}),
+            # only where a tree has a flower node (§5.4 amendment, hub #47, 25 Dec 2026)
+            **({"flower_flag": FLOWER_FLAG} if flowers else {}),
         },
         "profiles": rows,
     }

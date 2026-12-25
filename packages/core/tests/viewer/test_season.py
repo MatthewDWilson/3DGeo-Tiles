@@ -181,3 +181,50 @@ def test_season_fruit_node(season_fruit_page: ViewerPage) -> None:
     # only the fruit changed: the other trees are identical in and out of the window
     ch = _changed(f_before, f_in)
     assert ch[1]["n"] < 20 and ch[2]["n"] < 20, ch
+
+
+def _magenta(frame: np.ndarray) -> list[int]:
+    """Per third of the frame: pixels of the magenta stand-in test flowers (red and blue
+    high, green low), which no leaf, bark, ground or sky colour gives."""
+    _, w, _ = frame.shape
+    out = []
+    for k in range(3):
+        p = frame[:, k * w // 3 : (k + 1) * w // 3]
+        r, g, b = p[..., 0], p[..., 1], p[..., 2]
+        out.append(int(((r > 110) & (b > 110) & (g < 0.45 * np.minimum(r, b))).sum()))
+    return out
+
+
+def _flower_check(vp: ViewerPage, inside: int, before: int, after: int) -> None:
+    vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
+    f_in, f_before, f_after = _frame(vp, inside), _frame(vp, before), _frame(vp, after)
+    errors = vp.page.evaluate("window.__test.errors")
+    assert not errors and not [e for e in vp.console_errors if "shader" in e.lower()]
+    m_in = _magenta(f_in)
+    assert m_in[0] > 150, f"no flowers on the flowering tree in its window: {m_in}"
+    assert m_in[1] < 10 and m_in[2] < 10, m_in  # no seasons; no flower part
+    for f in (f_before, f_after):
+        assert max(_magenta(f)) < 10, _magenta(f)
+    # only the flowers changed: the other trees are identical in and out of the window
+    ch = _changed(f_before, f_in)
+    assert ch[1]["n"] < 20 and ch[2]["n"] < 20, ch
+
+
+def test_season_flower_node(season_flower_page: ViewerPage) -> None:
+    """Flowers (§5.4 amendment, the owner's approval on hub #47, 25 Dec 2026), with a
+    STAND-IN test flower part on a test tree: the flower node shows, alpha-cut in its own
+    colour, inside the profile's blossom window only (the pōhutukawa's, from the
+    solstice, at Christchurch); the same model on a tree with no seasons and a model
+    without flowers never show it."""
+    sol = ph.solstice_day(LAT)
+    # the window is solstice -23 .. +37: its middle, then 30 days before and after
+    _flower_check(season_flower_page, (sol + 7) % ph.YEAR, (sol - 60) % ph.YEAR,
+                  (sol + 75) % ph.YEAR)  # fmt: skip
+
+
+def test_season_flower_node_tropical(season_flower_tropical_page: ViewerPage) -> None:
+    """The same at a peakless tropical site with no blossom base (13.7° N): Cassia
+    fistula's solstice window (-75 .. -10) still opens."""
+    sol = ph.solstice_day(13.7)
+    _flower_check(season_flower_tropical_page, (sol - 42) % ph.YEAR, (sol - 120) % ph.YEAR,
+                  (sol + 30) % ph.YEAR)  # fmt: skip
