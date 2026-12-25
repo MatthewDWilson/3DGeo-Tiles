@@ -802,6 +802,25 @@ FRUIT_PROFILES: dict[str, str] = {
 }
 
 
+#: Model name to flower profile id, for the models in ``models.json`` with a ``flower``
+#: (§5.4 amendment, the owner's approval on hub #47, 25 Dec 2026).
+FLOWER_PROFILES: dict[str, str] = {
+    m["name"]: str(m["flower"]["profile"]) for m in TREE_MODELS if m.get("flower")
+}
+
+
+def _evergreen_flower_profile(models: Sequence[str]) -> str | None:
+    """The flower profile of the first of ``models`` (a tree's candidates) with a flower
+    part, where it has no autumn (``peak`` None): it codes a tree that has no other
+    profile, so the flower node can show; an autumn profile would give the tree an
+    autumn."""
+    for name in models:
+        pid = FLOWER_PROFILES.get(name)
+        if pid is not None and phenology.profile(pid).get("peak") is None:
+            return pid
+    return None
+
+
 def _evergreen_fruit_profile(models: Sequence[str]) -> str | None:
     """The fruit profile of the first of ``models`` (a tree's candidates) with a fruit
     part, where it is evergreen: it codes a tree that has no other profile, so the
@@ -1313,6 +1332,12 @@ class VegetationStage:
                     bloom_pid = phenology.fruit_profile_of(taxon) or _evergreen_fruit_profile(
                         taxon_models or DETAIL_MODELS.get(kind, ())
                     )
+                if slider and not deciduous and bloom_pid is None and FLOWER_PROFILES:
+                    # and one whose model has flowers, for its flower node (§5.4
+                    # amendment, hub #47, 25 Dec 2026)
+                    bloom_pid = _evergreen_flower_profile(
+                        taxon_models or DETAIL_MODELS.get(kind, ())
+                    )
                 if slider and (deciduous or bloom_pid):
                     # its own stream: a tree's dates shift by a few days, nothing else moves
                     pid = bloom_pid if bloom_pid is not None else phenology.profile_of(taxon)
@@ -1551,7 +1576,9 @@ class VegetationStage:
             )
         doc = layer_tileset(spec, contents, grid, anchor, tiles_version(ctx.config))
         if pheno_site is not None and detail_tiles:
-            doc["extras"]["phenology"] = phenology.viewer_table(pheno_site)
+            # flower_flag only where a near tree's model has flowers (§5.4 amendment)
+            flowers = any(m in FLOWER_PROFILES for m in chosen.values()) if inst_trees else False
+            doc["extras"]["phenology"] = phenology.viewer_table(pheno_site, flowers=flowers)
             # the style's dimming of autumn colours (owner, hub #24); absent at 1.0
             value = float((season_cfg or {}).get("autumn_value", 1.0))
             if value != 1.0:
@@ -1851,6 +1878,7 @@ class VegetationStage:
                 m["bark"],
                 m.get("base", "lowest"),
                 fruit_part=inst.fruit_part_of(m),
+                flower_part=inst.flower_part_of(m),
             )
             if m["source"] == "exported"
             else inst.GENERATED_MODELS[m["name"]]()
@@ -2081,6 +2109,7 @@ class VegetationStage:
                     seasonal=seasonal, roughness=material.roughness,
                     blossom_cards=inst.blossom_cards(TREE_MODELS),  # near models (level 2)
                     fruits=FRUIT_PROFILES,  # near models (§5.4 amendment, 0.118.0)
+                    flowers=FLOWER_PROFILES,  # near models (§5.4 amendment, hub #47)
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)
