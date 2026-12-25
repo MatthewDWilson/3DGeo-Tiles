@@ -2,18 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.123.0] — 2026-12-26
+## [0.123.0] — 2026-12-25
 
-- Tree library 1.20.0 and 1.21.0: iconic species, second list (3): 17 models of 14 species.
-  - Leadwood, tembusu and narra.
-  - Notro, golden shower tree, pau-brasil and macadamia, each with a flower card.
-  - Mangosteen, which also covers the other *Garcinia*.
-  - Jackfruit, breadfruit, sycamore fig, African mahogany and sal.
-  - Japanese black pine, with an upright variant at each size, so the pines don't all lean (owner, #47).
-- The macadamia and African mahogany use leafy-shoot spray cards, so their crowns read dense (owner, #47).
-- `make_textures.py`: opt-in `rotate`, `hole_max` and `min_area` keys. Every other texture is unchanged.
-- Tree gallery: model labels are drawn 6 m nearer the eye, so low shoots no longer cut through them.
-- `docs/evidence/tree-library/batch15-contact.jpg`: the batch's models.
+- ADR 0120: a budget for opt-in detail (the owner's decision, hub #41, 23 December 2026). With every opt-in option on, detailed vegetation included, a product may be up to 25% larger, and its mean frame time up to 25% longer, than the same style with the option keys removed. Default products are unchanged. Each option PR reports its own cost and the running total. Replaces the 5% and 10% of ADR 0109. Plan §5.8 gains one bullet. Documentation only.
 
 ## [0.122.0] — 2026-12-26
 
