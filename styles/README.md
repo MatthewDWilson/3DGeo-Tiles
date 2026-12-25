@@ -89,6 +89,24 @@ Also a style option: without `road.footpath`, footpaths lie at road level as bef
 - **What you get:** every mapped, paved footpath of the listed classes is lifted `raise_m` and gains a face around its outer edge. Use the kerb's `height_m` so the two tops meet.
 - **Not raised:** unpaved paths, bridges, and anything that is not mapped as a footpath. The grass strip between a kerb and a footpath stays at ground level.
 
+## Roof relief (workstream H, ADR 0118)
+
+Roof relief is a style option: without `building.roof_texture.relief` roofs are what they were.
+
+```json
+"building": {
+  "roof_texture": {
+    "relief": {"corrugated": 0.03, "tile": 0.04, "membrane": 0.01, "gravel": 0.012}
+  }
+}
+```
+
+- **What you get:** each listed roof pattern is lit as if it had its shape: the ribs of corrugated iron, the courses of tiles, the seams of a membrane, the stones of gravel. The roof stays flat geometry; only the lighting changes.
+- **Values:** the height of the pattern in metres, above 0 and at most 0.2. A pattern left out is unchanged.
+- **Needs:** the style's `roof_texture` (the relief follows its patterns and `tile_m`).
+- **Tuning:** raise the heights for a stronger effect. `relief_px` (64, 128, 256 or 512; default 128, gravel uses half) sets how sharp the relief is from very close, for example a view from just above a roof or standing on it. Larger maps make every tile with roofs larger.
+- **Cost:** it counts against the opt-in budget (ADR 0120). At the defaults it is hardly visible from street level or from 10 m up (ADR 0118), which is why no shipped style sets it.
+
 ## Street furniture (workstream H, ADR 0112)
 
 A `furniture` section adds a furniture layer to the product: lamps, power poles, benches, bollards, bins and bus stops. **No profile in this folder has the section**, so products have no such layer unless your own style file adds it.

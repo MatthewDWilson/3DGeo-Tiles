@@ -149,6 +149,22 @@
                 "gravel": {"type": "number", "exclusiveMinimum": 0}
               }
             },
+            "relief": {
+              "description": "Optional roof relief (workstream H, ADR 0118): the height (m) of each listed pattern's ribs, courses, seams or stones. A listed pattern gains a normal map of that relief and its roof faces gain tangents; a pattern left out is unchanged. In no shipped style.",
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "corrugated": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
+                "tile": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
+                "membrane": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
+                "gravel": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2}
+              }
+            },
+            "relief_px": {
+              "description": "Optional size of the roof relief maps, pixels a side (default 128; gravel uses half). Larger is sharper from very close and makes each tile with roofs larger. Used only with relief.",
+              "enum": [64, 128, 256, 512]
+            },
             "flat": {"$ref": "#/$defs/roofPatternWeights"},
             "pitched": {"$ref": "#/$defs/roofPatternWeights"},
             "by_group": {
