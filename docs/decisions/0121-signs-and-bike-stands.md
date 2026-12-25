@@ -1,0 +1,85 @@
+# ADR 0121: Give-way and stop signs and bicycle stands, as furniture options (H3)
+
+- **Status:** proposed. New models, so the owner looks before the merge (backlog rules, hub #41, 23 December 2026).
+- **Date:** 2026-12-25
+- **Related:** ADR 0112 (street furniture), ADR 0116 (parked cars), ADR 0119 (mapped crossings), ADR 0120 (opt-in budget)
+
+## Context
+
+The owner's backlog (hub #41, 23 December 2026) lists "signs, signals and bike stands" for workstream H. Crossings came first (ADR 0119). This ADR covers the signs and the stands. Signals are left for later (see Limits).
+
+The map (Overture `base/infrastructure`, from OpenStreetMap) carries all three as points, and the furniture stage already reads that source. Inside the evidence areas, the build with the options on places:
+
+| Site | Give-way signs | Stop signs | Bicycle racks | Single stands |
+|---|---|---|---|---|
+| Porirua | 87 | 2 | 9 | 0 |
+| Christchurch, 500 m | 3 | 0 | 43 | 1 |
+| Kaiapoi | 72 | 32 | 14 | 10 |
+
+Two things make signs different from other furniture:
+
+- **The point is on the road.** Mappers put a give-way or stop point on the road's centreline, where drivers stop. The furniture rule moves a point on a carriageway to its nearest edge, which could be either side.
+- **A sign is for one direction.** Nearly every point carries `direction=forward` or `backward`, relative to the mapped line.
+
+## Decision
+
+### Signs: `furniture.signs`
+
+```json
+"furniture": {
+  "signs": {
+    "classes": {"give_way": "give_way_sign", "stop": "stop_sign"},
+    "side": "left",
+    "setback_m": 0.6
+  }
+}
+```
+
+- **Where:** beside the road at the mapped point, `setback_m` beyond the road's modelled edge, on the side drivers keep to (`side`: `left` in New Zealand).
+- **Which way it faces:** towards the drivers it is for. They are the ones travelling `forward` or `backward` along the mapped line, as the tag says. Without the tag, they are the ones heading for the nearer end of the street part, which is the junction.
+- **Left out:** a point more than 2 m from every public at-grade street of the product, and a sign whose place is outside the AOI.
+- **Not in `furniture.classes`:** the two sign classes are placed only by this rule. `side` is required, so a style for a country that drives on the right must say so.
+
+### Bicycle stands: through `furniture.classes`
+
+```json
+"classes": {"bicycle_parking": {"default": "bike_rack", "single": "bike_stand"}}
+```
+
+- **Placed as other mapped furniture is** (ADR 0112): at the mapped point, moved off a carriageway, facing the nearest street.
+- **`single`:** a new variant. Bicycle parking tagged with a capacity of 1 or 2 takes the single stand. Everything else takes the rack of three.
+
+### Models (furniture library 0.3.0)
+
+| Model | What it is | Triangles |
+|---|---|---|
+| `give_way_sign` | a 0.9 m red triangle with a white centre, point down, on a 2.6 m post | 25 |
+| `stop_sign` | a red octagon 0.75 m across with a white rim, on a 2.7 m post; no lettering | 40 |
+| `bike_stand` | one steel hoop, 0.75 m wide and 0.8 m tall | 56 |
+| `bike_rack` | three hoops in a row, 0.9 m apart | 168 |
+
+All four are generated in `furniture/models.py`, like the rest of the library, and carry its licence (CC BY 4.0). The 38 earlier models are byte-identical.
+
+### Off by default
+
+- No shipped style sets `furniture.signs` or maps `bicycle_parking`. A test checks it.
+- With `furniture.signs` set, the furniture stage's fingerprint gains the sign rule's version. The library version (0.3.0) changes the fingerprint of a product only where the style has a `furniture` section, which is itself opt-in.
+- Plan §5.4 is unchanged: the new objects are furniture features like the others, with the same attributes.
+
+## Results (2026-12-25)
+
+RESULTS
+
+## Limits
+
+- **Signals are not drawn.** A mapped signal point is usually at the middle of the junction, and where the poles stand is not mapped. Placing them needs a junction rule (one pole per approach, at the stop line). The two-line crossings of ADR 0119 already show where signal crossings are.
+- **No lettering on the stop sign.** Textures on furniture models would be the first in the library; the shape and colour carry the meaning at street-view distances.
+- **Width is the road's modelled width,** so on a road drawn wider or narrower than it is, the sign is that much too far out or in.
+- **The untagged case is a guess.** Where the direction tag is missing (rare in the three areas), the nearer end of the street part is taken as the junction.
+- **A rack is always three hoops,** whatever the capacity above 2. Kinds of bicycle parking (wall loops, sheds, lockers) are not told apart.
+
+## Alternatives considered
+
+- **Signs through `furniture.classes`,** with the existing move-to-nearest-edge rule: rejected, because the side and the facing would be wrong for about half of them.
+- **A `direction` taken from the road's traffic direction only:** not enough; most streets are two-way and the tag says which approach the sign controls.
+- **Signs by rule at every minor-road junction:** not done. The map has the signs in all three areas, and a rule would put signs where there are none.
