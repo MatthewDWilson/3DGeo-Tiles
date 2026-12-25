@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "moz-arcade-shop-building": {
+   "description": "A two-storey concrete building of the colonial town centres (the baixa of Maputo, Beira, Quelimane, Nampula): shops behind a pavement arcade, offices or flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-armazem": {
+   "description": "The older warehouse or factory of the port and railway zones of Maputo, Matola, Beira and Nacala: plastered masonry, high grilled openings, a trussed roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-bairro-terrace": {
+   "description": "One house of a row: single-storey terraces of state and company housing schemes from the 1960s to the 1980s.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-barraca": {
+   "description": "A small stall or bar of zinc sheets or a converted container, in rows at every market and roadside.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-block-house-zinc": {
+   "description": "The house of the bairros around Maputo, Matola, Beira and Nampula: cement block left unplastered, two to four rooms, a single-pitch roof of zinc sheets (chapa) weighted with blocks, in a yard fenced with reeds, hedge or block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-cantina": {
+   "description": "The old general store of small towns and rural crossroads: thick plastered walls, a wide veranda on columns, a hipped iron roof, the owner's house behind.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-colonial-geminada": {
+   "description": "A pair of small plastered houses under one roof, built in the planned quarters and railway, port and civil-service estates of the colonial towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-colonial-vivenda-l": {
+   "description": "A plastered house of the 1940s to 1970s in the planned 'cement city' quarters of Maputo, Matola, Beira, Nampula and Quelimane, with a tiled roof, a porch and a garden wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-condominio-townhouse": {
+   "description": "One house of a row in a walled condominium of two-storey houses in Maputo, Matola or Tete.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-estate-store": {
+   "description": "A plastered masonry store of a sugar, tea, cashew, cotton or sisal estate, with wide doors and vents under an iron roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-kitchen-hut": {
+   "description": "A round or square hut of mud or reeds beside the main house, for cooking, sleeping or storage.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-loja-row": {
+   "description": "A line of small shops along a main road or market, painted in telephone-company and beer colours, steel doors, a veranda on posts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-machamba-house": {
+   "description": "The house of a smallholding (machamba): poles and mud or sun-dried block, a grass or palm-thatch roof with a veranda under the eaves.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-macuti-row-house": {
+   "description": "One house of a close-set street of the coastal Swahili-influenced towns: wattle, coral rag and lime under a hipped roof of coconut-palm thatch (macuti).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-modernist-flat-tower": {
+   "description": "A 14- to 25-storey slab or point block of flats from the last colonial decades, with deep balconies and weathered paint; Maputo and Beira have many.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-modernist-office": {
+   "description": "An office, bank or ministry building of the 1950s to 1970s in the baixa of Maputo or Beira: a concrete frame with brise-soleil, an arcade at street level.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-modernist-predio": {
+   "description": "The block of the Portuguese 1950s to 1970s that fills central Maputo and Beira: a concrete frame, deep balconies and galleries, pierced-block grilles and sun shades, faded and patched paint, shops on the ground floor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-new-condominium-block": {
+   "description": "A new block of flats in Maputo: plaster and tinted glass, glazed balconies, a parking podium.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-new-villa-l": {
+   "description": "A large new house in Matola, the Maputo coast road or a condominium: two storeys of plastered frame, wide balconies, a flat slab or tile-pattern roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-old-town-house": {
+   "description": "One house of a row in the old coastal towns (Ilha de Mocambique, Ibo, Inhambane): thick coral-stone and lime walls, shuttered openings straight onto the street, a flat terrace roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. A small share of the country; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-pau-a-pique-house": {
+   "description": "The rural house of most of the country: poles and mud (pau-a-pique) or sun-dried block, rectangular in the centre and north, a grass roof with deep eaves forming a veranda.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Round houses in the south cannot be drawn; the share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-plastered-house-veranda": {
+   "description": "The finished version of the block house: plastered and painted, a front veranda on square columns, a low sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-predio-tall": {
+   "description": "The same architecture with lifts, on the avenues of Maputo and around the centre of Beira and Nampula.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-quinta-house": {
+   "description": "The plastered house of a colonial farm or estate manager, with a veranda on columns under a tiled or iron hip roof; many are ruined or reused.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many still stand is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-reed-house": {
+   "description": "A house walled with bundles of reeds on a pole frame, the older house of the outskirts of Maputo and of the southern coast, now giving way to block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-room-row": {
+   "description": "One room of a row built along the edge of a yard in the bairros for rent or for grown children: block, one door and one window, a single-pitch zinc roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-rural-block-house": {
+   "description": "The improved rural house: burnt brick or cement block with a zinc roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-walkup-low": {
+   "description": "A plain three-storey block with open stairs and access balconies in the planned estates and provincial towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "moz-wood-and-zinc-house": {
+   "description": "A timber-framed house clad in corrugated iron, with a veranda, of the old suburbs of Maputo (Mafalala, Chamanculo), Beira and the railway towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Mozambique, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few remain; kept because it is distinctive. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "srb-brick-faced-block": {
+   "description": "Block of four to eight storeys faced in red or yellow brick with concrete bands and loggias, on the later estates (New Belgrade's Bežanija blocks, Cerak, Novi Sad).",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The share of brick-faced blocks is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-city-centre-block": {
+   "description": "Four- to six-storey city-centre building of about 1890 to 1941 with shopfronts below and an ornamented or modernist rendered front.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-cooperative-farm-hall": {
+   "description": "Long low masonry or precast range with rows of small windows and a low roof of fibre cement or sheet, on the large state and cooperative farms, chiefly in Vojvodina.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-corn-crib": {
+   "description": "Long narrow crib for drying maize cobs, with walls of spaced timber slats or wire mesh, raised on posts or a masonry base under a tiled gable roof; one stands in almost every farm yard in Vojvodina, Mačva, Šumadija and the Morava valley.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Whether cribs appear as building footprints depends on the source data.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-dark-modern-house": {
+   "description": "Dark variant, uncommon: a recent flat-roofed house in white render with anthracite panels or dark facing, on the edges of Belgrade and Novi Sad.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Dark houses are rare here; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-dark-row-house": {
+   "description": "Dark variant. One house of a row, flat-roofed, in anthracite panels with white render.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Rare; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-developer-block": {
+   "description": "The block built in great numbers since 2000 on former house plots and new quarters: five to eight storeys of concrete frame and block, white and grey render with coloured or dark panels, glass-fronted balconies, a recessed top floor.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-dvojna-kuca": {
+   "description": "Drawn as the pair. Two houses of hollow block under one tiled roof, rendered or with one half still bare.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-family-house": {
+   "description": "The family house built from the 1960s on, everywhere outside Vojvodina's old village cores: two storeys (often a third added for a son's family) of hollow clay block, rendered in white, cream, yellow or a stronger colour, a hip or gable roof of red interlocking tile, balconies with balusters or metal rails, an outside stair.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-interwar-apartment-house": {
+   "description": "Four- or five-storey rendered apartment house of the 1920s and 1930s in a closed street row, with academic ornament or plain modernist bands and rounded balconies: central Belgrade, Novi Sad, Niš.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-masonry-byre": {
+   "description": "Low range of brick or hollow block, bare or rendered, with small windows and a tiled gable roof, for a few cattle or pigs with a store beside.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-old-factory": {
+   "description": "Two- or three-storey brick works, mill or brewery building, bare or rendered, with rows of tall windows.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-old-town-house": {
+   "description": "One house of a row. Two-storey rendered house of the old trading streets with a shop below, plaster ornament and a tiled roof: Zemun, Novi Sad, Sombor, Subotica, Niš, Kragujevac.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-old-village-house": {
+   "description": "Old house of the Šumadija and Morava villages: one low whitewashed storey of timber frame and wattle or adobe on a stone base, a porch (sometimes arched) along the front, a broad low four-sided roof of barrel tile.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Few are still lived in; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-precast-concrete-hall": {
+   "description": "Hall of precast concrete frames and panels with strip windows and a low or flat roof, in the industrial zones laid out under socialism; many now half used.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-recent-house": {
+   "description": "House built since 2000: two storeys on an L plan, smooth render in white, grey or warm colours on insulation, a low hip or gable roof of red or dark tile, a terrace in the angle.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-recent-row-house": {
+   "description": "One house of a row. Two- or three-storey row house of recent estates round Belgrade and Novi Sad: white or grey render, a low tiled or flat roof.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-rendered-block-fifties": {
+   "description": "Three- to five-storey block of rendered brick with regular windows, small balconies and a hip roof of tile or a flat roof.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-seventies-row-house": {
+   "description": "One house of a row. Two- or three-storey row house of the planned estates of the 1970s and 1980s, rendered or faced in brick, with a garage below, a loggia and a low-pitched roof.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-small-hip-house": {
+   "description": "The modest house of the 1950s and 1960s: one storey about nine metres square, rendered, two windows to the street, a four-sided tile roof; often with later additions.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-timber-barn": {
+   "description": "Timber-framed barn or hay store clad in weathered boards, under a tiled or sheet roof; hill and mountain districts of western and southern Serbia.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-town-shop-house": {
+   "description": "One- or two-storey rendered building on a town main street with shopfronts below and flats above.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-unrendered-block-house": {
+   "description": "The same house left without render: orange hollow clay block between grey concrete bands, lived in on one floor while the others wait, sometimes for decades; a mark of every town edge and village.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-vojvodina-long-house": {
+   "description": "The Pannonian house of Vojvodina's planned villages: single-storey, rendered over brick or rammed earth, either gable-end to the street or (as here) with a long street front and a wing back into the yard, tall windows with plaster surrounds, a steep clay-tile roof, a columned porch on the yard side.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-vojvodina-street-row": {
+   "description": "One house of a row. The streets of Vojvodina's towns and of older towns elsewhere: low rendered single-storey houses joined wall to wall, eaves to the street, three or four tall windows with plaster surrounds and a wide wooden gateway to the yard.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "srb-yard-outbuilding": {
+   "description": "Small block shed, summer kitchen or garage in the house yard, bare or rendered, under a single-pitch roof.",
+   "evidence": "The writer's general knowledge of Serbia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

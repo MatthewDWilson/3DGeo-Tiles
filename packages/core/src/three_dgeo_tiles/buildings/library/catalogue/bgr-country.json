@@ -1,0 +1,158 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bgr-bare-brick-house": {
+   "description": "The same two- or three-storey family house left without render, for years or for good: bare red brick or hollow clay block between the concrete floor bands, often with the top floor unfinished.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-bliznak": {
+   "description": "Drawn as the pair. Two mirrored brick houses sharing a wall and a low hip roof, rendered or partly bare, each half often finished differently by its owner; common on the planned plots of towns and large villages.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-brick-cooperative-block": {
+   "description": "Four- to six-storey block of rendered brick built by a housing cooperative from the 1930s to the 1970s, in a closed street row or free-standing, with balconies and a low hip or flat roof; the inner districts of every city.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-brick-house-hip": {
+   "description": "The family house of the 1950s to 1980s in every village and small town: a two-storey brick box about nine metres square, each floor a separate dwelling reached by an outside stair, rendered in white, cream or grey (often rough sprayed render), a low four-sided roof of red interlocking clay tile.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-city-centre-block": {
+   "description": "Four- to six-storey city-centre building of about 1900 to 1950 with shopfronts below and a rendered or stone-faced front.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-complex-row-house": {
+   "description": "One house of a row. Two- or three-storey rendered row house in the gated complexes on the southern edge of Sofia and round Varna, Burgas and Plovdiv, with a tiled roof and a garage.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-cooperative-cowshed": {
+   "description": "Long low range of brick or block, rendered or bare, with rows of small windows and a low roof of tile or fibre cement, in the old cooperative (TKZS) yard at the edge of the village; many are derelict.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-dark-modern-house": {
+   "description": "Dark variant, uncommon: a recent flat-roofed house round Sofia, Plovdiv or Varna in white render with anthracite panels or dark stone facing.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Dark houses are rare here; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-dark-row-house": {
+   "description": "Dark variant. One house of a row, flat-roofed, in anthracite panels with white render.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Rare; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-family-cooperative-house": {
+   "description": "Three-storey brick house of one family's flats built wall to wall with its neighbours on a narrow town plot, rendered in front and bare at the sides, with glazed-in balconies.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-new-brick-block": {
+   "description": "The block built since the 1990s all over Sofia, Plovdiv, Varna and Burgas: six to eight storeys of concrete frame with brick infill, rendered in white, warm or strong colours, deep balconies, shops or garages below, often a tiled attic storey on top.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-old-factory": {
+   "description": "Two- or three-storey rendered brick works, mill or tobacco warehouse with rows of tall windows.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-old-village-house": {
+   "description": "The older village house: one low storey of adobe or brick, whitewashed or mud-rendered, over a stone basement, a porch along the front, a low roof of old barrel tiles; in the Rhodopes and the Balkan range stone walls and stone-slab roofs.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Many are empty or ruinous; the lived-in share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-open-timber-shed": {
+   "description": "Open-fronted pole shed for hay, firewood and implements, with boarded back and sides and a single-pitch sheet or tile roof.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-precast-concrete-hall": {
+   "description": "Hall of precast concrete frames and panels with strip windows and a low or flat roof, in the industrial zones laid out under socialism; many now half used.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-prewar-tenement": {
+   "description": "Four- or five-storey rendered apartment house of about 1900 to 1944 in central Sofia, Plovdiv, Ruse and Varna, with ornament or rounded modernist balconies.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-recent-house": {
+   "description": "House built since 2000 at town edges and in the villa zones: two storeys on an L plan, smooth render in white or warm colours, a hip roof of red tile with wide eaves, a terrace and balcony.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-resort-apartment-block": {
+   "description": "Four- to six-storey holiday apartment block of the 2000s: warm-coloured render, a balcony to every room, a tiled hip roof, on a U plan round a pool at Sunny Beach, Sveti Vlas and Bansko.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-revival-house": {
+   "description": "Nineteenth-century house of the mountain towns and villages (Koprivshtitsa, Tryavna, Zheravna, the Rhodopes, old Plovdiv): a stone ground floor and a jettied upper floor, white-rendered or boarded, with dark timber, a low roof with very wide eaves of stone slab or barrel tile.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Rare in the stock as a whole; kept because it is what the mountain towns look like.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-revival-row-house": {
+   "description": "One house of a row. Two-storey house of the old trading streets (Veliko Tarnovo, Tryavna, Gabrovo, Lovech): a shop below with wide shutters, a jettied white upper floor with dark timber, wide eaves.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-stone-adobe-barn": {
+   "description": "Two-level village barn: a stone byre below, a hay loft above of adobe, wattle or boards, under a low roof of old barrel tiles.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-town-shop-house": {
+   "description": "One- or two-storey rendered building on a town main street with shopfronts and signs below and flats or offices above.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-town-street-house": {
+   "description": "One house of a row. One- or two-storey rendered house in the closed rows of the old town streets, with plaster surrounds, a shop or workshop below and a tiled roof.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-villa-zone-house": {
+   "description": "Small one- or two-storey house in the garden-plot (villa) zones round the towns, built bit by bit: rendered brick, a low tiled roof, an added wing and a covered terrace.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bgr-yard-outbuilding": {
+   "description": "Small bare brick or block shed, summer kitchen, sty or garage in the house yard, under a single-pitch roof of tile or sheet.",
+   "evidence": "The writer's general knowledge of Bulgaria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

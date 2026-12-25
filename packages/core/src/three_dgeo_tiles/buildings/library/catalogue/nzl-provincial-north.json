@@ -1,0 +1,20 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "art-deco-shop": {
+   "description": "The two-storey rendered shop of the 1930s in Art Deco or Spanish Mission style, in pale pastel colours with a stepped parapet and a hung veranda: the town centres of Napier and Hastings, and single buildings elsewhere.",
+   "evidence": "New regional look. Literature for the type (the survey: Napier and Hastings centres rebuilt after the 1931 earthquake, nzl-36). Weight 0.06, taken from the render share; the pastel colours are judgement and were not read from photographs. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NZL.md"
+  },
+  "star-flats": {
+   "description": "The three-storey state 'star flats' of the 1960s: twelve flats in wings around a central stair, painted concrete block with a low pitched roof and small balconies.",
+   "evidence": "New regional look. Literature for the type (the survey: three-storey state star flats of 12 units from the 1960s, nzl-30). Weight 0.10, material, colours and size: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NZL.md"
+  }
+ }
+}

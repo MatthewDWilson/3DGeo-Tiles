@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "chl-block-social": {
+   "description": "A three- or four-storey block of flats in bare or painted brick masonry with outside stairs, under a low zinc roof, standing in parallel rows.",
+   "evidence": "The type is very familiar; weight is judgement. Outside stairs cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-albanileria-un-piso": {
+   "description": "The ordinary Chilean house: one low storey of reinforced brick masonry, rendered and painted, under a light gable roof of zinc sheet. Low storeys and light roofs follow from the earthquake code.",
+   "evidence": "The type is very familiar; weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-campo-albanileria": {
+   "description": "A newer farm or smallholding house of rendered brick masonry, like the town house, often with a state rural subsidy.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-campo-madera": {
+   "description": "A boarded timber farmhouse with a steep zinc roof, usual in the wetter south.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-cerro-calamina": {
+   "description": "A timber-framed house with adobe infill, clad in brightly painted corrugated iron, as on the hills of Valparaiso and in the northern ports.",
+   "evidence": "Weight is judgement; small nationally, dominant on Valparaiso's hills. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-condominio": {
+   "description": "The developer house of the well-off suburbs (eastern Santiago, Chicureo, the edges of regional capitals): two storeys, white render, a tiled hip roof and a garage wing.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-continua-adobe": {
+   "description": "The old town house of the central valley: one tall storey of rendered adobe on the street line, the roof ridge parallel to the street, tall windows and a double door. Many were lost in the earthquakes of 1985 and 2010.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-dos-pisos-mixta": {
+   "description": "A two-storey house with a masonry ground floor and a timber- or steel-framed upper floor clad in board or fibre cement, painted as one; often a one-storey house with a storey added.",
+   "evidence": "Weight is judgement. Two wall materials on one building cannot be drawn; render stands for both. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-ladrillo-a-la-vista": {
+   "description": "A house of orange machine-made brick left bare between concrete tie-columns, the standard build of state and developer housing since the 1980s.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-liviana-fibrocemento": {
+   "description": "A small self-built or emergency-derived house of timber panels clad in fibre-cement board or zinc sheet, extended over time.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-madera-tinglado": {
+   "description": "A timber-framed house clad in painted lapped boards, with a steep zinc roof; the usual house from Concepcion southward and common in older districts everywhere.",
+   "evidence": "Weight is judgement; the share is far higher in the south than in Santiago. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-moderna-oscura": {
+   "description": "A recent architect-designed house: simple volumes in black or charcoal boards or sheet, a single-slope roof, large glazing. Seen in the lake district, on the coast and in new estates. This is the pack's dark house.",
+   "evidence": "Dark houses are a small but real recent type; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-pareada-dos-pisos": {
+   "description": "A mirrored pair of two-storey developer houses, masonry below and a light upper floor, each about 5.5 m wide.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-pareada-un-piso": {
+   "description": "Two small masonry houses sharing a wall under one zinc gable (casas pareadas), each on a narrow lot: the unit of the housing estates (poblaciones and villas) of every Chilean city.",
+   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-casa-patronal-adobe": {
+   "description": "The old farmhouse of the central valley: long low ranges of limewashed adobe around a yard, a heavy clay-tile roof carried forward on timber posts as a corridor.",
+   "evidence": "Type is familiar from the central valley (O'Higgins, Maule); weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-comercio-continuo-antiguo": {
+   "description": "A row of shops in an old one-storey adobe or brick building on a town's main street, each behind a tall door.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-edificio-antiguo-centro": {
+   "description": "A four- to seven-storey concrete building of the 1930s to 1950s in the centres of Santiago, Valparaiso and Concepcion, rendered grey or cream.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-edificio-hormigon-balcones": {
+   "description": "A five- to twelve-storey block of reinforced-concrete walls, painted, with a balcony to every flat and a glazed entrance.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-edificio-ladrillo": {
+   "description": "A four- or five-storey block faced in brick with white balcony fronts, in the inner suburbs of Santiago.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-galpon-albanileria-zinc": {
+   "description": "A workshop or store with walls of brick or block masonry, bare or rendered, and a zinc roof on steel or timber trusses.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-galpon-zinc": {
+   "description": "A barn or store on a timber frame, boarded or sheeted, with a zinc roof: hay, fruit, wine and dairy alike.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-local-comercial": {
+   "description": "A small shop, workshop or eating place: a rendered front with a parapet, a metal shutter, a zinc roof behind.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-local-con-vivienda": {
+   "description": "Two storeys on a shopping street, a shop below and a home or offices above.",
+   "evidence": "Weight is judgement. The format gives one window pattern for all floors. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-oficinas-hormigon": {
+   "description": "A six- to ten-storey reinforced-concrete office or mixed-use building of the city centres, painted or in bare concrete, with shops and a gallery passage at street level.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-strip-center": {
+   "description": "A one- or two-storey row of glazed shop units with a pharmacy or convenience store, on a corner lot with parking.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-torre-residencial-hormigon": {
+   "description": "A 15- to 30-storey slab of small flats in reinforced-concrete walls, painted white and grey with accent colours, a balcony to each flat: the tower of central Santiago, Vina del Mar, Antofagasta and Iquique.",
+   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-townhouse-nuevo": {
+   "description": "A recent three-storey row house in a small gated group, white and grey render with dark frames, replacing single houses in inner suburbs.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "chl-vivienda-social-hilera": {
+   "description": "One house of a long row of very narrow two-storey houses in bare brick, built in great numbers in the 1980s and 1990s.",
+   "evidence": "Weight and the 3.5 m width are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

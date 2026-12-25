@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "aut-alpine-einhof": {
+   "description": "The Tyrolean and Salzburg single-building farm: a white rendered dwelling end with a timber balcony, the boarded barn behind it, one shallow roof with wide eaves over both.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-alpine-wide-eaves-house": {
+   "description": "House of Tyrol, Salzburg, Carinthia and upper Styria: white rendered ground floor, a timber balcony across the gable, a shallow gable roof with eaves about a metre wide, brown frames.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-bungalow-winkel": {
+   "description": "Single-storey rendered bungalow on an L plan under a shallow hip roof, common in the flat east and in suburbs since the 1970s.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-flat-roof-cube-house": {
+   "description": "Recent white rendered house with a flat roof and large dark-framed windows.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-flat-roof-reihenhaus": {
+   "description": "One house of a row. Recent white rendered row house with a flat roof and tall dark-framed windows.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-gasthof": {
+   "description": "The village inn or small hotel: a broad two- or three-storey rendered building under a wide half-hip or gable roof, with balconies in the Alpine regions.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-gemeindebau": {
+   "description": "Municipal and cooperative blocks from the 1920s to the 1960s: plain rendered walls, regular square windows, four to six storeys around a green court, a hip or low roof.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-gruenderzeit-commercial": {
+   "description": "City-centre building of four to six tall storeys with shopfronts below and offices above, an ornamented rendered or stone-faced front and a steep roof.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-gruenderzeit-zinshaus": {
+   "description": "The Vienna Zinshaus, also in Graz, Linz and Innsbruck: four or five tall storeys, a rendered street front in cream, grey or ochre with window surrounds and cornices, a tiled or metal roof.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-old-town-buergerhaus": {
+   "description": "One house of a row. Three-storey old-town house with a pastel rendered front, light surrounds to tall windows and a steep tiled roof: the main streets of every Austrian town.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-postwar-putz-block": {
+   "description": "The ordinary small-town and suburban block: three or four storeys, rendered, with balconies and a tiled gable roof; in the Alpine west with wide eaves and timber balcony fronts.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-putz-doppelhaus": {
+   "description": "Drawn as the pair. Two rendered houses under one gable roof.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-putz-einfamilienhaus": {
+   "description": "The ordinary Austrian single-family house: rendered brick or clay-block walls in white or a pale pastel, two storeys, a tiled gable roof of middling pitch, a small canopy at the door.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-putz-reihenhaus": {
+   "description": "One house of a row. Two-storey rendered row house with a tiled gable roof running along the row.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-recent-hip-house": {
+   "description": "House of the last twenty-five years: white or grey render, tall windows with dark frames, a shallow hip roof of dark concrete tiles, an L plan with a garage wing.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-recent-putz-block": {
+   "description": "Recent subsidised and private blocks: insulated white or pale render with some colour panels, four to six storeys, a flat roof, continuous balconies or loggias.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-rendered-stable": {
+   "description": "Long rendered stable and store with small windows and a tiled or fibre-cement gable roof.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-rendered-workshop": {
+   "description": "Older workshop or small factory of rendered brick with a low gable roof of fibre cement or metal sheet and a large door in the gable.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-siedlungshaus": {
+   "description": "The small settlement house of the 1930s to 1960s: one full storey and a lived-in attic under a steep gable roof, often of grey fibre-cement slates in the east, with close eaves.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-streckhof": {
+   "description": "Burgenland and Weinviertel: a single-storey whitewashed range one room deep, running back from the street with dwelling, stable and barn in line.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-timber-clad-house": {
+   "description": "Dark variant. House clad in vertical or shingled larch and spruce that weathers silver grey to near black: the ordinary new house in Vorarlberg and frequent across the Alpine west.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. How common it is outside Vorarlberg is the least sure part.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-timber-reihenhaus": {
+   "description": "Dark variant. One house of a row, clad in weathered or dark-stained boards.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-timber-stadel": {
+   "description": "The free-standing or attached barn with a masonry base and dark weathered vertical boards above, under a broad gable roof.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-town-shop-house": {
+   "description": "Two- or three-storey rendered building on a town or village main street with a shopfront on the ground floor and flats above.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-vierkanthof": {
+   "description": "The closed courtyard farms of Upper and Lower Austria: two-storey rendered or bare-brick ranges around a square yard under one continuous tiled roof.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "aut-village-street-house": {
+   "description": "One house of a row. The closed rows of the Weinviertel, Burgenland and eastern Lower Austria: a low single-storey rendered house with its eaves along the street and a gateway to the yard.",
+   "evidence": "The writer's general knowledge of Austria, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

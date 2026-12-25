@@ -1,0 +1,200 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ita-bifamiliare": {
+   "description": "A pair of semi-detached houses drawn as the pair: rendered, hipped tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-capannone-prefabbricato": {
+   "description": "The standard Italian factory or warehouse unit: precast concrete columns and beams, horizontal or vertical precast wall panels (grey, or with exposed aggregate), a high strip of windows and a nearly flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-casa-alpina": {
+   "description": "The house of the Alpine valleys (Trentino-Alto Adige, Aosta, upper Lombardy and Veneto): white roughcast walls, timber balconies across the gable end, wide eaves and a broad gabled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-casa-bassa-sud": {
+   "description": "One house of a row: a one- or two-storey white or cream house with a flat terrace roof, on the straight streets of southern and island towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-casa-bottega": {
+   "description": "A two-storey rendered building with a shop or bar on the ground floor and a flat above, on a town or village street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-casa-capanna-intonaco": {
+   "description": "A plain rectangular two-storey rendered house under a gabled clay-tile roof, often with one flat per floor (the casa bifamiliare) and an outside stair or balcony.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-casa-colonica-intonaco": {
+   "description": "A plain two-storey rendered farmhouse with a tiled gable roof, found throughout the country, with the store or byre under the same roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-casa-di-borgo-intonaco": {
+   "description": "One house of a row: a three-storey house on an old-town or village street, rendered in ochre, yellow or pink, green or brown shutters, eaves to the street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-casa-di-borgo-pietra": {
+   "description": "One house of a row: exposed-stone house of a hill town or mountain village.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-casa-pietra": {
+   "description": "An older village or country house of exposed rubble stone with small shuttered windows and a gabled roof of coppi; common in the hills of central Italy, Liguria and the pre-Alps.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-casa-sud-tetto-piano": {
+   "description": "The concrete-frame house of Puglia, Calabria, Sicily and Sardinia: two storeys, white or cream render (sometimes left unfinished), balconies and a flat terrace roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The share of the south in the national stock is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-casale-pietra": {
+   "description": "The stone farmhouse of Tuscany, Umbria, Marche and Lazio: two storeys of rubble stone with brick dressings, small windows, a low roof of coppi, often with an added wing.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-cascina-mattoni": {
+   "description": "The courtyard farm of the Po plain (Lombardy, Piedmont, Emilia): long two-storey brick ranges of house, byre and open-fronted hay barn around a yard. Drawn as a U.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-condominio-anni60": {
+   "description": "A six- to nine-storey concrete-frame condominium of the 1955 to 1980 building boom: rendered or small-tile facade, long balconies, roller shutters, flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-condominio-cortina": {
+   "description": "A block faced in thin facing brick (cortina), typical of Rome's suburbs and of public housing in Emilia and the north.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-condominio-klinker": {
+   "description": "A condominium faced with clinker or small ceramic tile in beige, brown or olive, as built in Milan, Turin and other northern cities in the 1950s to 1970s.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-fabbrica-shed": {
+   "description": "A rendered or brick factory of 1900 to 1960 with large multi-pane windows and a sawtooth (shed) roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-maso-alpino": {
+   "description": "The Alpine farm (maso, baita): a weathered timber barn on a stone base under a broad, wide-eaved gable.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-masseria": {
+   "description": "The whitewashed, thick-walled farm of Puglia, Basilicata and Sicily with few openings and a flat or vaulted roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-negozio-intonaco": {
+   "description": "A single-storey rendered shop, bar, pizzeria or trattoria beside a road, glazed front, often with an awning or pergola.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-palazzina-intonaco": {
+   "description": "The small apartment building found in every Italian town: three to five storeys, rendered, a balcony for each flat, roller shutters, a low hipped tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-palazzina-moderna": {
+   "description": "A block built since 2005: white and grey insulated render, deep loggias with glass fronts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-palazzo-ottocento": {
+   "description": "A four- to six-storey block of the historic centre or the nineteenth-century extensions: tall storeys, shuttered portrait windows, stone or stucco surrounds, a big street door.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-palazzo-uffici-intonaco": {
+   "description": "A four-storey rendered palazzo of the historic centre used by a bank, a public body or shops and offices.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-schiera-mattoni": {
+   "description": "One house of a row: facing-brick row house, commonest in Emilia-Romagna, Veneto and the Po plain.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-stalla-prefabbricata": {
+   "description": "A long, low cattle or pig shed of concrete block or precast frames under a fibre-cement or metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-torre-residenziale": {
+   "description": "A twelve- to eighteen-storey residential tower of the 1960s and 1970s on a city's edge: rendered concrete frame, balconies on every floor, roller shutters.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-uffici-pietra": {
+   "description": "A bank, insurance or public office of the 1930s to 1960s faced in travertine or pale limestone, with a regular grid of tall windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-villa-moderna": {
+   "description": "A recent architect-designed or developer house: white render, large dark-framed windows, a flat or very low roof, L-shaped.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-villa-scura": {
+   "description": "A recent house in dark grey render or panels. Dark houses are rare in Italy; this look keeps the small share they have.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-villetta-a-schiera": {
+   "description": "One house of a row: the villetta a schiera of the suburbs since the 1970s, two storeys (often over a half-sunk garage), rendered in warm colours, tiled gable roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "ita-villetta-intonaco": {
+   "description": "The ordinary suburban and small-town family house since the 1960s: two storeys of rendered hollow-clay-block masonry in cream, yellow ochre or peach, shuttered windows, a balcony on the upper floor and a low hipped roof of clay tile. Drawn with an L plan.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Italy, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  }
+ }
+}

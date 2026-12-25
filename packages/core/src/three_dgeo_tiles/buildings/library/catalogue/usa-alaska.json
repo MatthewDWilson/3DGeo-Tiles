@@ -1,0 +1,68 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ak-block-apartment": {
+   "description": "Plain concrete-block and concrete apartment buildings of three or four storeys from the 1950s and 1960s, painted, with flat roofs.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "ak-fourplex": {
+   "description": "Two-storey four-unit timber buildings with lap siding and a low gable roof, built in rows in Anchorage and Fairbanks from the 1970s on.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "ak-log-house": {
+   "description": "Log houses and cabins, from homestead cabins to recent milled-log houses: round or three-sided logs oiled brown, a gable roof in ribbed metal with deep eaves, and a porch under the gable.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "ak-log-outbuilding": {
+   "description": "Small log barns, caches and homestead outbuildings, as in the Matanuska Valley colony farms and on rural lots.",
+   "evidence": "Type: judgement; the survey collected no farm evidence for Alaska. Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "ak-log-roadhouse": {
+   "description": "Log roadhouses, lodges, stores and visitor buildings along the highways and in small towns, with a metal gable roof and a porch across the front.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "ak-panel-sided-townhouse": {
+   "description": "Two-storey townhouse groups from the 1970s on in grooved plywood panel siding with shed or gable roofs; one house of a row.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "ak-panel-sided-walk-up": {
+   "description": "Two- and three-storey timber-framed apartment buildings of 1950 to 1989 in grooved plywood siding, with a flat or low roof and outside stairs.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "ak-quonset-hut": {
+   "description": "Quonset and other arch-roofed corrugated steel huts left from the 1940s and still used as workshops, stores and hangars.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "ak-shed-roof-house": {
+   "description": "Shed-roofed and chalet-type houses of the 1970s and 1980s in vertical boards or grooved plywood, with a metal roof and tall windows on the high side.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "ak-split-entry-house": {
+   "description": "The common Anchorage, Fairbanks and Wasilla house of 1965 to 2000: two storeys with the garage in the lower one, grooved plywood panel siding in browns, greys, blues and greens, a low gable roof in shingle or metal and an enclosed entry porch.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

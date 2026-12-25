@@ -1,0 +1,2907 @@
+{
+ "format": 1,
+ "id": "rwa-country",
+ "version": "0.1.0",
+ "region": "rwa-country",
+ "name": "Rwanda",
+ "description": "Country-wide first draft: mud-brick houses under iron sheets or local clay tiles on the hills, cement-plastered houses and villas with hipped coloured-sheet roofs in Kigali, fired face brick, model-village houses of two, four and eight dwellings, rows of rented rooms, shop rows, panel-and-glass commercial buildings and small hill-farm buildings.",
+ "evidence": {
+  "survey": "none: the country is not in the building-style survey yet",
+  "confidence": "low",
+  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Rwanda, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Least sure: clay tile against iron sheet, the model-village types, and towers."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.74,
+    "2": 0.24,
+    "3": 0.02
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "hip": 0.54,
+    "gable": 0.46
+   },
+   "pitch_deg": [
+    18.0,
+    28.0
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.62,
+    "2": 0.32,
+    "3": 0.06
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "shed": 0.55,
+    "gable": 0.45
+   },
+   "pitch_deg": [
+    10.0,
+    25.0
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "1": 0.024,
+    "2": 0.072,
+    "3": 0.144,
+    "4": 0.36,
+    "5": 0.136,
+    "6": 0.088,
+    "7": 0.136,
+    "8": 0.04
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "hip": 0.6,
+    "flat": 0.28,
+    "gable": 0.12
+   },
+   "pitch_deg": [
+    15.0,
+    18.0
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.504,
+    "2": 0.264,
+    "3": 0.182,
+    "4": 0.05
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "shed": 0.35,
+    "flat": 0.3,
+    "hip": 0.25,
+    "gable": 0.1
+   },
+   "pitch_deg": [
+    8.0,
+    15.0
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "2": 0.02,
+    "3": 0.112,
+    "4": 0.176,
+    "5": 0.18,
+    "6": 0.384,
+    "7": 0.128
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.94,
+    "hip": 0.06
+   },
+   "pitch_deg": [
+    15.0,
+    15.0
+   ]
+  },
+  "tower": {
+   "storeys": {
+    "11": 0.03,
+    "12": 0.05,
+    "14": 0.21,
+    "15": 0.15,
+    "17": 0.03,
+    "18": 0.41,
+    "22": 0.12
+   },
+   "storey_m": 3.6,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.936,
+    "2": 0.048,
+    "3": 0.016
+   },
+   "storey_m": 6.2,
+   "roof_forms": {
+    "gable": 0.84,
+    "flat": 0.16
+   },
+   "pitch_deg": [
+    8.0,
+    12.0
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.2
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.53,
+    "shed": 0.29,
+    "hip": 0.18
+   },
+   "pitch_deg": [
+    12.0,
+    28.0
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "rwa-adobe-house-sheet",
+    "label": "Mud-brick house, iron-sheet roof",
+    "weight": 0.3,
+    "eras": "1970-now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b08458",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c49a6c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a7048",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.24,
+     "height": 0.36,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 20.0
+    }
+   },
+   {
+    "id": "rwa-plastered-house",
+    "label": "Cement-plastered house, hipped coloured-sheet roof, L plan",
+    "weight": 0.2,
+    "eras": "1990-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ece4d0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8d8a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9b08a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "pressed_metal_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.6,
+     "width_share": 0.35
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 22.0,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      3.5
+     ]
+    }
+   },
+   {
+    "id": "rwa-adobe-house-tile",
+    "label": "Mud-brick house under a clay-tile roof",
+    "weight": 0.14,
+    "eras": "1975-now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b08458",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c49a6c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a7048",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.22,
+     "height": 0.34,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 6.0,
+     "roof_form": "hip",
+     "pitch_deg": 28.0
+    }
+   },
+   {
+    "id": "rwa-village-house",
+    "label": "Grouped-settlement (umudugudu) standard house",
+    "weight": 0.1,
+    "eras": "1997-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ece4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c49a6c",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.25,
+     "height": 0.36,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 20.0
+    }
+   },
+   {
+    "id": "rwa-brick-house",
+    "label": "Fired-brick house with a side wing, L plan",
+    "weight": 0.1,
+    "eras": "1975-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#b05e3c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c0704a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a4e32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8825a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.36,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8f969c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a8563a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.4,
+     "width_share": 0.35
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 7.0,
+     "roof_form": "hip",
+     "pitch_deg": 22.0,
+     "plan": "L",
+     "wing_m": [
+      4.5,
+      3.5
+     ]
+    }
+   },
+   {
+    "id": "rwa-villa",
+    "label": "Storeyed villa in a walled plot, L plan",
+    "weight": 0.1,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ece4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.8,
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.5,
+      "corrugated_metal": 0.3,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "railed balcony"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.35
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 13.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 25.0,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      4.0
+     ]
+    }
+   },
+   {
+    "id": "rwa-pole-mud-house",
+    "label": "Pole-and-mud house, iron-sheet roof",
+    "weight": 0.06,
+    "eras": "to now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a8744a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.3,
+     "width": 0.18,
+     "height": 0.28,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 1.8
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.5,
+     "depth_m": 4.5,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "rwa-room-row",
+    "label": "Row of rented rooms, plastered mud brick",
+    "weight": 0.4,
+    "eras": "1980-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ece4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c49a6c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9cfe0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9d8c0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.5,
+     "width": 0.22,
+     "height": 0.34,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 3.5,
+     "depth_m": 5.0,
+     "roof_form": "shed",
+     "pitch_deg": 10.0
+    }
+   },
+   {
+    "id": "rwa-two-in-one",
+    "label": "Model-village two-in-one house",
+    "weight": 0.15,
+    "eras": "2010-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ece4d0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 20.0
+    }
+   },
+   {
+    "id": "rwa-four-in-one",
+    "label": "Model-village four-in-one house, two storeys",
+    "weight": 0.15,
+    "eras": "2015-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#b05e3c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c0704a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a4e32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8825a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "access balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 20.0
+    }
+   },
+   {
+    "id": "rwa-brick-room-row",
+    "label": "Row of rooms in bare fired brick",
+    "weight": 0.15,
+    "eras": "1985-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#b05e3c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c0704a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a4e32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8825a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.5,
+     "width": 0.22,
+     "height": 0.34,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 3.5,
+     "depth_m": 5.0,
+     "roof_form": "shed",
+     "pitch_deg": 10.0
+    }
+   },
+   {
+    "id": "rwa-estate-town-house",
+    "label": "Estate row house, two storeys",
+    "weight": 0.15,
+    "eras": "2005-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ece4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c0704a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5d61",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "railed balcony"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.2,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "rwa-walkup-apartments",
+    "label": "Plastered walk-up apartments",
+    "weight": 0.35,
+    "eras": "2005-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ece4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9b08a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 2.9,
+     "width": 0.48,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "pressed_metal_tile": 0.3,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "railed balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 20.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "id": "rwa-brick-apartments",
+    "label": "Face-brick apartment block",
+    "weight": 0.25,
+    "eras": "2010-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#b05e3c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c0704a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a4e32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8825a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 2.9,
+     "width": 0.45,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "concrete_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "railed balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 22.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 15.0
+    }
+   },
+   {
+    "id": "rwa-modern-apartments",
+    "label": "Six- to eight-storey apartment block",
+    "weight": 0.2,
+    "eras": "2012-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "glazed balcony"
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 24.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "rwa-eight-in-one",
+    "label": "Model-village eight-in-one block",
+    "weight": 0.12,
+    "eras": "2016-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ece4d0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "access balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 26.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "use": "intl-glazed-apartment-block",
+    "weight": 0.08
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "rwa-shop-row",
+    "label": "Row of shops with a veranda",
+    "weight": 0.35,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8c838",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c83a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f6aa8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a8a4a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.1,
+     "width": 0.2,
+     "height": 0.25,
+     "sill_m": 1.6,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 8.0,
+     "roof_form": "shed",
+     "pitch_deg": 8.0
+    }
+   },
+   {
+    "id": "rwa-commercial-house",
+    "label": "Two- to four-storey commercial building",
+    "weight": 0.25,
+    "eras": "2005-now",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8d0d4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b08a6a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "concrete_slab": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 14.0,
+     "depth_m": 12.0,
+     "roof_form": "hip",
+     "pitch_deg": 12.0
+    }
+   },
+   {
+    "id": "rwa-brick-shop-row",
+    "label": "Fired-brick shop row",
+    "weight": 0.1,
+    "eras": "1975-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#b05e3c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c0704a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a4e32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8825a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.1,
+     "width": 0.2,
+     "height": 0.25,
+     "sill_m": 1.6,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.06
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.04
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "rwa-commercial-complex",
+    "label": "Panel-and-glass commercial complex",
+    "weight": 0.3,
+    "eras": "2005-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#c4c7c7",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e6e3d8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.0,
+     "storey_m": 3.3,
+     "width": 0.9,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.0,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 26.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.22
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.1
+   },
+   {
+    "id": "rwa-brick-office",
+    "label": "Face-brick office or public building",
+    "weight": 0.06,
+    "eras": "1975-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#b05e3c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c0704a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a4e32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8825a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 3.4,
+     "width": 0.55,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "concrete_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 30.0,
+     "depth_m": 14.0,
+     "roof_form": "hip",
+     "pitch_deg": 15.0
+    }
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.6,
+    "typical": {
+     "storeys": 18
+    }
+   },
+   {
+    "use": "intl-rainscreen-tower",
+    "weight": 0.25,
+    "typical": {
+     "storeys": 15
+    }
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.15,
+    "typical": {
+     "storeys": 14
+    },
+    "note": "Stands for the few plain concrete-fronted tall blocks; not precast in fact."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.32
+   },
+   {
+    "id": "rwa-brick-warehouse",
+    "label": "Brick or block warehouse, iron-sheet roof",
+    "weight": 0.28,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d9d4c8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ece4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0aca3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c0704a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 6.0,
+     "width": 0.4,
+     "height": 0.12,
+     "sill_m": 4.5,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 18.0,
+     "depth_m": 36.0,
+     "roof_form": "gable",
+     "pitch_deg": 12.0
+    }
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.14
+   },
+   {
+    "id": "rwa-craft-workshop",
+    "label": "Open-sided craft-centre workshop",
+    "weight": 0.1,
+    "eras": "2010-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 4.0,
+     "storey_m": 4.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 30.0,
+     "roof_form": "gable",
+     "pitch_deg": 12.0
+    }
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.08
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "rwa-farm-adobe-house",
+    "label": "Hill farm mud-brick house, iron sheets",
+    "weight": 0.35,
+    "eras": "1970-now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b08458",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c49a6c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a7048",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.2,
+     "height": 0.32,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 1.9
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 5.5,
+     "roof_form": "gable",
+     "pitch_deg": 20.0
+    }
+   },
+   {
+    "id": "rwa-farm-tile-house",
+    "label": "Hill farm house under clay tiles",
+    "weight": 0.18,
+    "eras": "1975-now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b08458",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c49a6c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a7048",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.2,
+     "height": 0.32,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 1.9
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.5,
+     "depth_m": 5.5,
+     "roof_form": "hip",
+     "pitch_deg": 28.0
+    }
+   },
+   {
+    "id": "rwa-cow-shed",
+    "label": "Pole-built cow shed",
+    "weight": 0.17,
+    "eras": "1995-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a08060",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.0,
+     "height_m": 1.8
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 4.0,
+     "roof_form": "shed",
+     "pitch_deg": 12.0
+    }
+   },
+   {
+    "id": "rwa-kitchen-block",
+    "label": "Separate kitchen and store",
+    "weight": 0.12,
+    "eras": "to now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b08458",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c49a6c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a7048",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.3,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 1.8
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 4.0,
+     "depth_m": 3.0,
+     "roof_form": "shed",
+     "pitch_deg": 12.0
+    }
+   },
+   {
+    "id": "rwa-farm-store",
+    "label": "Brick crop store or drying shed",
+    "weight": 0.1,
+    "eras": "1980-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#b05e3c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c0704a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a4e32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8825a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.15,
+     "height": 0.15,
+     "sill_m": 1.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.08
+   }
+  ]
+ }
+}

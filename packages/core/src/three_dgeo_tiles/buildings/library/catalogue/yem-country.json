@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "yem-aden-balcony-block": {
+   "description": "A long four-floor block of flats over shops from the 1950s and 1960s in Aden, with continuous balconies and stair towers.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-aden-row-house": {
+   "description": "One house of a row in the old quarters of Aden and Mukalla: two to four floors of rendered stone, tall shuttered windows and timber balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-bare-frame-block": {
+   "description": "A concrete frame filled with grey block and never faced or rendered, with bars left standing at the roof for another floor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-block-farm-store": {
+   "description": "A plain block room for a pump, stores or a guard on an irrigated farm.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-block-house": {
+   "description": "The cheap house of city edges and lowland towns: one floor of grey concrete block, an L of rooms round a walled yard, a steel door, a flat slab or sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-block-row-house": {
+   "description": "One house of a row in a poorer or lowland quarter: one or two floors of block, bare or roughly rendered, a steel door on the lane.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-brick-apartment-building": {
+   "description": "A modern frame building in and around Sana'a with its upper floors faced in fired brick and white bands, in imitation of the old houses.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-cut-stone-house": {
+   "description": "The ordinary newer house of the highland cities (Sana'a, Ibb, Dhamar, Taiz): two to four floors of concrete frame faced in dressed stone of mixed buff, grey and pinkish courses, narrow windows with painted steel shutters, a flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-dark-basalt-house": {
+   "description": "A highland house built or faced in black or dark grey volcanic stone, with whitewashed window surrounds; usual in the lava country of the central plateau.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The dark-stone share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-hadrami-mud-house": {
+   "description": "The house of Wadi Hadramawt and Shabwa: three or more floors of sun-dried mud brick with a slight batter, limewashed at the top and round the windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The national weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-hadrami-mud-tower-house": {
+   "description": "One house of a row in the walled mud towns of the eastern valleys: five to seven floors of mud brick, tapering, the top floors limewashed.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-mud-farm-store": {
+   "description": "A mud-brick store or animal house in the eastern valleys and the lowland wadis.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-rendered-apartment-building": {
+   "description": "A three to five floor rendered block of flats in the coastal and southern cities, pale paint weathered by salt and sun.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-rendered-coastal-house": {
+   "description": "The house of Aden, Mukalla, Hodeidah and the coastal plains: one or two floors of rendered block or stone, pale paint, shuttered windows, flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-rendered-commercial-building": {
+   "description": "A rendered office, shop and hotel block in Aden, Mukalla or Hodeidah.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-rendered-shop-row": {
+   "description": "A row of rendered shops with roller shutters or folding doors and a shading canopy, in the coastal and southern towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-sanaani-tower-house": {
+   "description": "One house of a row in old Sana'a and towns like it: a stone base under four or five floors of fired brick, the windows and floor bands picked out in white gypsum.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-shops-with-floors-over": {
+   "description": "Shops behind steel doors with one or two floors of offices, clinics, stores or a small hotel above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-stone-apartment-building": {
+   "description": "The ordinary larger building of the highland cities: four to seven floors of flats in a concrete frame faced in dressed stone, shops behind steel doors at the ground.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-stone-commercial-building": {
+   "description": "The ordinary commercial building of the highland cities: shops below, five to seven floors of offices, clinics or a hotel above, the frame faced in dressed stone with tinted windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-stone-farm-store": {
+   "description": "A small rubble-stone store, byre or pump house on the terraces of the highlands, with a flat earth or concrete roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-stone-row-house": {
+   "description": "One house of a row: three to five floors of stone or stone-faced frame built against its neighbours, a steel-doored store or shop at the ground and family floors above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-stone-shop-row": {
+   "description": "A single-floor row of small shops and workshops along a road, stone-fronted, each bay closed by a pair of painted steel doors.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-stone-villa": {
+   "description": "A broad two-floor stone-faced villa with a projecting wing on a walled plot in the newer districts of the cities.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-tihama-brick-house": {
+   "description": "One house of a row in the old towns of the Tihama: a single high room of fired brick opening on a yard, limewashed, with carved brick fronts inside the court.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-tihama-thatched-shelter": {
+   "description": "A round or square hut of poles and reeds plastered with mud under a steep thatch roof, used as a house, kitchen or animal shelter on Tihama farms.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-village-stone-house": {
+   "description": "The house of highland villages: a compact tower of three or four floors in local stone, animals and stores below, small windows with whitewashed surrounds, a flat earth or concrete roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "yem-workshop-row": {
+   "description": "A row of garages, welders and carpenters behind steel doors on a road out of town, walls of rough stone or block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Yemen, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

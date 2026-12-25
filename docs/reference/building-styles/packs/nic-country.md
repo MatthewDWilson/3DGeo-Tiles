@@ -1,0 +1,9 @@
+# nic-country (Nicaragua), first draft 0.1.0, writer's general knowledge, no sources
+- Looks: 45 (27 own `nic-`, 18 shared `intl-`). Houses 7, attached 5, apartments 5, shops 7, mid-rise 5, towers 3, sheds 6, farm 7.
+- Most characteristic: zinc sheet on almost every roof; the half-and-half house with block below and boards above (`nic-casa-minifalda`); houses of concrete posts and slotted panels (`nic-casa-loseta`); very tall one-storey colonial houses in strong colours under tile in Leon and Granada (`nic-casa-colonial`); plank houses; painted timber houses on posts on the Caribbean coast (`nic-casa-madera-caribe`); tobacco barns in the north (`nic-galeron-de-tabaco`).
+- Non-rectangular: `nic-casa-bloque-repellada` (L), `nic-casa-residencial` (L).
+- Dark: rare; only a grey and charcoal share of `nic-casa-residencial` and of the newer apartment look.
+- Regions needing their own pack: Managua (low and spread out since 1972); the colonial Pacific towns (Leon, Granada, Masaya); the northern and central highlands (adobe, timber, tile); the Caribbean coast (timber on posts, different in culture and climate).
+- Least sure of: the weights of the half-and-half and post-and-panel houses; the L plan of the ordinary house; apartment buildings and towers altogether (very few exist: the tower class has 3 looks at reduced heights only because the format asks); the tobacco barn's size.
+- Materials missing: earth-filled timber frame (taquezal) and quarry-stone block (piedra cantera), drawn as `render_rough` and `render_smooth`; small slotted concrete panels, drawn as `concrete_panel`.
+- Not expressible: two wall materials on one wall (the half-and-half house uses `base` for its masonry part), houses raised on posts, grilled porches, corner houses with doors on two streets, open-sided sheds and ventilated barn walls.

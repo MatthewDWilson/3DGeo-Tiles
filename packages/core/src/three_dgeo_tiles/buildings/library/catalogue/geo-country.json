@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "geo-bare-block-house": {
+   "description": "The same two-storey house left as bare grey block, often with the upper floor or one end unfinished; very common in villages and on town edges.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-block-byre": {
+   "description": "The byre behind the house: bare block or stone below, an open or boarded hay loft above under a tin roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-collective-livestock-shed": {
+   "description": "A long, low cattle, pig or poultry shed, or a tea or tobacco store, of block or panel; many are derelict.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-courtyard-gallery-house": {
+   "description": "A Tbilisi 'Italian courtyard': a two or three-storey house round a shared yard, the flats reached from timber galleries and stairs on the yard side.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-dark-modern-house": {
+   "description": "A new house or holiday house in dark timber, dark panel or dark render with large windows, around Tbilisi and in the mountain resorts. Uncommon.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-farmhouse-cellar-below": {
+   "description": "A farm household's house: the wine cellar (marani), store and kitchen on the ground floor, the living rooms above behind a long balcony with an outside stair.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-kakhetian-brick-house": {
+   "description": "The house of Kakheti and Kartli: walls of flat brick, often banded with river cobbles, a deep wooden balcony across the upper floor, the wine cellar below, a tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-khrushchovka": {
+   "description": "A four or five-storey walk-up block of panel, brick or block, its fronts changed by glazed-in balconies and by self-built extensions on steel frames.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The self-built extensions cannot be drawn.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-late-soviet-brick-block": {
+   "description": "An eight to twelve-storey block of the 1970s and 1980s: a concrete frame with block or brick infill and deep loggias across the whole front, open access galleries behind.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-mountain-stone-farmstead": {
+   "description": "A house of slate or rubble stone with the byre below, in Svaneti, Racha, Khevi, Tusheti and Khevsureti, or of dark basalt on the Javakheti plateau; tin has replaced most slate and turf roofs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-new-frame-block": {
+   "description": "A new block of eight to fourteen storeys squeezed into an older street: a concrete frame with lightweight block infill, rendered, a balcony to every flat.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-new-residential-tower": {
+   "description": "A new residential tower of Tbilisi or Batumi: a concrete frame with block infill, rendered, a balcony to every flat, fifteen to thirty storeys.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-new-suburban-house": {
+   "description": "A new house on the edge of Tbilisi, Batumi or Kutaisi: white or beige render, some stone or brick facing, a terrace, a hipped metal-tile roof, an L-shaped plan.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-oda-house": {
+   "description": "The oda house of Imereti, Samegrelo, Guria and Adjara: one storey of chestnut boards raised on stone or block piers, a carved veranda along the front, a hipped tin roof; many now have a block ground floor built in beneath.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The raised floor on piers cannot be drawn; the base stands in for it.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-old-brick-factory": {
+   "description": "A brick or stone works, depot, tea factory or wine factory of before 1950 with arched windows and a tin roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-old-commercial-building": {
+   "description": "A bank, hotel or trading house of before 1917 with a stuccoed or stone front, shops below and iron balconies, on the central avenues of Tbilisi, Batumi and Kutaisi.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-old-shop-house": {
+   "description": "A two-storey brick building in an old trading street: arched shop openings below, rooms with a timber or iron balcony above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-old-stucco-tenement": {
+   "description": "A three or four-storey apartment house of before 1917 with a stuccoed classical or Art Nouveau front and iron balconies, in central Tbilisi, Batumi and Kutaisi.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-old-tbilisi-balcony-house": {
+   "description": "One house of an old street in Tbilisi, Telavi, Sighnaghi or Kutaisi: two storeys of flat brick, bare or stuccoed, with a carved or glazed timber balcony hung across the upper floor and a tin roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-shop": {
+   "description": "A single-storey grocery, bakery, pharmacy or workshop of block with a glazed front and a metal canopy, on a roadside or the ground floor line of a village street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-single-storey-house": {
+   "description": "A single-storey rendered house with a glazed or open veranda across the front and a hipped tin roof, in the small towns and the villages of the eastern lowlands.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-single-storey-street-house": {
+   "description": "One house of a row in the older districts of Kutaisi, Batumi, Poti, Gori and Tbilisi: a tall single storey of stuccoed brick on the street line, a gateway to the yard behind.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-soviet-admin-block": {
+   "description": "An administration, institute or ministry building of the 1950s to 1980s faced with pale tuff or limestone, with close-set piers or an arcade at the base.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-soviet-department-store": {
+   "description": "A two-storey department store, house of services or canteen of the 1960s to 1980s; many are subdivided, reclad or part empty.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-soviet-panel-hall": {
+   "description": "A standard factory or depot hall of precast columns and wall panels with bands of glazing; a large share stand empty or stripped.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-stalin-era-block": {
+   "description": "A four to six-storey block with tall storeys, faced with pale tuff or stone or stuccoed, with arches, loggias and cornices, on the main avenues.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-timber-maize-store": {
+   "description": "A small boarded or wattled store, kitchen house or maize crib on posts in the yard of a western Georgian household.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement. The posts that raise it off the ground cannot be drawn.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-townhouse-new": {
+   "description": "One house of a row in a new estate on the edge of Tbilisi or Batumi.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-two-family-house": {
+   "description": "A single-storey pair of flats under one hipped roof in factory, railway and collective-farm settlements. Drawn as the pair.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-two-storey-balcony-house": {
+   "description": "The village and small-town house of most of the country: two tall storeys of concrete block, rendered, the family rooms upstairs behind a full-width balcony reached by an outside stair, stores below, a hipped roof of seamed tin.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "geo-two-storey-flats": {
+   "description": "A two-storey block of eight to sixteen flats with a hipped roof in the industrial and mining towns (Rustavi, Zestaponi, Chiatura, Tkibuli).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Georgia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  }
+ }
+}

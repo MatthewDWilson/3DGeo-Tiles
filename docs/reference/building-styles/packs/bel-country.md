@@ -1,0 +1,11 @@
+# bel-country (Belgium): first draft, writer's general knowledge, no sources, not from the survey
+- Looks: 47 (27 own `bel-`, 20 shared `intl-`). Check: OK.
+- Houses: red-brown brick villa .30, light brick villa .15, fermette (L) .14, white flat-roofed house .12, brick bungalow (L) .10, Ardennes stone house .10, dark brick house .09 (a real recent type, its own look).
+- Attached: brick terraced house .34, semi-detached pair .18, bourgeois town house .14, painted terraced house .14, workers' row house .12, recent dark-brick row .08.
+- Apartments: brick-faced block with concrete balconies, recent brick block, white rendered block, old town building under a mansard, two shared concrete blocks.
+- Non-residential is mostly shared; own: two shop houses, a low brick office, an older stone commercial building, a brick saw-tooth works, four farm looks (long brick farm, brick barn, square courtyard farm as U, Ardennes stone farm).
+- Most characteristic: facing brick on nearly everything, the mixed terraced street where every house differs, ribbon development of villas and fermettes.
+- Regions needing their own pack: Brussels, Flanders, the coast, the Walloon industrial belt, the Ardennes and Condroz (stone and slate), the German-speaking east.
+- Least sure of: weights throughout; the split of red against light brick; how common fermettes and bungalows are; the share of slabs in apartments.
+- Materials missing: none essential; Belgian blue limestone plinths and bands (used `stone_ashlar`), painted brick (used `render_smooth`).
+- Not expressible: brick with stone bands, bay windows and oriels, each house in a row differing in height, shutter colour, set-back top floors, garages in the ground floor.

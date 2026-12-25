@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "swe-affarshus-stenstad": {
+   "description": "Five-storey rendered city building, shops below and offices above, sheet-metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-centrumhus-tegel": {
+   "description": "Single- or two-storey brick shopping centre of a 1960s or 1970s suburb, with a canopy.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-eternitvilla": {
+   "description": "One-and-a-half-storey house of the 1930s to 1950s re-clad or built in pale fibre cement (eternit) sheets. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-faluroed-villa": {
+   "description": "One-and-a-half-storey house clad in vertical boards and battens painted Falu red, with white corner boards and window frames and a tiled gable roof: the house of the Swedish countryside and of many suburbs. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The type is the country's best known.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-flerbostadshus-nytt-puts": {
+   "description": "Five- to seven-storey block since 2000, white or grey render with glazed hung balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-kataloghus-tvaplan": {
+   "description": "Two full storeys under a low-pitched black tiled roof, white or grey horizontal panel: the factory-built house of estates since the 1990s.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-kedjehus": {
+   "description": "One house of a chain: single-storey houses linked by their garages, brick or panel, flat or low roofs.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-kontor-tegel": {
+   "description": "Four- to six-storey brick-faced office with regular or ribbon windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-ladugard-faluroed": {
+   "description": "Long barn and cowhouse clad in Falu red boards with white-framed small windows and black or red doors, sheet-metal, fibre cement or tiled roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-lamellhus-puts": {
+   "description": "Three-storey narrow block in coloured render, yellow, ochre, pale green or pink, with a red tiled gable roof and small balconies: the 'people's home' estates of every Swedish town.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The type is widespread; the colour split is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-lamellhus-tegel-1965": {
+   "description": "Three-storey brick-faced block of the Million Programme with long balcony fronts and a flat roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-ljus-traevilla": {
+   "description": "One- or one-and-a-half-storey timber-panelled house painted yellow, white, pale grey or blue, white trim, often with an angled wing. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-loge-brutet-tak": {
+   "description": "Large red barn of the early 1900s with a gambrel roof and a hay loft.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-mangardsbyggnad": {
+   "description": "Symmetrical two-storey timber farmhouse, red with white trim or pale yellow or white, with a glazed porch at the middle door.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-parhus-trae": {
+   "description": "A pair of two-storey timber-panelled houses under one roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-punkthus": {
+   "description": "Square eight- to eleven-storey point block in pale render or brick with corner balconies, standing in groups on suburban hills.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-putsad-villa": {
+   "description": "Two-storey rendered villa in pale yellow, cream or white; own-home districts and the functionalist suburbs, and the usual house in Scania.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-radhus-moerkt-nytt": {
+   "description": "One house of a row: dark variant, black or dark grey boards with a mono-pitch or flat roof; since 2010.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-radhus-puts": {
+   "description": "One house of a row: rendered and painted pale; the 1930s to 1950s rows of the cities and new rows in the south.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-radhus-tegel": {
+   "description": "One house of a row: yellow or red brick, often with boarded panels between the windows, low roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-radhus-trae": {
+   "description": "One house of a row: two storeys, painted timber panel in red, yellow, white or grey with white trim.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-skanelaenga": {
+   "description": "Long low whitewashed wing of a Scanian courtyard farm, some timber-framed, under thatch or fibre cement.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-smastad-affarshus-puts": {
+   "description": "Two- or three-storey rendered building on a town's main street, shops below.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-stenstad-puts": {
+   "description": "Five- or six-storey rendered street block in warm ochres and creams under a black or red sheet-metal roof: the stone city of Stockholm, Gothenburg and Malmo.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-svart-traevilla": {
+   "description": "Dark variant: new architect-led or catalogue house in black or dark grey boards with a dark metal or tiled roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-tegelfabrik": {
+   "description": "Red brick factory or workshop of a mill town with tall small-paned windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-tegelvilla-1960": {
+   "description": "Single-storey brick villa of the 1960s and 1970s in yellow, red, brown or white sand-lime brick, low-pitched roof with deep brown eaves boards, often L-shaped with a garage wing.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-timmerbod": {
+   "description": "Small log store, red-painted or weathered grey; forest and northern farms.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "swe-trastad-affarshus": {
+   "description": "Two-storey panelled timber building painted yellow or pale oil colours on the street of a wooden town.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

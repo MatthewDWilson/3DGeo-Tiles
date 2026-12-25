@@ -1,0 +1,50 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "colourwash-render-house": {
+   "description": "Rendered house of Essex, Suffolk and Cambridgeshire, cream, white or pink-washed, long and one room deep with a rear wing, under a steep clay-tiled or pantiled roof; also stands for rendered and pebbledashed inter-war and seaside houses.",
+   "evidence": "Weight is the survey's render share of house walls (0.22, the compiler's judgement from literature gbr-43, gbr-47). The pink and ochre washes are my judgement. The 0.10 thatch roof share puts most of the survey's thatch (0.03 of all houses) on this look, which is judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "flint-cottage": {
+   "description": "Cottage or small house walled in knapped or cobble flint with red-brick quoins and window surrounds, on the chalk of Hampshire, Sussex and Kent and across Norfolk and Suffolk.",
+   "evidence": "Literature (gbr-42). Weight is the survey's stone share for houses (0.03), judgement. Flint greys are my judgement; the red-brick dressings cannot be expressed. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "flint-cottage-row": {
+   "description": "One house of a row. Flint-walled cottage rows with brick dressings in the chalk towns and villages (Lewes, Brighton back streets, Cromer, Sheringham, Thetford).",
+   "evidence": "Literature (gbr-42). Weight is the survey's stone share for terraces (0.02), judgement. Flint greys are my judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "tile-hung-cottage-row": {
+   "description": "One house of a row. Wealden cottage rows with clay tiles hung on the upper floor over brick, and the mathematical-tiled fronts of Brighton and Lewes; also 1970s estate terraces with a tile-hung panel.",
+   "evidence": "Literature (gbr-47, gbr-56). Weight is the survey's tile_hung share for terraces (0.03), judgement. The whole wall is drawn tile-hung, though really only the upper floor is. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "tile-hung-high-street-shop": {
+   "description": "Wealden high-street building (Tenterden, Rye, Lewes, Haslemere) with clay tiles hung on the upper floor above a shopfront, under a steep plain-tile roof.",
+   "evidence": "Literature (gbr-47). Weight is the survey's tile_hung share for shops (0.03), judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "weatherboard-cottage": {
+   "description": "Timber-framed cottage clad in tarred black or white-painted weatherboard, in rural west Kent and on the Essex coast; also recent houses built in the same manner.",
+   "evidence": "Weight is the survey's weatherboard share for houses (0.04), judgement from literature (gbr-44, gbr-55). Black is half the palette, so about 2% of houses: the survey's black wall colour (#2b2a28, 0.07) is higher than its weatherboard share allows and I kept the lower figure. Black and white share one look because the class is at its limit of seven. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "weatherboard-cottage-row": {
+   "description": "One house of a row. Short rows of weatherboarded cottages in Kent and coastal Essex, and their recent estate imitations in black or grey boarding.",
+   "evidence": "Weight is the survey's weatherboard share for terraces (0.02), judgement. Black and grey are half the palette (about 1% of terraces): too rare here for a look of their own. The survey gives #6b6a66 0.05 and no black for terraces, so the black is my judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  }
+ }
+}

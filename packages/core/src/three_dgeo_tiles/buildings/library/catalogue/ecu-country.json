@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ecu-casa-adobe-teja": {
+   "description": "The older highland house: thick adobe or rammed-earth walls, whitewashed, with blue or green woodwork, a covered corridor on posts and a heavy tile roof with deep eaves.",
+   "evidence": "The type is well known; its weight today is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-adosada-bloque": {
+   "description": "One house of a street in a self-built district: grey block between concrete frames, unrendered, with the columns left standing above the slab.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-adosada-enlucida": {
+   "description": "One house of a continuous street: two or three storeys with a painted rendered front, a garage or shop door below, a balcony above, bare block side walls.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-bloque-visto": {
+   "description": "A house built in stages of grey concrete or pumice block between concrete columns, unrendered, with a slab and standing columns ready for the next floor: the edges of Quito, Guayaquil and every town.",
+   "evidence": "The type is very familiar; the weight and the L plan (a room added at the front) are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-campesina-adobe": {
+   "description": "A low house of adobe or rammed earth among small fields on the highland slopes, with a covered corridor at the front and a tile roof.",
+   "evidence": "The type is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-campo-bloque": {
+   "description": "The small farmer's house of today in every region: one storey of block, bare or painted, under zinc or fibre cement.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-cana-costa": {
+   "description": "A light house of split bamboo cane and timber raised a storey above the ground on posts, under zinc, with a stair up the front: the banana, rice and cacao country of the coastal plain.",
+   "evidence": "The type is well known; the weight is judgement. Split cane walls are not in the materials and the stilts cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-centro-historico": {
+   "description": "One house of an old highland street (Quito, Cuenca, Riobamba, Latacunga): two storeys of whitewashed adobe with a stone base, iron or timber balconies, and tile eaves over the pavement.",
+   "evidence": "The type is well known; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-costa-zinc": {
+   "description": "A single airy storey of rendered block in a bright colour under a low zinc roof, with a small covered front: Guayaquil's low districts and the towns of the coastal plain.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-enlucida": {
+   "description": "The ordinary finished house: a concrete frame filled with block, rendered and painted, with aluminium sliding windows behind grilles and a slab roof used as a terrace.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-ladrillo-fila": {
+   "description": "A two-storey house of orange facing brick in a continuous street of Cuenca or another southern highland town.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-ladrillo-teja": {
+   "description": "A two-storey house of orange facing brick with timber windows and a clay-tile roof: Cuenca, Loja and the southern highlands, and scattered through the rest.",
+   "evidence": "Brick and tile are known to mark Cuenca; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-madera-amazonia": {
+   "description": "A house of sawn planks, bare or painted, under zinc, often raised on posts, along the roads and rivers of the eastern lowlands.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-moderna": {
+   "description": "A recent flat-roofed house of plain white or grey volumes with dark frames; a share are charcoal. This is the pack's dark house.",
+   "evidence": "Dark houses are rare in Ecuador; this look carries them at about 0.015 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-casa-urbanizacion-fila": {
+   "description": "One of the thousands of identical small one- and two-storey houses of the planned estates on the edges of Guayaquil, Quito and the provincial cities, rendered and painted in one or two colours.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-comercio-centro-historico": {
+   "description": "A two-storey whitewashed building of an old highland centre with shops in tall doorways and a row of balconies above, under tile.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-edificio-bloque-visto": {
+   "description": "A family house grown to four or five storeys of flats and rented rooms, in bare grey block with a painted front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-edificio-enlucido": {
+   "description": "A four- to seven-storey concrete-frame block with a painted rendered front, wide sliding windows and balconies.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-edificio-ladrillo-visto": {
+   "description": "A five- to ten-storey apartment building faced in orange brick with exposed concrete bands, in the residential districts of northern Quito and in Cuenca.",
+   "evidence": "Weight is judgement; the writer is less sure of this type's share than of the others. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-edificio-mixto-enlucido": {
+   "description": "A four- to seven-storey concrete building of a city centre with shops below and offices, stores, a hotel or flats above; on the coast its upper floors stand over the pavement on columns.",
+   "evidence": "Weight is judgement. The pavement arcade is given as a porch. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-edificio-soportal": {
+   "description": "A building of central Guayaquil or a coastal town whose upper floors stand on columns over the pavement, giving a shaded walk (soportal) past the shops; older ones are timber and rendered cane, newer ones concrete.",
+   "evidence": "The arcaded street is well known on the coast; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-galpon-bloque": {
+   "description": "A warehouse, factory or workshop (galpon) with walls of bare or painted block and a sheet roof on steel trusses, with a large roller door.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-galpon-zinc": {
+   "description": "A long low roof on posts with mesh or half-height walls: banana packing sheds, poultry houses, milking sheds and stores.",
+   "evidence": "Weight is judgement. Open or mesh sides cannot be drawn; boarded walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-local-con-vivienda": {
+   "description": "Three storeys on a commercial street of a popular district, bare block or painted, roller shutters at the pavement and homes above.",
+   "evidence": "Weight is judgement. The format gives one window pattern for all floors. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-multifamiliar-estatal": {
+   "description": "A four- or five-storey walk-up block of small flats, one of a group set among parking and greens, built by the state housing bank or the social security institute.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-tienda-barrio": {
+   "description": "A grocery, eating place, pharmacy or workshop behind one or two steel roller shutters in a rendered and painted front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-torre-residencial": {
+   "description": "A 12- to 20-storey apartment tower of concrete frame and block, rendered and painted, with wide windows and balconies: northern Quito, and Guayaquil's riverfront and newer districts.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-villa-urbanizacion": {
+   "description": "A two-storey developer house in a walled estate on the edge of Guayaquil or in the valleys east of Quito: white or cream render, a tiled hip roof, a wing over the garage.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ecu-vivienda-social-una-planta": {
+   "description": "A very small one-storey block house of a government housing scheme, in pairs or rows, under a sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

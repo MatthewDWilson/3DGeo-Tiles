@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "lby-bare-block-house": {
+   "description": "The same house unfinished: bare grey concrete block in a concrete frame, lived in on one floor, with columns left for the next.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-bare-block-row-building": {
+   "description": "One house of a row. The same building in bare grey block, finished only at the shop fronts.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-bare-frame-apartment-block": {
+   "description": "A block of flats in bare grey block and concrete, or a stalled project lived in at the lower floors.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-block-farm-store": {
+   "description": "A store, pump house or animal shelter of bare concrete block with a slab roof, on the irrigated farms of the coastal plain.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-block-shed-sheet-roof": {
+   "description": "A sheep or fodder shed of block under a single slope of corrugated sheet.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-block-workshop-row": {
+   "description": "A row of car-repair and metal workshops of bare or painted block, each behind a wide steel door, on the roads out of every town.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-compound-villa": {
+   "description": "The ordinary Libyan family house: two floors of rendered concrete block painted cream or beige, a flat roof with water tanks, a balcony over the door, the whole behind a high wall and a steel gate.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-compound-villa-l-plan": {
+   "description": "A larger villa with a projecting wing for the guest room (marbua), which has its own door to the street side.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-hosh-courtyard-house": {
+   "description": "The older house (hosh) of towns and villages: rooms around a yard, white or cream walls nearly blank to the street.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-italian-colonial-apartment-block": {
+   "description": "A block of the 1920s and 1930s in central Tripoli and Benghazi: rendered, with shuttered windows, balconies and a street arcade.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-italian-colonial-commercial-block": {
+   "description": "A bank, hotel or office block of the Italian period over a deep street arcade, in central Tripoli and Benghazi.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-italian-colonial-town-house": {
+   "description": "One house of a row. A building of the Italian quarters of Tripoli and Benghazi: a street arcade with shops, two floors of shuttered windows and small balconies above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-italian-settler-farmhouse": {
+   "description": "A small white farmhouse of the 1930s settlement schemes of Tripolitania and the Jebel Akhdar, one floor with a porch and an attached store; many are still farmed.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. The writer is unsure how many survive in use; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-medina-house": {
+   "description": "One house of a row. A courtyard house of the old towns of Tripoli, Benghazi, Derna and Ghadames: white walls, a few small windows, a studded door.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-mixed-use-rendered-block": {
+   "description": "A private commercial building: shops below, offices and clinics above, painted render and wide windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-oasis-earth-house": {
+   "description": "The older house of the Fezzan oases, Ghadames and the Nafusa hills: earth brick or rubble, plastered, small openings, a roof terrace.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. Many such settlements were left for new houses nearby; the share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-oasis-earth-store": {
+   "description": "A store or animal shelter of earth brick or rubble in the palm groves of the Fezzan and the Nafusa hills.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-panel-fronted-shops": {
+   "description": "A newer shop or showroom building faced in coloured aluminium composite panel with large glazing.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-poultry-house": {
+   "description": "A long, low poultry house with open mesh sides, on farms around the coastal cities.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-private-apartment-block": {
+   "description": "A private block of four to six floors on a main street, painted render with wide balconies over shops.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-rendered-row-building": {
+   "description": "One house of a row. A family building on a town street: roller-shuttered shops at the ground, two floors of rendered flats with balconies above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-shop-house": {
+   "description": "Shops and cafes at the ground of a family building, one or two floors of flats above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-shutter-shop-row": {
+   "description": "The commonest shop: a low row of lock-ups behind steel shutters along a main road, with signs across the parapet.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-state-housing-block": {
+   "description": "A walk-up block of the public housing estates of the 1970s and 1980s: four or five floors of worn cream render, recessed balconies closed in with screens.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-state-housing-house": {
+   "description": "A one-storey house of the public housing schemes of the 1960s to 1980s, repeated along straight streets; many have gained a floor.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-state-housing-row-house": {
+   "description": "One house of a row. A two-storey house in a planned terrace of the public housing schemes.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-stone-clad-villa": {
+   "description": "A newer, costlier villa faced in sawn pale limestone or stone tile, with a columned porch.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lby-twin-villa": {
+   "description": "The pair, drawn as the pair: two mirrored villas sharing a wall, each with its own gate.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

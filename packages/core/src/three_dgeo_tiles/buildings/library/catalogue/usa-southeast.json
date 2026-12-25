@@ -1,0 +1,56 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "dark-sided-modern": {
+   "description": "Houses built or re-sided since about 2015 in charcoal, navy or dark green fibre-cement or vinyl lap siding with black window frames (the 'modern farmhouse' in its dark form).",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base. Dark houses are rare here; kept as the one low-weight dark look. Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "gable-timber-barn": {
+   "description": "Small gabled timber barns, cribs and stables in unpainted, weathered vertical boards under rusty or silver metal roofs, often with a lean-to on one or both sides.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, roof materials or colours, wall colours. Type: the survey's text. Weight, colours and sizes: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "log-crib-barn": {
+   "description": "Log barns of the Appalachian uplands: one or two log cribs under a wide gable roof that overhangs on all sides (the cantilever barn at its extreme), with sheds added round them.",
+   "evidence": "Type: the survey's text (literature). Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sided-ranch": {
+   "description": "The one-storey sided ranch house of the Southeast, on a brick crawl-space foundation or a slab: vinyl or wood lap siding, a low gable roof in asphalt shingle (metal in the country), a small porch and a garage or carport wing.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, note, porch, roof materials or colours, wall colours. Weight: judgement (the survey's RECS-based residential shares were not used). Colours and sizes: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sided-two-storey": {
+   "description": "Two-storey sided houses: the suburban house since 1980 with a garage wing and a front porch, and older two-storey timber farm-type houses in the towns.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, roof materials or colours, wall colours. Weight: judgement (the survey's RECS-based residential shares were not used). Colours and sizes: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "southern-porch-cottage": {
+   "description": "Older Southern timber houses: bungalows, gable-front and pyramid-roofed cottages and mill-village houses, on brick piers, with weatherboard walls, a full-width front porch and often a metal roof.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "tobacco-barn": {
+   "description": "Tobacco barns of Virginia, the Carolinas, Kentucky and Tennessee: the small, tall, near-square flue-curing barn with lean-to sheds, and the long air-curing barn with hinged vertical ventilator boards; unpainted, black or red boards under a metal roof.",
+   "evidence": "Type: the survey's text (literature). Weight and colours: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "white-farmhouse": {
+   "description": "The Southern farmhouse: a white two-storey timber house one room deep (an I-house) with a rear kitchen wing making a T or L, a full front porch, brick chimneys and a metal roof.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, porch, roof materials or colours. Weight, colours and sizes: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

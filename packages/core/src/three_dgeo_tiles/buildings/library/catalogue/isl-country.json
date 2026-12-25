@@ -1,0 +1,158 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "isl-blokk-concrete": {
+   "description": "Three- or four-storey concrete block of walk-up flats with several stairs, rendered and painted pale, a concrete balcony to each flat and a very low corrugated metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-concrete-bungalow-l": {
+   "description": "Single-storey concrete house of the 1960s to 1980s suburbs on an L plan with a garage wing, big living-room windows and a very low corrugated metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-concrete-byre": {
+   "description": "Long low concrete byre or sheep house with small high windows and a corrugated metal roof, usually painted to match the farmhouse; often joined to a hay barn.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-concrete-farmhouse": {
+   "description": "The farmhouse of most Icelandic farms: white rendered concrete, two storeys or one with an attic, red corrugated metal gable roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-concrete-shop": {
+   "description": "Two-storey rendered concrete building with shopfronts below and offices or flats above, the ordinary main-street building of Icelandic towns.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-concrete-workshop": {
+   "description": "In-situ concrete workshop, freezing plant or fish-processing building at the harbour: rendered and painted white, a band of high windows, low corrugated metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-corrugated-clad-block": {
+   "description": "Concrete block of flats whose weather-beaten walls have been overclad in profiled metal sheet, three to five storeys, with glazed-in balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-corrugated-farmhouse": {
+   "description": "Older timber farmhouse on a stone base, clad in painted corrugated iron, steep red roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-corrugated-harbour-shed": {
+   "description": "Timber-framed store or boat shed by the harbour, walls and roof of corrugated iron, painted red, black or left grey.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-corrugated-hay-barn": {
+   "description": "Tall hay barn of corrugated iron on a timber or steel frame, with a concrete plinth and big doors in the gable.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-corrugated-shop": {
+   "description": "Old-town timber building clad in painted corrugated iron with a shopfront or café below and rooms above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-corrugated-timber-house": {
+   "description": "Timber-framed house of the old town centres, walls and roof both of painted corrugated iron, white-framed sash-like windows with moulded surrounds, steep gable roof, on a rendered stone or concrete base.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-corrugated-town-row": {
+   "description": "One house of an old-town street row: timber frame clad in painted corrugated iron, eaves to the street, steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-dark-clad-house": {
+   "description": "Black or charcoal house, boarded in dark-stained timber or dark metal, with a plain gable or shed roof of the same colour. A real and growing type in new suburbs and among summer houses.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-dark-radhus": {
+   "description": "One house of a row clad in black or charcoal metal or dark boards, with a shed or flat roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-flat-modern-house": {
+   "description": "Two-storey flat-roofed concrete house of the newer suburbs, white or grey with large dark-framed windows and panels of timber or metal cladding.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-parhus": {
+   "description": "Semi-detached pair in rendered concrete, two storeys, mirrored about the party wall, low hip or gable roof of corrugated metal.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-radhus-concrete": {
+   "description": "One house of a row: rendered concrete, one or two storeys, wide windows, low corrugated metal roof running along the row, garage in the front.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-radhus-flat-modern": {
+   "description": "One house of a row: flat-roofed, two storeys, white or grey render with panels of timber or metal cladding and dark window frames.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-rendered-concrete-house": {
+   "description": "The ordinary Icelandic house: in-situ concrete, rendered and painted pale, one or two storeys (often with a half-sunk ground floor), wide windows and a low gable roof of painted corrugated metal.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-steinad-block": {
+   "description": "Three-storey concrete apartment house of the 1930s to 1950s (including the workers' housing blocks), stone-dashed grey with white frames and a hip roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-steinad-house": {
+   "description": "Two-storey concrete house of the 1930s to 1950s, dashed with crushed stone and shell (steinað) so that it stays grey and unpainted, white window frames, hip roof of corrugated metal. Often two flats.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-steinad-office": {
+   "description": "Four-storey concrete commercial or public building of the 1930s to 1950s, stone-dashed grey, with regular upright windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-steinad-pair": {
+   "description": "Adjoining concrete houses of two or three storeys in the 1930s to 1950s districts of Reykjavík, stone-dashed grey, with corner windows and hip roofs; a flat on each floor.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  },
+  "isl-timber-clad-house": {
+   "description": "Timber-framed house, often a kit, with vertical board cladding stained brown or painted, common in small towns and as the newer house in the countryside; gable roof of corrugated metal.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (country not in the survey yet)"
+  }
+ }
+}

@@ -1,0 +1,2770 @@
+{
+ "format": 1,
+ "id": "ltu-country",
+ "version": "0.1.0",
+ "region": "ltu-country",
+ "name": "Lithuania",
+ "description": "Lithuania: two-storey white- and yellow-brick houses of the Soviet years, painted boarded village houses with a small glazed porch, many new rendered and clinker-faced houses, large-panel estates in every city, a large stock of recent blocks, rendered old-town houses in Vilnius and Kaunas; fibre-cement, metal-tile and clay-tile roofs.",
+ "evidence": {
+  "survey": "none: the country is not in the building-style survey yet",
+  "confidence": "low",
+  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Vilnius, Kaunas and Klaipėda weigh most."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.45,
+    "2": 0.55
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.68,
+    "hip": 0.18,
+    "flat": 0.08,
+    "shed": 0.06
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.15,
+    "2": 0.75,
+    "3": 0.1
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.5,
+    "flat": 0.35,
+    "shed": 0.08,
+    "hip": 0.07
+   },
+   "pitch_deg": [
+    15,
+    40
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.08,
+    "3": 0.08,
+    "4": 0.1,
+    "5": 0.4,
+    "6": 0.06,
+    "9": 0.28
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "flat": 0.8,
+    "gable": 0.1,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    20,
+    40
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.6,
+    "2": 0.3,
+    "3": 0.1
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.6,
+    "gable": 0.28,
+    "hip": 0.12
+   },
+   "pitch_deg": [
+    15,
+    40
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.2,
+    "4": 0.3,
+    "5": 0.25,
+    "6": 0.15,
+    "8": 0.1
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.75,
+    "gable": 0.13,
+    "hip": 0.12
+   },
+   "pitch_deg": [
+    25,
+    45
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.88,
+    "2": 0.12
+   },
+   "storey_m": 6.5,
+   "roof_forms": {
+    "flat": 0.5,
+    "gable": 0.42,
+    "shed": 0.08
+   },
+   "pitch_deg": [
+    5,
+    25
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.92,
+    "2": 0.08
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "gable": 0.88,
+    "shed": 0.08,
+    "hip": 0.04
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "ltu-soviet-brick-house",
+    "label": "Two-storey white- or yellow-brick house",
+    "weight": 0.24,
+    "eras": "1960-1992",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#e4e2dc",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.6,
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.7,
+     "width": 0.46,
+     "height": 0.48,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "pressed_metal_tile": 0.3,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "front balcony with a metal rail"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 9.5,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "ltu-new-render-house",
+    "label": "Recent rendered house, dark roof, L plan",
+    "weight": 0.2,
+    "eras": "1998-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f3ef",
+       "weight": 0.45
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.38,
+     "height": 0.58,
+     "sill_m": 0.5,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.35,
+      "clay_pantile": 0.3,
+      "pressed_metal_tile": 0.35
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      4.5
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "ltu-boarded-village-house",
+    "label": "Painted boarded village house with a glazed porch",
+    "weight": 0.18,
+    "eras": "pre-1965",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#c9a25a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8a5a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.17
+      },
+      {
+       "colour": "#8a7a6a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#5a7a8a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.12
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f2f0ea"
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.5,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.9,
+     "storey_m": 2.6,
+     "width": 0.34,
+     "height": 0.44,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.15
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "pressed_metal_tile": 0.25,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "ltu-new-hip-house",
+    "label": "House of the 1990s and 2000s, hip roof, L plan",
+    "weight": 0.12,
+    "eras": "1990-2008",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.36,
+     "height": 0.52,
+     "sill_m": 0.7,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.4,
+      "clay_pantile": 0.35,
+      "concrete_tile": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      4.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.6,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "ltu-clinker-house",
+    "label": "Recent house faced in dark clinker",
+    "weight": 0.1,
+    "eras": "2008-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#5a4030",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "concrete_tile": 0.3,
+      "standing_seam": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 8.5,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "ltu-alytus-house",
+    "label": "Prefabricated panel house of the 1970s and 1980s",
+    "weight": 0.08,
+    "eras": "1970-1992",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e4e2dc",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.7,
+      "pressed_metal_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "ltu-interwar-house",
+    "label": "Interwar rendered house",
+    "weight": 0.08,
+    "eras": "1920-1940",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "standing_seam": 0.35,
+      "fibre_cement": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 35.0
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.4,
+     "width_share": 0.22
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "ltu-new-row-house",
+    "label": "Recent row house (kotedžas), render",
+    "weight": 0.34,
+    "eras": "2000-now",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f3ef",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "concrete_tile": 0.3,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 10.5,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "ltu-paired-house",
+    "label": "Semi-detached pair",
+    "weight": 0.22,
+    "eras": "1955-now",
+    "note": "Drawn as the pair.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#e4e2dc",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.4,
+      "pressed_metal_tile": 0.35,
+      "concrete_tile": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 15.0,
+     "depth_m": 9.5,
+     "roof_form": "gable",
+     "pitch_deg": 28.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "ltu-soviet-row-house",
+    "label": "Brick row house of the 1970s and 1980s",
+    "weight": 0.16,
+    "eras": "1965-1992",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#e4e2dc",
+       "weight": 0.45
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.52,
+     "height": 0.48,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "fibre_cement": 0.35,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "ltu-old-town-house",
+    "label": "Old-town rendered house, pastel front",
+    "weight": 0.14,
+    "eras": "pre-1900",
+    "note": "One house of a row. The door is the gateway.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ead9a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c5d2b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8c7d6",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.3,
+     "width": 0.36,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.2,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "plain_clay_tile": 0.15,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 42.0
+    }
+   },
+   {
+    "id": "ltu-dark-row-house",
+    "label": "Recent row house in dark clinker or panels",
+    "weight": 0.14,
+    "eras": "2010-now",
+    "note": "Dark variant. One house of a row.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4030",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "standing_seam": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 10.5,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.34,
+    "note": "The large-panel estates (Lazdynai, Žirmūnai, Karoliniškės, Šilainiai): five-storey walk-ups and nine-storey slabs, grey, with more and more insulated and painted.",
+    "wall_palette": [
+     {
+      "colour": "#d6d6d2",
+      "weight": 0.3
+     },
+     {
+      "colour": "#c9c4b8",
+      "weight": 0.25
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.17
+     },
+     {
+      "colour": "#f2efe6",
+      "weight": 0.12
+     },
+     {
+      "colour": "#ead9a0",
+      "weight": 0.08
+     },
+     {
+      "colour": "#e3c1b4",
+      "weight": 0.08
+     }
+    ]
+   },
+   {
+    "id": "ltu-new-apartment-block",
+    "label": "Recent block, render and clinker",
+    "weight": 0.24,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f3ef",
+       "weight": 0.5
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8e4a36",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.62,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.3,
+      "green_roof": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "balconies with glass fronts"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 34.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "ltu-brick-walk-up",
+    "label": "Five-storey brick walk-up block of the 1960s to 1980s",
+    "weight": 0.12,
+    "eras": "1958-1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#e4e2dc",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8e4a36",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a5553c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.45,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6f7072",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "fibre_cement": 0.25,
+      "corrugated_metal": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "small concrete balconies, many since glazed"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 60.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.04
+    }
+   },
+   {
+    "id": "ltu-stalin-era-block",
+    "label": "Rendered block of the 1940s and 1950s",
+    "weight": 0.06,
+    "eras": "1945-1958",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ead9a0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.8,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.1,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.4,
+      "fibre_cement": 0.4,
+      "pressed_metal_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.2,
+     "kind": "small balconies with balusters or iron rails"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 34.0,
+     "depth_m": 12.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "ltu-old-tenement",
+    "label": "Rendered tenement of 1880 to 1940",
+    "weight": 0.1,
+    "eras": "1880-1940",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 1.0,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.7,
+     "storey_m": 3.4,
+     "width": 0.4,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.5,
+      "clay_pantile": 0.25,
+      "membrane": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "small iron or rendered balconies"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 20.0,
+     "depth_m": 13.0,
+     "roof_form": "hip",
+     "pitch_deg": 22.0
+    }
+   },
+   {
+    "use": "intl-precast-apartment-block",
+    "weight": 0.08,
+    "note": "Point blocks and the later panel series."
+   },
+   {
+    "use": "intl-rainscreen-apartment-block",
+    "weight": 0.06
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "ltu-town-shop-house",
+    "label": "Small-town house with a shop",
+    "weight": 0.14,
+    "eras": "pre-1945",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ead9a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8e4a36",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.1,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.35,
+      "clay_pantile": 0.3,
+      "fibre_cement": 0.35
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.22,
+    "note": "Food stores and retail parks."
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.16
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.14,
+    "note": "Stands also for the flat-roofed shops and service buildings of the 1960s to 1980s."
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.1
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.3
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.18
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.12
+   },
+   {
+    "id": "ltu-city-rendered-building",
+    "label": "City-centre rendered building with shops",
+    "weight": 0.16,
+    "eras": "1880-1940",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.0,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.5,
+     "width": 0.42,
+     "height": 0.54,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.0,
+     "height_m": 2.9
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.55,
+      "membrane": 0.3,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 22.0,
+     "depth_m": 15.0,
+     "roof_form": "hip",
+     "pitch_deg": 22.0
+    }
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.35,
+    "note": "Vilnius's new centre; a few in Kaunas and Klaipėda."
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.35,
+    "note": "Twelve- to sixteen-storey panel and monolithic towers of the estates."
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-rainscreen-tower",
+    "weight": 0.1
+   }
+  ],
+  "industrial_shed": [
+   {
+    "id": "ltu-precast-concrete-hall",
+    "label": "Precast concrete hall of the 1960s to 1980s",
+    "weight": 0.12,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 6.0,
+     "width": 0.9,
+     "height": 0.2,
+     "sill_m": 3.5,
+     "frame_m": 0.07
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "corrugated_metal": 0.25,
+      "gravel": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 60.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ltu-silicate-brick-workshop",
+    "label": "White-brick workshop or garage hall",
+    "weight": 0.1,
+    "eras": "1955-1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#e4e2dc",
+       "weight": 0.5
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 4.5,
+     "width": 0.5,
+     "height": 0.3,
+     "sill_m": 2.0,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.4,
+     "height_m": 3.6
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.34
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.18
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.08
+   },
+   {
+    "id": "ltu-brick-factory",
+    "label": "Old brick factory",
+    "weight": 0.08,
+    "eras": "1870-1940",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#8e4a36",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 4.0,
+     "width": 0.44,
+     "height": 0.55,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      4
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.45,
+      "standing_seam": 0.3,
+      "fibre_cement": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 44.0,
+     "depth_m": 15.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "ltu-collective-farm-cowshed",
+    "label": "Long cowshed of the collective farms",
+    "weight": 0.3,
+    "eras": "1955-1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#e4e2dc",
+       "weight": 0.45
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.25
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.2,
+     "width": 0.35,
+     "height": 0.22,
+     "sill_m": 1.6,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.65,
+      "corrugated_metal": 0.35
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 72.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.24
+   },
+   {
+    "id": "ltu-boarded-barn",
+    "label": "Grey boarded barn",
+    "weight": 0.22,
+    "eras": "pre-1980",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#9a938a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a7a6a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a4030",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 3.8,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.2,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.65,
+      "corrugated_metal": 0.35
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 18.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    }
+   },
+   {
+    "id": "ltu-masonry-byre",
+    "label": "Brick, block or fieldstone byre",
+    "weight": 0.14,
+    "eras": "1930-1995",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e4e2dc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8e4a36",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.2,
+     "width": 0.25,
+     "height": 0.2,
+     "sill_m": 1.6,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 20.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "ltu-log-granary",
+    "label": "Small log granary or bath-house",
+    "weight": 0.1,
+    "eras": "pre-1950",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#8a7a6a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a938a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a4030",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.2,
+     "height": 0.25,
+     "sill_m": 1.2,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "corrugated_metal": 0.25,
+      "timber_shingle": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    }
+   }
+  ]
+ }
+}

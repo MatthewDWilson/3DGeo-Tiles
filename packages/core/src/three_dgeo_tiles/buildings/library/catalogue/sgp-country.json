@@ -1,0 +1,206 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "sgp-black-and-white": {
+   "description": "Colonial government bungalow: two storeys of white-painted render with black timber posts, shutters and blinds, broad verandas and a large hipped clay tile roof, in garden estates.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (detached_house)"
+  },
+  "sgp-bungalow-1970s": {
+   "description": "Single- or two-storey house of the 1960s and 1970s with a low-pitched roof, broad eaves, louvre or steel-framed windows and a car porch; many remain between rebuilt neighbours.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (detached_house)"
+  },
+  "sgp-bungalow-modern": {
+   "description": "Two-storey house with an attic, rebuilt to the plot limits: white and grey rendered boxes with full-height glazing, timber or aluminium screens, a flat or low metal roof and a car porch.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (detached_house)"
+  },
+  "sgp-bungalow-modern-dark": {
+   "description": "Rebuilt contemporary house finished in charcoal render, dark metal panels or dark timber screens.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (detached_house)"
+  },
+  "sgp-bungalow-tile-roof": {
+   "description": "Two-storey detached house of rendered brick, painted white or cream, with a car porch, an upstairs balcony and a hipped roof of clay or concrete tiles, in the landed housing estates.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (detached_house)"
+  },
+  "sgp-cluster-house": {
+   "description": "One house of a row. Three-storey strata town house in a gated cluster, rendered in white and beige with balconies and a shared basement car park.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (attached_house)"
+  },
+  "sgp-condo-lowrise": {
+   "description": "Four- or five-storey private condominium block in painted render and glass with a balcony to every flat, over a basement car park and beside a pool.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (apartment_block)"
+  },
+  "sgp-condo-tower": {
+   "description": "Private condominium tower of 20 to 40 storeys in painted concrete and glass with a balcony to every flat, standing in landscaped grounds.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (tower)"
+  },
+  "sgp-farm-indoor": {
+   "description": "Enclosed two- or three-storey building for indoor vegetable, egg or fish production, clad in insulated metal panels with few openings.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (farm_building)"
+  },
+  "sgp-farm-office": {
+   "description": "Single-storey rendered or sheet-clad office, shop or workers' room at a farm or nursery, under a low metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (farm_building)"
+  },
+  "sgp-farm-open-shed": {
+   "description": "Open-sided steel shed over fish tanks, potting benches or machinery, with a metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (farm_building)"
+  },
+  "sgp-farm-shade-house": {
+   "description": "Low wide growing house for vegetables, orchids or ornamental plants: a light steel frame covered in netting or plastic sheet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement. Singapore has very little farmland; this whole class is of small importance and is the least certain part of the pack.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (farm_building)"
+  },
+  "sgp-flatted-factory": {
+   "description": "Flatted factory or light-industrial block of five to nine storeys: a long painted concrete slab with continuous bands of windows, goods lifts and loading bays at ground level.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (industrial_shed)"
+  },
+  "sgp-good-class-bungalow": {
+   "description": "Large two-storey house on a big plot, with wings round a garden court or pool, deep eaves and a hipped tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (detached_house)"
+  },
+  "sgp-hawker-centre": {
+   "description": "Open-sided food centre or wet market: a broad single-storey hall of stalls and tables under a large pitched metal roof on concrete columns, without outer walls.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (shop_office_lowrise)"
+  },
+  "sgp-hdb-newer-block": {
+   "description": "Newer public housing block of 12 to 16 storeys of precast concrete, with flats grouped round lift lobbies instead of long corridors, bay windows and air-conditioner ledges, painted in light colours with accents.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (apartment_block)"
+  },
+  "sgp-hdb-point-block": {
+   "description": "Square point block of 20 to 25 storeys with four flats to a floor round a central core, in painted concrete.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (tower)"
+  },
+  "sgp-hdb-shop-row": {
+   "description": "Two-storey block of the public housing neighbourhood centres: shops, clinics and coffee shops along a covered walkway, with a storey of flats or offices above, in painted concrete.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (shop_office_lowrise)"
+  },
+  "sgp-hdb-slab-block": {
+   "description": "Public housing slab block of 10 to 13 storeys: a long thin painted concrete block with a common access corridor along one side, bedroom windows and service yards along the other, an open ground floor (void deck) and a flat roof; repainted every few years in white with coloured bands.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (apartment_block)"
+  },
+  "sgp-hdb-tower": {
+   "description": "Public housing block of 25 to 40 storeys in painted precast concrete, with stacked windows, bay windows and air-conditioner ledges, linked blocks and a multi-storey car park beside it.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (tower)"
+  },
+  "sgp-hdb-walkup": {
+   "description": "Three- or four-storey walk-up flats of the early public estates (Tiong Bahru, Queenstown and the like) and older estates: rendered, white-painted, with a flat or low tile roof and sometimes shops below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (apartment_block)"
+  },
+  "sgp-mall-podium": {
+   "description": "Suburban shopping mall or commercial podium of four to seven storeys, faced in metal or composite panels with large blank areas, glazed entrances and a rooftop car park or garden.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (commercial_midrise)"
+  },
+  "sgp-ramp-up-warehouse": {
+   "description": "Multi-storey logistics or industrial building of four to eight tall storeys, clad in metal panels, with a vehicle ramp to every floor and loading docks along the sides.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (industrial_shed)"
+  },
+  "sgp-semi-detached": {
+   "description": "A pair of two-storey semi-detached houses of rendered brick, each with a car porch and side garden, under a hipped tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (attached_house)"
+  },
+  "sgp-shophouse": {
+   "description": "One unit of a row. Two- or three-storey shophouse of the conservation areas (Chinatown, Little India, Kampong Glam, Geylang, Joo Chiat): a narrow rendered front in white or a pastel, timber-shuttered windows above, a covered five-foot way, and a long clay tile roof with party walls rising above it.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (shop_office_lowrise)"
+  },
+  "sgp-shophouse-modern": {
+   "description": "One unit of a row. Three- or four-storey shophouse of the 1950s to 1970s with a plain rendered front, bands of steel or aluminium windows, a covered walkway and a flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (shop_office_lowrise)"
+  },
+  "sgp-strata-block-1970s": {
+   "description": "Mid-rise shopping-and-office or shopping-and-flats block of the 1970s, a concrete frame faced in paint or small mosaic tiles, with bands of windows above a shopping podium.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (commercial_midrise)"
+  },
+  "sgp-terrace-factory": {
+   "description": "One unit of a row. Two-storey terrace workshop or motor works of the industrial estates, with a roller door below, offices above and a metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (industrial_shed)"
+  },
+  "sgp-terrace-postwar": {
+   "description": "One house of a row. Two-storey terrace house about 6 m wide, of rendered brick with a car porch, a balcony or window above and a tile roof, in the private landed estates.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (attached_house)"
+  },
+  "sgp-terrace-rebuilt": {
+   "description": "One house of a row. Terrace house rebuilt to two storeys and an attic: a white and grey rendered front with full-width glazing and screens, a flat or mono-pitch metal roof, and a car porch.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (attached_house)"
+  },
+  "sgp-terrace-rebuilt-dark": {
+   "description": "One house of a row. Rebuilt terrace house with a charcoal rendered or dark metal-screened front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (attached_house)"
+  },
+  "sgp-terrace-shophouse-house": {
+   "description": "One house of a row. Pre-war two-storey terrace house of the conservation areas: a narrow rendered front in a pastel colour with shuttered full-height windows, ornamental plaster and tiles, a covered five-foot way and a clay tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (attached_house)"
+  },
+  "sgp-walkup-private": {
+   "description": "Three- or four-storey private walk-up apartment block of the 1960s and 1970s, rendered and painted, with balconies and a flat or low hipped roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Singapore, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Singapore is not in the survey yet (apartment_block)"
+  }
+ }
+}

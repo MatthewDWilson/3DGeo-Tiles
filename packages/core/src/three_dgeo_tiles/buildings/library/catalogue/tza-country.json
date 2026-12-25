@@ -1,0 +1,212 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "tza-bazaar-row-house": {
+   "description": "One house of a row in the old commercial streets of Dar es Salaam, Tanga, Mwanza and Tabora, built by Indian traders: shop below, rooms and a balcony above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-block-house": {
+   "description": "The standard house of Tanzanian towns and their wide unplanned suburbs: sand-cement block, plastered and painted when money allows, louvre or sliding windows with steel grilles, a hipped or gabled corrugated roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Many stand unplastered for years; a grey share is in the palette.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-brick-store": {
+   "description": "A farm or village store of burnt brick.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-burnt-brick-house": {
+   "description": "A house of locally fired brick in mud or cement mortar, common inland, in the southern highlands and around the lakes.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-deco-flats": {
+   "description": "A three- or four-storey block of the 1930s to 1950s in central Dar es Salaam and the older towns: rounded corners, deep balconies, shops below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-duka-row": {
+   "description": "A line of small shops (maduka) of block under one tin roof, with steel double doors and a covered step along the front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-estate-terrace": {
+   "description": "One house of a row in a gated development.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-frame-midrise": {
+   "description": "Shops, stores, offices and a hotel or flats in one painted block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-glazed-lowrise": {
+   "description": "A bank, showroom or small mall faced in tinted glass and composite panel.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-glazed-midrise": {
+   "description": "A concrete frame faced in blue or green glass and composite panel.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-godown": {
+   "description": "A store for crops, cement or goods: block walls with high vents, steel trusses, sliding doors.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-hostel-block": {
+   "description": "A student hostel or staff block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-kariakoo-block": {
+   "description": "The six- to ten-storey block that has replaced Swahili houses plot by plot in Kariakoo and other town centres: shops and stores below, flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-kiosk": {
+   "description": "A roadside stall, mobile-money booth or container shop.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-market-hall": {
+   "description": "A municipal market: low block walls and steel or concrete posts under a broad roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-modern-house-l": {
+   "description": "The new suburban house: plastered block, large aluminium windows, a steep many-hipped roof of red, blue or green profiled sheet, in a walled plot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-mud-brick-house": {
+   "description": "A village house of unfired earth bricks, with or without a mud plaster.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-mud-pole-house": {
+   "description": "The village house of poles and mud, rectangular, under grass thatch or, more and more, tin.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-mud-pole-outbuilding": {
+   "description": "The small second building of a homestead.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-new-estate-block": {
+   "description": "A ten-storey block of a public or private estate built since about 2010.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-nhc-flats": {
+   "description": "A long three- or four-storey block of the housing corporation or of an employer, with access galleries.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-nhc-terrace": {
+   "description": "One house of a row in a 1960s or 1970s public estate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-open-workshop": {
+   "description": "A welding, carpentry or motor workshop of sheet on poles or steel tube.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-owner-flats": {
+   "description": "A small block of flats in the suburbs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-pole-stock-shelter": {
+   "description": "A rough zero-grazing unit or night shelter of poles.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-rental-room-row": {
+   "description": "One room of a row: single rooms of block opening onto a shared yard, the usual rented housing of the towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-residential-tower": {
+   "description": "A slim tower of flats on a former house plot in Upanga, Kariakoo or the city centre.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-shop-house-two-storey": {
+   "description": "A concrete-frame building on a main street: shuttered shops, a guest house, offices or flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-staff-semi": {
+   "description": "A pair of houses for railway, police, school or estate staff, drawn as the pair.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-stone-town-house": {
+   "description": "One house of the close-built old town: thick coral-rag walls, lime plaster, tall shuttered windows, a heavy carved door.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Counted for Zanzibar and the old coastal towns only.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-swahili-house": {
+   "description": "The coastal and old-town house: a central corridor with rooms either side, a raised stone bench and veranda along the street front, a broad hipped roof, once makuti thatch and now tin.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-thatched-granary": {
+   "description": "A small raised or mud-walled grain store under a thatch cap.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-tobacco-barn": {
+   "description": "A tall, nearly windowless brick barn for flue-curing tobacco, in the western and southern growing districts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Regional; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "tza-villa-two-storey": {
+   "description": "A large house of the better Dar es Salaam, Arusha and Dodoma suburbs, with balconies and a tiled or tile-pattern roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tanzania, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

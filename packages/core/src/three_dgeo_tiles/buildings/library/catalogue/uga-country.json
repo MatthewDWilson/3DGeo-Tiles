@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "uga-asian-shophouse": {
+   "description": "The shophouse built by Asian traders from the 1920s to the 1960s in Jinja, Mbale, Masaka, Kampala and the old towns: shop below, dwelling above, a veranda over the pavement, often a dated parapet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-brick-flats": {
+   "description": "A walk-up block left in bare brick between a concrete frame, lived in before it is finished.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-brick-house": {
+   "description": "The ordinary house of southern and western Uganda: locally burnt clay brick in mud or cement mortar, left unplastered or plastered only at the front, steel or timber windows, an iron-sheet (mabati) roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-brick-house-l": {
+   "description": "A larger burnt-brick family house, often built in stages and lived in before it is plastered, with a wing of bedrooms or a store at one end.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-colonial-bungalow": {
+   "description": "A government or company staff bungalow of the 1930s to 1960s (Entebbe, Jinja, Kololo, hospital and school compounds): thick plastered walls, a long veranda, a hipped roof of sheets or Mangalore-pattern tiles.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-estate-flats": {
+   "description": "A four-storey block of flats in a public estate of the 1960s and 1970s, with open stairs and access balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-estate-semi": {
+   "description": "A pair of houses in a public or company housing estate of the 1950s to 1970s (Kampala, Jinja, railway and sugar-estate quarters).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-estate-town-house": {
+   "description": "One house of a row in a gated estate on the edge of Kampala or Entebbe.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-farm-brick-house": {
+   "description": "The farmhouse of the banana and coffee country: burnt brick, iron sheets, a swept yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-farm-mud-house": {
+   "description": "A mud-and-wattle farmhouse under iron sheets, or grass thatch where sheets are not afforded.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-farm-store": {
+   "description": "A brick store for coffee, maize or beans, with a wide door and small high vents.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-farm-thatched-hut": {
+   "description": "A round sleeping hut, kitchen or granary of a northern or eastern homestead.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-godown": {
+   "description": "The warehouse (godown) of the industrial areas of Kampala, Jinja and the towns: plastered brick or block walls with high vents and a steel-trussed iron-sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-kiosk": {
+   "description": "A roadside kiosk or stall of iron sheets or boards on a pole frame.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-modern-apartments": {
+   "description": "A developer's block with lifts in the inner suburbs of Kampala: plaster, tinted glass, glazed or railed balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-mud-room-row": {
+   "description": "One unit of a row of mud-and-wattle rooms in the low-lying informal quarters of Kampala and other towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-mud-wattle-house": {
+   "description": "A house of mud packed on a frame of poles and reeds, sometimes smeared smooth, with small shuttered openings and an iron-sheet roof: the common rural house and the house of the poorer town quarters.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-muzigo-row": {
+   "description": "One unit of a row: the rented room or room-and-parlour (muzigo) of every Ugandan town, a line of plastered brick units each with a steel door and one window under a single-pitch iron-sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-muzigo-row-brick": {
+   "description": "One unit of a row: the same rented rooms left in unplastered burnt brick.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-plastered-bungalow": {
+   "description": "A plastered and painted brick bungalow of the towns and of greater Kampala, with a projecting front room, burglar-barred windows, a small porch and a hipped roof of plain or coloured sheets, in a walled plot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-poultry-house": {
+   "description": "A long, low poultry house with a brick dwarf wall and open mesh above, common round Kampala.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Mesh sides are drawn as a ribbon window.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-rendered-tower": {
+   "description": "A tall apartment or hotel block on the Kampala hills: plastered concrete frame with balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few exist.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-shop-row-veranda": {
+   "description": "The row of lock-up shops of every trading centre: plastered brick, double steel doors opening on a covered veranda, the front painted in the colours of a paint, telecom or drinks brand, a low iron-sheet roof behind a raised front wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-shop-with-rooms": {
+   "description": "Shops below and offices, lodgings or flats above on a concrete frame, along the main street of a town.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-shopping-arcade": {
+   "description": "The arcade or plaza of downtown Kampala and the larger towns: five to eight storeys of small shops and offices on a concrete frame, faced in tile, aluminium panel and blue or green glass, open galleries inside.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-storeyed-villa": {
+   "description": "The storeyed house of Kampala's newer suburbs and of Wakiso: plastered brick on a concrete frame, a columned porch, balconies, and a steep, much-broken hipped roof of maroon, red or blue tile-pattern sheets.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-student-hostel": {
+   "description": "A private hostel of small rooms on four to six storeys, as crowd the streets round the universities.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-thatched-hut": {
+   "description": "The round mud-walled hut under a conical grass roof, built in groups in a homestead in the north and north-east (Acholi, Lango, Teso, West Nile, Karamoja).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The national share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-walkup-apartments": {
+   "description": "The rental apartment block of Kampala's suburbs: three or four storeys of plastered brick on a concrete frame, balconies with steel railings, a hipped coloured-sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-workshop-shed": {
+   "description": "A small workshop of iron sheets on poles or steel sections, where metalworkers, carpenters and mechanics work (Katwe, Kisenyi and their like).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "uga-zero-grazing-shed": {
+   "description": "A zero-grazing unit or goat house of poles and off-cuts under iron sheets.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Uganda, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

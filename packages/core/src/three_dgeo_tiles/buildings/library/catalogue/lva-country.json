@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "lva-boarded-barn": {
+   "description": "Timber barn or hay shed of the farmstead, in grey weathered vertical boards with a wide door in the long side.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-brick-factory": {
+   "description": "Red- or yellow-brick works building of two to four storeys with rows of arched windows, from Riga's and Liepāja's industrial years before 1914.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-brick-walk-up": {
+   "description": "Four- or five-storey walk-up block of white sand-lime or red brick with a flat or very low roof, small balconies and several stair entrances; in every town, and in two- and three-storey form in the former collective-farm settlements.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The split between brick and panel walk-ups is unsure.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-collective-farm-cowshed": {
+   "description": "The long low cowshed, sty or store of the collective and state farms: white sand-lime brick or concrete panels, a row of small windows, a shallow gable roof of fibre-cement sheet; many are ruinous, others re-roofed and in use.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-dark-row-house": {
+   "description": "Dark variant. One house of a row, in dark boards or graphite panels with a flat roof.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-dark-timber-house": {
+   "description": "Dark variant: a plain gabled house in black, dark grey or dark brown vertical boards with a dark sheet-metal roof; common among new houses on the coast and round Riga.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-farmstead-house": {
+   "description": "The house of the single farmstead (viensēta): a long low log house, boarded, under a gable or half-hipped roof of fibre cement (once shingle or reed), often with a later white-brick part.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-fieldstone-byre": {
+   "description": "Byre or stable with walls of split fieldstone, red brick or both, boarded gables and a fibre-cement gable roof; on farmsteads and former manors.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-livani-house": {
+   "description": "The factory-made house of the 1980s, built in rows in collective-farm villages across the country: one storey and a full attic under a very steep gable roof of fibre-cement sheet, panel walls later rendered or faced in white brick.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The original wall finish varies; render is a stand-in for painted panels.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-log-granary": {
+   "description": "Small log granary (klēts) or bath-house in the farmyard, grey unpainted logs, a gable roof.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-new-apartment-block": {
+   "description": "Block of four to nine storeys built since 2000: white and grey render with dark or timber-look panels, a flat roof, glass-fronted balconies.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-new-hip-bungalow": {
+   "description": "Recent single-storey house on an L plan under a shallow hip roof, in light render with brick-slip or boarded parts.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-new-render-house": {
+   "description": "The house of the new suburbs round Riga (Mārupe, Ķekava, Ādaži): white or cream render, a gable or hip roof of dark concrete or metal tile, an L plan with a garage wing.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-new-row-house": {
+   "description": "One house of a row. Two-storey row house of the new suburbs: white or grey render with boarded or dark panels, a flat or low-pitched roof.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-old-boarded-house": {
+   "description": "Pre-war timber house of one or one-and-a-half storeys, horizontal boards painted yellow, green, brown or grey with white surrounds, a gable roof of fibre cement or sheet metal, a glazed veranda: small towns, Jūrmala, Riga's outer districts.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-paired-house": {
+   "description": "Drawn as the pair. Two houses under one gable roof, of white brick or render; many are the two-family houses of state farms.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-precast-concrete-hall": {
+   "description": "Factory or depot hall of precast concrete frames and wall panels with strip windows and a flat or very low roof; many stand part empty.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-riga-commercial-tenement": {
+   "description": "Five- or six-storey building of central Riga with shopfronts below and an ornamented rendered front, built wall to wall.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-riga-tenement": {
+   "description": "The five- or six-storey tenement of central Riga, built wall to wall along the street: an ornamented rendered or brick front in grey, ochre or cream (Art Nouveau or eclectic), tall storeys, a carriage gateway, a sheet-metal roof. Also in Liepāja and Daugavpils.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-silicate-brick-house": {
+   "description": "The private house of the 1960s to 1980s in every town and village: one storey and an attic, or two storeys, of bare white sand-lime brick (sometimes with red-brick bands), a gable roof of fibre-cement sheet.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-silicate-brick-workshop": {
+   "description": "Workshop, repair hall or garage block of white sand-lime brick with a flat or low roof and tall doors, in every industrial quarter and former collective-farm yard.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-soviet-row-house": {
+   "description": "One house of a row. Two-storey row house of white sand-lime brick with a flat or low roof.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-stalin-era-block": {
+   "description": "Two- to five-storey rendered brick block of the first post-war years, with tall storeys, plaster surrounds and cornice and a hip roof of sheet metal or fibre cement.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-town-shop-house": {
+   "description": "One- or two-storey house of render, red brick or painted boards on a small-town main street with a shop below.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-town-street-house": {
+   "description": "One house of a row. One- or two-storey house of red brick or painted render standing on the street line in the centres of Kuldīga, Cēsis, Liepāja, Daugavpils and the like.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lva-wooden-apartment-house": {
+   "description": "Two-storey boarded timber house of several flats, standing along the street in Riga's Pārdaugava, Grīziņkalns and Maskavas districts and in Liepāja and Jelgava; painted boards with profiled surrounds, a low sheet-metal roof.",
+   "evidence": "The writer's general knowledge of Latvia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

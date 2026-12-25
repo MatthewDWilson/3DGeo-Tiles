@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "zaf-backyard-rooms": {
+   "description": "The whole row: a line of single rooms let out behind a township house, each with its own door, block walls under a mono-pitch sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-cape-farmhouse": {
+   "description": "The old farmhouse of the Western Cape winelands: thick whitewashed walls, small-paned sashes with green shutters, a steep thatched roof on a T plan.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-contemporary-dark": {
+   "description": "The recent box-shaped house of new estates: grey and charcoal plaster, large aluminium-framed glazing, a flat or hidden low-pitched roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-estate-double-storey": {
+   "description": "The two-storey house of the walled estates from the 1990s on, in the so-called Tuscan manner: ochre and sand plaster, concrete tiles, a double garage and a balcony.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-face-brick-factory": {
+   "description": "The brick-walled factory or warehouse of the older industrial townships, with high-level steel windows and a low-pitched sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-face-brick-house": {
+   "description": "The single-storey face-brick family house of the suburbs from the 1960s on: an L plan, steel or aluminium windows behind burglar bars, a hipped concrete-tile roof with wide eaves.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-face-brick-office": {
+   "description": "Four- to seven-storey offices and government buildings of the 1970s to 1990s in face brick with continuous bands of bronze-tinted glass.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-face-brick-walkup": {
+   "description": "Three- and four-storey face-brick blocks of flats with open stairs and access balconies, found in every town.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-farm-shed-brick": {
+   "description": "The older farm store, packing shed or dairy in brick or block under a corrugated-iron gable roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-farm-worker-cottage": {
+   "description": "A small block or brick cottage for farm workers, usually one of a short line, under a low sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-farmhouse-stoep": {
+   "description": "The farmhouse of the interior: one storey, plastered and whitewashed, a hipped corrugated-iron roof painted red or green and a deep stoep along the front.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-flat-tower": {
+   "description": "The fifteen- to twenty-five-storey blocks of flats of inner Johannesburg and the Durban and Cape Town seafronts: a concrete frame with painted infill and stacked balconies.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-homestead-house": {
+   "description": "The rectangular house of homesteads in the Eastern Cape, KwaZulu-Natal and Limpopo: block or mud brick, plastered and painted in turquoise, pink or cream, under a nearly flat sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and colours are judgement. The round thatched rondavel that stands beside it is not included because a round plan cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-main-street-shop": {
+   "description": "The older shop of town main streets: one or two storeys, a parapet front, and a canopy or veranda on posts over the pavement.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-modernist-flats": {
+   "description": "The six- to twelve-storey concrete-framed flats of the 1940s to 1970s in the inner cities and on the seafronts, with brick infill plastered and painted and a recessed balcony to each flat.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-office-park-face-brick": {
+   "description": "The two-storey suburban office park block: face brick, bands of tinted windows, a hipped tile roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-plastered-house": {
+   "description": "The same suburban house plastered and painted in cream, white or sand, with a covered stoep at the front.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-plastered-walkup": {
+   "description": "The newer plastered three- and four-storey blocks of gated flat developments, with a balcony to each flat.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-shack-corrugated": {
+   "description": "The informal dwelling of the settlements and backyards: corrugated sheet on a timber frame under a nearly flat sheet roof held down with weights.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-social-housing-block": {
+   "description": "Three- and four-storey social-housing blocks with open access galleries and stairs, plaster in strong colours, a mono-pitch sheet roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-spaza-shop": {
+   "description": "A small block shop, spaza or tavern in a township or village, often painted with a brand's colours.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-strip-mall": {
+   "description": "A single-storey row of shops behind a plastered parapet with a covered walkway along the car park.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-subsidy-duplex-row": {
+   "description": "One house of a row: the narrow two-storey units of the newer state housing projects, painted in bright or pastel colours.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-subsidy-house": {
+   "description": "The government subsidy house built in rows since 1994: one storey of about 40 square metres in plastered or bagged concrete block, steel windows, a low two-pitch roof of sheet or concrete tile.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-townhouse-face-brick": {
+   "description": "One house of a row: single-storey face-brick simplexes of the 1970s to 1990s complexes.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-townhouse-plastered": {
+   "description": "One house of a row: the two-storey duplex of the security complexes, plastered and painted in one colour for the whole complex, concrete-tile roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-township-four-room": {
+   "description": "The standard four-room township house of the 1950s to 1970s: a brick or block box, often plastered later, under a low asbestos-cement or iron roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-township-semi": {
+   "description": "The pair: older council and township semi-detached houses under one low roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "zaf-victorian-terrace": {
+   "description": "One house of a row: the late-Victorian terraces of the older inner suburbs of Cape Town, Johannesburg, Durban and Gqeberha, plastered brick, sash windows, a corrugated-iron roof and a veranda with cast-iron trim.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Shares, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "jor-basalt-house": {
+   "description": "A house built or faced in black basalt, old and new, in the far north and north-east (Umm Qais, Mafraq, Azraq), usually with white stone or painted surrounds.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Kept as the dark look; its weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-block-farm-store": {
+   "description": "A plain flat-roofed block store, pump room or packing shed among olive groves or Jordan Valley fields.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-block-house": {
+   "description": "The house of the poorer districts, the smaller towns and the villages: one floor of block with a concrete slab roof, grey or thinly painted, columns left standing for a second floor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The split between bare block and painted render is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-block-row-house": {
+   "description": "One house of a row in the dense quarters of Zarqa, Russeifa, east Amman and Aqaba: two floors of block, cement rendered, steel door on the lane.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-block-workshop-row": {
+   "description": "A line of car repair shops, stone-cutting yards and small workshops in an industrial quarter: flat-roofed block bays with roller doors.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-camp-block-house": {
+   "description": "One dwelling of a row in the long-established refugee camps and their surroundings: small bare or rendered block units grown to two or three floors on tiny plots.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-farm-workers-house": {
+   "description": "A one-floor rendered block dwelling for the farmer or workers, with a shaded front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-modern-stone-apartments": {
+   "description": "A newer west Amman block: smooth white stone, wide dark-framed glazing and glass balustrades.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-old-stone-farm-building": {
+   "description": "A rubble-stone store, stable or field house of the highland villages, flat roofed, often half ruined.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-old-stone-house": {
+   "description": "The surviving old house of the northern and central highland villages: thick walls of yellowish field stone, small openings, a flat earth roof on arches or beams; many are stores or ruins.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-old-yellow-stone-block": {
+   "description": "A mid-century three to five floor building of the downtowns: yellow or pinkish stone, shops at the street, flats or small hotels above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-old-yellow-stone-row": {
+   "description": "One house of a row in the older streets of Salt, Amman's first hills, Madaba, Karak and Irbid: honey-yellow dressed stone, tall arched windows, iron balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-poultry-house": {
+   "description": "A long low block-walled broiler or layer house with a sheet roof, built in groups on the dry plateau east and south of Amman.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-rendered-apartment-building": {
+   "description": "A plainer four or five floor block of painted or bare render, as in Zarqa, Russeifa, Aqaba and the housing estates.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-rendered-farm-house": {
+   "description": "A single-floor rendered house in a village or in the Jordan Valley, with a wing and a shaded concrete veranda, often under a vine.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-rendered-shop-row": {
+   "description": "Single-floor shops with steel shutters along a town or village road, rendered block, an awning in front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-shops-under-flats": {
+   "description": "A family building on a commercial street with shuttered shops at the ground and two floors of flats over.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-stone-and-glass-office": {
+   "description": "A newer office, hospital or company headquarters combining smooth limestone with long bands or panels of dark glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-stone-apartment-building": {
+   "description": "The Amman apartment building: four floors (often more down the slope) with two to four flats a floor, every face in white limestone, balconies, roof full of tanks and solar heaters.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-stone-clad-tower": {
+   "description": "The older and commoner tall building of Amman: twelve to twenty floors faced in limestone with regular windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-stone-clad-villa": {
+   "description": "The Amman house: two floors of concrete frame faced on every side in white or cream cut limestone, flat roof with water tanks, a stair to an upper flat for a married son.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-stone-front-apartments": {
+   "description": "A block with limestone on the street face and render on the others, common in Irbid and the provincial towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-stone-front-house": {
+   "description": "A family building of two or three floors, one flat per floor, with limestone on the street front only; usual in Irbid, Zarqa, Salt and the towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-stone-office-building": {
+   "description": "The ordinary five to eight floor commercial building of Amman and Irbid: white limestone with regular tinted windows, shops and a bank at the street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-stone-row-building": {
+   "description": "One building of a row on the hillsides of Amman: three floors of flats for one family, limestone front, built against its neighbours with steps between.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-stone-shop-row": {
+   "description": "A row of shops under signboards with offices or a flat above, the front in limestone.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-stone-townhouse": {
+   "description": "One house of a row in a recent developer scheme on Amman's western edge: limestone with dark aluminium windows and a garage.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "jor-tiled-roof-villa": {
+   "description": "The larger villa of west Amman and its outskirts: white limestone, arched or tall windows, a projecting wing and red clay tiles on a low hip roof or on the stair tower.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Jordan, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

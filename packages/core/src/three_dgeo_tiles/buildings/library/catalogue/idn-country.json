@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "idn-apartemen-menengah": {
+   "description": "Eight- to twelve-storey slab of small flats, painted concrete in white with bands of a strong colour, a regular grid of small windows and balconies holding air-conditioner units, over a parking and shop podium.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (apartment_block)"
+  },
+  "idn-bengkel": {
+   "description": "Small street-side workshop, repair garage or store: rendered brick with a full-width shutter and a low metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (industrial_shed)"
+  },
+  "idn-gedung-kantor-cat": {
+   "description": "Four- to eight-storey office, bank, hospital or campus building with a concrete frame and rendered walls painted white or cream, rows of aluminium windows with sun-shading fins or ledges, and a flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (commercial_midrise)"
+  },
+  "idn-gedung-panel-aluminium": {
+   "description": "Mid-rise office, budget hotel, hospital or shopping building faced in flat aluminium composite panels in silver, white or a brand colour, with ribbon glazing.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (commercial_midrise)"
+  },
+  "idn-gudang-tembok": {
+   "description": "Warehouse or small factory with rendered brick walls between concrete columns, high-level vents or louvres, a steel roller door and a gabled roof of corrugated metal or fibre cement.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (industrial_shed)"
+  },
+  "idn-kampung-loteng-seng": {
+   "description": "One house of a row. Kampung house with a rendered ground floor and an upper storey of boards, plywood or sheet under a low corrugated metal roof, as in the densest districts of Jakarta, Surabaya, Medan and Makassar.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (attached_house)"
+  },
+  "idn-kandang": {
+   "description": "Small open-sided shed for cattle, goats, firewood or tools, of timber or bamboo posts under a tile or metal roof, beside the house.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (farm_building)"
+  },
+  "idn-kandang-ayam": {
+   "description": "Long narrow broiler or layer house, often raised, with open or curtained sides and a low metal or fibre cement roof; many stand in groups in the hills around the Javanese cities.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (farm_building)"
+  },
+  "idn-kos-kosan": {
+   "description": "Narrow three- or four-storey rendered block of single rooms for students and workers, with rooms off an open side gallery, air-conditioner units on the wall and a flat slab or low metal roof. Very common near campuses and offices.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (apartment_block)"
+  },
+  "idn-menara-apartemen": {
+   "description": "Apartment tower of 20 to 40 storeys in painted concrete with a dense grid of small windows and shallow balconies carrying air-conditioner units, often in groups on a shared podium (Jakarta and its satellite cities, Surabaya, Bandung, Medan).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (tower)"
+  },
+  "idn-minimarket": {
+   "description": "Free-standing or end-of-row single-storey convenience store: a rendered box with a fully glazed front, a deep fascia for the sign and a parking apron, under a low metal roof behind a parapet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (shop_office_lowrise)"
+  },
+  "idn-pabrik-gigi-gergaji": {
+   "description": "Older textile, tobacco or engineering works with rendered brick walls and a north-light sawtooth roof (Bandung basin, Central and East Java).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (industrial_shed)"
+  },
+  "idn-penggilingan-padi": {
+   "description": "Village rice mill or crop store: a plain rendered brick shed with a wide door and a drying floor in front, under a metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (farm_building)"
+  },
+  "idn-perumahan-tipe-36": {
+   "description": "One house of a row. Small developer house (type 36 to 45) of the housing estates around every city: a 6 m front with a carport and one window, rendered and painted, under a continuous gabled tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (attached_house)"
+  },
+  "idn-ruko": {
+   "description": "One unit of a row. The ruko (rumah toko): a 4.5 to 5 m wide concrete-frame unit of two or three storeys, shop below behind folding or roller shutters, rooms or offices above with a band of windows, built in rows along every main road. Painted white, cream or a strong colour.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (shop_office_lowrise)"
+  },
+  "idn-ruko-lama": {
+   "description": "One unit of a row. Old two-storey shophouse of the Chinese quarters and colonial-era town centres: rendered brick, shuttered upper windows, a covered walkway or deep awning at the shop front and a steep clay tile roof with its ridge along the street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (shop_office_lowrise)"
+  },
+  "idn-rumah-bata-ekspos": {
+   "description": "Single-storey house whose red-brick walls were never rendered, or only on the front, under a clay tile roof. Common in villages and on town edges in Java.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (detached_house)"
+  },
+  "idn-rumah-deret-dua-lantai": {
+   "description": "One house of a row. Two-storey developer house in a gated cluster, rendered in white, cream and grey with a carport below and a balcony or window above, under tile.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (attached_house)"
+  },
+  "idn-rumah-desa-genteng": {
+   "description": "Village farmhouse of Java and Bali: a broad single-storey house of rendered or part-bare brick under a big hipped clay tile roof with a lower lean-to at the front, standing in a swept yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (farm_building)"
+  },
+  "idn-rumah-desa-kayu": {
+   "description": "Village house of timber boards, on low posts or on the ground, under a gabled corrugated metal roof: the ordinary farm and plantation smallholder house outside Java.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (farm_building)"
+  },
+  "idn-rumah-dua-lantai": {
+   "description": "Two-storey detached house of rendered brick with a concrete frame, a front wing over a carport, an upstairs balcony and a hipped roof of clay or concrete tiles. Common in the better-off streets of every city.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (detached_house)"
+  },
+  "idn-rumah-kampung-rapat": {
+   "description": "One house of a row. Self-built house of the urban kampung, one or two storeys of rendered brick built wall to wall along a lane, the upper floor often added later, under a tile or metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (attached_house)"
+  },
+  "idn-rumah-kayu-panggung": {
+   "description": "Timber-board house raised on posts, with a front veranda reached by steps and a gabled corrugated metal roof: the Malay, Bugis, Banjar and Minahasa house types of Sumatra, Kalimantan and Sulawesi, drawn in their plain everyday form.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (detached_house)"
+  },
+  "idn-rumah-minimalis": {
+   "description": "One- or two-storey developer or architect house in the 'minimalis' manner: boxy rendered volumes in white and grey with a stone-clad accent panel, a carport under a concrete canopy and a low shed or flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (detached_house)"
+  },
+  "idn-rumah-minimalis-gelap": {
+   "description": "The same modern house finished in charcoal or dark grey render with timber-look panels. Dark houses are rare in Indonesia; this is the one low-weight dark look.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (detached_house)"
+  },
+  "idn-rumah-petak": {
+   "description": "A single-storey row of four to eight one-room rental dwellings (rumah petak, kontrakan), each with a door and a window onto a shared terrace, under one long low roof. Drawn as the whole row.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (attached_house)"
+  },
+  "idn-rumah-tembok-genteng": {
+   "description": "Single-storey house of rendered brick, painted white, cream or a pastel, under a hipped (limasan) or gabled (pelana) roof of red clay tiles, with a tiled front terrace under the eaves. The ordinary house of Java, Bali and Lampung.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (detached_house)"
+  },
+  "idn-rumah-tembok-seng": {
+   "description": "Single-storey house of rendered brick or block under a gabled roof of corrugated zinc or coloured metal sheet, with a small front terrace. The ordinary house of Sumatra, Kalimantan, Sulawesi and the eastern islands, where clay tile is uncommon.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (detached_house)"
+  },
+  "idn-rusun-lama": {
+   "description": "Four-storey walk-up flats of the 1980s national housing programme (Jakarta, Bandung, Surabaya, Palembang): rendered and now weathered, with later cages and awnings, under a low gable.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (apartment_block)"
+  },
+  "idn-rusunawa": {
+   "description": "Five-storey block of public rental flats: a concrete frame with rendered infill painted in two or three colours, open access corridors and stairs, an open ground floor, and a low gabled metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (apartment_block)"
+  },
+  "idn-toko-satu-lantai": {
+   "description": "Single-storey roadside shop, workshop or food stall of rendered brick with a wide shuttered opening and a lean-to metal awning, under a low metal or tile roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Indonesia, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: Indonesia is not in the survey yet (shop_office_lowrise)"
+  }
+ }
+}

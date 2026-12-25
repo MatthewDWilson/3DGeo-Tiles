@@ -1,0 +1,158 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "nld-appartement-nieuwbouw": {
+   "description": "The four- to six-storey brick block of recent decades, with tall windows and balconies; brick from buff to near black.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The dark share is in the palette (0.2).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-bedrijfshal-baksteen": {
+   "description": "The older brick workshop, garage or factory hall with steel-framed windows.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-bovenwoningen": {
+   "description": "One building of a row: the four-storey brick building of the nineteenth-century and Amsterdam School quarters of Amsterdam, Rotterdam and The Hague, a flat on each floor reached by steep stairs.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-bungalow": {
+   "description": "The single-storey bungalow of 1960s and 1970s villa districts: brick, sometimes painted white, wide glazing, a flat or low roof, an L plan round a terrace.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-hallenhuis": {
+   "description": "The aisled hall farm of the east and centre (Drenthe, Overijssel, Gelderland, Utrecht): low brick walls under a great half-hipped roof of thatch or pantiles, house at the front, barn doors at the back.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Green shutters with white are typical; the shutter colour cannot be stated.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-jaren30-rij": {
+   "description": "One house of a row: the interwar row house in brown brick with deep eaves and a steep red pantile roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-jaren30-woning": {
+   "description": "The interwar house (and its many recent copies): dark brown brick, deep overhanging eaves, a tall hipped pantile roof, windows with small top lights.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Bay windows cannot be stated.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-kantoor-baksteen": {
+   "description": "The brick-faced office: older ones in dark brick of the interwar years, recent ones with deep-set tall windows in a brick grid.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-kantoor-baksteen-laag": {
+   "description": "A two-storey flat-roofed brick office on a business park or at a village edge.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-langgevelboerderij": {
+   "description": "House, byre and barn in one long brick range with the doors in the long side, under pantiles: the farm of Brabant, Limburg and much of the river country.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-mansardekap-woning": {
+   "description": "The small brick house with a broken 'mansarde' roof holding the upper floor, common in villages and along the roads of the north and east.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. How common it is nationally is uncertain.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-modern-wit": {
+   "description": "The white cubic house of recent self-build plots, with dark frames and a flat roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-portiekflat": {
+   "description": "The 'portiekflat': three or four floors of flats off shared stairs, in long brick blocks with small balconies, built in great numbers between the wars and in the reconstruction.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-rietgedekte-villa": {
+   "description": "The thatched villa of the wooded sandy districts (the Gooi, the Veluwe edge, the dune villages) and of the countryside: white-painted or red brick under a thick reed roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. L plan is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-rij-jaren70": {
+   "description": "One house of a row: the house of the 1970s 'woonerf' estates, with a single-pitch roof, brown-stained woodwork and timber panels under the windows.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-rij-nieuwbouw": {
+   "description": "One house of a row: the row house of the 'Vinex' estates and later, three floors, tall windows, brick in many shades including dark brown and anthracite.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The dark share is in the palette (0.35).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-rijtjeshuis": {
+   "description": "One house of a row: the Dutch 'rijtjeshuis', two floors and an attic under a gable roof that runs along the row, a wide living-room window beside the door.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The commonest Dutch dwelling by the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-schuur-zwart-hout": {
+   "description": "The tarred black boarded barn on a brick base beside the farmhouse, in the west and north.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-schuurwoning-zwart": {
+   "description": "The 'schuurwoning': a long house shaped like a barn, black-stained vertical boards, a steep roof with no eaves, in anthracite tile, metal or thatch.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. A real and fashionable type on recent plots; the weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-stadswoning-oud": {
+   "description": "One house of a row: the narrow brick house of the old town centres, tall sash windows with white frames, a steep roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Stepped, neck and bell gables in front of the roof cannot be stated.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-stolpboerderij": {
+   "description": "The square farm of North Holland with everything under one tall pyramid roof of tiles and reed.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Regional (North Holland, some in Friesland); its national weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-twee-onder-een-kap": {
+   "description": "A semi-detached pair ('twee-onder-een-kap'), drawn as the pair: brick, two floors, one steep tiled roof over both.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-vrijstaand-baksteen": {
+   "description": "The ordinary Dutch detached house: brick cavity walls in red-brown or sand shades, large windows with white frames, one or two floors under a steep pantile gable roof.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Nearly all Dutch houses are brick-faced; the share among detached houses is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-winkelpand": {
+   "description": "A shopfront in the ground floor of a narrow brick town house, with one or two floors above.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  },
+  "nld-winkelstrook": {
+   "description": "The neighbourhood shopping strip of the reconstruction: a row of shops under a continuous canopy with two floors of flats above, flat-roofed.",
+   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: this country is not in the building-style survey yet"
+  }
+ }
+}
