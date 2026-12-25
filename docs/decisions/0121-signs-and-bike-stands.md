@@ -1,6 +1,6 @@
 # ADR 0121: Give-way and stop signs and bicycle stands, as furniture options (H3)
 
-- **Status:** proposed. New models, so the owner looks before the merge (backlog rules, hub #41, 23 December 2026).
+- **Status:** accepted. The owner looked at the models and approved the merge (hub #41, 25 December 2026, 21:12 UTC), and asked for signals next, with room for different signal styles by country.
 - **Date:** 2026-12-25
 - **Related:** ADR 0112 (street furniture), ADR 0116 (parked cars), ADR 0119 (mapped crossings), ADR 0120 (opt-in budget)
 

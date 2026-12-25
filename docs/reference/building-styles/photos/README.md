@@ -1,7 +1,7 @@
 # Photo colour checks
 
 Wall and roof colours of the country-wide style packs, checked against photographs from Wikimedia Commons.
-The pilot covers France, Mexico and Japan (December 2026).
+Checked so far (December 2026): France, Mexico and Japan (the pilot); Italy, Poland, the Netherlands, India, China, Indonesia, Türkiye, Egypt, Nigeria, Viet Nam, Thailand, the Philippines, Pakistan, Bangladesh and South Korea. The provenance file of each country lists every photo downloaded; the note says which were sampled.
 
 ## Method
 - **Choosing photos:** files were listed from Commons categories of houses, row houses, apartment buildings, shops and farms in each country, through the Commons API. Ordinary streets were chosen over landmarks; night, interior and heavily edited photos were skipped.

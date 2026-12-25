@@ -2,10 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.139.0] — 2026-12-25
+## [0.140.0] — 2026-12-25
 
 - Give-way and stop signs and bicycle stands (workstream H, ADR 0121; furniture library 0.3.0): four new generated models (`give_way_sign`, `stop_sign`, `bike_stand`, `bike_rack`). With the style key `furniture.signs`, mapped sign points become a sign beside the road, on the side drivers keep to, facing the drivers it is for. Bicycle parking is placed through `furniture.classes`, with the new variant `single` for a capacity of 1 or 2.
 - Off in every shipped style, so default products are unchanged; plan §5.4 is unchanged. Cost with the options on: at most +0.7% of product size, frame time unchanged.
+
+## [0.139.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.8.0): wall and roof colours of 15 more country packs (Italy, Poland, the Netherlands, India, China, Indonesia, Türkiye, Egypt, Nigeria, Viet Nam, Thailand, the Philippines, Pakistan, Bangladesh, South Korea) checked against Wikimedia Commons photographs and corrected; notes and provenance in `docs/reference/building-styles/photos/`. Products unchanged.
 
 ## [0.138.0] — 2026-12-26
 

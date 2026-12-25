@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.8.0 — 2026-12-26
+
+- Italy, Poland, the Netherlands, India, China, Indonesia, Türkiye, Egypt, Nigeria, Viet Nam, Thailand, the Philippines, Pakistan, Bangladesh and South Korea (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 295 sampled Wikimedia Commons photographs. Examples: weathered brown-red Italian roofs and grey render; dark grey Polish timber houses and buff clinker; browner Dutch brick and dark grey roof tile; grey cement render and ochre limewash in India; white and pale grey Chinese towers; rust-streaked zinc in Indonesia; the coloured old houses of Istanbul; dustier Egyptian brick; darker, greyer Nigerian mud walls; darker, browner Vietnamese tile; rust-streaked tin instead of painted tin in Bangladesh; cool white Korean apartment towers with accent panels and browner brick. A change resting on a single photo is applied at half strength.
+
 ## 0.7.0 — 2026-12-26
 
 - France, Mexico and Japan (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 97 Wikimedia Commons photographs (`docs/reference/building-styles/photos/`). Changes include lighter, browner northern French brick and weathered roofs; dustier, more varied Mexican colonia colours; and dark sidings on Japanese houses.

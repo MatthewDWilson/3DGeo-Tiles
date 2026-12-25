@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "chn-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "chn-country",
  "name": "China",
  "description": "The whole of China, weighted by where people live: single-storey brick village houses of the north (seven village households in ten lived on one floor in 2010) and two- and three-storey houses of the south with tiled fronts; six-storey brick-and-concrete walk-up slabs of the 1980s and 1990s, painted or tile-faced; estates of concrete lift blocks and thirty-storey towers built since 2000; street rows of roller-door shops; and steel sheds under blue and red coated-steel roofs.",
  "evidence": {
   "survey": "docs/reference/building-styles/CHN.md",
   "confidence": "medium",
-  "note": "Revised from the country-level survey (CHN.md, 31 sources, 10 of them official statistics). The house and apartment weights now rest on the 2010 census tables of households by storeys, load-bearing structure and period built, for cities, towns and villages (chn-1 to chn-8), on the 2016 agricultural census of farm housing by structure (chn-9) and on the 2020 share of households with a lift (chn-12); hence medium. Limits: the census counts households, not buildings, does not separate detached from attached houses and gives structure, not finish; the 2020 tables by storeys were not read, so the decade since 2010 is covered only by the lift figure. Every colour, window, roof-form share, finish split (paint, tile, bare brick) and non-residential weight is judgement; no photograph was viewed. One pack for the whole country is very coarse. Not yet checked by a person."
+  "note": "Revised from the country-level survey (CHN.md, 31 sources, 10 of them official statistics). The house and apartment weights now rest on the 2010 census tables of households by storeys, load-bearing structure and period built, for cities, towns and villages (chn-1 to chn-8), on the 2016 agricultural census of farm housing by structure (chn-9) and on the 2020 share of households with a lift (chn-12); hence medium. Limits: the census counts households, not buildings, does not separate detached from attached houses and gives structure, not finish; the 2020 tables by storeys were not read, so the decade since 2010 is covered only by the lift figure. The colours other than those checked against photographs (below) and every window, roof-form share, finish split (paint, tile, bare brick) and non-residential weight are judgement. One pack for the whole country is very coarse. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 21 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CHN.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -22,15 +22,19 @@
      "palette": [
       {
        "colour": "#a8523a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9a4a38",
        "weight": 0.35
       },
       {
-       "colour": "#b8684a",
+       "colour": "#9a4a38",
        "weight": 0.25
+      },
+      {
+       "colour": "#b07a6a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a7a78",
+       "weight": 0.2
       }
      ]
     },
@@ -82,11 +86,15 @@
      "fallback_palette": [
       {
        "colour": "#9c4a34",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#6a6a6c",
+       "weight": 0.25
       },
       {
        "colour": "#8a3a2c",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#4a6a9a",
@@ -94,7 +102,7 @@
       },
       {
        "colour": "#7a7a78",
-       "weight": 0.15
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.4
@@ -472,7 +480,11 @@
      "fallback_palette": [
       {
        "colour": "#9c4a34",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#6a6a6c",
+       "weight": 0.2
       },
       {
        "colour": "#5a5a58",
@@ -480,7 +492,7 @@
       },
       {
        "colour": "#8a3a2c",
-       "weight": 0.2
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.4
@@ -557,12 +569,16 @@
      },
      "fallback_palette": [
       {
+       "colour": "#6a6a6c",
+       "weight": 0.5
+      },
+      {
        "colour": "#5a5a58",
-       "weight": 0.6
+       "weight": 0.3
       },
       {
        "colour": "#4a4a4c",
-       "weight": 0.4
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.5
@@ -590,15 +606,19 @@
      "palette": [
       {
        "colour": "#b89a6a",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#a88858",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a7060",
+       "weight": 0.2
       },
       {
        "colour": "#c8a878",
-       "weight": 0.3
+       "weight": 0.2
       }
      ]
     },
@@ -1110,15 +1130,19 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#d8c8a8",
        "weight": 0.2
       },
       {
-       "colour": "#e4d0c0",
+       "colour": "#e4c8b8",
        "weight": 0.15
+      },
+      {
+       "colour": "#e0c890",
+       "weight": 0.1
       },
       {
        "colour": "#c8b898",
@@ -1126,7 +1150,7 @@
       },
       {
        "colour": "#d8d4cc",
-       "weight": 0.15
+       "weight": 0.1
       },
       {
        "colour": "#b8846a",
@@ -1202,27 +1226,27 @@
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#e8dcc0",
+       "colour": "#e8e8e4",
        "weight": 0.25
       },
       {
-       "colour": "#d8c8a8",
+       "colour": "#d8d4cc",
        "weight": 0.2
       },
       {
-       "colour": "#e4d0c0",
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8c8a8",
        "weight": 0.15
       },
       {
-       "colour": "#c8b898",
-       "weight": 0.15
+       "colour": "#8a6a58",
+       "weight": 0.1
       },
       {
-       "colour": "#d8d4cc",
-       "weight": 0.15
-      },
-      {
-       "colour": "#b8846a",
+       "colour": "#a8705a",
        "weight": 0.1
       }
      ]
@@ -1603,14 +1627,18 @@
      "fallback_palette": [
       {
        "colour": "#8a3a2c",
-       "weight": 0.5
+       "weight": 0.4
       },
       {
        "colour": "#b05a3c",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#4a5a7a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a7a6a",
        "weight": 0.2
       }
      ],
@@ -2102,24 +2130,28 @@
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#e8dcc0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#d8c8a8",
+       "colour": "#e8e8e4",
        "weight": 0.25
       },
       {
-       "colour": "#c8b898",
-       "weight": 0.15
+       "colour": "#d8d4cc",
+       "weight": 0.2
       },
       {
-       "colour": "#d8d4cc",
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8c8a8",
        "weight": 0.15
       },
       {
        "colour": "#8a6a58",
-       "weight": 0.15
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8705a",
+       "weight": 0.1
       }
      ]
     },
@@ -2635,15 +2667,19 @@
      "fallback_palette": [
       {
        "colour": "#9c4a34",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#6a6a6c",
+       "weight": 0.25
       },
       {
        "colour": "#4a6a9a",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#a8a8a4",
-       "weight": 0.3
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.4
@@ -2924,11 +2960,15 @@
      "palette": [
       {
        "colour": "#b89a6a",
-       "weight": 0.5
+       "weight": 0.4
       },
       {
        "colour": "#a88858",
-       "weight": 0.5
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a7060",
+       "weight": 0.2
       }
      ]
     },
