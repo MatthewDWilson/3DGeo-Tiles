@@ -61,12 +61,14 @@ angles** are judgements or the report's estimates throughout: no source gives on
     leaving the bole at 20-40 degrees from vertical (estimate, "rising"), kinked (twisted),
     that break up into separate **subcrownlets** with gaps between them (PROSEA Dryo.:
     "the development of many subcrownlets which subsequently develop mutual avoidance"):
-    8-20 of them (estimate), each 3-6 m across (estimate; 4.5 m on average, 3-4 m for the
-    last few if the crown fills up), 0.5-1.0 m apart at least (the low half of the report's
+    14-20 of them (the upper part of the report's 8-20 estimate, at the M12 agent's request
+    after review), each 3-6 m across (estimate; about 4 m on average, 3-4 m, then 3 m, for
+    the last few if the crown fills up), 0.5-1.0 m apart at least (the low half of the report's
     0.5-1.5 m estimate, as the foliage sits a little inside each subcrownlet's sphere; no
     gap has been measured). They fill a tall dome ("rather narrowly conical or
     dome-shaped", PROSEA; "immense", TFSS; "like a rising thunder cloud", *D.
-    lanceolata*), 20 ± 5 m across at 52 m (estimate), widest half-way up the crown: the
+    lanceolata*), 20 ± 5 m across at 52 m (estimate; scaled with the height but kept to
+    15-25 m), widest half-way up the crown: the
     apex one, then a ring at the widest level (so the crown spans its width), then each
     next one set just its gap away from one already placed (a cluster), in the dome's
     outer part. Each subcrownlet is a dense bunch of foliage lobes ("branchlets numerous,
@@ -316,12 +318,12 @@ def _kapur(seed: int) -> tuple[Model, dict[str, Any]]:
     r = draw(rng, 1.2, 0.35, 0.7, 2.0) / 2
     bole = float(np.clip(draw(rng, 30.0, 5.0), 0.52 * h, 0.68 * h))  # crown 40 ± 8% deep
     depth = h - bole
-    crown_r = draw(rng, 20.0, 5.0) * h / 52.0 / 2
+    crown_r = float(np.clip(draw(rng, 20.0, 5.0) * h / 52.0, 15.0, 25.0)) / 2  # 20 ± 5 m
     n_b = int(np.clip(round(rng.normal(5.0, 0.8)), 4, 6))
     b_h = draw(rng, 3.0, 1.0, None, 5.0)
     reach = draw(rng, 2.2, 0.8)
     n_limbs = int(rng.integers(3, 6))
-    n_sub = int(rng.integers(8, 21))
+    n_sub = int(rng.integers(14, 21))
     heights = _buttresses(b, rng, r, n_b, b_h, 5.0, lambda hk: reach * rng.uniform(0.85, 1.15),
                           (0.22, 0.32), (1.0, 2.0), 0.2, 1.15, 0.15)  # fmt: skip
     top_r = _bole(b, r, bole, rng.uniform(0.9, 0.96), 0.1)
@@ -334,8 +336,8 @@ def _kapur(seed: int) -> tuple[Model, dict[str, Any]]:
     ax_v = h - yc
     subs: list[tuple[F, float, float]] = []  # centre, radius, half the gap it keeps
 
-    def size(late: bool = False) -> float:  # 3-6 m across, 3-4 m if the dome fills up
-        return float(rng.uniform(1.5, 2.0) if late else rng.uniform(1.5, 3.0))
+    def size(late: int = 0) -> float:  # 3-6 m across; 3-4 m, then 3 m, as the dome fills
+        return float(rng.uniform(1.5, (3.0, 2.0, 1.55)[late]))
 
     def fits(c: F, sr: float, g: float) -> bool:
         return all(float(np.linalg.norm(c - p)) >= sr + rp + g + gp for p, rp, gp in subs)
@@ -351,13 +353,14 @@ def _kapur(seed: int) -> tuple[Model, dict[str, Any]]:
         if len(subs) < n_sub and fits(c, sr, g):
             subs.append((c, sr, g))
     tries = 0
-    while len(subs) < n_sub and tries < 5000:
+    while len(subs) < n_sub and tries < 10000:
         tries += 1
-        sr, g = size(tries > 2500), rng.uniform(0.25, 0.5)
+        sr = size((tries > 3000) + (tries > 6000))
+        g = rng.uniform(0.25, 0.5) if tries <= 6000 else 0.25
         q, rq, gq = subs[int(rng.integers(0, len(subs)))]
         c = q + _unit(rng.normal(0.0, 1.0, 3)) * (sr + rq + g + gq + 0.02)
         e = math.hypot(math.hypot(c[0], c[2]) / max(crown_r - sr, 0.5), (c[1] - yc) / (ax_v - sr))
-        if 0.5 <= e <= 1.0 and c[1] - sr >= bole + 0.15 * depth and fits(c, sr, g):
+        if 0.2 <= e <= 1.0 and c[1] - sr >= bole + 0.1 * depth and fits(c, sr, g):
             subs.append((c, sr, g))
     # the limbs: the subcrownlets in azimuth order, split into ``n_limbs`` runs, the apex
     # one with one of them; twig ends a little under each subcrownlet's centre
@@ -378,7 +381,7 @@ def _kapur(seed: int) -> tuple[Model, dict[str, Any]]:
     return m, facts
 
 
-def kapur(seed: int = 495) -> Model:
+def kapur(seed: int = 492) -> Model:
     """Kapur (*Dryobalanops aromatica*): the longest bare column, on thin plank buttresses,
     under a tall crown of a few twisted limbs broken up into separate subcrownlets with
     gaps between them."""

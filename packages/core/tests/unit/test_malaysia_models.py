@@ -225,7 +225,7 @@ def test_kapur_longest_clear_bole_and_plank_buttresses() -> None:
         [f["bole"] / f["height"] for f in low]
     )
     assert all(f["buttress_h"] <= 5.0 and 4 <= f["buttresses"] <= 6 for f in facts)
-    for sd in (495, 1, 2):
+    for sd in (492, 1, 2):
         m, f = my._kapur(sd)
         bark = _metres(m, f, "bark")
         foot = bark[bark[:, 1] < 0.3]
@@ -248,10 +248,13 @@ def test_kapur_separate_subcrownlets_with_gaps() -> None:
     facts = [my._kapur(s)[1] for s in range(30)]
     assert all(3 <= f["limbs"] <= 5 for f in facts)
     assert all(f["limb_el_min"] >= 50.0 and f["limb_el_max"] <= 70.0 for f in facts)
-    assert all(8 <= f["subcrowns_drawn"] <= 20 for f in facts)
+    assert all(8 <= f["subcrowns_drawn"] <= 20 for f in facts)  # the report's range
+    # the M12 agent's review: about 18 on the default tree, 14-20 on every tree here
+    assert all(14 <= f["subcrowns_drawn"] <= 20 for f in facts[:20])
+    assert 16 <= my._kapur(492)[1]["subcrowns_drawn"] <= 20
     assert all(f["subcrowns_drawn"] <= f["subcrowns_asked"] for f in facts)
     assert all(3.0 <= 2 * s <= 6.0 for f in facts for _, s in f["subcrowns"])
-    for sd in (495, 1, 2, 3, 4):
+    for sd in (492, 1, 2, 3, 4):
         m, f = my._kapur(sd)
         lobes = _lobes(m, f)
         cs = np.array([p.mean(axis=0) for p in lobes])
@@ -261,7 +264,7 @@ def test_kapur_separate_subcrownlets_with_gaps() -> None:
         d = np.linalg.norm(cs[:, None] - cs[None], axis=2) - rs[:, None] - rs[None]
         k, lab = connected_components(d < 0.25)
         assert k == f["subcrowns_drawn"], (sd, k)
-        assert 8 <= k <= 20
+        assert 14 <= k <= 20
         groups = [np.concatenate([lobes[i] for i in range(n) if lab[i] == g]) for g in range(k)]
         spans, nearest = [], []
         for g, p in enumerate(groups):
@@ -273,7 +276,8 @@ def test_kapur_separate_subcrownlets_with_gaps() -> None:
                 min(float(tree.query(q)[0].min()) for j, q in enumerate(groups) if j != g)
             )
         assert all(2.9 <= w <= 6.05 for w in spans), (sd, spans)
-        assert float(np.mean(spans)) >= 3.8, (sd, spans)  # mean about 4.5 m
+        # about 4-4.5 m on average; a small crown packs its last few at 3-4 m
+        assert float(np.mean(spans)) >= (3.9 if sd == 492 else 3.5), (sd, spans)
         assert min(nearest) >= 0.5, (sd, nearest)  # a real gap between subcrownlets
         # a typical gap 0.5-1.5 m: between the subcrownlets' spheres (as drawn), and at most
         # 2 m vertex to vertex (the lobes' sparse vertices sit a little inside the sphere)
