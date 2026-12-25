@@ -108,3 +108,22 @@ A `furniture` section adds a furniture layer to the product: lamps, power poles,
 - **`rule_lamps`:** lamps placed by rule along streets of the listed classes, one side, every `spacing_m`, `setback_m` behind the road edge. None is placed within `mapped_clear_m` of a mapped lamp, within `min_gap_m` of another, or on a building, water or road surface. Leave the key out to place mapped objects only.
 - **Told apart in the data:** each object's `reconstruction_method` starts with `mapped` or `rule`.
 
+### Parked cars (ADR 0116)
+
+A `parked_cars` key inside the `furniture` section puts generated cars in car-park bays. **No profile in this folder has it.**
+
+```json
+"parked_cars": {
+  "occupancy": 0.55,
+  "bays": "mapped_and_generated",
+  "shapes": {"hatch": 0.30, "sedan": 0.15, "suv": 0.30, "ute": 0.17, "van": 0.08},
+  "colours": {"white": 0.27, "silver": 0.17, "grey": 0.20, "black": 0.15, "blue": 0.12, "red": 0.09}
+}
+```
+
+- **`occupancy`:** the share of bays with a car, from 0 to 1. Which bays are filled depends only on the bay, so a rebuild gives the same cars.
+- **`bays`:** `mapped` (the default) uses only mapped parking spaces. `mapped_and_generated` also fills the rows that the ground texture draws in paved car parks with no mapped space.
+- **`shapes` and `colours`:** weights. Leave either out for an even mix. A shape too long for its bay is swapped for the hatchback.
+- **Not placed:** cars along streets, in unpaved car parks, or in bays for buses and lorries.
+- **In the data:** `class` is `parked_car`, the ID is `furniture:rule:car:...`, and `synthetic_appearance` is true. A car is never evidence of a real vehicle.
+

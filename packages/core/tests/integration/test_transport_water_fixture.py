@@ -616,11 +616,24 @@ def test_furniture_layer_only_with_the_style_section(built: dict[str, Any], tmp_
     lib = json.loads(
         (out.dir / "assets" / "furniture" / fm.LIBRARY_VERSION / "library.json").read_text()
     )
-    assert lib["library"] == "furniture" and set(lib["models"]) == set(fm.GENERATED_MODELS)
+    assert lib["library"] == "furniture" and set(lib["models"]) == {
+        n for n in fm.GENERATED_MODELS if not n.startswith("car_")
+    }  # car models are bundled only when cars are placed (ADR 0116)
 
     if validator_main() is not None:
         rep = run_validator(out.dir / "tileset.json")
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+    # ADR 0116: the parked-cars key changes the fingerprint; the fixture has no car
+    # park, so the layer holds the same objects and no car model
+    doc["furniture"] = {**FURNITURE, "parked_cars": {"occupancy": 1.0}}
+    (tmp_path / "cars.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "cars.json"))
+    with_cars = default_pipeline().run(ctx, until="furniture")["furniture"]
+    assert with_cars.fp != out.fp
+    assert with_cars.outputs["furniture"] == n
+    rows = gpd.read_parquet(with_cars.dir / with_cars.outputs["companion"])
+    assert "parked_car" not in set(rows["class"])
 
 
 def test_kerbs_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) -> None:
