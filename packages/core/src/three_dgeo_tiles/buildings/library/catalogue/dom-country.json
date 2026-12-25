@@ -6,171 +6,171 @@
  "looks": {
   "dom-casa-barrio-dos-niveles": {
    "description": "One house of a close-built barrio street: block walls rendered and painted on the front and often bare on the sides, a grilled gallery below, a balcony above, a home on each level, steel standing up from the slab.",
-   "evidence": "The type is very familiar in Santo Domingo and Santiago; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: duplex houses are 256,875 dwellings, 7.0%, about half of them around the capital; row houses are 2.7% and cuartería rooms 2.5% (dom-5). This look is taken to stand for the duplex and went from 0.30 to 0.36; the census does not define the duplex in the text read, so the match is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class terrace_row; sources dom-5;dom-2"
   },
   "dom-casa-barrio-un-nivel": {
    "description": "One single-storey house of the same streets, under a slab or zinc, with a grilled front gallery.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: row houses are 99,203 dwellings, 2.7% (dom-5). Which rows are meant is not described; the weight is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class terrace_row; sources dom-5"
   },
   "dom-casa-block-zinc": {
    "description": "A smaller house of block, rendered and painted at least on the front, under a low zinc roof with a small front gallery: the poorer districts of every town, the villages and the bateyes.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: the 2022 census counts block or concrete walls on 82% of occupied dwellings, wood on 13%, zinc on 3% and palm board on 2%; concrete roofs on 51% and zinc on 47.5% (dom-1, dom-2); with the 18% that are apartments (dom-5) taken out as block and concrete, other dwellings come to about 78% block and about 58% zinc roofs (the compiler's estimate). The block house under zinc went from 0.24 to 0.35 and now leads. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class detached_house; sources dom-1;dom-2;dom-5"
   },
   "dom-casa-campo-block": {
    "description": "The small farmer's house today: painted block, a front gallery, a zinc roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: rural dwellings in the 2022 census have walls of block or concrete 65%, wood 26%, palm board 4% and zinc 4.5%, and roofs of zinc 72% and concrete 26% (dom-1, dom-2). Block against board among the farm dwellings now follows this: block went from 0.30 to 0.34 and its slab share from 0.20 to 0.25. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class rural_farm; sources dom-1;dom-2"
   },
   "dom-casa-campo-madera": {
    "description": "The traditional country house: palm boards painted in two bright colours, solid shutters, a zinc hip or gable roof, with a separate kitchen hut behind.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: rural dwellings in the 2022 census have walls of block or concrete 65%, wood 26%, palm board 4% and zinc 4.5%, and roofs of zinc 72% and concrete 26% (dom-1, dom-2). The board farmhouse went from 0.25 to 0.21 and lost its thatch share (cane and yagua are on 0.3% of rural roofs); its typical roof is now a gable (dom-9, dom-10). Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class rural_farm; sources dom-1;dom-2;dom-9;dom-10"
   },
   "dom-casa-colonial": {
    "description": "One house of a street in Santo Domingo's Colonial City or the old centre of Santiago, Puerto Plata or La Vega: thick stone, brick or rammed-earth walls, rendered, with tall doors and shuttered windows straight on the pavement and a flat roof behind a parapet.",
-   "evidence": "Weight is judgement. Coral limestone and rammed earth are drawn as rough render. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: 1.06 km2 of early buildings in the Colonial City (dom-16). Lowered from 0.08 to 0.05 as too small an area for the draft's weight; still judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class terrace_row; sources dom-16"
   },
   "dom-casa-contemporanea": {
    "description": "A recent flat-roofed house of plain white volumes with large dark-framed glazing, in the newer suburbs and the resort estates of the east; a few are charcoal. The pack's dark house.",
-   "evidence": "Dark houses are rare in the Dominican Republic; this look carries them at about 0.013 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: resort building in the east (dom-20). The look, its finishes and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class detached_house; sources dom-20"
   },
   "dom-casa-dos-niveles": {
    "description": "A slab-roofed house with a second home or level built on top, reached by an outside stair, with a balcony over the gallery and often steel left standing for a third.",
-   "evidence": "Building upward on the slab is common; the weight and the L plan are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: concrete roofs, on which a second level can be built, are on 60% of urban dwellings (dom-2). Literature: most housing is built by the families themselves (dom-12). No source counts two-level houses; weight and plan are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class detached_house; sources dom-2;dom-12"
   },
   "dom-casa-madera-pueblo": {
    "description": "One of a street of close-set painted board houses with several tall doors to the pavement and a zinc roof, in the old quarters of Cibao and southern towns.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: wood walls are on 8.4% of urban dwellings (dom-1). Literature: wooden houses with galleries persist in the towns of the Cibao (dom-11). Lowered from 0.10 to 0.08; the weight is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class terrace_row; sources dom-1;dom-11"
   },
   "dom-casa-madera-zinc": {
    "description": "A small house of palm or pine boards painted in two strong colours, wall and trim, with solid shutters, a pair of front doors and a zinc gable or hip roof: the Cibao countryside, the south, village streets and the old edges of towns.",
-   "evidence": "The type is familiar and giving way to block; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: the 2022 census counts block or concrete walls on 82% of occupied dwellings, wood on 13%, zinc on 3% and palm board on 2%; concrete roofs on 51% and zinc on 47.5% (dom-1, dom-2); with the 18% that are apartments (dom-5) taken out as block and concrete, other dwellings come to about 78% block and about 58% zinc roofs (the compiler's estimate). The board house went from 0.12 to 0.16; with the zinc-walled house the pack's houses not of block sum to 19%. Literature: pine or palm boards, a gable roof of zinc, a front gallery, two strong colours (dom-9); plainer in the south (dom-10). Thatch was taken off its roof: cane and yagua cover 0.1% of dwellings (dom-2). Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class detached_house; sources dom-1;dom-8;dom-9;dom-10"
   },
   "dom-casa-plato": {
    "description": "The ordinary town house: one storey of rendered block under a cast slab (techo de plato), painted a strong or pastel colour, with louvre windows behind iron grilles, a tiled front gallery and a carport (marquesina) under the same slab.",
-   "evidence": "The type is very familiar; weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: the 2022 census counts block or concrete walls on 82% of occupied dwellings, wood on 13%, zinc on 3% and palm board on 2%; concrete roofs on 51% and zinc on 47.5% (dom-1, dom-2); with the 18% that are apartments (dom-5) taken out as block and concrete, other dwellings come to about 78% block and about 58% zinc roofs (the compiler's estimate). The draft had over half of houses under a slab; this look went from 0.30 to 0.20 so that the pack's houses under a slab sum to about 41%. The split between the slab-roofed looks is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class detached_house; sources dom-1;dom-2;dom-5"
   },
-  "dom-casa-victoriana": {
-   "description": "A weatherboarded house of the 1880s to 1920s with tall louvred doors, a gallery with turned posts and fretwork, and a steep zinc roof: Puerto Plata, San Pedro de Macoris, Montecristi, Sanchez and old Santiago.",
-   "evidence": "The type is well known in those towns; nationally it is rare and the weight is a guess. The writer's general knowledge of the country, not the survey; no sources consulted.",
+  "dom-casa-zinc": {
+   "description": "A small house of zinc sheet nailed to a timber frame, walls and roof alike, bare or painted, with board shutters: the poorest town districts, river-bank barrios and bateyes.",
+   "evidence": "Statistics: 102,920 occupied dwellings, 2.8%, have zinc walls, 4.5% in rural areas (dom-1). New in this version, in place of the timber house with fretwork, which is real (dom-11, dom-17) but far rarer. A photograph's description mentions batey shacks of reused materials (dom-29). Form and size are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class detached_house; sources dom-1;dom-29"
   },
   "dom-colmado": {
    "description": "A colmado, cafeteria, banca, repair shop or salon in a one-storey block building or the ground floor of a house: wide openings with steel shutters, a slab awning, walls painted in a brand's colours.",
-   "evidence": "The colmado is on almost every corner; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 88,244 dwellings share a building with a business (dom-5). No source describes shops; the look and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class shop_commercial; sources dom-5"
   },
   "dom-edificio-barrio": {
    "description": "A barrio house grown to three or four storeys of flats and rented rooms, with a shop below, a painted front and bare block sides.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 93,827 dwellings are rooms in a cuartería or at the back of a lot (dom-5). Literature: most housing is self-built (dom-12). The look and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class apartment; sources dom-5;dom-12"
   },
   "dom-edificio-comercial-centro": {
    "description": "A two- or three-storey concrete building of the 1940s to 1970s on a commercial street such as Avenida Duarte or Calle del Sol, with shops behind shutters under a canopy and signs covering the upper floors.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: an early three-level commercial building at San Pedro de Macorís (dom-18). The look and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class shop_commercial; sources dom-18"
   },
   "dom-edificio-cuatro-niveles": {
    "description": "A four-storey block-and-slab apartment building with two flats to a floor, balconies on the front, parking behind a gate on the ground floor or in front: the commonest new housing of Santo Domingo and Santiago, four storeys because a fifth would need a lift.",
-   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: apartments are 681,247 dwellings, 18.4%, up from 13.7% in 2018; 57% are around the capital (dom-5, dom-6). No source describes the ordinary apartment building or gives its height; the look and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class apartment; sources dom-5;dom-6"
   },
   "dom-edificio-oficinas-concreto": {
    "description": "A four- to ten-storey concrete-frame office, bank, clinic or government building with bands of tinted windows, rendered and painted, on the avenues of Santo Domingo and Santiago.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: reinforced concrete frames with sun-control screens in the 20th century (dom-11). Form and weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class office; sources dom-11"
   },
   "dom-enramada-zinc": {
    "description": "A roof of zinc on posts with open or part-sheeted sides, for stock, produce, a vehicle or drying.",
-   "evidence": "Weight is judgement. Open sides cannot be drawn; sheet walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class rural_farm; no source for this look"
   },
   "dom-granja-avicola": {
    "description": "A very long low building with half-height block walls, mesh above and a zinc roof, in groups: the poultry and pig farms of the Cibao around Moca and Licey.",
-   "evidence": "Weight is judgement. Mesh is drawn as a strip window. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: poultry is the main meat (dom-22). Form and weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class rural_farm; sources dom-22"
   },
   "dom-multifamiliar-estatal": {
    "description": "A plain four- or five-storey walk-up block of small flats with open stairs, built by the state in long rows (multifamiliares) from the 1960s on, repainted in bright colours.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: large state housing projects in 1966-78 (dom-15). Form and weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class apartment; sources dom-15"
   },
   "dom-nave-zona-franca": {
    "description": "A long low factory or warehouse (nave) with painted block walls and a metal sheet roof on steel frames, repeated in rows in the free zones of Santiago, San Pedro de Macoris, La Romana and Haina and along the highways.",
-   "evidence": "Free-zone sheds are a large part of Dominican industry; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: about 50 free zones with some 500 companies (dom-21), 15 parks in Santiago (dom-14), one at La Romana (dom-19). No source describes the sheds; form and weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class industrial; sources dom-14;dom-19;dom-21"
   },
   "dom-plaza-comercial": {
    "description": "A plaza: two or three storeys of glazed shop and office units along open galleries, set back behind parking on an avenue.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class shop_commercial; no source for this look"
   },
   "dom-rancho-cana": {
    "description": "A long shelter with a steep roof of palm thatch (cana) over low board or pole walls: the tobacco-curing ranchos of the Cibao and field shelters elsewhere.",
-   "evidence": "The tobacco ranchos are characteristic of the Cibao; the national weight is a guess. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: cane and yagua roofs are on 0.3% of rural dwellings (dom-2), which says thatch is rare but does not count barns. Literature: tobacco is grown in the Cibao (dom-22). Lowered from 0.12 to 0.07; whether the thatched rancho is still common is not known. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class rural_farm; sources dom-2;dom-22"
   },
   "dom-residencia": {
    "description": "A one- or two-storey house in a planned suburb (residencial or urbanizacion) of Santo Domingo or Santiago: white or cream render, a double carport, a terrace, strips of clay tile along the edges of the slab.",
-   "evidence": "Weight is judgement. Tile-edged slabs cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 18% of dwellings have five rooms or more (dom-3); urban roofs are 60% concrete (dom-2). No source describes the suburban house; the look and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class detached_house; sources dom-2;dom-3"
   },
   "dom-torre-mediana": {
    "description": "A seven- to twelve-storey apartment building of the central districts of Santo Domingo and Santiago: white and grey render, dark glass, glass-fronted balconies, parking floors below.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: dense residential towers across the capital's central districts (dom-13); high-rise housing in Santiago since the 1990s (dom-14). Height and weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class apartment; sources dom-13;dom-14"
   },
   "dom-torre-residencial": {
-   "description": "A 15- to 35-storey apartment tower on a single house lot in Piantini, Naco, Bella Vista or along Avenida Anacaona: a slim painted concrete shaft with one or two flats a floor, glass-fronted balconies and several parking floors at the base.",
-   "evidence": "Santo Domingo's residential towers are numerous and well known; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A 15- to 42-storey apartment tower on a single house lot in Piantini, Naco, Bella Vista or along Avenida Anacaona: a slim painted concrete shaft with one or two flats a floor, glass-fronted balconies and several parking floors at the base.",
+   "evidence": "Literature and data: a 42-floor residential tower of 2008 on Avenida Anacaona among many tall buildings (dom-24); the capital's ten tallest are 110 m to 161 m (dom-25); towers in Naco, Piantini and Bella Vista (dom-13). The typical height went from 20 to 24 storeys; the weight is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class office; sources dom-13;dom-24;dom-25"
   },
   "dom-townhouse-residencial": {
    "description": "One of a row of identical two-storey houses in a closed residencial on the edge of Santo Domingo or Santiago, with a parking space in front.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: row houses 2.7% of dwellings (dom-5). No source describes gated estates; the look and its weight are judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class terrace_row; sources dom-5"
   },
   "dom-vivienda-social": {
    "description": "One unit of the joined single-storey houses of a government or developer low-cost estate, painted in alternating colours.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: row houses 2.7% of dwellings (dom-5). Literature: large state housing projects in 1966-78 (dom-15). The weight is judgement. Colours, windows, doors and details are judgement: no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DOM.md, region dom-country, class terrace_row; sources dom-5;dom-15"
   }
  }
 }

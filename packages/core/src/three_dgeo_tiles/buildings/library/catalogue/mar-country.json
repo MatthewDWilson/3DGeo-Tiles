@@ -6,183 +6,183 @@
  "looks": {
   "mar-arcaded-shop-row": {
    "description": "Shops under a continuous arcade along a main street or a market square, in the planned town centres.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-art-deco-block": {
    "description": "The white block of the colonial-era new towns, above all central Casablanca: five to seven floors, rounded corners, long balconies, an arcade at the ground.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature and statistics: Art Deco and neo-Moorish blocks of the colonial new towns, at most four storeys under the 1914 rules (mar-15, mar-19); only 7.4% of urban dwellings were over 50 years old in 2024 (mar-6). Weight halved from 0.10 to 0.05.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-block-animal-shed": {
    "description": "A low shed for sheep, goats or cattle of bare block under a single-pitch sheet roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-block-farmhouse": {
    "description": "The newer farm house: rendered concrete block, one floor and a flat roof, with a wing of stores.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: modern houses hold 37.6% of rural households in 2024 (mar-6), but most stand in villages and are drawn as houses. Weight lowered from 0.27 to 0.18; judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-economic-row-house": {
    "description": "One house of a row. A small two-floor house in a state or developer low-cost estate, identical down the street.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: the 8 by 8 m cell of the 1950s and the economic housing estates that followed (mar-13, mar-18). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-garage-shop-row": {
    "description": "Small shops, cafes and workshops behind steel garage doors, one bay each, with a floor of rooms above.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: ground floors of modern Moroccan houses taken over by trade (mar-13). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-hollow-block-unfinished-house": {
    "description": "The same house not yet finished: bare red hollow brick or grey block in a concrete frame, rendered only on the street side or not at all.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: houses built in phases with starter bars left for more floors, frames with hollow block (mar-12). The unrendered share is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-ksar-earth-row-house": {
    "description": "One house of a row. A rammed-earth house built against its neighbours inside a ksar of the southern valleys.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: attached earth houses inside the fortified villages of the south (mar-15, mar-17), a small and shrinking part of the traditional 5.2% (mar-2). Weight lowered from 0.05 to 0.03.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-medina-courtyard-house": {
    "description": "One house of a row. The house of the medina: blank lime-washed walls to the lane, one studded door, rooms opening onto an inner court, a roof terrace.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: traditional Moroccan houses hold 5.2% of households in 2014 against 51.6% in modern ones, and 2.6% of urban households in 2024 (mar-2, mar-6); courtyard houses with almost blank outer walls (mar-15, mar-16). Weight lowered from 0.12 to 0.07.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-modern-moroccan-house": {
    "description": "One house of a row. The commonest town house in the country: ground and two floors on a plot of about 80 to 120 square metres, wall to wall, a garage or shop door at the ground, a projecting upper front with wide windows, a roof terrace with a wash room.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. The writer is confident of the type; the share is a guess.",
+   "evidence": "Statistics: the modern Moroccan house holds 51.6% of households in 2014 and 65.4% of urban households in 2024 (mar-2, mar-6); it is the house of ground floor plus two with trade at the street (mar-13). Weight raised from 0.40 to 0.45. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-north-white-blue-house": {
    "description": "One house of a row. The lime-washed house of Tangier, Tetouan, Chefchaouen and Asilah: white, with blue doors, shutters and lower walls.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature and photographs: blue and white houses of the northern mountain towns (mar-21, mar-26). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-ochre-apartment-block": {
    "description": "The apartment building of Marrakech and the south, in the required red-pink ochre, usually no more than five floors.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics as for the social block; the ochre is that of Marrakesh (mar-22). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-ochre-hotel-office": {
    "description": "A hotel or office of Marrakech, Agadir's hinterland and the south in red-pink ochre, kept low.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-ochre-row-house": {
    "description": "One house of a row. The same house in Marrakech, Ouarzazate and the south, where rules require the red-pink earth colour.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Same type and statistics as the modern Moroccan house (mar-2, mar-13); the red ochre is that of Marrakesh (mar-22). Weight and hex values are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-pise-farmstead": {
    "description": "The farmstead of the plains and the south: low rammed-earth ranges of rooms, stores and byres round a walled yard, blank to the outside.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: in the High Atlas earthquake zone 34.6% of dwellings have pisé or mud-brick walls and 51.6% earth roofs on timber (mar-5); 9.8% of households nationally (mar-3). Weight 0.26 (was 0.28).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-pise-house": {
    "description": "The earth house of the Atlas foothills, the Haouz and the Draa, Dades and Ziz valleys: thick rammed-earth walls the colour of the ground, rooms round a small court, few and small openings, a flat earth roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: pisé or mud brick houses 9.8% of households in the 2014 census sample (mar-3) and 34.6% of dwellings in the High Atlas earthquake zone (mar-5); earth roofs on timber 13.8% of households (mar-4). Weight raised from 0.15 to 0.22. Sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-poultry-house": {
    "description": "The long narrow poultry house of the Atlantic plains: block walls, a ventilation band, a low sheet roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-rendered-block-with-shops": {
    "description": "The ordinary city apartment building on a boulevard: five or six floors of white or cream render over shops and cafes, wide windows and balconies.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics as for the social block (mar-2, mar-6). The type and its weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-rendered-office-block": {
    "description": "The ordinary office, bank branch or administration: white or cream render, bands of windows, shops at the ground.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-rendered-residential-tower": {
    "description": "A white rendered tower of twelve to eighteen floors with balconies, in Casablanca, Rabat and Tangier. Towers are few in Morocco.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-rendered-workshop": {
    "description": "A small factory, garage or store in an industrial quarter: rendered block walls, a wide steel door, a slab roof, sometimes a floor of offices or rooms above.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Dataset: the exposure model classes three quarters of industrial buildings as masonry or concrete and single-storey (mar-10); it is a model. Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-rif-pitched-roof-house": {
    "description": "The house of the rainy Rif and the north-west: whitewashed walls under a pitched roof of sheet metal (once thatch or tile).",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. The writer is least sure of this look's share.",
+   "evidence": "Statistics: sheet roofs cover 2.3% of households and timber or tile roofs 2.1% (mar-4). Where they are is not stated; the Rif attribution and the weight (0.05, was 0.07) are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-rural-block-house": {
    "description": "The house of the villages and small towns: concrete block or hollow brick, rendered and painted white, cream or the local earth colour, one or two floors, a flat roof with a stair hut, small grilled windows.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: modern houses rose from 25.9% to 37.6% of rural households between 2014 and 2024 (mar-6); 75.1% of households have walls of concrete, fired brick or block and 76.3% a slab roof (mar-3, mar-4). Weight 0.21 (was 0.25) once stone and earth took their census share. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-social-housing-block": {
    "description": "The low-cost block built in very large numbers round every city since the 1990s: ground and four floors without a lift, plain render in white, cream and one accent colour, small windows with grilles.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: apartments hold 17.5% of urban households in 2014 and 24.4% in 2024, and were 30.4% of urban dwellings under ten years old (mar-2, mar-6); shanty-town households are being rehoused in apartment complexes (mar-20). Weight raised from 0.30 to 0.33; the split between kinds of recent block is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-standing-residence-block": {
    "description": "A recent middle-class 'residence': white and beige render with stone or timber-look panels, glazed balconies, a guarded entrance.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics as for the social block (mar-2, mar-6). The type and its weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-stone-farm-building": {
    "description": "A rubble-stone byre or store in the Atlas, flat-roofed and nearly windowless.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: stone walls house 14.1% of households nationally, more than earth (mar-3), and lead in Chichaoua and Azilal (mar-5). Weight raised from 0.10 to 0.26.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-stone-mountain-house": {
    "description": "The house of the High and Middle Atlas villages: dry or earth-mortared rubble stone, dark against the slope, stepped on the hillside, a flat earth roof. It also carries the dark share: dark houses are otherwise rare in Morocco.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: stone walls house 14.1% of households in the 2014 census sample, 7.4% laid in mortar and 6.7% in earth (mar-3), nearly all in rural-type dwellings (22.8% of households, mar-2); stone leads in Chichaoua and Azilal (mar-5); walls 40-90 cm thick, one to three storeys (mar-12). Weight raised from 0.08 to 0.24; roof set to the earth roof colours. Sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-unrendered-row-house": {
    "description": "One house of a row. A house in a new or informal district, still in bare hollow brick, waiting for its next floor and its render.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: houses built in phases and left with bare block (mar-12). Share is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-villa-green-tile": {
    "description": "A villa in the neo-Moroccan manner: white walls and low roofs of green glazed tile, arched openings.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: whitewash with green roof tile on colonial-era buildings (mar-19); tile or timber roofs are 2.1% of households (mar-4). Weight halved to 0.04.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   },
   "mar-villa-rendered": {
    "description": "The villa of the planned districts of Rabat, Casablanca, Fes and Tangier: two floors of white or cream render, an L plan, a flat roof with a terrace, behind a garden wall.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: villas house 3.2% of households (mar-2) and average about 282 m2 (mar-8); villa quarters on plots of 1,500 to 3,000 m2 (mar-14). Weight lowered from 0.25 to 0.14, still above the census share because packs are weighted to towns. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MAR.md"
   }
  }
 }

@@ -132,3 +132,110 @@ These are open; the answers go into the next version of this page, and the table
 ### Joining and checking
 
 `scripts/catalogue/building_styles_join.py` writes `tables/regions.csv`, `tables/classes.csv` and `tables/sources.csv` from the per-country files and checks the rules above (headers, seven classes per region, share lists that sum to 1, colours, source ids). A unit test runs the same check.
+
+## Country-wide surveys (25 December 2026)
+
+The owner asked for country-wide style packs for as many countries as possible, each backed by a survey (hub #41, 2026-12-23). For these countries the survey treats **the whole country as one region**, `<iso3>-country`, with `units` left empty: one row per building class, seven rows a country. This is an exception to the region rule above, made to get a first pack for every country. Each page lists the regions the country would need.
+
+90 countries, 630 rows and 2,388 sources, of which 499 are statistics. Each page was compiled by desk research in one sitting, through web search and page reading only, and has **not been checked by a person**.
+
+| Country | Medium-confidence rows (of 7) | Rows resting on statistics | Sources | Statistics among them | Pack confidence |
+|---|---|---|---|---|---|
+| [Albania](ALB.md) | 2 | 6 | 24 | 4 | medium |
+| [Algeria](DZA.md) | 1 | 3 | 28 | 7 | low |
+| [Argentina](ARG.md) | 1 | 2 | 25 | 4 | low |
+| [Armenia](ARM.md) | 1 | 3 | 33 | 3 | low |
+| [Austria](AUT.md) | 2 | 5 | 21 | 3 | low |
+| [Azerbaijan](AZE.md) | 0 | 2 | 25 | 2 | low |
+| [Bangladesh](BGD.md) | 2 | 2 | 28 | 2 | low |
+| [Belarus](BLR.md) | 1 | 2 | 22 | 3 | low |
+| [Belgium](BEL.md) | 3 | 3 | 24 | 6 | medium |
+| [Bolivia](BOL.md) | 1 | 4 | 22 | 4 | low |
+| [Bosnia and Herzegovina](BIH.md) | 1 | 2 | 22 | 3 | low |
+| [Bulgaria](BGR.md) | 1 | 2 | 23 | 6 | low |
+| [Chile](CHL.md) | 2 | 3 | 22 | 6 | low |
+| [China](CHN.md) | 3 | 3 | 31 | 10 | medium |
+| [Colombia](COL.md) | 0 | 3 | 21 | 6 | low |
+| [Costa Rica](CRI.md) | 2 | 4 | 25 | 8 | low |
+| [Croatia](HRV.md) | 0 | 4 | 27 | 5 | low |
+| [Cuba](CUB.md) | 0 | 2 | 24 | 3 | low |
+| [Czechia](CZE.md) | 2 | 2 | 28 | 8 | medium |
+| [Côte d'Ivoire](CIV.md) | 2 | 4 | 28 | 4 | low |
+| [Denmark](DNK.md) | 1 | 3 | 24 | 3 | low |
+| [Dominican Republic](DOM.md) | 2 | 4 | 29 | 8 | low |
+| [Ecuador](ECU.md) | 1 | 2 | 21 | 4 | low |
+| [Egypt](EGY.md) | 0 | 1 | 30 | 6 | low |
+| [Estonia](EST.md) | 2 | 2 | 30 | 7 | low |
+| [Ethiopia](ETH.md) | 1 | 3 | 24 | 6 | low |
+| [Fiji](FJI.md) | 2 | 2 | 22 | 4 | low |
+| [Finland](FIN.md) | 3 | 6 | 34 | 9 | medium |
+| [France](FRA.md) | 2 | 2 | 34 | 8 | medium |
+| [Georgia](GEO.md) | 1 | 2 | 26 | 5 | low |
+| [Ghana](GHA.md) | 2 | 5 | 21 | 2 | low |
+| [Greece](GRC.md) | 2 | 5 | 28 | 11 | medium |
+| [Guatemala](GTM.md) | 1 | 2 | 31 | 6 | low |
+| [Honduras](HND.md) | 1 | 3 | 24 | 4 | low |
+| [Hungary](HUN.md) | 2 | 2 | 25 | 3 | medium |
+| [Iceland](ISL.md) | 2 | 2 | 31 | 8 | medium |
+| [India](IND.md) | 1 | 4 | 28 | 3 | low |
+| [Indonesia](IDN.md) | 1 | 2 | 25 | 8 | low |
+| [Iran](IRN.md) | 0 | 3 | 27 | 3 | low |
+| [Ireland](IRL.md) | 1 | 3 | 26 | 7 | low |
+| [Israel](ISR.md) | 1 | 3 | 28 | 8 | low |
+| [Italy](ITA.md) | 0 | 3 | 28 | 5 | low |
+| [Jamaica](JAM.md) | 1 | 3 | 35 | 9 | low |
+| [Japan](JPN.md) | 2 | 3 | 30 | 8 | medium |
+| [Kazakhstan](KAZ.md) | 2 | 4 | 25 | 7 | medium |
+| [Kenya](KEN.md) | 1 | 3 | 30 | 12 | low |
+| [Kyrgyzstan](KGZ.md) | 2 | 3 | 34 | 5 | low |
+| [Latvia](LVA.md) | 2 | 6 | 30 | 7 | medium |
+| [Lithuania](LTU.md) | 1 | 4 | 31 | 3 | low |
+| [Malaysia](MYS.md) | 3 | 3 | 24 | 9 | medium |
+| [Mexico](MEX.md) | 1 | 3 | 20 | 4 | low |
+| [Montenegro](MNE.md) | 1 | 3 | 31 | 6 | low |
+| [Morocco](MAR.md) | 2 | 4 | 28 | 8 | low |
+| [Nepal](NPL.md) | 1 | 1 | 23 | 5 | low |
+| [Netherlands](NLD.md) | 3 | 3 | 31 | 6 | medium |
+| [Nigeria](NGA.md) | 1 | 4 | 30 | 9 | low |
+| [North Macedonia](MKD.md) | 0 | 0 | 34 | 9 | low |
+| [Norway](NOR.md) | 3 | 4 | 36 | 6 | medium |
+| [Pakistan](PAK.md) | 1 | 2 | 31 | 3 | low |
+| [Panama](PAN.md) | 2 | 4 | 26 | 5 | low |
+| [Papua New Guinea](PNG.md) | 0 | 2 | 31 | 10 | low |
+| [Peru](PER.md) | 3 | 4 | 23 | 2 | low |
+| [Philippines](PHL.md) | 1 | 3 | 27 | 1 | low |
+| [Poland](POL.md) | 2 | 2 | 25 | 4 | low |
+| [Portugal](PRT.md) | 2 | 3 | 26 | 8 | medium |
+| [Qatar](QAT.md) | 0 | 4 | 26 | 7 | low |
+| [Romania](ROU.md) | 2 | 2 | 37 | 2 | low |
+| [Russia](RUS.md) | 0 | 0 | 29 | 1 | low |
+| [Rwanda](RWA.md) | 2 | 3 | 23 | 3 | low |
+| [Saudi Arabia](SAU.md) | 0 | 2 | 23 | 3 | low |
+| [Senegal](SEN.md) | 2 | 4 | 21 | 3 | low |
+| [Serbia](SRB.md) | 1 | 2 | 25 | 5 | low |
+| [Singapore](SGP.md) | 1 | 3 | 32 | 7 | low |
+| [Slovakia](SVK.md) | 2 | 2 | 24 | 7 | medium |
+| [Slovenia](SVN.md) | 2 | 2 | 21 | 7 | medium |
+| [South Africa](ZAF.md) | 1 | 2 | 30 | 10 | low |
+| [South Korea](KOR.md) | 2 | 4 | 21 | 8 | low |
+| [Sri Lanka](LKA.md) | 1 | 4 | 22 | 4 | medium |
+| [Sweden](SWE.md) | 2 | 3 | 18 | 5 | medium |
+| [Taiwan](TWN.md) | 0 | 0 | 26 | 3 | low |
+| [Tanzania](TZA.md) | 2 | 7 | 23 | 4 | low |
+| [Thailand](THA.md) | 1 | 4 | 31 | 5 | low |
+| [Tunisia](TUN.md) | 2 | 3 | 24 | 5 | medium |
+| [Türkiye](TUR.md) | 2 | 2 | 20 | 1 | low |
+| [Uganda](UGA.md) | 1 | 3 | 28 | 7 | low |
+| [Ukraine](UKR.md) | 1 | 2 | 20 | 3 | low |
+| [United Arab Emirates](ARE.md) | 0 | 5 | 26 | 9 | low |
+| [Uruguay](URY.md) | 2 | 3 | 27 | 8 | medium |
+| [Venezuela](VEN.md) | 1 | 2 | 26 | 7 | low |
+| [Vietnam](VNM.md) | 1 | 2 | 25 | 4 | low |
+
+- **No row has high confidence.** 124 rows are medium and 506 are low. 22 packs are medium and 68 are low.
+- **What the surveys changed in the packs:** mostly the weights between looks. The drafts, written from general knowledge, gave too much weight to recent houses, two-storey houses and large panel blocks; censuses by building period, storeys, and wall and roof material corrected that.
+- **No photograph was viewed.** The page reader returns a page's text, not its images, so photograph sources record the page, author and licence only. Every colour, window and roof-form share is still judgement.
+- **Shop, office and industrial rows** are mostly empty: almost no source describes ordinary commercial buildings.
+- **Statistics read at second hand:** where a statistics office refused the request, figures were taken from a report of them (press or a secondary paper), and the row says so. Some tables are unweighted sample counts from survey catalogues, marked in the notes.
+- **Sources read by script:** for ten countries (China, Taiwan, India, Bangladesh, Indonesia, Malaysia, Singapore, Nepal, Japan, South Korea) the compiler read some sources with its own script while the web tools were at their usage limit. That was outside the method; the rule was then tightened. The owner chose to keep those sources (hub #41, 2026-12-25), and each of those pages ends with a note saying which they are.
+- **Confidence set by the styles agent:** the packs of Denmark, Chile, the Philippines, Türkiye and Algeria were lowered from medium to low when staged; each note says why.

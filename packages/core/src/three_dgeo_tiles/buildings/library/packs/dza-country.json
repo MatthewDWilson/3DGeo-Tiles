@@ -1,123 +1,21 @@
 {
  "format": 1,
  "id": "dza-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "dza-country",
  "name": "Algeria",
- "description": "Country-wide first draft. Concrete-frame houses and family buildings filled with red hollow clay block, left bare for years or rendered cream, ochre and pink, with a garage or shop at the ground and a flat roof; state housing estates of rendered five-storey blocks and towers around every city; white French-colonial blocks and tile-roofed villas in the northern city centres; stone and tile in Kabylie; earth and ochre render in the Sahara.",
+ "description": "Country-wide draft, revised from the survey. Flat-roofed concrete-frame family houses of two or three floors over a garage or shop, faced in cream, ochre and pink cement render or left for years in bare hollow brick and block (six dwellings in ten are individual houses); ranks of rendered state housing blocks around every town, the bulk of the apartments since 1999; a remainder of traditional houses, of colonial blocks and tile-roofed houses in the northern centres and Kabylie, and of earth and ochre render in the Sahara.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/DZA.md",
   "confidence": "low",
-  "note": "First draft from the writer's general knowledge, not the survey: no sources were consulted and nothing is measured. Every weight, size and colour is judgement. Not yet looked at by the owner."
+  "note": "Revised from the country survey of 25 December 2026 (desk research, not checked by a person). The house weights rest on the 2008 census by type of construction and on the roof and wall materials of two household surveys (case counts); the apartment weights on the 2008 census and on the dwellings completed by programme from 1999 to 2018 as a minister reported them. On that basis confidence is medium, with these limits: the split between bare brick and render is a reading of an ambiguous survey answer, the census does not separate detached from attached houses, and no table of storeys or age was found. Every size and colour, and every weight outside houses and apartments, is judgement; no photograph could be viewed. Not yet looked at by the owner. Confidence set to low when the pack was staged: the census table and housing-programme figures were read at second hand, and their items do not sum to the stated total."
  },
  "looks": {
   "detached_house": [
    {
-    "id": "dza-bare-block-frame-house",
-    "label": "Unrendered hollow-block and concrete-frame house",
-    "weight": 0.27,
-    "eras": "1980-now",
-    "wall": {
-     "material": "hollow_clay_block",
-     "palette": [
-      {
-       "colour": "#b5694a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#a85c40",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c0765a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9c5540",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.05
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.6,
-     "storey_m": 3.0,
-     "width": 0.3,
-     "height": 0.45,
-     "sill_m": 1.0,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3f44",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.15
-      },
-      {
-       "colour": "#7a3b32",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.8,
-      "membrane": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5aa98",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9c9488",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c8c0b0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a8074",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.5,
-     "kind": "concrete balcony"
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 11.0,
-     "depth_m": 12.0,
-     "roof_form": "flat"
-    }
-   },
-   {
     "id": "dza-rendered-villa-flat-roof",
     "label": "Rendered and painted villa with a flat roof",
-    "weight": 0.27,
+    "weight": 0.36,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -226,9 +124,309 @@
     }
    },
    {
+    "id": "dza-bare-block-frame-house",
+    "label": "Unrendered hollow-block and concrete-frame house",
+    "weight": 0.26,
+    "eras": "1980-now",
+    "wall": {
+     "material": "hollow_clay_block",
+     "palette": [
+      {
+       "colour": "#b5694a",
+       "weight": 0.32
+      },
+      {
+       "colour": "#a85c40",
+       "weight": 0.24
+      },
+      {
+       "colour": "#c0765a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#9c988e",
+       "weight": 0.12
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "concrete balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 11.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "dza-haouch-courtyard-house",
+    "label": "Single-storey courtyard house",
+    "weight": 0.13,
+    "eras": "to 1980",
+    "note": "The closed courtyard is drawn as a U plan.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f4f2ec",
+       "weight": 0.55
+      },
+      {
+       "colour": "#ebe6da",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0d8c4",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.18,
+     "height": 0.25,
+     "sill_m": 1.3,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f5f98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a6a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "clay_barrel_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 12.0,
+     "roof_form": "flat",
+     "plan": "U",
+     "wing_m": [
+      5.0,
+      6.0
+     ]
+    }
+   },
+   {
+    "id": "dza-saharan-ochre-house",
+    "label": "Ochre flat-roofed house of the south",
+    "weight": 0.08,
+    "eras": "1960-now",
+    "note": "Arched openings and the parapet wall of the terrace cannot be given.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d8b078",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c89c66",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e0c090",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c88a5a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.18,
+     "height": 0.25,
+     "sill_m": 1.3,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a88c66",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a8468",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5aa98",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
     "id": "dza-villa-tile-roof",
     "label": "Rendered villa with a red tile roof",
-    "weight": 0.15,
+    "weight": 0.07,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -348,124 +546,27 @@
     }
    },
    {
-    "id": "dza-colonial-villa",
-    "label": "French-colonial villa with shutters",
-    "weight": 0.07,
-    "eras": "1890-1960",
+    "id": "dza-sheet-roof-block-house",
+    "label": "Single-storey block house with a sheet roof",
+    "weight": 0.06,
+    "eras": "1960-now",
     "wall": {
      "material": "render_rough",
      "palette": [
       {
-       "colour": "#ece4d0",
-       "weight": 0.4
+       "colour": "#e6dcc8",
+       "weight": 0.35
       },
       {
-       "colour": "#f2efe6",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e0cfa8",
-       "weight": 0.2
-      },
-      {
-       "colour": "#d8b8a0",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 3.6,
-     "width": 0.32,
-     "height": 0.52,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      2
-     ],
-     "shutters": 0.7
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2f5f98",
-       "weight": 0.4
-      },
-      {
-       "colour": "#3a6a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      }
-     ]
-    },
-    "porch": {
-     "kind": "stoop",
-     "depth_m": 1.2,
-     "width_share": 0.2
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b0563c",
-       "weight": 0.45
-      },
-      {
-       "colour": "#a04a34",
+       "colour": "#d8ccb0",
        "weight": 0.25
       },
       {
-       "colour": "#c06a4a",
-       "weight": 0.2
+       "colour": "#a8a59c",
+       "weight": 0.25
       },
       {
-       "colour": "#8f4a38",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 10.0,
-     "roof_form": "hip",
-     "pitch_deg": 28
-    }
-   },
-   {
-    "id": "dza-haouch-courtyard-house",
-    "label": "Single-storey courtyard house",
-    "weight": 0.1,
-    "eras": "to 1980",
-    "note": "The closed courtyard is drawn as a U plan.",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#f4f2ec",
-       "weight": 0.55
-      },
-      {
-       "colour": "#ebe6da",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e0d8c4",
+       "colour": "#b5694a",
        "weight": 0.15
       }
      ]
@@ -475,78 +576,74 @@
     },
     "windows": {
      "shape": "square",
-     "bay_m": 4.0,
+     "bay_m": 3.8,
      "storey_m": 3.0,
-     "width": 0.18,
-     "height": 0.25,
-     "sill_m": 1.3,
+     "width": 0.35,
+     "height": 0.42,
+     "sill_m": 1.0,
      "frame_m": 0.07,
      "panes": [
-      1,
+      2,
       1
      ]
     },
     "door": {
      "palette": [
       {
-       "colour": "#2f5f98",
-       "weight": 0.4
-      },
-      {
-       "colour": "#3a6a8a",
-       "weight": 0.2
+       "colour": "#3a3f44",
+       "weight": 0.3
       },
       {
        "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
        "weight": 0.2
       },
       {
-       "colour": "#3a6a4a",
-       "weight": 0.2
+       "colour": "#243a55",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
       }
      ]
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.7,
-      "clay_barrel_tile": 0.3
+      "fibre_cement": 0.6,
+      "corrugated_metal": 0.4
      },
      "fallback_palette": [
       {
-       "colour": "#b5aa98",
-       "weight": 0.4
+       "colour": "#a8a59c",
+       "weight": 0.5
       },
       {
-       "colour": "#9c9488",
+       "colour": "#b8b4aa",
        "weight": 0.3
       },
       {
-       "colour": "#c8c0b0",
+       "colour": "#8f8c84",
        "weight": 0.2
-      },
-      {
-       "colour": "#8a8074",
-       "weight": 0.1
       }
      ],
-     "eaves_m": 0.0
+     "eaves_m": 0.2
     },
     "typical": {
      "storeys": 1,
-     "width_m": 14.0,
-     "depth_m": 12.0,
-     "roof_form": "flat",
-     "plan": "U",
-     "wing_m": [
-      5.0,
-      6.0
-     ]
+     "width_m": 10.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 12
     }
    },
    {
     "id": "dza-kabyle-stone-house",
     "label": "Stone house with a tile roof",
-    "weight": 0.06,
+    "weight": 0.04,
     "eras": "to 1970",
     "wall": {
      "material": "stone_rubble",
@@ -629,216 +726,13 @@
      "roof_form": "gable",
      "pitch_deg": 25
     }
-   },
-   {
-    "id": "dza-saharan-ochre-house",
-    "label": "Ochre flat-roofed house of the south",
-    "weight": 0.08,
-    "eras": "1960-now",
-    "note": "Arched openings and the parapet wall of the terrace cannot be given.",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#d8b078",
-       "weight": 0.35
-      },
-      {
-       "colour": "#c89c66",
-       "weight": 0.25
-      },
-      {
-       "colour": "#e0c090",
-       "weight": 0.2
-      },
-      {
-       "colour": "#c88a5a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 4.0,
-     "storey_m": 3.0,
-     "width": 0.18,
-     "height": 0.25,
-     "sill_m": 1.3,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3f44",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.15
-      },
-      {
-       "colour": "#7a3b32",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a88c66",
-       "weight": 0.5
-      },
-      {
-       "colour": "#9a8468",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b5aa98",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 11.0,
-     "roof_form": "flat"
-    }
    }
   ],
   "attached_house": [
    {
-    "id": "dza-bare-block-row-building",
-    "label": "Unrendered family building in a row",
-    "weight": 0.3,
-    "eras": "1980-now",
-    "wall": {
-     "material": "hollow_clay_block",
-     "palette": [
-      {
-       "colour": "#b5694a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#a85c40",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c0765a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9c5540",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.05
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.6,
-     "storey_m": 3.0,
-     "width": 0.3,
-     "height": 0.45,
-     "sill_m": 1.0,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      },
-      {
-       "colour": "#6b6e70",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3f5d7a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d5a45",
-       "weight": 0.1
-      },
-      {
-       "colour": "#7a3b32",
-       "weight": 0.1
-      }
-     ],
-     "kind": "roller",
-     "width_m": 2.8,
-     "height_m": 2.8
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.8,
-      "membrane": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5aa98",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9c9488",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c8c0b0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a8074",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.5,
-     "kind": "concrete balcony"
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 9.0,
-     "depth_m": 14.0,
-     "roof_form": "flat"
-    }
-   },
-   {
     "id": "dza-rendered-row-building",
     "label": "Rendered family building in a row",
-    "weight": 0.28,
+    "weight": 0.36,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -950,199 +844,118 @@
     }
    },
    {
-    "id": "dza-colonial-town-house",
-    "label": "French-colonial town house",
-    "weight": 0.12,
-    "eras": "1870-1950",
+    "id": "dza-bare-block-row-building",
+    "label": "Unrendered family building in a row",
+    "weight": 0.27,
+    "eras": "1980-now",
     "wall": {
-     "material": "render_rough",
+     "material": "hollow_clay_block",
      "palette": [
       {
-       "colour": "#f2efe6",
-       "weight": 0.4
+       "colour": "#b5694a",
+       "weight": 0.32
       },
       {
-       "colour": "#ece4d0",
-       "weight": 0.3
+       "colour": "#a85c40",
+       "weight": 0.24
       },
       {
-       "colour": "#e0cfa8",
-       "weight": 0.2
+       "colour": "#c0765a",
+       "weight": 0.14
       },
       {
-       "colour": "#c8d4dc",
-       "weight": 0.1
+       "colour": "#a8a59c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#9c988e",
+       "weight": 0.12
       }
      ]
     },
     "trim": {
-     "lightness": 0.1
+     "lightness": -0.05
     },
     "windows": {
      "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 3.6,
-     "width": 0.32,
-     "height": 0.52,
-     "sill_m": 0.9,
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.45,
+     "sill_m": 1.0,
      "frame_m": 0.07,
      "panes": [
       2,
-      2
-     ],
-     "shutters": 0.7
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2f5f98",
-       "weight": 0.4
-      },
-      {
-       "colour": "#3a6a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 0.6,
-      "concrete_slab": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b0563c",
-       "weight": 0.45
-      },
-      {
-       "colour": "#a04a34",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c06a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8f4a38",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "balcony": {
-     "share": 0.5,
-     "kind": "iron balcony"
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 8.0,
-     "depth_m": 12.0,
-     "roof_form": "gable",
-     "pitch_deg": 25
-    }
-   },
-   {
-    "id": "dza-medina-house",
-    "label": "Whitewashed medina house",
-    "weight": 0.08,
-    "eras": "to 1900",
-    "note": "Upper floors jettied on timber brackets and the patio cannot be given.",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#f4f2ec",
-       "weight": 0.55
-      },
-      {
-       "colour": "#ebe6da",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e0d8c4",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 4.0,
-     "storey_m": 3.0,
-     "width": 0.18,
-     "height": 0.25,
-     "sill_m": 1.3,
-     "frame_m": 0.07,
-     "panes": [
-      1,
       1
      ]
     },
     "door": {
      "palette": [
       {
-       "colour": "#2f5f98",
+       "colour": "#8a8f93",
        "weight": 0.4
       },
       {
-       "colour": "#3a6a8a",
-       "weight": 0.2
+       "colour": "#6b6e70",
+       "weight": 0.25
       },
       {
-       "colour": "#6b4a32",
-       "weight": 0.2
+       "colour": "#3f5d7a",
+       "weight": 0.15
       },
       {
-       "colour": "#3a6a4a",
-       "weight": 0.2
+       "colour": "#3d5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
       }
-     ]
+     ],
+     "kind": "roller",
+     "width_m": 2.8,
+     "height_m": 2.8
     },
     "roof": {
      "materials": {
-      "concrete_slab": 1.0
+      "concrete_slab": 0.8,
+      "membrane": 0.2
      },
      "fallback_palette": [
       {
-       "colour": "#d8d4c8",
+       "colour": "#b5aa98",
        "weight": 0.4
       },
       {
-       "colour": "#c8c2b4",
+       "colour": "#9c9488",
        "weight": 0.3
       },
       {
-       "colour": "#e6e3da",
+       "colour": "#c8c0b0",
        "weight": 0.2
       },
       {
-       "colour": "#a8a59c",
+       "colour": "#8a8074",
        "weight": 0.1
       }
      ],
      "eaves_m": 0.0
     },
+    "balcony": {
+     "share": 0.5,
+     "kind": "concrete balcony"
+    },
     "typical": {
      "storeys": 3,
-     "width_m": 7.0,
-     "depth_m": 10.0,
+     "width_m": 9.0,
+     "depth_m": 14.0,
      "roof_form": "flat"
     }
    },
    {
     "id": "dza-lotissement-twin-villa",
     "label": "Semi-detached villa on a subdivision",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1256,9 +1069,109 @@
     }
    },
    {
+    "id": "dza-colonial-town-house",
+    "label": "French-colonial town house",
+    "weight": 0.1,
+    "eras": "1870-1950",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ece4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0cfa8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8d4dc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.6,
+     "width": 0.32,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f5f98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a6a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "concrete_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0563c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#a04a34",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c06a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f4a38",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "iron balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    }
+   },
+   {
     "id": "dza-colonial-cite-row-house",
     "label": "Single-storey estate row house with a tile roof",
-    "weight": 0.06,
+    "weight": 0.08,
     "eras": "1945-1975",
     "wall": {
      "material": "render_rough",
@@ -1319,8 +1232,8 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.7,
-      "fibre_cement": 0.3
+      "clay_pantile": 0.5,
+      "fibre_cement": 0.5
      },
      "fallback_palette": [
       {
@@ -1351,9 +1264,99 @@
     }
    },
    {
+    "id": "dza-medina-house",
+    "label": "Whitewashed medina house",
+    "weight": 0.04,
+    "eras": "to 1900",
+    "note": "Upper floors jettied on timber brackets and the patio cannot be given.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f4f2ec",
+       "weight": 0.55
+      },
+      {
+       "colour": "#ebe6da",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0d8c4",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.18,
+     "height": 0.25,
+     "sill_m": 1.3,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f5f98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a6a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4c8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c8c2b4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6e3da",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
     "id": "dza-ksar-earth-row-house",
     "label": "Earth house in a Saharan ksar",
-    "weight": 0.06,
+    "weight": 0.03,
     "eras": "to 1970",
     "note": "The earth roof is drawn as a slab in an earth colour.",
     "wall": {
@@ -1361,15 +1364,19 @@
      "palette": [
       {
        "colour": "#b08f66",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#a07f5a",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#c09f78",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
       }
      ]
     },
@@ -1437,7 +1444,7 @@
    {
     "id": "dza-social-housing-block",
     "label": "Rendered state housing block",
-    "weight": 0.3,
+    "weight": 0.46,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -1541,13 +1548,13 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.18,
+    "weight": 0.14,
     "note": "The system-built estates of the 1970s and 1980s (ZHUN) around the large cities."
    },
    {
     "id": "dza-private-apartment-block",
     "label": "Private rendered apartment block over shops",
-    "weight": 0.18,
+    "weight": 0.14,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -1656,7 +1663,7 @@
    {
     "id": "dza-colonial-apartment-block",
     "label": "White French-colonial apartment block",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1870-1940",
     "note": "Shutters are blue; a shutter colour cannot be given.",
     "wall": {
@@ -1714,29 +1721,29 @@
     },
     "roof": {
      "materials": {
-      "membrane": 0.5,
-      "clay_pantile": 0.3,
-      "concrete_slab": 0.2
+      "clay_pantile": 0.55,
+      "membrane": 0.3,
+      "concrete_slab": 0.15
      },
      "fallback_palette": [
       {
-       "colour": "#d8d4c8",
+       "colour": "#b0563c",
        "weight": 0.4
       },
       {
-       "colour": "#c8c2b4",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e6e3da",
+       "colour": "#a04a34",
        "weight": 0.2
       },
       {
-       "colour": "#a8a59c",
-       "weight": 0.1
+       "colour": "#d8d4c8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c8c2b4",
+       "weight": 0.15
       }
      ],
-     "eaves_m": 0.0
+     "eaves_m": 0.3
     },
     "balcony": {
      "share": 0.8,
@@ -1744,15 +1751,125 @@
     },
     "typical": {
      "storeys": 5,
-     "width_m": 18.0,
-     "depth_m": 14.0,
+     "width_m": 25.0,
+     "depth_m": 15.0,
+     "roof_form": "hip",
+     "pitch_deg": 22
+    }
+   },
+   {
+    "id": "dza-bare-block-apartment-building",
+    "label": "Unrendered private apartment building",
+    "weight": 0.09,
+    "eras": "1990-now",
+    "wall": {
+     "material": "hollow_clay_block",
+     "palette": [
+      {
+       "colour": "#b5694a",
+       "weight": 0.32
+      },
+      {
+       "colour": "#a85c40",
+       "weight": 0.24
+      },
+      {
+       "colour": "#c0765a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#9c988e",
+       "weight": 0.12
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6b6e70",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 2.8,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "concrete balcony"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 14.0,
+     "depth_m": 16.0,
      "roof_form": "flat"
     }
    },
    {
     "id": "dza-grand-ensemble-bar",
     "label": "Long 1950s to 1960s housing bar",
-    "weight": 0.1,
+    "weight": 0.07,
     "eras": "1950-1970",
     "wall": {
      "material": "render_smooth",
@@ -1845,111 +1962,6 @@
      "depth_m": 11.0,
      "roof_form": "flat"
     }
-   },
-   {
-    "id": "dza-bare-block-apartment-building",
-    "label": "Unrendered private apartment building",
-    "weight": 0.12,
-    "eras": "1990-now",
-    "wall": {
-     "material": "hollow_clay_block",
-     "palette": [
-      {
-       "colour": "#b5694a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#a85c40",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c0765a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9c5540",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.05
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.6,
-     "storey_m": 3.0,
-     "width": 0.3,
-     "height": 0.45,
-     "sill_m": 1.0,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      },
-      {
-       "colour": "#6b6e70",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3f5d7a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d5a45",
-       "weight": 0.1
-      },
-      {
-       "colour": "#7a3b32",
-       "weight": 0.1
-      }
-     ],
-     "kind": "roller",
-     "width_m": 2.8,
-     "height_m": 2.8
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.8,
-      "membrane": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5aa98",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9c9488",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c8c0b0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a8074",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.6,
-     "kind": "concrete balcony"
-    },
-    "typical": {
-     "storeys": 5,
-     "width_m": 14.0,
-     "depth_m": 16.0,
-     "roof_form": "flat"
-    }
    }
   ],
   "shop_office_lowrise": [
@@ -1963,19 +1975,23 @@
      "palette": [
       {
        "colour": "#b5694a",
-       "weight": 0.4
+       "weight": 0.32
       },
       {
        "colour": "#a85c40",
-       "weight": 0.3
+       "weight": 0.24
       },
       {
        "colour": "#c0765a",
-       "weight": 0.2
+       "weight": 0.14
       },
       {
-       "colour": "#9c5540",
-       "weight": 0.1
+       "colour": "#a8a59c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#9c988e",
+       "weight": 0.12
       }
      ]
     },
@@ -3382,9 +3398,9 @@
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "flat": 0.75,
-    "hip": 0.13,
-    "gable": 0.12
+    "flat": 0.84,
+    "gable": 0.1,
+    "hip": 0.06
    },
    "pitch_deg": [
     18,
@@ -3400,9 +3416,9 @@
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "flat": 0.82,
-    "gable": 0.1,
-    "hip": 0.08
+    "flat": 0.9,
+    "gable": 0.06,
+    "hip": 0.04
    },
    "pitch_deg": [
     18,

@@ -1,9 +1,12 @@
-# Tunisia (tun-country): first draft, general knowledge only, no sources
-- Looks: 48 (13 shared `intl-`, 35 own). Houses 7, attached 6, flats 6, shops 7, mid-rise 6, towers 4, sheds 6, farm 6.
-- Most characteristic: white render, flat roofs, blue joinery and iron grilles; the same house standing for years in bare red hollow brick with columns left for another floor; shutter shops under flats.
-- Regions needing their own pack: Greater Tunis (ville nouvelle, new business districts, towers); the Sahel and Sfax (vaulted houses, dense white towns); Djerba and the south-east (menzels, ghorfas, cave houses left out); the north-west (pitched tile roofs, stone); the oases (earth and yellow brick, as at Tozeur).
-- Least sure of: the share of unrendered brick against white render; pitched tile roofs outside the north; the menzel and colonial farm looks; tower weights (few exist).
-- Dark variants: none included; dark-walled buildings are not a Tunisian type.
-- Materials missing: limewash over rubble (render_rough stands in), glazed green roof tile (clay_barrel_tile with a green palette), patterned Tozeur brick, stone cladding panel (metal_panel or a stone base).
-- Cannot be expressed: vaults and domes; courtyard plans fully enclosed (U stands in); blank street walls with one door; arched openings; mashrabiya and window grilles; garden walls; outside stairs to the upper flat; plastic greenhouses.
-- Shutters are given a share where louvred shutters are usual; roller blinds on newer flats are not expressible.
+# Tunisia (tun-country) 0.2.0: draft revised from the survey of 25 December 2026; confidence medium
+- Looks: 48 (13 shared `intl-`, 35 own), ids unchanged; none added or dropped. Houses 7, attached 6, flats 6, shops 7, mid-rise 6, towers 4, sheds 6, farm 6.
+- Change 1, courtyard houses by their census share: `tun-houch` 0.10 to 0.18 (39.2% of rural dwellings), `tun-medina-house` 0.16 to 0.09 (urban courtyard houses are 5% of dwellings); attached and paired houses up (49.1% of dwellings) (tun-2).
+- Change 2, younger apartments: colonial block 0.12 to 0.08, estate block 0.16 to 0.14, up-market residence 0.20 to 0.26. Why: 12% of today's apartments existed in 1975 and 30% in 1994 (tun-1, tun-2). No-LiDAR storeys now run 3 to 9 (four to nine floors, tun-6).
+- Change 3, fewer pitched roofs and fewer residential towers: tiled villa 0.08 to 0.04 and no-LiDAR hips halved (slab on 96.4% of dwellings, tun-1); residential tower 0.30 to 0.18 (the seven tallest buildings are hotels, banks and offices, tun-17).
+- Smaller: unfinished brick row house 0.05 to 0.10 (brick the wall of 26% of households, tun-5; tun-7); two-storey villa up and no-LiDAR houses taller (tun-6, tun-7); colonial town house 0.08 to 0.05 (tun-1).
+- Strongest sources: the censuses of 2014 and 2024 (tun-1, tun-2), the UN-Habitat housing profile (tun-6), Khaldi on self-built facades (tun-7).
+- Confidence medium: house weights rest on census dwelling types, apartment weights on census counts since 1975. Limits: dwellings, not buildings; no storeys; bare brick against render is a reading.
+- Still judgement: every colour (no photograph could be viewed), sizes, the split between kinds of recent apartment building, and all weights for shops, mid-rise, sheds and farm buildings.
+- Regions needing their own pack: Greater Tunis; the Sahel and Sfax; Djerba and the south-east (menzels, granaries, pit houses left out); the north-west; the oases (yellow brick at Tozeur).
+- Materials missing: limewash over rubble (render_rough stands in), glazed green roof tile, patterned Tozeur brick, stone cladding panel.
+- Cannot be expressed: vaults and domes; fully enclosed courtyards (U stands in); blank street walls with one door; arches; window grilles and latticed screens; garden walls; outside stairs to the upper flat; starter bars; roller blinds; plastic greenhouses.

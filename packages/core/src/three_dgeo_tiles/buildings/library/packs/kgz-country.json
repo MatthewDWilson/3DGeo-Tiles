@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "kgz-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "kgz-country",
  "name": "Kyrgyzstan",
  "description": "Kyrgyzstan as a whole: single-storey whitewashed clay and brick houses with gabled fibre-cement roofs and blue window frames in the Chuy valley and round Issyk-Kul; metal-roofed houses of the new settlements round Bishkek; clay courtyard houses in the south; four and five-storey earthquake-series panel blocks; and the brick-faced new towers of Bishkek and Osh.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
+  "survey": "docs/reference/building-styles/KGZ.md",
   "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Kyrgyzstan. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics: three quarters of households live in individual houses and a fifth in flats (census 2009); roofs of sampled households are 69% fibre-cement sheet, 20% metal and 10% concrete slab (survey 2018, unweighted); timber walls are under 1%. What rests on literature: about 40% of buildings earthen and over half masonry; panel blocks 35-40% of multi-storey housing in Bishkek; sizes, storey heights and windows of six building types. The weights of the apartment looks rest on literature, not statistics, so confidence stays low. Colours are judgement: no photograph could be viewed. Nothing is measured: there is no built site. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
@@ -49,19 +49,19 @@
     "2": 0.1,
     "3": 0.08,
     "4": 0.22,
-    "5": 0.3,
-    "9": 0.2,
+    "5": 0.32,
+    "9": 0.18,
     "12": 0.1
    },
-   "storey_m": 2.9,
+   "storey_m": 3.0,
    "roof_forms": {
-    "flat": 0.75,
-    "gable": 0.15,
-    "hip": 0.1
+    "flat": 0.55,
+    "gable": 0.3,
+    "hip": 0.15
    },
    "pitch_deg": [
-    15,
-    28
+    12,
+    25
    ]
   },
   "shop_office_lowrise": {
@@ -151,7 +151,7 @@
    {
     "id": "kgz-whitewashed-clay-house",
     "label": "Whitewashed clay house",
-    "weight": 0.28,
+    "weight": 0.29,
     "eras": "1930 to 1995",
     "wall": {
      "material": "adobe",
@@ -215,8 +215,8 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.7,
-      "corrugated_metal": 0.3
+      "fibre_cement": 0.85,
+      "corrugated_metal": 0.15
      },
      "fallback_palette": [
       {
@@ -236,8 +236,8 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 11.0,
-     "depth_m": 7.0,
+     "width_m": 10.0,
+     "depth_m": 8.0,
      "roof_form": "gable",
      "pitch_deg": 28
     },
@@ -250,7 +250,7 @@
    {
     "id": "kgz-new-settlement-house",
     "label": "New-settlement house",
-    "weight": 0.18,
+    "weight": 0.2,
     "eras": "1990 to today",
     "wall": {
      "material": "render_rough",
@@ -318,25 +318,30 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.7,
-      "pressed_metal_tile": 0.3
+      "corrugated_metal": 0.5,
+      "fibre_cement": 0.4,
+      "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
        "colour": "#7a3a30",
-       "weight": 0.4
+       "weight": 0.2667
       },
       {
        "colour": "#3a5a4a",
-       "weight": 0.2
+       "weight": 0.1333
       },
       {
        "colour": "#3f5a7a",
-       "weight": 0.2
+       "weight": 0.1333
       },
       {
        "colour": "#8a8f93",
-       "weight": 0.2
+       "weight": 0.1333
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.3334
       }
      ],
      "eaves_m": 0.4
@@ -427,8 +432,8 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.6,
-      "corrugated_metal": 0.4
+      "fibre_cement": 0.75,
+      "corrugated_metal": 0.25
      },
      "fallback_palette": [
       {
@@ -471,7 +476,7 @@
    {
     "id": "kgz-brick-house",
     "label": "Soviet-era brick house",
-    "weight": 0.14,
+    "weight": 0.17,
     "eras": "1955 to 1990",
     "wall": {
      "material": "brick",
@@ -535,8 +540,8 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.7,
-      "corrugated_metal": 0.3
+      "fibre_cement": 0.8,
+      "corrugated_metal": 0.2
      },
      "fallback_palette": [
       {
@@ -686,7 +691,7 @@
    {
     "id": "kgz-timber-settler-house",
     "label": "Timber house with carved frames",
-    "weight": 0.08,
+    "weight": 0.03,
     "eras": "1880 to 1960",
     "wall": {
      "material": "weatherboard_painted",
@@ -789,7 +794,7 @@
    {
     "id": "kgz-dark-modern-house",
     "label": "Dark modern house",
-    "weight": 0.04,
+    "weight": 0.03,
     "eras": "2015 to today",
     "wall": {
      "material": "metal_panel",
@@ -1424,10 +1429,10 @@
     },
     "windows": {
      "shape": "landscape",
-     "bay_m": 3.2,
-     "storey_m": 2.8,
+     "bay_m": 3.6,
+     "storey_m": 3.0,
      "width": 0.5,
-     "height": 0.5,
+     "height": 0.51,
      "sill_m": 0.85,
      "frame_m": 0.06,
      "panes": [
@@ -1456,26 +1461,30 @@
     },
     "roof": {
      "materials": {
-      "membrane": 0.6,
-      "fibre_cement": 0.2,
-      "corrugated_metal": 0.2
+      "membrane": 0.4,
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.1
      },
      "fallback_palette": [
       {
        "colour": "#b8b4aa",
-       "weight": 0.4
+       "weight": 0.2857
       },
       {
        "colour": "#9a9790",
-       "weight": 0.3
+       "weight": 0.2143
       },
       {
        "colour": "#6f7175",
-       "weight": 0.2
+       "weight": 0.1429
       },
       {
        "colour": "#a65f45",
-       "weight": 0.1
+       "weight": 0.0714
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.2857
       }
      ],
      "eaves_m": 0.3
@@ -1486,8 +1495,8 @@
     },
     "typical": {
      "storeys": 5,
-     "width_m": 60.0,
-     "depth_m": 12.0,
+     "width_m": 40.0,
+     "depth_m": 11.0,
      "roof_form": "flat"
     },
     "porch": {
@@ -1499,7 +1508,7 @@
    {
     "id": "kgz-new-brick-faced-block",
     "label": "New brick-faced housing block",
-    "weight": 0.22,
+    "weight": 0.2,
     "eras": "2005 to today",
     "wall": {
      "material": "brick",
@@ -1612,7 +1621,7 @@
    {
     "id": "kgz-brick-four-storey-block",
     "label": "Four-storey brick block",
-    "weight": 0.16,
+    "weight": 0.21,
     "eras": "1955 to 1985",
     "wall": {
      "material": "brick",
@@ -1643,16 +1652,16 @@
      "lightness": 0.0
     },
     "windows": {
-     "shape": "landscape",
+     "shape": "square",
      "bay_m": 3.2,
-     "storey_m": 2.8,
-     "width": 0.46,
-     "height": 0.5,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.44,
      "sill_m": 0.85,
      "frame_m": 0.06,
      "panes": [
-      3,
-      1
+      2,
+      2
      ],
      "frame": {
       "colour": "#f2f0ea"
@@ -1676,8 +1685,8 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.5,
-      "corrugated_metal": 0.3,
+      "fibre_cement": 0.6,
+      "corrugated_metal": 0.2,
       "membrane": 0.2
      },
      "fallback_palette": [
@@ -1702,7 +1711,7 @@
     },
     "typical": {
      "storeys": 4,
-     "width_m": 50.0,
+     "width_m": 60.0,
      "depth_m": 12.0,
      "roof_form": "gable",
      "pitch_deg": 18
@@ -1715,7 +1724,7 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.14,
+    "weight": 0.11,
     "note": "Nine-storey panel blocks of the 1970s and 1980s in Bishkek's southern microdistricts.",
     "typical": {
      "storeys": 9,
@@ -1762,11 +1771,11 @@
      "lightness": 0.15
     },
     "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 3.1,
-     "width": 0.32,
-     "height": 0.48,
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 3.5,
+     "width": 0.5,
+     "height": 0.4,
      "sill_m": 0.9,
      "frame_m": 0.06,
      "panes": [
@@ -1820,8 +1829,8 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 26.0,
-     "depth_m": 11.0,
+     "width_m": 30.0,
+     "depth_m": 12.0,
      "roof_form": "hip",
      "pitch_deg": 28
     },
@@ -3302,21 +3311,25 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.6,
-      "corrugated_metal": 0.4
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.5
      },
      "fallback_palette": [
       {
        "colour": "#9a9a94",
-       "weight": 0.5
+       "weight": 0.3846
       },
       {
        "colour": "#84847e",
-       "weight": 0.3
+       "weight": 0.2308
       },
       {
        "colour": "#b0aea6",
-       "weight": 0.2
+       "weight": 0.1538
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2308
       }
      ],
      "eaves_m": 0.3

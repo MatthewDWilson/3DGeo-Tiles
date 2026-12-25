@@ -1,9 +1,12 @@
-# bol-country (Bolivia), first draft 0.1.0, writer's general knowledge, no sources
-- Looks: 50 (30 own `bol-`, 20 shared `intl-`). Houses 7, attached 6, apartments 6, shops 7, mid-rise 7, towers 5, sheds 6, farm 6.
-- Most characteristic: bare orange hollow clay block under calamina, from houses to six-storey buildings (`bol-casa-ladrillo-visto`, `bol-edificio-ladrillo-hueco`); highland adobe; Santa Cruz houses and shop streets with tile roofs and galleries on posts; the white colonial streets of Sucre; the neo-Andean `bol-cholet` of El Alto.
-- Non-rectangular: `bol-casa-ladrillo-visto` (L), `bol-chalet` (L), `bol-casa-adobe-altiplano` (L).
-- Dark: rare; a charcoal share of `bol-casa-moderna` (under 0.02 of houses).
-- Regions needing their own pack: La Paz, El Alto and the high plateau (bare block, adobe, calamina); the valleys (Cochabamba, Sucre, Tarija: tile, whitewash); Santa Cruz and the eastern plains (render, tile, galleries); the northern lowlands (timber, palm).
-- Least sure of: `bol-casa-madera-oriente` and `bol-edificio-ladrillo-gambote` (both low weight), tile versus sheet in Santa Cruz today, the adobe share, all farm weights.
+# bol-country (Bolivia) 0.2.0: revised from the country survey (BOL.md: 22 sources, 4 statistics); confidence low
+- Looks: 50 (30 own `bol-`, 20 shared `intl-`), the same ids as the draft. Houses 7 (2 L-plan), attached 6, apartments 6, shops 7, mid-rise 7, towers 5, sheds 6, farm 6. Written by `bol2_gen_bol.py`.
+- Change 1, adobe: the 2012 census has adobe as the wall of 37.4% of dwellings (24% urban, 63% rural; bol-3) and El Alto still 45.5% adobe (bol-4). The draft treated El Alto as brick. The adobe house rises from 0.15 to 0.22, the adobe street house from 0.12 to 0.18 and now covers the older parts of the highland cities; the two bare-brick looks fall (0.28 to 0.24, 0.34 to 0.30).
+- Change 2, roofs: sheet 53.1%, tile 27.9%, slab 6.2%, straw or palm 10.9% (bol-3); 92.1% sheet in El Alto (bol-4). Slab shares on house roofs are cut by about half and thatch raised on adobe houses. Tile in Santa Cruz (71.4% of the region's roofs) is confirmed, so the lowland tile house rises to 0.15 and the estate row house to 0.7 tile.
+- Change 3, flats and towers: flats are 5.1% of dwellings and 41% of them stand in the city of La Paz; El Alto has 7% (bol-3). The bare-block block of flats falls from 0.28 to 0.20 and the rendered and glazed buildings rise. Of 77 buildings of 80 m or more, 44 are residential (bol-14): the residential tower rises to 0.52 and 22 storeys.
+- Also: the cholet falls from 0.08 to 0.05 of mid-rise buildings (about 100 exist, bol-8); farm weights move slightly towards adobe (63% of rural walls).
+- Strongest sources: the RENASEH and CEP-UMSS tabulation of the 2001 and 2012 censuses (bol-3); INE's 2024 census release (bol-2); Díaz on El Alto (bol-4).
+- Confidence stays low: house weights follow 2012 statistics, but the apartment looks do not rest on statistics, the 2024 material tables were not found and the stock has grown 42% since 2012.
+- Still judgement: bare brick against render (the census asks about inside plaster only); every colour, window and size; roof forms and storeys; all shop, mid-rise, shed and barn looks. No photograph could be viewed.
+- Regions needing their own pack: La Paz, El Alto and the high plateau (sheet 83%, adobe 39%); the valleys (Cochabamba: tile 31%; Sucre white); Santa Cruz and the eastern plains (brick 93%, tile 71%); the northern lowlands (timber, palm).
 - Materials missing: mud-and-cane walling and palm-leaf roofing (drawn as `render_rough` and `thatch`), grass thatch (as `thatch`), mirror glass on masonry fronts.
 - Not expressible: the cholet's patterned multicolour front, double-height hall and rooftop house; a finished front with bare sides; walled lots; mesh-sided sheds; a shop floor different from the floors above.

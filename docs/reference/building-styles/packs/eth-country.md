@@ -1,9 +1,12 @@
-# Ethiopia (eth-country): first draft, general knowledge only, no sources
-- Looks: 48 (12 shared `intl-`, 36 own). Houses 7, attached 6, flats 6, shops 7, mid-rise 6, towers 4, sheds 6, farm 6.
-- Most characteristic: the chika (mud-and-pole) house under rusted corrugated iron; the G+4 condominium block in two-colour bands; mixed-use blocks in blue reflective glass and aluminium panel.
-- Regions needing their own pack: Addis Ababa (condominiums, glass mid-rise, estates); Tigray and the northern highlands (stone, flat earth roofs); the south (bamboo and thatch round houses); Harar and the eastern lowlands (flat roofs, Somali and Afar portable houses left out).
-- Least sure of: the share of thatched round houses against tin-roofed ones; how much Italian-era building survives; tower weights (few exist outside Addis Ababa).
-- Dark variants: none included; dark-walled houses are not an Ethiopian type. Rusted roofs are in the roof palettes.
-- Materials missing: mud plaster over poles (adobe stands in), earth roof (concrete_slab in earth colours), split bamboo wall, aluminium composite panel with reflective glass (metal_panel or glass_curtain).
-- Cannot be expressed: round plans and conical roofs (drawn square with a steep hip); open-sided shelters; compound walls and gates, which are most of what a street shows; external stairs of condominiums; plastic greenhouses of flower farms.
-- Weights favour towns over the rural majority, as the brief asks; a rural-only build would need the tukul and chika looks weighted up.
+# eth-country (Ethiopia) 0.2.0: revised from the survey (docs/reference/building-styles/ETH.md); confidence low
+- Looks: 48 (36 own, 12 shared uses). detached 7, attached 6, apartment 6, shop 7, commercial 6, tower 4, industrial 6, farm 6.
+- Change 1, mud-and-pole houses up: chika houses under iron 0.46 to 0.56 and thatched round houses 0.12 to 0.20, because wood and mud is 64 to 74% of walls in every source and thatch still 17 to 25% of roofs in the 2015-19 samples (51% in the 2007 census).
+- Change 2, block and stone down: plastered-block houses 0.28 to 0.12 (blocks are 1.2% of 2007 units, 12.1% of the 2018-19 sample); stone houses 0.14 to 0.12, the flat earth-roofed hidmo 0.07 to 0.04 (earth roofs are 4 to 5%). The chika house was shrunk to about 30 m2 (53% of units had one room).
+- Change 3, rows and farms: kebele mud rows 0.40 to 0.58 and block rows cut, after the urban census shares (80.0% wood and mud); farm thatch raised (thatched hut 0.25 to 0.32, a fifth of chika outbuildings thatched) and the block store cut. Condominium blocks 0.45 to 0.52.
+- Strongest sources: the 2007 census wall and roof tables, national and Addis Ababa (eth-1, eth-2); the 2015-16 and 2018-19 survey variable pages (eth-3 to eth-6); UN-Habitat on the condominium programme (eth-7).
+- Why low: the census is from 2007 and the later figures are unweighted case counts; nothing separates houses from rows, or counts flats, storeys or ages; apartment weights rest on descriptions.
+- Still judgement: round against rectangular thatched houses; gable against hip; every colour, window and size (no photograph could be viewed); the Italian-era look; all shop, mid-rise, tower and shed looks, which the survey left empty and the pack leaves unchanged.
+- Non-rectangular houses: `eth-chika-house-l`, `eth-villa-compound` (L). Dark variants: none; rusted roofs are in the roof palettes.
+- Regions that would need their own pack: Addis Ababa (condominiums, block, towers); Tigray and the north (stone, flat earth roofs); the south (bamboo, thatch, 63% thatch roofs in 2007); Afar and Somali (pole, thatch and plastic-sheet pastoral dwellings, left out); Harar and Dire Dawa (stone and block).
+- Materials missing: mud plaster over poles (`adobe`), earth roof (`concrete_slab` in earth colours), split bamboo and wood-and-thatch walls, aluminium composite panel with reflective glass (`metal_panel`, `glass_curtain`).
+- Not expressible: round plans and conical roofs (drawn square under a steep hip); open-sided shelters; compound walls and gates; external stairs of condominiums; flower-farm greenhouses.

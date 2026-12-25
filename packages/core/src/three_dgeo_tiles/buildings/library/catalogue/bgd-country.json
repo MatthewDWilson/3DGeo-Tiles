@@ -6,225 +6,231 @@
  "looks": {
   "bgd-bamboo-mat-house": {
    "description": "A poorer rural house: woven bamboo mat or jute-stick panels on a bamboo frame, on an earth plinth, now usually under tin instead of thatch.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Woven bamboo has no material in the library; vertical board stands in.",
+   "evidence": "Weight cut from 0.12: bamboo with mud and jute stick are 3% of walls in 2022 (bgd-1), though bgd-4 calls bamboo the commonest rural wall; plain bamboo mat has no category in the survey, so the true share is uncertain. Woven bamboo has no material in the library; vertical board stands in.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-1, bgd-4"
   },
   "bgd-bare-brick-flats": {
    "description": "A block of rented flats or rooms left in bare brick between the concrete frame, common on city edges and in district towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Weight raised a little with the other low blocks (bgd-5). The bare finish is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-5"
+  },
+  "bgd-bare-brick-tin-house": {
+   "description": "The cheaper brick house: two or three rooms of bare fired brick, 125 or 250 mm thick, in an L, under a two-slope tin roof, with two windows and a door to each room.",
+   "evidence": "New in 0.2.0. Households of 2022 by roof and wall material (bgd-1). Brick is 9% of walls beside 37% cement or cement block; the house is described in bgd-10 (L plan, rooms of 3-5 by 2-4 m, 2.8 m storey, the poorer ones unplastered). The share left bare is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BGD.md: bgd-1, bgd-10"
   },
   "bgd-brick-shed-tin-roof": {
    "description": "Rice mills, cold stores, godowns and small factories: brick walls under a steel or timber truss roof of tin.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on sheds, mills and warehouses; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-commercial-rendered-midrise": {
    "description": "The usual commercial building of Dhaka's and Chattogram's main roads: shops, banks and offices in six to ten storeys of painted concrete with window bands.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on ordinary office and commercial buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-cow-shed": {
    "description": "A low shed on bamboo or concrete posts for cattle and straw, open or half-walled in bamboo, under tin or thatch.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Cowsheds stand apart and are poorly built in most areas (bgd-4). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-4"
   },
   "bgd-developer-apartment": {
    "description": "A developer-built block of eight to ten storeys over ground-floor parking, with railed balconies and painted or tiled bands.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Weight cut from 0.22: buildings of seven storeys or more are under 1% of structures in the Dhaka planning area (bgd-5). Blocks of 10-20 floors with lifts from bgd-3.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-3, bgd-5"
   },
   "bgd-garment-factory-block": {
    "description": "The ready-made-garment factory: a deep concrete block of five to eight open floors with long bands of windows and outside stairs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "About 4,000 garment factories, many in multi-storey buildings not built as factories (bgd-19); Rana Plaza had eight or nine storeys (bgd-7, bgd-14). The weight among industrial looks is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-7, bgd-14, bgd-17, bgd-19"
   },
   "bgd-glass-panel-office": {
    "description": "A newer office or shopping building with a street front of blue or green glass and composite panels, plain plaster at the sides.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on ordinary office and commercial buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-glass-panel-tower": {
    "description": "A commercial tower with bands of tinted glass and silver or blue panels, as along Motijheel, Kawran Bazar and Gulshan.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Weight raised from 0.20: the tallest buildings are mostly commercial, at Motijheel, Gulshan, Banani and Tejgaon (bgd-15). Cladding and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-15"
   },
   "bgd-government-quarters-block": {
    "description": "A long four- or five-storey block of staff flats with open stairs, in weathered yellow or grey.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on this kind of block; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-homestead-tin-house": {
    "description": "The main house of a farm homestead, one of several single-room buildings round a swept yard on a raised mound: tin walls and a four-slope tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Rural households of 2022: tin walls 51%, tin roofs 86% (bgd-1); weight raised from 0.30. Homestead layout and the four-slope roof from bgd-4.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-1, bgd-4"
   },
   "bgd-jute-mill": {
    "description": "A large mill of the 1950s and 1960s in brick with rows of north-light roofs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few remain in use; the share is a guess.",
+   "evidence": "Judgement: the survey found no source on sheds, mills and warehouses; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft. Few remain in use; the share is a guess.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-kitchen-hut": {
    "description": "The separate kitchen or store of a homestead: mud or bamboo-mat walls, low roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Kitchens stand apart, of poorer material, a quarter to an eighth of the house in area (bgd-4). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-4"
   },
   "bgd-market-building": {
    "description": "A municipal or private market: rows of small shops on each floor along open corridors, the front covered in signboards.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on shop buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-mud-farmhouse": {
    "description": "A thick-walled earth house with a deep roof overhang and a raised veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Earth walls are 8% of rural households (bgd-1); form from bgd-9.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-1, bgd-9"
   },
   "bgd-mud-wall-house": {
    "description": "The mud house of the drier north-west (Barind) and parts of the south-west: thick earth walls, sometimes two storeys, small openings, a wide overhanging roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Earth walls are 6% of households, 8% rural (bgd-1), about 16% in Rajshahi division (bgd-2); form from bgd-9. Weight unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-1, bgd-2, bgd-9"
   },
   "bgd-narrow-town-house": {
    "description": "One house of a row: a family-built house of two to four storeys filling a narrow plot, plastered front with grilled verandas, bare brick party walls.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on houses in rows; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-old-town-row-house": {
    "description": "One house of a row in Old Dhaka and older bazaar towns: tall, narrow, stuccoed and decayed, with shuttered windows and an iron balcony.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on houses in rows; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-older-walkup-flats": {
    "description": "A walk-up block of the 1960s to 1980s with deep verandas, concrete sunshades and black-stained plaster.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Weight raised from 0.06: most multi-storey structures are of two to six storeys (bgd-5). Form is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-5"
   },
   "bgd-poultry-shed": {
    "description": "A long mesh-sided broiler shed with low brick walls and a tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on this farm building; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-pucca-house-flat-roof": {
    "description": "A one-storey pucca house with a flat concrete roof and columns left for another storey, grilled veranda and windows, damp-stained plaster.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Households of 2022 by roof and wall material (bgd-1). Weight cut from 0.18: cement roofs are 20% of households (12% rural), and many of those are flats.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-1"
   },
   "bgd-residential-tower": {
    "description": "An apartment tower of twelve to twenty storeys with railed balconies, in the newer districts of Dhaka and Chattogram.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Weight cut from 0.45: residential towers are a small minority of Dhaka's tallest buildings (bgd-15, an article flagged as partly unsourced).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-15"
   },
   "bgd-semi-pucca-farmhouse": {
    "description": "A better-off farmer's house in plastered brick under tin with a grilled veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Rural cement and brick walls are 36% of households under mostly tin roofs (bgd-1); the weight allows for outbuildings.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-1"
   },
   "bgd-semi-pucca-house": {
    "description": "The 'semi-pucca' house of villages and small towns: brick walls, plastered and colour-washed or left bare at the sides, a tin roof on timber or steel, a grilled veranda in the angle of the L.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Households of 2022 by roof and wall material (bgd-1). Weight cut from 0.24: cement and brick walls under tin are split here with the new bare-brick look, and plaster is not recorded. The roof is now the four-slope chouchala (bgd-4); L plan from bgd-10. The split of two- and four-slope roofs is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-1, bgd-4, bgd-10"
   },
   "bgd-semi-pucca-row": {
    "description": "One house of a row: brick rooms let singly to workers' families, bare or colour-washed, with a shared tin roof and a narrow front veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on houses in rows; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-shopping-complex": {
    "description": "A deep block of small shops on every floor around inner corridors, with few windows and a front given over to hoardings.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on ordinary office and commercial buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-shutter-shophouse": {
    "description": "The bazaar-street building: steel shutters and signboards below, two floors of offices, clinics or dwellings above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on shop buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-single-storey-shop-row": {
    "description": "A row of one-shutter shops in plastered brick under a slab or tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on shop buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-six-storey-flats": {
    "description": "The building that makes up most of Dhaka's residential streets: six storeys (the old limit without a lift), concrete frame and brick infill, plastered front with grilled verandas, close to its neighbours on both sides.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Six-storey walk-ups began apartment living in the 1980s (bgd-3); structures of two to six storeys are about 15% of the Dhaka planning area's stock and those of seven or more under 1% (bgd-5, a newspaper's report). Weight raised from 0.40. Finish, balconies and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-3, bgd-5, bgd-6"
   },
   "bgd-staff-quarters-row": {
    "description": "One house of a row: government, railway, mill or tea-estate quarters in weathered yellow or cream colour-wash.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on houses in rows; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-tiled-front-flats": {
    "description": "A newer owner-built block whose street front is covered in glazed ceramic tiles, the sides being plain plaster.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Lowered from seven storeys to six and from 0.08 to 0.06 for the same reason (bgd-5). The tiled front is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-5"
   },
   "bgd-tiled-front-showroom": {
    "description": "A bank branch, electronics or furniture showroom with a front of tiles or composite panels and tinted glass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on shop buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-tin-house": {
    "description": "The commonest rural house: a timber or concrete-post frame clad in corrugated iron sheets on a raised earth or cement plinth, under a two- or four-slope tin roof; shuttered openings and a small veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Households of 2022 by roof and wall material (bgd-1). Weight raised from 0.30: tin walls are 43% of households and 51% in rural areas, and sheet houses 42% of dwellings in the 2022 census (bgd-7). Two-slope form and veranda from bgd-4. Colours, size and windows are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-1, bgd-4, bgd-7"
   },
   "bgd-tin-row-rooms": {
    "description": "One room of a row: the low-income housing of Dhaka and Chattogram, lines of single rooms in corrugated sheet or bamboo under one long tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on houses in rows; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-tin-shop": {
    "description": "A rural bazaar or roadside shop in corrugated sheet with a timber-plank or shutter front and an awning.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on shop buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-tin-workshop": {
    "description": "A small workshop, sawmill or store wholly in corrugated sheet on a steel-angle or timber frame.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement: the survey found no source on sheds, mills and warehouses; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: no source on this type"
   },
   "bgd-two-storey-house": {
    "description": "A better-off family's house in a town or a remittance village: two storeys with verandas behind steel grilles on both floors and a flat roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Bangladesh, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Weight cut from 0.08: over 83% of structures even in the Dhaka planning area have one storey (bgd-5) and cement roofs are 12% of rural households (bgd-1).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BGD.md: bgd-1, bgd-5"
   }
  }
 }

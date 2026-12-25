@@ -5650,6 +5650,85 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "author": "Yoav Daniel Bar-Ness"
+  },
+  {
+   "file": "fruit_jackfruit.png",
+   "kind": "skin",
+   "description": "Jackfruit (Artocarpus heterophyllus) fruit surface on the tree, Bengaluru, India (iNaturalist photo 272986494)",
+   "title": "Artocarpus heterophyllus 272986494.jpg",
+   "crop": [
+    0.14,
+    0.35,
+    0.58,
+    0.6
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Artocarpus_heterophyllus_272986494.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Artocarpus_heterophyllus_272986494.jpg",
+   "sha1": "dc7cef67d97377d0d1a7f53507b7491521fb37dd",
+   "width": 1152,
+   "height": 2048,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Gaurav Singh",
+   "contrast": 0.75,
+   "mean_colour": [
+    168,
+    160,
+    64
+   ]
+  },
+  {
+   "file": "fruit_durian.png",
+   "kind": "skin",
+   "description": "Durian (Durio zibethinus) husk, fruit for sale at the car-free day, Jombang, Indonesia",
+   "title": "Durian di CFD Jombang-5.jpg",
+   "crop": [
+    0.36,
+    0.39,
+    0.74,
+    0.675
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Durian_di_CFD_Jombang-5.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Durian_di_CFD_Jombang-5.jpg",
+   "sha1": "342baa8f540dd17993f5b04f1e4e3a59505ab804",
+   "width": 2448,
+   "height": 3264,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Abdul Hanif Arromy",
+   "contrast": 0.65,
+   "mean_colour": [
+    127,
+    122,
+    53
+   ]
+  },
+  {
+   "file": "fruit_fig.png",
+   "kind": "skin",
+   "description": "Sycamore fig (Ficus sycomorus) cluster of ripening figs on the branch, Israel",
+   "title": "Sycamore fruits.jpg",
+   "crop": [
+    0.3,
+    0.55,
+    0.72,
+    0.865
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Sycamore_fruits.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Sycamore_fruits.jpg",
+   "sha1": "58d8ffef51b614bd956d5010b91e6208cf529947",
+   "width": 1488,
+   "height": 1984,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Eitan f (איתן פרמן)",
+   "contrast": 0.7,
+   "tile": "separable",
+   "mean_colour": [
+    184,
+    120,
+    63
+   ]
   }
  ]
 }

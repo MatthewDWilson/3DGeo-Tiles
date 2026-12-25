@@ -75,5 +75,47 @@
     "size": 0.75,
     "sizeVariance": 0.3,
     "angle": 40
+  },
+  "_fruit": {
+    "kind": "durian",
+    "seed": 1,
+    "tree_height_m": 28,
+    "count": 60,
+    "size_m": [
+      0.22,
+      0.18
+    ],
+    "size_jitter": 0.2,
+    "segments": [
+      6,
+      3
+    ],
+    "hang": "pendant",
+    "tilt_deg": 8,
+    "cluster": [
+      1,
+      3
+    ],
+    "placement": [
+      {
+        "on": "limbs",
+        "share": 0.9,
+        "along": [
+          0.2,
+          0.5
+        ],
+        "min_m": 2,
+        "max_m": 17.5,
+        "side": "under"
+      },
+      {
+        "on": "trunk",
+        "share": 0.1,
+        "from_m": 2,
+        "to": "crown_base"
+      }
+    ],
+    "_source": "Durio/notes.md, Fruit: 22 x 18 cm, 30 +/- 20, under level-1 limbs inner 30-70 %, 2-15 m, sometimes trunk, singly or 2-3, pendant",
+    "_owner": "owner, hub #47, 25 Dec 2026 03:02Z: 'about twice as much fruit is needed' (count doubled; 6x3 segments keep tree + fruit within the size budget)"
   }
 }

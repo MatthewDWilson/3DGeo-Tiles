@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "fji-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "fji-country",
  "name": "Fiji",
- "description": "Fiji as a whole: single-storey houses of rendered concrete block, of painted timber on short piles and of corrugated iron on a timber frame, all under low corrugated iron roofs with louvre windows; a few duplexes and rows of rental flats; block walk-up flats; two-storey concrete main-street shops with footpath awnings; a small core of concrete offices and a handful of taller buildings in Suva.",
+ "description": "Fiji as a whole: single-storey houses of corrugated iron on a timber frame, of rendered concrete block and of painted timber on short piles, in about the shares the 2017 census gives (metal 36%, concrete 37%, wood 24% of walls), nearly all under low corrugated iron roofs with louvre windows; a few duplexes and rows of rental flats; block walk-up flats; two-storey concrete main-street shops with footpath awnings; a small core of concrete offices and a handful of taller buildings in Suva.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/FJI.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. The country is not in the building-style survey: every look, weight, colour and size is the writer's general knowledge, not the survey, with no sources consulted and no web request made. Nothing is measured and nothing has been checked by a person. Thatched bures are left out as ordinary housing: the writer is not sure they are still common. Attached houses and towers are few in Fiji, so those classes are thin."
+  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the detached houses and of the farm dwellings now rest on the 2017 census counts of households by wall material (all households for houses, rural households for farms; fji-1) and house sizes on the median floor areas given there. Confidence stays low because nothing counts or describes attached houses, flats, shops, offices or sheds: those weights, and every colour, window, roof form and pitch in the pack, are still the writer's judgement. No photograph was viewed and nothing is measured. Thatched bures stay out: the census finds traditional walls on 0.6% of homes."
  },
  "no_lidar": {
   "detached_house": {
@@ -131,9 +131,100 @@
  "looks": {
   "detached_house": [
    {
+    "id": "fji-corrugated-iron-house",
+    "label": "Timber-framed house clad in corrugated iron",
+    "weight": 0.36,
+    "eras": "1930-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.13
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.12
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.3,
+     "height": 0.35,
+     "sill_m": 0.9,
+     "frame_m": 0.06
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3526",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6b4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 6.5,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
     "id": "fji-concrete-block-house",
     "label": "Single-storey rendered concrete block house",
-    "weight": 0.3,
+    "weight": 0.22,
     "eras": "1965-now",
     "note": "Louvre banks are drawn as landscape windows with four panes across.",
     "wall": {
@@ -245,101 +336,10 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 11.0,
-     "depth_m": 8.0,
+     "width_m": 10.5,
+     "depth_m": 7.5,
      "roof_form": "hip",
      "pitch_deg": 20
-    }
-   },
-   {
-    "id": "fji-corrugated-iron-house",
-    "label": "Timber-framed house clad in corrugated iron",
-    "weight": 0.22,
-    "eras": "1930-now",
-    "wall": {
-     "material": "metal_ribbed",
-     "palette": [
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c9dbe6",
-       "weight": 0.15
-      },
-      {
-       "colour": "#cfe0c4",
-       "weight": 0.15
-      },
-      {
-       "colour": "#f2ead6",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.13
-      },
-      {
-       "colour": "#3f6b4c",
-       "weight": 0.12
-      }
-     ]
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.5,
-     "width": 0.3,
-     "height": 0.35,
-     "sill_m": 0.9,
-     "frame_m": 0.06
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4a3526",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a6b4a",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.45
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.35
-      },
-      {
-       "colour": "#9c3b32",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3f6b4c",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 8.0,
-     "depth_m": 6.0,
-     "roof_form": "gable",
-     "pitch_deg": 18
     }
    },
    {
@@ -457,8 +457,8 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 10.0,
-     "depth_m": 7.0,
+     "width_m": 9.5,
+     "depth_m": 6.5,
      "roof_form": "gable",
      "pitch_deg": 20
     }
@@ -466,7 +466,7 @@
    {
     "id": "fji-two-storey-block-house",
     "label": "Two-storey concrete block house",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -595,7 +595,7 @@
    {
     "id": "fji-modern-rendered-house",
     "label": "Newer rendered house with a broad low roof",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -710,7 +710,7 @@
    {
     "id": "fji-high-set-timber-house",
     "label": "Older timber house raised on tall posts",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "1910-1970",
     "note": "Drawn as two storeys; the base stands for the open or walled-in under-storey.",
     "wall": {
@@ -2189,7 +2189,7 @@
     "weight": 0.45,
     "note": "Shared look. Fiji's few tall buildings are in central Suva and reach about 12 to 17 storeys; the weight is the writer's judgement.",
     "typical": {
-     "storeys": 12
+     "storeys": 15
     }
    },
    {
@@ -2197,7 +2197,7 @@
     "weight": 0.3,
     "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
     "typical": {
-     "storeys": 14
+     "storeys": 17
     }
    },
    {
@@ -2318,7 +2318,7 @@
    {
     "id": "fji-farm-iron-house",
     "label": "Corrugated iron farmhouse",
-    "weight": 0.3,
+    "weight": 0.33,
     "eras": "1930-now",
     "wall": {
      "material": "metal_ribbed",
@@ -2412,129 +2412,9 @@
     }
    },
    {
-    "id": "fji-farm-block-house",
-    "label": "Concrete block farmhouse",
-    "weight": 0.22,
-    "eras": "1970-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2ead6",
-       "weight": 0.25
-      },
-      {
-       "colour": "#f4f1e8",
-       "weight": 0.2
-      },
-      {
-       "colour": "#cfe0c4",
-       "weight": 0.14
-      },
-      {
-       "colour": "#c9dbe6",
-       "weight": 0.13
-      },
-      {
-       "colour": "#f0dd9a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#e9c9c0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#d8d2bf",
-       "weight": 0.08
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.2,
-     "storey_m": 2.7,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      4,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#3a2e28",
-       "weight": 0.15
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2f5a45",
-       "weight": 0.1
-      },
-      {
-       "colour": "#2c4f7a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8a8d8f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.8,
-     "width_share": 0.4
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.32
-      },
-      {
-       "colour": "#9c3b32",
-       "weight": 0.22
-      },
-      {
-       "colour": "#3f6b4c",
-       "weight": 0.18
-      },
-      {
-       "colour": "#35629b",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.18
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 11.0,
-     "depth_m": 8.0,
-     "roof_form": "hip",
-     "pitch_deg": 20
-    }
-   },
-   {
     "id": "fji-farm-timber-house",
     "label": "Timber village house on piles",
-    "weight": 0.18,
+    "weight": 0.2,
     "eras": "1950-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -2701,6 +2581,126 @@
      "depth_m": 6.0,
      "roof_form": "gable",
      "pitch_deg": 15
+    }
+   },
+   {
+    "id": "fji-farm-block-house",
+    "label": "Concrete block farmhouse",
+    "weight": 0.17,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.4
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
     }
    },
    {

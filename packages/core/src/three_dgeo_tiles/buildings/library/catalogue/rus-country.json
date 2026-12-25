@@ -6,171 +6,171 @@
  "looks": {
   "rus-barnhouse-dark": {
    "description": "Dark variant, a recent fashion in the cottage settlements of Moscow and St Petersburg: a plain long gabled house in black or graphite boards or metal with a standing-seam roof and full-height glazing.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Rare outside the two capitals' regions; the weight is a guess.",
+   "evidence": "Judgement; weight cut from .05 to .03. The only trace found is a set of 2026 photograph titles of a dacha with blackened wood siding (rus-28); no image was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-block-yard-shed": {
    "description": "Small shed, summer kitchen or garage of white brick, cinder block or aerated block in the yard of a private house, with a single-pitch roof of profiled sheet.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-boarded-barn": {
    "description": "Timber barn, hay shed or store in grey weathered vertical boards.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-boarded-izba": {
    "description": "The village house of central and northern Russia, the Volga and the Urals: a log house boarded over and painted green, blue, yellow or brown, gable end to the street with three windows in carved white or coloured surrounds, a gable roof of fibre-cement sheet, a boarded entrance lobby at the side.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No stock statistics could be opened, so the weight is judgement. Board cladding of log houses spread from the later 19th century (rus-12); wood was 50% of the living space of individual houses in 2015 (rus-1). One photograph page describes country houses near Omsk painted bright blue and green (rus-26), which the palette already has; the image itself was not viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-brick-house": {
    "description": "The private house of the south and of every town's outskirts since the 1950s: one tall storey of red or white sand-lime brick, often with patterned brick surrounds, a hip or gable roof of fibre-cement sheet or metal, a porch wing at the side.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No stock statistics could be opened, so the weight is judgement. Brick houses are commoner in the centre and south (rus-3), and stone and brick mark the southern cities (rus-1). Weight .20 (was .19). Form, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-brick-walk-up": {
    "description": "Four- or five-storey walk-up block of white sand-lime or red brick with a flat or very low roof, small balconies and several stair entrances; in every town, and in two- and three-storey form in the former collective-farm settlements.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The split between brick and panel walk-ups is unsure.",
+   "evidence": "No stock statistics could be opened, so the weight is judgement. Five storeys were the most allowed without a lift; brick series 1-447 led much of the country in the 1960s and had a pitched roof; storeys are 2.7 m (rus-5, rus-7). In 1989, 41% of urban people lived behind stone or brick walls (rus-1). Weight .20 (was .18). The four- and five-storey first mass series, brick and panel together, held about 230 million m2 in 2008 (rus-5).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-collective-farm-cowshed": {
    "description": "The long low cowshed, sty or store of the collective and state farms: white sand-lime brick or concrete panels, a row of small windows, a shallow gable roof of fibre-cement sheet; many are ruinous, others re-roofed and in use.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-dacha": {
    "description": "The garden-plot dacha of the 1960s to 1980s, in vast colonies round every city: a small boarded house with a room in a gambrel or steep gable roof, painted green, blue, yellow or brown, a glazed veranda in front.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. How many dachas a site's building footprints include is unsure.",
+   "evidence": "No stock statistics could be opened, so the weight is judgement. About one urban family in four had a dacha in 1993 to 1994; plots are about 600 m2; Soviet rules allowed one storey and 25 m2 of living area, which led to the steep mansard roof this look has; most are timber (rus-18, rus-27). Official housing figures leave summer houses out (rus-2).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-dark-townhouse": {
    "description": "Dark variant. One house of a row in dark brown or graphite brick or clinker, flat roof.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement; weight cut from .08 to .06 with rus-townhouse (rus-20).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-garage-row": {
    "description": "A row of joined lock-up garages of white brick, block or steel sheet with steel double doors, in large co-operatives beside every housing estate.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-kottedzh": {
    "description": "The house of the suburbs and cottage settlements since the 1990s: two storeys and an attic of red, yellow or brown facing brick or render, a many-hipped or gabled roof of metal or bitumen tile, an L plan with a garage, behind a tall fence.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Rendered ones are as common among the newest; brick stands for both.",
+   "evidence": "No stock statistics could be opened, so the weight is judgement. Individual houses were about 58% of the floor area completed in 2024 and half of housing completed is in buildings of one to three floors (rus-4); the law allows three storeys (rus-19). Form, materials and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-log-izba": {
    "description": "Dark variant by nature: the unclad log house, its round logs weathered grey-brown to nearly black, with painted carved window surrounds; commonest in the north, the Urals and Siberia, where houses are larger and stand on a tall undercroft.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No stock statistics could be opened, so the weight is judgement. Wood was 50% of the living space of individual houses in 2015 and more in the north, Siberia and the Far East (rus-1). Pine or spruce logs, a main room 4 to 5 m wide, a two-pitch roof and three windows to the street are described in rus-12, carved surrounds in rus-13, asbestos-cement sheet roofs in rus-14. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-log-outbuilding": {
    "description": "The outbuildings of the village yard: bath-house, store, cattle shed and hay loft of grey logs or boards under a gable or single-pitch roof of fibre-cement sheet or metal.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-merchant-shop-house": {
    "description": "One- or two-storey brick or rendered building of before 1917 on the main street of an old town, with shops below under arched openings, pilasters and a low metal roof.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-monolith-tower": {
    "description": "The mass housing of today: a broad concrete-frame block of seventeen to twenty-five storeys and more, long in plan, faced in render, brick slips or ventilated panels in two or three colours (white with orange, grey, ochre, blue), with glazed loggias in columns.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Storeys range from about 17 to over 30; 22 is a middle guess.",
+   "evidence": "Weight raised from .34 to .38. Buildings of 17 floors and more were 12.1% of housing completed in 2009 and 26.0% in 2019 (rus-4); blocks of 20 to 30 storeys fill the new suburbs (rus-3). Panel towers of 16 to 25 storeys were built from the 1970s (rus-7, rus-8) and keep an equal weight on the shared look. About 100 of the 104 buildings of 150 m and more are in Moscow (rus-22), so the glass towers were cut from .16 to .12. The 22 storeys, footprint and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-new-duplex": {
    "description": "Drawn as the pair. Two-storey pair of the cottage settlements in render or facing brick.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-old-town-house": {
    "description": "One- or two-storey house on the street line of an old town centre: rendered or bare brick, or a brick ground floor with a timber storey over it, with moulded surrounds and a low sheet-metal hip roof; several often stand joined along a street.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement on the weight (.16, was .14). In 1910, 72% of buildings in the larger cities were wooden and stone houses were the minority (rus-1); what survives is not counted.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-precast-concrete-hall": {
    "description": "Factory or depot hall of precast concrete frames and wall panels with strip windows and a flat or very low roof; many stand part empty.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-recent-brick-block": {
    "description": "Nine- or ten-storey block with a concrete frame and walls of yellow, red or brown facing brick in patterns, glazed loggias and a flat roof; the usual new block of provincial cities.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement; weight cut from .14 to .12. Housing completed in buildings of 9 to 16 floors fell from 27% in 2009 to 17% in 2019 while 17 floors and more rose to 26% (rus-4), which moves recent building into the tower class.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-red-brick-factory": {
    "description": "Mill or works building of dark red brick from before 1917, of two to five storeys with rows of arched windows: the textile towns round Moscow and Ivanovo, St Petersburg, the Urals.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-shopping-centre": {
    "description": "The 'trade centre' of every city district: three to five storeys, nearly windowless, clad in composite or metal panels of several colours with large signs and a glazed entrance.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-siding-house": {
    "description": "Today's ordinary private house, new or an old house re-clad: one storey with or without an attic, pale vinyl or metal siding in cream, beige, pale yellow or pale green, white plastic windows, a gable roof of metal tile or profiled sheet in brown, red, green or blue.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Siding is drawn as painted weatherboard.",
+   "evidence": "No stock statistics could be opened, so the weight is judgement. Vinyl siding as cladding for houses is described in rus-16 and pressed metal tile, in Russia since the early 1990s, in rus-15; private building boomed from the 1990s (rus-3). How many houses are re-clad is not known. Weight .21 (was .20).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-silicate-brick-workshop": {
    "description": "Workshop, repair hall or garage block of white sand-lime brick with a flat or low roof and tall doors, in every industrial quarter and former collective-farm yard.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-stalin-era-block": {
    "description": "Two- to five-storey rendered brick block of the first post-war years, with tall storeys, plaster surrounds and cornice and a hip roof of sheet metal or fibre cement.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No stock statistics could be opened, so the weight is judgement. Blocks of 1933 to 1961: brick, rendered, 2 to 10 storeys, pitched timber roofs under sheet iron or asbestos-cement sheet, storeys of about 3 m (rus-9). Only 7.3% of urban people lived in pre-1941 housing in 1989 (rus-1). Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-stalin-era-civic": {
    "description": "Three- to six-storey rendered brick building with tall storeys, a rusticated base, pilasters or columns and a cornice, in yellow, ochre, pink or grey: administrations, institutes, houses of culture and the commercial ground floors of main avenues.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement. The survey (RUS.md) could open no official statistics, since no address in the .ru domain answered, and found no source that describes this type. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-townhouse": {
    "description": "One house of a row. Two- or three-storey townhouse of the suburban settlements since 2000: yellow, red or brown facing brick or light render, a gable or hip roof of metal or bitumen tile, a garage door beside the entrance.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut from .30 to .24: the first townhouses were built in 1995 near Moscow and the boom of the 2000s was mainly in the Moscow region (rus-20, a page that lacks sources). No count was found; form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-two-flat-house": {
    "description": "Drawn as the pair. The two-family house of state farms, railway and timber settlements and small towns: a long single-storey house of white brick, panels, timber or block, now often re-clad in siding by halves, with a door and porch at each end and a gable roof of fibre-cement sheet.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement; weight raised from .36 to .42 as the newer looks were cut. No source counts or describes two-flat houses.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   },
   "rus-two-storey-block": {
    "description": "The two-storey block of the 1930s to 1950s and of rural centres later: rendered brick or cinder block in yellow or pink, or boarded timber, two stair entrances, a hip roof of fibre-cement sheet or metal. In every small town and workers' settlement.",
-   "evidence": "The writer's general knowledge of Russia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The timber ones (boarded, dark) are a share that the palette's green-grey only hints at.",
+   "evidence": "Weight raised from .10 to .14. Post-war low houses of one to three storeys and 8 to 18 flats, in hollow brick or slag block, are described in rus-9; 37% of state urban floor space was in wooden buildings in 1953 (rus-9), 15% of urban people lived in wooden buildings in 1989 and wooden buildings held 9.5% of living space in 81 large cities in 2015 (rus-1). The look is rendered; timber two-storey blocks have no look of their own. No count was found.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/RUS.md"
   }
  }
 }

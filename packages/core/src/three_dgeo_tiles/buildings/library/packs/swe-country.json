@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "swe-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "swe-country",
  "name": "Sweden",
- "description": "The whole of Sweden: Falu red and pale painted timber houses with white trim, brick bungalows of the 1960s and 1970s, coloured rendered three-storey blocks, Million Programme brick and concrete blocks, rendered stone-city blocks under sheet-metal roofs, and red barns.",
+ "description": "The whole of Sweden: Falu red and pale painted timber houses with white trim, brick bungalows of the 1960s and 1970s, three-storey lamella blocks in coloured render and in brick under pitched roofs, timber houses of a few flats, rendered stone-city blocks under sheet-metal roofs, and red barns.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey: no sources were consulted and no web request was made. Every share, size and colour is judgement. Nothing is measured from a built site and no person has checked it."
+  "survey": "docs/reference/building-styles/SWE.md",
+  "confidence": "medium",
+  "note": "Version 0.2.0, revised from the country survey (SWE.md, 18 sources). The weights of the house, row-house and apartment looks, their wall and roof material shares and the roof forms follow Boverket's national building survey BETSI (stock to 2005: facade and roof areas by material, roof forms, building types) and Statistics Sweden's dwelling stock by type and construction period. Colours, the split between looks of one material, buildings later than 2005 and the shop, office, tower, industrial and farm classes are still the writer's judgement. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
@@ -18,10 +18,10 @@
    },
    "storey_m": 2.7,
    "roof_forms": {
-    "gable": 0.8,
-    "hip": 0.1,
-    "flat": 0.04,
-    "shed": 0.06
+    "gable": 0.91,
+    "shed": 0.05,
+    "hip": 0.03,
+    "flat": 0.01
    },
    "pitch_deg": [
     18,
@@ -30,15 +30,15 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.25,
-    "2": 0.7,
+    "1": 0.3,
+    "2": 0.65,
     "3": 0.05
    },
    "storey_m": 2.7,
    "roof_forms": {
-    "gable": 0.72,
-    "shed": 0.13,
-    "flat": 0.15
+    "gable": 0.8,
+    "shed": 0.1,
+    "flat": 0.1
    },
    "pitch_deg": [
     10,
@@ -47,21 +47,22 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.4,
-    "4": 0.2,
-    "5": 0.15,
-    "6": 0.15,
+    "2": 0.2,
+    "3": 0.35,
+    "4": 0.15,
+    "5": 0.1,
+    "6": 0.1,
     "8": 0.1
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "gable": 0.4,
-    "flat": 0.4,
-    "hip": 0.15,
-    "shed": 0.05
+    "gable": 0.78,
+    "hip": 0.1,
+    "flat": 0.08,
+    "shed": 0.04
    },
    "pitch_deg": [
-    20,
+    15,
     35
    ]
   },
@@ -191,10 +192,11 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.5,
-      "clay_pantile": 0.2,
-      "pressed_metal_tile": 0.15,
-      "standing_seam": 0.15
+      "concrete_tile": 0.47,
+      "clay_pantile": 0.24,
+      "pressed_metal_tile": 0.12,
+      "standing_seam": 0.1,
+      "asphalt_shingle": 0.07
      },
      "fallback_palette": [
       {
@@ -232,7 +234,7 @@
    {
     "id": "swe-ljus-traevilla",
     "label": "Painted timber house, pale colours, L plan",
-    "weight": 0.22,
+    "weight": 0.25,
     "eras": "1900-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -300,10 +302,11 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.5,
-      "clay_pantile": 0.2,
-      "pressed_metal_tile": 0.15,
-      "standing_seam": 0.15
+      "concrete_tile": 0.47,
+      "clay_pantile": 0.24,
+      "pressed_metal_tile": 0.12,
+      "standing_seam": 0.1,
+      "asphalt_shingle": 0.07
      },
      "fallback_palette": [
       {
@@ -438,15 +441,15 @@
    {
     "id": "swe-tegelvilla-1960",
     "label": "Brick bungalow, 1960s and 1970s, L plan",
-    "weight": 0.16,
+    "weight": 0.21,
     "eras": "1960-1980",
-    "note": "White sand-lime brick (mexitegel) is drawn as white brick.",
+    "note": "White and tinted sand-lime brick (mexitegel) is drawn as brick in those colours.",
     "wall": {
      "material": "brick",
      "palette": [
       {
        "colour": "#cfae6c",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#9c4a36",
@@ -458,7 +461,7 @@
       },
       {
        "colour": "#e4e0d6",
-       "weight": 0.25
+       "weight": 0.3
       }
      ]
     },
@@ -495,8 +498,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.7,
-      "membrane": 0.2,
+      "concrete_tile": 0.75,
+      "asphalt_shingle": 0.15,
       "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
@@ -531,7 +534,7 @@
    {
     "id": "swe-putsad-villa",
     "label": "Rendered villa, 1920s to 1950s",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1920-1955",
     "wall": {
      "material": "render_rough",
@@ -619,8 +622,8 @@
      "storeys": 2,
      "width_m": 9.0,
      "depth_m": 8.5,
-     "roof_form": "hip",
-     "pitch_deg": 30
+     "roof_form": "mansard",
+     "pitch_deg": 65
     },
     "porch": {
      "kind": "stoop",
@@ -631,7 +634,7 @@
    {
     "id": "swe-eternitvilla",
     "label": "House clad in fibre cement sheets",
-    "weight": 0.07,
+    "weight": 0.04,
     "eras": "1930-1960",
     "wall": {
      "material": "fibre_cement_sheet",
@@ -718,7 +721,7 @@
    {
     "id": "swe-svart-traevilla",
     "label": "Black or dark grey timber house",
-    "weight": 0.07,
+    "weight": 0.04,
     "eras": "2005-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -859,8 +862,9 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.8,
-      "pressed_metal_tile": 0.2
+      "concrete_tile": 0.75,
+      "pressed_metal_tile": 0.15,
+      "asphalt_shingle": 0.1
      },
      "fallback_palette": [
       {
@@ -893,7 +897,7 @@
    {
     "id": "swe-radhus-tegel",
     "label": "Brick row house, 1950s to 1970s",
-    "weight": 0.22,
+    "weight": 0.16,
     "eras": "1950-1980",
     "note": "The boarded panels between windows are not drawn (one wall material).",
     "wall": {
@@ -977,8 +981,8 @@
    {
     "id": "swe-kedjehus",
     "label": "Chain house, one storey",
-    "weight": 0.13,
-    "eras": "1960-1985",
+    "weight": 0.22,
+    "eras": "1955-1985",
     "wall": {
      "material": "brick",
      "palette": [
@@ -1029,21 +1033,26 @@
     },
     "roof": {
      "materials": {
-      "membrane": 0.5,
-      "concrete_tile": 0.5
+      "concrete_tile": 0.55,
+      "membrane": 0.35,
+      "standing_seam": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#2a2a2c",
-       "weight": 0.5
-      },
-      {
        "colour": "#2f3033",
-       "weight": 0.3
+       "weight": 0.35
       },
       {
        "colour": "#a5492f",
        "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.5
@@ -1149,7 +1158,7 @@
    {
     "id": "swe-radhus-puts",
     "label": "Rendered row house",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1930-now",
     "wall": {
      "material": "render_smooth",
@@ -1236,7 +1245,7 @@
    {
     "id": "swe-radhus-moerkt-nytt",
     "label": "New dark timber row house",
-    "weight": 0.08,
+    "weight": 0.07,
     "eras": "2010-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -1317,7 +1326,7 @@
    {
     "id": "swe-lamellhus-puts",
     "label": "Rendered three-storey lamella block, 1940s and 1950s",
-    "weight": 0.28,
+    "weight": 0.2,
     "eras": "1935-1960",
     "wall": {
      "material": "render_rough",
@@ -1382,14 +1391,14 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.6,
-      "concrete_tile": 0.3,
-      "standing_seam": 0.1
+      "clay_pantile": 0.4,
+      "concrete_tile": 0.4,
+      "standing_seam": 0.2
      },
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.65
+       "weight": 0.6
       },
       {
        "colour": "#2f3033",
@@ -1397,7 +1406,7 @@
       },
       {
        "colour": "#55585b",
-       "weight": 0.15
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.35
@@ -1416,9 +1425,9 @@
    },
    {
     "id": "swe-lamellhus-tegel-1965",
-    "label": "Brick three-storey block, flat roof, 1960s and 1970s",
-    "weight": 0.18,
-    "eras": "1960-1980",
+    "label": "Brick three-storey lamella block, 1945 to 1980",
+    "weight": 0.32,
+    "eras": "1945-1980",
     "wall": {
      "material": "brick",
      "palette": [
@@ -1428,11 +1437,11 @@
       },
       {
        "colour": "#9c4a36",
-       "weight": 0.35
+       "weight": 0.4
       },
       {
        "colour": "#7a5238",
-       "weight": 0.25
+       "weight": 0.2
       }
      ]
     },
@@ -1466,24 +1475,30 @@
     },
     "roof": {
      "materials": {
-      "membrane": 0.75,
-      "gravel": 0.25
+      "concrete_tile": 0.4,
+      "standing_seam": 0.3,
+      "membrane": 0.2,
+      "clay_pantile": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#2a2a2c",
-       "weight": 0.5
+       "colour": "#2f3033",
+       "weight": 0.35
       },
       {
        "colour": "#55585b",
        "weight": 0.3
       },
       {
-       "colour": "#9a9c98",
+       "colour": "#2a2a2c",
        "weight": 0.2
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
       }
      ],
-     "eaves_m": 0.1
+     "eaves_m": 0.3
     },
     "balcony": {
      "share": 0.8,
@@ -1493,18 +1508,19 @@
      "storeys": 3,
      "width_m": 48.0,
      "depth_m": 11.0,
-     "roof_form": "flat"
+     "roof_form": "gable",
+     "pitch_deg": 18
     }
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.14,
-    "note": "The large Million Programme slabs of the city suburbs."
+    "weight": 0.07,
+    "note": "The large Million Programme slabs of the city suburbs. Weight halved from 0.14: slab blocks are 8% of apartment buildings and concrete falls in the 4% 'other' facade area (survey source swe-1); precast concrete fronts came only late in the programme (swe-7)."
    },
    {
     "id": "swe-stenstad-puts",
     "label": "Rendered city block, 1880 to 1930",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "1880-1930",
     "wall": {
      "material": "render_smooth",
@@ -1618,7 +1634,7 @@
    {
     "id": "swe-flerbostadshus-nytt-puts",
     "label": "New rendered apartment block",
-    "weight": 0.16,
+    "weight": 0.11,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1712,7 +1728,112 @@
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.08
+    "weight": 0.06,
+    "note": "Weight cut from 0.08; sheet metal and boards are 8% of the facade area of apartment buildings (survey source swe-1)."
+   },
+   {
+    "id": "swe-flerbostadsvilla-trae",
+    "label": "Timber house of several flats, two storeys",
+    "weight": 0.12,
+    "eras": "1880-1950",
+    "note": "Below the three storeys the survey's apartment class starts at; kept here because it holds three or more flats.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.8,
+     "width": 0.38,
+     "height": 0.518,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.4,
+      "clay_pantile": 0.3,
+      "standing_seam": 0.2,
+      "asphalt_shingle": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.3
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
    }
   ],
   "shop_office_lowrise": [

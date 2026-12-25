@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "hrv-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "hrv-country",
  "name": "Croatia",
- "description": "Croatia as a whole: rendered and bare hollow-block family houses under steep clay-tile gables inland, stone and pale rendered houses under low barrel-tile roofs on the coast, Central European rendered town blocks, and precast panel housing estates.",
+ "description": "Croatia as a whole: rendered and bare hollow-block family houses under steep clay-tile gables inland, stone and pale rendered houses under low barrel-tile roofs on the coast, house-sized buildings of three to six flats, Central European rendered town blocks, and precast panel housing estates.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
+  "survey": "docs/reference/building-styles/HRV.md",
   "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Croatia. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "note": "Revised from the country survey (docs/reference/building-styles/HRV.md). Statistics exist only for dwellings by kind of building and period of construction (censuses of 2021 and 2011) and, as official estimates, for the number of family houses and multi-residential buildings in continental and coastal Croatia. Croatia publishes nothing on wall or roof material, roof form or storeys, so the weights between looks still rest mostly on judgement guided by those figures and by the literature. Every colour, window and size is judgement: no photograph could be viewed and there is no built site. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
@@ -47,18 +47,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.15,
-    "4": 0.28,
-    "5": 0.2,
-    "6": 0.12,
-    "8": 0.1,
-    "10": 0.08,
-    "12": 0.07
+    "3": 0.32,
+    "4": 0.26,
+    "5": 0.16,
+    "6": 0.08,
+    "8": 0.08,
+    "10": 0.05,
+    "12": 0.05
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.5,
-    "gable": 0.3,
+    "flat": 0.42,
+    "gable": 0.38,
     "hip": 0.2
    },
    "pitch_deg": [
@@ -139,7 +139,7 @@
    {
     "id": "hrv-obiteljska-kuca-fasada",
     "label": "Rendered family house, gabled tile roof",
-    "weight": 0.34,
+    "weight": 0.32,
     "eras": "1960 to today",
     "wall": {
      "material": "render_smooth",
@@ -256,7 +256,7 @@
    {
     "id": "hrv-kuca-cetverostresna",
     "label": "Rendered house with a hipped roof",
-    "weight": 0.18,
+    "weight": 0.17,
     "eras": "1990 to today",
     "wall": {
      "material": "render_smooth",
@@ -377,7 +377,7 @@
    {
     "id": "hrv-kuca-nezbukana",
     "label": "Unrendered hollow-block house",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1965 to today",
     "wall": {
      "material": "hollow_clay_block",
@@ -480,7 +480,7 @@
    {
     "id": "hrv-primorska-kuca-apartmani",
     "label": "Coastal rendered house with balconies",
-    "weight": 0.14,
+    "weight": 0.19,
     "eras": "1970 to today",
     "wall": {
      "material": "render_smooth",
@@ -597,7 +597,7 @@
    {
     "id": "hrv-dalmatinska-kamena-kuca",
     "label": "Dalmatian stone house",
-    "weight": 0.08,
+    "weight": 0.09,
     "wall": {
      "material": "stone_ashlar",
      "palette": [
@@ -793,7 +793,7 @@
      "width_m": 7.0,
      "depth_m": 18.0,
      "roof_form": "gable",
-     "pitch_deg": 40
+     "pitch_deg": 41
     },
     "porch": {
      "kind": "veranda",
@@ -804,7 +804,7 @@
    {
     "id": "hrv-moderna-kuca-tamna",
     "label": "Modern house in white and anthracite",
-    "weight": 0.04,
+    "weight": 0.03,
     "eras": "2010 to today",
     "wall": {
      "material": "render_smooth",
@@ -888,7 +888,7 @@
    {
     "id": "hrv-gradska-kuca-zbukana",
     "label": "Rendered street house of an inland town",
-    "weight": 0.26,
+    "weight": 0.28,
     "eras": "1800 to 1930",
     "wall": {
      "material": "render_smooth",
@@ -1415,7 +1415,7 @@
    {
     "id": "hrv-panonska-kuca-u-nizu",
     "label": "Single-storey street house of the plain",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "before 1950",
     "wall": {
      "material": "render_rough",
@@ -1527,7 +1527,7 @@
    {
     "id": "hrv-urbana-vila",
     "label": "Small rendered apartment building",
-    "weight": 0.26,
+    "weight": 0.2,
     "eras": "1990 to today",
     "wall": {
      "material": "render_smooth",
@@ -1628,14 +1628,125 @@
     }
    },
    {
+    "id": "hrv-visestambena-kuca",
+    "label": "House-sized building of three to six flats",
+    "weight": 0.22,
+    "eras": "1960 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1ead8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f0e0a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8c8a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.34,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "concrete_tile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8503a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f5a50",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony on each floor"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 32
+    }
+   },
+   {
     "use": "intl-precast-slab-block",
-    "weight": 0.2,
-    "note": "The panel estates of 1960 to 1990 (Novi Zagreb, Split 3, Rijeka, Osijek); share is judgement."
+    "weight": 0.16,
+    "note": "The panel estates of 1960 to 1990 (Novi Zagreb, Split 3, Rijeka, Osijek): 36.5% of dwellings in buildings of three or more dwellings date from 1971 to 1990 (hrv-2), but by number of buildings the large blocks are few (hrv-4)."
    },
    {
     "id": "hrv-stambena-zgrada-50e",
     "label": "Rendered walk-up block of the 1950s and 1960s",
-    "weight": 0.2,
+    "weight": 0.16,
     "eras": "1947 to 1970",
     "wall": {
      "material": "render_rough",
@@ -1740,7 +1851,7 @@
    {
     "id": "hrv-najamna-zgrada",
     "label": "Austro-Hungarian tenement block",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1870 to 1930",
     "wall": {
      "material": "render_smooth",
@@ -1854,7 +1965,7 @@
    {
     "id": "hrv-novogradnja",
     "label": "Recent block with loggias",
-    "weight": 0.14,
+    "weight": 0.1,
     "eras": "2000 to today",
     "wall": {
      "material": "render_smooth",
@@ -1946,7 +2057,7 @@
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.06
+    "weight": 0.04
    }
   ],
   "shop_office_lowrise": [
@@ -2303,7 +2414,7 @@
    {
     "use": "intl-precast-residential-tower",
     "weight": 0.45,
-    "note": "The residential towers of the socialist-era estates in Zagreb, Split and Rijeka."
+    "note": "The residential towers and tall slabs of the socialist-era estates in Zagreb, Split and Rijeka; the largest, in Novi Zagreb, has 19 floors of panel construction (hrv-15)."
    },
    {
     "use": "intl-curtain-wall-tower",

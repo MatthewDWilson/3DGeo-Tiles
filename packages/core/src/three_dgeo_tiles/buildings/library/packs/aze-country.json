@@ -1,20 +1,21 @@
 {
  "format": 1,
  "id": "aze-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "aze-country",
  "name": "Azerbaijan",
  "description": "Azerbaijan as a whole: houses and five-storey blocks of sawn yellowish limestone in Baku, Sumgait and the Absheron peninsula; rendered village houses with a veranda under hipped metal or fibre-cement roofs in the lowlands; two-storey balcony houses with tile roofs in the Caucasus foothills; and the stone-faced residential towers of new Baku.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
+  "survey": "docs/reference/building-styles/AZE.md",
   "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Azerbaijan. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics: two thirds of households live in individual houses and under a third in flats; seven in ten Baku dwellings date from 1961-1990; only 7,500 residential buildings had more than five storeys in 2009. What rests on literature: limestone as the wall of old and new houses and of five-storey blocks, panel blocks beside them, towers of 15-25 storeys since 2000. No statistic on wall or roof material was readable and no photograph could be viewed, so the weights between house looks, roof forms and every colour are still judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.68,
-    "2": 0.32
+    "1": 0.62,
+    "2": 0.33,
+    "3": 0.05
    },
    "storey_m": 3.1,
    "roof_forms": {
@@ -48,12 +49,13 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.08,
-    "3": 0.07,
+    "2": 0.12,
+    "3": 0.06,
     "4": 0.1,
-    "5": 0.35,
-    "9": 0.25,
-    "12": 0.15
+    "5": 0.47,
+    "9": 0.17,
+    "12": 0.04,
+    "16": 0.04
    },
    "storey_m": 2.9,
    "roof_forms": {
@@ -155,7 +157,7 @@
    {
     "id": "aze-limestone-block-house",
     "label": "Limestone-block house",
-    "weight": 0.28,
+    "weight": 0.3,
     "eras": "1950 to today",
     "wall": {
      "material": "stone_ashlar",
@@ -379,7 +381,7 @@
    {
     "id": "aze-new-two-storey-house",
     "label": "New two-storey stone-faced house",
-    "weight": 0.16,
+    "weight": 0.2,
     "eras": "2000 to today",
     "wall": {
      "material": "stone_ashlar",
@@ -490,7 +492,7 @@
    {
     "id": "aze-two-storey-balcony-house",
     "label": "Two-storey foothill house with a balcony",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "before 1990",
     "wall": {
      "material": "render_rough",
@@ -610,7 +612,7 @@
    {
     "id": "aze-absheron-flat-roof-house",
     "label": "Flat-roofed Absheron house",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "before 1980",
     "wall": {
      "material": "stone_ashlar",
@@ -711,7 +713,7 @@
    {
     "id": "aze-river-stone-brick-house",
     "label": "River-stone and brick house",
-    "weight": 0.08,
+    "weight": 0.07,
     "eras": "before 1970",
     "wall": {
      "material": "stone_rubble",
@@ -822,7 +824,7 @@
    {
     "id": "aze-dark-modern-house",
     "label": "Dark modern house",
-    "weight": 0.04,
+    "weight": 0.03,
     "eras": "2012 to today",
     "wall": {
      "material": "metal_panel",
@@ -906,7 +908,7 @@
    {
     "id": "aze-baku-courtyard-house",
     "label": "Old Baku courtyard house",
-    "weight": 0.3,
+    "weight": 0.26,
     "eras": "1880 to 1940",
     "note": "The yard and its galleries are not drawn.",
     "wall": {
@@ -1016,7 +1018,7 @@
    {
     "id": "aze-settlement-street-house",
     "label": "Settlement house on the street line",
-    "weight": 0.22,
+    "weight": 0.26,
     "eras": "1950 to today",
     "wall": {
      "material": "stone_ashlar",
@@ -1531,7 +1533,7 @@
    {
     "id": "aze-limestone-five-storey-block",
     "label": "Five-storey limestone block",
-    "weight": 0.26,
+    "weight": 0.28,
     "eras": "1958 to 1990",
     "wall": {
      "material": "stone_ashlar",
@@ -1634,7 +1636,7 @@
    {
     "id": "aze-new-stone-faced-block",
     "label": "New stone-faced housing block",
-    "weight": 0.24,
+    "weight": 0.16,
     "eras": "2000 to today",
     "wall": {
      "material": "stone_ashlar",
@@ -1737,8 +1739,115 @@
     }
    },
    {
+    "id": "aze-panel-five-storey-block",
+    "label": "Five-storey panel block",
+    "weight": 0.16,
+    "eras": "1957 to 1980",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.3333
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1667
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.0833
+      },
+      {
+       "colour": "#e0d4b0",
+       "weight": 0.1667
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.46,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "fibre_cement": 0.2,
+      "corrugated_metal": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony, mostly glazed in"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 60.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.08
+    }
+   },
+   {
     "use": "intl-precast-slab-block",
-    "weight": 0.18,
+    "weight": 0.12,
     "note": "Nine-storey panel blocks of the 1970s and 1980s.",
     "typical": {
      "storeys": 9,
@@ -1964,7 +2073,7 @@
    {
     "id": "aze-two-storey-flats",
     "label": "Two-storey post-war flats",
-    "weight": 0.08,
+    "weight": 0.1,
     "eras": "1945 to 1960",
     "wall": {
      "material": "render_rough",
@@ -2070,17 +2179,6 @@
      "kind": "canopy",
      "depth_m": 1.2,
      "width_share": 0.1
-    }
-   },
-   {
-    "use": "intl-rainscreen-apartment-block",
-    "weight": 0.06,
-    "note": "Older blocks re-clad and new panel-faced blocks in Baku.",
-    "typical": {
-     "storeys": 9,
-     "width_m": 40.0,
-     "depth_m": 15.0,
-     "roof_form": "flat"
     }
    }
   ],
@@ -2829,7 +2927,7 @@
    {
     "id": "aze-new-residential-tower",
     "label": "New stone-faced residential tower",
-    "weight": 0.45,
+    "weight": 0.5,
     "eras": "2000 to today",
     "wall": {
      "material": "stone_ashlar",
@@ -2937,11 +3035,11 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.18
+    "weight": 0.16
    },
    {
     "use": "intl-precast-residential-tower",
-    "weight": 0.15,
+    "weight": 0.12,
     "note": "Soviet twelve to sixteen-storey panel and frame towers in Baku and Sumgait.",
     "typical": {
      "storeys": 14,

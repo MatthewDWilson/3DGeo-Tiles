@@ -1,9 +1,14 @@
-# Qatar (qat-country): first draft, writer's general knowledge, no sources consulted
-- Looks: 44 (23 own, 21 shared `intl-`). Houses 7, rows 5, apartments 6 (2 shared), shops 7 (4 shared), mid-rise 6 (4 shared), towers 5 (4 shared), sheds 6 (5 shared), farm 5 (1 shared).
-- Most characteristic: the beige two-floor villa behind a plot wall; compounds of identical villas and townhouses; five to eight floor rendered apartment buildings; long workers' accommodation blocks; the glass towers of West Bay and Lusail.
-- Regions needing their own pack later: none really (greater Doha is most of the country); at most one for the tower and waterfront districts against the villa suburbs.
-- Least sure of: the compound and stone-clad shares, how many old single-floor houses survive, the weight of workers' accommodation, all farm looks.
-- Dark variant: rare; one low-weight dark modern villa (0.03).
-- Left out as unsure or not expressible: restored coral-stone and mud heritage houses, tents and portable cabins, greenhouses.
+# Qatar (qat-country): second draft 0.2.0, revised from the survey (QAT.md); confidence low
+- Looks: 47 (27 own, 20 shared `intl-`; the draft report's 44 was a miscount). Houses 7, rows 5, apartments 6 (2 shared), shops 7 (4 shared), mid-rise 6 (4 shared), towers 5 (4 shared), sheds 6 (5 shared), farm 5 (1 shared). No look added or dropped.
+- Change 1, workers' accommodation: raised from .16 to .24 of the apartment class. 46.6% of adults (1.33 million) lived in labour camps in 2020 and 60% of the population in 2015 (qat-4, qat-5).
+- Change 2, newer apartments: flats over shops (1975-2005) cut from .18 to .12 and the newer stone-look block raised to .16. Apartments rose from 93,376 in 2010 to about 214,000 in 2020 (qat-1, qat-3).
+- Change 3, older houses: `qat-popular-house` raised from .12 to .15 (19% of house units in 2015 and falling, qat-3), and the old attached house of inner Doha cut from .22 to .18 (districts cleared, qat-11, qat-17).
+- Change 4, towers: office and hotel towers raised from .48 to .52 of the class; of 90 buildings between 90 and 149 m, 45 are offices, 18 hotels and 27 residential (qat-18).
+- Confirmed, not changed: villas as the main house (75% to 86% of new residential buildings, qat-6, qat-7), beige and alike (qat-12), of block and concrete behind a plot wall (qat-11, qat-13).
+- Strongest sources: census 2020 summary (qat-1); housing units by type 2010 and 2015 (qat-3); population in labour camps (qat-4, qat-5); monthly permits by building type (qat-6, qat-7).
+- Still judgement: the split between villa looks, compounds, every roof, finish and colour share, storeys, the form of workers' blocks, and all shop, mid-rise, shed and farm looks. No official table and no photograph could be opened.
+- Regions needing their own pack later: none really (over 80% of people live in greater Doha); at most the tower and waterfront districts (West Bay, Lusail, The Pearl) against the villa suburbs and the workers' districts.
+- Dark variant: no source supports it; kept at .02.
+- Left out: restored coral-stone and mud heritage houses, tents and portable cabins, greenhouses.
 - Materials missing: none essential.
-- Format cannot express: plot walls and gates (most of what the street shows), roof parapets and stair rooms, car shades, wall air conditioners, decorative screens, panels on a rendered front (two wall materials), open-sided shelters.
+- Format cannot express: plot walls up to 3.4 m and gates (most of what the street shows), separate majlis buildings, roof parapets and stair rooms, car shades, wall air conditioners, decorative screens, two wall materials on one front, open-sided shelters.

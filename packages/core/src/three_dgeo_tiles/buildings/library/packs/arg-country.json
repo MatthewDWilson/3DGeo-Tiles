@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "arg-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "arg-country",
  "name": "Argentina",
- "description": "Argentina as a whole: rendered and brick houses of one storey under tile, slab or corrugated sheet; long narrow houses and flats between party walls; balconied apartment buildings of eight to twelve storeys in every city centre; brick and sheet sheds; farmhouses with galleries on the pampas.",
+ "description": "Argentina as a whole: one-storey houses of rendered brick and hollow brick under flat slabs with a membrane or under corrugated sheet, fewer under tile; long narrow houses and flats between party walls; balconied apartment buildings of eight to twelve storeys in every city centre; brick and sheet sheds; farmhouses with galleries on the pampas.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/ARG.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (Greater Buenos Aires and the pampas cities most). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country-level survey of 25 December 2026 (25 sources, 4 of them statistics). The house weights rest on the weighted national frequencies of a 2014-15 household survey (arg-1): walls 95% masonry, outer walls rendered or clad on 87% of households, roof covering 39% membrane, 22% bare slab or paving, 28% metal sheet and 8.5% tile or slate; and on the 2022 census share of houses (over 76%) and flats (under 20%) (arg-2). That survey is not a census table, it does not separate detached from attached houses, and taking the flats out of its roof shares is the writer's arithmetic. Apartments have a statistic only for their amount, so confidence stays low. No statistic on age or storeys was found. Shops, offices, sheds and farm buildings have no statistics. Every colour is judgement; no photograph was viewed. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
@@ -19,10 +19,10 @@
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "gable": 0.38,
-    "flat": 0.32,
-    "hip": 0.15,
-    "shed": 0.15
+    "flat": 0.52,
+    "gable": 0.22,
+    "shed": 0.18,
+    "hip": 0.08
    },
    "pitch_deg": [
     10,
@@ -134,7 +134,7 @@
    {
     "id": "arg-chalet-teja",
     "label": "Rendered chalet with a tiled roof",
-    "weight": 0.28,
+    "weight": 0.09,
     "eras": "1940-now",
     "wall": {
      "material": "render_smooth",
@@ -265,7 +265,7 @@
    {
     "id": "arg-casa-cajon-losa",
     "label": "Single-storey rendered house with a flat roof",
-    "weight": 0.22,
+    "weight": 0.45,
     "eras": "1940-now",
     "wall": {
      "material": "render_smooth",
@@ -350,8 +350,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.7,
-      "membrane": 0.3
+      "membrane": 0.65,
+      "concrete_slab": 0.35
      },
      "fallback_palette": [
       {
@@ -372,14 +372,14 @@
     "typical": {
      "storeys": 1,
      "width_m": 8.66,
-     "depth_m": 12.0,
+     "depth_m": 10.0,
      "roof_form": "flat"
     }
    },
    {
     "id": "arg-casa-chapa",
     "label": "Rendered house with a corrugated-sheet roof",
-    "weight": 0.18,
+    "weight": 0.23,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -502,7 +502,7 @@
    {
     "id": "arg-casa-ladrillo-visto",
     "label": "Facing-brick house",
-    "weight": 0.14,
+    "weight": 0.07,
     "eras": "1960-now",
     "wall": {
      "material": "brick",
@@ -603,7 +603,7 @@
    {
     "id": "arg-casa-hueco-sin-revocar",
     "label": "Unrendered hollow-brick house",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1980-now",
     "wall": {
      "material": "hollow_clay_block",
@@ -907,7 +907,7 @@
    {
     "id": "arg-ph-dos-plantas",
     "label": "Two-storey house between party walls with a garage (one house of a row)",
-    "weight": 0.3,
+    "weight": 0.39,
     "eras": "1940-now",
     "wall": {
      "material": "render_smooth",
@@ -1143,7 +1143,7 @@
    {
     "id": "arg-vivienda-social-hilera",
     "label": "State-plan row house under a sheet roof (one house of a row)",
-    "weight": 0.14,
+    "weight": 0.18,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1246,7 +1246,7 @@
    {
     "id": "arg-autoconstruccion-hueco",
     "label": "Self-built house in bare hollow brick (one house of a row)",
-    "weight": 0.12,
+    "weight": 0.08,
     "eras": "1980-now",
     "wall": {
      "material": "hollow_clay_block",
@@ -1328,7 +1328,7 @@
    {
     "id": "arg-casa-medianeras-ladrillo",
     "label": "Brick-fronted house between party walls (one house of a row)",
-    "weight": 0.12,
+    "weight": 0.07,
     "eras": "1960-now",
     "wall": {
      "material": "brick",
@@ -1426,7 +1426,7 @@
    {
     "id": "arg-duplex-teja",
     "label": "Pair of two-storey houses under a tiled roof",
-    "weight": 0.12,
+    "weight": 0.08,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -1544,7 +1544,7 @@
    {
     "id": "arg-edificio-medianeras-balcones",
     "label": "Apartment building between party walls with full-width balconies",
-    "weight": 0.34,
+    "weight": 0.4,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -1730,7 +1730,7 @@
    {
     "id": "arg-monoblock",
     "label": "Walk-up housing-estate block",
-    "weight": 0.16,
+    "weight": 0.2,
     "eras": "1950-1990",
     "wall": {
      "material": "render_smooth",
@@ -1819,10 +1819,6 @@
      "depth_m": 9.0,
      "roof_form": "flat"
     }
-   },
-   {
-    "use": "intl-precast-apartment-block",
-    "weight": 0.1
    },
    {
     "id": "arg-edificio-racionalista",
@@ -2568,7 +2564,7 @@
    {
     "id": "arg-torre-residencial-balcones",
     "label": "Residential tower with balconies",
-    "weight": 0.45,
+    "weight": 0.5,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -2664,11 +2660,11 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.2
+    "weight": 0.15
    },
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.15
+    "weight": 0.18
    },
    {
     "id": "arg-torre-ladrillo",
@@ -2760,7 +2756,7 @@
    },
    {
     "use": "intl-precast-office-tower",
-    "weight": 0.1
+    "weight": 0.07
    }
   ],
   "industrial_shed": [
@@ -3439,8 +3435,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "concrete_slab": 0.4
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
      },
      "fallback_palette": [
       {
@@ -3456,10 +3452,9 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 10.0,
-     "depth_m": 5.0,
-     "roof_form": "shed",
-     "pitch_deg": 6
+     "width_m": 11.5,
+     "depth_m": 7.4,
+     "roof_form": "flat"
     }
    }
   ]

@@ -2,6 +2,23 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.130.0] — 2026-12-26
+
+- Building-style survey, country-wide (workstream I, library 0.5.0): survey pages and tables for 90 countries, each as one region `<iso3>-country` (630 rows, 2,388 sources, 499 of them statistics), in `docs/reference/building-styles/`.
+- Their 90 country-wide style packs are revised from the surveys (pack version 0.2.0): weights between looks follow census and register figures where they exist. 22 packs are at medium confidence and 68 at low. No photograph could be viewed, so colours and windows remain judgement.
+- USA survey: the RECS 2020 shares were recomputed from a copy the owner downloaded, and match (decision P2-36).
+- Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.129.0] — 2026-12-26
+
+- Fruit on trees, library side (owner, hub #47: "Yes to fruit - these are a key feature of those species", 24 Dec 2026).
+  - Jackfruit, durian (village and orchard) and sycamore fig carry a separate `fruit_<kind>` part, which the near tiles' fruit node (#162) shows only in each species' fruiting window.
+  - The fruit hangs on the trunk and inner main limbs, placed from the sourced specs.
+  - The durians carry twice the fruit at the owner's request (25 Dec).
+- `eztree_export.mjs`: an optional `_fruit` object places the fruit from branch frames captured during generation. Without it, the output is byte-identical.
+- Fruit-skin textures: CC0, CC BY 4.0 and public domain. `skin` textures gain an opt-in `mean_colour` and separable tiling.
+- `docs/evidence/tree-library/fruit-jackfruit.jpg` and `fruit-fig.jpg`: renders in and out of season.
+
 ## [0.128.0] — 2026-12-25
 
 - Water waves, as a style option (workstream H, ADR 0117): with `water.waves` (`relief_m`, optional `roughness`) the water material gains a normal map of its own ripple pattern and tangents, so the surface shows wave relief and glints. About 23 KB a water tile (+0.2% to +0.5% of a product at the three test sites); frame time unchanged in software rendering. No shipped style sets the key, so default products are unchanged. Plan §5.4 is amended.

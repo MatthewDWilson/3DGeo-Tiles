@@ -6,165 +6,165 @@
  "looks": {
   "cri-apartamentos-dos-plantas": {
    "description": "A long two-storey block of small flats, each with its own door off an outside stair and gallery, under a metal sheet roof; built on deep town lots everywhere.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class apartment; no source for this look"
   },
   "cri-bodega-bloque-lamina": {
    "description": "A warehouse or workshop (bodega) with painted block walls to head height or more, metal sheet above, and a sheet roof on steel trusses.",
-   "evidence": "Weight is judgement. Two wall materials on one building cannot be expressed; block stands for the whole wall. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: steel is 15% of buildings in La Uruca (cri-12); sheds of 3,800 m2 and industrial parks at El Coyol (cri-20). The block-below, sheet-above wall is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "cri-casa-adobe-teja": {
-   "description": "A long low limewashed house of adobe or bahareque with a blue or brown skirting band, a corridor on posts and a clay-tile roof: old Central Valley towns and villages and Guanacaste.",
-   "evidence": "The type survives in small numbers; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class industrial; sources cri-12;cri-20"
   },
   "cri-casa-adosada-dos-plantas": {
    "description": "One of a row of two-storey block houses, often a single-storey house with a floor added, with a carport or a small business below.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Rows are 32% of dwellings (cri-1); one- and two-storey block buildings fill San Jose (cri-12). The slab share of the roof was removed (cri-3). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class terrace_row; sources cri-1;cri-12"
   },
   "cri-casa-adosada-urbanizacion": {
    "description": "One house of a row in an urbanizacion of the Central Valley: a 7 m front of painted render with a window, a door and a grilled carport, sharing side walls, under a metal sheet roof that runs across the row.",
-   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics, unweighted survey counts: 32% of dwellings are in a row or contiguous (cri-1, cri-9); walls and roofs as for all dwellings (cri-2, cri-3). No source describes rows; the split between the row looks is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class terrace_row; sources cri-1;cri-9;cri-2;cri-3"
   },
   "cri-casa-barrio-antiguo": {
    "description": "One house of a continuous street front in an old barrio of San Jose, Heredia or Cartago: painted boards or rendered earth walls straight onto the pavement, tall windows, the iron roof's eaves over the footpath.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Timber is 18% of buildings in the old district of Merced in San Jose (cri-12) and 11% of dwellings nationally (cri-2); timber and earth town houses are described in cri-13. Weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class terrace_row; sources cri-2;cri-12;cri-13"
   },
   "cri-casa-bloque-zinc": {
    "description": "The ordinary Costa Rican house: one storey of rendered concrete block painted cream or a pastel, wide sliding or louvred windows, a low gable roof of corrugated or ribbed metal sheet, and a covered front with a carport behind an iron grille.",
-   "evidence": "The type is very familiar; weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics, unweighted survey counts: block or brick walls on 60% of dwellings (cri-2, cri-5) and metal sheet on 97.7% of roofs (cri-3, cri-6); in San Jose 86% of buildings are block masonry of one or two storeys (cri-12). The four block looks share that 60%; the split between them, the render, the carport and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class detached_house; sources cri-2;cri-3;cri-5;cri-6;cri-12"
   },
   "cri-casa-condominio": {
    "description": "One of a row of identical two-storey townhouses in a walled condominium, white or grey with dark frames; a share have a charcoal front.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics, unweighted survey counts: houses in condominiums or gated estates are 2.4% of dwellings against 32.7% in rows (cri-1), which cut this weight from 0.13 to 0.08; condominiums of all kinds are 4.8% in 2023 (cri-9). The look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class terrace_row; sources cri-1;cri-9"
   },
   "cri-casa-contemporanea": {
    "description": "A recent house of plain white or grey volumes with large dark-framed glazing under a single-pitch metal roof, in the western suburbs (Escazu, Santa Ana) and on the Pacific coast; some are charcoal. The pack's dark house.",
-   "evidence": "Dark houses are rare in Costa Rica; this look carries them at about 0.02 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source describes the look. Houses over 150 m2 have grown in the permits since 2020 (cri-8). The type, its weight and the dark share are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class detached_house; sources cri-8"
   },
   "cri-casa-dos-plantas": {
    "description": "A two-storey middle-class house of block and concrete with a garage wing forward, a small balcony and a hip roof of metal sheet.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Part of the 60% of block dwellings (cri-2); one- and two-storey block buildings are nine in ten in San Jose (cri-12), with no split between one storey and two. The survey removed the tile share of the roof (cri-3). Weight, plan and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class detached_house; sources cri-2;cri-3;cri-12"
   },
   "cri-casa-finca-bloque": {
    "description": "The small farm's house today: one storey of painted block or post-and-panel concrete with a front corridor under the same sheet roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No urban and rural split was reached: national walls and roofs are assumed (cri-2, cri-3). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class rural_farm; sources cri-2;cri-3"
   },
   "cri-casa-finca-madera": {
    "description": "A farmhouse of painted or bare boards with a corridor on posts and a corrugated iron roof; in the wet lowlands it stands on posts.",
-   "evidence": "Weight is judgement. Stilts cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Timber is 11% of dwellings nationally (cri-2), more in the countryside by judgement; houses on posts in the Caribbean lowlands (cri-14).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class rural_farm; sources cri-2;cri-14"
   },
   "cri-casa-interes-social-adosada": {
    "description": "One house of a row of 42 square metre subsidised houses in block or the post-and-panel system, painted in alternating pastels.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature and statistics: dwellings of 40 to 70 m2 are about half of new ones, many of them subsidised (cri-8); the precast system is the usual one for subsidised housing (cri-11). That they stand in rows, and the weight, are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class terrace_row; sources cri-8;cri-11"
   },
   "cri-casa-madera": {
    "description": "An older house of tongue-and-groove boards, painted, with tall windows, a front corridor with turned posts and a corrugated iron roof: older districts of San Jose and the towns, the countryside, and (raised on posts) the Caribbean lowlands around Limon.",
-   "evidence": "The type is familiar and shrinking; its weight is judgement. Stilts cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics, unweighted survey counts: timber walls on 11.0% of dwellings in 2018, down from about 14% in 2011 (cri-2, cri-5). Literature: timber and metal sheet after the earthquakes of 1888 and 1910 (cri-13); houses on posts with corridors and tall windows in Limon (cri-14). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class detached_house; sources cri-2;cri-5;cri-13;cri-14"
   },
   "cri-casa-prefabricada": {
    "description": "A small house of precast concrete posts with horizontal concrete planks slotted between them, painted, under a sheet-metal gable: the usual subsidised (bono) house, alone on its plot in towns and the countryside.",
-   "evidence": "The system is widespread in Costa Rica; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics, unweighted survey counts: prefabricated walls on 14.0% of dwellings in 2018 and 10.8% in 2011 (cri-2, cri-5); one article gives 23.8% for 2016. Literature: posts at most 1.5 m apart, horizontal planks, single storey, the usual subsidised house (cri-11). The weight covers detached ones; colours and size are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class detached_house; sources cri-2;cri-5;cri-11"
   },
   "cri-casa-urbanizacion": {
-   "description": "A wider single-storey house in a planned suburb or gated estate, L-shaped around a double carport, with a hip roof of red sheet or clay tile.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A wider single-storey house in a planned suburb or gated estate, L-shaped around a double carport, with a hip roof of red sheet, seldom of clay tile.",
+   "evidence": "Part of the 60% of block dwellings (cri-2). Houses over 100 m2 are a growing minority of permits (cri-8). The survey cut the tile share of the roof from 0.20 to 0.03 (cri-3). Weight, plan and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class detached_house; sources cri-2;cri-3;cri-8"
+  },
+  "cri-casa-zocalo": {
+   "description": "A light house on a waist-high base of block or concrete (zocalo), with a timber frame above clad in boards, fibre-cement sheet or, at the poorest, zinc, painted, under a sheet-metal gable: older low-cost housing in towns and the countryside.",
+   "evidence": "Statistics, unweighted survey counts: zocalo walls on 7.7% of dwellings and fibre-cement sheet on 5.3% in 2018; zocalo 11.0% in 2011 (cri-2, cri-5). The survey names the base and what stands on it (timber, zinc or fibre cement) and nothing else: form, size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class detached_house; sources cri-2;cri-5"
   },
   "cri-casona-guanacasteca": {
-   "description": "The house of a Guanacaste cattle ranch: a long low limewashed building of earth or timber with corridors on posts along its sides and a tile or iron hip roof.",
-   "evidence": "The type is known; its weight is a guess. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "The house of a Guanacaste cattle ranch: a long low limewashed building of earth or timber with corridors on posts along its sides and an iron or, more rarely now, a tile hip roof.",
+   "evidence": "Literature: Guanacaste haciendas of timber or bahareque on a base, once under tile (cri-13). The surveys find no tile roofs now (cri-3), which cut the weight from 0.08 to 0.05 and put metal first on the roof.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class rural_farm; sources cri-3;cri-13"
   },
   "cri-condominio-vertical": {
    "description": "A six- to twelve-storey apartment building of the last twenty years in San Jose, Escazu, Heredia or Curridabat: white and grey render, dark frames, glass balcony fronts.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: apartment buildings are 47% of housing projects on sale in 2023 (cri-8); condominium towers in central San Jose since about 2005 (cri-18). Look and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class apartment; sources cri-8;cri-18"
   },
   "cri-edificio-apartamentos-bajo": {
    "description": "A small concrete-frame block of flats of three or four storeys with a painted rendered front, balconies and parking behind a gate: the usual apartment building of San Jose and its suburbs.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Flats are 1.7% of dwellings (cri-1) and nothing describes low apartment buildings. The roof now leads with metal sheet (cri-3). The type and its weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class apartment; sources cri-1;cri-3"
   },
   "cri-edificio-centro": {
    "description": "A four- to eight-storey concrete-frame building in central San Jose or a provincial capital, with shops below and bands of windows above, rendered and painted.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: reinforced concrete is 11% of buildings in the central district of El Carmen (cri-12); concrete frames with brick infill from the mid-century (cri-13); public office buildings of 1967 to 1982 (cri-17). Weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class office; sources cri-12;cri-13;cri-17"
   },
   "cri-edificio-comercial-dos-plantas": {
    "description": "A plain concrete building on a town's shopping street with shops behind roller shutters, a canopy over the pavement and offices, a clinic or a store above.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class shop_commercial; no source for this look"
   },
   "cri-galeron": {
    "description": "A galeron: a sheet roof on timber or steel posts with open or half-boarded sides, for milking, cattle, machinery, coffee or packing.",
-   "evidence": "Weight is judgement. Open sides cannot be drawn; boarded walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class rural_farm; no source for this look"
   },
   "cri-lecheria-bloque": {
    "description": "A low block building with openings under the eaves and a sheet roof: dairies in the highlands, pig and poultry houses, farm stores.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class rural_farm; no source for this look"
   },
   "cri-local-comercial": {
    "description": "A corner shop (pulperia), eating house (soda), hardware store or workshop: one storey of painted block with roller shutters and a sheet roof carried forward over the pavement.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class shop_commercial; no source for this look"
   },
   "cri-plaza-comercial": {
    "description": "A one- or two-storey row of glazed shop units with a covered walk, bent round a car park on a main road (plaza or centro comercial).",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class shop_commercial; no source for this look"
   },
   "cri-rancho-lata": {
    "description": "A house of corrugated sheet and offcuts on a timber frame in an informal settlement (precario) on the edge of San Jose.",
-   "evidence": "Informal settlements hold a small share of homes; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics, unweighted survey counts: shacks are 0.5% of dwellings (cri-1), zinc walls 1.1% and waste 0.7% (cri-2), which cut this weight from 0.05 to 0.03.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class terrace_row; sources cri-1;cri-2"
   },
   "cri-torre-condominio": {
-   "description": "A 15- to 25-storey apartment tower of the last two decades around La Sabana and in the eastern and western suburbs of San Jose: white and grey rendered concrete with glass balcony fronts.",
-   "evidence": "Costa Rica has few towers, nearly all recent and in greater San Jose; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "description": "A 15- to 30-storey apartment tower of the last two decades around La Sabana and in the eastern and western suburbs of San Jose: white and grey rendered concrete with glass balcony fronts.",
+   "evidence": "Literature: towers of 80 to 141 m, the tallest with 38 floors, nearly all built since 2012 in San Jose (cri-17, cri-19); condominium towers up to 97 m by 2012 (cri-18). The typical height was raised from 18 to 22 storeys. Facing, colours and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CRI.md, region cri-country, class office; sources cri-17;cri-18;cri-19"
   }
  }
 }

@@ -6,147 +6,159 @@
  "looks": {
   "cze-brick-block-fifties": {
    "description": "Three- or four-storey rendered brick block of the two-year-plan and socialist-realist estates (Ostrava-Poruba, Havířov): regular windows, a hip or gable roof.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Statistics: 14% of apartment houses are masonry houses of 1946 to 1960 (cze-1); the weight was cut from .18 to .14. Literature: brick type-T blocks with pitched tiled roofs, flat roofs from the mid-1950s (cze-10); Poruba and Havirov (cze-20). Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class apartment; sources cze-1;cze-10;cze-20"
   },
   "cze-brick-factory-hall": {
    "description": "Factory hall from before 1950: brick or rendered brick walls with tall steel-framed windows under a sawtooth or low gable roof.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No source; the writer's judgement throughout.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class industrial; no source for this look"
   },
   "cze-catalogue-bungalow": {
    "description": "The catalogue bungalow of the suburbs since about 2000: single storey, white or pale render, a shallow hip roof of dark or red concrete tiles, an L plan.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Statistics: 39% of family houses have one storey; 13% date from 2001 to 2011 and the stock has grown since (cze-1, cze-4). Literature: recent houses are of clay block with external insulation, pitched tiled or flat roofs, no basement (cze-10). The L plan, hip roof, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class detached_house; sources cze-1;cze-10"
   },
   "cze-cinzovni-dum": {
    "description": "City tenement of four or five storeys with an ornamented rendered street front, tall windows and a tiled roof: Prague's Vinohrady and Žižkov, central Brno, Plzeň.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Statistics: 12% of apartment houses are masonry houses from before 1920 (cze-1); the weight was cut from .20 to .13. Literature: brick walls 45 cm and more, tiled roofs, up to five storeys (cze-10). Colours and windows are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class apartment; sources cze-1;cze-10"
   },
   "cze-collective-cowshed": {
    "description": "The long, low rendered or bare-brick cowshed and store of the collective farms, with a row of small windows and a shallow gable roof of fibre cement or metal sheet, at the edge of most villages.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Literature: common stables were built for the cooperatives from 1950 (cze-24). No count or description of the buildings was found. The weight, colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "cze-dark-modern-house": {
-   "description": "Dark variant, uncommon: a recent house in anthracite render or dark-stained boards with a dark roof and no eaves.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Dark houses are rare here; the weight is a guess.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class rural_farm; sources cze-24"
   },
   "cze-dark-row-house": {
    "description": "Dark variant. One house of a row, grey render with anthracite panels or dark boards.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No source; the writer's judgement throughout. Kept at a low weight.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class terrace_row; no source for this look"
   },
   "cze-dvojdomek": {
    "description": "Drawn as the pair. Two rendered houses under one gable or hip roof, common in interwar and post-war housing colonies.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Only the definition of the type was found (cze-25). The weight, colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class terrace_row; sources cze-25"
   },
   "cze-flat-roof-box-house": {
    "description": "The self-built family house of the 1960s to 1980s: a two-storey box of rendered brick or block with a flat or barely pitched roof, wide three-part windows and a balcony or loggia on the front, living floor often raised over a garage.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Statistics: 36% of family houses date from 1961 to 1990 (cze-1). Literature: family houses of those years had pitched tiled roofs or single-skin flat roofs and were mostly built over a basement (cze-10); about 20,000 houses of the one best-known type design alone (cze-17). That half of the period's houses look like this is judgement, as are colours and sizes.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class detached_house; sources cze-1;cze-10;cze-17"
   },
   "cze-flat-roof-radovy-dum": {
    "description": "One house of a row. Two-storey rendered row house with a flat roof, wide windows and a garage in the raised ground floor.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Literature only: flat roofs on houses of the 1960s to 1980s (cze-10). The census tables read do not separate row houses, so the weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class terrace_row; sources cze-10"
   },
   "cze-interwar-half-hip-villa": {
    "description": "Interwar suburban house or villa: two storeys of rendered brick under a steep half-hipped or hipped tiled roof.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Statistics: 18% of family houses date from 1920 to 1945 (cze-1). Literature: brick, tiled pitched roofs, attics more often lived in (cze-10). The half-hipped form and its share are judgement; the weight was cut from .06 to .04.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class detached_house; sources cze-1;cze-10"
+  },
+  "cze-interwar-najemni-dum": {
+   "description": "Apartment house of the 1920s and 1930s: four or five storeys of brick or a concrete frame with brick infill, a plain front in grey or sand-coloured scraped render, wide three-part windows, a flat roof or a tiled roof of low pitch.",
+   "evidence": "Added by the survey. Statistics: 13% of apartment houses are masonry houses of 1920 to 1945 (cze-1). Literature: brick or concrete frames with infill, flat roofs usual in functionalist building (cze-10); grey or sand scraped render was popular then (cze-21). Sizes and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class apartment; sources cze-1;cze-10;cze-21"
   },
   "cze-masonry-barn": {
    "description": "Brick or stone barn, rendered or bare, with a steep tiled gable roof and a tall wagon door.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No source; the writer's judgement throughout.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class rural_farm; no source for this look"
   },
   "cze-old-town-house": {
    "description": "One house of a row. Two- or three-storey house on a town square with a pastel rendered front, light window surrounds and a steep tiled roof, often behind a shaped gable.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Literature: masonry houses from before 1920 with tiled gable roofs (cze-10). The weight, colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class terrace_row; sources cze-10"
   },
   "cze-precast-concrete-hall": {
    "description": "Hall of precast concrete columns and wall panels with strip windows and a low or flat roof, on every industrial estate of the socialist decades.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No source; the writer's judgement throughout.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class industrial; no source for this look"
   },
   "cze-recent-bytovy-dum": {
    "description": "Recent developer block: white and grey render with coloured or timber-look panels, four to seven storeys, flat roof with a set-back top floor, glass-fronted balconies.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Statistics: 9% of apartment houses are masonry houses of 1991 to 2011 (cze-1); the weight was cut from .14 to .10. Literature: masonry dominates new apartment houses (cze-10). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class apartment; sources cze-1;cze-10"
   },
   "cze-recent-radovy-dum": {
    "description": "One house of a row. Recent two-storey rendered row house under a tiled roof.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Literature only (cze-10). The weight, colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class terrace_row; sources cze-10"
   },
   "cze-recent-two-storey-house": {
    "description": "Recent two-storey rendered house with a gable roof of concrete tiles and a garage wing.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Statistics: a quarter of family houses date from 1991 to 2011 (cze-1). Literature as for the bungalow (cze-10). The weight was raised from .12 to .14; the split with the bungalow, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class detached_house; sources cze-1;cze-10"
   },
   "cze-rodinny-dum-gable": {
-   "description": "The older ordinary family house: rendered brick, one storey with a lived-in attic or two storeys, a tiled gable roof, small canopy or steps at the door.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "description": "The older ordinary family house: rendered brick, two storeys, a gable roof of tiles, fibre-cement slates or, after re-roofing, pressed metal tiles, small canopy or steps at the door.",
+   "evidence": "Statistics: 58% of family houses have two storeys and 49% date from 1920 to 1980; 92% have walls of brick, stone or block (cze-1). Literature: brick walls, timber roofs with fired tiles (cze-10); metal roofing was 40% of roofers' work in 2016 (cze-13), hence the pressed-metal share. The split with the flat-roofed house, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class detached_house; sources cze-1;cze-10;cze-13"
+  },
+  "cze-small-house-attic": {
+   "description": "The small family house of the 1920s to 1950s in town edges and villages: one storey of rendered brick with rooms in the attic under a steep gable roof, lit from the gable ends.",
+   "evidence": "Added by the survey: the draft had too few single-storey houses. Statistics: 39% of family houses have one storey, and 115,000 single-storey houses date from 1920 to 1945 alone (cze-1). Literature: cheap small houses were a large share of interwar building (cze-10). Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class detached_house; sources cze-1;cze-10"
   },
   "cze-statek": {
    "description": "The old farmstead: rendered ranges of house, stable and barn around a yard closed to the street by a wall with an arched gateway, steep tiled roofs.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Literature: decorated farmstead fronts of south Bohemia, 1820s to 1860s (cze-22); the source does not describe the layout. The weight, colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class rural_farm; sources cze-22"
   },
   "cze-tenement-commercial": {
    "description": "City-centre building of four to six storeys, shopfronts below, offices or flats above, an ornamented or plain functionalist rendered front.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Literature on the period's construction only (cze-10). The weight, colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class office; sources cze-10"
   },
   "cze-timber-barn": {
    "description": "Timber-framed barn clad in dark weathered vertical boards, in the foothills and mountains of the north and east.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Statistics for the frame: timber houses are 2.1% of houses, 4.6% in the Liberec region (cze-9). Literature: log and frame building of the northern borderland (cze-19). The weight, colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class rural_farm; sources cze-9;cze-19"
   },
   "cze-town-shop-house": {
    "description": "Two- or three-storey rendered building on a town street with a shopfront below and flats above.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No source; the writer's judgement throughout.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class shop_commercial; no source for this look"
   },
   "cze-village-house": {
    "description": "The old village house: a long, low rendered range one room deep with a steep tiled roof, standing gable-end or eaves-on to the street, a gateway to the yard beside it.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Statistics: 13% of family houses date from before 1920 and 39% have one storey; 1.8% still have unfired-brick walls (cze-1). Literature: mixed stone and brick or unfired brick, gable roofs with fired tiles, unlived-in attics (cze-10). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class detached_house; sources cze-1;cze-10"
   },
   "cze-workers-colony-house": {
    "description": "One house of a row. Low brick or rendered houses of the mining and factory colonies of Ostrava, Kladno and northern Bohemia.",
-   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No source was opened for the colonies; the writer's judgement throughout.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class terrace_row; no source for this look"
+  },
+  "cze-zdena-bytovka": {
+   "description": "The small apartment house of villages, small towns and works estates: two or three storeys of brick or block under rough render, two entrances, wide three-part windows, loggias or small balconies, a flat roof.",
+   "evidence": "Added by the survey. Statistics: 18% of apartment houses are masonry houses of 1961 to 1990, and 21% of all apartment houses have only one or two storeys (cze-1). Literature: non-panel building went on in brick and block (cze-10). The look itself (flat roof, loggias), colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CZE.md, region cze-country, class apartment; sources cze-1;cze-10"
   }
  }
 }

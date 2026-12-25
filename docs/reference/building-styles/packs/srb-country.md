@@ -1,8 +1,12 @@
-# srb-country (Serbia): first draft, writer's general knowledge, no sources, not the survey
-- Looks: 49 (23 shared `intl-`, 26 own). Own: 7 detached, 6 attached, 4 apartment, 1 shop, 1 mid-rise, 2 industrial, 5 farm.
-- Most characteristic: the self-built two- or three-storey hollow-block family house with a red tile roof, rendered (0.28) or never rendered (0.18); Vojvodina's single-storey houses in closed street rows with gateways; bare-concrete estates of New Belgrade; the corn crib in every farm yard.
-- Regions that would need their own pack: Vojvodina (Pannonian long houses, plain clay tile, wide streets) most of all; Belgrade; central Serbia (Šumadija, Morava); the south and the mountain west. Kosovo is not considered.
-- Least sure of: the share of unrendered houses; the share of brick-faced blocks; whether corn cribs appear as building footprints; the old porch house of central Serbia (few still lived in); all colours.
-- Dark variants: rare; one low-weight dark detached look and one dark row look, both guesses.
-- Materials missing: none essential. Slatted or wire-mesh crib walls have no material; `timber_board_vertical` stands in. Rammed earth uses render over `adobe`-like walls (given as `render_smooth`).
-- The format cannot express: grey concrete floor bands across bare block; a storey left unfinished; outside stairs; a gateway distinct from the house door; a porch on the yard side.
+# srb-country (Serbia): version 0.2.0, revised from the survey (SRB.md); draft, not checked by a person
+- Looks: 49 (23 shared `intl-`, 26 own). Own: 7 detached, 6 attached, 4 apartment, 1 shop, 1 mid-rise, 2 industrial, 5 farm. Confidence stays low.
+- Change 1, houses are lower: the 2022 census counts 84% of residential buildings as single-storey (srb-1). Single-storey looks go from 32% to 78% of houses: the small hip-roofed house from .13 to .26, a new `srb-ground-floor-gable-house` (.20), the two-storey family house from .28 to .14, the unrendered house to one storey; `no_lidar` storeys now 1: .80, 2: .17, 3: .03.
+- Change 2, the Vojvodina house is turned: gable to the street, 6 m by 16 m (was 14 m along the street), after two papers on the rammed-earth house (srb-10, srb-11). Its weight (.13) now rests on the census: 9.8% of residential buildings have earth walls, mostly in Vojvodina.
+- Change 3, fewer recent buildings: residential buildings built after 2000 are 10.7% of the stock (srb-1). The recent house goes from .16 to .08, recent row houses from .22 to .13, and `srb-dark-modern-house` is dropped (no evidence, a guess in the draft).
+- Confirmed, not changed: the split of blocks by period (30% older than 1971, 48% of 1971 to 1990, 22% later: TABULA estimate, srb-6); the old timber-frame house with a low hip roof of barrel tile (srb-11 to srb-14). Blocks are lower in `no_lidar`, since few dwellings are above the fourth floor (srb-2).
+- Strongest sources: SORS census 2022, residential buildings (srb-1) and dwellings (srb-2); the TABULA estimate (srb-6); a 2024 paper on masonry practice (srb-9).
+- Still judgement: every roof form and covering, render against bare block (the unrendered house keeps .13 with no count behind it), all colours, windows and sizes; the row-house, shop, office, industrial and farm classes; whether corn cribs show as footprints.
+- A caution: the census does not say whether a lived-in roof space counts as a floor; if it does not, 84% overstates the houses that look single-storey. The national typology books that would show this were too large to fetch.
+- Regions that would need their own pack: Vojvodina most of all; Belgrade; central Serbia (Šumadija, Morava); the south and the mountain west. Kosovo is not considered.
+- Materials missing: none essential. Slatted or wire-mesh crib walls have no material (`timber_board_vertical` stands in); rammed earth is given as render; reed thatch is not used because old roofs are now tiled.
+- The format cannot express: grey concrete floor bands across bare block; a storey left unfinished; outside stairs; a gateway distinct from the house door; a porch on the yard side; which side of a house faces the street.

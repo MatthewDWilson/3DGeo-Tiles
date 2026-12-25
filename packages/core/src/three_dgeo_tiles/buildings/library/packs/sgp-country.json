@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "sgp-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "sgp-country",
  "name": "Singapore",
- "description": "Singapore, a city-state where about four households in five live in public housing: long painted slab blocks of 10 to 13 storeys and newer precast towers of 25 to 40, private condominium blocks and towers, conserved shophouses with five-foot ways, two-storey terrace and semi-detached houses and rebuilt contemporary houses in the landed estates, flatted factories and multi-storey warehouses. Farm buildings are few.",
+ "description": "Singapore, a city-state where 77% of resident households live in public housing: long painted slab blocks of 10 to 13 storeys, newer precast blocks of 14 to 19 and towers of 20 to 40; private condominium blocks and towers, conserved shophouses with five-foot ways, two-storey terrace and semi-detached houses and rebuilt contemporary houses in the landed estates, flatted factories and multi-storey warehouses. Farm buildings are few.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/SGP.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It is the writer's general knowledge of Singapore's ordinary buildings, not the building-style survey: the country is not in the survey yet, no sources were consulted and no web request was made. Every type, weight, size, colour, window, door and roof share is judgement, and nothing is measured from a product. Not yet checked by a person."
+  "note": "Revised from the building-style survey of Singapore (desk research, 25 December 2026; 32 sources, 7 of them statistics). Resting on statistics: the weights and storeys of the public housing looks in apartment_block and tower (the housing board's block register, sgp-4), the share of semi-detached pairs against terrace houses (sgp-6) and the small weight of the black and white house (sgp-13). Still judgement: the split between public and private blocks by building, the looks of detached and terrace houses and their weights, all non-residential and farm weights, and every colour, window, door and roof material share. No photograph was viewed. Confidence stays low. Not yet checked by a person."
  },
  "looks": {
   "detached_house": [
@@ -650,131 +650,9 @@
   ],
   "attached_house": [
    {
-    "id": "sgp-terrace-postwar",
-    "label": "Two-storey terrace house",
-    "weight": 0.34,
-    "eras": "1950-1995",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f4f2ea",
-       "weight": 0.5
-      },
-      {
-       "colour": "#efe4c4",
-       "weight": 0.2
-      },
-      {
-       "colour": "#e6e2d8",
-       "weight": 0.15
-      },
-      {
-       "colour": "#d5cfc2",
-       "weight": 0.1
-      },
-      {
-       "colour": "#e8c4a0",
-       "weight": 0.05
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 3.1,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      3,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a2a20",
-       "weight": 0.1
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.1
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.6
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 5.0,
-     "width_share": 0.6
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.55,
-      "clay_pantile": 0.45
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c3a2e",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.22
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2f5d8a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#3d6b4a",
-       "weight": 0.08
-      },
-      {
-       "colour": "#a5502f",
-       "weight": 0.08
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "balcony": {
-     "share": 0.4,
-     "kind": "front"
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 6.0,
-     "depth_m": 18.0,
-     "roof_form": "gable",
-     "pitch_deg": 25
-    }
-   },
-   {
     "id": "sgp-semi-detached",
     "label": "Semi-detached pair",
-    "weight": 0.22,
+    "weight": 0.36,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -894,9 +772,131 @@
     }
    },
    {
+    "id": "sgp-terrace-postwar",
+    "label": "Two-storey terrace house",
+    "weight": 0.3,
+    "eras": "1950-1995",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f2ea",
+       "weight": 0.5
+      },
+      {
+       "colour": "#efe4c4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d5cfc2",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8c4a0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 3.1,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2a20",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 5.0,
+     "width_share": 0.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.55,
+      "clay_pantile": 0.45
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c3a2e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5d8a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d6b4a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a5502f",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "front"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    }
+   },
+   {
     "id": "sgp-terrace-rebuilt",
     "label": "Rebuilt three-storey terrace house",
-    "weight": 0.2,
+    "weight": 0.16,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -990,7 +990,7 @@
    {
     "id": "sgp-terrace-shophouse-house",
     "label": "Conserved terrace house with five-foot way",
-    "weight": 0.12,
+    "weight": 0.08,
     "eras": "1880-1940",
     "wall": {
      "material": "render_smooth",
@@ -1101,7 +1101,7 @@
    {
     "id": "sgp-cluster-house",
     "label": "Strata cluster house",
-    "weight": 0.08,
+    "weight": 0.07,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -1202,7 +1202,7 @@
    {
     "id": "sgp-terrace-rebuilt-dark",
     "label": "Rebuilt terrace house in dark cladding",
-    "weight": 0.04,
+    "weight": 0.03,
     "eras": "2008-now",
     "wall": {
      "material": "render_smooth",
@@ -1290,8 +1290,8 @@
    {
     "id": "sgp-hdb-slab-block",
     "label": "Public housing slab block",
-    "weight": 0.42,
-    "eras": "1965-2000",
+    "weight": 0.35,
+    "eras": "1965-1994",
     "note": "The open ground floor (void deck) cannot be expressed.",
     "wall": {
      "material": "concrete_panel",
@@ -1404,8 +1404,8 @@
    },
    {
     "id": "sgp-hdb-newer-block",
-    "label": "Newer public housing block",
-    "weight": 0.22,
+    "label": "Public housing block since 1995, 14 to 19 storeys",
+    "weight": 0.27,
     "eras": "1995-now",
     "wall": {
      "material": "concrete_panel",
@@ -1506,7 +1506,7 @@
      "eaves_m": 0.0
     },
     "typical": {
-     "storeys": 15,
+     "storeys": 16,
      "width_m": 60.0,
      "depth_m": 18.0,
      "roof_form": "flat"
@@ -1515,7 +1515,7 @@
    {
     "id": "sgp-condo-lowrise",
     "label": "Low-rise condominium block",
-    "weight": 0.16,
+    "weight": 0.17,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -1612,9 +1612,9 @@
    },
    {
     "id": "sgp-hdb-walkup",
-    "label": "Older four-storey walk-up flats",
+    "label": "Four-storey walk-up flats",
     "weight": 0.08,
-    "eras": "1936-1975",
+    "eras": "1936-1994",
     "wall": {
      "material": "render_smooth",
      "palette": [
@@ -1802,14 +1802,14 @@
    },
    {
     "use": "intl-glazed-apartment-block",
-    "weight": 0.05
+    "weight": 0.06
    }
   ],
   "shop_office_lowrise": [
    {
     "id": "sgp-shophouse",
     "label": "Conserved shophouse",
-    "weight": 0.4,
+    "weight": 0.46,
     "eras": "1840-1960",
     "wall": {
      "material": "render_smooth",
@@ -1924,7 +1924,7 @@
    {
     "id": "sgp-hdb-shop-row",
     "label": "Neighbourhood shop row under flats",
-    "weight": 0.25,
+    "weight": 0.22,
     "eras": "1965-now",
     "wall": {
      "material": "concrete_panel",
@@ -2034,7 +2034,7 @@
    {
     "id": "sgp-shophouse-modern",
     "label": "Post-war flat-roofed shophouse",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "1950-1975",
     "wall": {
      "material": "render_smooth",
@@ -2133,9 +2133,18 @@
     }
    },
    {
+    "use": "intl-glazed-showroom",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.08,
+    "note": "Community clubs, clinics and small institutional buildings."
+   },
+   {
     "id": "sgp-hawker-centre",
     "label": "Hawker centre or market hall",
-    "weight": 0.1,
+    "weight": 0.04,
     "eras": "1970-now",
     "note": "Open sides are not expressible; drawn as a walled hall with no windows.",
     "wall": {
@@ -2200,15 +2209,6 @@
      "roof_form": "gable",
      "pitch_deg": 15
     }
-   },
-   {
-    "use": "intl-glazed-showroom",
-    "weight": 0.08
-   },
-   {
-    "use": "intl-lowrise-office",
-    "weight": 0.07,
-    "note": "Community clubs, clinics and small institutional buildings."
    }
   ],
   "commercial_midrise": [
@@ -2430,8 +2430,8 @@
    {
     "id": "sgp-hdb-tower",
     "label": "Public housing tower",
-    "weight": 0.42,
-    "eras": "2000-now",
+    "weight": 0.33,
+    "eras": "1995-now",
     "wall": {
      "material": "concrete_panel",
      "palette": [
@@ -2531,7 +2531,7 @@
      "eaves_m": 0.0
     },
     "typical": {
-     "storeys": 30,
+     "storeys": 26,
      "width_m": 50.0,
      "depth_m": 18.0,
      "roof_form": "flat"
@@ -2640,18 +2640,10 @@
     "weight": 0.18
    },
    {
-    "use": "intl-glass-condo-tower",
-    "weight": 0.08
-   },
-   {
-    "use": "intl-precast-office-tower",
-    "weight": 0.06
-   },
-   {
     "id": "sgp-hdb-point-block",
     "label": "Older public housing point block",
-    "weight": 0.04,
-    "eras": "1970-1990",
+    "weight": 0.13,
+    "eras": "1970-1994",
     "wall": {
      "material": "concrete_panel",
      "palette": [
@@ -2750,11 +2742,19 @@
      "eaves_m": 0.0
     },
     "typical": {
-     "storeys": 25,
+     "storeys": 22,
      "width_m": 24.0,
      "depth_m": 24.0,
      "roof_form": "flat"
     }
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.06
    }
   ],
   "industrial_shed": [
@@ -3431,11 +3431,11 @@
   },
   "apartment_block": {
    "storeys": {
-    "4": 0.15,
+    "4": 0.13,
     "5": 0.1,
-    "10": 0.2,
-    "12": 0.3,
-    "15": 0.25
+    "8": 0.05,
+    "12": 0.37,
+    "16": 0.35
    },
    "storey_m": 2.9,
    "roof_forms": {

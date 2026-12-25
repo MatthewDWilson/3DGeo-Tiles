@@ -6,171 +6,171 @@
  "looks": {
   "sau-asir-stone-house": {
    "description": "The house of the Asir, Baha and Sarawat villages: two or three floors of dark rubble stone, small openings with white-painted surrounds, flat roof; many now rendered or replaced.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Stone houses of three floors and more in Asir, with painted timber windows (sau-7, sau-16); one village has about 60 (sau-16). Weight cut from .06 to .05: 90% of Saudi households' dwellings are reinforced concrete (sau-3). How many stand is not known; the weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-block-farm-store": {
    "description": "A plain flat-roofed block building on a date farm or pivot-irrigated farm: stores, a pump room and workers' rooms.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SAU.md) found no source that describes this type: the census and the housing survey record the kind of dwelling and its structure, not roofs, finishes, colours or storeys, nothing counts non-residential buildings, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-compound-townhouse": {
    "description": "One house of a row inside a walled expatriate or company compound: two floors, white or cream render, a low red tiled roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How much of the stock compounds make up is a guess.",
+   "evidence": "Judgement. The survey (SAU.md) found no source that describes this type: the census and the housing survey record the kind of dwelling and its structure, not roofs, finishes, colours or storeys, nothing counts non-residential buildings, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-dark-modern-villa": {
    "description": "A recent villa faced in dark grey or black stone or panel with timber-look screens; a visible minority in the new districts of Riyadh, Jeddah and Khobar.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "evidence": "Dark colours on the most recent villas are noted for Riyadh (sau-5). Weight cut from .06 to .03 with the other villas; it is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-duplex-villa": {
    "description": "One house of a row or pair: a narrow two or three floor villa sharing its side walls, with its own gate and a strip of yard; the affordable form of the last twenty years.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Duplexes, two houses side by side, are one of the three housing models of Riyadh since 1980 (sau-5), and attached plots need 10 m on the street and 200 m2 (sau-9), which fits the 8 m house. Neither the census nor the housing survey has a class for attached houses, so the weight is judgement, unchanged; colours as for the villas.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-farm-rest-house": {
    "description": "A single-floor rendered house with a reception room on a farm or walled garden plot at the edge of town.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SAU.md) found no source that describes this type: the census and the housing survey record the kind of dwelling and its structure, not roofs, finishes, colours or storeys, nothing counts non-residential buildings, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-flats-over-shops": {
    "description": "A street-front block with a floor of shops and a mezzanine under two to four floors of flats.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Apartments in buildings are 50.6% of all dwellings and two thirds in Makkah and Madinah regions (sau-1, sau-2), so the class matters most. No source gives the height, size or finish of the buildings: four floors, the render and the colours are judgement, and the weight is unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-hijazi-old-town-house": {
    "description": "One house of a row in the old towns of Jeddah, Makkah, Taif and Yanbu: three to five floors of plastered coral or stone with projecting timber lattice bays.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Tall old town houses with projecting timber windows, some over 30 m (sau-13); about 1,000 traditional buildings were counted in old Jeddah in 1979, fewer of value, and restoration has covered some fifty (sau-14). Weight cut from .04 to .02 for that small number. Coral stone, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-hotel-tower": {
    "description": "The pilgrim hotel and furnished-apartment tower of Makkah and Madinah, also common in other centres: fifteen to thirty floors of cream stone or precast with regular punched windows over a shopping base.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Of 95 buildings of 100 m or more, 15 are in Mecca and are hotels and flats; of the 34 whose use the list shows, 13 are residential, 11 offices and 8 hotels (sau-12, the survey's tally). The draft's weights are kept. Cladding and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-livestock-shade": {
    "description": "A low sheet-roofed shelter for sheep, goats or camels beside pens, partly closed with sheet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SAU.md) found no source that describes this type: the census and the housing survey record the kind of dwelling and its structure, not roofs, finishes, colours or storeys, nothing counts non-residential buildings, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-modern-townhouse": {
    "description": "One house of a row in a developer-built scheme: three floors, white render with grey panels and slot windows, a car space in front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SAU.md) found no source that describes this type: the census and the housing survey record the kind of dwelling and its structure, not roofs, finishes, colours or storeys, nothing counts non-residential buildings, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-modern-villa": {
    "description": "The villa of the newest districts: stacked white boxes with a projecting block, tall slot windows, dark panels and a recessed entrance, on a smaller plot.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Rules of 2024 allow 75% of the plot on two floors and plots down to 200 m2 (sau-9, sau-10), which fits the narrower recent villa. Weight cut from .13 to .09 with the other villas; form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "sau-najdi-mud-house": {
-   "description": "The old house of central Arabian towns and farm villages: thick mud walls, tiny triangular vents and few windows, stepped parapet; surviving mainly in old quarters, many empty or restored.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-old-district-row": {
    "description": "One house of a row in the older inner districts: two floors of rendered block built wall to wall, weathered, window air-conditioners, a steel door on the street.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Old quarters were built wall to wall (sau-5); the census class 'traditional house' (11.3% of dwellings, sau-1) includes such houses. Weight raised from .26 to .28 with what was taken from the old Hijazi house. Form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-older-balcony-block": {
    "description": "The six to ten floor block of central Jeddah, Makkah and Dammam from the oil-boom years: weathered render, continuous balconies, shops below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Apartment buildings with balconies to the street date from 1959 in Riyadh and opened on all sides from the late 1960s (sau-5). Weight raised from .12 to .16 for the Hejaz, which has the largest share of apartments (sau-2). Seven floors and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-panel-clad-strip": {
    "description": "A newer strip of shops, cafes and clinics faced in composite panels and glass, with a deep sign band and parking.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SAU.md) found no source that describes this type: the census and the housing survey record the kind of dwelling and its structure, not roofs, finishes, colours or storeys, nothing counts non-residential buildings, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-popular-house": {
    "description": "The older popular house of towns and villages: one floor of rendered concrete block around a yard, nearly blank to the street, a steel door in the wall.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Weight raised from .13 to .29. The census class 'traditional house' has 920,000 dwellings against 1.39 million villas (sau-1), and 12.4% of Saudi households live in one against 31.0% in a villa (sau-4); by building that is about a third of all houses. Reading the class as this older, plainer concrete and block house is the survey's judgement: nine in ten dwellings of Saudi households are reinforced concrete (sau-3). The single floor, the yard plan and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-poultry-house": {
    "description": "A long, closed, white insulated-panel poultry house, built in rows by the large producers.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Poultry is raised in climate-controlled houses (sau-17) and dairy on a few very large farms (sau-18). No source describes the building; weight, form and colours are judgement, unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-rendered-apartment-building": {
    "description": "The ordinary apartment building: three to five floors on a single plot, beige render, small windows with air-conditioners, few or no balconies, parking in front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Apartments in buildings are 50.6% of all dwellings and two thirds in Makkah and Madinah regions (sau-1, sau-2), so the class matters most. No source gives the height, size or finish of the buildings: four floors, the render and the colours are judgement, and the weight is unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-rendered-office-block": {
    "description": "A plain five to eight floor office, clinic or furnished-apartment block on a main road, rendered concrete with small tinted windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SAU.md) found no source that describes this type: the census and the housing survey record the kind of dwelling and its structure, not roofs, finishes, colours or storeys, nothing counts non-residential buildings, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-shops-with-flats": {
    "description": "Two or three floors on a main road: shops and a mezzanine below, offices or furnished flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SAU.md) found no source that describes this type: the census and the housing survey record the kind of dwelling and its structure, not roofs, finishes, colours or storeys, nothing counts non-residential buildings, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-stone-clad-apartments": {
    "description": "The same building with a yellow limestone front and a framed entrance, as in Riyadh.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Weight cut from .18 to .14: pale limestone is tied to Riyadh (sau-11), and Riyadh region has about 24% of the country's apartments against 43% in Makkah and Madinah regions (the survey's arithmetic from sau-1 and sau-2). The palette is made paler (sau-11). The share itself is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-stone-clad-office": {
    "description": "An office or government building faced in yellow limestone or granite with deep narrow windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Public buildings of the 1980s and 1990s in Riyadh are faced in desert-beige stone (sau-15); the palette is made paler for Riyadh stone (sau-11). The weight is judgement, unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-stone-clad-row-villa": {
    "description": "One house of a row: the duplex villa with a yellow limestone front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Duplexes, two houses side by side, are one of the three housing models of Riyadh since 1980 (sau-5), and attached plots need 10 m on the street and 200 m2 (sau-9), which fits the 8 m house. Neither the census nor the housing survey has a class for attached houses, so the weight is judgement, unchanged; colours as for the villas.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-stone-clad-villa": {
    "description": "The same villa with its street fronts faced in sawn Riyadh limestone or a similar yellow-cream stone, with a framed entrance; the norm in Riyadh and Qassim since the 1990s.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The stone-clad share outside Riyadh is a guess.",
+   "evidence": "Stone on villa fronts and gateways has marked standing since the 1960s (sau-5); limestone is the stone most used on house fronts, and Riyadh stone is white with grey or golden veins (sau-11). The palette is made paler for that reason. Its share of villas is kept from the draft (about a quarter, weight .15, was .20 of a larger villa total) and is judgement, as is its spread outside Riyadh.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-strip-shops": {
    "description": "A single-floor row of shops along a commercial street, glazed fronts or shutters under a continuous signboard band, parking in front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SAU.md) found no source that describes this type: the census and the housing survey record the kind of dwelling and its structure, not roofs, finishes, colours or storeys, nothing counts non-residential buildings, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
+  },
+  "sau-villa-of-floors": {
+   "description": "A villa built or altered to hold a dwelling on each floor, each with its own door: two floors and an upper annex on a walled plot, beige or cream render, an outside or separate stair, a flat roof with a parapet. Commonest in the south-west and the north.",
+   "evidence": "Added after the survey. The 2022 census counts 558,500 floors in villas and 520,400 apartments in villas, 13.2% of all dwellings, and a floor in a villa is 36% of dwellings in Jazan and 19% to 25% in Hail, Najran, Al-Baha, Asir and Al-Jouf (sau-1, sau-2); rules of 2024 let each floor be a separate dwelling and allow an upper annex over 70% of the plot (sau-10). The weight assumes two or three dwellings a building, which is the survey's arithmetic, not a published figure. Three floors, the finish and the colours are judgement and follow sau-walled-villa.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-walled-villa": {
    "description": "The standard Saudi family house: a cubic two-floor concrete villa filling most of a walled plot, beige or cream render, small shaded windows, a flat roof with a high parapet and a stair room.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The type is well described for Riyadh: a house set back on all sides of a square plot from the 1950s, a second floor from the late 1960s, rectangular or square windows, fronts from yellow to beige with sprayed plaster on the side walls (sau-5); detached set-back houses are the dominant type of the grid suburbs (sau-15). Weight cut from .38 to .25 to make room for the divided villa and the popular house: villas are 17.0% of dwellings and 31.0% of Saudi households' dwellings (sau-1, sau-4). The flat roof, the sizes and the split between rendered and stone-clad villas are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   },
   "sau-workshop-row": {
    "description": "The industrial-area (sanaiya) row: car repair shops, stores and small workshops in a line of rendered or bare block units with roller doors.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (SAU.md) found no source that describes this type: the census and the housing survey record the kind of dwelling and its structure, not roofs, finishes, colours or storeys, nothing counts non-residential buildings, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SAU.md"
   }
  }
 }

@@ -6,195 +6,195 @@
  "looks": {
   "kor-apartment-slab-painted": {
    "description": "The Korean apartment: a twelve- to twenty-storey concrete slab in an estate of identical blocks, painted cream or pale grey with coloured bands, the estate name and block number on the gable, and the balconies glazed in so the south face is all window.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: apartments of five storeys or more are 65.8% of housing units and row and multi-household houses of up to four storeys about 14% (kor-1); by building the low blocks lead, since only 170,000 buildings have five storeys and about 3% six or more (kor-4). Weight cut from 0.38 to 0.28 because the weights count buildings. Literature: wall paint was warm, light, weak yellow and yellow-red in the 2000s and turns to neutral greys in the 2020s (kor-15); the palette was shifted that way, but the hex values are the reviser's reading of words.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class apartment; sources kor-1;kor-4;kor-15"
   },
   "kor-apartment-tower-painted": {
    "description": "The apartment tower of estates built since about 2000: twenty-five to thirty-five storeys, painted in greys and beiges with darker accent bands and the brand name at the top, glazed-in balconies all the way up.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: apartments are 65.8% of housing units (kor-1); 107 buildings had 50 storeys or more in 2018 (kor-4). Literature: paint colours as for the slab; neutral greys with dark accents in the 2020s (kor-15), so two greys were added. Weight within the class is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class office; sources kor-1;kor-4;kor-15"
   },
   "kor-block-store-sheet-roof": {
    "description": "A bare block outbuilding under grey corrugated fibre-cement sheet.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class rural_farm; no source for this look"
   },
   "kor-brick-factory-old": {
    "description": "A red-brick workshop or mill of the 1960s to 1980s under fibre-cement sheet.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class industrial; no source for this look"
   },
   "kor-brick-house-flat": {
    "description": "The city house of the 1970s to 1990s: two storeys of red facing brick with a flat concrete roof used as a terrace (often painted green for waterproofing), an outside stair to the upper floor and a walled yard with a steel gate.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: detached houses are 19.0% of housing units and 60.3% of them are 30 years old or more (kor-1); 61.3% of all buildings have one storey (kor-4). Literature: cement flat roofs are among the commonest rural roofs in eight island villages (kor-13). Weight cut from 0.28 to 0.22 because most houses must be single-storey and this look has two. The red brick, the green roof paint and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class detached_house; sources kor-1;kor-4;kor-13"
   },
   "kor-brick-house-tile-roof": {
    "description": "A two-storey brick house of the same years with a hipped roof of glazed blue, brown or grey tile, or of asphalt shingle.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: detached houses are 19.0% of housing units and 60.3% of them are 30 years old or more (kor-1); 61.3% of all buildings have one storey (kor-4). For the storey figure the look was changed from two storeys to one. Brick, the tile roof, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class detached_house; sources kor-1;kor-4"
   },
   "kor-commercial-midrise-tile": {
    "description": "The six- to ten-storey commercial building of a new-town centre or main road: every floor let to shops, clinics, academies and restaurants, tile or panel walls behind tiers of signs.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class office; no source for this look"
   },
   "kor-corridor-walkup": {
    "description": "A five-storey public or company housing block of the 1970s and 1980s, painted, with stairs between pairs of flats.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: 22.2% of apartments are 30 years old or more (kor-1); 2.4% of buildings have exactly five storeys (kor-4). Weight 0.08, from 0.10. The look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class apartment; sources kor-1;kor-4"
   },
   "kor-country-house-l": {
    "description": "The 'garden house' built for commuters and retirees outside the cities: a one-and-a-half or two-storey frame house in render, siding or brick slips with a shingle gable roof, a projecting wing and a deck.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: 40% of detached units are less than 30 years old (kor-1) and 26% were less than 20 years old in 2020 (kor-3). Weight raised from 0.12 to 0.17 on that. The look itself is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class detached_house; sources kor-1;kor-3"
   },
   "kor-dark-modern-house": {
    "description": "An architect-designed house of the new towns in charcoal brick, dark zinc or black sheet, with few windows to the street. Dark houses are a small share in Korea.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: 40% of detached units are less than 30 years old (kor-1). The look and its weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class detached_house; sources kor-1"
   },
   "kor-farmhouse-metal-roof": {
    "description": "The farmhouse rebuilt in the rural modernisation years and since: a long rendered single-storey house, often with a wing, under a blue, orange or green metal roof.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Slate covered 37.9% of rural farmhouse main buildings in 2009 and 570,000 slate-roofed houses remained in 2023, about 15% of detached units (kor-9, kor-10). Literature: pre-coated steel sheet and artificial slate on island village roofs (kor-13). Slate (fibre cement) was added at 0.35 of this look's roofs. Walls, plan, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class rural_farm; sources kor-9;kor-10;kor-13"
   },
   "kor-granite-office": {
    "description": "A bank, company or public office faced in polished granite with bands of dark glass.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class office; no source for this look"
   },
   "kor-hanok-farmhouse": {
    "description": "An old timber-and-plaster farmhouse on an L plan, its tile or former thatch roof often replaced with metal tile.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Literature: timber and earth house under tile or, for commoners, thatch (kor-19); thatch gave way to slate from the 1970s (kor-9, kor-11). Slate was added at 0.30 of the roofs. Weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class rural_farm; sources kor-9;kor-11;kor-19"
   },
   "kor-hanok-l": {
    "description": "The traditional house: an exposed timber frame with white plaster panels and paper-lined lattice doors on a stone plinth, an L-shaped plan round a yard, and a heavy roof of dark grey tile with deep, upturned eaves. Survives in old quarters and villages, and is built new.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement. The hip stands in for the hip-and-gable roof; the curved eaves cannot be drawn.",
+   "evidence": "Literature: timber frame, earth walls on a stone base, grey tile roofs; L-shaped in the centre of the country, straight in the south; only small groups survive in cities (kor-18, kor-19). Weight (0.07, from 0.08) and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class detached_house; sources kor-18;kor-19"
   },
   "kor-livestock-shed": {
    "description": "A long, low, open-sided cattle, pig or poultry house on steel frames under a sheet roof.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class rural_farm; no source for this look"
   },
   "kor-multi-household-brick": {
    "description": "One house of a row. The house of the dense low-rise districts: three storeys of red brick with a half-basement, one household to a floor, a stair on the outside and a flat green-painted roof, standing wall to wall with its neighbours.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: multi-family houses, at most three storeys and 660 m2, are counted as detached; their flats number 3.8 million, 1.6 million of them in Seoul and Gyeonggi, and hold 8.8% of housing floor area (kor-1, kor-8, kor-16). Weight raised from 0.35 to 0.40. The red brick and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class apartment and detached_house; sources kor-1;kor-8;kor-16"
   },
   "kor-neighbourhood-commercial-brick": {
    "description": "An older two- or three-storey red-brick shop and office building.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class shop_commercial; no source for this look"
   },
   "kor-neighbourhood-commercial-render": {
    "description": "A commercial building finished in insulated render, the common cheap finish since the 1990s.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class shop_commercial; no source for this look"
   },
   "kor-neighbourhood-commercial-tile": {
    "description": "The three-storey commercial building of every Korean street: shops at the pavement, then academies, clinics, cafes and churches above, the tiled front almost hidden by signboards.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class shop_commercial; no source for this look"
   },
   "kor-officetel-block": {
    "description": "A block of studio flats near a station or university, with shops in the lower floors, faced in tile, stone or metal panel.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Literature: mixed office and studio-flat buildings since 1985, many after 1997 (kor-20). Height, tile facing and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class apartment; sources kor-20"
   },
   "kor-officetel-tower": {
    "description": "A fifteen- to twenty-five-storey tower of studio flats and small offices in metal panel and glass.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Literature: officetels since 1985 (kor-20). Height, cladding and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class office; sources kor-20"
   },
   "kor-old-rendered-row": {
    "description": "One house of a row. A low block-and-cement house in the old hillside neighbourhoods, under fibre-cement sheet or patched metal.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Slate covered 37.9% of rural farmhouse main buildings in 2009 and 570,000 slate-roofed houses remained in 2023, about 15% of detached units (kor-9, kor-10). Statistics: 60.3% of detached units are 30 years old or more (kor-1). Weight raised from 0.10 to 0.15. The look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class terrace_row; sources kor-1;kor-9;kor-10"
   },
   "kor-panel-farm-store": {
    "description": "A cold store or machinery store of white insulated panels with a blue roof.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class rural_farm; no source for this look"
   },
   "kor-panel-roadside-shop": {
    "description": "A single-storey restaurant, cafe or mart beside a main road, built of insulated metal panels with a glazed front.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class shop_commercial; no source for this look"
   },
   "kor-rural-block-house": {
    "description": "The village house rebuilt since the 1970s: a long single-storey block or brick house, rendered and painted, under a low roof of blue, orange, green or red metal tile.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: detached houses are 19.0% of housing units and 60.3% of them are 30 years old or more (kor-1); 61.3% of all buildings have one storey (kor-4). Slate covered 37.9% of rural farmhouse main buildings in 2009 and 570,000 slate-roofed houses remained in 2023, about 15% of detached units (kor-9, kor-10). Literature: island villages show pre-coated steel sheet and artificial slate roofs (kor-13). For that slate (fibre cement) was raised from 0.20 to 0.45 of this look's roofs, grey added to the roof colours, and the weight raised from 0.22 to 0.27 as the main single-storey house. The rendered block wall, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class detached_house; sources kor-1;kor-4;kor-9;kor-10;kor-13"
   },
   "kor-sandwich-panel-factory": {
    "description": "The small Korean factory or warehouse: a steel frame walled in white or pale grey insulated panels under a blue metal roof, alone or in clusters at the edges of towns and among fields.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class industrial; no source for this look"
   },
   "kor-shop-house": {
    "description": "One house of a row. A three- or four-storey house with a shop or restaurant at street level and flats above, faced in stone or tile; the usual building of plotted streets in new towns.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: about 1% of housing units are in non-residential buildings, half of them 30 years old or more (kor-1). The look and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class apartment; sources kor-1"
   },
   "kor-stone-clad-house": {
    "description": "A city house of the 1980s and 1990s faced in pale grey or buff granite slabs.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: detached houses are 19.0% of housing units and 60.3% of them are 30 years old or more (kor-1); 61.3% of all buildings have one storey (kor-4). The stone facing and the weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class detached_house; sources kor-1;kor-4"
   },
   "kor-townhouse-modern": {
    "description": "One house of a row. A three-storey town house in a gated estate at the edge of a new town, in render, brick slips and metal.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: row houses hold 2.3% of housing floor area against 8.8% for multi-family houses (kor-8), and the census has no class of houses sharing side walls. Weight cut from 0.20 to 0.10. The look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class terrace_row; sources kor-8"
   },
   "kor-urban-hanok-row": {
    "description": "One house of a row. The small city hanok of the 1920s to 1960s, built in rows along lanes: a timber frame and plaster over a brick or stone base, grey tile roofs touching.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Literature: only small groups of hanok survive in the larger cities (kor-19). Weight 0.10, from 0.12; the look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class terrace_row; sources kor-19"
   },
   "kor-villa-brick": {
    "description": "The small walk-up block of the low-rise districts ('villa'): four storeys of brick, eight or so flats round one stair, tight to the plot lines.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement.",
+   "evidence": "Statistics: apartments of five storeys or more are 65.8% of housing units and row and multi-household houses of up to four storeys about 14% (kor-1); by building the low blocks lead, since only 170,000 buildings have five storeys and about 3% six or more (kor-4). 28.5% of row and multi-household units are 30 years old or more (kor-1); legal limit four storeys (kor-16). Weight raised from 0.22 to 0.30. The brick facing and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class apartment; sources kor-1;kor-4;kor-16"
   },
   "kor-villa-piloti-stone": {
    "description": "The newer villa: four floors of flats raised on columns over a ground-level car park, faced in granite, dark tile or panels.",
-   "evidence": "The writer's general knowledge of South Korea's ordinary buildings, not the survey; no sources were consulted. The weight, sizes and colours are all judgement. The open ground floor on columns cannot be drawn.",
+   "evidence": "Statistics: apartments of five storeys or more are 65.8% of housing units and row and multi-household houses of up to four storeys about 14% (kor-1); by building the low blocks lead, since only 170,000 buildings have five storeys and about 3% six or more (kor-4). Literature: small blocks stand on columns over parking since the rules of 2002 (kor-17); 71.5% of row and multi-household units are less than 30 years old (kor-1). Weight raised from 0.15 to 0.22. The stone facing and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the survey yet"
+   "survey": "docs/reference/building-styles/KOR.md, region kor-country, class apartment; sources kor-1;kor-4;kor-17"
   }
  }
 }

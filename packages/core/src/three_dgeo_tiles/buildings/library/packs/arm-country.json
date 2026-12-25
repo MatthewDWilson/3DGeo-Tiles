@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "arm-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "arm-country",
  "name": "Armenia",
  "description": "Armenia as a whole: a country built of volcanic tuff. Houses, Soviet apartment blocks and offices alike are faced with cut tuff in pink, orange, brown and black; roofs are low and of seamed tin or fibre-cement sheet; villages add rubble basalt and rendered block; Yerevan adds panel estates and new stone-clad towers.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
+  "survey": "docs/reference/building-styles/ARM.md",
   "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Armenia. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "note": "Version 0.2.0, revised from the country-level survey (ARM.md, 33 sources, 3 of them statistics, one of which gave figures). The 2020 housing statistics (arm-1) record every multi-apartment building by storeys, outer-wall material, roof shape and year, and now set the weights of the apartment looks, the share of flat roofs and of tall blocks, and the weight of small stone multi-dwelling buildings among attached houses. For houses, 96% of the country's buildings, the statistics give number and area only: every house weight, every colour, roof covering, window and size, and the shop, office, industrial and farm classes are still the writer's judgement. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence stays low because the house weights do not rest on statistics."
  },
  "no_lidar": {
   "detached_house": {
@@ -31,16 +31,16 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.55,
-    "2": 0.37,
-    "3": 0.08
+    "1": 0.5,
+    "2": 0.45,
+    "3": 0.05
    },
    "storey_m": 3.2,
    "roof_forms": {
     "hip": 0.5,
-    "gable": 0.25,
-    "shed": 0.2,
-    "flat": 0.05
+    "gable": 0.27,
+    "shed": 0.1,
+    "flat": 0.13
    },
    "pitch_deg": [
     10,
@@ -49,18 +49,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.06,
-    "3": 0.07,
-    "4": 0.22,
-    "5": 0.27,
-    "9": 0.25,
-    "12": 0.13
+    "2": 0.08,
+    "3": 0.11,
+    "4": 0.23,
+    "5": 0.31,
+    "9": 0.2,
+    "12": 0.07
    },
-   "storey_m": 2.9,
+   "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.55,
-    "hip": 0.35,
-    "gable": 0.1
+    "hip": 0.5,
+    "gable": 0.18,
+    "flat": 0.32
    },
    "pitch_deg": [
     12,
@@ -142,7 +142,7 @@
    {
     "id": "arm-tuff-house",
     "label": "Tuff house with a tin roof",
-    "weight": 0.3,
+    "weight": 0.32,
     "eras": "1950 to today",
     "wall": {
      "material": "stone_ashlar",
@@ -254,7 +254,7 @@
    {
     "id": "arm-rendered-house",
     "label": "Rendered block house",
-    "weight": 0.2,
+    "weight": 0.24,
     "eras": "1950 to today",
     "wall": {
      "material": "render_rough",
@@ -363,7 +363,7 @@
    {
     "id": "arm-village-balcony-house",
     "label": "Two-storey village house with a front balcony",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "before 1980",
     "wall": {
      "material": "stone_rubble",
@@ -471,7 +471,7 @@
    {
     "id": "arm-new-stone-clad-house",
     "label": "New stone-clad house",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "2000 to today",
     "wall": {
      "material": "stone_ashlar",
@@ -591,7 +591,7 @@
    {
     "id": "arm-black-tuff-house",
     "label": "Black tuff house",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "before 1990",
     "wall": {
      "material": "stone_ashlar",
@@ -691,7 +691,7 @@
    {
     "id": "arm-basalt-village-house",
     "label": "Rubble basalt village house",
-    "weight": 0.08,
+    "weight": 0.1,
     "eras": "before 1990",
     "wall": {
      "material": "stone_rubble",
@@ -899,7 +899,7 @@
    {
     "id": "arm-two-family-tuff-house",
     "label": "Two-family tuff house",
-    "weight": 0.28,
+    "weight": 0.45,
     "eras": "1945 to 1990",
     "wall": {
      "material": "stone_ashlar",
@@ -1007,7 +1007,7 @@
    {
     "id": "arm-old-quarter-row-house",
     "label": "Old-quarter street house",
-    "weight": 0.22,
+    "weight": 0.18,
     "eras": "before 1960",
     "wall": {
      "material": "render_rough",
@@ -1120,7 +1120,7 @@
    {
     "id": "arm-gyumri-black-tuff-town-house",
     "label": "Black and red tuff town house",
-    "weight": 0.2,
+    "weight": 0.16,
     "eras": "1850 to 1917",
     "wall": {
      "material": "stone_ashlar",
@@ -1217,7 +1217,7 @@
    {
     "id": "arm-stone-town-house-balcony",
     "label": "Stone town house with a wooden balcony",
-    "weight": 0.18,
+    "weight": 0.14,
     "eras": "1850 to 1930",
     "wall": {
      "material": "stone_rubble",
@@ -1319,7 +1319,7 @@
    {
     "id": "arm-townhouse-new",
     "label": "New townhouse",
-    "weight": 0.12,
+    "weight": 0.07,
     "eras": "2008 to today",
     "wall": {
      "material": "stone_ashlar",
@@ -1420,7 +1420,7 @@
    {
     "id": "arm-tuff-walk-up-block",
     "label": "Four or five-storey tuff block",
-    "weight": 0.28,
+    "weight": 0.34,
     "eras": "1955 to 1980",
     "wall": {
      "material": "stone_ashlar",
@@ -1526,20 +1526,146 @@
     }
    },
    {
+    "id": "arm-five-storey-panel-block",
+    "label": "Four or five-storey panel block",
+    "weight": 0.09,
+    "eras": "1965 to 1990",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.3636
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.2727
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c9a894",
+       "weight": 0.1819
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.46,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.4,
+      "fibre_cement": 0.3,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a8aaac",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balconies, most glazed in or built out"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 56.0,
+     "depth_m": 12.0,
+     "roof_form": "hip",
+     "pitch_deg": 15
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.08
+    }
+   },
+   {
     "use": "intl-precast-slab-block",
-    "weight": 0.2,
-    "note": "Nine-storey panel blocks of the outer districts of Yerevan and of Vanadzor, Hrazdan, Abovyan and Charentsavan.",
+    "weight": 0.23,
+    "note": "Nine-storey and taller panel blocks, flat-roofed: Yerevan has 2,093 of the country's 2,770 blocks of nine storeys or more, with Vanadzor, Hrazdan, Abovyan and Kapan. Weight .23: such blocks are 26% of blocks of three storeys or more, 96% of them of panels and 99% flat-roofed (arm-1). It also stands for the dropped arm-late-soviet-stone-faced-block: only 14 buildings of that height have stone walls. The pink in the palette, for tuff-faced end walls, is judgement.",
     "typical": {
      "storeys": 9,
      "width_m": 56.0,
      "depth_m": 12.0,
      "roof_form": "flat"
-    }
+    },
+    "wall_palette": [
+     {
+      "colour": "#c8c4ba",
+      "weight": 0.3333
+     },
+     {
+      "colour": "#b0aca2",
+      "weight": 0.25
+     },
+     {
+      "colour": "#d8d4cc",
+      "weight": 0.1667
+     },
+     {
+      "colour": "#c4947e",
+      "weight": 0.1667
+     },
+     {
+      "colour": "#d0a888",
+      "weight": 0.0833
+     }
+    ]
    },
    {
     "id": "arm-new-stone-clad-block",
     "label": "New stone-clad apartment block",
-    "weight": 0.16,
+    "weight": 0.07,
     "eras": "2004 to today",
     "wall": {
      "material": "stone_ashlar",
@@ -1652,7 +1778,7 @@
    {
     "id": "arm-stalin-era-tuff-block",
     "label": "Stalin-era tuff block with arches",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1930 to 1958",
     "wall": {
      "material": "stone_ashlar",
@@ -1752,115 +1878,9 @@
     }
    },
    {
-    "id": "arm-late-soviet-stone-faced-block",
-    "label": "Late-Soviet nine-storey stone-faced block",
-    "weight": 0.12,
-    "eras": "1970 to 1991",
-    "wall": {
-     "material": "stone_ashlar",
-     "palette": [
-      {
-       "colour": "#c4866e",
-       "weight": 0.3077
-      },
-      {
-       "colour": "#b87a66",
-       "weight": 0.2308
-      },
-      {
-       "colour": "#d09a80",
-       "weight": 0.1538
-      },
-      {
-       "colour": "#9a6a5a",
-       "weight": 0.0769
-      },
-      {
-       "colour": "#d8c8a4",
-       "weight": 0.2308
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.0
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.4,
-     "storey_m": 2.9,
-     "width": 0.48,
-     "height": 0.5,
-     "sill_m": 0.85,
-     "frame_m": 0.06,
-     "panes": [
-      3,
-      1
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3d40",
-       "weight": 0.5
-      },
-      {
-       "colour": "#55585c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.7,
-      "concrete_slab": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b8b4aa",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9a9790",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6f7175",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a65f45",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.9,
-     "kind": "loggias across the front"
-    },
-    "typical": {
-     "storeys": 9,
-     "width_m": 44.0,
-     "depth_m": 14.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.5,
-     "width_share": 0.1
-    }
-   },
-   {
     "id": "arm-two-storey-tuff-flats",
     "label": "Two-storey post-war tuff flats",
-    "weight": 0.07,
+    "weight": 0.08,
     "eras": "1945 to 1960",
     "wall": {
      "material": "stone_ashlar",
@@ -1972,7 +1992,7 @@
    {
     "id": "arm-post-earthquake-block",
     "label": "Post-earthquake rendered block",
-    "weight": 0.05,
+    "weight": 0.09,
     "eras": "1989 to 2015",
     "wall": {
      "material": "render_smooth",
