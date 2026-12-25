@@ -39,14 +39,14 @@ within the report's proposed value ± range (clipped to its range where it gives
   - on female trees, 3 ± 2 fruit heads hanging from rosette centres on short stalks
     (the report; the stalks 0.1-0.25 m, unsourced), each a faceted ball 20 ± 5 cm long and
     15 ± 3 cm across (Thomson 8-30 x 4-20 cm; PROSEA "about 17 cm x 14 cm"), in their own
-    part ``fruit_pandanus`` (the saguaro-skin texture's ribs as the phalanges, tinted
+    part ``pods_pandanus`` (the saguaro-skin texture's ribs as the phalanges, tinted
     yellow-green: "green with brown markings at maturity, turning yellow with age",
     Thomson), so they can be hidden out of season.
 
 The model is an :class:`instancing.Model` in metres, the ground at y = 0 and y up; the
 library normalises it to ``REF_HEIGHT_M``. Every prop root ends on the ground. Materials
 (``instancing.MATERIALS``): ``bark_palm`` (trunk and branches), ``bark`` (roots),
-``leaves_strap`` and the new ``fruit_pandanus`` (:data:`MATERIALS`). No new textures.
+``leaves_strap`` and the new ``pods_pandanus`` (:data:`MATERIALS`). No new textures.
 """
 
 from __future__ import annotations
@@ -71,7 +71,7 @@ F = npt.NDArray[np.float64]
 STEM = "bark_palm"
 ROOT = "bark"
 STRAP = "leaves_strap"
-FRUIT = "fruit_pandanus"
+FRUIT = "pods_pandanus"
 
 #: Materials this model adds (merged into ``instancing.MATERIALS`` at registration): the
 #: fruit heads, the saguaro-skin texture (its ribs read as the phalanges) tinted

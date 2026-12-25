@@ -38,8 +38,8 @@ def _leaves(m: inst.Model, facts: dict[str, Any]) -> np.ndarray:
 def test_models_listed_and_fruit_material_registered() -> None:
     assert set(pd.MODELS) == {"pandanus"}
     assert pd.MODELS["pandanus"]().name == "pandanus"
-    mat = pd.MATERIALS["fruit_pandanus"]
-    assert inst.MATERIALS["fruit_pandanus"] == mat
+    mat = pd.MATERIALS["pods_pandanus"]
+    assert inst.MATERIALS["pods_pandanus"] == mat
     assert not mat["alpha"] and mat["texture"] in inst.texture_files().files
 
 
@@ -51,7 +51,7 @@ def test_budget_materials_and_mesh() -> None:
     lo, hi = m.bounds
     assert lo[1] == pytest.approx(0.0, abs=1e-4)
     assert hi[1] == pytest.approx(inst.REF_HEIGHT_M, abs=1e-3)
-    assert {q.name for q in m.parts} == MATERIALS | {"fruit_pandanus"}
+    assert {q.name for q in m.parts} == MATERIALS | {"pods_pandanus"}
     for q in m.parts:
         assert q.name in inst.MATERIALS
         assert np.isfinite(q.positions).all() and np.isfinite(q.normals).all()
@@ -71,7 +71,7 @@ def test_deterministic_and_every_variant_within_budget() -> None:
         m, f = pd._pandanus(sd)
         assert inst.budget_status(m.triangles, "small") == "ok", (sd, m.triangles)
         names = {q.name for q in m.parts}
-        assert names == (MATERIALS | {"fruit_pandanus"} if f["fruits"] else MATERIALS)
+        assert names == (MATERIALS | {"pods_pandanus"} if f["fruits"] else MATERIALS)
 
 
 def test_prop_roots_from_the_low_trunk_reach_the_ground() -> None:
