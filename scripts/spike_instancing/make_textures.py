@@ -88,10 +88,11 @@ def tileable(rgb: np.ndarray) -> np.ndarray:
     return rgb * (1 - w) + shifted * w
 
 
-def skin(im: Image.Image, contrast: float = 1.0) -> bytes:
+def skin(im: Image.Image, contrast: float = 1.0, separable: bool = False) -> bytes:
     side = min(im.size)
     im = im.crop((0, 0, side, side)).resize((SIZE, SIZE), Image.Resampling.LANCZOS)
-    rgb = tileable(flatten(np.asarray(im, dtype=np.float64) / 255))
+    flat = flatten(np.asarray(im, dtype=np.float64) / 255)
+    rgb = tileable_separable(flat) if separable else tileable(flat)
     mean = rgb.mean(axis=(0, 1))
     rgb = np.clip(mean + (rgb - mean) * contrast, 0, 1)  # spines and shadows toned down
     rgba = np.concatenate([rgb, np.ones((SIZE, SIZE, 1))], axis=-1)
@@ -212,7 +213,7 @@ def main() -> None:
                 hole_max=t.get("hole_max", 0),
             )
         elif t["kind"] == "skin":
-            blob = skin(src, t.get("contrast", 1.0))
+            blob = skin(src, t.get("contrast", 1.0), t.get("tile") == "separable")
         elif t["kind"].endswith("_blossom"):  # a flower card: colour kept (blossom level 2)
             blob = blossom_cards.png(blossom_cards.cutout(src, t)[0])
         else:
