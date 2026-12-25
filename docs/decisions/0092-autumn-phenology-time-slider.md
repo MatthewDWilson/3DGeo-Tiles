@@ -136,7 +136,7 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
   - a trial with the m12 agent's cherry, pōhutukawa and jacaranda cards on the real models (`docs/evidence/vegetation-flower-cards.jpg`).
 
 
-## Amendment (25 December 2026): seasonal fruit (plan §5.4, 0.117.0)
+## Amendment (25 December 2026): seasonal fruit (plan §5.4, 0.118.0)
 
 - **Owner's decision:** the owner approved this §5.4 change on the agent hub (#47, 23:16 UTC 24 December 2026: "Yes to fruit - these are a key feature of those species"; and 23:40 UTC: "fruit on trunk for these species is important"): fruit on near trees in season, for example jackfruit and durian hanging from the trunk, or sycamore figs in clusters on it.
 - **`models.json`:** an entry may add `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`.
@@ -174,6 +174,7 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
   - This runs before the shader's early return for sites with no peak, so tropical fruit works.
 - **Static products** (no time slider) draw no fruit, as they draw no flower cards. A fixed-date fruit layer would need the date's window at build time, and it is not built.
 - **Triangle budget:** `tile_triangles` leaves the fruit out, because it is drawn only in season.
+- **Seasons are estimates:** the windows are fixed per profile, set from published fruiting months and anchored to the solstice; the owner accepted them as estimates (hub #47, 01:49 UTC 25 December 2026: "The seasons is a reasonable estimate"). **Future work:** drive the windows (and blossom and dry-season timing) from weather data, as the owner suggested in the same comment; out of scope here.
 - **Evidence:**
   - the unit tests in `test_instancing.py` and `test_phenology.py`;
   - the viewer test `test_season_fruit_node`, with a stand-in test fruit (cyan ellipsoids) on a test tree;

@@ -796,7 +796,7 @@ def _leaf_of(weights: Mapping[str, float]) -> dict[str, str]:
 
 
 #: Model name to fruit profile id, for the models in ``models.json`` with a ``fruit``
-#: (§5.4 amendment, 0.117.0).
+#: (§5.4 amendment, 0.118.0).
 FRUIT_PROFILES: dict[str, str] = {
     m["name"]: str(m["fruit"]["profile"]) for m in TREE_MODELS if m.get("fruit")
 }
@@ -1309,7 +1309,7 @@ class VegetationStage:
                 )
                 if slider and not deciduous and bloom_pid is None:
                     # an evergreen that fruits needs a code for its fruit node (§5.4
-                    # amendment, 0.117.0); its leaves never change
+                    # amendment, 0.118.0); its leaves never change
                     bloom_pid = phenology.fruit_profile_of(taxon) or _evergreen_fruit_profile(
                         taxon_models or DETAIL_MODELS.get(kind, ())
                     )
@@ -2080,7 +2080,7 @@ class VegetationStage:
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
                     seasonal=seasonal, roughness=material.roughness,
                     blossom_cards=inst.blossom_cards(TREE_MODELS),  # near models (level 2)
-                    fruits=FRUIT_PROFILES,  # near models (§5.4 amendment, 0.117.0)
+                    fruits=FRUIT_PROFILES,  # near models (§5.4 amendment, 0.118.0)
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)

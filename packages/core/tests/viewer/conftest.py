@@ -228,7 +228,7 @@ def season_cards_product(out: Path) -> Path:
     return out
 
 
-#: Fruit (§5.4 amendment, 0.117.0): a STAND-IN test fruit (cyan, so it can be no leaf,
+#: Fruit (§5.4 amendment, 0.118.0): a STAND-IN test fruit (cyan, so it can be no leaf,
 #: bark, ground or sky colour) on a test tree's trunk; the profiles have no fruit yet, so
 #: the test gives the pōhutukawa profile a window. Left to right: the fruiting tree, the
 #: same model on a tree with no seasons (code 0: no fruit), a plain tree.

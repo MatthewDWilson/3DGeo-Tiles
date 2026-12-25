@@ -162,7 +162,7 @@ def _cyan(frame: np.ndarray) -> list[int]:
 
 
 def test_season_fruit_node(season_fruit_page: ViewerPage) -> None:
-    """Fruit (§5.4 amendment, 0.117.0), with a STAND-IN test fruit on a test tree: the
+    """Fruit (§5.4 amendment, 0.118.0), with a STAND-IN test fruit on a test tree: the
     fruit node shows in its own colour inside the profile's window only (here from the
     solstice); the same model on a tree with no seasons and a model without fruit never
     show it; the tree's leaves are the same in and out of the window."""

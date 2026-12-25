@@ -18,7 +18,7 @@ source or region profile) and its latitude:
   Only blossoms with ``"tint": "distant"`` (large trees whose flowers read from afar)
   colour the crown, and only beyond ``BLOOM_NEAR_M`` from the eye; near trees, and every
   other flowering species, show their flowers as cards (level 2).
-* **Fruit** (§5.4 amendment, 0.117.0): a profile's optional ``fruit`` window (days,
+* **Fruit** (§5.4 amendment, 0.118.0): a profile's optional ``fruit`` window (days,
   anchored like ``blossom``: from the blossom base, or with ``"anchor": "solstice"`` from
   the summer solstice) is when a tree whose library model has a fruit part shows it, in
   the near detail tiles only (:func:`fruit_on`). No window in the tropics for the base
@@ -443,7 +443,7 @@ JITTER_OFFSET = 32
 #: plain code ((profiles + 1) * CODE_BASE) and exact as float feature IDs.
 BLOSSOM_FLAG = 1 << 20
 CARD_FLAG = 1 << 21
-#: Fruit (§5.4 amendment, 0.117.0): the fruit node's code is the code of the model's
+#: Fruit (§5.4 amendment, 0.118.0): the fruit node's code is the code of the model's
 #: fruit profile with the tree's jitter, plus FRUIT_FLAG (FRUIT_FLAG alone: a tree with
 #: no seasons, no fruit). Never added to another flag: at most 2^22 + a plain code, below
 #: 2^24. The largest flag, so the shader strips it first.

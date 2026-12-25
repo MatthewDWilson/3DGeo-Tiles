@@ -1009,7 +1009,7 @@ def _instance_codes(path: Path) -> dict[str, list[float]]:
 
 
 def test_fruit_part_is_its_own_node_in_seasonal_tiles_only(tmp_path: Path) -> None:
-    """§5.4 amendment (0.117.0): a model's ``fruit_<kind>`` part is never drawn with the
+    """§5.4 amendment (0.118.0): a model's ``fruit_<kind>`` part is never drawn with the
     tree; a seasonal tile gives a model with a fruit profile one more node, only the fruit,
     sharing the transforms, codes = the fruit profile's code with the tree's jitter +
     FRUIT_FLAG (the flag alone for a tree with no seasons). Static tiles, mid-range twins
@@ -1094,7 +1094,6 @@ def test_fruit_needs_its_part_and_a_profile_window(tmp_path: Path) -> None:
         inst.data_kinds([{**models[0], "fruit": {"part": "jack", "profile": "metrosideros"}}])
     assert inst.fruit_profiles(models) == {"a": "metrosideros"}
     assert inst.fruit_part_of(models[0]) == "fruit_jack" and inst.fruit_part_of({}) is None
-    # nothing in the library has fruit yet: no kinds, no materials, no textures
     # the shipped library (M12 fruit, library 1.21.0): trunk-borne fruit first
     assert inst.data_kinds()["fruit"] == {
         "durian": "#7F7A35",
