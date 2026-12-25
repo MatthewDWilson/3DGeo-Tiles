@@ -153,3 +153,102 @@ def test_rule_lamps_do_not_crowd_at_a_junction() -> None:
         for b in pts[i + 1 :]:
             assert math.hypot(a[0] - b[0], a[1] - b[1]) >= 20.0
     assert all(not surf.contains(Point(p)) for p in pts)
+
+
+SIGNS = {
+    "classes": {"give_way": "give_way_sign", "stop": "stop_sign"},
+    "side": "left",
+    "setback_m": 0.6,
+}
+
+
+def test_signs_stand_beside_the_road_and_face_their_drivers() -> None:
+    """ADR 0121: the mapped point is on the centreline; the sign is on the drivers'
+    side of the road and faces them."""
+    streets = rules.street_lines([_road()], {}, 6.0)
+    recs = [
+        _rec("g1", "give_way", 490, 0, direction="forward"),  # drivers going east
+        _rec("g2", "give_way", 10, 0, direction="backward"),  # drivers going west
+        _rec("s1", "stop", 480, 0.5),  # no tag: the nearer end is the east one
+        _rec("s2", "stop", 20, 0),  # no tag: the west end
+        _rec("far", "stop", 250, 30),  # not on a street
+        _rec("b1", "bench", 100, 0),  # not a sign
+    ]
+    by = {it.source_record_id: it for it in rules.sign_items(recs, SIGNS, AOI, streets)}
+    assert set(by) == {"g1", "g2", "s1", "s2"}
+    # going east, the left of the road is north; the sign faces west, towards the driver
+    assert (by["g1"].x, by["g1"].y) == pytest.approx((490, 4.6))
+    assert by["g1"].facing == pytest.approx((-1, 0)) and by["g1"].model == "give_way_sign"
+    assert (by["g2"].x, by["g2"].y) == pytest.approx((10, -4.6))
+    assert by["g2"].facing == pytest.approx((1, 0))
+    assert (by["s1"].x, by["s1"].y) == pytest.approx((480, 4.6)) and by["s1"].model == "stop_sign"
+    assert (by["s2"].x, by["s2"].y) == pytest.approx((20, -4.6))
+    assert all(it.source == rules.MAPPED and it.road_id == "road:1" for it in by.values())
+    # where drivers keep right, the sign is on the other side
+    right = rules.sign_items(recs[:1], {**SIGNS, "side": "right"}, AOI, streets)[0]
+    assert (right.x, right.y) == pytest.approx((490, -4.6)) and right.facing == pytest.approx(
+        (-1, 0)
+    )
+    # a place outside the area is left out, and so is everything without streets
+    assert rules.sign_items(recs[:1], SIGNS, box(0, -4, 500, 4), streets) == []
+    assert rules.sign_items(recs, SIGNS, AOI, []) == []
+    # the same order whatever the input order
+    assert rules.sign_items(recs[::-1], SIGNS, AOI, streets) == list(
+        sorted(by.values(), key=lambda it: it.feature_id)
+    )
+
+
+def test_bicycle_parking_takes_one_stand_for_a_small_capacity() -> None:
+    spec = {
+        **SPEC,
+        "classes": {"bicycle_parking": {"default": "bike_rack", "single": "bike_stand"}},
+    }
+    recs = [
+        _rec("p1", "bicycle_parking", 100, 6, capacity="2"),
+        _rec("p2", "bicycle_parking", 110, 6, capacity="10"),
+        _rec("p3", "bicycle_parking", 120, 6),
+        _rec("p4", "bicycle_parking", 130, 6, capacity="some"),
+    ]
+    by = {
+        it.source_record_id: it.model for it in rules.mapped_items(recs, spec, AOI, STREETS, [ROAD])
+    }
+    assert by == {"p1": "bike_stand", "p2": "bike_rack", "p3": "bike_rack", "p4": "bike_rack"}
+    plain = {**SPEC, "classes": {"bicycle_parking": "bike_rack"}}
+    assert {it.model for it in rules.mapped_items(recs, plain, AOI, STREETS, [ROAD])} == {
+        "bike_rack"
+    }
+
+
+def test_style_schema_checks_signs_and_no_style_sets_them() -> None:
+    import json
+
+    import jsonschema
+
+    from three_dgeo_tiles.style import default_style_path
+
+    styles = default_style_path().parent
+    schema = json.loads((styles / "schema.json").read_text())
+    for path in sorted(styles.glob("*.json")):
+        if path.name != "schema.json":
+            furn = json.loads(path.read_text()).get("furniture", {})
+            assert "signs" not in furn, path.name
+            assert not {"give_way", "stop", "bicycle_parking"} & set(furn.get("classes", {}))
+    doc = json.loads(default_style_path().read_text())
+    doc["furniture"] = {
+        "roughness": 0.7,
+        "classes": {"bicycle_parking": {"default": "bike_rack", "single": "bike_stand"}},
+        "max_move_m": 6.0,
+        "face_road_within_m": 15.0,
+        "signs": SIGNS,
+    }
+    jsonschema.validate(doc, schema)
+    for bad in (
+        {**SIGNS, "side": "middle"},
+        {**SIGNS, "classes": {}},
+        {**SIGNS, "classes": {"bench": "bench"}},
+        {k: v for k, v in SIGNS.items() if k != "setback_m"},
+        {**SIGNS, "x": 1},
+    ):
+        doc["furniture"]["signs"] = bad
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(doc, schema)
