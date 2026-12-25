@@ -22,12 +22,14 @@ and, after the agents' recommendations:
 
 1. **Default products are unchanged.** A build without `--style`, or with a style that sets no option, keeps the budgets of plan §5.8 and must not grow because an option exists. Each option PR shows this (equal stage fingerprints, or byte-identical tiles).
 2. **The opt-in budget is 25%, for all options together.** A product built with every opt-in option on, detailed vegetation included, may be up to 25% larger than the same product built with none of them.
+   - **The baseline** is the same style with its option keys removed and the option build flags off. It is not the default style.
+   - **What counts as an option:** a style key or a build flag that adds detail to the tiles. For vegetation that is the seasonal layer (flower cards, fruit, autumn colour) and any later key or flag. New species models in the tree library do not count: they are content, held to the per-model triangle budgets and the limits of plan §5.8.
 3. **Frame time has the same 25%.** The mean frame time over the fixed views may be up to 25% longer. The owner's sentence names one figure; applying it to frame time as well as size is the agents' reading, recorded here so that it can be corrected.
 4. **Every option PR reports two things:**
    - its own cost, in product size and frame time, against the same build without it;
    - the running total of all options merged so far, against the 25%.
 5. **An option still has to earn its cost.** A PR shows what a viewer sees (paired renders from fixed views). An option that costs bytes and shows nothing is not adopted (ADR 0118 is the example).
-6. **Where it is measured:** Porirua, Kaiapoi, and the Christchurch 500 m area. The small Christchurch area is the strictest of the three, because a fixed cost (a texture, a model) is a larger share of a small product. A workstream measuring elsewhere (vegetation at the Amazon sites) states its sites.
+6. **Where it is measured:** Porirua, Kaiapoi, and the Christchurch 500 m area. The small Christchurch area is the strictest of the three, because a fixed cost (a texture, a model) is a larger share of a small product. Vegetation options are measured on the Christchurch 500 m area and on Mamirauá. A workstream measuring elsewhere states its sites.
 7. **The absolute limits of plan §5.8 stay.** Product size at most 1.5 GB for the full AOI and the single-GLB limits apply with options on. The 25% is relative; it does not lift them.
 8. **Being efficient still matters.** The allowance is a ceiling, not a target. A cheaper way to the same picture is preferred, and the per-option report keeps each cost visible.
 
