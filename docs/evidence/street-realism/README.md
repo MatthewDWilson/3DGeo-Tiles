@@ -101,3 +101,14 @@ Before is the furniture set above. After adds `road.kerb` to the same style (sam
 - **Seen:** nothing changes in the 16 fixed street views or in eight views turned towards houses. From 16 m up, looking down on roofs, tile courses are slightly crisper (above).
 - **Result:** not adopted. See ADR 0118 for the reasons and what carries over to facades.
 
+### From about 10 m up (owner's question, hub #41, 23 December 2026)
+
+Twelve more positions (eight in Porirua, four in Christchurch), each from 10 m looking 8° down and from 11 m looking 20° down. Left without roof relief, right with it.
+
+![roofs from 10 m, 8° down](roofs/from-10m-pitch-8.jpg)
+
+![roofs from 11 m, 20° down](roofs/from-11m-pitch-20.jpg)
+
+- **Measured:** the mean pixel difference is at most 0.5 of 255 (the second pair above is the largest), and 0.1 or less in Christchurch.
+- **Seen:** flat roofs within about 20 m gain a faint mottled grain. Corrugated and tiled roofs look the same, because their lines already come from the colour texture.
+
