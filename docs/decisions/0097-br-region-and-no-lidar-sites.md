@@ -91,3 +91,160 @@ Canopy height percentiles: build p50 9.5, p90 21.7, p99 25.3 m; LiDAR p50 12.5, 
 - **Effect on the model:** the two errors partly cancel in the surface: tree tops are about 2 m too high in absolute terms.
 
 **Possible follow-up (not done; it would change the no-LiDAR ground):** lower the GLO-30 ground under forest by a share of the canopy height, fitted on this comparison. Published GLO-30 penetration studies give values of this size. This would be a P2 decision, because it changes the M14 output.
+
+## Amendment: the site and the FLONA boundary (2026-12-24)
+The Amazon scan left open whether TAP_A03 lies inside the Floresta Nacional do Tapajós. **It does not.**
+- **Boundary:** ICMBio, *Limites das Unidades de Conservação Federais* (December 2026; WFS layer `ICMBio:limiteucsfederais_a` on the INDE GeoServer), FLONA do Tapajós, CNUC 0000.00.0123. The polygon follows the legal description (*memorial descritivo*). The unit was created by Decreto 73.684 (1974) and reduced by Lei 12.678 (2012); 525,056 ha.
+- **Result, in SIRGAS 2000 / UTM 21S:** 0.0% of the 4.92 km² AOI is inside the FLONA. The nearest point of the AOI is **2.85 km** from its boundary. The Tapajós-Arapiuns extractive reserve is 29 km away.
+- **What it means:**
+  - The site is forest and farmland on the BR-163 side, outside the reduced FLONA: "near the Tapajós National Forest", not in it.
+  - Its intact forest is not protected forest. This matches the clearings and regrowth seen in the build.
+  - The ORNL name (TAP_A03, "Tapajós") stays correct as a survey name.
+- **Wording to fix later:**
+  - The AOI file's `note` (`aois/tapajos-tap-a03.geojson`) and the comment on `check_point` in `config/regions/br-utm21.yml` say "Tapajós National Forest". The AOI hash is taken over the file's bytes, so editing the note would change every Tapajós fingerprint. It is corrected with the next Tapajós change that rebuilds products anyway.
+  - The Amazon style's description names the national forest only as the place of the Sentinel-2 scene used for colours, which is correct.
+- **Licence:** the ICMBio and MMA boundary data are CC BY (dados.mma.gov.br). It was used for this check only; nothing is redistributed.
+
+## Amendment: the Mamirauá site (2026-12-24)
+The owner chose option (a) on hub #24 ("Mamirauá a"): a box of about 8 km² on INPE's EBA LiDAR transect 1012, built like Tapajós, with the strip inside it as the LiDAR comparison.
+- **Placement:**
+  - ESA WorldCover and Sentinel-2 show the transect following the north bank of the Rio Solimões for its first ~10 km, then running into forest. It does not cross river → várzea → lake, as the hub proposal said.
+  - The box therefore sits around km 6–10, where the river, bank and sand bars, várzea forest and an oxbow lake meet: **3.6 × 2.4 km, 8.7 km²** (`aois/mamiraua-eba-1012.geojson`), with about 3.5 km of the strip.
+- **Protected area** (Overture `land_use`, from OSM):
+  - Two thirds of the AOI, the land and the lake, lie in the Reserva de Desenvolvimento Sustentável Mamirauá, a state reserve of Amazonas.
+  - The remaining 2.89 km² is almost all (2.74 km²) the river channel, which is outside it.
+  - The Amanã reserve is 24.5 km away.
+- **Sources** (profile `br-mamiraua`, region `br-utm20`; no keys):
+  - GLO-30 tile S03 W066;
+  - the Meta/WRI canopy height, quadkey 210100033;
+  - Sentinel-2 L2A 20MKB 2024-08-18 (0.01% cloud; the tile covers the whole box with no gaps);
+  - Overture;
+  - WorldCover.
+
+  The licences and notices are those of Tapajós above.
+- **Three fixes the site needed** (existing products unchanged):
+  - **Globe-spanning Overture records.** Overture's "Pacific Islands Heritage Marine National Monument" (lon −177 to 170) is in the Amazon bbox extract. In UTM 20S its far part projects to `inf`, which GEOS refuses in `intersects`. `features.overture.to_nztm` now drops the parts that do not project; a record with no part left becomes empty, so it is skipped.
+  - **A roadless AOI.** The site has no mapped road, so the transport stage writes an empty layer, as the water stage already does for an inland AOI.
+  - **Water is not ground** (`modelled_terrain` algorithm 5). GLO-30 flattens water bodies to one height. The terrain fill took those cells as open ground, so the river at low water dragged the várzea floor down about 11 m. Flat areas (every 3 × 3 neighbour equal on the native grid, at least 9 cells, grown by one) are now left out of the open ground. Their GLO-30 height is taken as the water surface:
+    - the terrain there is a nominal bed 1 m below it;
+    - the surface model keeps the water surface;
+    - the modelled points carry water returns (class 9) at it every 2 m, so the water stage takes the level from them, as from LiDAR (672,336 returns, level 33.5 m).
+
+    Leaving the terrain at the water surface made it fight the water surface in depth from a distance (5 cm apart); with the bed, terrain within the offset of the water surface fell from 97.5% to 0.02%. Tapajós has no such cells, so its terrain is unchanged.
+- **Build** (default config, `styles/amazon.json`; algorithm 5):
+  - 76,369 trees (5,485 palms) and 876 canopy patches;
+  - the Solimões as one water polygon of 2.74 km², level 33.5 m from the modelled water returns;
+  - one modelled building;
+  - empty transport and barrier layers.
+
+  Validator 0 errors, 0 warnings; QA pass. 264 s of stage time (terrain 126 s, water 67 s, vegetation 48 s), peak RSS 1.8 GB, product 178 MB in 417 GLBs.
+- **Known gaps:**
+  - The oxbow lake is not mapped in Overture, so it is drawn as ground under canopy.
+  - **The far river:** the water layer has content only at level 2 and a root error of 60 (plan §5.3), as at every site, so from a few kilometres only the nearer water tiles load and the rest of the river shows as the terrain's dark ground (`docs/evidence/amazon/mamiraua-first-build.jpg`, top left). It shows here because a third of the AOI is river. A longer water range would change every product, so it is a P2 question, not part of this site.
+  - The ground under forest is about 5 m low (below).
+
+### Comparison with EBA transect 1012 (reported, not gated)
+- **Reference:** INPE EBA L1A, `NP_T-1012.laz` (CC BY 4.0; Zenodo record 7636454, member of `transectos amazonas p2.zip`, extracted alone by HTTP range requests). 41.5 M points in EPSG:31980, classes 0, 2 and 4; header dated day 259 of 2016.
+- **Heights:** the header has no vertical CRS. Returns over open water lie about 2 m above GLO-30's water level, as ellipsoidal heights would here, so 2.26 m (the EGM2008 separation) is subtracted (`scripts/evaluate/mamiraua_lidar.py --z-shift-m 2.26`).
+- **Masking:** mapped water plus 30 m is left out. 1.73 M 1 m cells are compared; 32% are under forest (LiDAR canopy at least 10 m).
+
+| Build minus LiDAR (m) | Median | Mean | P05 | P95 | RMSE |
+|---|---|---|---|---|---|
+| Ground, all (algorithm 4, before the water fix) | −8.90 | −9.66 | −24.82 | 2.13 | 13.05 |
+| Ground, under forest (algorithm 4) | −8.21 | −8.86 | −20.11 | −0.17 | 10.81 |
+| Ground, all | −5.62 | −6.50 | −21.36 | 5.08 | 10.75 |
+| Ground, under forest | −4.97 | −5.60 | −16.90 | 3.24 | 8.38 |
+| Ground, open (LiDAR canopy under 2 m) | 3.00 | −1.47 | −21.67 | 6.70 | 9.64 |
+| Canopy height, all | 4.41 | 4.50 | −8.84 | 17.66 | 9.70 |
+| Canopy height, under forest | 0.16 | −0.73 | −13.93 | 10.95 | 8.91 |
+
+**What it shows:**
+- **Raw GLO-30** under forest is 8.5 m above the LiDAR ground (median), the same bias as at Tapajós (+8.1 m). Its phase centre is about halfway up the canopy: GLO-30 minus half the canopy height has a median error of +1.4 m under forest.
+- **The modelled ground** is too low here, unlike at Tapajós. The only open ground in the AOI is the river's sand bars and the lake clearing, at low-water level, so the fill puts the raised várzea floor (about 10 m above low water) near their height.
+- **Canopy heights** agree under forest. Over the whole strip the build is higher, because the Meta/WRI heights put canopy over the bars and edges.
+- **Next:** a general fix for the no-LiDAR ground, for example GLO-30 minus a share of the canopy height fitted on the two comparisons. The owner deferred it (hub #24, 2026-12-23): "we will need to come back to deal with that more generally".
+
+## Amendment: water colour from the imagery (hub #24 item 3, 2026-12-24)
+
+The owner asked for the Mamirauá river to take its colour from Sentinel-2. The river is brown with sediment, but the default water drew it blue.
+
+**Decision:** a style option, `water.observed_colour`, off by default and on in `styles/amazon.json` (0.2.0).
+- **The colour:** for each water body, the median RGB of the build's imagery inside it, inset by `inset_m` (30 m) so the banks and sand bars are left out. Pixels that are empty (0) or brighter than `max_value` (200; glint and cloud) are skipped. A body with fewer than `min_pixels` (100) usable pixels keeps the style's colour.
+- **The tint:** the water's deep, shore and far colours all move by `strength` × (target − deep colour), so the gradient and ripples keep their shape. Each body records its colour and pixel count in `style_choices`. QA reports how many bodies were tinted. The imagery's licence is added to the water's licence references.
+- **The render calibration:** the viewer's transparency, ripple and sky reflection lighten the water and shift it towards blue. Set to the observed colour, the river rendered washed-out grey. `render.samples` therefore lists measured pairs of built colour and rendered colour, and each channel of the target is interpolated from them, clamped beyond the samples. The build refuses samples that are not increasing in any channel.
+  - Two fitted models were tried first and dropped: straight lines in sRGB (the river came out ochre) and straight lines in linear light (pink). Blue follows neither.
+  - The four samples come from the Mamirauá renders at the bank and overview views.
+  - A different viewer or lighting needs new samples. Without `render`, the target is the observed colour itself.
+
+**Result at Mamirauá:**
+
+| | Colour |
+|---|---|
+| Observed (Sentinel-2, 593,151 pixels) | `#7b6d52`, (123, 109, 82) |
+| Rendered before (default water) | (96, 126, 147) |
+| Rendered after | (123, 107, 89) |
+
+Validator 0 errors; QA pass. Evidence: `docs/evidence/amazon/mamiraua-water-colour.jpg`. The river now reads close to the colour of the sand bars, as it does in the imagery.
+
+## Amendment: the ground share, algorithm 6 (hub #24, 2026-12-24)
+
+The owner approved the follow-up above ("Ground share yes", hub #24, 2026-12-23 21:31 UTC): model the no-LiDAR ground under forest as GLO-30 minus a share of the canopy height, fitted on the two LiDAR comparisons.
+
+**Decision:** modelled terrain algorithm 6.
+- **The ground:** GLO-30 minus `canopy_share` (0.85) times the canopy height, both smoothed over `smooth_m` (15 m; GLO-30 cells are 30 m). Water cells are left out of the smoothing (normalised convolution), so rivers do not pull the banks down. Water keeps its surface and nominal bed as before.
+- **The open fill** of algorithms 4 and 5 (ground from open cells, filled under the forest) stays available as `open_fill: 1`. On both comparisons it was worse: Tapajós's clearings sit above the forest floor, and Mamirauá's only open ground is the sand bars at low water.
+- **Old locks:** a lock resolved before algorithm 6 has no `canopy_share` in its parameters and keeps the open fill, so it rebuilds byte for byte. To move a site to algorithm 6, re-resolve its modelled sources (`3dgeo-tiles acquire --only ...`).
+
+**The fit** (`smooth(GLO-30 − k × smooth(CHM))` against the LiDAR ground, k from 0 to 1.5 in steps of 0.05):
+
+| Under forest | Best k | Error at k = 0.85: median / RMSE (m) |
+|---|---|---|
+| Tapajós (TAP_A03, ORNL DAAC 1644, 2018) | 1.05 | +3.36 / 6.50 |
+| Mamirauá (EBA transect 1012) | 0.65 | −2.83 / 7.67 |
+
+The sites disagree, probably because the Meta/WRI canopy heights underestimate Tapajós's taller forest more (p99 25 m against 40 m). k = 0.85 gives the lowest RMSE under forest averaged over the two sites. A site-specific share can be set in the source parameters.
+
+**Measured on the builds** (build ground minus LiDAR ground, m):
+
+| | Algorithm 5: median / RMSE | Algorithm 6: median / RMSE |
+|---|---|---|
+| Tapajós, under forest | +8.07 / 12.92 | +3.14 / 5.40 |
+| Tapajós, all | +8.45 / 13.59 | +2.78 / 6.20 |
+| Tapajós, open | +4.20 / 10.33 | +2.40 / 7.28 |
+| Mamirauá, under forest | −4.97 / 8.38 | −3.28 / 7.59 |
+| Mamirauá, all | −5.62 / 10.75 | −4.37 / 10.18 |
+| Mamirauá, open | +3.00 / 9.64 | +2.36 / 9.78 |
+
+Canopy heights are unchanged. Both builds pass QA with 0 validator errors (products `355fb4fb92fb3724`, `9482a76173ddd5a9`). Evidence: `docs/evidence/amazon/ground-share.jpg`. The forest and its regrowth sit lower at Tapajós, with no seams at the forest edges. Within about 40 m of a forest edge the smoothing blends the two levels, which is below GLO-30's resolution.
+
+
+## Amendment: water bodies and wet banks from ESA WorldCover (hub #24 item 2a, 2026-12-25)
+
+At Mamirauá Overture draws the Solimões' north bank as a few straight lines, about 0.56 km² short of the real bank inside the AOI, and has no oxbow lake. The first attempt (draft #142, closed unmerged) traced GLO-30's flattened water (30 m) and added only parts clear of the mapped water. The owner asked for ESA WorldCover 2021 (10 m) instead, and for the coarse river to be extended out to WorldCover's bank (hub #24). WorldCover was already locked for the context layer (ADR 0057), so no new source is needed.
+
+**Decision:** an opt-in features rule, `features.worldcover_water` in the site profile's pipeline section (`true`, or a mapping that overrides the defaults below); on in `br-mamiraua.yml`. It reads WorldCover class 80 (permanent water bodies) on a 10 m grid in the site CRS and does three things.
+
+- **Polygons** (judgement): the class-80 cells traced, closed and opened by 10 m (one pixel) so the stair steps round off, then simplified by 1 m. #142 used 15 m for 30 m data.
+- **Extension** (the owner's ask; thresholds are judgement): WorldCover water that is outside the mapped polygons and within 10 m of them joins the nearest mapped water body, so the river reaches WorldCover's bank. The feature keeps its Overture ID, and its `licence_refs` gain WorldCover. Guards against WorldCover's own errors:
+  - Holes in the mapped water count as mapped (sourced: the map says land). WorldCover, a 2021 composite, has water over the mapped sand-bar island (about 0.15 km²), and the island stays land.
+  - An extension stops 500 m from the mapped water. The widest gap at Mamirauá is about 300 m, so this cuts only a WorldCover arm running far inland.
+  - Strips narrower than 10 m along a mapped bank that is already about right, and extension pieces under 500 m², are dropped.
+- **Lakes** (thresholds are judgement): WorldCover water that stays more than 10 m from the mapped water becomes a water body (`water:worldcover:<n>`, provider `worldcover`, class `water`: WorldCover does not say lake, river or pond) when it is at least 2,500 m² (25 pixels, about 50 m across). Smaller parts are single-pixel noise at this resolution and too small to read from the viewer.
+- **Wet bank** (judgement): land within 30 m of the resulting water, and WorldCover class 90 (herbaceous wetland) anywhere, less WorldCover's built-up cells, becomes `land` polygons of class `wet_bank` (`land:worldcover:wet_bank.<n>`). The terrain's procedural ground draws them with a new material, `wet_bank`, where the style has one (`styles/amazon.json` 0.3.0: a dark olive, evidence weight 0.35). Before, this strip was `auto` ground, split between pasture and bare earth by the Sentinel-2 greenness, and the August 2024 low-water imagery made it read as mud. The band is not limited to WorldCover's non-tree cells: at Mamirauá WorldCover maps trees right up to the lake, where the modelled canopy leaves gaps, and under the trees the ground is hidden anyway. There is no class 90 at Mamirauá.
+- **Terrain under an extension** (needed; judgement on the height): GLO-30 has land 3-8 m above the river in the strip WorldCover adds (median 38.5 m against the river's 33.5 m), so the first build hid most of the extension under the terrain (15.7% of the river's surface, against 2% before). The features stage now also writes each body's added area (`water_extensions.parquet`), and the terrain stage lowers the DEM there to the median DEM under the body's mapped part, its bed (32.5 m at Mamirauá). The two DEM cells outside it ramp linearly back up, so the bank is not a one-cell cliff. LiDAR ground points in the lowered area and on its ramp are left out of the terrain QA, which records each lowered area and height. Only the terrain mesh changes: the prepared DEM, the points and the water level are as before.
+- **Water colour:** the extended and new bodies are water features like any other, so the water stage tints each towards its own Sentinel-2 median (`water.observed_colour`, above) and sets its level from the modelled water returns. One fix was needed. The lake's observed colour, `#212f26` (33, 47, 38), is darker than every render sample in red and green but not in blue, and clamping each channel on its own made it render bright olive. An observed colour outside the rendered range is now first moved into it by the same amount on every channel, so its hue survives. That alone lifted the lake to a pale grey-blue (96, 110, 101), so two darker samples were measured the same way as the others (a build with every water body at the input colour, the median rendered pixel of the river in the bank view): (10, 15, 0) renders (37, 51, 31), and (45, 55, 2) renders (83, 99, 33). A third, (25, 35, 1), rendered the same blue as (45, 55, 2) and was left out, because the samples must increase. The lake now solves to (10, 15, 6), the darkest input measured, after the shift. Colours inside the old range, such as the river's, solve exactly as before. Only the Amazon style has render samples, and its change here gives its products new water fingerprints anyway.
+- **Fingerprint:** the features stage adds the rule's version and WorldCover's lock entry only where the site opts in. Other products keep their IDs. The ground material is appended to the material list, so other materials keep their index and noise seed. Products built with the Amazon style get a new terrain fingerprint from the style change, but without the rule they draw no wet bank. The product's attribution already credits WorldCover (the buildings and vegetation layers read it), so the credits do not change.
+
+**Result at Mamirauá** (product `67ace0ec0a223d2a`; main is `a021acd41ca32bc1`):
+
+| | Main | WorldCover water |
+|---|---|---|
+| Solimões in the AOI | 2.74 km² | 3.29 km² (+0.557 km² of bank strip, up to 297 m beyond Overture's line) |
+| Its level, colour | 33.5 m, `#7b6d52` (593,151 pixels) | 33.5 m, `#7b6d52` (724,934 pixels) |
+| Water hidden by terrain | 2.0% | 1.8% |
+| Oxbow lake | missing (ground, renders (44, 57, 44)) | 180,608 m², level 39.5 m (37,711 water returns), observed `#212f26` (33, 47, 38), renders (46, 65, 61) |
+| Wet bank | none | 313,969 m² in 3 parts |
+
+The mapped sand-bar island stays land. The river renders (121, 103, 84) against its observed (123, 109, 82); main renders (125, 109, 90). Terrain QA against the modelled ground points: RMSE 0.052 m (0.048 m within 1 m), with the 0.557 km² lowered strip and its ramp left out. Validator 0 errors, 0 warnings; QA pass. Evidence: `docs/evidence/amazon/mamiraua-worldcover-water-viewer.jpg` (main and this change in the viewer; `mamiraua-worldcover-water.jpg` is the earlier map of WorldCover against GLO-30 and Overture).
+
+**Locks:** WorldCover is already in Mamirauá's lock, so no `acquire` is needed. A site whose lock lacks a `land_cover_grid` source and that turns the rule on gets a warning and no change.

@@ -1,0 +1,78 @@
+{
+  "_note": "Horse chestnut, mature street or park tree (Aesculus hippocastanum, 20-30 m; also A. flava, A. glabra, A. indica): EZ-Tree 'Oak Medium' in evergreen growth mode (child length falls with height, so the lower limbs are longest and no terminal leader pokes through) with a stout straight stem and 29 heavy first-order limbs set at 92 degrees from ~15% of the height; a strong upward growth force (0.14, divided by section radius) leaves the thick limb bases level or drooping and turns the thinner outer parts and twigs up, giving the genus's limbs that sweep down and out then up at the tips. Six twigs per limb, four large leaf cards per twig: a dense, broadly domed crown about 1.2 times as tall as wide, clear stem ~12% of the height, widest near mid-height (genus batch, ADR 0111). Deciduous in the library (models.json evergreen false); 'type: evergreen' here is EZ-Tree's branching mode only.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 21,
+      "1": 30,
+      "2": 10,
+      "3": 3.5
+    },
+    "start": {
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 92,
+      "2": 60,
+      "3": 40
+    },
+    "children": {
+      "0": 29,
+      "1": 6,
+      "2": 3
+    },
+    "radius": {
+      "0": 1.8,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 8,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.6,
+      "2": 0.69,
+      "3": 0.75
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.14
+    }
+  },
+  "leaves": {
+    "count": 4,
+    "size": 3.2,
+    "start": 0.3,
+    "angle": 45
+  }
+}

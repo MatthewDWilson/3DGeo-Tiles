@@ -845,6 +845,82 @@ def fetch_geoid_cmd(
     _echo(f"geoid grid: {path}")
 
 
+@app.command("species-priors")
+def species_priors_cmd(
+    aoi: AoiOpt,
+    out: Annotated[Path, typer.Option("--out", help="Species-area GeoJSON to write.")],
+    layer: Annotated[
+        str, typer.Option("--layer", help="inventory (open city inventories) or gbif.")
+    ] = "inventory",
+    city: Annotated[
+        str | None, typer.Option("--city", help="A city by slug or name (default: the nearest).")
+    ] = None,
+    max_km: Annotated[
+        float, typer.Option("--max-km", help="Furthest city to use, from the AOI centre.")
+    ] = 50.0,
+) -> None:
+    """Write species priors for an AOI: the nearest city's genus and species mix, as a
+    species-area file for ``vegetation.species_areas`` (ADR 0113)."""
+    import json
+
+    import shapely
+    from shapely.geometry import mapping, shape
+
+    from three_dgeo_tiles.vegetation import priors
+
+    root = repo_root()
+    if root is None:
+        raise typer.BadParameter("run inside the repository (the tables are in docs/)")
+    doc = json.loads(aoi.read_text(encoding="utf-8"))
+    geom = shapely.union_all([shape(f.get("geometry", f)) for f in doc.get("features") or [doc]])
+    try:
+        lay = priors.load(root / "docs" / "reference" / "species-priors", layer)
+        areas, summary = priors.species_areas(
+            lay, mapping(geom), (geom.centroid.x, geom.centroid.y), _known_taxon(),
+            city=city, max_km=max_km,
+        )  # fmt: skip
+    except priors.PriorsError as exc:
+        _echo(f"species-priors: {exc}", err=True)
+        raise typer.Exit(1) from None
+    out.write_text(json.dumps(areas, indent=1) + "\n", encoding="utf-8")
+    snippet = {
+        "vegetation": {
+            "species_areas": {
+                "path": tilde(str(out.expanduser().resolve())),
+                "licence": summary["licence"],
+                "attribution": summary["attribution"],
+                "title": f"Species priors ({summary['layer']}), {summary['city']}",
+            }
+        }
+    }
+    top = ", ".join(f"{k} {v:.0%}" for k, v in summary["top"])
+    _echo(
+        f"{summary['city']}, {summary['country']} ({summary['distance_km']} km, "
+        f"{summary['layer']}): {summary['taxa']} taxa; {summary['left_out_share']:.0%} of "
+        f"trees are of genera the taxa table does not know.\nTop: {top}\n"
+        f"Wrote {tilde(str(out))}. Add to your config:\n\n" + json.dumps(snippet, indent=1)
+    )
+
+
+def _known_taxon() -> Any:
+    from three_dgeo_tiles.vegetation import taxa
+    from three_dgeo_tiles.vegetation.stage import TREE_MODELS
+
+    table = taxa.load_table()
+    idx = taxa.model_index(TREE_MODELS)
+    shapes = {m["name"]: tuple(m["shapes"]) for m in TREE_MODELS}
+    groups = taxa.size_groups(TREE_MODELS)
+
+    def known(name: str) -> bool:
+        try:
+            taxa.weighted({name: 1}, table, idx, shapes, groups)
+        except ValueError:
+            return False
+        return True
+
+    return known
+
+
 @app.command("doctor")
 def doctor_cmd(
     as_json: Annotated[bool, typer.Option("--json", help="Machine-readable output.")] = False,

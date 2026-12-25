@@ -1,0 +1,12 @@
+# nzl-west-coast: batch 2 report
+- Looks: 43 in 8 classes (7, 6, 5, 7, 5, 3, 5, 5); shared `intl-` 13, plain copies of nzl-canterbury 13, changed copies 11, new 6.
+- Plain copies (weight only): black-vertical-cladding, brick-units, block-flats, townhouse-dark, rendered-townhouse, dark-clad-apartments, block-shop, brick-factory, fibre-cement-factory, farmhouse, fibre-cement-shed, block-dairy-shed, hay-barn.
+- Changed copies (same id and label): weatherboard, brick-and-tile, villa, weatherboard-townhouse, rendered-block, brick-walk-up, concrete-panel-block, timber-shop, rendered-shop, brick-shop, farm-shed.
+- New: fibre-cement-house, miners-cottage, corrugated-iron-house, fibre-cement-units, motel-block, timber-hotel.
+- Distinct: timber and iron: weatherboard 0.36 on a smaller plan, a miner's cottage, a fibre-cement house or bach, a corrugated-iron clad house, corrugated roofs throughout, gables leading (measured), brick only 0.09; single-storey fibre-cement flats; a motel block in place of real apartments; a timber hotel and timber shops leading the main street. `brick-and-longrun`, `plaster`, `black-weatherboard-two-storey`, `brick-farmhouse` and others are left out.
+- Dark variants: rare here (2% dark roofs on Franz Josef houses, measured): one low-weight dark look in detached_house (black-vertical-cladding 0.04), dark shares in the iron-clad and fibre-cement palettes, townhouse-dark 0.08.
+- Confidence: low. Measured: roof forms and colours at Franz Josef (671 buildings, a tourist township). Statistics: age, size, dwelling types. Wall materials are judgement; the survey found no description of them.
+- Materials missing: none (metal_ribbed stands for corrugated iron on walls).
+- Not expressible: two wall materials on one building, dormers, bay windows, garages, parapets in front of pitched roofs, a share on `porch` (lean-tos; open access galleries).
+- For the owner: apartment_block, commercial_midrise and tower are practically absent here but the 5-look rule (3 for towers) forces looks; `motel-block` is a regional look that other tourist regions could reuse.
+- No web requests were made.

@@ -1,0 +1,11 @@
+# aus-queensland: batch 2 report
+- Looks: 44 in 8 classes (7, 5, 6, 7, 5, 4, 5, 5); shared `intl-` 12, plain copies of aus-new-south-wales 13, changed copies 11, new 8.
+- Plain copies: dark-clad-contemporary-house, brick-walk-up-flat-roof, high-street-brick-shop, high-street-rendered-shop, block-shop-or-office, rendered-concrete-office, brick-office-block, brick-sawtooth-factory, fibro-factory-shed, corrugated-machinery-shed, corrugated-shearing-shed, brick-farmhouse, fibro-farm-cottage.
+- Changed copies: fibro-cottage, brick-veneer-tile-house, contemporary-render-house, brick-townhouse-row, brick-villa-units, contemporary-townhouse-render, brick-walk-up-tiled, rendered-balcony-block, corner-pub-veranda-hotel, apartment-tower-balconies, weatherboard-homestead.
+- New: queenslander-high-set, queenslander-low-set, low-set-brick-metal-roof-house, brick-duplex-pair, fibro-duplex-pair, brick-six-pack-over-parking, timber-veranda-shop, brisbane-sandstone-building.
+- Distinct: high-set and low-set Queenslanders (timber 0.23, on stumps, verandas, iron roofs), fibro at 0.12, brick veneer mostly under metal (new look), wider eaves, no terraces (duplexes and townhouses instead), 'six-pack' flats over parking, white balconied towers leading the tower class, timber veranda shops.
+- Dark variants: dark houses are rare in Queensland's heat; one low-weight look (dark-clad-contemporary-house, 0.03) and a 0.15 dark share in the contemporary townhouse palette.
+- Confidence: low. Only the state wall-material figures (2008, 1993-94) and census dwelling shares are statistics; every look split, colour and non-residential weight is judgement. No web requests.
+- Materials missing: none; chamferboard is drawn as `weatherboard_painted`, battened under-storeys as `timber_board_vertical` in `base`.
+- Not expressible: two wall materials on one building, parapets in front of pitched roofs, cast-iron lace, bay windows, dormers, garages, houses on open stumps, an open parking level under flats, pyramid roofs (drawn as hip).
+- Left out for room (7 looks): two-storey-brick-project-home and the cyclone-rated concrete block house of the coast north of Mackay (survey share 0.04). `low-set-brick-metal-roof-house` is a candidate national look.

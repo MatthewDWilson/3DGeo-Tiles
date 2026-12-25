@@ -1,0 +1,59 @@
+{
+  "_note": "Scots pine (Pinus sylvestris), mature park/street and urban-woodland tree: EZ-Tree 'Pine Medium' with type 'deciduous' (geometry growth rule only: limbs keep their full length up the trunk and the trunk carries a short terminal leader, so the crown ends flat to irregularly domed, not conical; the catalogue season stays evergreen leaf_on). A tall clear trunk (18 long) with 17 heavy, gnarled limbs from 68% of it, rising at 55 deg with a slight upward force, each with 6 twigs (40 deg) carrying clustered needle tufts near their ends (leaf start 0.55): a broad, irregular, clumpy, flattish crown with gaps, high on a bare trunk. H 23.4, H/W 1.94, crown base 59% of H. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 18,
+      "1": 4.8,
+      "2": 2.2
+    },
+    "radius": {
+      "0": 0.75,
+      "1": 0.5,
+      "2": 0.5
+    },
+    "angle": {
+      "1": 55,
+      "2": 40
+    },
+    "children": {
+      "0": 17,
+      "1": 6
+    },
+    "start": {
+      "1": 0.68,
+      "2": 0.35
+    },
+    "gnarliness": {
+      "0": 0.06,
+      "1": 0.22,
+      "2": 0.12
+    },
+    "force": {
+      "strength": 0.003
+    },
+    "sections": {
+      "0": 12,
+      "1": 6,
+      "2": 3
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7
+    }
+  },
+  "leaves": {
+    "count": 20,
+    "size": 0.8,
+    "angle": 35,
+    "start": 0.55,
+    "sizeVariance": 0.3
+  }
+}

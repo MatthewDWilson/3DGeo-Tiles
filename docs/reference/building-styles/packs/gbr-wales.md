@@ -1,0 +1,12 @@
+# gbr-wales: style pack report (0.1.0, draft, batch 3)
+- Looks: 50 in 8 classes; shared `intl-` 17; national (gbr.json) 17; regional 16.
+- Regional: pebbledash-semi, painted-render-house, pebbledash-bungalow, welsh-rubble-stone-house, dark-slate-stone-house, pennant-stone-terrace, valleys-pebbledash-terrace, valleys-painted-render-terrace, pebbledash-council-terrace, slate-quarry-cottage-row, welsh-stone-high-street-shop, pennant-stone-works, welsh-stone-barn, limewashed-farmhouse, welsh-stone-farmhouse, welsh-longhouse.
+- National looks with overrides: estate-red-brick-house, victorian-red-brick-terrace, victorian-brick-shop-parade, rendered-market-town-shop, brick-pantile-farm-range (all to slate roofs, some palettes); intl-steel-farm-shed (greener palette).
+- Distinct (survey: oldest stock, stone and rendered valley terraces under slate, few flats): terraces are 0.30 stone and 0.48 render (pebbledash 0.34, painted 0.14); Pennant with brick dressings; Welsh purple-grey slate in every roof palette; longhouse and limewashed farms; only 5 apartment looks.
+- Dark: rare. `dark-slate-stone-house` 0.04 and `slate-quarry-cottage-row` 0.04 (Gwynedd slate-stone), judgement; a 0.15 dark share on Pennant fronts.
+- Confidence low (survey row medium): class shares are Census 2021 and the Welsh survey; materials and colours are the survey's judgement; no Welsh farm-building source; no web sources opened.
+- Pebbledash: four regional looks use `render_pebbledash` (semi, bungalow, council terrace, valley terrace). `rendered-walk-up-flats` is still the national `render_rough` look.
+- Proposed national looks: pebbledash-semi, painted-render-house, pebbledash-council-terrace (all three packs); pebbledash-bungalow (also gbr-northern-ireland); pennant-stone-terrace (also gbr-south-west).
+- Materials missing: none; brick dressings on stone are given as the trim colour.
+- Format cannot express: stepped terraces on a slope, two wall materials, bay windows, the longhouse's loft, north-east Wales as a brick sub-region (it is a weight on the brick looks).
+- Look first at: the pebbledash share of valley terraces (0.22) against bare Pennant (0.26); both are judgement.

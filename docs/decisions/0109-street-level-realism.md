@@ -39,8 +39,8 @@ LiDAR, imagery and OpenStreetMap do not give this detail. It has to be generated
 5. **H1 exit criteria:**
    - before and after screenshots from the fixed viewpoints (below);
    - validator 0 errors, and the viewer suite green;
-   - product size at most 5% larger;
-   - frame rate within 10% at the fixed views;
+   - product size at most 5% larger (replaced by the opt-in budget of ADR 0120: 25% with every option on);
+   - frame rate within 10% at the fixed views (replaced likewise);
    - every asset CC0 or generated, and recorded in `docs/licences.md`;
    - a style switch that turns the new look off.
 6. **Output contract:** no change to plan §5.4–5.6 is expected. PR 2 will show whether the new material fields fit §5.4 as written. If they do not, the amendment goes to the owner as a P2 item before any merge, as ADR 0021 did.

@@ -1,0 +1,65 @@
+{
+ "_note": "Silky oak, mature street or park tree (Grevillea robusta; 15-30 m): EZ-Tree 'Ash Medium' with growth type 'evergreen' (a persistent central leader, child limbs shorter towards the top), a straight clear trunk (radius 1.5, gnarliness 0.03) carrying 14 limbs from about 22% of its length (crown base ~38% of H) that spread at 63 degrees and kink a little (gnarliness 0.22), 5 branches per limb and 4 twigs per branch, and 8 modest leaf cards (size 1.6) on the outer two-thirds of each twig for the fern-like leaf sprays: a tall, open, irregular oval crown in separate tufts, widest just below mid-height (H/W 2.0). Evergreen. Seed 12345 (genus batch 8, ADR 0111).",
+ "type": "evergreen",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 40,
+   "1": 28,
+   "2": 9,
+   "3": 4
+  },
+  "start": {
+   "1": 0.22,
+   "2": 0.3,
+   "3": 0.3
+  },
+  "angle": {
+   "1": 63,
+   "2": 45,
+   "3": 40
+  },
+  "children": {
+   "0": 14,
+   "1": 5,
+   "2": 4
+  },
+  "gnarliness": {
+   "0": 0.03,
+   "1": 0.22,
+   "2": 0.2,
+   "3": 0.12
+  },
+  "force": {
+   "strength": 0.01
+  },
+  "radius": {
+   "0": 1.5
+  },
+  "taper": {
+   "0": 0.75
+  },
+  "sections": {
+   "0": 10,
+   "1": 6,
+   "2": 3,
+   "3": 2
+  },
+  "segments": {
+   "0": 8,
+   "1": 5,
+   "2": 3,
+   "3": 3
+  },
+  "twist": {
+   "0": 0,
+   "1": 0
+  }
+ },
+ "leaves": {
+  "count": 8,
+  "size": 1.6,
+  "angle": 35,
+  "start": 0.35
+ }
+}

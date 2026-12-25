@@ -1,0 +1,73 @@
+{
+  "_note": "Japanese black pine (Pinus thunbergii), wild or coastal tree (coastal pine groves of Japan and Korea, and old open-grown trees): EZ-Tree 'Pine Medium' with type 'deciduous' (geometry rule only, as for pinus_nigra and pinus_sylvestris: limbs keep their length up the trunk, so the crown ends flat, not in a cone; season stays evergreen leaf_on). A slender 10-long trunk (radius 0.25, DBH 0.45 m at 1.3 m) bent and leaning about 18 deg downwind by a growth force toward +x (direction 0.75/0.66, strength 0.012), 6 heavy limbs from 60% of it at 85 deg, each with 5 sub-limbs and 4 twigs (levels 3) carrying 9 needle-spray cards from half-way along the twig: a flat-topped, wind-flagged crown of separate tufted needle clouds. Leaf card 0.7 m (true scale: about 7.5 needle lengths across the card, 9 cm needles). H 15.2, W 14.6, H/W 1.04, crown base 30% of H. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 10,
+      "1": 7,
+      "2": 2.5,
+      "3": 1.0
+    },
+    "radius": {
+      "0": 0.25,
+      "1": 0.55,
+      "2": 0.5,
+      "3": 0.5
+    },
+    "angle": {
+      "1": 85,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 6,
+      "1": 5,
+      "2": 4
+    },
+    "start": {
+      "1": 0.6,
+      "2": 0.3,
+      "3": 0.2
+    },
+    "gnarliness": {
+      "0": 0.06,
+      "1": 0.15,
+      "2": 0.12,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0.75,
+        "y": 0.66,
+        "z": 0
+      },
+      "strength": 0.012
+    },
+    "sections": {
+      "0": 12,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 9,
+    "size": 0.7,
+    "angle": 60,
+    "start": 0.5,
+    "sizeVariance": 0.25
+  }
+}

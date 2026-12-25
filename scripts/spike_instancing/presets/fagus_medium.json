@@ -1,0 +1,77 @@
+{
+  "_note": "European beech (Fagus sylvatica, incl. the purple-leaved 'Purpurea'/'Atropunicea'; also F. orientalis, F. crenata), mature open-grown park/street tree of 25-35 m: EZ-Tree 'Oak Large' with a short, massive trunk (length 17, radius 3) from which 11 heavy limbs (from 5% of trunk height) rise at 38 deg and arch outward under a downward force (-0.03), long second-order branches spreading at 55 deg (length 17), short twigs, and dense, mid-size leaf clusters (7 per twig, size 2.8): a broad, domed crown about as wide as tall (side-view outline ~1.15:1 W:H; geom.py H/W 1.17 on the 2-98% leaf spread), the lowest limbs ~12% of height so the crown skirts sweep low, widest at ~2/3 height. Sections cut (trunk 10, limbs 7, branches 4, twigs 2) to keep the count under 18,000. The 'Pendula' (weeping) and 'Dawyck'/'Fastigiata' (columnar) cultivars are not this model: taxa.json's cultivar rules route them. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 17,
+      "1": 24,
+      "2": 17,
+      "3": 6
+    },
+    "radius": {
+      "0": 3.0,
+      "1": 0.7,
+      "2": 0.6,
+      "3": 0.8
+    },
+    "start": {
+      "1": 0.05,
+      "2": 0.1,
+      "3": 0.05
+    },
+    "angle": {
+      "1": 38,
+      "2": 55,
+      "3": 35
+    },
+    "children": {
+      "0": 11,
+      "1": 5,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.0,
+      "1": 0.06,
+      "2": 0.08,
+      "3": 0.08
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.03
+    },
+    "sections": {
+      "0": 10,
+      "1": 7,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 10,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.5,
+      "2": 0.69,
+      "3": 0.75
+    },
+    "twist": {
+      "0": 0,
+      "1": 0.1,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 2.8,
+    "angle": 40,
+    "start": 0.1
+  }
+}

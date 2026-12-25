@@ -35,7 +35,14 @@ from three_dgeo_tiles.vegetation.stage import TREE_MODELS
 
 def build(models_dir: Path, textures_dir: Path | None, out: Path) -> dict:
     models = [
-        inst.load_exported(models_dir, m["name"], m["leaf"], m["bark"])
+        inst.load_exported(
+            models_dir,
+            m["name"],
+            m["leaf"],
+            m["bark"],
+            m.get("base", "lowest"),
+            fruit_part=inst.fruit_part_of(m),
+        )
         if m["source"] == "exported"
         else inst.GENERATED_MODELS[m["name"]]()
         for m in TREE_MODELS
