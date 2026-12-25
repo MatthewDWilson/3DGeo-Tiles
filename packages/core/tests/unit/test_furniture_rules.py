@@ -157,7 +157,6 @@ def test_rule_lamps_do_not_crowd_at_a_junction() -> None:
 
 SIGNS = {
     "classes": {"give_way": "give_way_sign", "stop": "stop_sign"},
-    "side": "left",
     "setback_m": 0.6,
 }
 
@@ -185,7 +184,7 @@ def test_signs_stand_beside_the_road_and_face_their_drivers() -> None:
     assert (by["s2"].x, by["s2"].y) == pytest.approx((20, -4.6))
     assert all(it.source == rules.MAPPED and it.road_id == "road:1" for it in by.values())
     # where drivers keep right, the sign is on the other side
-    right = rules.sign_items(recs[:1], {**SIGNS, "side": "right"}, AOI, streets)[0]
+    right = rules.sign_items(recs[:1], SIGNS, AOI, streets, "right")[0]
     assert (right.x, right.y) == pytest.approx((490, -4.6)) and right.facing == pytest.approx(
         (-1, 0)
     )
@@ -243,7 +242,7 @@ def test_style_schema_checks_signs_and_no_style_sets_them() -> None:
     }
     jsonschema.validate(doc, schema)
     for bad in (
-        {**SIGNS, "side": "middle"},
+        {**SIGNS, "side": "left"},
         {**SIGNS, "classes": {}},
         {**SIGNS, "classes": {"bench": "bench"}},
         {k: v for k, v in SIGNS.items() if k != "setback_m"},

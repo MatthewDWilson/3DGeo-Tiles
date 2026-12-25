@@ -195,12 +195,13 @@ def sign_items(
     spec: Mapping[str, Any],
     within: BaseGeometry,
     streets: Sequence[tuple[str, str, float, BaseGeometry]],
+    traffic_side: str = "left",
 ) -> list[Item]:
     """Give-way and stop signs (``spec`` is the style's ``furniture.signs``).
 
     The map puts these points on the road's centreline, where drivers stop. The sign
     stands beside the road there, ``setback_m`` beyond its edge, on the side drivers
-    keep to (``side``), and faces the drivers it is for.
+    keep to (``traffic_side``, the region's), and faces the drivers it is for.
 
     - **Which drivers:** the ``direction`` tag, ``forward`` or ``backward`` along the
       mapped line. Without it, the drivers heading for the nearer end of the street
@@ -209,7 +210,7 @@ def sign_items(
       ``streets``, or whose place beside the road is outside ``within``.
     """
     classes: Mapping[str, Any] = spec["classes"]
-    keep = 1.0 if spec.get("side", "left") == "left" else -1.0
+    keep = 1.0 if traffic_side == "left" else -1.0
     setback = float(spec["setback_m"])
     lines = [g for *_, g in streets]
     if not lines:

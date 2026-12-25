@@ -29,16 +29,15 @@ Two things make signs different from other furniture:
 "furniture": {
   "signs": {
     "classes": {"give_way": "give_way_sign", "stop": "stop_sign"},
-    "side": "left",
     "setback_m": 0.6
   }
 }
 ```
 
-- **Where:** beside the road at the mapped point, `setback_m` beyond the road's modelled edge, on the side drivers keep to (`side`: `left` in New Zealand).
+- **Where:** beside the road at the mapped point, `setback_m` beyond the road's modelled edge, on the side drivers keep to. That is the region's `traffic_side` (`config/regions/*.yml`; `left` in New Zealand), which the give-way lines already use.
 - **Which way it faces:** towards the drivers it is for. They are the ones travelling `forward` or `backward` along the mapped line, as the tag says. Without the tag, they are the ones heading for the nearer end of the street part, which is the junction.
 - **Left out:** a point more than 2 m from every public at-grade street of the product, and a sign whose place is outside the AOI.
-- **Not in `furniture.classes`:** the two sign classes are placed only by this rule. `side` is required, so a style for a country that drives on the right must say so.
+- **Not in `furniture.classes`:** the two sign classes are placed only by this rule. The side is not a style key, because styles are not tied to regions (review by the Phase 2 agent).
 
 ### Bicycle stands: through `furniture.classes`
 

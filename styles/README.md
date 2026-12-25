@@ -149,12 +149,12 @@ Both are style options inside `furniture`; without them there are none.
 ```json
 "furniture": {
   "classes": {"bicycle_parking": {"default": "bike_rack", "single": "bike_stand"}},
-  "signs": {"classes": {"give_way": "give_way_sign", "stop": "stop_sign"}, "side": "left", "setback_m": 0.6}
+  "signs": {"classes": {"give_way": "give_way_sign", "stop": "stop_sign"}, "setback_m": 0.6}
 }
 ```
 
 - **Signs:** each mapped give-way or stop point becomes a sign beside the road, `setback_m` beyond its edge, facing the drivers it is for.
-- **`side`:** the side of the road drivers keep to (`left` or `right`). It is required, because it differs by country.
+- **Which side:** the side drivers keep to in the build's region (its `traffic_side`), not a style key.
 - **Bicycle stands:** placed like other mapped furniture. `single` is used where the map gives a capacity of 1 or 2; everything else gets `default`.
 - **Not drawn:** traffic signals.
 

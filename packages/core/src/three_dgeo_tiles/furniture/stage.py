@@ -143,7 +143,9 @@ class FurnitureStage:
             taken = {it.feature_id for it in items}
             items += [
                 it
-                for it in rules.sign_items(records, sign_spec, aoi, lines)
+                for it in rules.sign_items(
+                    records, sign_spec, aoi, lines, crs.region().traffic_side
+                )
                 if it.feature_id not in taken
             ]
         lamp_spec = spec.get("rule_lamps")
