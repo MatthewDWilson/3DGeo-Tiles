@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.122.0] — 2026-12-26
+
+- Tree library 1.19.0: iconic species, second list (2). The models are giant sequoia (grove and young spire), cork oak, teak (natural and plantation), marula, mopane (cathedral and woodland) and durian (village and orchard), each tuned to a sourced form report. Marula, mopane and teak stay evergreen in `taxa.json`, and their dry-season leaf drop comes from the dry-season profiles.
+- `docs/evidence/tree-library/batch14-contact.jpg`: the batch's models.
+
 ## [0.121.0] — 2026-12-26
 
 - Tree library 1.18.0: iconic species, second list (1) (owner, hub #47, 24 Dec 2026). The models are rimu, alerce, mountain ash (old growth and regrowth), rainbow eucalyptus, sacred fig and fever tree, each tuned to a sourced form report. Rimu and alerce were drawn as a generic pine until now. "Acacia xanthophloea" now maps to the fever tree.
