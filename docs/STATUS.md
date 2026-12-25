@@ -517,6 +517,11 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Measured (0.130.0, none / default / strong; validator 0 errors, 0 warnings on all nine builds):** product +1.3% and +3.8% at Porirua, +3.4% and +7.0% at the Christchurch sub-area, +1.5% and +3.5% at Kaiapoi; frame time unchanged.
   - **Seen:** at the strong setting tile courses and corrugated ribs read as relief from 16 m (`docs/evidence/street-realism/roofs/option-strong.jpg`).
 - **All workstream H options together against the 25% budget (ADR 0120; 0.132.0; all six builds validator-clean):** size Porirua +8.7%, Christchurch sub-area +14.2%, Kaiapoi +6.2%; mean frame time +11.1%, +8.5%, +8.0% (software rendering). Roof relief is extra: up to +7.7 points at Christchurch at the strong setting.
+- **H3, give-way and stop signs and bicycle stands (ADR 0121; 0.140.0; furniture library 0.3.0; P2-41 approved by the owner on hub #41, 25 December 2026, 21:12 UTC):** `furniture.signs` places mapped signs beside the road, on the drivers' side, facing them; bicycle parking goes through `furniture.classes` with the new variant `single`. No style file sets them; plan §5.4 is unchanged.
+  - **Placed (all three builds validator-clean):** Porirua 87 give-way, 2 stop, 9 racks; Christchurch sub-area 3 give-way, 43 racks, 1 single stand; Kaiapoi 72 give-way, 32 stop, 14 racks, 10 single stands.
+  - **Cost:** furniture layer +0.13%, +0.71% and +0.16% of the product; frame time within the run-to-run spread.
+  - **Seen:** `docs/evidence/street-realism/signs/pairs.jpg`.
+  - **Not done:** traffic signals (the mapped point is at the middle of the junction; pole positions need a junction rule).
 
 ## Workstream I, regional building styles (agent `styles`; from 2026-12-23, ADR 0114)
 - **Approved** by the owner on hub #41 (2026-12-23 04:23 UTC); recorded as P2-35 on #23. Plan: `docs/PHASE2-PLAN.md` section I.

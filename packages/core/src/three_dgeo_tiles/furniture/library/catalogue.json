@@ -17,6 +17,36 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.1.0"
   },
+  "bike_rack": {
+   "description": "Three bicycle stands in a row, for six bicycles.",
+   "class": "bicycle_parking",
+   "variant": "default",
+   "height_m": 0.8,
+   "width_m": 0.75,
+   "depth_m": 1.85,
+   "triangles": 168,
+   "materials": [
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.3.0"
+  },
+  "bike_stand": {
+   "description": "One bicycle stand: a steel hoop for two bicycles.",
+   "class": "bicycle_parking",
+   "variant": "single",
+   "height_m": 0.8,
+   "width_m": 0.75,
+   "depth_m": 0.05,
+   "triangles": 56,
+   "materials": [
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.3.0"
+  },
   "bollard": {
    "description": "A 0.9 m dark post, slightly tapered.",
    "class": "bollard",
@@ -546,6 +576,23 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.2.0"
   },
+  "give_way_sign": {
+   "description": "A give-way sign: a red triangle with a white centre, point down, on a 2.6 m post.",
+   "class": "give_way",
+   "variant": "default",
+   "height_m": 2.6,
+   "width_m": 0.9,
+   "depth_m": 0.07,
+   "triangles": 25,
+   "materials": [
+    "sign_red",
+    "sign_white",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.3.0"
+  },
   "path_lamp": {
    "description": "A 5 m post-top lamp for paths and squares.",
    "class": "street_lamp",
@@ -577,6 +624,23 @@
    "source": "generator",
    "licence": "CC-BY-4.0",
    "added_in": "0.1.0"
+  },
+  "stop_sign": {
+   "description": "A stop sign: a red octagon with a white rim on a 2.7 m post. No lettering.",
+   "class": "stop",
+   "variant": "default",
+   "height_m": 2.7,
+   "width_m": 0.75,
+   "depth_m": 0.07,
+   "triangles": 40,
+   "materials": [
+    "sign_red",
+    "sign_white",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.3.0"
   },
   "street_lamp": {
    "description": "An 8 m road lamp: a tapered steel post, a 1.5 m arm and a lantern.",
