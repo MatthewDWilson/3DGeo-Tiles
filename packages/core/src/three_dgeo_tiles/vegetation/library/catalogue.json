@@ -3612,7 +3612,7 @@
    "added_in": "1.10.0"
   },
   "pinus_pinea": {
-   "genus": "Pinus_pinea",
+   "genus": "Pinus",
    "species": [
     "Pinus pinea"
    ],
@@ -3643,7 +3643,7 @@
    "added_in": "1.10.0"
   },
   "pinus_pinea_small": {
-   "genus": "Pinus_pinea",
+   "genus": "Pinus",
    "species": [],
    "family": "Pinaceae",
    "form": "umbrella_pine",
@@ -3793,7 +3793,7 @@
    "added_in": "1.10.0"
   },
   "acer_negundo": {
-   "genus": "Acer_negundo",
+   "genus": "Acer",
    "family": "Sapindaceae",
    "form": "broad_round",
    "regions": [
@@ -4246,7 +4246,7 @@
    "added_in": "1.10.0"
   },
   "populus_nigra": {
-   "genus": "Populus_nigra",
+   "genus": "Populus",
    "species": [
     "Populus italica",
     "Populus nigra-italica",
@@ -5809,7 +5809,7 @@
    "added_in": "1.11.0"
   },
   "pinus_sylvestris": {
-   "genus": "Pinus_sylvestris",
+   "genus": "Pinus",
    "family": "Pinaceae",
    "form": "pinus_radiata",
    "regions": [
@@ -5841,7 +5841,7 @@
    "added_in": "1.11.0"
   },
   "pinus_sylvestris_small": {
-   "genus": "Pinus_sylvestris",
+   "genus": "Pinus",
    "family": "Pinaceae",
    "form": "conical_conifer",
    "regions": [
@@ -5870,7 +5870,7 @@
    "added_in": "1.11.0"
   },
   "populus_nigra_broad": {
-   "genus": "Populus_nigra_broad",
+   "genus": "Populus",
    "species": [
     "Populus nigra",
     "Populus canadensis",
@@ -6197,7 +6197,7 @@
    "added_in": "1.11.0"
   },
   "pinus_nigra": {
-   "genus": "Pinus_nigra",
+   "genus": "Pinus",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -6230,7 +6230,7 @@
    "added_in": "1.13.0"
   },
   "pinus_nigra_small": {
-   "genus": "Pinus_nigra",
+   "genus": "Pinus",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -6259,7 +6259,7 @@
    "added_in": "1.13.0"
   },
   "picea_pungens": {
-   "genus": "Picea_pungens",
+   "genus": "Picea",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -7437,7 +7437,7 @@
    "added_in": "1.14.0"
   },
   "quercus_palustris": {
-   "genus": "Quercus_palustris",
+   "genus": "Quercus",
    "species": [
     "Quercus palustris",
     "Quercus ellipsoidalis"
@@ -7474,7 +7474,7 @@
    "added_in": "1.14.0"
   },
   "quercus_ilex": {
-   "genus": "Quercus_ilex",
+   "genus": "Quercus",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -7509,7 +7509,7 @@
    "added_in": "1.14.0"
   },
   "quercus_ilex_small": {
-   "genus": "Quercus_ilex",
+   "genus": "Quercus",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -7539,7 +7539,7 @@
    "added_in": "1.14.0"
   },
   "quercus_virginiana": {
-   "genus": "Quercus_virginiana",
+   "genus": "Quercus",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -7779,7 +7779,7 @@
    "added_in": "1.14.0"
   },
   "salix_babylonica": {
-   "genus": "Salix_babylonica",
+   "genus": "Salix",
    "species": [
     "Salix sepulcralis",
     "Salix pendulina"
@@ -7818,7 +7818,7 @@
    "added_in": "1.14.0"
   },
   "prunus_serrulata": {
-   "genus": "Prunus_serrulata",
+   "genus": "Prunus",
    "species": [
     "Prunus sargentii",
     "Prunus subhirtella"
@@ -7856,7 +7856,7 @@
    "added_in": "1.14.0"
   },
   "prunus_cerasifera": {
-   "genus": "Prunus_cerasifera",
+   "genus": "Prunus",
    "species": [
     "Prunus × blireana"
    ],
@@ -7891,7 +7891,7 @@
    "added_in": "1.14.0"
   },
   "acer_palmatum": {
-   "genus": "Acer_palmatum",
+   "genus": "Acer",
    "family": "Sapindaceae",
    "form": "small_multistem",
    "size": "small",
@@ -8571,6 +8571,279 @@
    "added_in": "1.16.0",
    "status": "own",
    "seed": 281
+  },
+  "dacrydium_cupressinum": {
+   "genus": "Dacrydium",
+   "species": [
+    "Dacrydium",
+    "Dacrydium cupressinum"
+   ],
+   "family": "Podocarpaceae",
+   "form": "conical_conifer",
+   "size": "medium",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides dacrydium_cupressinum.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_dacrydium.png",
+    "leaf_dacrydium.png"
+   ],
+   "references": [
+    "https://www.nzflora.info/factsheet/Taxon/Dacrydium-cupressinum.html",
+    "https://www.nzpcn.org.nz/flora/species/dacrydium-cupressinum/",
+    "https://www.conifers.org/po/Dacrydium_cupressinum.php",
+    "https://commons.wikimedia.org/wiki/File:Rimu-emergent.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rimu-Waitakere.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dacrydium_cupressinum_tree.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rimu.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.18.0"
+  },
+  "fitzroya_cupressoides": {
+   "genus": "Fitzroya",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "family": "Cupressaceae",
+   "form": "columnar_conifer",
+   "regions": [
+    "South America"
+   ],
+   "textures": [
+    "bark_fitzroya.png",
+    "leaf_fitzroya.png"
+   ],
+   "species": [
+    "Fitzroya",
+    "Fitzroya cupressoides",
+    "Fitzroya patagonica"
+   ],
+   "size": "large",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides fitzroya_cupressoides.json",
+   "references": [
+    "https://clasificacionespecies.mma.gob.cl/wp-content/uploads/2019/10/Fitzroya_cupressoides_FINAL.pdf",
+    "https://www.treesandshrubsonline.org/articles/fitzroya/fitzroya-cupressoides/",
+    "https://www.conifers.org/cu/Fitzroya.php",
+    "https://commons.wikimedia.org/wiki/File:Fitzroya_cupressoides_kz15.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fitzroya_cupressoides_kz16.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fitzroya_cupressoides_kz10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fitzroya_cupressoides_kz17.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Fitzroya_cupressoides"
+   ],
+   "added_in": "1.18.0"
+  },
+  "eucalyptus_regnans": {
+   "genus": "Eucalyptus",
+   "family": "Myrtaceae",
+   "form": "tall_emergent",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_eucalyptus_regnans.png",
+    "leaf_eucalyptus_regnans.png"
+   ],
+   "status": "own",
+   "references": [
+    "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_regnans.htm",
+    "https://plantuse.plantnet.org/en/Eucalyptus_regnans_(PROTA)",
+    "https://doi.org/10.1071/BT23088",
+    "https://experts.nau.edu/en/publications/biomass-and-growth-potential-of-eucalyptus-regnans-up-to-100m-tal/",
+    "https://www.publish.csiro.au/BT/BT9750867",
+    "https://www.treeregister.nz/tree/view/1479",
+    "https://commons.wikimedia.org/wiki/Category:Eucalyptus_regnans",
+    "https://www.inaturalist.org/observations/143523305",
+    "https://www.inaturalist.org/observations/146099837",
+    "https://www.inaturalist.org/observations/411564082"
+   ],
+   "species": [
+    "Eucalyptus regnans"
+   ],
+   "size": "large",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides eucalyptus_regnans.json",
+   "added_in": "1.18.0"
+  },
+  "eucalyptus_regnans_small": {
+   "genus": "Eucalyptus",
+   "family": "Myrtaceae",
+   "form": "tall_emergent",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_eucalyptus_regnans.png",
+    "leaf_eucalyptus_regnans.png"
+   ],
+   "status": "own",
+   "references": [
+    "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_regnans.htm",
+    "https://plantuse.plantnet.org/en/Eucalyptus_regnans_(PROTA)",
+    "https://doi.org/10.1071/BT23088",
+    "https://experts.nau.edu/en/publications/biomass-and-growth-potential-of-eucalyptus-regnans-up-to-100m-tal/",
+    "https://www.publish.csiro.au/BT/BT9750867",
+    "https://www.treeregister.nz/tree/view/1479",
+    "https://commons.wikimedia.org/wiki/Category:Eucalyptus_regnans",
+    "https://www.inaturalist.org/observations/143523305",
+    "https://www.inaturalist.org/observations/146099837",
+    "https://www.inaturalist.org/observations/411564082"
+   ],
+   "species": [
+    "Eucalyptus regnans"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides eucalyptus_regnans_small.json",
+   "added_in": "1.18.0"
+  },
+  "eucalyptus_deglupta": {
+   "genus": "Eucalyptus",
+   "species": [
+    "Eucalyptus deglupta"
+   ],
+   "family": "Myrtaceae",
+   "form": "eucalypt_open",
+   "size": "medium",
+   "regions": [
+    "Asia",
+    "Oceania",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides eucalyptus_deglupta.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_eucalyptus_deglupta.png",
+    "leaf_eucalyptus_deglupta.png"
+   ],
+   "references": [
+    "https://plantuse.plantnet.org/en/Eucalyptus_deglupta_(PROTA)",
+    "https://plantuse.plantnet.org/en/Eucalyptus_deglupta_(PROSEA)",
+    "https://www3.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Eucalyptus_deglupta.pdf",
+    "https://commons.wikimedia.org/wiki/Category:Eucalyptus_deglupta",
+    "https://commons.wikimedia.org/wiki/File:Eucalyptus_Deglupta_Tree._Dole_Plantation,_Plantation_Rd,_Wahiawa_(503605)_(19815297603).jpg",
+    "https://commons.wikimedia.org/wiki/File:Eucalyptus_deglupta_Blume_(AM_AK355609).jpg",
+    "https://commons.wikimedia.org/wiki/File:Eucalyptus_Deglupta_Tree._Dole_Plantation,_Plantation_Rd,_Wahiawa_(503601)_(20214521349).jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-090618-1063-Eucalyptus_deglupta-trunk_and_bark-Hana_Hwy-Maui_(24872186541).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.18.0"
+  },
+  "ficus_religiosa": {
+   "genus": "Ficus",
+   "species": [
+    "Ficus religiosa"
+   ],
+   "family": "Moraceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Asia",
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ficus_religiosa.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ficus_religiosa.png",
+    "leaf_ficus_religiosa.png"
+   ],
+   "references": [
+    "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Ficus_religiosa.PDF",
+    "https://plantuse.plantnet.org/en/Ficus_religiosa_(PROSEA)",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2915",
+    "https://heritagetrees.nparks.gov.sg/heritagetrees/ht-2001-18/",
+    "https://heritagetrees.nparks.gov.sg/ht-2014-225",
+    "https://www.greening.gov.hk/en/community-outreach/qrcode-tree-labels/index_id_69.html",
+    "https://archive.org/details/in.ernet.dli.2015.220883",
+    "https://commons.wikimedia.org/wiki/File:Ficus_religiosa_trunk,_City_Botanic_Gardens,_Brisbane_L1030445.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-090806-3888-Ficus_religiosa-trunk-Maui_Arts_and_Cultural_Center_Kahului-Maui_(24853543262).jpg",
+    "https://commons.wikimedia.org/wiki/Category:Ficus_religiosa_(trunks)",
+    "https://commons.wikimedia.org/wiki/File:Ficus_religiosa_L._(AM_AK361016).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.18.0"
+  },
+  "vachellia_xanthophloea": {
+   "genus": "Vachellia",
+   "species": [
+    "Vachellia xanthophloea"
+   ],
+   "family": "Fabaceae",
+   "form": "vase_upright",
+   "_form_note": "Proposed vase_upright (upright-spreading limbs from a short trunk, fan outline, as the fever tree's ascending limbs to a flat top) in place of the genus form desert_broadleaf ('low multi-trunk tree'), which fits V. tortilis / karroo / farnesiana but not this 15-25 m single-stemmed wetland tree. The genus form stays desert_broadleaf; the model is reached by species, so no taxa form change is needed.",
+   "size": "medium",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "habit": "semi-deciduous",
+   "_habit_note": "Semi-deciduous to deciduous (PROTA, SANBI, Flora of Zimbabwe); impl's #156 dry profile 'vachellia-xanthophloea' (habit semi, partial leaf-off Aug-Oct, cover 0.6, unsourced timing) draws it. No autumn colour phase: leaf_on and leaf_off (thinned) only. taxa leaf habit stays D (genus Vachellia).",
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides vachellia_xanthophloea.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_vachellia_xanthophloea.png",
+    "leaf_vachellia_xanthophloea.png"
+   ],
+   "references": [
+    "https://uses.plantnet-project.org/en/Acacia_xanthophloea_(PROTA)",
+    "https://web.archive.org/web/20241205162621/https://pza.sanbi.org/vachellia-xanthophloea",
+    "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=126260",
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Acacia_xanthophloea.PDF",
+    "https://commons.wikimedia.org/wiki/File:Ngorongoro_Acacia_xanthophloea.jpg",
+    "https://commons.wikimedia.org/wiki/File:GP1030159_(36805118524).jpg",
+    "https://commons.wikimedia.org/wiki/File:Fever_tree_on_South_Campus_lawns_TUT.jpg",
+    "https://commons.wikimedia.org/wiki/File:Acacia_xanthophloea-_Koko_Crater_Botanical_Garden_-_IMG_2342.JPG",
+    "https://www.inaturalist.org/observations/255388885",
+    "https://www.inaturalist.org/observations/386729422",
+    "https://www.inaturalist.org/observations/330872763",
+    "https://commons.wikimedia.org/wiki/Category:Acacia_xanthophloea"
+   ],
+   "status": "own",
+   "added_in": "1.18.0"
   }
  }
 }

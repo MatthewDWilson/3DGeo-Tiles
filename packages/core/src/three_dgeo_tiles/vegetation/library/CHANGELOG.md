@@ -2,6 +2,20 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.18.0]
+
+- **Iconic species, second list** (owner, hub #47, 24 Dec 2026): six species models, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked):
+  - `dacrydium_cupressinum` (rimu): an adult podocarp, 30 m, with a long bare bole, a few spreading limbs and hanging needle tassels. It was drawn as a generic pine.
+  - `fitzroya_cupressoides` (alerce): a straight columnar trunk, about 2 m thick, under a narrow crown of several leaders (form `columnar_conifer`). It was drawn as a generic pine.
+  - `eucalyptus_regnans` (mountain ash, old growth, 62–110 m) and `eucalyptus_regnans_small` (regrowth, a narrow cone, up to 68 m), one group: a long pole bole under a small, high crown, on the smooth pale upper bark. It was drawn as the river red gum.
+  - `eucalyptus_deglupta` (rainbow eucalyptus): the park tree, an open spreading crown on a long bole, with the multicoloured bark kept in its real colours.
+  - `ficus_religiosa` (sacred fig, peepal, bodhi tree): a broad, irregular, spreading dome on a short stout trunk, with its own heart-shaped, drip-tipped leaf and pale grey bark. It was drawn as the street fig.
+  - `vachellia_xanthophloea` (fever tree): a low fork into ascending limbs under a flat, open top, with the yellow bark. "Acacia xanthophloea" now maps to it; it was drawn as the Australian wattle.
+- Leaf and bark textures of each species from Wikimedia Commons, Auckland Museum herbarium sheets and iNaturalist research-grade observations (CC BY or CC0; credited in `library.json`).
+- The fever tree is drawn evergreen until its dry-season profile (#156) lands.
+- `make_textures.py`, three opt-in entry keys (existing textures unchanged): `"tile": "separable"` (tiling one axis at a time, no cross seam; on the rainbow eucalyptus and fever tree barks), `"mean_colour"` (a bark photo taken in shade scaled to its sourced colour; the fever tree's lemon-yellow, an estimate) and `"background": "green"` (a green key for leaves on a mixed background).
+- taxa 1.14.0: species rules for the six species, `Fitzroya` as `columnar_conifer`, and name fixes.
+
 ## [1.17.0]
 
 - **Flower cards** (blossom level 2; owner's §5.4 approval on hub #47, 24 Dec 2026; impl's #153): 21 models name a `blossom_card`, so in their flowering window real flower photos replace part of the leaves up close. Kinds and models:

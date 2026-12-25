@@ -553,6 +553,15 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     genus |= {"salix_babylonica", "prunus_serrulata", "prunus_cerasifera", "acer_palmatum"}
     genus |= {n for names in inst.FORM_MODULES.values() for n in names}  # 1.15.0
     genus |= {"swietenia_macrophylla", "hevea_brasiliensis", "carapa_guianensis"}  # 1.16.0
+    genus |= {
+        "dacrydium_cupressinum",
+        "fitzroya_cupressoides",
+        "eucalyptus_regnans",
+        "eucalyptus_regnans_small",
+        "eucalyptus_deglupta",
+        "ficus_religiosa",
+        "vachellia_xanthophloea",
+    }  # 1.18.0
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
