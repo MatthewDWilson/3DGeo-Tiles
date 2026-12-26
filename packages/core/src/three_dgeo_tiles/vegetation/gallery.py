@@ -323,6 +323,8 @@ def rebuild_models(
                 spec["leaf"],
                 spec.get("bark", "broadleaf"),
                 spec.get("base", "lowest"),
+                fruit_part=inst.fruit_part_of(spec),
+                flower_part=inst.flower_part_of(spec),
             )
         else:
             m = gen[name]()

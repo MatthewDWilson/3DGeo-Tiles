@@ -1,0 +1,11 @@
+# Laos (lao-country) 0.2.0: revised from the survey (LAO.md)
+- Looks: 46 (11 shared `intl-`, 35 own), as in the draft: houses 7, attached 5, apartments 6, shops 7, mid-rise 6, towers 3, sheds 6, farm 6.
+- Roofs: the census's "tile, sipax or concrete" (42.3%) is nearly all fibre-cement sheet; ceramic tile is 1% in the 2017 sample. Stilt-house roofs go from tile 0.2 and fibre cement 0.2 to fibre cement 0.45 and tile 0.05. Villas get 0.3 fibre cement; brick houses and shophouses lose their tile shares.
+- Houses: walls are wood 43.3%, brick or concrete 41.2% and bamboo 14.2%. The draft's masonry looks (66%) fall to 53%: timber stilt house 20 to 26, bamboo house 7 to 13, villa 20 to 14.
+- Farm: the upland bamboo house rises from 10 to 14 (a quarter of walls off the road network).
+- Row houses: the one study (Thakhek) gives 16-24 m depths and 3.5-4.0 m storeys. Shophouses go from 14 to 18 m deep; the colonial row gets 3.7 m storeys and fibre-cement double-lap tile beside clay.
+- Strongest sources: the 2015 census tables (lao-1), the LSIS 2017 roof and wall samples (lao-2, lao-3), Kawamoto and others on village house types (lao-4), the Thakhek row-house study (lao-7).
+- Still judgement: every colour, size and window; roof forms; the half-masonry house's share; apartments (no source at all), offices, towers, sheds and farm outbuildings.
+- Regions that need their own pack: Vientiane Capital (86% masonry walls); the north (bamboo walls, light roofs); the timber provinces (Xienkhuang, Champasack, Huaphanh); Luang Prabang's protected town.
+- Materials missing: woven or split bamboo walls (pale `timber_board_vertical`); grass thatch (`thatch`); metal tile-profile sheets (`concrete_tile` or `corrugated_metal`).
+- Not expressible: houses on open stilts (drawn as two storeys), a timber storey over a masonry one, outside stairs, stepped and tiered Lao roofs with upswept ends, boundary walls.

@@ -5,7 +5,9 @@ Reproject to the region's horizontal CRS (``crs.horizontal_crs()``), keep featur
 intersecting the AOI + halo, repair with ``shapely.make_valid`` keeping the parts of
 the class's geometry kind, drop buildings under ``min_building_area_m2``, and write
 ``buildings``, ``transport`` and ``water`` GeoParquet sorted by ``feature_id`` (§5.5),
-``land`` polygons when the lock has land roles (ADR 0033), plus ``drops.json``.
+``land`` polygons when the lock has land roles (ADR 0033), plus ``drops.json``. Sites
+that opt in (``worldcover_water``) also get water and wet banks from ESA WorldCover
+(:mod:`three_dgeo_tiles.features.worldcover`; ADR 0097 amendment).
 """
 
 from __future__ import annotations
@@ -21,13 +23,18 @@ from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.features import overture as ov
+from three_dgeo_tiles.features import worldcover as wc
 from three_dgeo_tiles.features.schema import SCHEMAS, arrow_schema, check_file
+from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
     StageResult,
     Workspace,
+    _lock_inputs,
     atomic_output,
 )
+
+log = get_logger(__name__)
 
 POLY = ("Polygon",)
 LINE = ("LineString",)
@@ -182,11 +189,27 @@ class FeaturesStage:
     lock_roles: tuple[str, ...] = ("buildings", "transport", "water", *LAND_ROLES)
     config_key = "features"
 
+    def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
+        """The WorldCover water rule's version and WorldCover's lock entry (ADR 0097
+        amendment), only where the site opts in (``worldcover_water``), so other products
+        keep their fingerprints."""
+        if wc.settings(ctx.config["features"].get("worldcover_water")) is None:
+            return {}
+        return {
+            "worldcover_water": wc.VERSION,
+            "land_cover_grid": _lock_inputs(ctx, ("land_cover_grid",)),
+        }
+
     @staticmethod
     def _land(
-        ctx: BuildContext, halo: BaseGeometry, drops: list[dict[str, Any]]
+        ctx: BuildContext,
+        halo: BaseGeometry,
+        drops: list[dict[str, Any]],
+        extra: list[dict[str, Any]] | None = None,
     ) -> gpd.GeoDataFrame | None:
         rows = _land_rows(ctx, halo, drops)
+        if extra:  # wet banks (ADR 0097 amendment)
+            rows = sorted([*(rows or []), *extra], key=lambda r: r["feature_id"])
         if rows is None:
             return None
         cols = [c for c in SCHEMAS["land"] if c != "geometry"]
@@ -204,6 +227,7 @@ class FeaturesStage:
         shapely.prepare(halo)
         out: dict[str, Any] = {}
         drops: list[dict[str, Any]] = []
+        wcw = _worldcover(ctx, cfg, halo)
         for kind, (role, mapper) in CLASSES.items():
             entry = ctx.entry_by_role(role)
             assert entry is not None
@@ -240,6 +264,22 @@ class FeaturesStage:
                     row["length_m"] = None if poly else fixed.length
                 row["geometry"] = fixed
                 rows.append(row)
+            if kind == "water" and wcw is not None:
+                lakes, nums, extensions = wc.apply_water(
+                    wcw["water"], rows, halo, wcw["p"], wcw["source_id"], wcw["release"]
+                )
+                rows += lakes
+                if extensions:  # the terrain lowers these to the body's bed
+                    dest = ws.path / "water_extensions.parquet"
+                    with atomic_output(dest) as tmp:
+                        _write(_extensions_table(extensions), tmp)
+                    out["water_extensions"] = {"file": dest.name, "count": len(extensions)}
+                wcw["final_water"] = [
+                    shapely.intersection(r["geometry"], halo.buffer(wcw["p"]["wet_bank_m"]))
+                    for r in rows
+                    if r.get("geometry_kind") == "polygon"
+                ]
+                out["worldcover_water"] = nums
             rows.sort(key=lambda r: r["feature_id"])
             cols = [c for c in SCHEMAS[kind] if c != "geometry"]
             gdf = gpd.GeoDataFrame(
@@ -253,7 +293,19 @@ class FeaturesStage:
                 _write(table, tmp)
             check_file(kind, str(dest))
             out[kind] = {"file": dest.name, "count": len(rows), "release": release}
-        land = self._land(ctx, halo, drops)
+        extra_land: list[dict[str, Any]] = []
+        if wcw is not None:
+            parts = wc.wet_bank(
+                wcw.get("final_water", []), wcw["grid"], wcw["transform"], halo, wcw["p"]
+            )
+            extra_land = wc.wet_bank_rows(parts, wcw["source_id"], wcw["release"])
+            out["worldcover_water"] = {
+                **out.get("worldcover_water", {}),
+                "wet_bank_parts": len(parts),
+                "wet_bank_area_m2": round(sum(g.area for g in parts), 1),
+            }
+            log.info("worldcover water", **out["worldcover_water"])
+        land = self._land(ctx, halo, drops, extra_land)
         if land is not None:
             dest = ws.path / "land.parquet"
             with atomic_output(dest) as tmp:
@@ -264,6 +316,56 @@ class FeaturesStage:
         (ws.path / "drops.json").write_text(json.dumps(drops, indent=1) + "\n", encoding="utf-8")
         out["drops"] = {"file": "drops.json", "count": len(drops)}
         return out
+
+
+def _extensions_table(extensions: list[tuple[str, BaseGeometry]]) -> Any:
+    """``water_extensions.parquet``: the area each water body gained from WorldCover
+    (``feature_id``, ``geometry``), with GeoParquet metadata (deterministic)."""
+    import pyarrow as pa
+
+    gdf = gpd.GeoDataFrame(
+        {"feature_id": [f for f, _ in extensions]},
+        geometry=[g for _, g in extensions],
+        crs=crs.horizontal_crs(),
+    )
+    tbl = pa.table(
+        {
+            "feature_id": pa.array(gdf["feature_id"].tolist(), pa.string()),
+            "geometry": pa.array(shapely.to_wkb(gdf.geometry.values).tolist(), pa.binary()),
+        }
+    )
+    return tbl.replace_schema_metadata({b"geo": geo_metadata(gdf)})
+
+
+def _worldcover(
+    ctx: BuildContext, cfg: Mapping[str, Any], halo: BaseGeometry
+) -> dict[str, Any] | None:
+    """WorldCover's grid and smoothed water polygons for the WorldCover water rule (ADR
+    0097 amendment), or None where the site has not opted in or WorldCover is not
+    locked."""
+    p = wc.settings(cfg.get("worldcover_water"))
+    if p is None:
+        return None
+    entry = ctx.entry_by_role("land_cover_grid", required=False)
+    if entry is None:
+        log.warning("worldcover_water is on but the lock has no land_cover_grid source")
+        return None
+    from three_dgeo_tiles.context.metrics import categorical_grid
+
+    tiles = [ctx.asset_file(entry, i) for i, a in enumerate(entry.assets) if a.role == "data"]
+    pad = p["wet_bank_m"] + 4 * p["smooth_m"] + 20.0
+    grid, transform = categorical_grid(
+        tiles, crs.horizontal_crs(), tuple(halo.buffer(pad).bounds), nodata=0, res_m=10.0
+    )
+    water = wc.mask_polygons(grid == wc.WATER, transform, p["smooth_m"], p["simplify_m"])
+    return {
+        "p": p,
+        "grid": grid,
+        "transform": transform,
+        "water": water,
+        "source_id": entry.source_id,
+        "release": str(entry.version.get("product", "")),
+    }
 
 
 def _land_rows(

@@ -217,3 +217,71 @@ The sites disagree, probably because the Meta/WRI canopy heights underestimate T
 
 Canopy heights are unchanged. Both builds pass QA with 0 validator errors (products `355fb4fb92fb3724`, `9482a76173ddd5a9`). Evidence: `docs/evidence/amazon/ground-share.jpg`. The forest and its regrowth sit lower at Tapajós, with no seams at the forest edges. Within about 40 m of a forest edge the smoothing blends the two levels, which is below GLO-30's resolution.
 
+
+## Amendment: water bodies and wet banks from ESA WorldCover (hub #24 item 2a, 2026-12-25)
+
+At Mamirauá Overture draws the Solimões' north bank as a few straight lines, about 0.56 km² short of the real bank inside the AOI, and has no oxbow lake. The first attempt (draft #142, closed unmerged) traced GLO-30's flattened water (30 m) and added only parts clear of the mapped water. The owner asked for ESA WorldCover 2021 (10 m) instead, and for the coarse river to be extended out to WorldCover's bank (hub #24). WorldCover was already locked for the context layer (ADR 0057), so no new source is needed.
+
+**Decision:** an opt-in features rule, `features.worldcover_water` in the site profile's pipeline section (`true`, or a mapping that overrides the defaults below); on in `br-mamiraua.yml`. It reads WorldCover class 80 (permanent water bodies) on a 10 m grid in the site CRS and does three things.
+
+- **Polygons** (judgement): the class-80 cells traced, closed and opened by 10 m (one pixel) so the stair steps round off, then simplified by 1 m. #142 used 15 m for 30 m data.
+- **Extension** (the owner's ask; thresholds are judgement): WorldCover water that is outside the mapped polygons and within 10 m of them joins the nearest mapped water body, so the river reaches WorldCover's bank. The feature keeps its Overture ID, and its `licence_refs` gain WorldCover. Guards against WorldCover's own errors:
+  - Holes in the mapped water count as mapped (sourced: the map says land). WorldCover, a 2021 composite, has water over the mapped sand-bar island (about 0.15 km²), and the island stays land.
+  - An extension stops 500 m from the mapped water. The widest gap at Mamirauá is about 300 m, so this cuts only a WorldCover arm running far inland.
+  - Strips narrower than 10 m along a mapped bank that is already about right, and extension pieces under 500 m², are dropped.
+- **Lakes** (thresholds are judgement): WorldCover water that stays more than 10 m from the mapped water becomes a water body (`water:worldcover:<n>`, provider `worldcover`, class `water`: WorldCover does not say lake, river or pond) when it is at least 2,500 m² (25 pixels, about 50 m across). Smaller parts are single-pixel noise at this resolution and too small to read from the viewer.
+- **Wet bank** (judgement): land within 30 m of the resulting water, and WorldCover class 90 (herbaceous wetland) anywhere, less WorldCover's built-up cells, becomes `land` polygons of class `wet_bank` (`land:worldcover:wet_bank.<n>`). The terrain's procedural ground draws them with a new material, `wet_bank`, where the style has one (`styles/amazon.json` 0.3.0: a dark olive, evidence weight 0.35). Before, this strip was `auto` ground, split between pasture and bare earth by the Sentinel-2 greenness, and the August 2024 low-water imagery made it read as mud. The band is not limited to WorldCover's non-tree cells: at Mamirauá WorldCover maps trees right up to the lake, where the modelled canopy leaves gaps, and under the trees the ground is hidden anyway. There is no class 90 at Mamirauá.
+- **Terrain under an extension** (needed; judgement on the height): GLO-30 has land 3-8 m above the river in the strip WorldCover adds (median 38.5 m against the river's 33.5 m), so the first build hid most of the extension under the terrain (15.7% of the river's surface, against 2% before). The features stage now also writes each body's added area (`water_extensions.parquet`), and the terrain stage lowers the DEM there to the median DEM under the body's mapped part, its bed (32.5 m at Mamirauá). The two DEM cells outside it ramp linearly back up, so the bank is not a one-cell cliff. LiDAR ground points in the lowered area and on its ramp are left out of the terrain QA, which records each lowered area and height. Only the terrain mesh changes: the prepared DEM, the points and the water level are as before.
+- **Water colour:** the extended and new bodies are water features like any other, so the water stage tints each towards its own Sentinel-2 median (`water.observed_colour`, above) and sets its level from the modelled water returns. One fix was needed. The lake's observed colour, `#212f26` (33, 47, 38), is darker than every render sample in red and green but not in blue, and clamping each channel on its own made it render bright olive. An observed colour outside the rendered range is now first moved into it by the same amount on every channel, so its hue survives. That alone lifted the lake to a pale grey-blue (96, 110, 101), so two darker samples were measured the same way as the others (a build with every water body at the input colour, the median rendered pixel of the river in the bank view): (10, 15, 0) renders (37, 51, 31), and (45, 55, 2) renders (83, 99, 33). A third, (25, 35, 1), rendered the same blue as (45, 55, 2) and was left out, because the samples must increase. The lake now solves to (10, 15, 6), the darkest input measured, after the shift. Colours inside the old range, such as the river's, solve exactly as before. Only the Amazon style has render samples, and its change here gives its products new water fingerprints anyway.
+- **Fingerprint:** the features stage adds the rule's version and WorldCover's lock entry only where the site opts in. Other products keep their IDs. The ground material is appended to the material list, so other materials keep their index and noise seed. Products built with the Amazon style get a new terrain fingerprint from the style change, but without the rule they draw no wet bank. The product's attribution already credits WorldCover (the buildings and vegetation layers read it), so the credits do not change.
+
+**Result at Mamirauá** (product `67ace0ec0a223d2a`; main is `a021acd41ca32bc1`):
+
+| | Main | WorldCover water |
+|---|---|---|
+| Solimões in the AOI | 2.74 km² | 3.29 km² (+0.557 km² of bank strip, up to 297 m beyond Overture's line) |
+| Its level, colour | 33.5 m, `#7b6d52` (593,151 pixels) | 33.5 m, `#7b6d52` (724,934 pixels) |
+| Water hidden by terrain | 2.0% | 1.8% |
+| Oxbow lake | missing (ground, renders (44, 57, 44)) | 180,608 m², level 39.5 m (37,711 water returns), observed `#212f26` (33, 47, 38), renders (46, 65, 61) |
+| Wet bank | none | 313,969 m² in 3 parts |
+
+The mapped sand-bar island stays land. The river renders (121, 103, 84) against its observed (123, 109, 82); main renders (125, 109, 90). Terrain QA against the modelled ground points: RMSE 0.052 m (0.048 m within 1 m), with the 0.557 km² lowered strip and its ramp left out. Validator 0 errors, 0 warnings; QA pass. Evidence: `docs/evidence/amazon/mamiraua-worldcover-water-viewer.jpg` (main and this change in the viewer; `mamiraua-worldcover-water.jpg` is the earlier map of WorldCover against GLO-30 and Overture).
+
+**Locks:** WorldCover is already in Mamirauá's lock, so no `acquire` is needed. A site whose lock lacks a `land_cover_grid` source and that turns the rule on gets a warning and no change.
+
+## Amendment: water colour from the imagery in the default style (hub, 2026-12-25)
+
+The owner asked for the water colour from the imagery (above) at every site, not only with the Amazon style.
+
+**Decision:** `styles/default.json` 1.17.0 turns `water.observed_colour` on, with the same settings as `styles/amazon.json`: strength 1.0, inset 30 m, at least 100 usable pixels, pixels above 200 skipped, and the same six render samples. The other styles (canterbury, sonoran, switzerland, luxembourg, eastern-ontario) are opt-in and unchanged; each could turn it on the same way.
+
+**The samples are reused, not re-measured.** The samples depend on the viewer and on the style's water settings (alpha, roughness, ripple, shore and far colours and gradients, sediment). The default style's `water` block is identical to Amazon's apart from `observed_colour`, and the viewer is the same. The remaining difference is the sun: the viewer's fixed sun (March equinox, 11:00 local solar time) stands higher at Mamirauá (2.7° S) than at Christchurch (43.5° S) or Northland rural (35.5° S). This was checked on the main builds, which draw the default deep colour (61, 95, 115). At Mamirauá that colour renders (96, 126, 147). At the NZ sites it renders (99, 126, 144) on Victoria Lake and (91, 121, 142) and (93, 123, 144) on the Hokianga Harbour. Each is within 5 of the Mamirauá value in every channel, so the response carries over and no new samples were measured. A narrow river renders lighter, (112, 137, 147) on the Avon, because its whole surface lies within the 30 m shore gradient.
+
+**How it was measured:** the views look south (heading π, towards the sunlit side). In each view, the water is the set of pixels that change by more than 24 (sum of the RGB differences) when the viewer's water layer is hidden. The rendered colour is the median of those pixels.
+
+**Results** (products built from each site's existing lock with the default worker count; validator 0 errors and 0 warnings, QA pass on all four):
+
+| Site | Products (main → this change) | Bodies tinted |
+|---|---|---|
+| Christchurch central | `9a038d73e38cf228` → `d607ee64b4e8d6a6` | 19 of 174 polygons. The other 155 have fewer than 100 usable pixels, mostly small swimming pools; 97 channels and 9 dry beds are never tinted |
+| Northland rural | `6e68a376eb51cb01` → `a2ed4b6817d1b81f` | 3 of 3 |
+
+| Body | Observed (pixels) | Rendered, main | Rendered, this change |
+|---|---|---|---|
+| Avon / Ōtākaro (93,967 m²) | `#2a3529` (42, 53, 41) (93,626) | (112, 137, 147) | (76, 88, 66) |
+| Victoria Lake | `#5a665c` (90, 102, 92) (3,546) | (99, 126, 144) | (93, 105, 99) |
+| Hokianga Harbour (4.03 km² in the AOI), open water | `#556b55` (85, 107, 85) (3,225,965) | (91, 121, 142) | (80, 103, 89) |
+| Hokianga Harbour, tidal arm | same body | (93, 123, 144) | (82, 105, 92) |
+
+The other Christchurch bodies include the second Avon polygon, `#293528`; the Wairarapa Stream, `#32402e`; Albert Lake, `#576a4d`; Kiosk Lake, `#1b221e`; and two swimming pools, `#b0bcb4` and `#68b5bd`. Northland's tidal river is `#3e5a4f` and its small pond `#666d5b`.
+
+Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evidence/water/northland-rural-observed-colour.jpg`. Each row shows main, this change and the imagery of the same place, rotated to face south. Victoria Lake and the harbour come within about 10 of the observed colour in every channel. They now read grey-green, as in the imagery, where main drew them blue. The Avon reads dark olive, as in the imagery, but stays about 35 lighter than observed, for the shore-gradient reason above.
+
+**Known limits:**
+- **One colour per body.** The Hokianga Harbour is one polygon covering the open harbour and a tidal arm of channels, mud flats and mangroves. Its median is a blend of the two. The open harbour, pale and milky green in the imagery (sediment and surf), renders darker and greener than it looks; the tidal arm comes closer. No size cap was added: the result is closer to the imagery than the blue was in both parts. A per-area colour (for example, the imagery smoothed over a few hundred metres) would be the fix, and is not done here.
+- **Tide and season.** The colour is whatever the imagery shows: tidal mud at low water, algae or a sediment plume on the day of capture.
+- **Narrow rivers and streams.** A river narrower than the 30 m shore gradient renders lighter than its observed colour. Its inset is empty, so the median is taken over the whole outline, which can include overhanging trees and bank shadow. That is one reason the Avon's observed colour is so dark.
+- **Small bodies** (fewer than 100 usable pixels: most swimming pools and small ponds), channels drawn from lines, and dry beds keep the style's colour.
+- **Christchurch AOI:** neither the Heathcote nor the estuary is inside `aois/christchurch-central.geojson`, so they were not checked.
+- **Seeds:** the version bump changes the style reference `default@1.17.0`. That reference is part of every §5.10 seed, so every product built with the default style also gets new generated choices, such as facade colours and window variants. This is visible in the evidence, for example as one building's new facade.
+- **Fingerprints:** the style hash changes, so the transport, water, context, buildings, vegetation and tiles stages re-run for every default-style product. Prepare, features and terrain keep their fingerprints.

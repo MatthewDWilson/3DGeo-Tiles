@@ -1,0 +1,38 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "casa-de-madeira-vila": {
+   "description": "One house of a close-built group: a small board-and-batten or plank house, one storey, gable to the street, sheet roof, standing with a narrow gap or none in the self-built districts.",
+   "evidence": "Timber 0.10 of row-house walls is the survey's judgement; small timber and masonry houses close together are described in the survey text. Everything else: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-enxaimel": {
+   "description": "German-settler house of the Itajai valley and the old colonies of Rio Grande do Sul: a dark timber frame with bare brick infill (Santa Catarina) or rendered infill (Rio Grande do Sul) under a steep two-pitch flat-tile roof with rooms in the roof, a veranda along the front.",
+   "evidence": "Where it stands and the infill by state: literature (bra-17, a page flagged as poorly sourced). The 0.05 share is the survey's judgement; pitch, tiles and colours are the writer's knowledge. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "comercio-antigo-tijolo": {
+   "description": "Older main-street building of the settler towns: two storeys of bare or painted brick (some of timber), shop below and dwelling above, a steep tiled or sheet roof, upright windows.",
+   "evidence": "The survey text only (older main streets keep two-storey timber or brick buildings with the shop below, bra-38). Weight, colours and sizes: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "galpao-de-madeira": {
+   "description": "Unpainted board barn with a steep two-pitch roof and a hay loft, beside the farmhouse; a few have a gambrel roof.",
+   "evidence": "The survey's farm row (timber 0.40, gambrel 0.03, pitch 20-40), all judgement from descriptions and photographs. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "sobrado-italiano-madeira": {
+   "description": "Town house of the Italian colonies in the hills of Rio Grande do Sul (Antonio Prado): two storeys of timber boards over a masonry or stone cellar, a steep gable, upright shuttered windows.",
+   "evidence": "One photograph (bra-38) and the survey text. A small heritage share; weight, roof materials and colours are judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  }
+ }
+}

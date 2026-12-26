@@ -1,0 +1,92 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bremen-house": {
+   "description": "One house of a row: Bremen's own terraced house, deep and narrow, two or three storeys over a half-basement with steps up to the door, a stuccoed and painted front and a shallow roof.",
+   "evidence": "Form and roof pitch: literature (deu-30). Share: judgement (Bremen and its neighbours hold a small part of the region's rows). Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "frisian-gulf-house": {
+   "description": "The brick farm of the Frisian marshes: a dwelling end and a very large barn under one huge roof drawn low at the sides, red pantiles and half-hip gables.",
+   "evidence": "Form and roof: literature (deu-32). Share: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "hanseatic-brick-gable-house": {
+   "description": "One house of a row: a gable-fronted brick merchant's house of the Hanseatic old towns (Lübeck, Stralsund, Wismar, Lüneburg), tall and deep under a very steep red pantile roof.",
+   "evidence": "Share and all values: judgement; the survey names brick old towns only in passing. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "hanseatic-brick-gable-shop": {
+   "description": "A gable-fronted brick house of the northern old towns with a shop let into the ground floor.",
+   "evidence": "Share and all values: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "north-boarded-barn": {
+   "description": "A barn clad in tarred or oxblood-painted vertical boards on a low brick base.",
+   "evidence": "Share: the survey row's timber boarding share (0.08, judgement), part of it given to the steel shed. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "north-brick-byre": {
+   "description": "A long brick byre or barn of the 20th century beside the old farmhouse: small windows, a fibre-cement or tiled gable roof.",
+   "evidence": "Share: judgement; the survey says the share of later farm buildings is unknown. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "north-brick-hall-farm": {
+   "description": "The Low German hall house in solid brick: dwelling, byre and barn under one long steep roof with half-hipped ends, the great door in the gable. Lower Saxony, Holstein and Mecklenburg.",
+   "evidence": "Form and size: literature (deu-20: half-hips in Mecklenburg, both forms in Lower Saxony and Holstein; up to about 25 by 13 m). Share: the survey row sets brick at 0.55 of farm walls (judgement); split by judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "north-brick-quay-warehouse": {
+   "description": "A five- to seven-storey brick warehouse on a quay or canal (Hamburg's Speicherstadt, Bremen, Lübeck, Flensburg), with small windows and rows of loading doors.",
+   "evidence": "Share and all values: judgement; the survey does not name the type. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "north-brick-workshop-hall": {
+   "description": "A post-war workshop or small factory hall with red brick-faced walls, a ribbon of high windows and a low gable roof; the northern counterpart of the rendered hall.",
+   "evidence": "Share: the survey row's brick share for industrial buildings (0.31, judgement) over three brick looks. Rest: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "north-half-hip-klinker-house": {
+   "description": "An older or rural North German brick house with a steep half-hipped (Krüppelwalm) roof in red pantiles and upright white windows.",
+   "evidence": "Share: the survey row's half-hip share (0.12, judgement). Colours: the survey's clinker colours. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "north-klinker-double-house": {
+   "description": "A semi-detached pair (Doppelhaus) in red facing brick under one steep gable roof.",
+   "evidence": "Share: judgement; nationally semi-detached houses are as common as row houses (17.1% against 16.4% of houses, deu-6). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "north-recent-klinker-block": {
+   "description": "A recent flat-roofed apartment block faced in brick slips or clinker, red, dark or pale, with full-height windows; the usual new block in Hamburg, Bremen and Kiel.",
+   "evidence": "Share and all values: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "north-thatched-hall-house": {
+   "description": "A hall house under a deep reed roof with half-hipped ends: a dark frame with brick infill, low walls. Holstein, the Lüneburg Heath, Mecklenburg and the coasts.",
+   "evidence": "Share: the survey row's thatch share (0.08 of farm roofs, judgement). Form: literature (deu-20, deu-25). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "north-thatched-house": {
+   "description": "A low thatched house of the coasts, islands and heaths (Frisian and Holstein houses, new thatched houses on Sylt and Fischland): red or whitewashed brick, a deep reed roof with half-hips, often on an L plan.",
+   "evidence": "Share: the survey's thatch share is 0.02 of house roofs (about 50,000 thatched roofs in Germany, deu-25); 0.03 here by judgement. Plan and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  }
+ }
+}

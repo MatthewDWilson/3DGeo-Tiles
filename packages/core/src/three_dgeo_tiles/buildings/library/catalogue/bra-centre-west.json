@@ -1,0 +1,38 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "armazem-graneleiro": {
+   "description": "Flat grain store (armazem graneleiro) along the main roads and railways: low concrete walls and a very wide two-pitch metal roof at about the slope of the grain heap, with silos beside it.",
+   "evidence": "The survey expects grain stores and agro-industrial sheds but documented none. Form, sizes and weight are the writer's knowledge and judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-geminada-popular": {
+   "description": "Two mirrored single-storey social-housing houses of about 40 m2 each under one two-pitch roof, repeated along the streets of an estate at the edge of town.",
+   "evidence": "Survey text (twinned programme houses and short rows); programme-house size from bra-10 and bra-11, which describe Sao Paulo state. Weight and colours: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-terrea-telha": {
+   "description": "The ordinary formal and programme house: one storey of rendered hollow clay block on a narrow, deep lot, two-pitch clay-tile roof over a slab, a small covered entry, steel or aluminium sliding windows behind grilles. In this region: a wider, shallower house on a wide lot (10 by 9 m) with a hipped roof and a wider porch, in the region's colours.",
+   "evidence": "Changed copy of the bra-southeast look of the same id. Changed here: a wider, shallower house on a wide lot (10 by 9 m) with a hipped roof and a wider porch, in the region's colours. Evidence: survey text and row (hip 0.32), all judgement. Evidence of the original: Wall: statistics (PNAD 2025, rendered masonry 0.94 of Southeast dwellings). Roof: clay tile at about 35% slope is the programme-house specification (literature, bra-10, bra-24); the 0.45 clay share and the barrel/pantile split are judgement. Wall colours from the survey's colour column, which is itself judgement from photographs. Windows, door, porch, eaves: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-varanda-fibrocimento": {
+   "description": "House of the newer grid towns: one storey of rendered block set back on a wide lot, a low two-pitch fibre-cement roof with open eaves, and a roofed veranda or carport wing in front (the L).",
+   "evidence": "Walls: statistics (rendered 0.92). Fibre cement 0.33 of house roofs, the veranda or carport and the wide lot are the survey's judgement; no photograph of the region was available to it. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "galpao-rural-fibrocimento": {
+   "description": "Long low shed with block walls or open sides on posts, under a fibre-cement or metal two-pitch roof: milking parlour, corral shelter or machinery store.",
+   "evidence": "Judgement only; the survey opened no source on farm buildings. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  }
+ }
+}

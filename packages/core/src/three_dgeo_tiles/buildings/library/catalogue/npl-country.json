@@ -1,0 +1,230 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "npl-apartment-complex-block": {
+   "description": "A block in one of the gated apartment complexes built in Kathmandu and Lalitpur since about 2005.",
+   "evidence": "Survey: weight cut: developer blocks are few (five current projects of 8 to 15 storeys with 355 units, npl-15) against the 12.8% of households who rent (npl-5). Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-bare-frame-flats": {
+   "description": "A frame-and-brick block never plastered, let room by room.",
+   "evidence": "Survey: no count of apartment buildings exists. 12.8% of households rent (npl-5), mostly floors of owner-built concrete-frame houses (npl-9, npl-16); the weight is judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-bazaar-row-house": {
+   "description": "One house of a row along a hill-town street: shop or store below, rooms above with a timber balcony, tin roof.",
+   "evidence": "Survey: no statistics separate row houses. The weight is judgement, guided by the census shares of the three Kathmandu Valley districts (83-92% cement-bonded walls, 78-87% concrete roofs; npl-3, npl-4) and the housing reports (npl-7, npl-9). Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-bazaar-shop-tin-roof": {
+   "description": "A two-storey shop-house in a hill or plains bazaar with folding timber or steel shop doors and a tin roof.",
+   "evidence": "Survey: nothing beyond the use of the concrete frame with brick infill for shops (npl-9). The look and its weight are the writer's judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-brick-face-flats": {
+   "description": "The Kathmandu Valley version: red brick between painted concrete bands.",
+   "evidence": "Survey: no count of apartment buildings exists. 12.8% of households rent (npl-5), mostly floors of owner-built concrete-frame houses (npl-9, npl-16); the weight is judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-brick-faced-hotel": {
+   "description": "A hotel, campus or office faced in red brick with dark timber or timber-look windows, a nod to the old towns that is common in Kathmandu, Lalitpur and Pokhara.",
+   "evidence": "Survey: no evidence found. The look and its weight are the writer's judgement, unchanged from the draft. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-brick-shed-tin-roof": {
+   "description": "The usual factory, mill or warehouse of the Terai industrial corridors and the valley: brick walls under steel trusses and a tin roof.",
+   "evidence": "Survey: no evidence found (npl-19 only names the industrial estates). The look and its weight are judgement, unchanged from the draft. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-cattle-shed": {
+   "description": "A low open-fronted shelter of dry stone or timber posts beside the house, with fodder stored in the loft.",
+   "evidence": "Survey: no farm statistics. The weight is judgement, guided by the census shares of the most rural provinces (npl-3, npl-4) and the housing reports on stone houses (npl-6, npl-8). Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-commercial-complex-lowrise": {
+   "description": "Shops, banks, consultancies and restaurants on three floors, with a front of glass, panels and signboards.",
+   "evidence": "Survey: nothing beyond the use of the concrete frame with brick infill for shops (npl-9). The look and its weight are the writer's judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-commercial-rendered-midrise": {
+   "description": "Shops, banks, colleges and offices in five or six storeys of painted concrete with window bands and hoardings.",
+   "evidence": "Survey: no evidence found. The look and its weight are the writer's judgement, unchanged from the draft. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-glass-panel-complex": {
+   "description": "A bank head office, mall or business complex with a blue-glass and panel front.",
+   "evidence": "Survey: no evidence found. The look and its weight are the writer's judgement, unchanged from the draft. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-glass-panel-tower": {
+   "description": "A business or hotel tower with tinted glass bands and composite panels.",
+   "evidence": "Survey: only that the tallest new buildings are apartment blocks of 10 to 15 storeys in Kathmandu and Lalitpur (npl-15). The look and its weight are judgement, unchanged from the draft. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-highway-tin-shop": {
+   "description": "A tea shop, workshop or stall of tin sheet on a timber or steel frame beside the highway.",
+   "evidence": "Survey: nothing beyond the use of the concrete frame with brick infill for shops (npl-9). The look and its weight are the writer's judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-hill-farmhouse": {
+   "description": "The two-storey farmhouse of the middle hills with a front veranda, grain and maize hung under the eaves.",
+   "evidence": "Survey: no farm statistics. The weight is judgement, guided by the census shares of the most rural provinces (npl-3, npl-4) and the housing reports on stone houses (npl-6, npl-8). Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-hill-stone-house": {
+   "description": "The farmhouse of the middle hills: two low storeys of rubble stone in mud mortar, plastered with ochre-red clay below and white above, small timber windows, a veranda along the front, roof now mostly tin where it was slate or thatch.",
+   "evidence": "Survey: the weight follows the 2021 census household tables of outer wall, roof and foundation (npl-2, npl-3, npl-4), which count households, not buildings, and have no dwelling type; the division between looks is the writer's arithmetic on them. Mud-bonded brick or stone walls are 30.7% of households (80% in Karnali); roofs follow the national shares of metal sheet, stone and thatch. Form and sizes from npl-6 and npl-8. Many were destroyed in 2015; the present share is a guess. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-modern-bungalow": {
+   "description": "A housing-colony or suburban villa in the Kathmandu Valley and Pokhara: plaster and stone or brick accents under pitched roofs of tile-pattern metal or concrete tile.",
+   "evidence": "Survey: no evidence found; the look and its weight are the writer's judgement, unchanged from the draft. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-mountain-flat-roof-house": {
+   "description": "The whitewashed stone house of Mustang, Manang and Dolpo: animals below, living rooms above, a flat roof of beaten earth edged with stacked firewood.",
+   "evidence": "Survey: weight cut: mud roofs are 0.7% of households nationally and 11% in Karnali (npl-4). The look is judgement. A small share of the country; an earth roof has no material, so slab stands in. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-newar-shopfront-house": {
+   "description": "One house of a row: a low open shop behind timber posts and shutters at the street, latticed windows above.",
+   "evidence": "Survey: as for the Newar town house: weight cut and roof changed to mostly metal sheet on the census shares of the valley districts (npl-3, npl-4); form from npl-7. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-newar-town-house": {
+   "description": "One house of a row in the old towns of the Kathmandu Valley: three or four low storeys of red brick, dark carved or latticed timber windows, a steep tiled roof with deep eaves on struts, a low shop or door at the street.",
+   "evidence": "Survey: form from the housing report (npl-7) and npl-11. The weight was cut and the roof changed to mostly metal sheet because only 0.3-0.8% of households in the valley districts are under tile and 4-11% behind mud-bonded walls (npl-3, npl-4). Small jhingati tiles have no material; half-round tile stands in. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-poultry-shed": {
+   "description": "A long mesh-sided broiler shed with a tin roof, common in Chitwan and around the valley.",
+   "evidence": "Survey: no farm statistics. The weight is judgement, guided by the census shares of the most rural provinces (npl-3, npl-4) and the housing reports on stone houses (npl-6, npl-8). Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-quarters-block": {
+   "description": "A long three-storey block of government, army, campus or hospital quarters.",
+   "evidence": "Survey: no count of apartment buildings exists. 12.8% of households rent (npl-5), mostly floors of owner-built concrete-frame houses (npl-9, npl-16); the weight is judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-raised-old-house": {
+   "description": "One house of a row: a traditional house whose roof was taken off and one or two concrete storeys added, the usual fate of old-town houses.",
+   "evidence": "Survey: weight raised because the census shows the old tiled, mud-mortared house is now rare in the valley (npl-3, npl-4) and owners add concrete floors (npl-16); the amount is judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-rcc-factory-block": {
+   "description": "A flat-roofed block of two to four storeys for carpets, garments, noodles or bottling.",
+   "evidence": "Survey: no evidence found (npl-19 only names the industrial estates). The look and its weight are judgement, unchanged from the draft. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-rcc-house-brick-face": {
+   "description": "The same house as built in the Kathmandu Valley: machine-made or pointed red brick left bare, painted concrete bands, a stepped plan with corner balconies.",
+   "evidence": "Survey: the weight follows the 2021 census household tables of outer wall, roof and foundation (npl-2, npl-3, npl-4), which count households, not buildings, and have no dwelling type; the division between looks is the writer's arithmetic on them. Placed in the Kathmandu Valley, 12% of households, where 83-92% of walls are cement-bonded; the bare-brick share is judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-rcc-house-painted": {
+   "description": "The 'pillar house' that fills Nepal's towns and roadsides: a concrete frame with brick infill, two and a half or three storeys, plastered and painted in strong colours, balconies with steel railings, a flat roof with a stair cover and water tank.",
+   "evidence": "Survey: the weight follows the 2021 census household tables of outer wall, roof and foundation (npl-2, npl-3, npl-4), which count households, not buildings, and have no dwelling type; the division between looks is the writer's arithmetic on them. Concrete roofs are 37.8% and concrete frames with pillars 22.4% of households; the type is described in npl-9. The split between painted and bare brick is judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-rcc-street-house": {
+   "description": "One house of a row: four or five storeys on a small plot, built against its neighbours, painted front with balconies, blank brick or cement side walls.",
+   "evidence": "Survey: no statistics separate row houses. The weight is judgement, guided by the census shares of the three Kathmandu Valley districts (83-92% cement-bonded walls, 78-87% concrete roofs; npl-3, npl-4) and the housing reports (npl-7, npl-9). Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-reconstruction-house": {
+   "description": "A one-storey, two- or three-room house of stone or brick in cement mortar with concrete bands and a light tin roof, built to the reconstruction designs after 2015.",
+   "evidence": "Survey: 211,985 houses had been rebuilt with one fund's grants by 2020 (npl-17); the total and the form of the houses were not found in a source that opened, so the weight and the look are judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-rental-flat-house": {
+   "description": "Most flats in Nepal are floors of an owner's house: four or five storeys, one or two flats a floor, painted, with balconies, shops sometimes below.",
+   "evidence": "Survey: no count of apartment buildings exists. 12.8% of households rent (npl-5), mostly floors of owner-built concrete-frame houses (npl-9, npl-16); the weight is judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-residential-tower": {
+   "description": "The few towers Nepal has are apartment blocks of twelve to eighteen storeys in the Kathmandu Valley, in painted concrete with balconies.",
+   "evidence": "Survey: only that the tallest new buildings are apartment blocks of 10 to 15 storeys in Kathmandu and Lalitpur (npl-15). The look and its weight are judgement, unchanged from the draft. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-shopping-mall": {
+   "description": "A city mall or department store clad in panels and hoardings.",
+   "evidence": "Survey: no evidence found. The look and its weight are the writer's judgement, unchanged from the draft. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-shutter-house": {
+   "description": "The roadside building everywhere: steel shutters at street level, the family and tenants above, hoardings on the balcony rails.",
+   "evidence": "Survey: nothing beyond the use of the concrete frame with brick infill for shops (npl-9). The look and its weight are the writer's judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-terai-brick-house": {
+   "description": "The house of Terai towns and villages: one storey of plastered or bare brick with a flat slab or tin roof and a front veranda, like those across the Indian border.",
+   "evidence": "Survey: the weight follows the 2021 census household tables of outer wall, roof and foundation (npl-2, npl-3, npl-4), which count households, not buildings, and have no dwelling type; the division between looks is the writer's arithmetic on them. Stands for cement-bonded walls outside the concrete-frame houses (walls 52.2% against concrete roofs 37.8%); the roof mix follows Madhesh (37% tile, 35% concrete, 19% metal sheet). Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-terai-farmhouse": {
+   "description": "A long low house of mud-plastered wattle or sun-dried brick round a swept yard.",
+   "evidence": "Survey: roof mix follows Madhesh in the census (tile 37%, thatch 7%, metal sheet 19%; npl-4); bamboo walls 38% there (npl-3). The weight is judgement. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-terai-mud-house": {
+   "description": "A long, low Tharu or Maithil village house of bamboo or reed wattle plastered with mud, under thatch, country tiles or tin.",
+   "evidence": "Survey: the weight follows the 2021 census household tables of outer wall, roof and foundation (npl-2, npl-3, npl-4), which count households, not buildings, and have no dwelling type; the division between looks is the writer's arithmetic on them. Bamboo walls are 11.7% and wooden walls 3.2% of households, 38% bamboo in Madhesh; tile roofs are 9.2% nationally. Described in npl-10, npl-12, npl-13 and npl-14. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-terai-row-house": {
+   "description": "One house of a row in a Terai bazaar town: two storeys of plastered brick with a balcony and flat roof.",
+   "evidence": "Survey: no statistics separate row houses. The weight is judgement, guided by the census shares of the three Kathmandu Valley districts (83-92% cement-bonded walls, 78-87% concrete roofs; npl-3, npl-4) and the housing reports (npl-7, npl-9). Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-tin-farm-store": {
+   "description": "A block or brick store, mill house or collection centre with a tin roof.",
+   "evidence": "Survey: no farm statistics. The weight is judgement, guided by the census shares of the most rural provinces (npl-3, npl-4) and the housing reports on stone houses (npl-6, npl-8). Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  },
+  "npl-tin-workshop": {
+   "description": "A vehicle workshop, furniture works or store wholly of tin sheet on steel tube.",
+   "evidence": "Survey: no evidence found (npl-19 only names the industrial estates). The look and its weight are judgement, unchanged from the draft. Colours, sizes, windows and doors are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NPL.md"
+  }
+ }
+}

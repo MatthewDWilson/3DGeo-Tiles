@@ -50,11 +50,25 @@ BRAZIL_NUT_STATES = ("alive", "dying", "dead")
 AMAZON_PALMS = ("euterpe", "oenocarpus", "attalea", "babassu", "acai", "buriti")
 
 
+#: The size of one repeat of a leaf texture on a foliage lobe (metres; judgement, about
+#: an exported tree's leaf card). The lobes once wrapped the texture twice round
+#: whatever their size, so a 2 m lobe drew leaves several metres across that read pale
+#: and flat in full sun.
+LEAF_TILE_M = 1.0
+
+
 def lobe(b: Builder, centre: F, radii: tuple[float, float, float], nu: int = 8,
          nv: int = 5, mat: str = LEAF) -> None:  # fmt: skip
     """A low-poly ellipsoid of foliage: ``nu`` segments round, ``nv`` rings pole to pole
-    (2 nu (nv - 1) triangles). UV wraps once round and once pole to pole."""
+    (2 nu (nv - 1) triangles). A leaf texture repeats every ``LEAF_TILE_M`` metres over
+    the surface, so its leaves keep their size on any lobe; other materials (bark, the
+    mid-range crowns) wrap twice round and twice pole to pole."""
     rx, ry, rz = radii
+    if mat.startswith("leaves_") and mat != "leaves_mid":
+        su = 2 * math.pi * (rx + rz) / 2 / LEAF_TILE_M
+        sv = math.pi * ry / LEAF_TILE_M
+    else:
+        su = sv = 2.0
     pos, nrm, uv = [], [], []
     for i in range(nv + 1):
         th = math.pi * i / nv
@@ -63,7 +77,7 @@ def lobe(b: Builder, centre: F, radii: tuple[float, float, float], nu: int = 8,
             d = np.array([math.sin(th) * math.cos(ph), math.cos(th), math.sin(th) * math.sin(ph)])
             pos.append(centre + d * (rx, ry, rz))
             nrm.append(_unit(d / (rx, ry, rz)))
-            uv.append([j / nu * 2.0, i / nv * 2.0])
+            uv.append([j / nu * su, i / nv * sv])
     tris = []
     for i in range(nv):
         for j in range(nu):

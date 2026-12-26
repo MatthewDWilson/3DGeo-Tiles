@@ -19,11 +19,16 @@ sources:
   - overture.land_cover
   - overture.infrastructure
   - proj.egm2008
-  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - esa.worldcover_2021   # the context layer's land cover (ADR 0057), and the water and wet banks below
 overrides: {}
 pipeline:
   prepare:
     ortho: {res_m: 2.0}   # a 10 m source: no finer ortho
+  features:
+    # Overture's Solimões bank is a few straight lines and the oxbow lake is missing:
+    # WorldCover 2021 class 80 extends the mapped river to its bank, adds unmapped
+    # lakes, and marks a wet bank along the water (ADR 0097 amendment, hub #24).
+    worldcover_water: true
   vegetation:
     # Closed forest from the smooth 1 m modelled canopy (ADR 0100): a watershed crown
     # bigger than allometric is replaced by trees on a jittered 8 m lattice, with crown

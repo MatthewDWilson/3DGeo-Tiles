@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "prt-armazem-agricola": {
+   "description": "A store, winery shed, poultry or pig house of bare or whitewashed concrete block or hollow brick under a fibre-cement or metal roof.",
+   "evidence": "Judgement only; the survey found nothing on modern farm buildings. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md: no source bears on this look"
+  },
+  "prt-casa-emigrante": {
+   "description": "The house built across the north and centre from the 1970s to the 1990s, often by returning emigrants: living floors raised over a garage and store, an outside stair to a first-floor veranda, rendered or part tiled, a steeper tiled roof.",
+   "evidence": "Cut from 0.20: only 8.0% of one-dwelling buildings have three floors (prt-2). Emigrants' houses are part of village building north of the Tagus (prt-14), but no description was reached: the look is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-14)"
+  },
+  "prt-casa-granito": {
+   "description": "A two-storey house of exposed granite blocks, with the living floor above a store and an outside stone stair, in Minho, Trás-os-Montes and the Beiras.",
+   "evidence": "Statistics: stone is the main cladding of 12.6% of one- and two-floor buildings and of 20.3% of all buildings in the Norte (prt-2). The two-storey granite house with living rooms above is described (prt-13). Raised from 0.10 to match. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-13)"
+  },
+  "prt-casa-rural-granito": {
+   "description": "The farmhouse of Minho, Trás-os-Montes and the Beiras: rubble granite, animals and store below, living floor above reached by an outside stair and veranda, sheds forming an L.",
+   "evidence": "From the literature: two-storey granite houses with animals and wine below and living rooms above, an outside stair and covered gallery in Trás-os-Montes, beside raised maize stores (prt-13, prt-22). Stone is the main cladding of 20.3% of Norte buildings (prt-2). The weight is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-13, prt-22, prt-2)"
+  },
+  "prt-casa-rural-rebocada": {
+   "description": "A plain rendered and whitewashed farmhouse with a tiled gable roof, found throughout the centre and the coast.",
+   "evidence": "Render is the main cladding of 84% of low buildings (prt-2). The census has no farm class: the look and weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2)"
+  },
+  "prt-casa-terrea": {
+   "description": "A low, whitewashed single-storey house with a blue or ochre band round the base and the openings, and a prominent chimney: the house of the Alentejo, Algarve and the central coast.",
+   "evidence": "Statistics: 71% of Alentejo buildings and 51% of Algarve buildings have one floor (prt-2); whitewash with yellow or blue bands round the openings is described for the Alentejo (prt-13). Raised from 0.14. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-13)"
+  },
+  "prt-casa-terrea-banda": {
+   "description": "One house of a row: the single-storey whitewashed street house of southern towns and villages, with a coloured band at the base and round the door.",
+   "evidence": "Raised from 0.16: 32% of all buildings in a row are in the Alentejo and Algarve, where they are 45% and 32% of buildings and 71% and 51% of buildings have one floor (prt-2). Yellow and blue bands are described (prt-13). The national weight assumes rows elsewhere are mostly taller, which is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-13)"
+  },
+  "prt-casa-urbana-azulejo": {
+   "description": "One house of a row: the narrow, tall town house of Porto, Lisbon, Aveiro and Ovar, its front covered in glazed tile, with granite or limestone surrounds and iron balconies.",
+   "evidence": "Cut from 0.18: ceramic tile is the main cladding of 2.6% of one- and two-floor and 5.5% of three-floor buildings, 6.2% in the Norte (prt-2). Fronts wholly covered in patterned stamped tile date from the nineteenth century in Lisbon, Porto, Ovar and Aveiro (prt-15). Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-15)"
+  },
+  "prt-casa-urbana-granito": {
+   "description": "One house of a row: a town house of exposed granite in the towns of the north and the Beiras.",
+   "evidence": "Statistics: stone is the main cladding of 12.6% of low buildings and 20.3% in the Norte, 36% of buildings from before 1919 (prt-2). The look is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2)"
+  },
+  "prt-casa-urbana-rebocada": {
+   "description": "One house of a row: a two- or three-storey rendered town house, white or pastel, with stone surrounds to tall windows and iron balconies.",
+   "evidence": "Statistics: buildings in a row are 20.6% of all buildings and render is the main cladding of 84% (prt-2). Pale walls, stone surrounds and iron balconies are described (prt-19). Cut from 0.30 because the rows are mostly in single-storey regions. Floors by building type were not read: the weight is partly judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-19)"
+  },
+  "prt-casa-xisto": {
+   "description": "A small house and byre of dark schist in the hills of the centre and the Douro, with a slate or tile roof.",
+   "evidence": "Schist houses in the central hills are described, in 27 villages promoted as such (prt-13, prt-21). The weight is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-13, prt-21)"
+  },
+  "prt-escritorios-pedra": {
+   "description": "A bank, ministry or company office of the 1940s to 1970s faced in pale limestone, with a regular grid of windows.",
+   "evidence": "Judgement only; the survey found nothing on offices. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md: no source bears on this look"
+  },
+  "prt-escritorios-rebocado": {
+   "description": "A five-storey block of a historic commercial street (the Lisbon Baixa and its like) used for shops and offices.",
+   "evidence": "Old Lisbon blocks of four or five tall storeys with shops below are described (prt-10, prt-16); their use as offices and the weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-10, prt-16)"
+  },
+  "prt-fabrica-antiga": {
+   "description": "A rendered brick factory, cork works, cannery or textile mill of 1900 to 1960 with large multi-pane windows and a sawtooth or tiled gable roof.",
+   "evidence": "Judgement only; the survey found nothing on older factories. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md: no source bears on this look"
+  },
+  "prt-loja-rebocada": {
+   "description": "A single-storey white rendered café, restaurant or shop beside a road, with a glazed front and an awning.",
+   "evidence": "Judgement only; the survey found nothing on shops as buildings. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md: no source bears on this look"
+  },
+  "prt-monte-alentejano": {
+   "description": "The long, low, whitewashed single-storey farm of the Alentejo and inland Algarve, with a blue or ochre band, few small windows and big chimneys.",
+   "evidence": "From the literature: single-storey whitewashed houses with yellow and blue bands in the Alentejo (prt-13), of earth under whitewash (prt-17); 10.6% of Alentejo buildings have adobe or loose-stone walls (prt-2). The long farm form and the weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-13, prt-17, prt-2)"
+  },
+  "prt-moradia-azulejo": {
+   "description": "A house whose street front is covered in patterned or plain glazed tile (azulejo), common on the northern and central coast.",
+   "evidence": "Cut from 0.07: ceramic tile is the main cladding of 2.6% of one- and two-floor buildings (prt-2). Tiled fronts are a nineteenth-century town fashion (prt-15). The census counts main cladding only, so tiled fronts on rendered houses may be undercounted. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-15)"
+  },
+  "prt-moradia-em-banda": {
+   "description": "One house of a row: a row house of the housing estates since the 1980s, two storeys over a garage, white render, tiled roof.",
+   "evidence": "30% of buildings date from 1991-2011 (prt-2); how many are row houses is not in the tables read. The look and weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2)"
+  },
+  "prt-moradia-geminada": {
+   "description": "A pair of semi-detached houses drawn as the pair: white render, hipped tile roof.",
+   "evidence": "Statistics: semi-detached buildings are 15.3% of all buildings (prt-2). The survey counts them with detached houses; this look is the pair drawn as one building. Weight raised a little, by judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2)"
+  },
+  "prt-moradia-moderna": {
+   "description": "A recent house of white flat-roofed volumes with large dark-framed openings, common in new suburbs.",
+   "evidence": "Cut from 0.10: terrace roofs are 1.8% of one- and two-floor buildings and 9.1% of buildings of 2006-2011 (prt-2), and only 3.1% of buildings were built in 2011-2021 (prt-4). The look is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-4)"
+  },
+  "prt-moradia-rebocada": {
+   "description": "The ordinary two-storey Portuguese family house (moradia) since the 1970s: two storeys of rendered brick, white or pale, stone or painted window surrounds, roller shutters, a hipped roof of red clay tile. Drawn with an L plan.",
+   "evidence": "Statistics: 47.2% of one-dwelling buildings have two floors; 84.1% of one- and two-floor buildings are rendered and 94.8% have a tiled pitched roof (prt-2). Pale walls, red tile with eaves, stone surrounds and porches are described for houses from the 1930s on (prt-19). Cut from 0.36 to make room for the single-storey house. The hip roof and L plan are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-19)"
+  },
+  "prt-moradia-terrea-rebocada": {
+   "description": "The plain single-storey family house found in every district: rendered brick or block, white or pale, a painted or stone surround to each window, a gabled roof of red clay tile.",
+   "evidence": "New look. Statistics: 44.1% of one-dwelling buildings have one floor (prt-2), and the draft had only one single-storey house, a southern one. Render and tile as for the two-storey house. Gable form is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2)"
+  },
+  "prt-pavilhao-prefabricado": {
+   "description": "The industrial-estate unit (pavilhão): precast concrete frame and wall panels, or panels below and metal sheet above, a high strip of windows, a low-pitched metal roof.",
+   "evidence": "Raised from 0.25: precast concrete units are very common on Portuguese industrial estates, the usual one a single-storey portal of columns and variable-depth beams spanning up to 45 m (prt-12). Cladding, roofing and the weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-12)"
+  },
+  "prt-predio-antigo": {
+   "description": "A four- or five-storey block of the eighteenth and nineteenth-century streets of Lisbon, Porto and the older towns: regular tall windows, limestone or granite surrounds, an iron balcony at each, shops below.",
+   "evidence": "Cut from 0.14: 4.4% of buildings with five or more floors predate 1946 (prt-2); older blocks of three and four floors add to that, by judgement. Four or five storeys of 3.5-4 m, regular fronts, first-floor balconies, shops below and tiled roofs are described for old Lisbon (prt-10, prt-16). Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-10, prt-16)"
+  },
+  "prt-predio-azulejo": {
+   "description": "A block faced in small glazed or ceramic tile in beige, brown, green or blue, built everywhere from the 1960s to the 1980s.",
+   "evidence": "Statistics: ceramic tile is the main cladding of 14.3% of four-floor buildings and 21.4% of buildings with five or more floors (prt-2), which confirms the weight. Roof changed from flat to a low hip: 68% of buildings with five or more floors have pitched roofs (prt-2). Tile colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2)"
+  },
+  "prt-predio-loja": {
+   "description": "A two-storey rendered building on a town street with a shop or café below and a flat above.",
+   "evidence": "Shops under flats are the old town pattern (prt-16), and 213,090 buildings are mainly but not wholly residential (prt-2). The look and weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-16, prt-2)"
+  },
+  "prt-predio-moderno": {
+   "description": "A block built since the mid-1990s: white and grey render or stone cladding, a low tiled roof, deep balconies with glass fronts.",
+   "evidence": "Raised from 0.10 and dated from 1995: 47% of buildings with five or more floors date from 1991-2011 (prt-2). Roof changed from flat to a low tiled hip, as most tall buildings have pitched roofs (prt-2). Glass balconies and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2)"
+  },
+  "prt-predio-rebocado": {
+   "description": "The ordinary block of the towns and suburbs, 1960s to 1990s: three to six storeys, rendered and painted, balconies (many since glazed in), roller shutters, shops below.",
+   "evidence": "Statistics: of buildings with three or more dwellings 49% have three or four floors and 23% five or six; render is the main cladding of 86% of three- and four-floor and 74% of taller buildings; 88% and 68% have pitched roofs (prt-2). Upper storeys of concrete blocks average 2.93 m (prt-11). Raised from 0.34. Hip form, balconies and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2, prt-11)"
+  },
+  "prt-predio-suburbano-alto": {
+   "description": "An eight- to twelve-storey rendered slab of the dormitory suburbs of Lisbon and Porto.",
+   "evidence": "Cut from 0.16: 12.2% of buildings with three or more dwellings have seven or more floors; of all buildings that tall, 34% have terrace roofs and 12% mixed (prt-2), so this look keeps the flat roof. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2)"
+  },
+  "prt-torre-habitacao": {
+   "description": "A twelve- to twenty-storey residential tower of the suburbs of Lisbon and Porto: rendered or tiled concrete frame, balconies on every floor.",
+   "evidence": "Statistics give only that 1.0% of buildings have seven or more floors, 4.3% in the Lisbon region (prt-2). The look and weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PRT.md (prt-2)"
+  }
+ }
+}

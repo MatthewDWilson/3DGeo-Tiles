@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "nga-apartment-tower": {
+   "description": "The twelve- to twenty-storey apartment towers of Ikoyi, Victoria Island and Abuja: rendered concrete with balconies.",
+   "evidence": "Tall buildings exist in number: 45 listed, of 11 to 34 floors, 31 of them in Lagos (nga-19). The look itself, its weight and colours are judgement, unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-19, nga-20"
+  },
+  "nga-bank-branch": {
+   "description": "A bank branch, telecom shop or car showroom: a two-storey block faced with aluminium composite panels in the company's colours and tinted glass.",
+   "evidence": "Writer's general knowledge: the survey found no source that describes shop buildings. Weight, sizes and every colour are judgement, unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: no source describes this type"
+  },
+  "nga-block-bungalow": {
+   "description": "The ordinary owner-built bungalow: sandcrete block, rendered and painted, sliding aluminium windows behind grilles, a fairly steep hipped roof of long-span aluminium sheet with a deep fascia, and a small front porch.",
+   "evidence": "Cement or concrete walls are 61.5% of households (nga-1); the bungalow of hollow sandcrete block under a pitched metal roof is the model's single-family type (nga-11, nga-12). Weight 0.28 to 0.25 to make room for mud houses. Hip and gable are both named as usual forms (nga-22); the steep hipped form is judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-1, nga-3, nga-4, nga-11, nga-12, nga-18, nga-22"
+  },
+  "nga-block-of-flats": {
+   "description": "The owner-built block of four to eight flats on two to four floors: rendered block, sliding windows, balconies with block balustrades, an outside or central stair and a hipped long-span roof.",
+   "evidence": "Flats were 12.6% of sample households in 2018/19 (nga-2, unweighted) and 11.9% in Lagos in 2005-06 (nga-7); blocks are of sandcrete block under pitched metal roofs (nga-11). The weight among apartment looks is judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-2, nga-7, nga-11"
+  },
+  "nga-block-warehouse": {
+   "description": "The usual warehouse or factory: rendered or bare block walls with high-level vent blocks, steel trusses and a long-span sheet roof, big steel doors.",
+   "evidence": "Writer's general knowledge: the survey found a count of industrial buildings (nga-13) and no description of them. Unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-13"
+  },
+  "nga-brazilian-storey-house": {
+   "description": "The storey house of the older Yoruba towns and Lagos Island: two floors of plastered mud or brick, moulded window surrounds and shutters, an upper veranda and a rusted hipped roof.",
+   "evidence": "The Afro-Brazilian stuccoed storey house of Lagos and the south-west towns is described in nga-16 and nga-20; no source counts it. Weight cut from 0.04 to 0.02 on judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-16, nga-20"
+  },
+  "nga-container-shop": {
+   "description": "A shop in a converted shipping container or a welded steel kiosk at the roadside.",
+   "evidence": "Writer's general knowledge: the survey found no source that describes shop buildings. Weight, sizes and every colour are judgement, unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: no source describes this type"
+  },
+  "nga-duplex": {
+   "description": "The two-storey detached house of the planned estates: rendered block, a columned entrance with a balcony over it, and a tall many-hipped roof of stone-coated or long-span sheet.",
+   "evidence": "Weight cut from 0.14 to 0.05: separate houses of all kinds were 19.6% of sample households in 2018/19 (nga-2), and the residential model has no two-storey house type at all (nga-12). The look is the writer's general knowledge. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-2, nga-12"
+  },
+  "nga-lockup-shop-row": {
+   "description": "A row of lock-up shops along a road or a compound wall: block cells of about three metres, each closed by steel double doors, under a zinc roof that overhangs the front.",
+   "evidence": "Writer's general knowledge: the survey found no source that describes shop buildings. Weight, sizes and every colour are judgement, unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: no source describes this type"
+  },
+  "nga-low-cost-estate-flats": {
+   "description": "Two- to four-storey walk-up blocks of the state low-cost estates of the 1980s, plain and repetitive, with open stairs and a low-pitched sheet roof.",
+   "evidence": "Flats were 12.6% of sample households in 2018/19 (nga-2, unweighted) and 11.9% in Lagos in 2005-06 (nga-7); blocks are of sandcrete block under pitched metal roofs (nga-11). The weight among apartment looks is judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-2, nga-7, nga-11"
+  },
+  "nga-modern-flats": {
+   "description": "The four- to six-storey apartment block of the 2010s on: white and grey render with dark accents, large sliding windows, glass balustrades, the roof hidden behind a parapet.",
+   "evidence": "New condominiums and apartment buildings are described for Victoria Island and Ikoyi only (nga-20). Weight cut from 0.20 to 0.15 on judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-20"
+  },
+  "nga-mud-house-zinc": {
+   "description": "The older village and small-town house of the south and middle belt: laterite mud walls, sometimes cement-plastered, timber shutters, a hipped roof of rusted corrugated sheet.",
+   "evidence": "Mud walls are 41.7% of rural households in 2023/24 (nga-1) and 38.7% of the 2018/19 sample (nga-3), mostly under metal sheet (nga-4, nga-12). Weight raised from 0.12 to 0.22. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-1, nga-3, nga-4, nga-5, nga-6, nga-12"
+  },
+  "nga-mud-thatch-house": {
+   "description": "The rectangular mud room under a hipped grass roof, of middle-belt and northern farm compounds.",
+   "evidence": "Thatch was 18.3% of sample roofs in 2006, 11.2% in 2018/19 and 9.4% in 2021 (nga-6, nga-4, nga-9). Weight cut from 0.15 to 0.10. Steep pitch from nga-24. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-4, nga-6, nga-9, nga-12, nga-24"
+  },
+  "nga-northern-compound": {
+   "description": "The walled mud compound of the Hausa north: rooms of laterite earth round a courtyard behind a blank perimeter wall with an entrance room, now mostly under a low metal sheet roof, some still under a flat mud roof.",
+   "evidence": "Mud walls are 56.5% and 56.6% of households in the North West and North East (nga-1); form from nga-17 and nga-21. Weight raised from 0.08 to 0.12. Roof changed from mostly flat mud to mostly metal sheet: mud roofs fell from 13.0% of sample households in 2006 to 2.9% in 2018/19 (nga-6, nga-4). Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-1, nga-4, nga-6, nga-17, nga-21"
+  },
+  "nga-northern-farm-compound": {
+   "description": "Rooms of a walled farm compound in the far north: mud walls and flat mud roofs, a few re-roofed in zinc.",
+   "evidence": "Mud is the majority wall in the North West and North East (nga-1); mud roofs are now 2.9% of the sample (nga-4), so sheet leads the roof materials. Weight 0.13 to 0.10. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-1, nga-4, nga-17"
+  },
+  "nga-old-town-mud-row": {
+   "description": "One house of a run: the close-packed mud houses of the old city cores such as Ibadan, wall to wall under a sea of rusted roofs.",
+   "evidence": "Judgement: no statistics separate houses in rows; semi-detached houses were 5.6% of sample households in 2018/19 (nga-2). Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-2, nga-12"
+  },
+  "nga-poultry-house": {
+   "description": "A long, low poultry house: a block dwarf wall with wire mesh above, under a zinc roof with deep eaves.",
+   "evidence": "Open-sided, gabled, mesh above low walls, no wider than 8 m (nga-25): width cut from 9 m to 8 m. That poultry houses are common is the writer's general knowledge. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-25"
+  },
+  "nga-quarters-semi-bungalow": {
+   "description": "The pair: the low-cost and staff-quarters bungalows of government estates of the 1960s to 1980s.",
+   "evidence": "Judgement: no statistics separate houses in rows; semi-detached houses were 5.6% of sample households in 2018/19 (nga-2). Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-2, nga-12"
+  },
+  "nga-rendered-office-block": {
+   "description": "The four- to seven-storey office or government secretariat block of the 1960s to 1980s: a concrete frame with louvre windows between projecting fins and slabs.",
+   "evidence": "Writer's general knowledge: the survey found no source that describes mid-rise offices. Unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: no source describes this type"
+  },
+  "nga-rooming-house": {
+   "description": "The single-storey rooming house called face-me-I-face-you: a long block of rooms on either side of a central passage, door in the narrow front, louvre windows, a rusted zinc roof.",
+   "evidence": "The compound or rooming house: 44.5% of sample households in 2018/19 named a compound house (nga-2, unweighted; the term also covers family compounds), and half the Lagos sample lived in multi-household houses (nga-7). Form from nga-12 and nga-15. Weight 0.20 to 0.22; asbestos sheet added to the roof because it is 13.1% of roofs in the South West (nga-1). Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-1, nga-2, nga-7, nga-12, nga-15"
+  },
+  "nga-row-of-rooms": {
+   "description": "The whole row: single rooms or room-and-parlour units side by side under one mono-pitch zinc roof, each with its own door to the yard.",
+   "evidence": "Rows of rented rooms sharing walls are the compound house of nga-12 and nga-15. Weight 0.30 to 0.36 on judgement, as duplex rows were cut. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-2, nga-12, nga-15"
+  },
+  "nga-semi-detached-duplex": {
+   "description": "The pair: two mirrored two-storey houses under one tall hipped roof.",
+   "evidence": "Semi-detached houses were 5.6% of sample households in 2018/19 (nga-2); their storeys are not known. Weight cut from 0.15 to 0.10 on judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-2"
+  },
+  "nga-shopping-plaza": {
+   "description": "The plaza: shops opening off access balconies on two or three floors round a small forecourt, rendered and painted, with signboards across the front.",
+   "evidence": "Writer's general knowledge: the survey found no source that describes shop buildings. Weight, sizes and every colour are judgement, unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: no source describes this type"
+  },
+  "nga-storey-building-shops": {
+   "description": "A two- or three-storey building on a commercial street with shops on the ground floor and rooms or offices above, with a front balcony.",
+   "evidence": "Writer's general knowledge: the survey found no source that describes shop buildings. Weight, sizes and every colour are judgement, unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: no source describes this type"
+  },
+  "nga-storey-rooming-block": {
+   "description": "Two- and three-storey rooming houses with rooms along a central passage on each floor and shared facilities behind.",
+   "evidence": "Half the Lagos sample of 2005-06 lived in multi-household houses and a quarter in a room of a main dwelling (nga-7); informal blocks share bathrooms (nga-12). Weight 0.20 to 0.25. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-7, nga-12, nga-15"
+  },
+  "nga-storey-rooming-row": {
+   "description": "One house of a row: a two-storey rooming house filling its narrow plot in the dense older districts, with a front balcony.",
+   "evidence": "Judgement: no statistics separate houses in rows; semi-detached houses were 5.6% of sample households in 2018/19 (nga-2). Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-2, nga-12"
+  },
+  "nga-terrace-duplex": {
+   "description": "One house of a row: the two- and three-storey terrace duplexes of the new estates of Lagos and Abuja.",
+   "evidence": "Writer's general knowledge; no source opened describes estate terraces. Weight cut from 0.25 to 0.15 on judgement, in line with the detached duplex. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: no source describes this type"
+  },
+  "nga-unrendered-block-house": {
+   "description": "A sandcrete-block house occupied before it is rendered, grey and streaked, with a zinc or aluminium roof.",
+   "evidence": "Cement block is the commonest wall (nga-1) and four dwellings in five are informal (nga-11), but no source counts unrendered houses: the weight (0.14 to 0.12) is judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-1, nga-11"
+  },
+  "nga-unrendered-flats": {
+   "description": "A block of flats left in bare sandcrete block, or with old render gone grey and streaked.",
+   "evidence": "Flats were 12.6% of sample households in 2018/19 (nga-2, unweighted) and 11.9% in Lagos in 2005-06 (nga-7); blocks are of sandcrete block under pitched metal roofs (nga-11). The weight among apartment looks is judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-2, nga-7, nga-11"
+  },
+  "nga-village-block-house": {
+   "description": "The newer village house in block, rendered or not, under a hipped zinc or aluminium roof.",
+   "evidence": "Rural walls are 51.1% cement or concrete (nga-1). Weight raised from 0.22 to 0.40. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-1"
+  },
+  "nga-village-mud-house": {
+   "description": "The farming family's house in the south and middle belt: mud walls, a veranda at the front, a hipped rusted zinc roof.",
+   "evidence": "Rural walls are 41.7% mud (nga-1), mostly under metal sheet (nga-4, nga-12). Weight 0.30 to 0.20, so that the three mud looks together are half of the farm houses. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NGA.md: nga-1, nga-4, nga-12"
+  }
+ }
+}

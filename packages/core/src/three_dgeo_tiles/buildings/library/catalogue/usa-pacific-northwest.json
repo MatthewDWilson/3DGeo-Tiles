@@ -1,0 +1,62 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "pnw-cedar-shingle-house": {
+   "description": "Houses walled in cedar shingles, stained brown or left to weather grey: older coast and island houses, and many Craftsman and 1970s houses west of the Cascades.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pnw-craftsman-bungalow": {
+   "description": "One-and-a-half-storey Craftsman bungalows and foursquares of Seattle, Tacoma, Portland and Spokane before 1930: bevel siding in greys, greens, blues and earth colours with light trim, a low front gable with deep bracketed eaves and a full-width porch.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pnw-false-front-shop": {
+   "description": "Timber false-front shops of small towns and old main streets: a gable building behind a tall board front, with a shopfront and a canopy over the pavement.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pnw-gallery-walk-up": {
+   "description": "Two- and three-storey timber apartment buildings of the 1950s to 1970s with open access galleries, vertical plywood or board siding and a flat or very low roof.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pnw-northwest-modern-house": {
+   "description": "Northwest Regional houses of 1950 to 1990: vertical cedar boards, a low shed roof with deep eaves, large windows, an L plan around a carport or deck.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pnw-panel-townhouse": {
+   "description": "Three-storey infill townhouses of Seattle and Portland since 2000 in fibre-cement panel and lap siding, with shed or flat roofs; one house of a row.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pnw-shingled-townhouse": {
+   "description": "Two-storey townhouse groups of the 1970s and 1980s in cedar shingle or shake siding with shed roofs; one house of a row.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pnw-split-entry": {
+   "description": "Split-entry and split-level houses of the 1960s to 1980s suburbs: two storeys with the garage in the lower one, lap or plywood siding, a low gable with deep eaves and wide windows.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pnw-timber-mill-shed": {
+   "description": "Timber-framed and board-clad mill, cannery and boat sheds on the waterfronts and in the mill towns, with corrugated metal roofs.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

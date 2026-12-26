@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "pan-casa-adosada-barriada": {
+   "description": "One house of the joined pairs and rows of the big estates around the capital: a narrow rendered front, a porch with a parking space, a shared low roof.",
+   "evidence": "The census does not count joined houses. Tile-profile sheet goes with mortgaged estate housing (pan-2); rows and duplexes are 23 of 328 buildings in the capital's permits of 2025 (pan-3). The weight rose from 0.40 to 0.50 as the old rows were cut; it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class terrace_row; sources pan-2;pan-3"
+  },
+  "pan-casa-autoconstruida": {
+   "description": "A house built by its owners in stages on an informal plot (San Miguelito, the city's outer districts): grey block, part painted, under zinc.",
+   "evidence": "Literature: land invasions and irregular settlements in San Miguelito (pan-20). The census does not say whether block is rendered; metal-sheet walls are 1.8% of dwellings (pan-2). Look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class detached_house; sources pan-2;pan-20"
+  },
+  "pan-casa-autoconstruida-adosada": {
+   "description": "A self-built house grown to two storeys and to the plot's edges in a dense informal district.",
+   "evidence": "Literature: dense irregular settlements in San Miguelito, about 5,600 people per km2 (pan-20). Look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class terrace_row; sources pan-20"
+  },
+  "pan-casa-barriada": {
+   "description": "A small single-storey house repeated by the hundred in the estates of Panama Oeste, Panama Este and Colon: rendered block, a low roof of zinc or of tile-profile sheet, a carport bay beside a front room built forward.",
+   "evidence": "Statistics, census 2023: tile-profile sheet covers 6.6% of dwellings (14% in Panama Oeste) and two thirds of it is on mortgaged dwellings (pan-2), so it was added to this roof at 0.25 in place of most of the metal tile. New houses in the capital district are nine in ten of three or four rooms (pan-3). The L plan, carport and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class detached_house; sources pan-2;pan-3"
+  },
+  "pan-casa-bloque-zinc": {
+   "description": "The ordinary Panamanian house: one storey of rendered block painted a light or strong colour, louvred or sliding windows behind iron grilles, a low gable of zinc sheet, often painted red, and a roofed front porch.",
+   "evidence": "Statistics, census 2023: individual houses are 86.3% of occupied dwellings (pan-1); block or concrete walls on 88.4% and metal roofs on 82.3% of all dwellings, about 0.87 of houses (pan-2). Small unreinforced block houses are described as the usual cheap house (pan-6). The weight rose from 0.33 to 0.38 and the roof to 0.93 sheet. Render, roof form, colours and the red roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class detached_house; sources pan-1;pan-2;pan-6"
+  },
+  "pan-casa-campo-bloque": {
+   "description": "A country family's house: a small block house, painted or bare, under zinc, with a roofed front porch.",
+   "evidence": "Statistics, census 2023: block or concrete walls on 69.0% and metal roofs on 92.4% of the 374,131 rural dwellings (pan-2). The dwelling looks of this class are weighted in those proportions; render and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class rural_farm; sources pan-2"
+  },
+  "pan-casa-campo-madera": {
+   "description": "A country house of sawn boards, painted or left to weather, raised on short posts under a zinc gable: Bocas del Toro, Darien, the Caribbean slope and the comarcas.",
+   "evidence": "Statistics, census 2023: timber walls on 20.3% of rural dwellings (pan-2). Houses on posts are photographed in Bocas del Toro and Darien (pan-23, pages only). Form, posts and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class rural_farm; sources pan-2;pan-23"
+  },
+  "pan-casa-campo-quincha": {
+   "description": "The country house of the Azuero peninsula and Cocle: walls of quincha (mud and straw on a cane frame), limewashed or bare, a zinc or tile roof run forward over a porch.",
+   "evidence": "Statistics, census 2023: quincha or adobe on 1.9% and tile on 0.8% of rural dwellings (pan-2), which cut the weight from 0.15 to 0.03 and tile from 0.55 to 0.35 of the roof. Literature: quincha, earth on a frame of timber and cane (pan-7, pan-9, pan-19).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class rural_farm; sources pan-2;pan-7;pan-9;pan-19"
+  },
+  "pan-casa-casco": {
+   "description": "A three-storey house of the old quarter of Panama City: rendered masonry, tall shuttered doors opening to iron balconies on every floor, shops at the street.",
+   "evidence": "Literature: about 800 buildings in the old quarter, of the late 18th to early 20th centuries (pan-14, pan-18). That number cut the weight from 0.07 to 0.04. Storeys, balconies and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class terrace_row; sources pan-14;pan-18"
+  },
+  "pan-casa-de-madera-dos-altos": {
+   "description": "A timber rooming house of the canal-building years in Colon and the old districts of the capital: boarded walls and a continuous upper balcony over the pavement. Many are gone.",
+   "evidence": "Literature: timber tenements of the canal years with fretwork balconies in Calidonia and El Chorrillo, most of them gone (pan-10); El Chorrillo still mostly old timber-framed buildings (pan-14). Rooms in tenement houses are 0.8% of dwellings (pan-1). The weight fell from 0.10 to 0.06.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class terrace_row; sources pan-1;pan-10;pan-14"
+  },
+  "pan-casa-de-pueblo-portal": {
+   "description": "A house on the street of a town of the central provinces, joined to its neighbours, its tile roof carried forward over a porch on posts along the pavement.",
+   "evidence": "Statistics, census 2023: quincha and tile are rare even in the central provinces (pan-2), which cut the weight from 0.15 to 0.08 and put zinc first on the roof. Literature: traditional houses of Veraguas and Azuero (pan-7, pan-8). The street porch is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class terrace_row; sources pan-2;pan-7;pan-8"
+  },
+  "pan-casa-interiorana": {
+   "description": "The house of the towns of Los Santos, Herrera, Cocle and Veraguas: earth (quincha) or block walls, limewashed, timber doors and shutters in a strong colour, a tile roof that runs out over a porch on posts.",
+   "evidence": "Statistics, census 2023: quincha or adobe is 0.65% of dwellings (7,811) and tile 2.25%; in Los Santos 2.9% and 4.8% (pan-2, pan-9), which cut the weight from 0.08 to 0.03 and put zinc before tile on the roof. Literature: quincha houses of 1860-1945, replaced by block and zinc (pan-7); one is described on a photograph's page (pan-24). Porch and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class detached_house; sources pan-2;pan-7;pan-9;pan-24"
+  },
+  "pan-casa-madera": {
+   "description": "A painted board house raised on short posts, with a front veranda and a zinc roof: Bocas del Toro, Colon, the Caribbean coast and Darien.",
+   "evidence": "Statistics, census 2023: timber walls on 7.4% of dwellings, about half of those of Bocas del Toro and Darien (pan-2). Literature: prefabricated timber-frame houses with verandas from the railway and canal years (pan-12); houses on posts photographed in Bocas del Toro and Darien (pan-23, pan-25, pages only). Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class detached_house; sources pan-2;pan-12;pan-23;pan-25"
+  },
+  "pan-casa-residencial": {
+   "description": "A larger house of the better suburbs and gated estates, with a tiled hip roof and a garage wing. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
+   "evidence": "Statistics, census 2023: tile is on 2.25% and concrete slab on 7.5% of dwellings; 56% of tiled dwellings are mortgaged (pan-2). The look, its weight and the dark share are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class detached_house; sources pan-2"
+  },
+  "pan-casa-zona-del-canal": {
+   "description": "A house of the former Canal Zone townsites (Balboa, Ancon, Albrook, Clayton, Gamboa): two storeys in cream or white with long bands of screened windows and a hipped roof with very wide eaves.",
+   "evidence": "Literature: canal-company quarters of clapboard under corrugated iron with screened verandas, townsites handed over 1979-1999 (pan-16); a house at Gatun is described as typical (pan-26, page only). The later masonry house drawn here, and the weight (cut from 0.04 to 0.03, nothing counts them), are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class detached_house; sources pan-16;pan-26"
+  },
+  "pan-edificio-apartamentos": {
+   "description": "An apartment building of five to fifteen floors in the capital's inner districts, over an open parking floor.",
+   "evidence": "Statistics, census 2023: apartments are 12.1% of occupied dwellings (pan-1); concrete slab roofs, 7.5% of dwellings, are nine tenths in the province of Panama (pan-2); new apartment buildings hold 105 dwellings each (pan-3), which raised the typical height from 8 to 10 storeys. No source describes the building: look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class apartment; sources pan-1;pan-2;pan-3"
+  },
+  "pan-edificio-comercial": {
+   "description": "An office and shop building of the capital's older business streets and of Colon and David.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class office; no source for this look"
+  },
+  "pan-edificio-de-renta-antiguo": {
+   "description": "A three- or four-storey apartment house of the 1920s to 1950s in the capital's first suburbs, with balconies and a tiled roof.",
+   "evidence": "Statistics, census 2023: tile is on 2.25% of dwellings (pan-2), which put sheet before tile on this roof. No source describes the type: look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class apartment; sources pan-2"
+  },
+  "pan-galera-bloque": {
+   "description": "The ordinary galera: block walls, painted or bare, with sheet above, steel trusses and a zinc roof.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class industrial; no source for this look"
+  },
+  "pan-galera-finca": {
+   "description": "A zinc roof on posts for cattle, milking or stores.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class rural_farm; no source for this look"
+  },
+  "pan-local-comercial": {
+   "description": "A one-storey shop, mini-super or workshop of painted block with a steel shutter and a roofed pavement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class shop_commercial; no source for this look"
+  },
+  "pan-local-con-vivienda": {
+   "description": "A two- or three-storey building with shuttered shops below and flats above.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class shop_commercial; no source for this look"
+  },
+  "pan-multifamiliar": {
+   "description": "A block of a state housing estate, long and thin with open stairs and access galleries, painted in pastel colours: drawn at four storeys; the mid-century ones are slabs of ten and thirteen.",
+   "evidence": "Literature: public blocks since the 1940s, slab towers of 10 and 13 floors and lower blocks after 1989 (pan-11). No count: the weight (cut from 0.30 to 0.25 in favour of recent tall blocks, pan-3) is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class apartment; sources pan-3;pan-11"
+  },
+  "pan-plaza-comercial": {
+   "description": "A row of glazed shop units with a parapet sign band and a covered walk, facing a car park beside a main road.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class shop_commercial; no source for this look"
+  },
+  "pan-rancho-de-penca": {
+   "description": "A house of the indigenous territories and remote countryside (Ngabe-Bugle, Guna Yala, Embera, Darien): walls of cane, poles or boards, sometimes raised, under a steep roof of palm leaf.",
+   "evidence": "Statistics, census 2023: palm roofs on 3.7% and palm, cane or pole walls on 3.5% of rural dwellings (pan-2), 11% of roofs in a household file weighted to the comarcas (pan-5); the weight fell from 0.13 to 0.05. Literature: palm and cane houses of Veraguas (pan-7); huts in the photograph category (pan-22).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class rural_farm; sources pan-2;pan-5;pan-7;pan-22"
+  },
+  "pan-torre-residencial": {
+   "description": "The usual tower of Panama City: a slim residential tower of thirty to sixty floors, white or cream painted concrete with tinted glass and balconies, above a podium of parking floors.",
+   "evidence": "Literature: fifty towers of 152-284 m with 30 to 74 floors, median about 55, nine in ten since 2000 (pan-13); a dense skyline of high-rises (pan-14). The typical height was raised from 30 to 45 storeys. Statistics: 85% of dwellings permitted in the capital district are in apartment buildings (pan-3). Facing, colours and the split between tower looks are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class office; sources pan-3;pan-13;pan-14"
+  },
+  "pan-townhouse": {
+   "description": "A two-storey house in a row in a gated development, with a tiled or tile-profile roof.",
+   "evidence": "Statistics, census 2023: 15 duplexes and 8 rows among 328 residential buildings permitted in the capital district in early 2025 (pan-3). Look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAN.md, region pan-country, class terrace_row; sources pan-3"
+  }
+ }
+}

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "aus-queensland",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "aus-queensland",
  "name": "Queensland",
  "description": "Brisbane, the Gold and Sunshine Coasts, Toowoomba, Townsville and Cairns: timber-and-tin houses raised on stumps with verandas, post-war chamferboard and fibro, low-set brick veneer under metal roofs, townhouses and duplexes instead of terraces, brick walk-ups and balconied concrete towers, and timber shops and hotels with footpath verandas.",
  "evidence": {
   "survey": "docs/reference/building-styles/AUS.md",
   "confidence": "low",
-  "note": "No built site in Australia, so nothing is measured; no web request was made for this pack, which rests on the repository survey and the compiler's own knowledge. Looks shared with aus-new-south-wales keep its ids. Timber (23-24% of dwellings) and fibro (9%) follow the 2008 state figures. North of about Mackay the survey expects cyclone-rated block houses as in aus-tropical-north; they are not in this pack. The split of each material between looks, most roof shares, colours, windows, sizes and every non-residential look are judgement, not yet checked by a person. In no_lidar the survey's 'complex' and 'pyramid' roofs are counted as hip, 'sawtooth' as shed and 'barrel' as gable."
+  "note": "No built site in Australia, so nothing is measured; no web request was made for this pack, which rests on the repository survey and the compiler's own knowledge. Looks shared with aus-new-south-wales keep its ids. Timber (23-24% of dwellings) and fibro (9%) follow the 2008 state figures. North of about Mackay the survey expects cyclone-rated block houses as in aus-tropical-north; they are not in this pack. The split of each material between looks, most roof shares, colours, windows, sizes and every non-residential look are judgement, not yet checked by a person. In no_lidar the survey's 'complex' and 'pyramid' roofs are counted as hip, 'sawtooth' as shed and 'barrel' as gable. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1729,6 +1729,21 @@
    "roof_forms": {
     "gable": 0.63,
     "hip": 0.22,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    10,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.85,
     "shed": 0.15
    },
    "pitch_deg": [

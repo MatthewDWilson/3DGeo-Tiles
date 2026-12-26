@@ -116,6 +116,13 @@ def _model_for(cls: str, spec: Mapping[str, Any], tags: Mapping[str, Any], near_
         return str(entry["shelter"])
     if cls == "street_lamp" and not near_road and "path" in entry:
         return str(entry["path"])
+    if cls == "bicycle_parking" and "single" in entry:  # ADR 0121
+        try:
+            few = float(tags.get("capacity", "")) <= 2
+        except (TypeError, ValueError):
+            few = False
+        if few:
+            return str(entry["single"])
     return str(entry["default"])
 
 
@@ -172,6 +179,193 @@ def mapped_items(
                 source_record_id=str(rec["id"]),
             )
         )
+    return sorted(out, key=lambda it: it.feature_id)
+
+
+#: Version of the sign placement (ADR 0121). It enters the furniture fingerprint only
+#: where a style sets ``furniture.signs``.
+SIGNS_VERSION = "1"
+
+#: A mapped sign further than this from every street centreline is left out (m).
+SIGN_SNAP_M = 2.0
+
+
+def sign_items(
+    records: Iterable[Mapping[str, Any]],
+    spec: Mapping[str, Any],
+    within: BaseGeometry,
+    streets: Sequence[tuple[str, str, float, BaseGeometry]],
+    traffic_side: str = "left",
+) -> list[Item]:
+    """Give-way and stop signs (``spec`` is the style's ``furniture.signs``).
+
+    The map puts these points on the road's centreline, where drivers stop. The sign
+    stands beside the road there, ``setback_m`` beyond its edge, on the side drivers
+    keep to (``traffic_side``, the region's), and faces the drivers it is for.
+
+    - **Which drivers:** the ``direction`` tag, ``forward`` or ``backward`` along the
+      mapped line. Without it, the drivers heading for the nearer end of the street
+      part, which is the junction.
+    - **Left out:** a point more than :data:`SIGN_SNAP_M` from every street of
+      ``streets``, or whose place beside the road is outside ``within``.
+    """
+    classes: Mapping[str, Any] = spec["classes"]
+    keep = 1.0 if traffic_side == "left" else -1.0
+    setback = float(spec["setback_m"])
+    lines = [g for *_, g in streets]
+    if not lines:
+        return []
+    tree = shapely.STRtree(lines)
+    shapely.prepare(within)
+    out = []
+    for rec in records:
+        cls = rec.get("class")
+        geom = rec.get("geometry")
+        if cls not in classes or geom is None or geom.geom_type != "Point":
+            continue
+        rid, _, width, line = streets[int(tree.nearest(geom))]
+        if line.distance(geom) > SIGN_SNAP_M:
+            continue
+        d = float(line.project(geom))
+        q = line.interpolate(d)
+        a = line.interpolate(max(d - 0.5, 0.0))
+        b = line.interpolate(min(d + 0.5, line.length))
+        along = _unit(b.x - a.x, b.y - a.y)
+        if along is None:
+            continue
+        tag = str(_tags(rec).get("direction", "")).strip().lower()
+        forward = tag == "forward" or (tag != "backward" and d > line.length / 2)
+        tx, ty = along if forward else (-along[0], -along[1])  # the way those drivers go
+        off = keep * (width / 2 + setback)  # the left of (tx, ty) is (-ty, tx)
+        x, y = q.x - ty * off, q.y + tx * off
+        if not shapely.contains_xy(within, x, y):
+            continue
+        out.append(
+            Item(
+                feature_id=f"furniture:overture:{rec['id']}",
+                cls=str(cls),
+                model=str(classes[str(cls)]),
+                x=float(x),
+                y=float(y),
+                facing=(-tx, -ty),
+                source=MAPPED,
+                source_record_id=str(rec["id"]),
+                road_id=rid.split("#")[0],
+            )
+        )
+    return sorted(out, key=lambda it: it.feature_id)
+
+
+#: Version of the signal placement (ADR 0122). It enters the furniture fingerprint only
+#: where a style sets ``furniture.signals``.
+SIGNALS_VERSION = "1"
+
+#: A street part ends at a junction signal when its end is within this of the point (m).
+SIGNAL_NODE_M = 3.0
+
+
+def _beside(
+    line: BaseGeometry, d: float, forward: bool, width: float, setback: float, keep: float
+) -> tuple[float, float, tuple[float, float]] | None:
+    """The place beside ``line`` at distance ``d`` along it for the drivers going
+    ``forward`` (or backward) along it, and the way they travel."""
+    q = line.interpolate(d)
+    a = line.interpolate(max(d - 0.5, 0.0))
+    b = line.interpolate(min(d + 0.5, line.length))
+    along = _unit(b.x - a.x, b.y - a.y)
+    if along is None:
+        return None
+    tx, ty = along if forward else (-along[0], -along[1])
+    off = keep * (width / 2 + setback)  # the left of (tx, ty) is (-ty, tx)
+    return float(q.x - ty * off), float(q.y + tx * off), (tx, ty)
+
+
+def signal_items(
+    records: Iterable[Mapping[str, Any]],
+    spec: Mapping[str, Any],
+    within: BaseGeometry,
+    streets: Sequence[tuple[str, str, float, BaseGeometry]],
+    model: str,
+    traffic_side: str = "left",
+) -> list[Item]:
+    """Traffic signals (``spec`` is the style's ``furniture.signals``; ``model`` the
+    signal model of the region's country).
+
+    A signal is a pole beside the road, ``setback_m`` beyond its edge, on the side
+    drivers keep to (``traffic_side``), facing the drivers it is for.
+
+    - **A point tagged with a direction** (``traffic_signals:direction`` or
+      ``direction``: ``forward`` or ``backward`` along the mapped line) is on an
+      approach, at its stop line: one pole there. ``both`` gives one for each way.
+    - **A point with no direction** is the junction itself: one pole on every street
+      part that ends there, ``stop_back_m`` before the widest other street's edge, for
+      the drivers arriving. A point that is on a street but at no junction (a signal
+      crossing) gets a pole for each way.
+    - **Left out:** a point more than :data:`SIGN_SNAP_M` from every street of
+      ``streets``, and a pole whose place is outside ``within``.
+    """
+    keep = 1.0 if traffic_side == "left" else -1.0
+    setback = float(spec["setback_m"])
+    back = float(spec.get("stop_back_m", 2.0))
+    lines = [g for *_, g in streets]
+    if not lines:
+        return []
+    tree = shapely.STRtree(lines)
+    shapely.prepare(within)
+    out: list[Item] = []
+    for rec in records:
+        geom = rec.get("geometry")
+        if rec.get("class") != "traffic_signals" or geom is None or geom.geom_type != "Point":
+            continue
+        tags = _tags(rec)
+        tag = str(tags.get("traffic_signals:direction") or tags.get("direction") or "")
+        tag = tag.strip().lower()
+        # (street index, distance along it, forward?)
+        spots: list[tuple[int, float, bool]] = []
+        i = int(tree.nearest(geom))
+        if lines[i].distance(geom) > SIGN_SNAP_M:
+            continue
+        d = float(lines[i].project(geom))
+        if tag in ("forward", "backward"):
+            spots.append((i, d, tag == "forward"))
+        elif tag == "both":
+            spots += [(i, d, True), (i, d, False)]
+        else:
+            arms = []
+            for j in sorted(int(k) for k in tree.query(geom.buffer(SIGNAL_NODE_M))):
+                ends = shapely.get_point(lines[j], [0, -1])
+                near = [float(e.distance(geom)) <= SIGNAL_NODE_M for e in ends]
+                if near[0] != near[1]:  # one end here; a loop is left out
+                    arms.append((j, bool(near[1])))  # forward when the far end is here
+            if len(arms) >= 2:
+                for j, forward in arms:
+                    other = max(streets[k][2] for k, _ in arms if k != j)
+                    dist = other / 2 + back
+                    length = float(lines[j].length)
+                    if length <= dist:
+                        continue
+                    spots.append((j, length - dist if forward else dist, forward))
+            else:
+                spots += [(i, d, True), (i, d, False)]
+        for n, (j, dj, forward) in enumerate(spots):
+            rid, _, width, line = streets[j]
+            place = _beside(line, dj, forward, width, setback, keep)
+            if place is None or not shapely.contains_xy(within, place[0], place[1]):
+                continue
+            fid = f"furniture:overture:{rec['id']}"
+            out.append(
+                Item(
+                    feature_id=fid if len(spots) == 1 else f"{fid}:{n}",
+                    cls="traffic_signals",
+                    model=model,
+                    x=place[0],
+                    y=place[1],
+                    facing=(-place[2][0], -place[2][1]),
+                    source=MAPPED,
+                    source_record_id=str(rec["id"]),
+                    road_id=rid.split("#")[0],
+                )
+            )
     return sorted(out, key=lambda it: it.feature_id)
 
 

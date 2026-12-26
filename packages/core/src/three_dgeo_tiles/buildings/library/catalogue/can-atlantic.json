@@ -1,0 +1,92 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "at-concrete-block-row": {
+   "description": "One house of a row: the Halifax relief housing of 1918-1920, rows of four and six houses in moulded concrete block made to look like stone, with half-timbered upper parts.",
+   "evidence": "Rows of four and six houses in concrete block faced to look like stone, in one Halifax district: literature. Weight: the survey's judgement share for concrete block (0.07). No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-flat-roof-timber-row": {
+   "description": "One house of a row: a two- or three-storey clapboard row house of the old port towns (St. John's, Halifax, Saint John) with a flat or nearly flat roof behind a bracketed cornice.",
+   "evidence": "Weight: the survey's judgement share for flat roofs (0.20). Look and colours: judgement and the compiler's knowledge. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-gable-timber-house": {
+   "description": "The Maritime house: a plain rectangular timber house of one and a half to two storeys under a medium to steep gable roof, symmetrical about a centre door, windows close under the eaves, clad in clapboard or now vinyl, white inland and in stronger colours on the coast, with a kitchen ell behind.",
+   "evidence": "Form (rectangular, 1.5 to 2 storeys, gable roof, windows close under the eaves, symmetrical front): literature (Parks Canada; Nova Scotia Archives). Weight: judgement from the survey's vinyl (0.55) and clapboard (0.20) shares. Colours: the survey's colour column (judgement). No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-mansard-timber-row": {
+   "description": "One house of a row: the St. John's row house built after the fire of 1892, three storeys in clapboard with a mansard top storey and hooded dormers, each house painted a different strong colour ('Jellybean Row').",
+   "evidence": "Form (attached timber houses of three storeys with mansard roofs and hooded dormers, strong varied colours): literature and one reference photograph cited by the survey (not sampled). Weight: judgement from the survey's mansard share (0.25); the type is documented for St. John's only. Colours: the survey's colour column (judgement). No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-outport-house": {
+   "description": "The outport house of Newfoundland: a small, square two-storey clapboard box with a nearly flat or low-pitched roof and a centre door, brightly painted with contrasting trim.",
+   "evidence": "The compiler's own knowledge only: the survey could not open its source on Newfoundland folk houses and lists this type as missing. Weight and colours: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-painted-timber-shop": {
+   "description": "A clapboard shop building of the timber port towns, two to three storeys with a painted shopfront, strong wall colours and a dwelling above.",
+   "evidence": "Lunenburg as a timber town with painted shopfronts, and timber shop buildings in the old port towns: literature. Weight and colours: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-shingled-barn": {
+   "description": "A small barn clad in wood shingles weathered silver-grey, with a steep gable roof.",
+   "evidence": "Weight: judgement, with the survey's wood-shingle roof share (0.10) as a guide. Look: the compiler's knowledge. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-shingled-house": {
+   "description": "A one-and-a-half-storey house clad in wood shingles, weathered silver-grey or stained, with white trim: the Cape Cod and shore house.",
+   "evidence": "Weight: the survey's judgement share for shingle walls (0.12). Colours: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-siding-bungalow": {
+   "description": "A one-storey bungalow or ranch house over a basement, in vinyl or wood siding with a picture window and a low gable roof, as anywhere in Canada.",
+   "evidence": "Post-war ranch houses in Nova Scotia looking like those anywhere in Canada: literature (Nova Scotia Archives). Weight: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-stone-mercantile-block": {
+   "description": "A waterfront merchant's premises of about three and a half storeys in stone or brick, plain, with small regular windows and a shop or warehouse door at the street.",
+   "evidence": "Stone and brick mercantile buildings of about 3.5 storeys on Water Street in St. John's: literature. Weight and colours: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-timber-flats": {
+   "description": "Stacked flats in a clapboard or vinyl-clad timber building of two or three storeys with a flat roof and a bracketed cornice, one flat per floor, in the older parts of Saint John, Halifax and other towns.",
+   "evidence": "Flats in duplexes 5.3% of dwellings: statistics (census 2021). Look and weight: the compiler's knowledge and judgement; no source in the survey. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "at-timber-wharf-shed": {
+   "description": "A boarded or shingled timber store on a wharf or the shore: fish stores, stages, boat shops and sheds, painted red ochre or white or left grey.",
+   "evidence": "The survey says coastal fish stores, stages and wharf sheds in timber are part of the look of outports but did not document them; the look is the compiler's knowledge and judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-dark-infill-house": {
+   "description": "A recent infill house: a flat-roofed box in charcoal or black cladding with large windows.",
+   "evidence": "Changed copy of the can-ontario look of the same id: dark fibre-cement panel instead of dark brick. Dark-walled houses are rare in the Atlantic provinces; the weight is judgement. Dark navy and charcoal paint is in the palettes of the timber looks. Colours, windows and sizes: judgement, as in the Ontario pack. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-gambrel-barn": {
+   "description": "A timber barn under a gambrel roof, boarded and painted red or left to weather, with a hay loft above the stable.",
+   "evidence": "Changed copy of the can-ontario look of the same id: no stone foundation storey (a low concrete base). Weight: about half of the survey's judgement share for gambrel roofs (0.30). Colours, windows and sizes: judgement, as in the Ontario pack. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  }
+ }
+}

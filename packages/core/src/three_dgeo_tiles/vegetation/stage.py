@@ -52,7 +52,12 @@ from three_dgeo_tiles.context.lookup import labels_at
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSpec
-from three_dgeo_tiles.layout import off_street, street_surfaces
+from three_dgeo_tiles.layout import (
+    apply_street_widths,
+    off_street,
+    street_surfaces,
+    street_widths,
+)
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -795,6 +800,43 @@ def _leaf_of(weights: Mapping[str, float]) -> dict[str, str]:
     return _leaf_of_key(json.dumps(weights, sort_keys=True))
 
 
+#: Model name to fruit profile id, for the models in ``models.json`` with a ``fruit``
+#: (§5.4 amendment, 0.118.0).
+FRUIT_PROFILES: dict[str, str] = {
+    m["name"]: str(m["fruit"]["profile"]) for m in TREE_MODELS if m.get("fruit")
+}
+
+
+#: Model name to flower profile id, for the models in ``models.json`` with a ``flower``
+#: (§5.4 amendment, the owner's approval on hub #47, 25 Dec 2026).
+FLOWER_PROFILES: dict[str, str] = {
+    m["name"]: str(m["flower"]["profile"]) for m in TREE_MODELS if m.get("flower")
+}
+
+
+def _evergreen_flower_profile(models: Sequence[str]) -> str | None:
+    """The flower profile of the first of ``models`` (a tree's candidates) with a flower
+    part, where it has no autumn (``peak`` None): it codes a tree that has no other
+    profile, so the flower node can show; an autumn profile would give the tree an
+    autumn."""
+    for name in models:
+        pid = FLOWER_PROFILES.get(name)
+        if pid is not None and phenology.profile(pid).get("peak") is None:
+            return pid
+    return None
+
+
+def _evergreen_fruit_profile(models: Sequence[str]) -> str | None:
+    """The fruit profile of the first of ``models`` (a tree's candidates) with a fruit
+    part, where it is evergreen: it codes a tree that has no other profile, so the
+    fruit node can show; a deciduous profile would give an evergreen tree an autumn."""
+    for name in models:
+        pid = FRUIT_PROFILES.get(name)
+        if pid is not None and phenology.profile(pid).get("habit") == "evergreen":
+            return pid
+    return None
+
+
 def candidate_models(
     tree: Mapping[str, Any], sets: Mapping[str, Sequence[str]], lib: Container[str]
 ) -> list[str]:
@@ -1081,7 +1123,10 @@ class VegetationStage:
         if off and "transport" in feats.outputs:
             road = style_of(ctx).section("road")
             streets = street_surfaces(
-                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
+                apply_street_widths(
+                    gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]),
+                    street_widths(upstream["terrain"]),
+                ).to_dict("records"),
                 road["width_by_class"],
                 float(road["default_width_m"]),
                 clip=aoi.buffer(margin),
@@ -1286,9 +1331,20 @@ class VegetationStage:
                         leaf_off = True
                         leaf_off_trees += 1
                 pheno_code = 0
-                # a non-deciduous tree changes only through an evergreen blossom or a
-                # dry-season window (phenology.steady_profile_of)
+                # an evergreen blossom or a dry-season window (phenology.steady_profile_of)
                 bloom_pid = phenology.steady_profile_of(taxon) if slider and not deciduous else None
+                if slider and not deciduous and bloom_pid is None:
+                    # an evergreen that fruits needs a code for its fruit node (§5.4
+                    # amendment, 0.118.0); its leaves never change
+                    bloom_pid = phenology.fruit_profile_of(taxon) or _evergreen_fruit_profile(
+                        taxon_models or DETAIL_MODELS.get(kind, ())
+                    )
+                if slider and not deciduous and bloom_pid is None and FLOWER_PROFILES:
+                    # and one whose model has flowers, for its flower node (§5.4
+                    # amendment, hub #47, 25 Dec 2026)
+                    bloom_pid = _evergreen_flower_profile(
+                        taxon_models or DETAIL_MODELS.get(kind, ())
+                    )
                 if slider and (deciduous or bloom_pid):
                     # its own stream: a tree's dates shift by a few days, nothing else moves
                     pid = bloom_pid if bloom_pid is not None else phenology.profile_of(taxon)
@@ -1527,7 +1583,9 @@ class VegetationStage:
             )
         doc = layer_tileset(spec, contents, grid, anchor, tiles_version(ctx.config))
         if pheno_site is not None and detail_tiles:
-            doc["extras"]["phenology"] = phenology.viewer_table(pheno_site)
+            # flower_flag only where a near tree's model has flowers (§5.4 amendment)
+            flowers = any(m in FLOWER_PROFILES for m in chosen.values()) if inst_trees else False
+            doc["extras"]["phenology"] = phenology.viewer_table(pheno_site, flowers=flowers)
             # the style's dimming of autumn colours (owner, hub #24); absent at 1.0
             value = float((season_cfg or {}).get("autumn_value", 1.0))
             if value != 1.0:
@@ -1820,7 +1878,15 @@ class VegetationStage:
 
         mdir = Path(str(cfg["models_dir"])).expanduser()
         models = [
-            inst.load_exported(mdir, m["name"], m["leaf"], m["bark"], m.get("base", "lowest"))
+            inst.load_exported(
+                mdir,
+                m["name"],
+                m["leaf"],
+                m["bark"],
+                m.get("base", "lowest"),
+                fruit_part=inst.fruit_part_of(m),
+                flower_part=inst.flower_part_of(m),
+            )
             if m["source"] == "exported"
             else inst.GENERATED_MODELS[m["name"]]()
             for m in TREE_MODELS
@@ -2049,6 +2115,8 @@ class VegetationStage:
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
                     seasonal=seasonal, roughness=material.roughness,
                     blossom_cards=inst.blossom_cards(TREE_MODELS),  # near models (level 2)
+                    fruits=FRUIT_PROFILES,  # near models (§5.4 amendment, 0.118.0)
+                    flowers=FLOWER_PROFILES,  # near models (§5.4 amendment, hub #47)
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)

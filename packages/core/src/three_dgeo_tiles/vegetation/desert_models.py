@@ -30,6 +30,27 @@ class Builder:
         self.parts: dict[str, list[list[npt.NDArray[Any]]]] = {}
 
     def add(self, mat: str, pos: F, nrm: F, uv: F, tris: npt.NDArray[np.int64]) -> None:
+        """Add a triangle list. Each triangle is wound counter-clockwise seen from the side
+        its vertex normals face (glTF's front face): one that comes in the other way round
+        is flipped, so single-sided bark is not culled on the outside and lit from behind."""
+        tris = np.asarray(tris, dtype=np.int64).reshape(-1, 3)
+        pos_f = np.asarray(pos, dtype=np.float64)
+        if len(tris):
+            a, b, c = pos_f[tris[:, 0]], pos_f[tris[:, 1]], pos_f[tris[:, 2]]
+            face = np.cross(b - a, c - a)
+            nsum = np.asarray(nrm, dtype=np.float64)[tris].sum(axis=1)
+            dot = np.einsum("ij,ij->i", face, nsum)
+            area = np.linalg.norm(face, axis=1)
+            size = area * np.linalg.norm(nsum, axis=1)
+            edge2 = np.max(
+                [((b - a) ** 2).sum(1), ((c - b) ** 2).sum(1), ((a - c) ** 2).sum(1)], axis=0
+            )
+            # only a clearly reversed triangle with a real area flips: an edge-on one, or a
+            # zero-area one (its cross product is rounding noise pointing anywhere), keeps
+            # its order, so rounding, which differs between CPUs, never decides the bytes
+            back = (dot < -1e-6 * size) & (area > 1e-6 * edge2)
+            tris = tris.copy()
+            tris[back] = tris[back][:, [0, 2, 1]]
         p = self.parts.setdefault(mat, [[], [], [], []])
         base = sum(len(x) for x in p[0])
         p[0].append(pos)

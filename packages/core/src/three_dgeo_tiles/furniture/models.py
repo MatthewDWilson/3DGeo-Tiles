@@ -41,6 +41,23 @@ MATERIALS: dict[str, dict[str, Any]] = {
     "lamp": {"texture": None, "alpha": False, "color": [0.92, 0.91, 0.84, 1.0]},
     "panel": {"texture": None, "alpha": False, "color": [0.66, 0.74, 0.78, 1.0]},
     "sign": {"texture": None, "alpha": False, "color": [0.95, 0.76, 0.12, 1.0]},
+    # Road signs (ADR 0121): the red and the white of a give-way or stop sign.
+    "sign_red": {"texture": None, "alpha": False, "color": [0.72, 0.08, 0.08, 1.0]},
+    "sign_white": {"texture": None, "alpha": False, "color": [0.93, 0.93, 0.91, 1.0]},
+    # Traffic signals (ADR 0122): the three lenses, unlit, and the yellow of a US housing.
+    "lens_red": {"texture": None, "alpha": False, "color": [0.70, 0.10, 0.08, 1.0]},
+    "lens_amber": {"texture": None, "alpha": False, "color": [0.85, 0.55, 0.08, 1.0]},
+    "lens_green": {"texture": None, "alpha": False, "color": [0.10, 0.55, 0.28, 1.0]},
+    "signal_yellow": {"texture": None, "alpha": False, "color": [0.88, 0.70, 0.10, 1.0]},
+    # Parked cars (ADR 0116): one body material per paint colour, and one dark
+    # material for the glass and the tyres (a third material costs 0.6 KB per model per tile).
+    "glass": {"texture": None, "alpha": False, "color": [0.10, 0.13, 0.16, 1.0]},
+    "paint_white": {"texture": None, "alpha": False, "color": [0.90, 0.90, 0.88, 1.0]},
+    "paint_silver": {"texture": None, "alpha": False, "color": [0.62, 0.64, 0.66, 1.0]},
+    "paint_grey": {"texture": None, "alpha": False, "color": [0.33, 0.35, 0.37, 1.0]},
+    "paint_black": {"texture": None, "alpha": False, "color": [0.08, 0.08, 0.09, 1.0]},
+    "paint_blue": {"texture": None, "alpha": False, "color": [0.14, 0.24, 0.42, 1.0]},
+    "paint_red": {"texture": None, "alpha": False, "color": [0.55, 0.10, 0.09, 1.0]},
 }
 
 SIDES = 8  # of a round post
@@ -194,6 +211,137 @@ def bus_stop() -> Model:
     return _model("bus_stop", m)
 
 
+def _plate(
+    m: _Mesh, outline: Sequence[tuple[float, float]], inner: float, rim: str, face: str
+) -> None:
+    """A flat sign plate on a post, facing +z: ``outline`` (x, y), counter-clockwise seen
+    from the front, in the ``rim`` colour; the same shape shrunk to ``inner`` about its
+    centre in the ``face`` colour, just in front; a steel back."""
+    z = 0.04
+    cx = sum(x for x, _ in outline) / len(outline)
+    cy = sum(y for _, y in outline) / len(outline)
+    m.face(rim, [(x, y, z) for x, y in outline])
+    m.face(face, [(cx + (x - cx) * inner, cy + (y - cy) * inner, z + 0.004) for x, y in outline])
+    m.face("steel", [(x, y, z - 0.004) for x, y in reversed(outline)])
+
+
+def give_way_sign() -> Model:
+    """A give-way sign: a 0.9 m triangle, point down, red with a white centre, on a
+    2.6 m post. It faces +z."""
+    m = _Mesh()
+    m.post("steel", 0.0, 2.6, 0.03)
+    _plate(m, [(-0.45, 2.6), (0.0, 1.82), (0.45, 2.6)], 0.6, "sign_red", "sign_white")
+    return _model("give_way_sign", m)
+
+
+def stop_sign() -> Model:
+    """A stop sign: a red octagon 0.75 m across with a white rim, on a 2.7 m post. It
+    faces +z. No lettering."""
+    m = _Mesh()
+    m.post("steel", 0.0, 2.7, 0.03)
+    r = 0.375 / math.cos(math.pi / 8)
+    ring = [
+        (
+            r * math.cos(math.pi / 8 + k * math.pi / 4),
+            2.3 + r * math.sin(math.pi / 8 + k * math.pi / 4),
+        )
+        for k in range(8)
+    ]
+    _plate(m, ring, 0.9, "sign_white", "sign_red")
+    return _model("stop_sign", m)
+
+
+def _signal_head(
+    m: _Mesh, body: str, x: float, y: float, z: float, size: float = 0.2, across: bool = False
+) -> None:
+    """A three-lens signal head facing +z: a ``body`` box whose bottom centre is at
+    (``x``, ``y``) and whose back is at ``z``, with red, amber and green lenses ``size``
+    across on its front. Red is on top, or at -x with ``across`` (a head lying on its
+    side)."""
+    long, short, depth = 3 * size + 0.14, size + 0.1, 0.18
+    w, h = (long, short) if across else (short, long)
+    m.box(body, (x - w / 2, y, z), (x + w / 2, y + h, z + depth))
+    r, front = size / 2, z + depth + 0.004
+    for k, lens in enumerate(("lens_red", "lens_amber", "lens_green")):
+        step = (size + 0.02) * (k - 1)
+        cx, cy = (x + step, y + h / 2) if across else (x, y + h / 2 - step)
+        m.face(
+            lens,
+            [
+                (cx + r * math.cos(math.pi / 8 + j * math.pi / 4),
+                 cy + r * math.sin(math.pi / 8 + j * math.pi / 4), front)
+                for j in range(8)
+            ],
+        )  # fmt: skip
+
+
+def traffic_signal() -> Model:
+    """A generic traffic signal: a 3.4 m dark post beside the road with one three-lens
+    head on top, facing +z."""
+    m = _Mesh()
+    m.post("dark", 0.0, 2.7, 0.06)
+    _signal_head(m, "dark", 0.0, 2.7, -0.09)
+    return _model("traffic_signal", m)
+
+
+def _mast_arm_signal(name: str, side: float) -> Model:
+    """A 6 m steel pole with a mast arm reaching 7 m to ``side`` (-1: towards -x, the
+    driver's left; 1: the driver's right) and two yellow heads hanging from it."""
+    m = _Mesh()
+    m.post("steel", 0.0, 6.0, 0.13, 0.1)
+    m.box("steel", (min(0.0, 7.0 * side), 5.6, -0.06), (max(0.0, 7.0 * side), 5.72, 0.06))
+    for x in (3.2, 6.4):
+        _signal_head(m, "signal_yellow", x * side, 4.6, -0.09, size=0.3)
+    return _model(name, m)
+
+
+def traffic_signal_us() -> Model:
+    """A signal as in the USA: a 6 m steel pole with a mast arm reaching 7 m over the
+    road (towards -x, the driver's left where traffic keeps right) and two yellow
+    heads hanging from it, facing +z."""
+    return _mast_arm_signal("traffic_signal_us", -1.0)
+
+
+def traffic_signal_us_left() -> Model:
+    """``traffic_signal_us`` mirrored, for a region that keeps left: the arm reaches
+    towards +x, the driver's right, which is over the road there."""
+    return _mast_arm_signal("traffic_signal_us_left", 1.0)
+
+
+def traffic_signal_fr() -> Model:
+    """A signal as in France: a 3.4 m post with the main head on a black backboard
+    with a white edge, and a small repeater head at the driver's eye height. It faces
+    +z."""
+    m = _Mesh()
+    m.post("dark", 0.0, 2.45, 0.05)
+    m.box("sign_white", (-0.3, 2.37, -0.1), (0.3, 3.4, -0.09))
+    m.box("dark", (-0.27, 2.4, -0.09), (0.27, 3.37, -0.08))
+    _signal_head(m, "dark", 0.0, 2.5, -0.08)
+    _signal_head(m, "dark", 0.0, 1.25, 0.05, size=0.08)
+    return _model("traffic_signal_fr", m)
+
+
+def _hoop(m: _Mesh, z: float) -> None:
+    for x in (-0.35, 0.35):
+        m.post("steel", 0.0, 0.78, 0.025, x=x, z=z)
+    m.box("steel", (-0.375, 0.75, z - 0.025), (0.375, 0.8, z + 0.025))
+
+
+def bike_stand() -> Model:
+    """One bicycle stand: a steel hoop 0.75 m wide and 0.8 m tall, for two bicycles."""
+    m = _Mesh()
+    _hoop(m, 0.0)
+    return _model("bike_stand", m)
+
+
+def bike_rack() -> Model:
+    """Three bicycle stands in a row, 0.9 m apart, for six bicycles."""
+    m = _Mesh()
+    for z in (-0.9, 0.0, 0.9):
+        _hoop(m, z)
+    return _model("bike_rack", m)
+
+
 def bus_shelter() -> Model:
     """A three-sided shelter, 3.2 m by 1.5 m, open towards +z, with a bench inside."""
     m = _Mesh()
@@ -210,17 +358,148 @@ def bus_shelter() -> Model:
     return _model("bus_shelter", m)
 
 
+#: Car body shapes (ADR 0116): length, width and height, the body's top, and where the
+#: cabin starts and ends along the car (0 is the rear, 1 the front), and how far the
+#: rear window and the windscreen lean in at the roof; in metres.
+CAR_SHAPES: dict[str, dict[str, float]] = {
+    "hatch": {
+        "l": 3.9,
+        "w": 1.72,
+        "h": 1.48,
+        "body": 0.85,
+        "c0": 0.02,
+        "c1": 0.70,
+        "r0": 0.30,
+        "r1": 0.50,
+    },
+    "sedan": {
+        "l": 4.6,
+        "w": 1.80,
+        "h": 1.45,
+        "body": 0.85,
+        "c0": 0.20,
+        "c1": 0.70,
+        "r0": 0.45,
+        "r1": 0.50,
+    },
+    "suv": {
+        "l": 4.6,
+        "w": 1.85,
+        "h": 1.70,
+        "body": 0.98,
+        "c0": 0.02,
+        "c1": 0.72,
+        "r0": 0.25,
+        "r1": 0.50,
+    },
+    "ute": {
+        "l": 5.3,
+        "w": 1.85,
+        "h": 1.80,
+        "body": 1.02,
+        "c0": 0.38,
+        "c1": 0.74,
+        "r0": 0.10,
+        "r1": 0.45,
+    },
+    "van": {
+        "l": 5.0,
+        "w": 1.90,
+        "h": 1.95,
+        "body": 1.05,
+        "c0": 0.01,
+        "c1": 0.84,
+        "r0": 0.05,
+        "r1": 0.35,
+    },
+}
+CAR_COLOURS = ("white", "silver", "grey", "black", "blue", "red")
+WHEEL_M = 0.64  # tyre diameter
+
+
+def car(shape: str, colour: str) -> Model:
+    """A parked car: a body box, a cabin that narrows to a painted roof, and four
+    wheel boxes (70 triangles). Its
+    front is +z and it stands centred on the origin."""
+    d = CAR_SHAPES[shape]
+    length, half = d["l"], d["w"] / 2
+    paint = f"paint_{colour}"
+    z0, z1 = -length / 2, length / 2
+    m = _Mesh()
+    m.box(paint, (-half, 0.22, z0), (half, d["body"], z1))
+    c0, c1 = z0 + d["c0"] * length, z0 + d["c1"] * length
+    # The cabin narrows to the roof: four leaning glass faces and a painted top.
+    y0, y1, lean = d["body"], d["h"], 0.13
+    lo = [
+        (-half + 0.06, y0, c0),
+        (half - 0.06, y0, c0),
+        (half - 0.06, y0, c1),
+        (-half + 0.06, y0, c1),
+    ]
+    hi = [
+        (-half + 0.06 + lean, y1, c0 + d["r0"]),
+        (half - 0.06 - lean, y1, c0 + d["r0"]),
+        (half - 0.06 - lean, y1, c1 - d["r1"]),
+        (-half + 0.06 + lean, y1, c1 - d["r1"]),
+    ]
+    for i in range(4):
+        j = (i + 1) % 4
+        m.face("glass", (lo[j], lo[i], hi[i], hi[j]))
+    m.face(paint, (hi[3], hi[2], hi[1], hi[0]))
+    for zc in (z0 + 0.19 * length, z1 - 0.17 * length):
+        for side in (-1.0, 1.0):
+            x0, x1 = sorted((side * (half - 0.2), side * (half + 0.01)))
+            m.box("glass", (x0, 0.0, zc - WHEEL_M / 2), (x1, WHEEL_M, zc + WHEEL_M / 2))
+    return _model(f"car_{shape}_{colour}", m)
+
+
+def _car_maker(shape: str, colour: str) -> Callable[[], Model]:
+    return lambda: car(shape, colour)
+
+
 #: Every model of the library, by name.
 GENERATED_MODELS: dict[str, Callable[[], Model]] = {
+    **{f"car_{sh}_{c}": _car_maker(sh, c) for sh in CAR_SHAPES for c in CAR_COLOURS},
     "bench": bench,
+    "bike_rack": bike_rack,
+    "bike_stand": bike_stand,
     "bollard": bollard,
     "bus_shelter": bus_shelter,
     "bus_stop": bus_stop,
+    "give_way_sign": give_way_sign,
     "path_lamp": path_lamp,
     "power_pole": power_pole,
+    "stop_sign": stop_sign,
     "street_lamp": street_lamp,
+    "traffic_signal": traffic_signal,
+    "traffic_signal_fr": traffic_signal_fr,
+    "traffic_signal_us": traffic_signal_us,
+    "traffic_signal_us_left": traffic_signal_us_left,
     "waste_basket": waste_basket,
 }
+
+
+SIGNALS_PATH = LIBRARY_DIR / "signals.json"
+
+
+def signal_models() -> Mapping[str, Any]:
+    """``library/signals.json``: the signal model by country (ADR 0122)."""
+    doc: Mapping[str, Any] = json.loads(SIGNALS_PATH.read_text(encoding="utf-8"))
+    return doc
+
+
+def signal_model(country: str, override: str | None = None, traffic_side: str = "right") -> str:
+    """The signal model for a region's ``country`` (ISO 3166-1 alpha-2): the style's
+    ``override``, or the country's entry of ``signals.json``, or its default. Where the
+    region keeps left, a model with a ``keep_left`` entry gives way to its mirror image,
+    so that a mast arm reaches over the road."""
+    doc = signal_models()
+    name = override or doc["by_country"].get(country.upper(), doc["default"])
+    if name in GENERATED_MODELS and traffic_side == "left":
+        name = doc["keep_left"].get(name, name)
+    if name not in GENERATED_MODELS:
+        raise ValueError(f"furniture: unknown signal model {name!r}")
+    return str(name)
 
 
 def model_table() -> Mapping[str, Mapping[str, Any]]:

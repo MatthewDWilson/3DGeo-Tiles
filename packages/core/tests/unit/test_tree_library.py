@@ -173,6 +173,7 @@ def test_leaf_and_bark_kinds_from_models_json() -> None:
         "leaf": {"abies": "needle", "acer": "broadleaf"},
         "bark": {"acer": ""},
         "blossom": {},
+        "fruit": {},
     }
     with pytest.raises(ValueError, match="two leaf_card"):
         inst.data_kinds([*models, {"source": "exported", "leaf": "acer", "leaf_card": "needle"}])
@@ -183,7 +184,13 @@ def test_leaf_and_bark_kinds_from_models_json() -> None:
     # a genus may borrow another's bark or the built-in needle leaf (library 1.10.0:
     # Hoheria uses the Plagianthus bark, the stone pine the needle leaf; library 1.13.0:
     # the black pine uses the built-in pine bark)
-    groups = [m for m in stage.TREE_MODELS if m.get("group") and m.get("bark")]
+    # (exported groups only: a generated group, e.g. kauri in library 1.24.0, draws its
+    # module's own materials)
+    groups = [
+        m
+        for m in stage.TREE_MODELS
+        if m.get("group") and m.get("bark") and m.get("source") == "exported"
+    ]
     builtin_bark = {
         k.removeprefix("bark_") for k in inst._BUILTIN_MATERIALS if k.startswith("bark_")
     }
@@ -191,3 +198,23 @@ def test_leaf_and_bark_kinds_from_models_json() -> None:
     assert {"acer", "platanus", "prunus"} <= set(lib["bark"])
     assert not set(lib["leaf"]) & {"oak", "aspen", "pinnate", "needle", "broadleaf", "fine"}
     assert inst._kind_seed("acer") == inst._kind_seed("acer") != inst._kind_seed("tilia")
+
+
+def test_fruit_with_a_photo_ships_the_photo() -> None:
+    """A fruit kind that models.json uses and texture_sources.json lists a photo for must
+    ship that photo, not the generated stand-in (0.129.0 shipped the stand-ins for
+    durian, fig and jackfruit: the textures folder's index missed the photos)."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[4]
+    sources = json.loads(
+        (root / "scripts/spike_instancing/texture_sources.json").read_text(encoding="utf-8")
+    )["textures"]
+    photos = {s["file"] for s in sources}
+    files = _json("library.lock")["files"]
+    for kind, colour in sorted(inst.data_kinds()["fruit"].items()):
+        name = f"{inst.FRUIT_PREFIX}{kind}.png"
+        if name not in photos:
+            continue
+        stand_in = inst.fruit_texture(colour, seed=inst._kind_seed(kind))
+        assert files[name] != hashlib.sha256(stand_in).hexdigest(), name

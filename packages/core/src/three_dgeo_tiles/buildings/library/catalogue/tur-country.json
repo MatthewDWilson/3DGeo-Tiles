@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "tur-apartman": {
+   "description": "The building most people in Türkiye live in: a concrete-frame apartment house (apartman) of four to six storeys, one of an unbroken street front, rendered and painted cream, white or a pastel, a balcony to every flat, shops on the ground floor in main streets, a low hip roof of red tile with solar heaters and satellite dishes.",
+   "evidence": "Statistics: 14% of households live in five-storey and 13% in six-storey buildings; a third of households with a known period live in buildings of 1981-2000 (tur-1). Literature: about 80% of urban households live in concrete-frame blocks of three to seven storeys, storey height 2.7 to 3.0 m, plan about 12 by 18 m, hollow-tile infill, cantilevered balconies and a timber roof over the top slab (tur-8, tur-10). Weight raised from 0.40 to 0.46. Render, tile and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class apartment; sources tur-1;tur-8;tur-10"
+  },
+  "tur-betonarme-ev": {
+   "description": "The ordinary house of villages and small towns: reinforced-concrete frame with hollow-brick infill, two storeys, rendered and painted, a balcony across the upper floor, a low hip roof of red interlocking clay tile carrying a solar water heater.",
+   "evidence": "Statistics: 44% of all buildings have one storey and 30% two (tur-5); the other half of the 2000 stock and 91% of buildings permitted since are concrete frames, 79 to 86% of them with brick infill (tur-4); 17% of households live in two-storey buildings (tur-1). Weight cut from 0.30 to 0.24 to make room for the masonry houses. Render, the tiled hip roof, balcony and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class detached_house; sources tur-1;tur-4;tur-5"
+  },
+  "tur-bitisik-aile-evi": {
+   "description": "One building of a continuous street front in a town or older city district: concrete frame, two or three storeys with a flat for each generation of a family, balconies to the street, sometimes a shop or garage below.",
+   "evidence": "Judgement: the survey found no source for this class, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class terrace_row; no source for this look"
+  },
+  "tur-briket-ahir": {
+   "description": "Low shed for cattle, sheep or poultry of unrendered concrete block or hollow brick with small high openings and a sheet-metal roof.",
+   "evidence": "Statistics: concrete block is the wall of 22% of masonry buildings (tur-4). No source describes animal sheds; form and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class rural_farm; sources tur-4"
+  },
+  "tur-briket-ev": {
+   "description": "One-storey house of grey concrete block (briket), often left unrendered, under a flat slab or earth roof or a light sheet roof; the house of the eastern Mediterranean and the south-east and of poorer town edges.",
+   "evidence": "New in 0.2.0. Statistics: 44% of all buildings have one storey and 30% two (tur-5); half of the buildings of the 2000 census are load-bearing masonry, with walls of brick 40%, concrete block 22%, stone 18% and adobe 14% (tur-4). Block is the leading wall in the eastern Mediterranean and south-east and is still preferred to brick there after 2000 (tur-4). That it is left unrendered, the flat roof, size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class detached_house; sources tur-4;tur-5"
+  },
+  "tur-dukkan": {
+   "description": "One- or two-storey concrete-frame building of small shops with roller shutters and large signs, an office, tea house or store above. The ordinary commercial building of small towns and neighbourhood streets.",
+   "evidence": "Judgement: the survey found no source for this class, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class shop_commercial; no source for this look"
+  },
+  "tur-eski-carsi": {
+   "description": "Row of small stone or timber-fronted shops in an old market quarter (çarşı, arasta), each a single bay with wooden shutters under a continuous tiled roof with deep eaves.",
+   "evidence": "Judgement: the survey found no source for this class, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class shop_commercial; no source for this look"
+  },
+  "tur-eski-sira-ev": {
+   "description": "One house of an old Ottoman-period quarter (Safranbolu, Beypazarı, Bursa, old Ankara): stone ground floor, timber-framed and plastered upper floor that juts over the street with rows of tall windows, wide eaves, barrel-tile roof. Boarded versions stand in Istanbul.",
+   "evidence": "Literature: the traditional town house, timber-framed over a stone ground floor, upper floor projecting, four-pitched roof with wide eaves (tur-12). Weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class terrace_row; sources tur-12"
+  },
+  "tur-gecekondu": {
+   "description": "One of the closely packed self-built houses (gecekondu) on the hillsides of the big cities: brick or block, roughly rendered and colour-washed, a low tiled or sheet roof. Many have been replaced by apartment blocks.",
+   "evidence": "Literature: informal quarters built by migrants since the 1950s, now being replaced by mass housing (tur-13); 60% of Istanbul's dwellings were said to be unlicensed (tur-11). Weight raised from 0.08 to 0.15 on that. Form, materials and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class terrace_row; sources tur-11;tur-13"
+  },
+  "tur-ikiz-villa": {
+   "description": "Semi-detached pair of estate villas (ikiz villa), two storeys and a roof room, white or cream render, balconies, red tile hip roof. Drawn as the pair.",
+   "evidence": "Statistics: buildings permitted in 2001-2015 are 14% of the stock and mostly blocks of flats (tur-4), so the weight was cut from 0.20 to 0.13. Everything else is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class terrace_row; sources tur-4"
+  },
+  "tur-is-hani": {
+   "description": "Five- to seven-storey concrete block of small offices, surgeries and workshops over ground-floor shops and an arcade (iş hanı, pasaj), in the street front of every city centre: bands of windows, render or mosaic between them, the facade crowded with signs.",
+   "evidence": "Judgement: the survey found no source for this class, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class office; no source for this look"
+  },
+  "tur-karadeniz-ahsap-ev": {
+   "description": "Scattered hillside farmhouse of the eastern Black Sea (Rize, Trabzon, Artvin): stone ground floor, upper floor of dark chestnut boards or timber frame filled with stone, wide hip roof; a raised timber granary stands beside it.",
+   "evidence": "Statistics: timber walls are a few per cent of masonry-class buildings and are concentrated on the eastern and central Black Sea (tur-4). Weight cut from 0.08 to 0.06. Form and colours are judgement; the photograph page tur-19 could not be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class rural_farm; sources tur-4"
+  },
+  "tur-kerpic-ahir": {
+   "description": "Mud-brick stable, store or straw barn of the interior plateau with a flat earth roof, the walls eroding where they are not replastered each year.",
+   "evidence": "Statistics: adobe is the wall of 14% of masonry buildings, most in central Anatolia (tur-4); earth roofs (tur-11). Form is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class rural_farm; sources tur-4;tur-11"
+  },
+  "tur-kerpic-ev": {
+   "description": "Single-storey mud-brick house of central, eastern and south-eastern Anatolian villages with a flat earth roof on poplar beams, now often covered by a low sheet-metal roof; few small windows.",
+   "evidence": "Statistics: adobe is the wall of 14% of masonry buildings in the 2000 census, most in central Anatolia, and all but stops after 1990 (tur-4). Literature: earth roofs on beams (tur-11). Weight raised from 0.08 to 0.09. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class detached_house; sources tur-4;tur-11"
+  },
+  "tur-konut-kulesi": {
+   "description": "Point block of twelve to twenty storeys in a mass-housing or developer estate: tunnel-form concrete, pastel render with a few coloured bands, a balcony to each flat and, characteristically, a red hip roof on top.",
+   "evidence": "Statistics: 9.5% of households live in buildings of ten or more storeys (tur-1). Literature: shear-wall blocks of ten to sixteen storeys, about four flats a floor (tur-9). The tiled roof and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class office; sources tur-1;tur-9"
+  },
+  "tur-koy-evi": {
+   "description": "Two-storey village farmhouse: store, stable or tractor space on the ground floor and the dwelling above, reached by an outside stair to a balcony; rendered or part-rendered block and brick, tiled hip roof, an outbuilding wing making an L.",
+   "evidence": "Literature: rural masonry is mostly stone, block and adobe (tur-4); tile on timber or earth roofs (tur-11). Form, render and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class rural_farm; sources tur-4;tur-11"
+  },
+  "tur-mozaik-apartman": {
+   "description": "Apartment building of the 1960s to 1980s faced in small glass mosaic tile (BTB) in beige, pale blue or green, with long balconies and wide windows; typical of the middle-class districts of Istanbul, Ankara and İzmir.",
+   "evidence": "Statistics: 12.6% of households live in buildings from 1980 or earlier (tur-1). The mosaic facing and its share are judgement; the survey found nothing on it.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class apartment; sources tur-1"
+  },
+  "tur-prefabrik-fabrika": {
+   "description": "Factory or warehouse of an organised industrial zone (OSB): precast concrete columns and roof beams, precast wall panels or brick infill with a band of high windows, a low double-pitched sheet roof.",
+   "evidence": "Judgement: the survey found no source for this class, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class industrial; no source for this look"
+  },
+  "tur-sanayi-sitesi": {
+   "description": "Long concrete-frame row of identical small workshops, each a five-metre bay with a roller door and a sign: car repairers, metalworkers and joiners in the small-industry estate of every town.",
+   "evidence": "Judgement: the survey found no source for this class, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class industrial; no source for this look"
+  },
+  "tur-sira-villa": {
+   "description": "One house of a row of three-storey estate villas (tripleks), rendered, with a small front garden and balconies.",
+   "evidence": "Statistics: as for the paired villa (tur-4); weight cut from 0.12 to 0.08. Everything else is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class terrace_row; sources tur-4"
+  },
+  "tur-site-blok": {
+   "description": "Free-standing block of eight to ten storeys in a walled estate (site) or urban-renewal plot: insulated render in two or three colours, glass-fronted balconies, PVC windows, usually still a tiled hip roof.",
+   "evidence": "Statistics: half of households with a known period live in buildings from 2001 or later, and 9.5% in buildings of ten or more storeys (tur-1); new buildings hold 5.1 dwellings each (tur-4). Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class apartment; sources tur-1;tur-4"
+  },
+  "tur-site-villa": {
+   "description": "Two- or three-storey villa in a gated estate (site) on the coasts and city edges: white or cream render, stone-faced base, balconies and a terrace, broken hip roof of red tile, on an L plan.",
+   "evidence": "Statistics: buildings permitted in 2001-2015 are 14% of the stock and hold 5.1 dwellings each, so few are houses (tur-4). The draft's villa and summer-house looks together had 0.34; this look now stands for both at 0.12. Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class detached_house; sources tur-4"
+  },
+  "tur-sivasiz-apartman": {
+   "description": "Apartment house occupied but never rendered, the concrete frame and red hollow brick bare, starter bars standing on the roof slab. Commonest in the east and south-east and on city fringes.",
+   "evidence": "Literature: hollow clay tile or light concrete block infill (tur-8, tur-10); block is the commoner infill in the south-east (tur-4). How many blocks stay unrendered is not recorded; the weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class apartment; sources tur-4;tur-8;tur-10"
+  },
+  "tur-sivasiz-tugla-ev": {
+   "description": "Self-built house left without render: the concrete frame and red hollow-brick infill show, the flat slab on top keeps its starter bars for another storey or carries a light sheet roof.",
+   "evidence": "Statistics: brick is the infill of 79% of framed buildings (tur-4). Literature: hollow clay tile infill (tur-8, tur-10). How many are left unrendered is not recorded; the weight, cut from 0.15 to 0.08, is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class detached_house; sources tur-4;tur-8;tur-10"
+  },
+  "tur-tas-dam": {
+   "description": "Rubble-stone barn, hay store or animal house of the Aegean, Taurus and Anatolian uplands, almost windowless, with a low tile, earth or sheet roof.",
+   "evidence": "Statistics: stone is the wall of 18% of masonry buildings, most in central and eastern Anatolia (tur-4). Weight raised from 0.10 to 0.14. Form is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class rural_farm; sources tur-4"
+  },
+  "tur-tas-koy-evi": {
+   "description": "Two-storey rubble-stone house of Aegean, Mediterranean-mountain and central Anatolian villages, sometimes limewashed, small shuttered windows, a timber balcony, low roof of old barrel tile.",
+   "evidence": "Statistics: stone is the wall of 18% of masonry buildings in the 2000 census, most in central and eastern Anatolia (tur-4). Literature: stone ground floors and four-pitched roofs with wide eaves in traditional houses (tur-12). Weight raised from 0.10 to 0.12. Two storeys, tile and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class detached_house; sources tur-4;tur-12"
+  },
+  "tur-tas-sira-ev": {
+   "description": "One house of a stone-built old town: the cut-stone houses of the Aegean coast (Ayvalık, Foça, Alaçatı) and of Kayseri, Mardin and Gaziantep, the latter with flat roofs.",
+   "evidence": "Judgement: the survey found no source for this class, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class terrace_row; no source for this look"
+  },
+  "tur-toki-blok": {
+   "description": "Block of a state mass-housing estate (TOKİ), tunnel-form concrete, five to eight storeys in its lower variants: plain pastel render with a few bands, small balconies, red hip roof; identical blocks in rows on the edge of every city.",
+   "evidence": "Literature: more than 590,000 dwellings delivered by TOKİ from 1984 to 2017 (tur-14), a few per cent of the 22 million dwellings counted in 2000 and permitted in 2001-2015 (tur-4), so the weight was cut from 0.12 to 0.06; tunnel-form blocks of four to six storeys with precast facade panels (tur-9, tur-10). Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class apartment; sources tur-4;tur-9;tur-10;tur-14"
+  },
+  "tur-yazlik-apartman": {
+   "description": "Three- or four-storey white block of holiday and resort-town flats, deep balconies on every floor, a flat roof crowded with solar water heaters and tanks.",
+   "evidence": "Judgement: the survey found no source on summer-house blocks. Weight cut from 0.10 to 0.08 with the other coastal looks.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class apartment; no source for this look"
+  },
+  "tur-yigma-tugla-ev": {
+   "description": "The older ordinary house of villages, small towns and town edges: one storey of load-bearing brick, rendered and painted white, cream or a pastel, small square windows, a low hip roof of red clay tile or a sheet roof, often with a room added at the back to make an L.",
+   "evidence": "New in 0.2.0. Statistics: 44% of all buildings have one storey and 30% two (tur-5); half of the buildings of the 2000 census are load-bearing masonry, with walls of brick 40%, concrete block 22%, stone 18% and adobe 14% (tur-4). Brick masonry is therefore about a quarter of low buildings, and the draft had no look for it. Literature: masonry houses roofed with tile on timber (tur-11). Render, the roof form, the L plan and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md, region tur-country, class detached_house; sources tur-4;tur-5;tur-11"
+  }
+ }
+}

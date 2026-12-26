@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-hawaii",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "usa-hawaii",
  "name": "Hawaii, United States",
  "description": "Light one-storey timber houses with wide hipped roofs, deep eaves, louvre windows and a lanai, painted white, cream, green and tan; plantation houses on posts under corrugated metal; concrete-block walk-ups with open galleries and concrete apartment towers in Honolulu; shops with canopies over the pavement; metal and block sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "Every look weight is the compiler's judgement: no survey share is used or cited, because the provenance of the survey's residential microdata shares is being redone. The types come from the survey's text; colours, windows, doors, porches and sizes are judgement. The survey has no Hawaii statistic for shops, offices or sheds, no farm evidence and no photograph, so those classes are wholly judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks are taken from national/usa.json. Not yet checked by a person."
+  "note": "Every look weight is the compiler's judgement: no survey share is used or cited, because the provenance of the survey's residential microdata shares is being redone. The types come from the survey's text; colours, windows, doors, porches and sizes are judgement. The survey has no Hawaii statistic for shops, offices or sheds, no farm evidence and no photograph, so those classes are wholly judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks are taken from national/usa.json. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -128,6 +128,21 @@
    "roof_forms": {
     "gable": 0.6,
     "hip": 0.2,
+    "shed": 0.2
+   },
+   "pitch_deg": [
+    10,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.8,
     "shed": 0.2
    },
    "pitch_deg": [

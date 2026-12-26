@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "uga-asian-shophouse": {
+   "description": "The shophouse built by Asian traders from the 1920s to the 1960s in Jinja, Mbale, Masaka, Kampala and the old towns: shop below, dwelling above, a veranda over the pavement, often a dated parapet.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-brick-flats": {
+   "description": "A walk-up block left in bare brick between a concrete frame, lived in before it is finished.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-brick-house": {
+   "description": "The ordinary house of southern and western Uganda: locally burnt clay brick in mud or cement mortar, left unplastered or plastered only at the front, steel or timber windows, an iron-sheet (mabati) roof.",
+   "evidence": "Survey: the weight follows the household surveys: dwelling types in the 2019-20 panel sample (detached 68.2%, hut 15.8%, tenement 10.8%, semi-detached 4.3%; uga-4), walls (burnt brick 45-48%, unburnt brick about 21%, mud and pole 21-28%; uga-1, uga-3, uga-6, uga-7) and roofs (iron sheets 73-78%, thatch 23-27%, tiles 0.3%; uga-1, uga-3, uga-5). Burnt brick is the commonest wall of one-storey buildings (uga-8, uga-12); bare brick is given 0.29 of houses with the L-plan house and plastered brick 0.17 with the bungalow and villa, a split that is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-brick-house-l": {
+   "description": "A larger burnt-brick family house, often built in stages and lived in before it is plastered, with a wing of bedrooms or a store at one end.",
+   "evidence": "Survey: the weight follows the household surveys: dwelling types in the 2019-20 panel sample (detached 68.2%, hut 15.8%, tenement 10.8%, semi-detached 4.3%; uga-4), walls (burnt brick 45-48%, unburnt brick about 21%, mud and pole 21-28%; uga-1, uga-3, uga-6, uga-7) and roofs (iron sheets 73-78%, thatch 23-27%, tiles 0.3%; uga-1, uga-3, uga-5). The same wall as the plain brick house; the L plan and its weight are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-estate-flats": {
+   "description": "A four-storey block of flats in a public estate of the 1960s and 1970s, with open stairs and access balconies.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-estate-semi": {
+   "description": "A pair of houses in a public or company housing estate of the 1950s to 1970s (Kampala, Jinja, railway and sugar-estate quarters).",
+   "evidence": "Survey: tenements (muzigo) are 10.8% of sampled households and semi-detached houses 4.3% (uga-4), which sets the split between rented-room rows and paired or estate houses; urban walls are 88% brick and 10% mud and pole (uga-3), which sets the mud row. Rooms are under 10 m2 (uga-9). The split of brick rows into plastered and bare is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-estate-town-house": {
+   "description": "One house of a row in a gated estate on the edge of Kampala or Entebbe.",
+   "evidence": "Survey: tenements (muzigo) are 10.8% of sampled households and semi-detached houses 4.3% (uga-4), which sets the split between rented-room rows and paired or estate houses; urban walls are 88% brick and 10% mud and pole (uga-3), which sets the mud row. Rooms are under 10 m2 (uga-9). The split of brick rows into plastered and bare is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-farm-brick-house": {
+   "description": "The farmhouse of the banana and coffee country: burnt brick, iron sheets, a swept yard.",
+   "evidence": "Survey: rural households have iron sheets on 71% and thatch on 28% of homes, brick walls on 63% and mud and poles on 34% (uga-3); the farm dwellings' weights already fitted these and are unchanged. Sheds and stores are not described by any source. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-farm-mud-house": {
+   "description": "A mud-and-wattle farmhouse under iron sheets, or grass thatch where sheets are not afforded.",
+   "evidence": "Survey: rural households have iron sheets on 71% and thatch on 28% of homes, brick walls on 63% and mud and poles on 34% (uga-3); the farm dwellings' weights already fitted these and are unchanged. Sheds and stores are not described by any source. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-farm-store": {
+   "description": "A brick store for coffee, maize or beans, with a wide door and small high vents.",
+   "evidence": "Survey: rural households have iron sheets on 71% and thatch on 28% of homes, brick walls on 63% and mud and poles on 34% (uga-3); the farm dwellings' weights already fitted these and are unchanged. Sheds and stores are not described by any source. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-farm-thatched-hut": {
+   "description": "A round sleeping hut, kitchen or granary of a northern or eastern homestead.",
+   "evidence": "Survey: rural households have iron sheets on 71% and thatch on 28% of homes, brick walls on 63% and mud and poles on 34% (uga-3); the farm dwellings' weights already fitted these and are unchanged. Sheds and stores are not described by any source. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-godown": {
+   "description": "The warehouse (godown) of the industrial areas of Kampala, Jinja and the towns: plastered brick or block walls with high vents and a steel-trussed iron-sheet roof.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-kiosk": {
+   "description": "A roadside kiosk or stall of iron sheets or boards on a pole frame.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-modern-apartments": {
+   "description": "A developer's block with lifts in the inner suburbs of Kampala: plaster, tinted glass, glazed or railed balconies.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-mud-brick-house": {
+   "description": "A small house of sun-dried (unburnt) clay brick laid in mud, bare or mud-smeared, with small openings and an iron-sheet roof: common in the countryside and treated as temporary in towns.",
+   "evidence": "Survey: the weight follows the household surveys: dwelling types in the 2019-20 panel sample (detached 68.2%, hut 15.8%, tenement 10.8%, semi-detached 4.3%; uga-4), walls (burnt brick 45-48%, unburnt brick about 21%, mud and pole 21-28%; uga-1, uga-3, uga-6, uga-7) and roofs (iron sheets 73-78%, thatch 23-27%, tiles 0.3%; uga-1, uga-3, uga-5). New in this version: unburnt brick is the wall of about a fifth of sampled households (uga-6) and is described as widely used, mostly rural (uga-8); the draft had no such house. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-mud-room-row": {
+   "description": "One unit of a row of mud-and-wattle rooms in the low-lying informal quarters of Kampala and other towns.",
+   "evidence": "Survey: tenements (muzigo) are 10.8% of sampled households and semi-detached houses 4.3% (uga-4), which sets the split between rented-room rows and paired or estate houses; urban walls are 88% brick and 10% mud and pole (uga-3), which sets the mud row. Rooms are under 10 m2 (uga-9). The split of brick rows into plastered and bare is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-mud-wattle-house": {
+   "description": "A house of mud packed on a frame of poles and reeds, sometimes smeared smooth, with small shuttered openings and an iron-sheet roof: the common rural house and the house of the poorer town quarters.",
+   "evidence": "Survey: the weight follows the household surveys: dwelling types in the 2019-20 panel sample (detached 68.2%, hut 15.8%, tenement 10.8%, semi-detached 4.3%; uga-4), walls (burnt brick 45-48%, unburnt brick about 21%, mud and pole 21-28%; uga-1, uga-3, uga-6, uga-7) and roofs (iron sheets 73-78%, thatch 23-27%, tiles 0.3%; uga-1, uga-3, uga-5). Mud on poles is 21-28% of households; huts take part of that. Size, eaves and pitch follow one measured village house of 6 m by 5 m with a 0.76 m overhang at about 20 degrees (uga-13). A quarter of these roofs are set to thatch so that the pack's thatch share reaches the surveys' 23-27%. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-muzigo-row": {
+   "description": "One unit of a row: the rented room or room-and-parlour (muzigo) of every Ugandan town, a line of plastered brick units each with a steel door and one window under a single-pitch iron-sheet roof.",
+   "evidence": "Survey: tenements (muzigo) are 10.8% of sampled households and semi-detached houses 4.3% (uga-4), which sets the split between rented-room rows and paired or estate houses; urban walls are 88% brick and 10% mud and pole (uga-3), which sets the mud row. Rooms are under 10 m2 (uga-9). The split of brick rows into plastered and bare is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-muzigo-row-brick": {
+   "description": "One unit of a row: the same rented rooms left in unplastered burnt brick.",
+   "evidence": "Survey: tenements (muzigo) are 10.8% of sampled households and semi-detached houses 4.3% (uga-4), which sets the split between rented-room rows and paired or estate houses; urban walls are 88% brick and 10% mud and pole (uga-3), which sets the mud row. Rooms are under 10 m2 (uga-9). The split of brick rows into plastered and bare is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-plastered-bungalow": {
+   "description": "A plastered and painted brick bungalow of the towns and of greater Kampala, with a projecting front room, burglar-barred windows, a small porch and a hipped roof of plain or coloured sheets, in a walled plot.",
+   "evidence": "Survey: the weight follows the household surveys: dwelling types in the 2019-20 panel sample (detached 68.2%, hut 15.8%, tenement 10.8%, semi-detached 4.3%; uga-4), walls (burnt brick 45-48%, unburnt brick about 21%, mud and pole 21-28%; uga-1, uga-3, uga-6, uga-7) and roofs (iron sheets 73-78%, thatch 23-27%, tiles 0.3%; uga-1, uga-3, uga-5). The three-bedroom bungalow is named as Kampala's middle-income house (uga-8). Its share of the burnt-brick houses is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-poultry-house": {
+   "description": "A long, low poultry house with a brick dwarf wall and open mesh above, common round Kampala.",
+   "evidence": "Survey: rural households have iron sheets on 71% and thatch on 28% of homes, brick walls on 63% and mud and poles on 34% (uga-3); the farm dwellings' weights already fitted these and are unchanged. Sheds and stores are not described by any source. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-rendered-tower": {
+   "description": "A tall apartment or hotel block on the Kampala hills: plastered concrete frame with balconies.",
+   "evidence": "Survey: Kampala's 20 tallest completed buildings have 9 to 34 floors with a median of about 14, seven of them from 1965-1980 (uga-14); tower storeys in this class were lowered to 12-18 to fit. The look itself is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-shop-row-veranda": {
+   "description": "The row of lock-up shops of every trading centre: plastered brick, double steel doors opening on a covered veranda, the front painted in the colours of a paint, telecom or drinks brand, a low iron-sheet roof behind a raised front wall.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-shop-with-rooms": {
+   "description": "Shops below and offices, lodgings or flats above on a concrete frame, along the main street of a town.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-shopping-arcade": {
+   "description": "The arcade or plaza of downtown Kampala and the larger towns: five to eight storeys of small shops and offices on a concrete frame, faced in tile, aluminium panel and blue or green glass, open galleries inside.",
+   "evidence": "Survey: the city authority inspected 247 shopping arcades in central Kampala in 2021 (uga-18), which supports the type and a higher weight (0.30 to 0.36); its form, height and facing are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-storeyed-villa": {
+   "description": "The storeyed house of Kampala's newer suburbs and of Wakiso: plastered brick on a concrete frame, a columned porch, balconies, and a steep, much-broken hipped roof of maroon, red or blue tile-pattern sheets.",
+   "evidence": "Survey: the weight follows the household surveys: dwelling types in the 2019-20 panel sample (detached 68.2%, hut 15.8%, tenement 10.8%, semi-detached 4.3%; uga-4), walls (burnt brick 45-48%, unburnt brick about 21%, mud and pole 21-28%; uga-1, uga-3, uga-6, uga-7) and roofs (iron sheets 73-78%, thatch 23-27%, tiles 0.3%; uga-1, uga-3, uga-5). Cut from 0.09 to 0.04: tiles roof 0.3% of sampled homes nationally and 6-18% in Kampala (uga-5, uga-8) and nothing counts two-storey houses. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-student-hostel": {
+   "description": "A private hostel of small rooms on four to six storeys, as crowd the streets round the universities.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-thatched-hut": {
+   "description": "The round mud-walled hut under a conical grass roof, built in groups in a homestead in the north and north-east (Acholi, Lango, Teso, West Nile, Karamoja).",
+   "evidence": "Survey: the weight follows the household surveys: dwelling types in the 2019-20 panel sample (detached 68.2%, hut 15.8%, tenement 10.8%, semi-detached 4.3%; uga-4), walls (burnt brick 45-48%, unburnt brick about 21%, mud and pole 21-28%; uga-1, uga-3, uga-6, uga-7) and roofs (iron sheets 73-78%, thatch 23-27%, tiles 0.3%; uga-1, uga-3, uga-5). Raised from 0.10 to 0.18: huts are 15.8% of sampled households, which is 18% of those in houses and huts (uga-4). The round plan and conical roof are the writer's knowledge; no source opened describes the hut. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-walkup-apartments": {
+   "description": "The rental apartment block of Kampala's suburbs: three or four storeys of plastered brick on a concrete frame, balconies with steel railings, a hipped coloured-sheet roof.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-workshop-shed": {
+   "description": "A small workshop of iron sheets on poles or steel sections, where metalworkers, carpenters and mechanics work (Katwe, Kisenyi and their like).",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  },
+  "uga-zero-grazing-shed": {
+   "description": "A zero-grazing unit or goat house of poles and off-cuts under iron sheets.",
+   "evidence": "Survey: stall-feeding of cattle is a recorded practice (uga-19) but the record read does not describe the shed; the look and its weight are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/UGA.md"
+  }
+ }
+}

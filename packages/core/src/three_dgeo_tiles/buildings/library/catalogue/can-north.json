@@ -1,0 +1,74 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "nor-dark-shed-roof-house": {
+   "description": "A recent boxy two-storey house on piles or a raised pad, clad in charcoal, dark blue or dark red metal or panel under a single-slope roof. The pack's dark look.",
+   "evidence": "Judgement throughout. Dark houses are rare in the North; the look is kept at a low weight as the rules ask. The shed roof takes part of the survey's judgement share for shed roofs (0.15). No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "nor-log-house": {
+   "description": "A house of round or squared logs, stained brown, under a metal gable roof with wide eaves and a porch in front: the old and the new log building of Yukon and the Mackenzie valley.",
+   "evidence": "Judgement throughout: the survey has no evidence for wall materials in the North. Log houses in Yukon and the southern Northwest Territories are from the compiler's own knowledge; the weight is a guess. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "nor-log-outbuilding": {
+   "description": "A small cabin, store or stable of round logs, weathered grey or brown, under a metal gable roof: the outbuilding of a Yukon homestead or a cabin on the land.",
+   "evidence": "Judgement throughout: the survey found no evidence for farm buildings in the North. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "nor-metal-clad-apartment-block": {
+   "description": "A plain three-storey block of flats on piles, clad in ribbed metal in muted or strong colours, with small windows and a flat or single-slope roof.",
+   "evidence": "Apartments under five storeys 0.14 of dwellings: statistics (census 2021). The survey says of this class 'no evidence on their look'; metal cladding, colours, size and the weight are the compiler's judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "nor-metal-clad-service-building": {
+   "description": "A plain two-storey box for a shop, office, health centre or hamlet office, on piles, clad in ribbed metal with few and small windows and a low metal roof.",
+   "evidence": "The survey says only that buildings are few, small and often metal-clad, with no evidence. Everything here is judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "nor-mobile-home": {
+   "description": "A single-wide factory-built home, long and narrow, clad in ribbed metal or vinyl sheet with a skirt round the base and a nearly flat roof, with a small stair or deck at the door.",
+   "evidence": "Movable dwellings 0.05 of dwellings in the territories and 0.08 in Yukon: statistics (census 2021); the weight follows from them. The survey does not describe them; the look, sizes and colours are judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "nor-pile-duplex": {
+   "description": "Two small single-storey dwellings side by side under one low roof, on piles, in painted siding, each with its own stair; drawn as the pair.",
+   "evidence": "Duplexes on piles built as social housing: literature (can-21). Semi-detached share: statistics (census 2021). The single storey, materials, colours, size and the weight are judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "nor-pile-house": {
+   "description": "A small, plain, rectangular house of one storey, prefabricated or framed on site, standing on piles above the permafrost with open air beneath, sided and painted a strong colour, under a low gable roof.",
+   "evidence": "Single-detached houses 0.55 of dwellings: statistics (census 2021). Small rectangular houses on piles with simple forms: literature (can-21). Green and blue paint: the survey's two reference photographs from Iqaluit (can-40, can-44). Storeys, footprint (60 to 120 m2), roof form and pitch: the survey's judgement. Wall and roof materials, the other colours, windows and the weight are the compiler's judgement; the survey found no evidence for materials. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "nor-pile-multiplex-unit": {
+   "description": "One house of a row: a two-storey unit of a five-plex or similar multiplex built as public housing, on piles, in painted siding under a low metal roof, with its own outside stair and door.",
+   "evidence": "Row houses 0.14 of dwellings in the territories and 0.30 in Nunavut, the highest in Canada: statistics (census 2021). Duplexes and five-plexes on piles built as social housing: literature (can-21). Storeys (2): the survey's judgement. Materials, colours, sizes and the weight within the class are the compiler's judgement; the survey has no evidence on roofs, walls or colours. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "nor-siding-bungalow": {
+   "description": "A one-storey wood-frame house in siding on an ordinary foundation, under a low gable roof, with a small wing for the entry or a garage: the usual house of Whitehorse and Yellowknife.",
+   "evidence": "The survey's region note says Whitehorse and Yellowknife look more like small Prairie towns than Nunavut communities do. The look, its materials, colours, the L plan and the weight are judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "nor-timber-false-front-shop": {
+   "description": "A narrow timber shop of one or two storeys with a painted boarded front carried up to hide the gable, a shopfront below and a boardwalk canopy: the gold-rush main streets of Yukon.",
+   "evidence": "Judgement throughout: the survey has no evidence for shops in the North. The type is the same as pr-false-front-shop of can-prairies (literature there), which is not a national look, so it has its own id here. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  }
+ }
+}

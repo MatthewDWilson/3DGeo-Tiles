@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "png-block-townhouse-row": {
+   "description": "One house of a row. The newer three-storey rendered townhouse of Port Moresby's hillsides, with a low single-pitch roof.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Flats and duplexes are an official dwelling type (png-8) and a new estate sells two-storey duplexes and townhouses (png-18).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-bush-material-house": {
+   "description": "The village house of the coast, islands and lowlands, where most Papua New Guineans live: split-palm or woven bamboo walls on a pole frame raised on stilts, under a steep sago-leaf thatch roof.",
+   "evidence": "Survey: two unweighted phone samples of 2021 give walls of woven bamboo, cane or palm on 48% to 57% of homes, plywood or fibro on 27% to 37%, metal sheet on 6%, planks on 4% to 6% and masonry on 2% to 3%; roofs metal 60% to 67% and thatch 26% to 36% (png-1, png-2, png-5, png-6). Phone owners are better off than average (png-7), and no weighted table was reached, so the weight leans on these figures without resting on them. The draft held bush-material houses to 0.18 of houses in all; they are 0.40 now. Thatch was cut from 0.75 to 0.6 of this look's roofs because metal roofs are about as common as woven walls in the samples. Coastal houses on posts are described in png-15 and png-19.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-compound-apartment-block": {
+   "description": "The apartment block of Port Moresby: three or four storeys of rendered concrete with deep balconies under a low iron roof, inside a fenced and guarded compound, often stepped down a hillside.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Apartment blocks are reported in Port Moresby (png-15, png-20).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-compound-townhouse-row": {
+   "description": "One house of a row. The company and rental townhouse of Port Moresby and Lae: a row of two-storey block or sheet-clad units inside a security fence, each with a carport and upper balcony.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Flats and duplexes are an official dwelling type (png-8) and a new estate sells two-storey duplexes and townhouses (png-18).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-high-set-duplex": {
+   "description": "Two high-set sheet-clad dwellings under one roof, drawn as the pair; common staff housing.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Flats and duplexes are an official dwelling type (png-8) and a new estate sells two-storey duplexes and townhouses (png-18).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-high-set-house": {
+   "description": "The standard town house of Port Moresby, Lae and every government station: a light timber-framed house clad in fibre-cement sheet or weatherboard, raised a storey on steel or concrete posts, with louvre windows, an outside stair and a low corrugated iron roof.",
+   "evidence": "Survey: two unweighted phone samples of 2021 give walls of woven bamboo, cane or palm on 48% to 57% of homes, plywood or fibro on 27% to 37%, metal sheet on 6%, planks on 4% to 6% and masonry on 2% to 3%; roofs metal 60% to 67% and thatch 26% to 36% (png-1, png-2, png-5, png-6). Phone owners are better off than average (png-7), and no weighted table was reached, so the weight leans on these figures without resting on them. High-set and low-set houses are the two forms kit suppliers sell (png-17); buyers on a property portal prefer high-set 42% to 16% (png-16), which is a preference, not the stock.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-highlands-house": {
+   "description": "The highlands village house: low, set on the ground, walls of woven cane or split timber, a thick kunai-grass thatch roof and no windows. Many are round or oval. Weathered dark; the darkest house in the pack.",
+   "evidence": "Survey: two unweighted phone samples of 2021 give walls of woven bamboo, cane or palm on 48% to 57% of homes, plywood or fibro on 27% to 37%, metal sheet on 6%, planks on 4% to 6% and masonry on 2% to 3%; roofs metal 60% to 67% and thatch 26% to 36% (png-1, png-2, png-5, png-6). Phone owners are better off than average (png-7), and no weighted table was reached, so the weight leans on these figures without resting on them. Raised from 0.06 to 0.15 with the other bush-material house; the split between the two is judgement. Low, round or oval highland houses under kunai grass are described in png-15 and png-19.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-highlands-village-house": {
+   "description": "The low windowless highlands house of woven cane walls and kunai-grass thatch, among the garden plots.",
+   "evidence": "Survey: two unweighted phone samples of 2021 give walls of woven bamboo, cane or palm on 48% to 57% of homes, plywood or fibro on 27% to 37%, metal sheet on 6%, planks on 4% to 6% and masonry on 2% to 3%; roofs metal 60% to 67% and thatch 26% to 36% (png-1, png-2, png-5, png-6). Phone owners are better off than average (png-7), and no weighted table was reached, so the weight leans on these figures without resting on them. Village walls and roofs are named in the surveys' free answers: pitpit and cane blinds, sago stem, kunai grass, sago leaf, roofing iron (png-3, png-4).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-large-high-set-house": {
+   "description": "The larger senior-staff house: high-set, L-shaped, weatherboard or sheet, with a veranda in the angle and a hipped iron roof.",
+   "evidence": "Survey: two unweighted phone samples of 2021 give walls of woven bamboo, cane or palm on 48% to 57% of homes, plywood or fibro on 27% to 37%, metal sheet on 6%, planks on 4% to 6% and masonry on 2% to 3%; roofs metal 60% to 67% and thatch 26% to 36% (png-1, png-2, png-5, png-6). Phone owners are better off than average (png-7), and no weighted table was reached, so the weight leans on these figures without resting on them. Most buyers want three or four bedrooms (png-16).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-low-set-duplex": {
+   "description": "Two low-set sheet-clad dwellings under one iron roof, drawn as the pair.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Flats and duplexes are an official dwelling type (png-8) and a new estate sells two-storey duplexes and townhouses (png-18).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-low-set-house": {
+   "description": "The smaller government and housing-commission house: the same light sheet-clad house with louvres and an iron roof, on short stumps or a slab.",
+   "evidence": "Survey: two unweighted phone samples of 2021 give walls of woven bamboo, cane or palm on 48% to 57% of homes, plywood or fibro on 27% to 37%, metal sheet on 6%, planks on 4% to 6% and masonry on 2% to 3%; roofs metal 60% to 67% and thatch 26% to 36% (png-1, png-2, png-5, png-6). Phone owners are better off than average (png-7), and no weighted table was reached, so the weight leans on these figures without resting on them. High-set and low-set houses are the two forms kit suppliers sell (png-17).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-market-shelter": {
+   "description": "The town market: long iron roofs on posts over concrete tables, open on all sides.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-modern-block-house": {
+   "description": "The newer executive house of Port Moresby and Lae: two storeys of rendered block with security grilles and an upper veranda under a hipped coloured-steel roof.",
+   "evidence": "Survey: two unweighted phone samples of 2021 give walls of woven bamboo, cane or palm on 48% to 57% of homes, plywood or fibro on 27% to 37%, metal sheet on 6%, planks on 4% to 6% and masonry on 2% to 3%; roofs metal 60% to 67% and thatch 26% to 36% (png-1, png-2, png-5, png-6). Phone owners are better off than average (png-7), and no weighted table was reached, so the weight leans on these figures without resting on them. Masonry is 2% to 3% of walls in the samples, so the draft's 0.10 was cut to 0.04; about a third of houses offered for sale are masonry (png-16).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-open-sided-iron-shed": {
+   "description": "A steel or timber frame with an iron roof and half-height or no walls: workshops, timber yards, produce and vehicle shelters.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Lae is named as the industrial town (png-21).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-plantation-labour-quarters": {
+   "description": "A long single-storey row of rooms for plantation workers, sheet-clad under an iron roof, drawn as the whole row.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Plantation buildings were not found in any source.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-plantation-shed": {
+   "description": "The processing and store shed of an oil palm, copra, cocoa or coffee plantation: corrugated iron on a steel or timber frame.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Plantation buildings were not found in any source.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-rendered-office-block": {
+   "description": "The office building of downtown Port Moresby, Waigani and Lae: three to six storeys of painted concrete with sunshades over bands of windows.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Office buildings are named in downtown Port Moresby (png-27).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-settlement-house": {
+   "description": "The house of the urban settlements where much of the town population lives: a timber frame on short posts walled in corrugated iron, offcut boards or plywood, with a low iron roof.",
+   "evidence": "Survey: two unweighted phone samples of 2021 give walls of woven bamboo, cane or palm on 48% to 57% of homes, plywood or fibro on 27% to 37%, metal sheet on 6%, planks on 4% to 6% and masonry on 2% to 3%; roofs metal 60% to 67% and thatch 26% to 36% (png-1, png-2, png-5, png-6). Phone owners are better off than average (png-7), and no weighted table was reached, so the weight leans on these figures without resting on them. Up to half of townspeople live in settlements (png-13, png-15) and towns hold about 14% of people (png-23), so the draft's 0.20 was halved.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-single-quarters-row": {
+   "description": "One room of a row. A long single-storey row of single rooms opening onto a shared veranda: police, plantation, mission and company quarters.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Flats and duplexes are an official dwelling type (png-8) and a new estate sells two-storey duplexes and townhouses (png-18).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-trade-store": {
+   "description": "The trade store: a single-storey block or iron building with a barred serving front and an awning on posts, in every town, station and roadside market.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-two-storey-flats": {
+   "description": "An older two-storey block of four to eight flats: block below, sheet cladding above, louvres, an outside stair and access balcony.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Apartment blocks are reported in Port Moresby (png-15, png-20).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-two-storey-town-building": {
+   "description": "The two-storey shop and office building of a town centre: painted concrete, grilled shopfronts under an awning, offices above.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-village-bush-house": {
+   "description": "The gardening family's house in a lowland or coastal village: woven or split-palm walls on stilts under sago thatch.",
+   "evidence": "Survey: two unweighted phone samples of 2021 give walls of woven bamboo, cane or palm on 48% to 57% of homes, plywood or fibro on 27% to 37%, metal sheet on 6%, planks on 4% to 6% and masonry on 2% to 3%; roofs metal 60% to 67% and thatch 26% to 36% (png-1, png-2, png-5, png-6). Phone owners are better off than average (png-7), and no weighted table was reached, so the weight leans on these figures without resting on them. Village walls and roofs are named in the surveys' free answers: pitpit and cane blinds, sago stem, kunai grass, sago leaf, roofing iron (png-3, png-4).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  },
+  "png-village-iron-roof-house": {
+   "description": "The \"permanent\" village house: sawn timber or sheet walls on posts under a corrugated iron roof that fills a water tank.",
+   "evidence": "Survey: two unweighted phone samples of 2021 give walls of woven bamboo, cane or palm on 48% to 57% of homes, plywood or fibro on 27% to 37%, metal sheet on 6%, planks on 4% to 6% and masonry on 2% to 3%; roofs metal 60% to 67% and thatch 26% to 36% (png-1, png-2, png-5, png-6). Phone owners are better off than average (png-7), and no weighted table was reached, so the weight leans on these figures without resting on them. Village walls and roofs are named in the surveys' free answers: pitpit and cane blinds, sago stem, kunai grass, sago leaf, roofing iron (png-3, png-4).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PNG.md"
+  }
+ }
+}

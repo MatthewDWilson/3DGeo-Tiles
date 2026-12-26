@@ -1,0 +1,200 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "jpn-alc-factory": {
+   "description": "A modern factory in an industrial estate: lightweight concrete or sandwich panel walls in off-white, a nearly flat metal roof, a band of windows.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class industrial; no source for this look"
+  },
+  "jpn-alc-three-storey-apartment": {
+   "description": "A three-storey steel-frame rental block walled in painted lightweight concrete panels, with an outside stair.",
+   "evidence": "Statistics: 16% of apartment dwellings are in three-storey buildings, 23% of those steel-framed (jpn-3). Weight raised from 0.10 to 0.15. The panel cladding and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class apartment; sources jpn-3"
+  },
+  "jpn-apaato-two-storey": {
+   "description": "The cheap rental block ('apaato'): a long two-storey timber or light-steel building of four to ten small flats in siding, with an outside steel stair and an open gallery to the doors.",
+   "evidence": "Statistics: 25% of apartment dwellings are in two-storey buildings, half of those wooden and 29% steel (jpn-3). Sample survey: new timber and prefabricated apartment buildings hold 7.2 dwellings each and 93% are sided (jpn-7). So few dwellings a building make this the commonest apartment building, about half by the compiler's estimate; the weight was raised from 0.25 to 0.42. Roof, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class apartment; sources jpn-3;jpn-7;jpn-14"
+  },
+  "jpn-danchi-slab": {
+   "description": "The post-war estate block: a five-storey walk-up concrete slab, painted cream or off-white with the block number on the gable, stairs between each pair of flats and balconies along the south.",
+   "evidence": "Literature: public estates from 1955, blocks of up to five storeys without lifts until the 1970s (jpn-15, jpn-24). Statistics: 19% of dwellings date from 1951 to 1980 (jpn-2). Weight cut from 0.15 to 0.10; colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class apartment; sources jpn-2;jpn-15;jpn-24"
+  },
+  "jpn-dark-metal-townhouse": {
+   "description": "One house of a row. A new narrow city house in black or charcoal ribbed metal sheet.",
+   "evidence": "Statistics as for the narrow three-storey house (jpn-3). Its dark metal cladding is judgement; weight 0.04, from 0.05.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class terrace_row; sources jpn-3"
+  },
+  "jpn-farmhouse-kawara": {
+   "description": "The farmhouse of the rice plains: a broad house of plaster and dark timber under a big tiled roof with deep eaves, a wing at right angles, standing in a yard with stores and trees.",
+   "evidence": "Literature: farmhouses with hipped or hip-and-gable roofs, once thatched (jpn-23). The tile covering, L plan, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class rural_farm; sources jpn-23"
+  },
+  "jpn-galvalume-box-house": {
+   "description": "The fashionable new house: a plain box in black, navy or charcoal ribbed galvanised-aluminium sheet with few, small windows to the street and a single low-pitched metal roof with almost no eaves. The dark house of Japan's new suburbs.",
+   "evidence": "New-build sample surveys: all siding other than ceramic, metal included, is on about 10% of new houses (jpn-7), and metal is now the commonest new roof (jpn-8). The weight was cut from 0.10 to 0.04 on that, since new houses are a small part of the stock (jpn-2). That the metal-clad house is dark and box-shaped is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class detached_house; sources jpn-2;jpn-7;jpn-8"
+  },
+  "jpn-kanban-shop-old": {
+   "description": "A pre-war or early post-war timber shop with a flat mortar or sheet-copper front that hides the roof (the front parapet cannot be drawn).",
+   "evidence": "Literature: flat-fronted timber shop-houses faced in copper sheet, mortar or tile, built after 1923 (jpn-17). Weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class shop_commercial; sources jpn-17"
+  },
+  "jpn-kura-storehouse": {
+   "description": "The thick-walled fireproof store of a farm or merchant: white plaster, a tiny shuttered window, a tiled gable roof.",
+   "evidence": "Literature: timber frame under thick clay and white plaster, tile roof, tiled lower walls on some (jpn-25). Weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class rural_farm; sources jpn-25"
+  },
+  "jpn-machiya-townhouse": {
+   "description": "One house of a row. The old merchant town house: a narrow, deep timber front with lattice screens, a low upper floor and a kawara roof with its eaves to the street.",
+   "evidence": "Literature: timber townhouse on a plot 5.4 to 6 m wide and about 20 m deep, lattice front, earth walls, tile roof, one to two storeys (jpn-22). Weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class terrace_row; sources jpn-22"
+  },
+  "jpn-metal-covered-minka": {
+   "description": "A single-storey thatched farmhouse whose steep roof was later covered in red, blue or brown painted sheet metal; common in the north and the hills.",
+   "evidence": "Literature: steep hipped thatch roofs on old farmhouses (jpn-23). That most are now under sheet metal is judgement, as is the weight.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class rural_farm; sources jpn-23"
+  },
+  "jpn-mortar-kawara-house": {
+   "description": "The post-war timber house: sprayed mortar render in cream or grey-beige over a timber frame, a heavy roof of grey, silver or blue glazed kawara tile with deep eaves, often with a lower pent roof between the floors (which the format cannot draw).",
+   "evidence": "Statistics: 52.7% of occupied dwellings are detached, 84% of them two-storey and 88% wooden (jpn-1, jpn-3). 21% of all dwellings date from before 1981, 37% from 1981 to 2000 and 42% from after 2000 (jpn-2), houses not given apart. In 2018, 54% of detached dwellings were wooden with a fire-resistant covering and 39% plain wooden (jpn-4). Literature: mortar on a timber frame was the usual wall until the 1980s, under clay tile (jpn-12, jpn-13, jpn-19). The weight was raised from 0.20 to 0.30 for the share of houses from before 1991. The split from the siding looks, the hip roof, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class detached_house; sources jpn-1;jpn-2;jpn-3;jpn-4;jpn-12;jpn-13;jpn-19"
+  },
+  "jpn-mortar-nagaya": {
+   "description": "One house of a row. The post-war timber row house (nagaya) of the older inner suburbs, in weathered mortar render under tile or sheet metal.",
+   "evidence": "Statistics: 77% of tenement dwellings are in two-storey and 20% in one-storey rows, 67% wooden (jpn-3). Literature: two-storey timber rows in mortar under tile were built in the 1950s and 1960s (jpn-16). Weight raised from 0.20 to 0.30. Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class terrace_row; sources jpn-3;jpn-16"
+  },
+  "jpn-narrow-three-storey-house": {
+   "description": "One house of a row. The city-fringe mini-development house: three storeys on a tiny plot, wall almost touching its neighbours, a car space cut into the ground floor (not drawn).",
+   "evidence": "Statistics: only 3% of tenement dwellings are in rows of three storeys or more; the narrow three-storey house is counted as detached, where 4% of dwellings have three storeys or more, 12% of new houses in Kanto (jpn-3, jpn-7). Weight cut from 0.20 to 0.08. Look and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class terrace_row; sources jpn-3;jpn-7"
+  },
+  "jpn-pencil-building": {
+   "description": "The mixed-tenant building of every Japanese city centre: six to ten storeys on a plot one or two bays wide, tile or panel walls, a shop below and bars, clinics and offices above, signs up the whole height.",
+   "evidence": "Literature: narrow mid-rise buildings filling small plots in large cities (jpn-18). Tile facing, weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class office; sources jpn-18"
+  },
+  "jpn-render-mansion-lowrise": {
+   "description": "A three- or four-storey concrete block of flats on a small city plot, painted or sprayed in pale colours, with balconies on the sunny side.",
+   "evidence": "Statistics: 22% of apartment dwellings are in four- and five-storey buildings, nearly all reinforced concrete (jpn-3). The painted finish and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class apartment; sources jpn-3"
+  },
+  "jpn-roadside-store": {
+   "description": "The convenience store, family restaurant or chemist on a main road: a low flat-roofed box of white or brown panels with a fully glazed front, standing behind its car park.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class shop_commercial; no source for this look"
+  },
+  "jpn-sawtooth-factory": {
+   "description": "An old textile or machine works under a sawtooth roof, in weathered sheet or boards; found in the old weaving and engineering towns.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class industrial; no source for this look"
+  },
+  "jpn-sheet-implement-shed": {
+   "description": "A small open-fronted shed of sheet metal on steel pipe or timber for the tractor and rice machinery.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class rural_farm; no source for this look"
+  },
+  "jpn-shop-house-siding": {
+   "description": "The shop of a local shopping street: a two-storey house with the whole ground floor open as a shopfront under an awning and the family's rooms above.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class shop_commercial; no source for this look"
+  },
+  "jpn-siding-house-gable": {
+   "description": "The ordinary Japanese house since about 1990: a compact two-storey timber-frame box clad in factory-made ceramic siding in cream, beige, pale grey or white, sliding aluminium windows, a low gable roof of thin slate-like sheets or metal. The front door sits under a small canopy.",
+   "evidence": "Statistics: 52.7% of occupied dwellings are detached, 84% of them two-storey and 88% wooden (jpn-1, jpn-3). 21% of all dwellings date from before 1981, 37% from 1981 to 2000 and 42% from after 2000 (jpn-2), houses not given apart. New-build sample surveys: siding on 90% of new houses in 2023, ceramic on 80% (jpn-7); gable roofs 41% of new houses in 2017 and 32% in 2023; slate-like sheet 39%, clay tile 28% and metal 28% of new roofs in 2012 (jpn-8, jpn-9). For that clay tile was added to the roof materials and the weight cut from 0.30 to 0.24 to make room for older houses and the shed-roofed look. Sizes and all colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class detached_house; sources jpn-1;jpn-2;jpn-3;jpn-7;jpn-8;jpn-9"
+  },
+  "jpn-siding-house-hip": {
+   "description": "The same siding-clad two-storey house under a hip roof, common on builder estates of the 1980s to 2000s.",
+   "evidence": "Statistics: 52.7% of occupied dwellings are detached, 84% of them two-storey and 88% wooden (jpn-1, jpn-3). New-build sample surveys: hip roofs 13% of new houses in 2017 and 2023, and more than half of hip roofs in slate-like sheet (jpn-8, jpn-10). The weight (0.14, from 0.17) assumes hips were commoner before 2010, which is judgement, as are sizes and colours.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class detached_house; sources jpn-1;jpn-3;jpn-8;jpn-10"
+  },
+  "jpn-siding-house-l": {
+   "description": "A larger siding-clad house with a projecting front wing, on wider suburban and provincial plots.",
+   "evidence": "Statistics: 52.7% of occupied dwellings are detached, 84% of them two-storey and 88% wooden (jpn-1, jpn-3). New-build sample surveys: siding on 90% of new houses (jpn-7). That larger houses take an L plan, the weight and the colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class detached_house; sources jpn-1;jpn-3;jpn-7"
+  },
+  "jpn-siding-house-shed": {
+   "description": "The new house of the 2010s and 2020s: the same compact two-storey timber box in ceramic siding, under one low slope of coated sheet steel that suits solar panels, with small fixed and opening windows in black frames instead of wide sliding ones.",
+   "evidence": "New in 0.2.0. New-build sample surveys: shed roofs rose from 31% of new houses in 2017 to 42% in 2023, and 70% of shed roofs are metal (jpn-8, jpn-9, jpn-10); black is the commonest new window frame colour at 40% and two windows in three are no longer sliding (jpn-7). Statistics: 23% of all dwellings date from 2011 or later (jpn-2). The weight of 0.08 is those two multiplied, rounded. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class detached_house; sources jpn-2;jpn-7;jpn-8;jpn-9;jpn-10"
+  },
+  "jpn-terrace-house-siding": {
+   "description": "One house of a row. A two-storey rental or estate terrace ('terrace house') of three to six dwellings in siding, each with its own door and small balcony.",
+   "evidence": "Statistics: tenement rows are 2.3% of dwellings; 77% of their dwellings are in two-storey rows, 67% wooden, and 11% date from 2019 or later (jpn-3). The cladding, roof, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class terrace_row; sources jpn-3"
+  },
+  "jpn-three-storey-tile-shop": {
+   "description": "A narrow three-storey concrete or steel building near a station: a shop at street level, a clinic, school or bar above, tiled walls hung with signs.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class shop_commercial; no source for this look"
+  },
+  "jpn-tile-clad-mansion": {
+   "description": "The owner-occupied concrete apartment block ('mansion'): seven to twelve storeys faced in small beige, brown or grey tiles, continuous balconies along the south side and an open access gallery along the north.",
+   "evidence": "Statistics: 43% of apartment dwellings are in buildings of six storeys or more, all reinforced concrete (jpn-3); by building they are few, so the weight was cut from 0.30 to 0.16, on the compiler's estimate of dwellings a building. Literature: concrete condominium blocks built in booms since the 1960s (jpn-21). The tile facing and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class apartment; sources jpn-3;jpn-21"
+  },
+  "jpn-tile-office-block": {
+   "description": "A plain tile-faced office block of the 1970s to 1990s with bands of windows.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class office; no source for this look"
+  },
+  "jpn-timber-barn": {
+   "description": "The barn beside the farmhouse: dark boards or sheet on a timber frame, a wide sliding door, tile or sheet roof.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class rural_farm; no source for this look"
+  },
+  "jpn-timber-kawara-house-l": {
+   "description": "The older house of country towns and villages: dark charred or stained cedar boards below white plaster (one material here), wide sliding openings, a big roof of grey kawara with deep eaves, and a wing at right angles. Many have one storey with a smaller upper floor.",
+   "evidence": "Statistics: 39% of detached dwellings were plain wooden, without fire-resistant covering, in 2018 (jpn-4), and 21% of dwellings date from before 1981 (jpn-2); 11% of detached dwellings have one storey (jpn-3). Literature: earth plaster and boards on older houses, heavy tile roofs (jpn-13, jpn-19). The weight was raised from 0.09 to 0.14 on the first figure. The L plan, the dark boards, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class detached_house; sources jpn-2;jpn-3;jpn-4;jpn-13;jpn-19"
+  },
+  "jpn-tower-mansion": {
+   "description": "The residential tower of the bay areas and station redevelopments: thirty to fifty storeys, square in plan, ringed by continuous balconies with glass fronts.",
+   "evidence": "Statistics: 2.1% of dwellings are in buildings of 15 storeys or more (jpn-3). Literature: about 1,600 residential towers over 60 m, half around Tokyo, most since 1997 (jpn-20). Weight within the class and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class office; sources jpn-3;jpn-20"
+  },
+  "jpn-town-workshop": {
+   "description": "The small factory among houses: a two-storey steel-frame shed in corrugated or ribbed sheet, a wide shutter door to the lane, often with the owner's flat upstairs.",
+   "evidence": "Judgement: the survey found no source for this look, so type, materials, sizes, colours and weight are still the draft writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/JPN.md, region jpn-country, class industrial; no source for this look"
+  }
+ }
+}

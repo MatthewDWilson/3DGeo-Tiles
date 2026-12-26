@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "rwa-adobe-house-sheet": {
+   "description": "The ordinary Rwandan house, in the countryside and on the hillsides of the towns: sun-dried mud brick (rukarakara) with a mud or thin cement plaster, steel door and windows, a low iron-sheet roof.",
+   "evidence": "Survey: the weight follows the 2022 census counts of households by wall material (sun-dried brick with cement 36.3% and without 30.7%, wood with mud without cement 18.1% and with 7.5%, burnt brick 4.0%, cement block 0.6%; rwa-1), the 2023/24 survey beside it (rwa-3), and by roof (iron sheets 74.1%, local clay tiles 25.6%; rwa-1). Walls 'with cement' are read as plastered. Bare mud brick is 28-31% of households; with the tiled mud-brick house this look carries 0.33. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-adobe-house-tile": {
+   "description": "The same mud-brick house roofed with locally fired clay tiles, as is common in the south and west.",
+   "evidence": "Survey: the weight follows the 2022 census counts of households by wall material (sun-dried brick with cement 36.3% and without 30.7%, wood with mud without cement 18.1% and with 7.5%, burnt brick 4.0%, cement block 0.6%; rwa-1), the 2023/24 survey beside it (rwa-3), and by roof (iron sheets 74.1%, local clay tiles 25.6%; rwa-1). Walls 'with cement' are read as plastered. Tile shares across the house looks are set so that the pack's houses reach the census's 26% tiled roofs; tiles lead in the Southern (61%) and Western (41%) Provinces. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-brick-apartments": {
+   "description": "A block of flats in fired face brick with exposed concrete floor bands, as in Kigali's affordable-housing schemes and estates.",
+   "evidence": "Survey: only 0.16% of households (5,317) live in a storeyed building, 3,993 of them in Kigali (rwa-1); no source describes the blocks, so the look and its weight among apartment blocks are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-brick-house": {
+   "description": "A house of fired brick left as face brick with struck joints, a finish much liked in Rwanda for houses as well as schools and offices.",
+   "evidence": "Survey: the weight follows the 2022 census counts of households by wall material (sun-dried brick with cement 36.3% and without 30.7%, wood with mud without cement 18.1% and with 7.5%, burnt brick 4.0%, cement block 0.6%; rwa-1), the 2023/24 survey beside it (rwa-3), and by roof (iron sheets 74.1%, local clay tiles 25.6%; rwa-1). Walls 'with cement' are read as plastered. Cut from 0.10 to 0.06: burnt brick is 4.0-4.5% of households, 9% in towns. A paper's claim that about 75% of buildings are of baked brick (rwa-9) is contradicted by the census. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-brick-office": {
+   "description": "A ministry, district office or institute in fired face brick with concrete bands.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-brick-room-row": {
+   "description": "One unit of a row of rented rooms in unplastered fired brick.",
+   "evidence": "Survey: 9.9% of households share a house, 34% in Kigali (rwa-1); in Kigali's unplanned settlements 68% of dwellings stand in compounds of 2 to 8 units, with mud brick the main wall of 69%, burnt brick or block of 11% and iron sheets on about 99% (rwa-4). Only 0.8% of households live in an integrated model village (rwa-1). Cut from 0.15 to 0.06 on these figures. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-brick-shop-row": {
+   "description": "A row of shops or a small market block in face brick.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-brick-warehouse": {
+   "description": "A warehouse or small factory with plastered or bare brick walls and a steel-trussed sheet roof.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-commercial-complex": {
+   "description": "The newer commercial building of central Kigali: five to eight storeys of shops and offices clad in aluminium composite panel and blue or green glass.",
+   "evidence": "Survey: Kigali City Tower has a four-storey commercial block (rwa-15) and the business district is offices and shops (rwa-17); the look and its weight are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-commercial-house": {
+   "description": "Shops below and offices or lodgings above on a concrete frame, faced in plaster, tile or aluminium panel with tinted glass; towns have replaced many old shop rows with these.",
+   "evidence": "Survey: adobe is not allowed for commercial buildings under the rules of 2019 and 2022 (rwa-8), which fits the look's fired or block walls; its form and weight are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-cow-shed": {
+   "description": "A zero-grazing stall for one or two cows, of poles under sheets or tiles, beside the house.",
+   "evidence": "Survey: rural households in the 2022 census have local tiles on 34% and iron sheets on 66% of homes; sun-dried brick without cement 37.2% and with 27.8%, wood with mud 30.9%, burnt brick 1.8% (rwa-1). The farm dwellings' weights follow these. Sheds, kitchens and stores are not described by any source. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-craft-workshop": {
+   "description": "A long steel-framed roof with part-open sides where carpenters, welders and mechanics work, as built in each district's craft centre.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-eight-in-one": {
+   "description": "Eight dwellings on two storeys with outside stairs and an access balcony, in a government model village.",
+   "evidence": "Survey: only 0.16% of households (5,317) live in a storeyed building, 3,993 of them in Kigali (rwa-1); no source describes the blocks, so the look and its weight among apartment blocks are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-estate-town-house": {
+   "description": "One house of a row in a planned Kigali estate.",
+   "evidence": "Survey: 9.9% of households share a house, 34% in Kigali (rwa-1); in Kigali's unplanned settlements 68% of dwellings stand in compounds of 2 to 8 units, with mud brick the main wall of 69%, burnt brick or block of 11% and iron sheets on about 99% (rwa-4). Only 0.8% of households live in an integrated model village (rwa-1). Planned urban housing holds 6.9% of households (rwa-1) and is mostly detached (rwa-10); the weight is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-farm-adobe-house": {
+   "description": "The farmhouse of the terraced hills: mud brick, mud-plastered, among bananas.",
+   "evidence": "Survey: rural households in the 2022 census have local tiles on 34% and iron sheets on 66% of homes; sun-dried brick without cement 37.2% and with 27.8%, wood with mud 30.9%, burnt brick 1.8% (rwa-1). The farm dwellings' weights follow these. Sheds, kitchens and stores are not described by any source. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-farm-pole-mud-house": {
+   "description": "A small rural house of mud packed on a frame of poles, bare or smeared, under iron sheets or local clay tiles: the home of about three rural households in ten.",
+   "evidence": "Survey: rural households in the 2022 census have local tiles on 34% and iron sheets on 66% of homes; sun-dried brick without cement 37.2% and with 27.8%, wood with mud 30.9%, burnt brick 1.8% (rwa-1). The farm dwellings' weights follow these. Sheds, kitchens and stores are not described by any source. New in this version: the draft's farm dwellings were all mud brick. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-farm-store": {
+   "description": "A cooperative's store for maize, beans or coffee, in fired brick with a wide door.",
+   "evidence": "Survey: rural households in the 2022 census have local tiles on 34% and iron sheets on 66% of homes; sun-dried brick without cement 37.2% and with 27.8%, wood with mud 30.9%, burnt brick 1.8% (rwa-1). The farm dwellings' weights follow these. Sheds, kitchens and stores are not described by any source. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-farm-tile-house": {
+   "description": "A mud-brick farmhouse with a hipped roof of local clay tiles.",
+   "evidence": "Survey: rural households in the 2022 census have local tiles on 34% and iron sheets on 66% of homes; sun-dried brick without cement 37.2% and with 27.8%, wood with mud 30.9%, burnt brick 1.8% (rwa-1). The farm dwellings' weights follow these. Sheds, kitchens and stores are not described by any source. With three in ten of the pole-and-mud farm houses, it gives the farm dwellings the rural 34% of tiled roofs. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-four-in-one": {
+   "description": "Four dwellings in one two-storey block of fired brick with an outside stair, the standard unit of the newer model villages.",
+   "evidence": "Survey: 9.9% of households share a house, 34% in Kigali (rwa-1); in Kigali's unplanned settlements 68% of dwellings stand in compounds of 2 to 8 units, with mud brick the main wall of 69%, burnt brick or block of 11% and iron sheets on about 99% (rwa-4). Only 0.8% of households live in an integrated model village (rwa-1). Cut from 0.15 to 0.06 on these figures. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-kitchen-block": {
+   "description": "A small mud-brick kitchen, store or latrine block behind the house.",
+   "evidence": "Survey: rural households in the 2022 census have local tiles on 34% and iron sheets on 66% of homes; sun-dried brick without cement 37.2% and with 27.8%, wood with mud 30.9%, burnt brick 1.8% (rwa-1). The farm dwellings' weights follow these. Sheds, kitchens and stores are not described by any source. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-modern-apartments": {
+   "description": "A newer block with lifts on a Kigali ridge: plaster, tinted glass and glazed balconies.",
+   "evidence": "Survey: only 0.16% of households (5,317) live in a storeyed building, 3,993 of them in Kigali (rwa-1); no source describes the blocks, so the look and its weight among apartment blocks are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-plastered-house": {
+   "description": "The house of Kigali's planned plots and the secondary cities: plastered brick or block, painted cream or beige, a porch on columns, a hipped roof of blue, red or plain sheets, behind a compound wall.",
+   "evidence": "Survey: the weight follows the 2022 census counts of households by wall material (sun-dried brick with cement 36.3% and without 30.7%, wood with mud without cement 18.1% and with 7.5%, burnt brick 4.0%, cement block 0.6%; rwa-1), the 2023/24 survey beside it (rwa-3), and by roof (iron sheets 74.1%, local clay tiles 25.6%; rwa-1). Walls 'with cement' are read as plastered. Raised from 0.20 to 0.29: with the village house and the villa it carries the 44-50% of households with cement-finished earth walls. A quarter of its roofs are now clay tile and pressed metal tile is removed (industrial tiles are 0.2% of roofs). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-pole-mud-house": {
+   "description": "A small house of mud packed on a pole frame, the poorest rural house. Thatch has all but gone from houses.",
+   "evidence": "Survey: the weight follows the 2022 census counts of households by wall material (sun-dried brick with cement 36.3% and without 30.7%, wood with mud without cement 18.1% and with 7.5%, burnt brick 4.0%, cement block 0.6%; rwa-1), the 2023/24 survey beside it (rwa-3), and by roof (iron sheets 74.1%, local clay tiles 25.6%; rwa-1). Walls 'with cement' are read as plastered. Raised from 0.06 to 0.17: bare wood-and-mud walls are 16-18% of households, 23% of rural ones. Three in ten of its roofs are set to tile, as in dispersed rural housing (rwa-3). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-room-row": {
+   "description": "One unit of a row: rented rooms on the steep unplanned hillsides of Kigali and the towns, mud brick with a cement plaster, a steel door and one window each.",
+   "evidence": "Survey: 9.9% of households share a house, 34% in Kigali (rwa-1); in Kigali's unplanned settlements 68% of dwellings stand in compounds of 2 to 8 units, with mud brick the main wall of 69%, burnt brick or block of 11% and iron sheets on about 99% (rwa-4). Only 0.8% of households live in an integrated model village (rwa-1). Raised from 0.40 to 0.62 on these figures. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-shop-row": {
+   "description": "The row of shops of a trading centre or town street: plastered brick, double steel doors, a covered veranda, the front painted in brand colours.",
+   "evidence": "Survey: adobe is not allowed for commercial buildings under the rules of 2019 and 2022 (rwa-8); older shop rows are not described by any source, and the look and its weight are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-two-in-one": {
+   "description": "A pair of dwellings under one roof, as built in numbers in government model villages.",
+   "evidence": "Survey: 9.9% of households share a house, 34% in Kigali (rwa-1); in Kigali's unplanned settlements 68% of dwellings stand in compounds of 2 to 8 units, with mud brick the main wall of 69%, burnt brick or block of 11% and iron sheets on about 99% (rwa-4). Only 0.8% of households live in an integrated model village (rwa-1). The model-village pair keeps about its weight because private paired houses are counted with it; that is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-villa": {
+   "description": "The two-storey villa of Kigali's better districts (Nyarutarama, Kibagabaga, Gacuriro): plastered and painted, with stone or brick trim, balconies and a hipped roof.",
+   "evidence": "Survey: the weight follows the 2022 census counts of households by wall material (sun-dried brick with cement 36.3% and without 30.7%, wood with mud without cement 18.1% and with 7.5%, burnt brick 4.0%, cement block 0.6%; rwa-1), the 2023/24 survey beside it (rwa-3), and by roof (iron sheets 74.1%, local clay tiles 25.6%; rwa-1). Walls 'with cement' are read as plastered. Cut from 0.10 to 0.03: storeyed buildings house 0.16% of households, and Kigali's planned estates (6.9% of households) are described as mostly one storey (rwa-10). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-village-house": {
+   "description": "One of the identical small houses set in rows along a road in a planned village: mud brick or block, plastered, an iron-sheet roof.",
+   "evidence": "Survey: the weight follows the 2022 census counts of households by wall material (sun-dried brick with cement 36.3% and without 30.7%, wood with mud without cement 18.1% and with 7.5%, burnt brick 4.0%, cement block 0.6%; rwa-1), the 2023/24 survey beside it (rwa-3), and by roof (iron sheets 74.1%, local clay tiles 25.6%; rwa-1). Walls 'with cement' are read as plastered. Two households in three live in a planned village (rwa-1), but in ordinary houses: the identical model house is a small part, and its weight (0.12) is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  },
+  "rwa-walkup-apartments": {
+   "description": "A three- or four-storey rental block in Kigali: plastered brick on a concrete frame, railed balconies, a low hipped sheet roof.",
+   "evidence": "Survey: only 0.16% of households (5,317) live in a storeyed building, 3,993 of them in Kigali (rwa-1); no source describes the blocks, so the look and its weight among apartment blocks are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/RWA.md"
+  }
+ }
+}

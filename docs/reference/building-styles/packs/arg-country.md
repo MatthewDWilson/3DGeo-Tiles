@@ -1,0 +1,12 @@
+# arg-country (Argentina): revised from the survey, version 0.2.0
+- Looks: 49 (32 own `arg-`, 17 shared `intl-`). Houses 7, attached 6, apartments 6, shops 7, mid-rise 6, towers 5, sheds 6, farm 6. Confidence: low.
+- Survey: `ARG.md`, 25 sources, 4 statistics. Strongest: the weighted frequencies of the 2014-15 national household survey (walls, render, roof covering; arg-1) and the 2022 census shares of houses and flats (arg-2).
+- Change 1, the tiled chalet cut: tile or slate roofs 8.5% of households, about one house in ten. `arg-chalet-teja` 0.28 to 0.09, `arg-duplex-teja` 0.12 to 0.08.
+- Change 2, the flat-roofed house doubled: membrane and bare slab roof 61% of households, about half of houses. `arg-casa-cajon-losa` 0.22 to 0.45 with a mostly membrane roof; `arg-casa-chapa` 0.18 to 0.23 (sheet is about a third of houses); `no_lidar` detached roofs to 52% flat.
+- Change 3, unrendered walls cut: 12.2% of households have no render or cladding outside. Facing-brick and bare hollow-brick looks from 0.24 to 0.15 in both house classes; `arg-ph-dos-plantas` 0.30 to 0.39.
+- Also: `intl-precast-apartment-block` dropped (no source describes large-panel blocks); `arg-monoblock` 0.16 to 0.20; residential towers weighted up (the tallest buildings are mainly residential); `arg-rancho-adobe` resized and flat-roofed after the Cuyo adobe report.
+- Unchanged for lack of evidence: shops, mid-rise, sheds, farm weights; every palette, window and door; the weight of pre-1930 types (no age statistic found).
+- Still judgement: taking flats out of the roof shares, bare hollow brick against facing brick, storeys, the split of apartment kinds, all colours, all non-residential classes. No photograph was viewed.
+- Regions that would need their own pack: Buenos Aires city (three quarters flats); the north-west and Cuyo (adobe, earth roofs, earthquake-code low houses); Córdoba (exposed brick); the north-east (timber); Patagonia (timber, steep sheet roofs).
+- Materials missing: an earth roof (cane and mud) for the north-west, drawn as slab; roller blinds are drawn as shutters.
+- Not expressible: blind party walls, the cut-off corner (ochava), side patios, parapet mouldings and domes, arched sheet roofs, mixed stone and render fronts, open-sided shelters.

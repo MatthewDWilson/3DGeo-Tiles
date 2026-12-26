@@ -1,0 +1,206 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "tha-akhan-samnakngan": {
+   "description": "Mid-rise office, bank, hospital, school or government building with a concrete frame and painted rendered walls, rows of windows under sun-shading ledges, and a flat roof or a shallow tiled hip.",
+   "evidence": "Survey THA.md: no statistics; taller shophouse blocks housing hotels and offices are described in tha-9. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class office"
+  },
+  "tha-apartment-ha-chan": {
+   "description": "Four- or five-storey walk-up block of small rental rooms: painted render on a concrete frame, a narrow balcony with a laundry rail and air-conditioner unit to each room, and a flat or low hipped roof.",
+   "evidence": "Survey THA.md: 7.3% of households live in a condominium unit or flat, 24.6% in Greater Bangkok (tha-1). No count of blocks by height or kind: type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class apartment"
+  },
+  "tha-baan-block-sangkasi": {
+   "description": "Small single-storey house of rendered or bare concrete block with a low corrugated metal roof, on town edges and in villages.",
+   "evidence": "Survey THA.md: 70.3% of households live in detached houses (tha-1); cement blocks are the main wall of 19.1% and zinc sheet the main roof of 34.3% of surveyed households (tha-4, tha-5). The weight of this look is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class detached_house"
+  },
+  "tha-baan-chan-diao": {
+   "description": "Single-storey detached house of rendered brick or block with a concrete frame, sliding aluminium windows, a tiled front terrace and a gabled or hipped roof of coloured concrete tiles (red, brown, blue or green).",
+   "evidence": "Survey THA.md: 70.3% of households live in detached houses (tha-1); masonry houses are about 60% of detached houses (derived from tha-1); sampled northern and southern houses were single-storey with concrete or block walls (tha-6); tiles are the main roof of 60.5% of surveyed households (tha-4). The share of this look among masonry houses is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class detached_house"
+  },
+  "tha-baan-chonnabot-pun": {
+   "description": "Newer village house: single storey of rendered block on a concrete slab, brightly painted, with a tiled terrace and a gabled roof of coloured metal sheet or concrete tile.",
+   "evidence": "Survey THA.md: masonry is 53% of dwellings in the north and north-east and over 80% in the south (tha-2); new rural houses are single-storey with concrete walls (tha-6). Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class rural_farm"
+  },
+  "tha-baan-faet": {
+   "description": "A pair of two-storey semi-detached estate houses, rendered in white or cream under gabled concrete tile roofs.",
+   "evidence": "Survey THA.md: 7.7% of households live in a townhouse or twin house (24.5% in Greater Bangkok) and 14.1% in a shophouse or row house (tha-1); public housing builds twin houses and townhouses (tha-6). The weight of this look is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class terrace_row"
+  },
+  "tha-baan-khrueng-tuek-khrueng-mai": {
+   "description": "Two-storey house with a rendered masonry ground floor and a timber-board upper floor under a gabled roof of metal sheet or tiles: the older stilt house with its under-floor walled in, common in provincial towns and villages.",
+   "evidence": "Survey THA.md: 70.3% of households live in detached houses (tha-1); 18.9% of dwellings are part brick and part wood (40.1% in the north-east, 24.5% in the north; tha-1, tha-2), about 27% of detached houses (derived): the weight follows. Sampled north-eastern houses were mostly two-storey in wood, concrete or both (tha-6). Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class detached_house"
+  },
+  "tha-baan-mai-yok-phuen": {
+   "description": "Timber-board house raised a full storey on posts, with an open under-floor, an outside stair to a veranda and a steep gabled roof of metal sheet or tiles; the country house of the north, the north-east and the central plain.",
+   "evidence": "Survey THA.md: 70.3% of households live in detached houses (tha-1); 9.2% of dwellings are of wood (21.1% in the north; tha-1, tha-2), about 13% of detached houses (derived): the weight follows. Form from tha-11 and tha-12. Wooden dwellings fell by 31% from 2000 to 2010 (tha-6). Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class detached_house"
+  },
+  "tha-baan-modern": {
+   "description": "Two-storey 'modern style' house in white and grey render with dark window frames, timber-look panels and a mono-pitch or flat roof.",
+   "evidence": "Survey THA.md: 70.3% of households live in detached houses (tha-1); 71.6% of dwellings are brick or concrete (tha-1), about 60% of detached houses (derived), which is shared among the masonry looks by judgement. Construction as in tha-8 (concrete frame, brick or block infill, steel roof trusses). Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class detached_house"
+  },
+  "tha-baan-modern-dark": {
+   "description": "The 'modern style' or loft-style house in charcoal render or dark metal sheet. Dark houses are rare in Thailand; this is the one low-weight dark look.",
+   "evidence": "Survey THA.md: 70.3% of households live in detached houses (tha-1); 71.6% of dwellings are brick or concrete (tha-1), about 60% of detached houses (derived), which is shared among the masonry looks by judgement. Construction as in tha-8 (concrete frame, brick or block infill, steel roof trusses). Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class detached_house"
+  },
+  "tha-baan-song-chan": {
+   "description": "Two-storey detached house of the housing estates (moo baan): rendered in white or cream, with a projecting front wing, a carport, a small upstairs balcony and steep gabled and hipped concrete tile roofs.",
+   "evidence": "Survey THA.md: 70.3% of households live in detached houses (tha-1); 71.6% of dwellings are brick or concrete (tha-1), about 60% of detached houses (derived), which is shared among the masonry looks by judgement. Construction as in tha-8 (concrete frame, brick or block infill, steel roof trusses). Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class detached_house"
+  },
+  "tha-baan-suan-khrueng-tuek": {
+   "description": "Two-storey farmhouse of the north and north-east: the old timber house on posts with its under-floor walled in with rendered block, a timber-board upper floor and a gabled metal sheet roof. Now the commonest older farmhouse.",
+   "evidence": "Survey THA.md: added by the survey: in the north-east 40.1% and in the north 24.5% of dwellings are part brick and part wood, against 6.7% and 21.1% of wood (tha-2), so the half-masonry house is the commoner older farmhouse. Its weight against the non-dwelling farm looks is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class rural_farm"
+  },
+  "tha-baan-suan-mai": {
+   "description": "Farmhouse of timber boards raised on posts, with the under-floor used for a loom, a cart or cattle and part walled in with block, under a steep metal or tile roof.",
+   "evidence": "Survey THA.md: wood is 6.7% of dwellings in the north-east and 21.1% in the north (tha-2), so the weight is cut from 0.30 to 0.14. Form from tha-11. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class rural_farm"
+  },
+  "tha-condo-paet-chan": {
+   "description": "Seven- or eight-storey condominium block built just under the 23 m height limit for narrow streets: white and grey painted concrete with glass-fronted balconies, often two blocks facing across a pool.",
+   "evidence": "Survey THA.md: 7.3% of households live in a condominium unit or flat, 24.6% in Greater Bangkok (tha-1). No count of blocks by height or kind: type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class apartment"
+  },
+  "tha-condo-tower": {
+   "description": "Condominium tower of 25 to 45 storeys in white or grey painted concrete with glass-fronted balconies to every flat, over a car-park podium, along Bangkok's rail lines and in Pattaya, Chiang Mai and Phuket.",
+   "evidence": "Survey THA.md: Bangkok has 581 buildings over 90 m (tha-16). Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class apartment and office"
+  },
+  "tha-flat-kheha": {
+   "description": "Five-storey walk-up block of the public housing estates (Din Daeng, Khlong Chan, Baan Eua-Arthorn and the like): long painted blocks with access corridors and laundry on every balcony.",
+   "evidence": "Survey THA.md: public housing blocks are brick-walled concrete frames (tha-6); 7.3% of households live in flats (tha-1). The weight is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class apartment"
+  },
+  "tha-hong-thaeo-chan-diao": {
+   "description": "A single-storey row of one-room rental dwellings (hong thaeo), each with a door and a window onto a shared concrete apron, in rendered block under one long low roof. Drawn as the whole row.",
+   "evidence": "Survey THA.md: 7.7% of households live in a townhouse or twin house (24.5% in Greater Bangkok) and 14.1% in a shophouse or row house (tha-1); public housing builds twin houses and townhouses (tha-6). The weight of this look is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class terrace_row"
+  },
+  "tha-hong-thaeo-mai": {
+   "description": "One house of a row. Two-storey timber-board row house of old market streets and canal-side communities, with folding doors below, shuttered windows above and a metal roof.",
+   "evidence": "Survey THA.md: timber row houses were replaced by concrete ones from the 1960s (tha-9). The weight is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class terrace_row"
+  },
+  "tha-mansion-kao": {
+   "description": "Six- to eight-storey rental block of the 1980s and 1990s, weathered painted render with small balconies, window cages and a shop or car park at ground level.",
+   "evidence": "Survey THA.md: 7.3% of households live in a condominium unit or flat, 24.6% in Greater Bangkok (tha-1). No count of blocks by height or kind: type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class apartment"
+  },
+  "tha-phoeng": {
+   "description": "Open-sided shelter of posts under a mono-pitch or gabled metal roof, for a tractor, cattle or crop sorting.",
+   "evidence": "Survey THA.md: nothing was found on farm buildings other than houses. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class rural_farm"
+  },
+  "tha-ran-chan-diao": {
+   "description": "Single-storey roadside shop, eating place or repair shop: a block or steel-framed shed with an open or shuttered front and a wide metal roof and awning.",
+   "evidence": "Survey THA.md: 14.1% of households live in a shophouse, row house or commercial building (tha-1); no count of buildings. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class shop_commercial"
+  },
+  "tha-rong-liang-sat": {
+   "description": "Long narrow poultry or pig house, open-sided with curtains or closed with fans at one end, under a low metal roof, usually several side by side.",
+   "evidence": "Survey THA.md: nothing was found on farm buildings other than houses. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class rural_farm"
+  },
+  "tha-rong-ngan-ko-it": {
+   "description": "Factory or warehouse with rendered block walls to part height and metal sheet above, between concrete or steel columns, with roller doors and a gabled metal roof.",
+   "evidence": "Survey THA.md: 62 industrial estates (tha-19); steel-framed factories (tha-7). Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class industrial"
+  },
+  "tha-rong-si": {
+   "description": "Rice mill: a tall metal-sheet-clad mill building with a raised roof vent, beside lower stores and a drying yard, in the rice plains.",
+   "evidence": "Survey THA.md: 62 industrial estates (tha-19); steel-framed factories (tha-7). Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class industrial"
+  },
+  "tha-ruean-thaeo-mai": {
+   "description": "One unit of a row. Two-storey timber-board shophouse of old market towns, with folding timber doors across the shop front, a boarded upper floor and a metal roof.",
+   "evidence": "Survey THA.md: the timber shophouse came before the concrete one (tha-9). The weight is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class shop_commercial"
+  },
+  "tha-townhome-sam-chan": {
+   "description": "One house of a row. Three-storey townhome of the newer estates in white and grey render, with a carport, tall windows and a concrete tile or metal roof.",
+   "evidence": "Survey THA.md: 7.7% of households live in a townhouse or twin house (24.5% in Greater Bangkok) and 14.1% in a shophouse or row house (tha-1); public housing builds twin houses and townhouses (tha-6). The weight of this look is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class terrace_row"
+  },
+  "tha-townhouse-kao": {
+   "description": "One house of a row. Older two-storey townhouse with a weathered rendered front, steel window cages, awnings and a fibre cement roof.",
+   "evidence": "Survey THA.md: 7.7% of households live in a townhouse or twin house (24.5% in Greater Bangkok) and 14.1% in a shophouse or row house (tha-1); public housing builds twin houses and townhouses (tha-6). The weight of this look is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class terrace_row"
+  },
+  "tha-townhouse-song-chan": {
+   "description": "One house of a row. Two-storey townhouse 4 to 5.5 m wide: a rendered front with a carport behind a steel gate, a window or small balcony above, and a continuous gabled concrete tile or fibre cement roof. The ordinary suburban dwelling of Bangkok and the provincial cities.",
+   "evidence": "Survey THA.md: 7.7% of households live in a townhouse or twin house (24.5% in Greater Bangkok) and 14.1% in a shophouse or row house (tha-1); public housing builds twin houses and townhouses (tha-6). The weight of this look is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class terrace_row"
+  },
+  "tha-tuek-thaeo": {
+   "description": "One unit of a row. The tuek thaeo: a concrete-frame shophouse 4 m wide and 12 m deep, of three or four storeys, with a shop behind folding steel shutters, rooms above behind windows, balconies, steel cages and signboards, and a flat roof, often built over. The developers' standard from the 1960s; lines the main streets of every Thai town.",
+   "evidence": "Survey THA.md: the concrete shophouse, standard from the 1960s, up to four storeys, units of 4 m or 5 m by 12 m, fronts later caged in steel (tha-9, tha-10); lines most streets of Bangkok (tha-16). The weight is judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class shop_commercial"
+  },
+  "tha-tuek-thaeo-ha-chan": {
+   "description": "A row of five- or six-storey shophouses built as one block: shops below, offices, rooms or small hotels above, rendered and painted, thick with signboards and air-conditioner units.",
+   "evidence": "Survey THA.md: no statistics; taller shophouse blocks housing hotels and offices are described in tha-9. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class office"
+  },
+  "tha-tuek-thaeo-song-chan": {
+   "description": "One unit of a row. Two-storey masonry shophouse of small towns and older streets, with a shuttered shop below, a room above and a pitched fibre cement or tile roof.",
+   "evidence": "Survey THA.md: 14.1% of households live in a shophouse, row house or commercial building (tha-1); no count of buildings. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class shop_commercial"
+  },
+  "tha-u-som": {
+   "description": "Small repair garage, metal shop or depot: block side walls, an open or shuttered front and a wide low metal roof.",
+   "evidence": "Survey THA.md: 62 industrial estates (tha-19); steel-framed factories (tha-7). Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class industrial"
+  },
+  "tha-yung-khao": {
+   "description": "Small timber rice barn raised on posts beside the house, with boarded walls framed on the outside and a gabled metal roof.",
+   "evidence": "Survey THA.md: nothing was found on farm buildings other than houses. Type and weight are judgement. Sizes, colours, windows and doors are the writer's judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/THA.md, tha-country, class rural_farm"
+  }
+ }
+}

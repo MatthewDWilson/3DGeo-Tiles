@@ -1,0 +1,11 @@
+# slv-country (El Salvador) 0.2.0: revised from the country survey (SLV.md: 16 sources, 3 statistics); confidence low
+- Looks: 46 (27 own `slv-`, 19 shared `intl-`). Houses 7 (2 L-plan), attached 6, apartments 5, shops 7, mid-rise 5, towers 4, sheds 6, farm 6. No look is added or dropped; all ids are kept. Written by `hti2_gen_slv.py`.
+- Change 1, roofs: the 2024 census has metal sheet on 58% of roofs, asbestos-cement on 25% and tile on 13% (slv-1). The shared house roof moves from sheet 0.5, fibre-cement 0.35, tile 0.15 to 0.55, 0.38, 0.07; the two-storey house loses most of its slab (0.4 to 0.2); tile falls in the town house (0.75 to 0.6).
+- Change 2, adobe and sheet walls: adobe 11.2% and metal sheet 7.9% of walls in 2024 (slv-2). `slv-casa-adobe-teja` rises from 0.10 to 0.12, the sheet house stays at 0.08; the estate and two-storey houses give way.
+- Change 3, bahareque and towers: bahareque fell to about 5% of buildings by 2004 (slv-5); `slv-casa-rural-bahareque` falls from 0.10 to 0.05 and the rural masonry house rises to 0.33. The tallest towers have 19 or 20 floors (slv-8, slv-9); shared towers are set to 16 to 20 storeys.
+- Strongest sources: press reports of the 2024 census with the central bank's figures (slv-1, slv-2); World Housing Encyclopedia reports 14 and 141 (slv-4, slv-5); the JSCE report on the 2001 earthquakes (slv-6); ORMUSA's free-zone list (slv-3).
+- Confidence stays low: the census figures are second-hand (press), not tables, and flats are only counted (1.9%); the apartment looks rest on no statistics.
+- Still judgement: brick against block, rendered against bare; every colour, window and size; the rural split of every material; all row-house, apartment, shop, mid-rise, tower, shed and farm-shed weights. No photograph could be viewed.
+- Regions needing their own pack: the San Salvador metropolitan area (estates, walk-ups, towers, free zones; adobe prohibited); the rural north, east and coffee hills (adobe and bahareque).
+- Materials missing: cane-and-mud (bahareque), drawn as `adobe`; pressed (embossed) metal sheet walling.
+- Not expressible: a painted front with bare sides, a grilled porch or carport in front of a row house (drawn as a recessed porch), window grilles, open stairs of walk-up blocks, a tile front slope before a sheet roof, open-sided sheds.

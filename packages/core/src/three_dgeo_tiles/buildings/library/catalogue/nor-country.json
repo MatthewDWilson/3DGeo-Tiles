@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "nor-blokk-tegl-1965": {
+   "description": "Four-storey block of the 1960s and 1970s with brick gables and long balcony fronts.",
+   "evidence": "Industrialised blocks of the 1960s and 1970s are from nor-8 and nor-27; 22% of block dwellings are from 1961-1980 (nor-3), shared with the precast slab block. Brick facing is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-bygaard-pusset": {
+   "description": "Four- or five-storey rendered brick street block in warm pale colours; inner Oslo, Bergen and Trondheim.",
+   "evidence": "Tenements of three to five storeys (nor-12) in plastered brick (nor-23), Oslo above all (nor-7); 16% of block dwellings are from before 1946 (nor-3). Colours are judgement, guided by Bergen's muted light tones (nor-25).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-driftsbygning-ny": {
+   "description": "Wide new cowhouse or sheep house, boarded red or grey over concrete walls, low metal roof.",
+   "evidence": "Newer low livestock buildings with separate feed stores are from nor-19. Cladding, colours and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-farget-trehus": {
+   "description": "Two-storey house in vertical boarding painted red, ochre, grey, blue or green with white trim, often with a wing or a projecting entrance.",
+   "evidence": "Timber cladding as the rule is from literature (nor-7, nor-13, nor-15); ochre, red and later colours from nor-24. Its weight against the white house is judgement; no statistics on colour exist. Colours, sizes and roof materials are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-ferdighus-1970": {
+   "description": "Long single-storey house on a basement set into the slope, brown or dark stained vertical boards, low roof with wide eaves: the factory-built house of the 1970s and 1980s estates. Dark variant in most cases.",
+   "evidence": "Its weight follows the construction periods of detached dwellings in the 2026 statistics (nor-3): 45% of detached dwellings are from 1961-1990, and 85-90% of new houses in 1990 were catalogue houses (nor-5, nor-10), so the weight was raised from 0.15 to 0.25 and the palette widened to repainted houses. Brown stain is the writer's knowledge; no page opened confirms it. Colours, sizes and roof materials are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-firemannsbolig": {
+   "description": "Two-storey timber house of four flats with a shared middle entrance; workers' and co-operative housing of 1920 to 1960.",
+   "evidence": "Moved here from the apartment class: the statistics count houses with three or more dwellings with row houses, not with blocks (nor-3). The look and the weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-forretningsgaard-lav-pusset": {
+   "description": "Two- or three-storey rendered masonry building of a town centre, the usual rebuilding after town fires and the war.",
+   "evidence": "Wholly judgement: no source on shops was found.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-forretningsgaard-mur": {
+   "description": "Four- to six-storey rendered building with shops below.",
+   "evidence": "Plastered brick city blocks are from nor-12 and nor-23; everything else is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-funkis-ny": {
+   "description": "Two-storey cubic house of the 2000s onwards in grey, white, black or untreated boards with large windows.",
+   "evidence": "Its weight follows the construction periods of detached dwellings in the 2026 statistics (nor-3): only 8% are from 2011 or later, so the weight was halved to 0.05. Size from new houses of about 200 m2 (nor-5). That new houses are flat or mono-pitch boxes is judgement. Colours, sizes and roof materials are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-hvitt-trehus": {
+   "description": "White-painted horizontal or vertical timber cladding on a concrete basement, one and a half storeys under a dark tiled gable roof: the commonest Norwegian house, above all on the south and west coasts. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "Its weight follows the construction periods of detached dwellings in the 2026 statistics (nor-3): with the Swiss style villa it stands for the 31% from before 1961. Small size from the State Housing Bank's limits (nor-9); white as the colour of the coastal towns (nor-24); asbestos-cement sheet added to the roofs (nor-26). The split between white and coloured houses is judgement. Colours, sizes and roof materials are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-kjedehus-1970": {
+   "description": "One house of a chain: single-storey, dark stained boards, flat or very low roof; 1960s and 1970s. Dark variant.",
+   "evidence": "Linked houses and the dense low housing of the 1970s are from literature (nor-8, nor-11). The dark stain, flat roof and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-kontor-tegl": {
+   "description": "Four- to six-storey brick-faced office.",
+   "evidence": "Wholly judgement: no source on offices was found.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-lavblokk-pusset": {
+   "description": "Three- or four-storey rendered block with a tiled gable roof and small balconies, laid out in rows on the hillsides: the co-operative housing of the post-war years.",
+   "evidence": "Four-storey blocks with pitched roofs as the form of the 1950s are from nor-8; 9.5% of block dwellings are from 1946-1960 (nor-3), so the weight was halved from 0.26 to 0.13. Render and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-leilighetsbygg-trekledd": {
+   "description": "Three- to five-storey block clad in boards, grey, white or left to weather, with deep balconies; smaller towns and new districts.",
+   "evidence": "53% of block dwellings are from after 1980 and 41% from 2001 or later (nor-3), so the two recent looks were raised from 0.24 to 0.48 together. That many recent blocks are timber clad is judgement; no source on new facades was found.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-murvilla-pusset": {
+   "description": "Two-storey rendered brick or lightweight-block house, white or grey; the functionalist villas of the 1930s and later masonry houses, mostly round Oslo.",
+   "evidence": "No source shows rendered masonry houses to be common; timber is the rule (nor-7, nor-13), so the weight was cut from 0.08 to 0.05. Wholly judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-rekkehus-nytt-moerkt": {
+   "description": "One house of a row: three narrow storeys, dark boards, mono-pitch roof and a roof terrace.",
+   "evidence": "31% of row and small-house dwellings are from 2001 or later (nor-3), so the weight was raised from 0.12 to 0.15; dark colours on recent houses from nor-24. Form is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-rekkehus-tegl": {
+   "description": "One house of a row: brick-faced, two storeys, low roof; mostly the Oslo region.",
+   "evidence": "No source found shows brick row houses; kept at a low weight (0.05) on the writer's knowledge only.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-rekkehus-tre": {
+   "description": "One house of a row: two storeys of painted or stained vertical boards.",
+   "evidence": "Row and linked houses are 332,898 dwellings, 55% from after 1980 (nor-1, nor-3); house width about 7 m and the type's history from nor-11; vertical board cladding from nor-15. Weight within the class is judgement. Colours, sizes and roof materials are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-roed-laave": {
+   "description": "Large red-painted boarded barn with white window frames, cowhouse below and hay loft above, sheet-metal roof.",
+   "evidence": "The unit barn, its timber frame over masonry livestock rooms and its bridge are from nor-19 and nor-20; red paint from nor-20 and nor-24. 489,649 farm and fishery buildings (nor-2). Weight and roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-stabbur": {
+   "description": "Small two-storey log or panelled store raised on posts, red, tarred or grey, some under turf.",
+   "evidence": "Log or stave built storehouse on posts, one room or two storeys (nor-21, nor-23). Colours, roof and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-svart-trehus": {
+   "description": "Dark variant: black or dark brown boarded house, either new or an older house restained.",
+   "evidence": "Dark grey and black as common recent colours is from nor-24; 24% of detached dwellings are from after 1990 (nor-3). The dark share of them is judgement. Colours, sizes and roof materials are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-sveitservilla": {
+   "description": "Tall two-storey panelled villa of 1870 to 1920 with a cross gable, far-projecting eaves and carved bargeboards, slate roof.",
+   "evidence": "The style, its wide eaves, gables and verandas and its spread over the country are from literature (nor-13, nor-23); 11% of detached dwellings are from before 1921 (nor-3). The slate roof is judgement. Colours, sizes and roof materials are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-tomannsbolig": {
+   "description": "A pair of dwellings in one two-storey timber house, side by side or one above the other.",
+   "evidence": "Two-dwelling houses are 244,516 dwellings in 179,323 buildings, about as many buildings as all row and linked houses (nor-1, nor-2), so the weight was raised from 0.24 to 0.32. Many are divided by a floor and look like one house (nor-22). Colours, sizes and roof materials are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-trehus-forretning": {
+   "description": "Two-storey boarded building on a small-town street with a shop on the ground floor.",
+   "evidence": "Wholly judgement: no source on shops was found. Timber as the usual wall material outside city centres is from nor-7 and nor-13.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-trehusrekke-by": {
+   "description": "One house of a street row in an old wooden town (Bergen, Stavanger, Trondheim, the south coast): white weatherboards, small-paned windows, red pantiles or slate.",
+   "evidence": "White wooden towns of the south coast are from nor-24 and nor-7; only 3% of row dwellings are from before 1901 (nor-3), so the weight was halved to 0.06. Clay tile roofs are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-uthus-graatt": {
+   "description": "Small weathered grey boarded shed or boathouse; west coast and the north.",
+   "evidence": "Boathouses and outbuildings on the coast are from nor-23; red as their usual paint from nor-24. The unpainted grey look and the weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-vaaningshus-hvitt": {
+   "description": "Symmetrical two-storey white panelled farmhouse with a central porch, slate or tiled roof.",
+   "evidence": "Farmyards of separate timber buildings are from nor-23; white as the colour of the dwelling from nor-24. Farmhouses are counted as dwellings, so there is no count. Judgement otherwise.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  },
+  "nor-verksted-trekledd": {
+   "description": "Boarded workshop, boat shed or quay warehouse in red, white or ochre under a metal roof; coast and small towns.",
+   "evidence": "Wholly judgement: the statistics give only the count of industrial and warehouse buildings (nor-2).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NOR.md"
+  }
+ }
+}

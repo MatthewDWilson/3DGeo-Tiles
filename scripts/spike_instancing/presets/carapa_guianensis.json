@@ -1,0 +1,79 @@
+{
+  "_note": "Andiroba / crabwood (Carapa guianensis), mature forest canopy tree, ~25-35 m: EZ-Tree 'Oak Medium' (deciduous growth type, used for geometry only: the model is evergreen) with a straight, clean, cylindrical bole (trunk length 17, radius 0.5, little gnarl) that carries 10 ascending main limbs (angle 42 deg) from 75% of its length, so the first limbs sit at about half the tree's height; short limbs (6) with 5 and 4 children keep a dense, rounded, compact crown about half as wide as tall (H/W 1.86, crown base 51% of H). 7 leaf cards per twig (size 1.0, about one large paripinnate leaf of 0.5-0.75 m at a 30 m tree) from 30% along the twig, so foliage clusters at shoot ends. Buttresses (to ~2 m) and the wine-red leaf flush are not modelled. Seed 12345 (genus batch 11, ADR 0111).",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 17,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "start": {
+      "1": 0.75,
+      "2": 0.2,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 42,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 10,
+      "1": 5,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.5,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "taper": {
+      "0": 0.75,
+      "1": 0.6,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 1.0,
+    "start": 0.3,
+    "angle": 40,
+    "sizeVariance": 0.3
+  }
+}

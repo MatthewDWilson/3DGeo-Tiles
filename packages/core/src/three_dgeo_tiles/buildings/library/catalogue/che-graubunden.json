@@ -1,0 +1,140 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "che-gr-alp-building": {
+   "description": "A long low white dairy hut or byre on an Engadine alp, with small tapered window niches.",
+   "evidence": "Type: literature (Ballenberg: white plastered alp buildings with tapered window niches in the Engadine). Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-engadine-farmhouse": {
+   "description": "The Engadine farm: a deep white rendered house with the byre and hay barn behind the dwelling under one long gable, an arched cart door on the street front, few small deep windows; the barn end has arched openings closed with boards.",
+   "evidence": "Type: literature (Engadinerhaus: dwelling and byre under one roof). Render 0.25: the survey's judged share. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-engadine-house": {
+   "description": "The Engadine house: a timber core wrapped in thick white or cream rendered masonry, three storeys, the gable to the street, a few small windows set deep in funnel-shaped reveals at uneven spacing, an arched cart door, sgraffito round openings and corners, house and byre under one roof.",
+   "evidence": "Type: literature (Engadinerhaus; form of the 16th to 18th centuries). Era: statistics (30% of single-family houses predate 1919). Window share 0.08 at the low end of the survey's judged range. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-engadine-shop-house": {
+   "description": "An Engadine house on a village square or street with a shop window or inn room cut into the ground floor.",
+   "evidence": "Judgement; no regional evidence for shops in the survey. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-engadine-style-block": {
+   "description": "A block of flats in the Engadine villages dressed as a large Engadine house: thick white walls, small deep windows, recessed loggias, painted or scratched ornament, a broad gable.",
+   "evidence": "Judgement and the agent's knowledge. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-flat-roof-resort-block": {
+   "description": "The flat-roofed block of Davos and other resort towns: four to six storeys of pale render with a sun balcony for every room on the south side.",
+   "evidence": "Flat share 0.28: the survey's judgement. The flat-roof tradition of Davos is the agent's knowledge. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-grand-hotel": {
+   "description": "A large pale hotel of the Belle Epoque in St. Moritz, Pontresina, Davos or Flims: five or six storeys of tall shuttered windows with balconies under a steep metal or slate roof.",
+   "evidence": "Judgement and the agent's knowledge. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-log-barn": {
+   "description": "The barn of the Walser and central valleys: an unpainted log hay loft, weathered dark, on a whitewashed or bare stone byre, under a sheet-metal, fibre-cement or slab roof.",
+   "evidence": "Type: literature (cantonal guide: byres and barns are log, pillar or masonry built; log on a masonry base; timber never painted). Log 0.45 and the roof shares: the survey's judged columns. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-masonry-pillar-barn": {
+   "description": "A barn of masonry corner pillars and walls with the hay loft bays closed by timber boards, in the Rhine valleys and the south.",
+   "evidence": "Type: literature (pillar and masonry barns). Stone 0.20: the survey's judged share. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-new-engadine-style-house": {
+   "description": "A house of the last fifty years built to Engadine village rules: thick-looking white render, small deep square windows, a low gable and a garage or living wing.",
+   "evidence": "Judgement and the agent's knowledge. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-old-town-street-house": {
+   "description": "One house of a row: the thick-walled rendered houses that stand shoulder to shoulder along the lanes of Chur's old town and of the larger villages.",
+   "evidence": "Judgement. The survey notes that Engadine village houses stand close along the street but are separate buildings. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-resort-apartment-house": {
+   "description": "The apartment house of the resorts and larger villages: three storeys of white render with a timber-boarded gable, timber balconies on every floor, a low gable roof with wide eaves.",
+   "evidence": "Storeys: statistics (GWS: 47% of multi-family houses have three storeys; many are holiday flats by the survey's judgement). Gable 0.62, balconies 0.80: its judged columns. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-resort-shop-building": {
+   "description": "A main-street building of Davos, Arosa or St. Moritz: shops behind a canopy, three floors of flats or hotel rooms with balconies, flat roof.",
+   "evidence": "Judgement and the agent's knowledge. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-southern-valley-core-house": {
+   "description": "One house of a row: the packed stone houses of the Mesolcina, Bregaglia and Poschiavo villages, close to Ticino building.",
+   "evidence": "Literature (the Italian-speaking valleys are close to che-ticino). Stone 0.05 and stone slab 0.10 for houses: the survey's judged shares. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-surselva-barn": {
+   "description": "A big board-clad barn with a byre below, of the Surselva villages and of newer farms.",
+   "evidence": "Type: literature (large barns in the Surselva). Board cladding 0.10: the survey's judged share. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-timber-clad-chalet": {
+   "description": "The resort and village house since 1946: brown timber cladding over a white rendered ground floor, gable front with a balcony, wide eaves.",
+   "evidence": "Timber cladding 0.17: the survey's judged share. Storeys: GWS. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-walser-farmhouse": {
+   "description": "The dwelling of a scattered Walser farm: a dark log house on a masonry base, standing apart from its barns.",
+   "evidence": "Type: literature (scattered farms and hamlets mark the Walser areas; the farm is split over several small buildings). Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-gr-walser-log-house": {
+   "description": "The house of Davos, the Praettigau, Vals and Safien: unpainted squared logs weathered dark brown to black on a rendered masonry base, small windows in rows on the gable front.",
+   "evidence": "Type: literature (Walserhaus; the cantonal guide: log on a masonry base, timber never painted). Log 0.13: the survey's judged share; colours from its colour columns. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-postwar-gable-block": {
+   "description": "The standard post-war block with two or three flats per landing: three or four storeys, plain render, regular stacked windows with shutters or roller blinds, small balconies, a low tiled gable roof, set in green space. In this region: roofs of fibre cement, metal sheet and tile in greys at a lower pitch.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: roofs of fibre cement, metal sheet and tile in greys at a lower pitch, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: Era and storeys: statistics (GWS: 32% built 1946-1980, 40% of multi-family houses have three storeys). Type: literature (HLS). Wall and roof colours: the survey's columns (judgement, roof greys from Zurich).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-rendered-gable-house": {
+   "description": "The ordinary Mittelland single-family house: rendered masonry in white, cream or pale grey, two storeys, a clay- or concrete-tile gable roof, square windows with hinged shutters or roller blinds, a small canopy over the door. In this region: roofs of fibre cement, metal sheet and tile in greys, a lower pitch, wider eaves.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: roofs of fibre cement, metal sheet and tile in greys, a lower pitch, wider eaves, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: Storeys and eras: statistics (GWS: 62% of single-family houses have two storeys; 58% built 1946-2000). Gable and render dominance: the survey's judged shares (gable 0.70, render 0.78). Wall and roof colours: the survey's colour columns, which are themselves judgement. Windows, door, canopy, size: judgement inside the survey's ranges (footprint 70-150 m2).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-rendered-row-house": {
+   "description": "One house of a row of four or five: two storeys, 5 to 6 m wide, rendered, under a tiled gable roof that runs along the row, with a small canopy over the door. In this region: roofs of fibre cement, metal sheet and tile in greys.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: roofs of fibre cement, metal sheet and tile in greys, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: Type and storeys: literature (HLS on cooperative rows and post-war estates). Shares: the survey's judged row (gable 0.75, render 0.80). Colours borrowed from the detached-house row; all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-semi-detached-pair": {
+   "description": "Two mirrored houses under one tiled gable roof, drawn as the pair: rendered, two storeys, a door at each end. In this region: roofs of fibre cement, metal sheet and tile in greys.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: roofs of fibre cement, metal sheet and tile in greys, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: The register does not count pairs apart from houses or rows; type and weight are judgement. Colours from the survey's detached-house columns.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  }
+ }
+}

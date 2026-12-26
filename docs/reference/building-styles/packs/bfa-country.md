@@ -1,0 +1,12 @@
+# Burkina Faso (bfa-country) 0.2.0: draft revised from the survey of 26 December 2026; confidence low
+- Looks: 43 (10 shared `intl-`, 33 own), ids unchanged; none added or dropped. Houses 7, attached 5, flats 5, shops 7, mid-rise 5, towers 3, sheds 5, farm 6.
+- Change 1, block houses up, huts down: `bfa-block-house-parapet` 0.24 to 0.30, `bfa-villa-l` 0.10 to 0.12, `bfa-round-hut` 0.10 to 0.06. Why: cement or semi-dur walls for 79% of urban households and villas for 11% (15% in Ouagadougou); huts 7% of households, almost all rural (bfa-1, 2019 census).
+- Change 2, rows of rooms are urban: `bfa-celibaterium` 0.36 to 0.40 and the shop-house row 0.16 to 0.20; `bfa-banco-row` 0.22 to 0.16. Why: buildings of several dwellings are 18% of urban and 27% of Bobo-Dioulasso households, and urban walls only 20.5% banco (bfa-1).
+- Change 3, farm buildings: banco store 0.22 to 0.26, block farm store 0.14 to 0.10. Why: rural walls 68.5% banco, 12.9% cement (bfa-1).
+- Smaller: banco house under sheet 0.32 to 0.30 and compound 0.12 to 0.10 as the pack leans to the towns; estate pair 0.16 to 0.14 (the Cité An III estate is of single villas, bfa-4).
+- Strongest sources: the 2019 census tables VI.11 to VI.23 and VII.42 (bfa-1, bfa-2); the Cité An III thesis (bfa-4); Lobi and Kassena pages (bfa-8, bfa-10).
+- Confidence low: house weights rest on the census, but apartment blocks (0.6% of households) have no source for their kinds. Limits: households not buildings; no materials by type, no storeys or ages.
+- Still judgement: every colour and size (no photograph could be viewed), roof forms (parapets), the célibatorium reading, and all weights for flats, shops, mid-rise, towers and sheds.
+- Regions needing their own pack: Ouagadougou and the Mossi plateau; Bobo-Dioulasso and the west (71% cement walls); the Lobi and Kassena south (flat-roofed earth compounds); the Sahelian north.
+- Materials missing (from the draft): cut laterite and compressed earth block (stone_ashlar in red), flat earth roof (concrete_slab in earth colours), woven straw wall and mat.
+- Cannot be expressed (from the draft): a low sheet roof behind a parapet; round plans and conical roofs; painted wall decoration; open-sided shelters and maquis; compound walls; stones holding roofs down.

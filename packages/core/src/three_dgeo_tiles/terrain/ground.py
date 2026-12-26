@@ -8,8 +8,10 @@ orthophoto is used only as evidence of colour, after removing what would show as
 1. **Class map.** OSM land use and land polygons (Overture ``base/land_use`` and
    ``base/land``) are mapped to a small set of ground *materials* (grass, pasture,
    garden, paved, bare, woodland, wetland, sand, gravel, asphalt for car parks (ADR
-   0036), water) and rasterised in priority order. Pixels with no polygon get
-   ``auto``. :data:`MATERIALS` lists all 12, ``auto`` included.
+   0036), water, and the wet bank along water bodies, ADR 0097 amendment) and
+   rasterised in priority order. Pixels with no polygon get ``auto``.
+   :data:`MATERIALS` lists all 13, ``auto`` included; a style without a material in
+   its ``priority`` list draws nothing with it.
 2. **Evidence.** The ortho is masked where it shows things that are modelled in 3D
    or move: building footprints and anything above the ground in the nDSM (roofs,
    trees, and the layover band beside tall buildings), and road and water corridors
@@ -47,7 +49,7 @@ FloatArray = npt.NDArray[np.float32]
 #: Materials in index order (the class raster stores the index).
 MATERIALS = (
     "auto", "grass", "pasture", "garden", "paved", "woodland", "wetland", "sand",
-    "gravel", "water", "bare", "asphalt",
+    "gravel", "water", "bare", "asphalt", "wet_bank",
 )  # fmt: skip
 #: Materials split by greenness: (green material, bare material).
 SPLIT = {"auto": ("pasture", "bare"), "garden": ("grass", "paved")}

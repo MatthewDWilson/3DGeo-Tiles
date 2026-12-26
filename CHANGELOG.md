@@ -2,10 +2,290 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.115.0] — 2026-12-25
+## [0.183.0] — 2026-12-27
 
 - Dry-season leaf-off (hub #47 iconic species; ADR 0092 amendment; phenology profiles 1.3.0): a profile may carry a `dry` window, in days from the summer solstice, during which leaf cover ramps down to its `cover` and back. It also applies at tropical sites with no autumn peak. Profiles: the baobabs (A. digitata, with the Sahel window inferred; grandidieri and its fallbacks; perrieri; gregorii) leafless; Ceiba to 0.15; Dinizia thinned to 0.7 (weak source); Swietenia macrophylla to 0.3 for 3–6 weeks (length is judgement). Sources come from the m12 agent's form reports. A tree drawn non-deciduous gets a phenology code if its profile has a dry window. The viewer's profile texture gains two rows. At sites with no peak, blossom cards now follow the blossom weight; before, they showed all year. Adding profiles shifts the profile indices, so seasonal products' codes change, as with every profile addition.
 - Blossom `card_strength`: the card share of a crown in full flower, 0.8 for horse chestnut and black locust (judgement, after the m12 agent's card render); the distant tint keeps `strength`. African dry windows for marula, mopane, leadwood, fever tree (unsourced) and sausage tree.
+
+## [0.178.0] — 2026-12-26
+
+- Traffic signals (workstream H, ADR 0122; furniture library 0.4.0): the style key `furniture.signals` places a signal pole for each approach of a mapped signal, beside the road on the side drivers keep to, facing them. The model follows the country of the build's region (`furniture/library/signals.json`): a generic post by default, a mast arm with yellow heads for the United States (mirrored where traffic keeps left), a backboard with a repeater head for France; a style may override it with `furniture.signals.model`. No shipped style sets the key, so products are unchanged without it. With it: 32 to 46 KB a product on the three test sites.
+## [0.177.0] — 2026-12-27
+
+- Building-style survey (workstream I): ADR 0130 answers the survey's eight method questions. The class tables gain three columns, `stock_basis`, `evidence_detail` and `wall_basis`, which the join script checks, filled row by row from each note (1,170, 296 and 171 of 1,498 rows). FINDINGS.md marks the regional packs, step 3 and the method questions done. Documentation and survey tables only.
+## [0.176.0] — 2026-12-26
+
+- Tree library 1.25.0: a Malaysian rainforest batch of five generated forms (owner, hub #47), from the M12 agent's sourced form report: red meranti and seraya (Shorea), kapur (Dryobalanops), chengal (Neobalanocarpus) and a Hopea subcanopy tree; Anisoptera joins keruing. Taxa 1.19.0.
+
+## [0.175.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.30.0): every pack's `no_lidar` gains an `outbuilding` entry, so the ADR 0115 step 3 templates (#219) also cover unobserved sheds, garages and stores when a style names a pack. One storey (a tenth two) of 2.6 m, with the roof forms of the pack's farm buildings and hip counted as gable. This is judgement, and each pack note says so. Products unchanged unless a style names a pack.
+
+## [0.174.0] — 2026-12-27
+
+- Tree library 1.24.0: seventeen generated iconic forms (owner's second iconic list, hub #47), each chosen by its taxon: kauri (mature and ricker), nīkau, quiver tree, sausage tree, umbrella thorns, wax palm, ombú, silk floss tree, tualang, keruing, bristlecone pines, Montezuma cypress, dragon blood tree and pandanus; taxa 1.18.0. The mature kauri was reworked to the owner's review: a stout, clean 6–7 m trunk that divides smoothly into limbs at 40–45°, with a continuous bushy crown from just above the limbs upwards.
+
+## [0.173.0] — 2026-12-27
+
+- ADR 0115 step 3, part 2: template buildings for unobserved footprints. With a pack in the style and `buildings.unobserved.mode: procedural`, a footprint the LiDAR does not confirm becomes its pack's typical building: a pitched LoD2 template (shed, gable or hip) on the footprint's rectangle, scaled to its area. It stays a flat LoD1 block, at the pack's height, when the form drawn is flat, the footprint has holes or more than one part, it fills less than 0.85 of its rectangle, or the rectangle would stand more than 0.08 outside it. Neighbours' median height still wins; the city model writes each template as a closed LoD2 Solid (val3dity-checked on the fixture). Without a pack, products are unchanged.
+
+## [0.172.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.29.0): eight regional packs for India (Himalaya, north, Ganges plain, east, north-east, west, centre, south), from a new regional survey (`docs/reference/building-styles/IND-REGIONAL.md`). It rests on the census 2011 state shares already recorded, because no new state table could be read. Opt-in; `ind-country` stays. Products unchanged unless a style names one of these packs.
+
+## [0.171.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.28.0): seven regional packs for China (north-east, north, north-west, Yangtze, south coast, south-west, Tibet), from a new regional survey (`docs/reference/building-styles/CHN-REGIONAL.md`, the 2010 census by province). The owner approved regional packs for China and India only. Opt-in; `chn-country` stays. Products unchanged unless a style names one of these packs.
+## [0.170.0] — 2026-12-26
+
+- **Street widths measured from the ground model (workstream H, ADR 0128; the owner's direction on hub #41).** On a site whose ground model has a grid of 1 m or finer, each street without a mapped width is measured kerb to kerb, and every layer uses that width in place of the class width where both gutters show. On by default; `road.measured_width: false` in a style switches it off. **This changes the products of LiDAR sites:** 15% to 31% of street length is measured at the three evidence sites, and those streets are drawn a median 1.0 to 5.0 m wider. New: `native_res_m` on ground model sources and lock entries, and `layers/terrain/street_widths.parquet` in the product.
+
+## [0.169.0] — 2026-12-27
+
+- ADR 0115 step 3, part 1 (workstream I): template functions for unobserved buildings in `buildings/templates.py`. They fit the footprint's rectangle and give its rectangularity and overhang, draw storeys, roof form and pitch from a pack's `no_lidar` entry, set the eaves height (neighbours first), and place a closed flat, shed, gable or hip solid on the footprint. The ADR gains a step-3 amendment. Nothing calls them yet; the Phase 2 agent wires them in next. Products unchanged.
+## [0.168.0] — 2026-12-27
+
+- Building styles (workstream I): `FINDINGS.md` brought up to date. The dry-stone house, the rendered trano gasy and the second photo pass are marked done, and the regional-packs item is marked as waiting for the owner. Documentation only.
+
+## [0.167.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.27.0): measured balcony colours for Malta's closed timber balconies (the first use of the balcony fields), and Sana'a's facade colour with its gypsum tracery for Yemen. Products unchanged.
+
+## [0.166.0] — 2026-12-27
+
+- Building style library 0.26.0: optional `balcony.form` (`open`, the default, or `enclosed`) and `balcony.palette` in the look schemas, for the balcony renderer to come (ADR 0115 amendment). No look uses them and nothing draws balconies yet, so products are unchanged.
+
+## [0.165.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.25.0): two new looks, a white-rendered Merina house for Madagascar and a Minsk brick tower for Belarus, and a dry-stone shepherds' winter station for Kyrgyzstan. Products unchanged unless a style names one of these packs.
+
+## [0.164.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.24.0): the second photo pass for the Pacific and Sahel packs and four thin New Zealand areas, with half-share colour corrections. Products unchanged unless a style names one of these packs.
+## [0.163.0] — 2026-12-26
+
+- Documentation (workstream H): `docs/STREET-REALISM-FINDINGS.md`, the findings and limitations of street-level realism in one place, with a checklist for the review at the end. Asked for by the owner. Products unchanged. The OpenStreetMap coverage list now shows `highway=traffic_signals` as optional, and notes that street lamps can also be placed by rule.
+
+## [0.162.0] — 2026-12-26
+
+- OpenStreetMap coverage list and page (`docs/reference/osm-coverage.md` and `.json`, generated by `scripts/catalogue/osm_coverage.py`, the owner's patch from hub #41): which OSM tags the pipeline draws, receives, or leaves out. Docs and a script; products unchanged.
+
+## [0.161.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.23.0): a second photo pass for nine countries whose first pass was too thin (Côte d'Ivoire, Kuwait, Ethiopia, Zimbabwe, Lebanon, Oman, Tajikistan, Afghanistan, Malawi), with half-share colour corrections. Products unchanged unless a style names one of these packs.
+
+## [0.160.0] — 2026-12-27
+
+- Building style packs reach the buildings stage (ADR 0115 step 2): a style may name a pack (`building.pack: {"id": ..., "min_confidence": ...}`); a building whose archetype or facade group the pack covers gets a look, which sets its facade, door and unobserved roof fallback colours (after the orthophoto and a calibrated profile's palette), and `style_choices` records `pack`, `look` and `wall_material`. The pack's content hash enters the buildings fingerprint only when a pack is named. Styles that name no pack give unchanged output (pinned by tests). Opt-in: no shipped style names a pack.
+
+## [0.159.0] — 2026-12-27
+
+- Building styles (workstream I): `docs/reference/building-styles/FINDINGS.md`, the workstream's findings, the limits of its evidence and of what renders today, and the open items for the end-of-work review. Docs only.
+
+## [0.158.0] — 2026-12-26
+
+- Documentation (workstream H): a research note with a figure. Street cross-sections from ground LiDAR points and from the 1 m ground model show that the modelled streets, drawn at their class width, are too narrow in central Christchurch (about 13 m kerb to kerb against 6 to 8 m) and on unclassified streets (about 10 m against 6 m), and about right on residential streets (8 m against 7 m). Products unchanged.
+
+## [0.157.0] — 2026-12-26
+
+- Documentation (workstream H, ADR 0127): a spike of orthophoto detail on paved and bare ground is recorded as tried and not adopted, with its numbers and pictures. Products unchanged.
+
+## [0.156.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.22.0): measured plinth-band colours as base palettes for Guatemala, the Dominican Republic and El Salvador; the China survey's note on a re-read census table corrected (the re-read returned garbled text, so the figures were not re-confirmed). Products unchanged.
+
+## [0.154.0] — 2026-12-26
+
+- Building style library 0.21.0: an optional `base.palette` in the look schemas, for painted plinth bands that vary from house to house along a street (ADR 0115 amendment). Precedence `colour` > `palette` > `lightness`; `colour` and `palette` together are refused. No look uses it and nothing draws `base` yet, so products are unchanged.
+
+## [0.153.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.20.0): five New Zealand regional packs revised from the New Zealand survey; all six regional packs are now surveyed and photo-checked. Products unchanged.
+
+## [0.152.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.19.0): wall and roof colours of the six New Zealand regional packs checked against Wikimedia Commons photographs and corrected where the evidence allows. Products unchanged.
+
+## [0.151.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.18.0): a measured precast-panel mid-grey added to two shared looks. Products unchanged.
+
+## [0.150.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.17.0): wall and roof colours of the last 14 country packs (Fiji, Papua New Guinea, Solomon Islands, Vanuatu, Samoa, Tonga, Burkina Faso, DR Congo, Libya, Mali, Sudan, Yemen, the United Arab Emirates, Belarus) checked against Wikimedia Commons photographs and corrected where the evidence allows. All 128 country packs are now photo-checked. Products unchanged.
+
+## [0.149.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.16.0): wall and roof colours of 12 more country packs (Taiwan, Singapore, Myanmar, Mongolia, Uzbekistan, Kyrgyzstan, Iceland, Cyprus, Malta, Moldova, Tajikistan, Afghanistan) checked against Wikimedia Commons photographs and corrected where the evidence allows. 114 of the 128 country packs are now checked. Products unchanged.
+
+## [0.148.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.15.0): wall and roof colours of 12 more country packs (Costa Rica, Panama, Honduras, El Salvador, Nicaragua, Cuba, Paraguay, Jamaica, Haiti, Nepal, Cambodia, Laos) checked against Wikimedia Commons photographs and corrected where the evidence allows. 102 of the 128 country packs are now checked. Products unchanged.
+
+## [0.147.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.14.0): wall and roof colours of 12 more country packs (Angola, Namibia, Botswana, Rwanda, Malawi, Madagascar, Jordan, Lebanon, Iraq, Kuwait, Qatar, Oman) checked against Wikimedia Commons photographs and corrected where the evidence allows. 90 of the 128 country packs are now checked. Products unchanged.
+
+## [0.146.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.13.0): wall and roof colours of 12 more country packs (Israel, Tunisia, Ghana, Tanzania, Uganda, Ethiopia, Senegal, Côte d'Ivoire, Cameroon, Mozambique, Zambia, Zimbabwe) checked against Wikimedia Commons photographs and corrected where the evidence allows. 78 of the 128 country packs are now checked. Products unchanged.
+
+## [0.145.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.12.0): wall and roof colours of 12 more country packs (Estonia, Latvia, Lithuania, Slovenia, Bosnia and Herzegovina, Albania, Georgia, Armenia, Azerbaijan, Kazakhstan, North Macedonia, Montenegro) checked against Wikimedia Commons photographs and corrected. 66 of the 128 country packs are now checked. Products unchanged.
+
+## [0.144.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.11.0): wall and roof colours of 12 more country packs (Venezuela, Ecuador, Bolivia, Uruguay, Guatemala, the Dominican Republic, Ireland, Denmark, Slovakia, Croatia, Serbia, Bulgaria) checked against Wikimedia Commons photographs and corrected. 54 of the 128 country packs are now checked. Products unchanged.
+
+## [0.143.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.10.0): wall and roof colours of 12 more country packs (Argentina, Chile, Colombia, Peru, South Africa, Kenya, Morocco, Algeria, Iran, Saudi Arabia, Malaysia, Sri Lanka) checked against Wikimedia Commons photographs and corrected. 42 of the 128 country packs are now checked. Products unchanged.
+
+## [0.142.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.9.0): wall and roof colours of 12 more country packs (Russia, Ukraine, Romania, Czechia, Greece, Portugal, Austria, Belgium, Sweden, Norway, Finland, Hungary) checked against Wikimedia Commons photographs and corrected; corrections also extended to 28 looks of the same class that shared the corrected palette. 30 of the 128 country packs are now checked. Notes and provenance in `docs/reference/building-styles/photos/`. Products unchanged.
+
+## [0.141.0] — 2026-12-26
+
+- Seasonal flower node (plan §5.4 amendment, ADR 0092 amendment): flowers that hang or stand clear of the leaves are their own instanced node in seasonal near tiles (`flower_<kind>` parts, `flower_flag` 2^23), shown through the profile's blossom window, also at tropical sites. Its material is alpha-cut, double-sided, untinted and self-lit at 0.6. First user: the golden shower tree's 380 hanging racemes (the m12 agent's library 1.23.0), with Cassia's blossom strength 1.0. Products change only where Cassia fistula is placed in a seasonal product.
+
+## [0.140.0] — 2026-12-25
+
+- Give-way and stop signs and bicycle stands (workstream H, ADR 0121; furniture library 0.3.0): four new generated models (`give_way_sign`, `stop_sign`, `bike_stand`, `bike_rack`). With the style key `furniture.signs`, mapped sign points become a sign beside the road, on the side drivers keep to, facing the drivers it is for. Bicycle parking is placed through `furniture.classes`, with the new variant `single` for a capacity of 1 or 2.
+- Off in every shipped style, so default products are unchanged; plan §5.4 is unchanged. Cost with the options on: at most +0.7% of product size, frame time unchanged.
+
+## [0.139.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.8.0): wall and roof colours of 15 more country packs (Italy, Poland, the Netherlands, India, China, Indonesia, Türkiye, Egypt, Nigeria, Viet Nam, Thailand, the Philippines, Pakistan, Bangladesh, South Korea) checked against Wikimedia Commons photographs and corrected; notes and provenance in `docs/reference/building-styles/photos/`. Products unchanged.
+
+## [0.138.0] — 2026-12-26
+
+- Fruit at the twig tips: breadfruit and the golden shower tree's dark pods, and Cassia's flowering season (library 1.22.0; PR #170; the owner's approval on hub #47). New fruit windows (solstice-anchored, from the M12 agent's sourced notes): breadfruit's main crop −30..+120 (an estimate from maturation times), Cassia's dark pods +163..+101 (Dec–Sep in India); Cassia's blossom −75..−10 (Apr–Jun), gold from afar. Fruit kinds breadfruit and cassia_pod. Cassia's close-up flower card is off until its hanging racemes come with the flower node. Fix: a blossom window counted from the solstice now works at sites with no autumn peak (the tropics); the viewer had drawn flower cards there all year, and the Python side had never drawn the bloom (no shipped product affected: only the eastern-ontario style is seasonal). Fix: the durian, fig and jackfruit fruit now ship their photo textures (0.129.0 shipped the generated stand-ins); a new test guards it. Products change where breadfruit or Cassia are placed, and in seasonal builds' phenology table.
+
+## [0.137.0] — 2026-12-25
+
+- Roof relief as an optional style key (workstream H, ADR 0118 amended; the owner's request on hub #41): `building.roof_texture.relief` gives each listed roof pattern a normal map of its ribs, courses, seams or stones, and `relief_px` sets how sharp it is from very close. Off in every shipped style, so default products are unchanged. Plan §5.4 gains one bullet for it.
+- Cost with the key on: product +1.3% to +3.4% at the default heights and +3.5% to +7.0% at the strong setting; frame time unchanged.
+- ADR 0120: the workstream H options measured together against the 25% opt-in budget: size +6.2% to +14.2%, frame time +8.0% to +11.1%.
+
+## [0.136.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.7.0): wall and roof colours of the France, Mexico and Japan country packs checked against 97 Wikimedia Commons photographs and corrected; notes and photo provenance in `docs/reference/building-styles/photos/`. Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.135.0] — 2026-12-26
+
+- Water colour from the imagery in the default style (ADR 0097 amendment; PR #171; owner's approval on hub #24). `styles/default.json` 1.17.0 turns on `water.observed_colour` with the Amazon style's settings and render samples (its water block is identical; renders checked within 5 per channel at Christchurch and Northland rural). Christchurch: the Avon renders (76, 88, 66) against an observed (42, 53, 41), was (112, 137, 147); Victoria Lake (93, 105, 99) against (90, 102, 92). Northland rural: the Hokianga Harbour grey-green, closer to the imagery than blue. Limits: one colour per body (the open harbour darker than the milky imagery), narrow rivers render lighter, line channels and small bodies keep the style colour. Products change: every default-style product (the style version is in every seed, so facade colours, window variants and tree jitter re-roll).
+
+## [0.134.0] — 2026-12-26
+
+- Contact sheets label looks in DejaVu Sans, so accented names such as "Münsterland" are drawn properly instead of as a box. The two Rhine-Ruhr sheets, the only committed ones with an accented name, are re-rendered. Products unchanged.
+
+## [0.133.0] — 2026-12-26
+
+- Building-style survey, country-wide, completed (workstream I, library 0.6.0): survey pages for the last 38 countries, so all 128 country-wide style packs now rest on a survey (896 rows, 3,001 sources, 658 of them statistics). 25 packs are at medium confidence and 103 at low; colours and windows remain judgement.
+- Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.132.0] — 2026-12-25
+
+- Mapped pedestrian crossings as road markings (workstream H, ADR 0119): with the style key `road.markings.crossings`, crossings that the map tags as zebra or as two lines (signal crossings) are painted on the road, and the road's other lines stop there. Off in every shipped style, so default products are unchanged; plan §5.4 is unchanged (the marks are part of the road feature, as its other lines are).
+- Cost with the key on (Porirua, Christchurch 500 m, Kaiapoi): transport layer +0.1% to +0.3%, product under +0.1%, frame time unchanged.
+- Evidence: roof relief seen from about 10 m up (ADR 0118), for the owner's question on hub #41.
+- Fix: two older headings in this file (0.94.0 and 0.87.0) had been renumbered by mistake in 0.125.0 and 0.126.0; they are restored.
+
+## [0.131.0] — 2026-12-26
+
+- Building gallery contact sheets (workstream I): the crop no longer treats pale walls and roofs below the horizon as sky, so large low buildings (retail sheds, warehouses, factories) are drawn whole instead of as a thin strip. The 20 committed sheets in `docs/evidence/building-gallery/` are re-rendered.
+- Products are unchanged.
+
+## [0.130.0] — 2026-12-26
+
+- Building-style survey, country-wide (workstream I, library 0.5.0): survey pages and tables for 90 countries, each as one region `<iso3>-country` (630 rows, 2,388 sources, 499 of them statistics), in `docs/reference/building-styles/`.
+- Their 90 country-wide style packs are revised from the surveys (pack version 0.2.0): weights between looks follow census and register figures where they exist. 22 packs are at medium confidence and 68 at low. No photograph could be viewed, so colours and windows remain judgement.
+- USA survey: the RECS 2020 shares were recomputed from a copy the owner downloaded, and match (decision P2-36).
+- Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.129.0] — 2026-12-26
+
+- Fruit on trees, library side (owner, hub #47: "Yes to fruit - these are a key feature of those species", 24 Dec 2026).
+  - Jackfruit, durian (village and orchard) and sycamore fig carry a separate `fruit_<kind>` part, which the near tiles' fruit node (#162) shows only in each species' fruiting window.
+  - The fruit hangs on the trunk and inner main limbs, placed from the sourced specs.
+  - The durians carry twice the fruit at the owner's request (25 Dec).
+- `eztree_export.mjs`: an optional `_fruit` object places the fruit from branch frames captured during generation. Without it, the output is byte-identical.
+- Fruit-skin textures: CC0, CC BY 4.0 and public domain. `skin` textures gain an opt-in `mean_colour` and separable tiling.
+- `docs/evidence/tree-library/fruit-jackfruit.jpg` and `fruit-fig.jpg`: renders in and out of season.
+
+## [0.128.0] — 2026-12-25
+
+- Water waves, as a style option (workstream H, ADR 0117): with `water.waves` (`relief_m`, optional `roughness`) the water material gains a normal map of its own ripple pattern and tangents, so the surface shows wave relief and glints. About 23 KB a water tile (+0.2% to +0.5% of a product at the three test sites); frame time unchanged in software rendering. No shipped style sets the key, so default products are unchanged. Plan §5.4 is amended.
+
+
+## [0.127.0] — 2026-12-25
+
+- Country-wide building style packs (workstream I, library 0.4.0): 128 packs `<iso3>-country` (6,028 looks) for countries the survey does not cover yet, across Europe, Asia, the Pacific, Latin America and the Caribbean, Africa and the Middle East, at the owner's request (hub #41, 2026-12-23 21:51 UTC). They are first drafts from general knowledge with no sources consulted: confidence is low, and each pack's note in `docs/reference/building-styles/packs/` says which regions would need their own pack. The library now holds 199 packs.
+- Contact sheets: a strip is cropped to its buildings without the sky.
+- The library's catalogue is split: each pack's entries are in `catalogue/<pack_id>.json` (`packs.load_catalogue()`), because the single file passed the 2 MB limit on tracked files.
+- Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.126.0] — 2026-12-25
+
+- Parked cars, as a style option (workstream H, ADR 0116): a `parked_cars` key in the style's `furniture` section puts generated cars in car-park bays, the same bays the ground texture paints (mapped parking spaces, and optionally generated rows in paved car parks). `occupancy` sets the share of bays filled, and `shapes` and `colours` the mix. Furniture library 0.2.0 adds 30 car models (hatchback, sedan, SUV, ute and van in six colours, 70 triangles each); the eight earlier models are byte-identical. Cars have `class` `parked_car`, ids `furniture:rule:car:...` and `synthetic_appearance` true. No shipped style has the key, and without it stage fingerprints and output are unchanged. Measured with 55% occupancy: Porirua 3,346 cars, product +3.4%; Christchurch 500 m 28 cars, +2.5%; Kaiapoi 905 cars, +1.0%.
+## [0.125.0] — 2026-12-25
+
+- Raised footpaths as a style option (workstream H, ADR 0112; the owner's answer to P2-34). No style file sets `road.footpath`, so default products are unchanged: on the fixture every stage fingerprint equals the release before.
+  - With `road.footpath`, mapped paved footpaths of the listed classes are lifted `raise_m`, to kerb height, with a face around their outer edge.
+  - No new feature, tile, metadata field or extension. Plan §5.4 says so.
+  - Measured at Porirua, Christchurch and Kaiapoi: +0.3% to +1.2% product size, validator 0 errors and 0 warnings. With furniture and kerbs as well, Christchurch 500 m is 0.2 points over the H2 size budget (+5.2% against +5%). That is inside the opt-in budget set since (ADR 0120, 25%). Approved by the owner on hub #57 (P2-37).
+## [0.124.0] — 2026-12-26
+
+- Tree library 1.20.0 and 1.21.0: iconic species, second list (3): 17 models of 14 species.
+  - Leadwood, tembusu and narra.
+  - Notro, golden shower tree, pau-brasil and macadamia, each with a flower card.
+  - Mangosteen, which also covers the other *Garcinia*.
+  - Jackfruit, breadfruit, sycamore fig, African mahogany and sal.
+  - Japanese black pine, with an upright variant at each size, so the pines don't all lean (owner, #47).
+- The macadamia and African mahogany use leafy-shoot spray cards, so their crowns read dense (owner, #47).
+- `make_textures.py`: opt-in `rotate`, `hole_max` and `min_area` keys. Every other texture is unchanged.
+- Tree gallery: model labels are drawn 6 m nearer the eye, so low shoots no longer cut through them.
+- `docs/evidence/tree-library/batch15-contact.jpg`: the batch's models.
+
+## [0.123.0] — 2026-12-25
+
+- ADR 0120: a budget for opt-in detail (the owner's decision, hub #41, 23 December 2026). With every opt-in option on, detailed vegetation included, a product may be up to 25% larger, and its mean frame time up to 25% longer, than the same style with the option keys removed. Default products are unchanged. Each option PR reports its own cost and the running total. Replaces the 5% and 10% of ADR 0109. Plan §5.8 gains one bullet. Documentation only.
+
+## [0.122.0] — 2026-12-26
+
+- Tree library 1.19.0: iconic species, second list (2). The models are giant sequoia (grove and young spire), cork oak, teak (natural and plantation), marula, mopane (cathedral and woodland) and durian (village and orchard), each tuned to a sourced form report. Marula, mopane and teak stay evergreen in `taxa.json`, and their dry-season leaf drop comes from the dry-season profiles.
+- `docs/evidence/tree-library/batch14-contact.jpg`: the batch's models.
+
+## [0.121.0] — 2026-12-26
+
+- Tree library 1.18.0: iconic species, second list (1) (owner, hub #47, 24 Dec 2026). The models are rimu, alerce, mountain ash (old growth and regrowth), rainbow eucalyptus, sacred fig and fever tree, each tuned to a sourced form report. Rimu and alerce were drawn as a generic pine until now. "Acacia xanthophloea" now maps to the fever tree.
+- `docs/evidence/tree-library/batch13-contact.jpg`: the batch's models.
+
+## [0.120.0] — 2026-12-26
+
+- Tree library 1.17.0: flower cards on 21 models (blossom level 2; the owner's §5.4 approval on hub #47, 24 Dec 2026, and #153). In their flowering window, real flower photos replace part of the leaf cards on `prunus_serrulata`, `prunus_cerasifera`, `magnolia_small`, `jacaranda` and `pohutukawa`, and on the `_medium` and `_small` models of `pyrus`, `malus`, `cornus`, `aesculus`, `sorbus`, `robinia`, `crataegus` and `sophora`. The photos are CC0, CC BY or public domain, credited in `library.json`.
+
+## [0.119.0] — 2026-12-25
+
+- Tree library batch 11, the first iconic list (library 1.16.0; PRs #154 and #155; owner's approval on hub #47, 03:02 UTC 25 Dec). Generated forms from the M12 agent's sourced form reports: Ceiba, Dinizia and Dipteryx emergents (plank buttresses, tiered or domed crowns), Socratea and Iriartea stilt-root palms, and three baobabs (A. digitata, A. grandidieri, A. gregorii); plus the M12 agent's mahogany, rubber tree and andiroba exports. Species bark and leaf materials (bark_ceiba, leaves_ceiba, bark_dinizia, bark_dipteryx, leaves_dipteryx, bark_adansonia, bark_grandidieri, leaves_adansonia, bark_stiltpalm), with fallbacks; baobab foliage as small spray cards; registration in models.json, taxa and the catalogue. Products change where these species are placed (the Amazon and dry-tropics styles).
+
+## [0.118.0] — 2026-12-25
+
+- Seasonal fruit on near trees (plan §5.4 amendment, approved by the owner on hub #47; ADR 0092 amendment; PR #162). A `models.json` entry may carry `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`; the export's `fruit_*` part loads with the tree (normalised by branches and leaves only) and is drawn only in seasonal near tiles, as one more instanced node `<label>_fruit` with codes + FRUIT_FLAG (2^22), shown by the shader inside the profile's `fruit` window. Never in the tree's own node, mid twins, leaf-off trees, static builds or triangle budgets. Fruit windows (solstice-anchored, estimates from published months): jackfruit Mar–Sep north, durian Jun–Aug north (a compromise near the equator), sycamore fig Jul–Dec south. Fruit materials `fruit_<kind>`, opaque, with generated fallbacks. Products change: time-slider builds' `extras.phenology` gains three profile rows and `fruit_flag`; tree content unchanged until the M12 agent's fruit models are added.
+
+## [0.117.0] — 2026-12-25
+
+- Mamirauá's water from ESA WorldCover 2021 (10 m), opt-in `features.worldcover_water` (ADR 0097 amendment; PR #160, replacing #142). WorldCover water touching the mapped water extends it out to WorldCover's bank (at most 500 m; mapped islands stay land), WorldCover water clear of it becomes lakes (at least 2,500 m²), land within 30 m of water gets a new `wet_bank` ground (Amazon style 0.3.0), the terrain is lowered under each extension with a 2-cell ramp, and the observed Sentinel-2 colour applies to the new water (two darker calibration samples). Mamirauá: river 2.74 → 3.29 km², an oxbow lake of 180,608 m², 313,969 m² of wet bank; validator 0 errors, terrain QA RMSE 0.052 m. Products change: Mamirauá (opt-in); Tapajós gets new terrain and water fingerprints from the style change.
+
+## [0.116.0] — 2026-12-25
+
+- Generated models build to the same bytes on every CPU: the winding check (0.115.0) no longer flips zero-area triangles, whose cross product is rounding noise. Main's CI had failed on prickly pear's locked bytes; its hash is updated in the library 1.15.0 lock (nothing visible changes).
+
+## [0.115.0] — 2026-12-25
+
+- Generated tree bark no longer renders near black: every generated form (and the mid-range twin of every model) was wound against its normals, so the viewer culled the lit outside; `Builder.add` now orients each triangle to its normals. Leaf lobes also tile their texture every metre (`LEAF_TILE_M`), so lobe crowns no longer draw leaves metres across. Library 1.15.0 lock rebuilt (generated models only). PR #159.
 
 ## [0.114.0] — 2026-12-25
 

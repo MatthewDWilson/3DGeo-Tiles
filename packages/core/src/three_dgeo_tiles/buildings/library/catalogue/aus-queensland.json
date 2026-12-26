@@ -1,0 +1,68 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "brick-six-pack-over-parking": {
+   "description": "Two storeys of brick flats raised over an open ground-level car park, with a low metal roof and an outside stair: the Brisbane 'six-pack'.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'brick-walk-up-flat-roof'). Judgement and the compiler's knowledge; the survey says only 'brick walk-ups in Brisbane'. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-queensland, apartment_block)"
+  },
+  "brick-townhouse-row": {
+   "description": "Two-storey brick or brick-and-render townhouse of a row in a gated complex, 1975 to now (one house of a row), usually under metal.",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, roof materials, roof colours, eras and weight). Terraces barely exist after the 1885 Act (aus-19); the class is post-1970 townhouses and duplexes. Shares are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-queensland, attached_house)"
+  },
+  "brick-veneer-tile-house": {
+   "description": "Single-storey brick veneer house under a concrete-tile hip roof, 1965-1999, in brown, orange and red brick.",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, roof materials, roof colours, eaves, eras and weight). Survey: concrete tile is 0.30 of Queensland house roofs (judgement). Clay tile is rare here and is dropped. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-queensland, detached_house)"
+  },
+  "brisbane-sandstone-building": {
+   "description": "Bank, government office or public building in warm Helidon sandstone, some with dark Brisbane tuff bases, three to four storeys, often with arcaded verandas.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'sydney-sandstone-building'). Judgement and the compiler's knowledge; the survey gives stone 5% of office walls nationally. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-queensland, commercial_midrise)"
+  },
+  "fibro-duplex-pair": {
+   "description": "Low fibro or chamferboard pair of flats or holiday units under a corrugated roof (drawn as the pair), older suburbs and beach towns.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'fibro-cottage'). Judgement from the survey's fibre-cement share for the class (0.12). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-queensland, attached_house)"
+  },
+  "low-set-brick-metal-roof-house": {
+   "description": "Single-storey brick veneer house on a slab under a coloured-steel hip roof with wide eaves, in light brown, orange, cream and grey brick: the ordinary house of south-east Queensland's estates.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'brick-veneer-tile-house'). Low-set brick veneer since the 1960s, usually under metal, is literature (aus-18, aus-14); the survey gives brick 0.52 and metal roofs 0.62 (judgement). The split with the tiled look is judgement. Candidate national look: it also fits new estates in every state. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-queensland, detached_house)"
+  },
+  "queenslander-high-set": {
+   "description": "Timber-framed, weatherboard or chamferboard house raised a full storey on stumps, with a front or wrap-around veranda and a steep corrugated-iron roof with a projecting gable; the under-storey is open, battened or built in (Brisbane's 'timber and tin' suburbs, Toowoomba, Townsville).",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'weatherboard-cottage'). The type is literature (aus-18, aus-43) and a survey photograph (aus-44); timber was 23-24% of Queensland dwellings in 2008 (statistic, aus-10). The split between high-set and low-set and the colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-queensland, detached_house)"
+  },
+  "queenslander-low-set": {
+   "description": "Low-set weatherboard or chamferboard worker's cottage or post-war timber house on short stumps, with a front veranda or small porch and a pyramid, hip or gable corrugated roof.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'weatherboard-cottage'). Literature (aus-18, aus-37) and a survey photograph (aus-45: dark red hip roof, full-width veranda, cream walls). Weight is the rest of the 0.23 timber share; judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-queensland, detached_house)"
+  },
+  "timber-veranda-shop": {
+   "description": "One- or two-storey weatherboard shop of a country-town or old suburban main street with a parapet front and a deep veranda on posts over the footpath.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'high-street-brick-shop'). The survey: older Queensland shops are timber with deep verandas over the footpath (judgement). Weight is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-queensland, shop_office_lowrise)"
+  },
+  "weatherboard-homestead": {
+   "description": "Timber homestead with verandas on two or more sides under a corrugated-iron roof; in Queensland it stands on stumps, low or high.",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, base and weight). The survey: timber homesteads on stumps with verandas (judgement); timber is 0.28 of farm walls. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-queensland, farm_building)"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+# fji-country (Fiji): second draft 0.2.0, revised from the country-level survey of 25 December 2026
+- Looks: 42 (23 own, 19 shared), none added or dropped. Houses 6, attached 5, apartments 5 (2 shared), shops 7 (4 shared), mid-rise 5 (4 shared), tower 3 (all shared), sheds 6 (5 shared), farm 5 (1 shared).
+- Change 1, house weights: the 2017 census gives walls as concrete 37%, metal 36%, wood 24% of households. The corrugated iron house went from 0.22 to 0.36 and now leads; the three concrete looks went from 0.50 to 0.38; timber stays near a quarter.
+- Change 2, farm dwellings: rural walls are metal 45%, wood 29%, concrete 23%. The iron farm house went to 0.33, timber up to 0.20, block down to 0.17.
+- Change 3, sizes and heights: house footprints follow the census-era medians (about 80 m2 concrete, 60 m2 timber frame); the two office towers were raised to 15 and 17 storeys (a 17-floor tower and two of 61 m and 78 m stand in Suva).
+- Confirmed, not changed: corrugated metal roofs throughout (96% of households); the bure left out (traditional walls on 0.6% of homes).
+- Strongest sources: the 2017 census wall and roof tables by province reproduced in a UNDP housing guide (fji-1); the 2021 household survey sample (fji-2, fji-3).
+- Confidence stays low: the house and farm weights rest on statistics, but nothing counts or describes attached houses, flats, shops, offices or sheds.
+- Still judgement: every colour, window, roof form and pitch (no photograph was viewed); the split of concrete houses between one storey, two storeys and newer houses; the high-set timber house; the whole attached_house class; storeys everywhere.
+- Regions that would need their own pack: none urgently. The census shows the north (Bua, Cakaudrove, Macuata) with about half its walls in timber, and Suva-Nausori and the west with about half in concrete; outer islands follow the rural mix.
+- Left out on purpose: temples, churches and resorts; settlement houses as a separate look (the census counts them with metal or wood).
+- Dark variants: rare; a dark steel roof share on the newer house only.
+- Materials missing: none. Corrugated iron walls use metal_ribbed; fibre-cement and masonite sheet houses (about 1%) share the weatherboard look.
+- Not expressible: open-sided sheds; open under-storeys; louvre banks (drawn as four-pane landscape windows); parapets hiding iron roofs; awning posts; detached kitchen buildings beside village houses.
