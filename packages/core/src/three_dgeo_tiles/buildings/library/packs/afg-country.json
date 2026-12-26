@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "afg-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "afg-country",
  "name": "Afghanistan",
  "description": "Afghanistan as a whole: flat-roofed mud-brick houses inside walled compounds in the villages and on the edges of every town; stone-and-mud houses of the highlands; domed mud-brick houses of the west and north; mud and stone houses climbing the hillsides of Kabul; two-storey fired-brick and concrete-frame houses and shop-houses in the cities; bazaar rows of shuttered shops; and concrete blocks with mirror glass.",
  "evidence": {
   "survey": "docs/reference/building-styles/AFG.md",
   "confidence": "low",
-  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on weighted statistics (Living Conditions Survey 2016-17): 68% of households live in a single-family house, 26% in part of a shared house and 0.5% in a flat; walls are mud brick 67%, stone with mud 18%, fired brick 11% and concrete 4%; roofs are timber and earth 72%, mud-brick domes and vaults 13%, girders with brick vaults 10%, concrete 6% and metal 0.3%; 63% of dwellings date from after 1997. What rests on literature: compounds, wall thickness, one-storey houses, Herat's domes, Kabul's dwelling typology (90% houses, 8% flats) and its Soviet blocks of four to six storeys. The weights between apartment looks are judgement, so confidence stays low. Colours were first set by judgement. Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 7 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/AFG.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on weighted statistics (Living Conditions Survey 2016-17): 68% of households live in a single-family house, 26% in part of a shared house and 0.5% in a flat; walls are mud brick 67%, stone with mud 18%, fired brick 11% and concrete 4%; roofs are timber and earth 72%, mud-brick domes and vaults 13%, girders with brick vaults 10%, concrete 6% and metal 0.3%; 63% of dwellings date from after 1997. What rests on literature: compounds, wall thickness, one-storey houses, Herat's domes, Kabul's dwelling typology (90% houses, 8% flats) and its Soviet blocks of four to six storeys. The weights between apartment looks are judgement, so confidence stays low. Colours were first set by judgement. Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 7 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/AFG.md); the other colours are still judgement. A second pass sampled 17 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/AFG-2.md)."
  },
  "no_lidar": {
   "detached_house": {
@@ -142,15 +142,15 @@
      "palette": [
       {
        "colour": "#c8b08a",
-       "weight": 0.31
+       "weight": 0.26
       },
       {
        "colour": "#b89c74",
-       "weight": 0.24
+       "weight": 0.23
       },
       {
        "colour": "#d4c09c",
-       "weight": 0.18
+       "weight": 0.15
       },
       {
        "colour": "#a88c68",
@@ -158,7 +158,11 @@
       },
       {
        "colour": "#aa9d88",
-       "weight": 0.15
+       "weight": 0.17
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.07
       }
      ]
     },
@@ -209,11 +213,11 @@
      "fallback_palette": [
       {
        "colour": "#c8b48c",
-       "weight": 0.29
+       "weight": 0.14
       },
       {
        "colour": "#b8a078",
-       "weight": 0.35
+       "weight": 0.34
       },
       {
        "colour": "#a89878",
@@ -221,7 +225,15 @@
       },
       {
        "colour": "#c0b1a3",
-       "weight": 0.13
+       "weight": 0.17
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b2845f",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.2
@@ -307,11 +319,11 @@
      "fallback_palette": [
       {
        "colour": "#c8b48c",
-       "weight": 0.29
+       "weight": 0.14
       },
       {
        "colour": "#b8a078",
-       "weight": 0.35
+       "weight": 0.34
       },
       {
        "colour": "#a89878",
@@ -319,7 +331,15 @@
       },
       {
        "colour": "#c0b1a3",
-       "weight": 0.13
+       "weight": 0.17
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b2845f",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.2
@@ -459,15 +479,15 @@
      "palette": [
       {
        "colour": "#c8b08a",
-       "weight": 0.31
+       "weight": 0.26
       },
       {
        "colour": "#b89c74",
-       "weight": 0.24
+       "weight": 0.23
       },
       {
        "colour": "#d4c09c",
-       "weight": 0.18
+       "weight": 0.15
       },
       {
        "colour": "#a88c68",
@@ -475,7 +495,11 @@
       },
       {
        "colour": "#aa9d88",
-       "weight": 0.15
+       "weight": 0.17
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.07
       }
      ]
     },
@@ -526,11 +550,11 @@
      "fallback_palette": [
       {
        "colour": "#c8b48c",
-       "weight": 0.29
+       "weight": 0.14
       },
       {
        "colour": "#b8a078",
-       "weight": 0.35
+       "weight": 0.34
       },
       {
        "colour": "#a89878",
@@ -538,7 +562,15 @@
       },
       {
        "colour": "#c0b1a3",
-       "weight": 0.13
+       "weight": 0.17
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b2845f",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.3
@@ -676,15 +708,15 @@
      "palette": [
       {
        "colour": "#c8b08a",
-       "weight": 0.18
+       "weight": 0.09
       },
       {
        "colour": "#b89c74",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#d4c09c",
-       "weight": 0.23
+       "weight": 0.19
       },
       {
        "colour": "#a88c68",
@@ -692,7 +724,15 @@
       },
       {
        "colour": "#c0b1a3",
-       "weight": 0.12
+       "weight": 0.16
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b2845f",
+       "weight": 0.04
       }
      ]
     },
@@ -743,11 +783,11 @@
      "fallback_palette": [
       {
        "colour": "#c8b48c",
-       "weight": 0.29
+       "weight": 0.14
       },
       {
        "colour": "#b8a078",
-       "weight": 0.35
+       "weight": 0.34
       },
       {
        "colour": "#a89878",
@@ -755,7 +795,15 @@
       },
       {
        "colour": "#c0b1a3",
-       "weight": 0.13
+       "weight": 0.17
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b2845f",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.0
@@ -889,15 +937,15 @@
      "palette": [
       {
        "colour": "#c8b08a",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#b89c74",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#d4c09c",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#a88c68",
@@ -905,11 +953,15 @@
       },
       {
        "colour": "#aa9d88",
-       "weight": 0.13
+       "weight": 0.14
       },
       {
        "colour": "#d8c8a4",
        "weight": 0.17
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.06
       }
      ]
     },
@@ -1202,15 +1254,15 @@
      "palette": [
       {
        "colour": "#c8b08a",
-       "weight": 0.31
+       "weight": 0.26
       },
       {
        "colour": "#b89c74",
-       "weight": 0.24
+       "weight": 0.23
       },
       {
        "colour": "#d4c09c",
-       "weight": 0.18
+       "weight": 0.15
       },
       {
        "colour": "#a88c68",
@@ -1218,7 +1270,11 @@
       },
       {
        "colour": "#aa9d88",
-       "weight": 0.15
+       "weight": 0.17
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.07
       }
      ]
     },
@@ -2941,19 +2997,27 @@
      "palette": [
       {
        "colour": "#c8b08a",
-       "weight": 0.4
+       "weight": 0.31
       },
       {
        "colour": "#b89c74",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#d4c09c",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#a88c68",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#aa9d88",
+       "weight": 0.09
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.07
       }
      ]
     },
@@ -3045,19 +3109,27 @@
      "palette": [
       {
        "colour": "#c8b08a",
-       "weight": 0.4
+       "weight": 0.31
       },
       {
        "colour": "#b89c74",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#d4c09c",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#a88c68",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#aa9d88",
+       "weight": 0.09
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.07
       }
      ]
     },
@@ -3129,19 +3201,27 @@
      "palette": [
       {
        "colour": "#c8b08a",
-       "weight": 0.4
+       "weight": 0.31
       },
       {
        "colour": "#b89c74",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#d4c09c",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#a88c68",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#aa9d88",
+       "weight": 0.09
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.07
       }
      ]
     },
@@ -3213,19 +3293,27 @@
      "palette": [
       {
        "colour": "#c8b08a",
-       "weight": 0.4
+       "weight": 0.31
       },
       {
        "colour": "#b89c74",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#d4c09c",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#a88c68",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#aa9d88",
+       "weight": 0.09
+      },
+      {
+       "colour": "#a8948e",
+       "weight": 0.07
       }
      ]
     },
