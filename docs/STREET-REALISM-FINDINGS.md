@@ -585,7 +585,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Seen from 14 m:** the wider carriageway reaches the mapped footpaths. Image on the pull-request branch: `evidence/street-realism/widths/pairs.jpg`.
 - **Five sites outside New Zealand, measured but not built:** 14% of street length at Tucson (median widening 6.0 m), 17% at Burlington (0.5 m), 5% at Ottawa (2.0 m), 8% at Zürich (1.5 m) and 2% at Luxembourg (1.0 m). On eight streets at each, drawn over the orthophoto:
   - at Tucson the measured edge lies on or close to the edge of the seal;
-  - at Burlington the method misses the kerb, and the streets stay at about their class width;
+  - at Burlington the method misses the kerb, and the streets stay at about their class width. The streets there have a shallow dished profile with no kerb step in the 1 m ground model, and the rule places the gutter at the low point, inside the edge of the seal;
   - at Ottawa, Zürich and Luxembourg the measured width lies between the class width and the real one;
   - on none of the 40 does the measured edge lie clearly outside the seal.
 - **Tried and not adopted:** a rule that looks only for the rise at the kerb measured 2% of street length at Kaiapoi against 31%.
@@ -663,7 +663,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 
 **Open technical questions**
 
-- [ ] Street widths: 69% to 85% of street length is still at its class width at the New Zealand sites, and more elsewhere. Next steps are offsets for each side, lane markings that follow the width, a full build on a site outside New Zealand, and the reason the kerb is missed at Burlington.
+- [ ] Street widths: 69% to 85% of street length is still at its class width at the New Zealand sites, and more elsewhere. Next steps are offsets for each side, lane markings that follow the width, a full build on a site outside New Zealand, and a rule for streets with a dished profile and no kerb step (Burlington).
 - [ ] Kerbs stay at the modelled edge. Kerb steps in LiDAR are not a basis for placing them.
 - [ ] Whether central Christchurch has low or flush kerbs (not checked).
 - [ ] Contact shadows do not reach the road layer.

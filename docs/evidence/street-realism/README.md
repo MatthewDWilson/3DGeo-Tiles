@@ -233,7 +233,7 @@ The check against the orthophoto. Red is the class width and yellow the measured
 Eight measured streets at each site, from the narrowest to the widest:
 
 - **Tucson:** the measured edge lies on or close to the edge of the seal on all eight, including residential streets measured at 14.5 m to 16 m against a class width of 7 m.
-- **Burlington:** the streets measure at or near their class width, although the seal in the photo is about 2 m wider. The method misses the kerb there, and the street is drawn as before.
+- **Burlington:** the streets measure at or near their class width, although the seal in the photo is about 2 m wider. The method misses the kerb there, and the street is drawn as before. The median cross-profile of its residential streets explains it: a shallow dish with no kerb step, lowest 3 m to 4 m from the centreline and rising gently from 5 m. The rule places the gutter at the low point, which is inside the edge of the seal.
 - **Ottawa, Zürich and Luxembourg:** the measured width lies between the class width and the real one. The widest streets (tram streets in Zürich, a four-lane road in Luxembourg) are still drawn too narrow.
 - **On none of the 40 streets does the measured edge lie clearly outside the seal.** Away from New Zealand the method errs towards too narrow, which is the safe side: buildings, fences and trees keep their place.
 
