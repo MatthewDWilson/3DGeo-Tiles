@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "irn-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "irn-country",
  "name": "Iran",
  "description": "Country-wide pack, revised from the survey: buff-brick houses and rows, stone-fronted infill apartments, mass-housing blocks, Caspian sheet-roofed houses, mud-brick villages.",
  "evidence": {
   "survey": "docs/reference/building-styles/IRN.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (IRN.md, 27 sources, 3 of them statistics). The 2011 census (dwellings by steel, concrete or other frame, urban and rural, irn-1) now sets the balance of plain masonry and adobe houses against framed ones; the size of the Mehr scheme (irn-11, irn-12) sets the weight of mass-housing blocks; a survey of Mazandaran houses (irn-9) sets the Caspian roof pitch. The census records structure, not appearance, and no source opened describes facades: the stone, brick and render fronts, every colour, window and size are still the writer's judgement, as are the shop, mid-rise, tower, industrial and farm classes. No count of apartments against houses was found and no photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on statistics only in part. no_lidar is read off the looks' typical buildings and weights."
+  "note": "Version 0.2.0, revised from the country-level survey (IRN.md, 27 sources, 3 of them statistics). The 2011 census (dwellings by steel, concrete or other frame, urban and rural, irn-1) now sets the balance of plain masonry and adobe houses against framed ones; the size of the Mehr scheme (irn-11, irn-12) sets the weight of mass-housing blocks; a survey of Mazandaran houses (irn-9) sets the Caspian roof pitch. The census records structure, not appearance, and no source opened describes facades: the stone, brick and render fronts, every window and size are still the writer's judgement, as are the shop, mid-rise, tower, industrial and farm classes. No count of apartments against houses was found. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on statistics only in part. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 5 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/IRN.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -150,7 +150,7 @@
      "palette": [
       {
        "colour": "#d0b080",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c4a070",
@@ -158,10 +158,14 @@
       },
       {
        "colour": "#dcc090",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b89060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8ac98",
        "weight": 0.1
       }
      ]
@@ -733,7 +737,7 @@
      "palette": [
       {
        "colour": "#d0b080",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c4a070",
@@ -741,10 +745,14 @@
       },
       {
        "colour": "#dcc090",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b89060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8ac98",
        "weight": 0.1
       }
      ]
@@ -1852,7 +1860,7 @@
      "palette": [
       {
        "colour": "#d0b080",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c4a070",
@@ -1860,10 +1868,14 @@
       },
       {
        "colour": "#dcc090",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b89060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8ac98",
        "weight": 0.1
       }
      ]
@@ -2512,7 +2524,7 @@
      "palette": [
       {
        "colour": "#d0b080",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c4a070",
@@ -2520,10 +2532,14 @@
       },
       {
        "colour": "#dcc090",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b89060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8ac98",
        "weight": 0.1
       }
      ]
@@ -2606,7 +2622,7 @@
      "palette": [
       {
        "colour": "#d0b080",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c4a070",
@@ -2614,10 +2630,14 @@
       },
       {
        "colour": "#dcc090",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b89060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8ac98",
        "weight": 0.1
       }
      ]
@@ -2709,7 +2729,7 @@
      "palette": [
       {
        "colour": "#d0b080",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c4a070",
@@ -2717,10 +2737,14 @@
       },
       {
        "colour": "#dcc090",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b89060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8ac98",
        "weight": 0.1
       }
      ]
@@ -2876,7 +2900,7 @@
      "palette": [
       {
        "colour": "#d0b080",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c4a070",
@@ -2884,10 +2908,14 @@
       },
       {
        "colour": "#dcc090",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b89060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8ac98",
        "weight": 0.1
       }
      ]
@@ -3063,7 +3091,7 @@
      "palette": [
       {
        "colour": "#d0b080",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c4a070",
@@ -3071,10 +3099,14 @@
       },
       {
        "colour": "#dcc090",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b89060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8ac98",
        "weight": 0.1
       }
      ]

@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.143.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.10.0): wall and roof colours of 12 more country packs (Argentina, Chile, Colombia, Peru, South Africa, Kenya, Morocco, Algeria, Iran, Saudi Arabia, Malaysia, Sri Lanka) checked against Wikimedia Commons photographs and corrected. 42 of the 128 country packs are now checked. Products unchanged.
+
 ## [0.142.0] — 2026-12-26
 
 - Building styles (workstream I, library 0.9.0): wall and roof colours of 12 more country packs (Russia, Ukraine, Romania, Czechia, Greece, Portugal, Austria, Belgium, Sweden, Norway, Finland, Hungary) checked against Wikimedia Commons photographs and corrected; corrections also extended to 28 looks of the same class that shared the corrected palette. 30 of the 128 country packs are now checked. Notes and provenance in `docs/reference/building-styles/photos/`. Products unchanged.

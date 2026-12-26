@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mys-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "mys-country",
  "name": "Malaysia",
  "description": "Malaysia as a whole, weighted by where people live (mostly the towns of the peninsula's west coast): rows of single- and double-storey terrace houses under concrete tile, rendered bungalows with car porches, timber kampung houses on stilts under metal roofs, five-storey walk-up flats and painted condominium towers, rows of shop-offices with a covered five-foot way, pre-war shophouses in the old centres, and terrace factories and steel sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/MYS.md",
   "confidence": "medium",
-  "note": "Country-wide pack revised from the country-level survey of 25 December 2026 (24 sources, 9 of them statistics). The weights of the house and apartment looks rest on counts of dwellings by type: the 2020 census (terrace, link and cluster 37.6%, detached 28.3%, semi-detached 6.6%, flats, apartments and condominiums 21.8%) and the 2010 comparison of the census with the formal property stock, which shows that about five detached houses in six are self-built kampung and village houses. Confidence is medium for those type weights only. Wall and roof materials, timber against masonry kampung houses, the shop, office, industrial and farm weights, and every colour, window, door and roof form are still judgement: no material statistic could be opened and no photograph was viewed. Not yet checked by a person."
+  "note": "Country-wide pack revised from the country-level survey of 25 December 2026 (24 sources, 9 of them statistics). The weights of the house and apartment looks rest on counts of dwellings by type: the 2020 census (terrace, link and cluster 37.6%, detached 28.3%, semi-detached 6.6%, flats, apartments and condominiums 21.8%) and the 2010 comparison of the census with the formal property stock, which shows that about five detached houses in six are self-built kampung and village houses. Confidence is medium for those type weights only. Wall and roof materials, timber against masonry kampung houses, the shop, office, industrial and farm weights, and every window, door and roof form are still judgement: no material statistic could be opened. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MYS.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -267,11 +267,11 @@
      "palette": [
       {
        "colour": "#6b4a32",
-       "weight": 0.3
+       "weight": 0.22
       },
       {
        "colour": "#8a6a4a",
-       "weight": 0.2
+       "weight": 0.13
       },
       {
        "colour": "#f2efe6",
@@ -292,6 +292,10 @@
       {
        "colour": "#4a3526",
        "weight": 0.08
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.15
       }
      ]
     },
@@ -403,11 +407,11 @@
      "palette": [
       {
        "colour": "#c9dbe6",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#cfe0c0",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#f2efe6",
@@ -419,11 +423,15 @@
       },
       {
        "colour": "#8a6a4a",
-       "weight": 0.15
+       "weight": 0.08
       },
       {
        "colour": "#e6c3bd",
        "weight": 0.1
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.15
       }
      ]
     },
@@ -1524,7 +1532,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.22
       },
       {
        "colour": "#efe4c4",
@@ -1549,6 +1557,10 @@
       {
        "colour": "#d5cfc2",
        "weight": 0.1
+      },
+      {
+       "colour": "#d8c0a8",
+       "weight": 0.08
       }
      ]
     },
@@ -1648,11 +1660,11 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.22
       },
       {
        "colour": "#e8c4a0",
-       "weight": 0.12
+       "weight": 0.2
       },
       {
        "colour": "#d9d6cf",
@@ -2081,7 +2093,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#efe4c4",
@@ -2101,6 +2113,10 @@
       },
       {
        "colour": "#e6c3bd",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d49a80",
        "weight": 0.1
       },
       {
@@ -2162,7 +2178,7 @@
      "fallback_palette": [
       {
        "colour": "#a5502f",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#8c4a30",
@@ -2175,6 +2191,10 @@
       {
        "colour": "#6b4a3a",
        "weight": 0.2
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.4
