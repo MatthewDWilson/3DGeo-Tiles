@@ -74,6 +74,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | `docs/API.md` | Standalone service API |
 | `docs/IMPLEMENTATION-PLAN.md` | Roadmap and technical contract |
 | `docs/STATUS.md` | Live progress log |
+| `docs/STREET-REALISM-FINDINGS.md` | Street-level realism (workstream H): findings, what was not adopted, limitations and open questions |
 | `docs/decisions/` | Architecture decision records (ADRs) |
 | `packages/core/` | Core package `three_dgeo_tiles` and the `3dgeo-tiles` CLI |
 | `config/` | Tiling grid, pipeline parameters, source descriptors |
