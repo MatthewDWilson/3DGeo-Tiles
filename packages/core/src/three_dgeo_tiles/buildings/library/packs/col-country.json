@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "col-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "col-country",
  "name": "Colombia",
  "description": "Colombia as a whole: brick everywhere in the Andean cities, as facing brick on houses, apartment buildings and towers and as bare clay block on self-built houses; rendered and brightly painted houses on the Caribbean coast and in small towns; fibre-cement and zinc roofs or bare slabs; whitewashed tile-roofed houses with coloured woodwork in the coffee country.",
  "evidence": {
   "survey": "docs/reference/building-styles/COL.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/COL.md). Resting on statistics: houses against apartments (census 2018, col-1); roof coverings and the shares of masonry, plank and earth walls, from regional tables of the 2022 quality-of-life survey that are unweighted sample counts, combined with rough population weights (col-3; col-2, col-4, col-5). Resting on literature: storeys of self-built houses (col-10), the owner-built house and the five-storey block (col-8, col-9), brick in Bogota (col-15). Still judgement: bare brick against render, every apartment and tower weight, the colours other than those checked against photographs (below), every window and size, and all shop, office and shed looks. Nothing is measured from a built site and no person has checked it. Weighted by where people live (the Andean cities most, then the Caribbean coast). Wall and roof colours of the commoner looks were then checked against 23 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/COL.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/COL.md). Resting on statistics: houses against apartments (census 2018, col-1); roof coverings and the shares of masonry, plank and earth walls, from regional tables of the 2022 quality-of-life survey that are unweighted sample counts, combined with rough population weights (col-3; col-2, col-4, col-5). Resting on literature: storeys of self-built houses (col-10), the owner-built house and the five-storey block (col-8, col-9), brick in Bogota (col-15). Still judgement: bare brick against render, every apartment and tower weight, the colours other than those checked against photographs (below), every window and size, and all shop, office and shed looks. Nothing is measured from a built site and no person has checked it. Weighted by where people live (the Andean cities most, then the Caribbean coast). Wall and roof colours of the commoner looks were then checked against 23 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/COL.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -121,6 +121,21 @@
    "roof_forms": {
     "gable": 0.55,
     "hip": 0.25,
+    "shed": 0.2
+   },
+   "pitch_deg": [
+    10,
+    28
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.8,
     "shed": 0.2
    },
    "pitch_deg": [

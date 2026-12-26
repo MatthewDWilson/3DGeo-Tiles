@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ind-south",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "ind-south",
  "name": "South India and the west coast",
  "description": "Karnataka, Kerala, Tamil Nadu, Andhra Pradesh, Telangana, Puducherry, Lakshadweep and Goa: brightly painted plastered houses under flat concrete roofs on the Deccan and in Tamil Nadu, laterite and plastered houses under steep hipped Mangalore-tile roofs on the coast, agraharam and tiled street rows, and the most flats outside Mumbai.",
  "evidence": {
   "survey": "docs/reference/building-styles/IND-REGIONAL.md",
   "confidence": "low",
-  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-south, survey confidence medium) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: tiles on 49% of census houses in Goa, 37% in Kerala and 33% in Karnataka, and mortared stone (laterite) walls on 63% in Goa and 48% in Kerala (ind-1), moved forward in the regional survey to tiles 0.25 and stone 0.18, give the tiled looks 0.25 (plastered tiled house 0.13, new laterite tiled house 0.12) and the stone-walled looks 0.18 (laterite house 0.12, flat-roofed stone house 0.06); the split is judgement. The mud house is dropped (mud walls about 3%); the single-storey house is replaced by the brightly painted one with the same form; the four looks the census does not split keep the country's proportions. Farm: the tile shares raise the tiled farmhouse from 0.20 to 0.26. Tamil Nadu, Andhra Pradesh and Telangana were not read. Over half of urban households in Andhra Pradesh (with Telangana) lived in flats in 2008-09 (ind-1): this bears on how many buildings are flats, not on the apartment looks; the builder floor and the chawl are dropped as absent. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found."
+  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-south, survey confidence medium) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: tiles on 49% of census houses in Goa, 37% in Kerala and 33% in Karnataka, and mortared stone (laterite) walls on 63% in Goa and 48% in Kerala (ind-1), moved forward in the regional survey to tiles 0.25 and stone 0.18, give the tiled looks 0.25 (plastered tiled house 0.13, new laterite tiled house 0.12) and the stone-walled looks 0.18 (laterite house 0.12, flat-roofed stone house 0.06); the split is judgement. The mud house is dropped (mud walls about 3%); the single-storey house is replaced by the brightly painted one with the same form; the four looks the census does not split keep the country's proportions. Farm: the tile shares raise the tiled farmhouse from 0.20 to 0.26. Tamil Nadu, Andhra Pradesh and Telangana were not read. Over half of urban households in Andhra Pradesh (with Telangana) lived in flats in 2008-09 (ind-1): this bears on how many buildings are flats, not on the apartment looks; the builder floor and the chawl are dropped as absent. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -152,6 +152,22 @@
     "flat": 0.37,
     "gable": 0.35,
     "hip": 0.11,
+    "shed": 0.17
+   },
+   "pitch_deg": [
+    12.0,
+    35.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "flat": 0.37,
+    "gable": 0.46,
     "shed": 0.17
    },
    "pitch_deg": [

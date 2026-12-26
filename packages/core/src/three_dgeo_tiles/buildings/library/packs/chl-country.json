@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "chl-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "chl-country",
  "name": "Chile",
  "description": "Chile as a whole: low houses of rendered or bare brick masonry and of timber, almost all under light pitched roofs of zinc sheet; paired and row social housing; walk-up housing blocks; tall concrete apartment towers in Santiago and the coastal cities; steel sheds; adobe and timber farmhouses.",
  "evidence": {
   "survey": "docs/reference/building-styles/CHL.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/CHL.md). Resting on statistics: houses against flats (census 2024, chl-1); detached houses, pairs and rows (household survey 2022, older people only, chl-6); masonry, timber-framed and adobe houses and the height and material of apartment buildings (census and permit model, chl-8; chl-1; chl-7); roof coverings (chl-1, chl-6); rural walls (chl-8). Still judgement: bare against rendered brick, the cladding of timber houses, the colours other than those checked against photographs (below), every window and size, and all shop, office and shed weights. Nothing is measured from a built site and no person has checked it. Weighted by where people live (Santiago and the central valley most). Confidence set to low when the pack was staged: the split between detached, paired and row houses comes from a table for people aged 60 and over only. Wall and roof colours of the commoner looks were then checked against 22 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CHL.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/CHL.md). Resting on statistics: houses against flats (census 2024, chl-1); detached houses, pairs and rows (household survey 2022, older people only, chl-6); masonry, timber-framed and adobe houses and the height and material of apartment buildings (census and permit model, chl-8; chl-1; chl-7); roof coverings (chl-1, chl-6); rural walls (chl-8). Still judgement: bare against rendered brick, the cladding of timber houses, the colours other than those checked against photographs (below), every window and size, and all shop, office and shed weights. Nothing is measured from a built site and no person has checked it. Weighted by where people live (Santiago and the central valley most). Confidence set to low when the pack was staged: the split between detached, paired and row houses comes from a table for people aged 60 and over only. Wall and roof colours of the commoner looks were then checked against 22 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CHL.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -124,6 +124,21 @@
    "roof_forms": {
     "gable": 0.75,
     "hip": 0.1,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    15,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.85,
     "shed": 0.15
    },
    "pitch_deg": [

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "can-quebec",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "can-quebec",
  "name": "Quebec, Canada",
  "description": "Montreal, Quebec City and the towns and farms of Quebec: flat-roofed brick plexes with outside stairs and stacked galleries, flat-roofed brick and grey-stone town houses, post-war bungalows in brick and siding, steep metal-roofed farmhouses with galleries and long painted barns.",
  "evidence": {
   "survey": "docs/reference/building-styles/CAN.md",
   "confidence": "low",
-  "note": "Dwelling-type shares are census statistics. The plex, the flat-roofed town house, the bungalow and the steep-roofed farmhouse are from literature (the survey rates the plex form medium). Every weight, material share and colour and every non-residential look is judgement; nothing is measured and no person has checked it. No web request was made for this pack: it rests on the survey page and tables and on the compiler's own knowledge. Looks whose id starts with on- are copies of the can-ontario pack's looks; ids starting with ca- are used in several Canadian packs."
+  "note": "Dwelling-type shares are census statistics. The plex, the flat-roofed town house, the bungalow and the steep-roofed farmhouse are from literature (the survey rates the plex form medium). Every weight, material share and colour and every non-residential look is judgement; nothing is measured and no person has checked it. No web request was made for this pack: it rests on the survey page and tables and on the compiler's own knowledge. Looks whose id starts with on- are copies of the can-ontario pack's looks; ids starting with ca- are used in several Canadian packs. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1994,6 +1994,21 @@
    "pitch_deg": [
     10,
     25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.97,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    20,
+    45
    ]
   }
  }

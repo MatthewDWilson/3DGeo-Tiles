@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lbn-country",
- "version": "0.3.1",
+ "version": "0.3.2",
  "region": "lbn-country",
  "name": "Lebanon",
  "description": "Country-wide second draft, revised from the survey. A country of flats: concrete-frame apartment buildings of six to ten floors with balconies across their fronts, older Mandate and modernist blocks, stone houses with red-tiled hipped roofs and the triple-arched central hall house, and residential towers in Beirut.",
  "evidence": {
   "survey": "docs/reference/building-styles/LBN.md",
   "confidence": "low",
-  "note": "Second draft, revised from the survey (LBN.md). Only the type and age of dwellings rest on statistics; the weights between looks, materials, the colours as first written, sizes and windows are judgement guided by descriptions. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 7 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LBN.md); the other colours are still judgement. A second pass sampled 14 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LBN-2.md)."
+  "note": "Second draft, revised from the survey (LBN.md). Only the type and age of dwellings rest on statistics; the weights between looks, materials, the colours as first written, sizes and windows are judgement guided by descriptions. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 7 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LBN.md); the other colours are still judgement. A second pass sampled 14 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LBN-2.md). The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3077,6 +3077,22 @@
     "2": 0.15
    },
    "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.6,
+    "gable": 0.25,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    6,
+    20
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "flat": 0.6,
     "gable": 0.25,

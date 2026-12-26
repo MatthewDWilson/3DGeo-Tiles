@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "isl-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "isl-country",
  "name": "Iceland",
  "description": "The whole country, weighted by where people live (63% of dwellings are in the capital region). In-situ concrete is the wall of 81% of dwellings: rendered and painted white, cream or pale grey, or dashed with crushed stone (steinað) in the 1930s to 1950s. Timber is 9% of dwellings and about a fifth of houses, commoner in the south and east. Roofs are low-pitched and of painted corrugated metal, often red. Just over half of all dwellings are flats, mostly in blocks of three to five storeys. The older town centres keep timber houses clad in painted corrugated iron, a small part of the stock. Newer blocks are overclad in metal or panel. Farms are concrete farmhouses with concrete byres and steel sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/ISL.md",
   "confidence": "medium",
-  "note": "Revised from the country-level survey of 25 December 2026 (31 sources, 8 of them statistics). The house and apartment weights rest on the 2021 census tables of Statistics Iceland: dwellings by wall material (81% concrete, 9% wood), by type of building (53% in buildings of three or more dwellings) and by period of construction, with storeys from the property register for the capital area (isl-1 to isl-4, isl-9). No table crosses material with building type, so the division between looks inside a class is the writer's arithmetic on those tables. Finishes (painted render against stone-dashed render against overcladding), roof forms, the colours and all sizes are judgement. Shops, offices, sheds and farm buildings have no statistics and stay judgement. The corrugated-iron wall cladding is stood in for by metal_ribbed. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ISL.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey of 25 December 2026 (31 sources, 8 of them statistics). The house and apartment weights rest on the 2021 census tables of Statistics Iceland: dwellings by wall material (81% concrete, 9% wood), by type of building (53% in buildings of three or more dwellings) and by period of construction, with storeys from the property register for the capital area (isl-1 to isl-4, isl-9). No table crosses material with building type, so the division between looks inside a class is the writer's arithmetic on those tables. Finishes (painted render against stone-dashed render against overcladding), roof forms, the colours and all sizes are judgement. Shops, offices, sheds and farm buildings have no statistics and stay judgement. The corrugated-iron wall cladding is stood in for by metal_ribbed. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ISL.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -130,6 +130,21 @@
     "gable": 0.85,
     "shed": 0.1,
     "hip": 0.05
+   },
+   "pitch_deg": [
+    12,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
+    "shed": 0.1
    },
    "pitch_deg": [
     12,

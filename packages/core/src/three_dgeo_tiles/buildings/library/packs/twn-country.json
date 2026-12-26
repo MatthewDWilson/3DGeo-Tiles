@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "twn-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "twn-country",
  "name": "Taiwan",
  "description": "The whole of Taiwan: concrete row houses of three to five storeys (toutian), 4.5 m wide and faced in small tile or washed pebble, many over a continuous pavement arcade; four- and five-storey walk-up flats and tile-clad lift blocks and towers of 12 to 20 storeys; red-brick courtyard farmhouses; and steel-framed sheet-metal factories, farm stores and rooftop rooms. Six dwellings in ten are thirty years old or more.",
  "evidence": {
   "survey": "docs/reference/building-styles/TWN.md",
   "confidence": "low",
-  "note": "Revised from the country-level survey (TWN.md, 26 sources, 3 of them official statistics). The survey found no official table of dwellings by building type, storeys or wall material, so the house and apartment weights still rest on literature and judgement and confidence stays low. Supported by sources: the row house as about half of housing outside Taipei, its plan and storeys, the tower's storeys, tile as the facing of three quarters of older high-rises, the age of the stock (59% thirty years or older) and sheet metal as the usual factory building. Every window, roof-form share and non-residential weight is judgement. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TWN.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey (TWN.md, 26 sources, 3 of them official statistics). The survey found no official table of dwellings by building type, storeys or wall material, so the house and apartment weights still rest on literature and judgement and confidence stays low. Supported by sources: the row house as about half of housing outside Taipei, its plan and storeys, the tower's storeys, tile as the facing of three quarters of older high-rises, the age of the stock (59% thirty years or older) and sheet metal as the usual factory building. Every window, roof-form share and non-residential weight is judgement. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TWN.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3272,6 +3272,22 @@
     "2": 0.35
    },
    "storey_m": 3.1,
+   "roof_forms": {
+    "gable": 0.6,
+    "flat": 0.35,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.6,
     "flat": 0.35,

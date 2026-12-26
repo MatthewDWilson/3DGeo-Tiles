@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "can-ontario",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "can-ontario",
  "name": "Ontario, Canada",
  "description": "Toronto, Ottawa and the towns and farms of Ontario: brick houses of every era under dark asphalt-shingle roofs, tall narrow Victorian brick houses in the old towns, post-war brick apartment slabs and towers, glazed condominium towers, brick main streets and timber barns on stone foundations.",
  "evidence": {
   "survey": "docs/reference/building-styles/CAN.md",
   "confidence": "medium",
-  "note": "Dwelling-type shares are census statistics, and the count of post-war apartment towers is from a report. Brick as the usual wall is literature. Every material share, every colour and every non-residential look is judgement (the survey's or the compiler's); nothing is measured, and no person has checked it."
+  "note": "Dwelling-type shares are census statistics, and the count of post-war apartment towers is from a report. Brick as the usual wall is literature. Every material share, every colour and every non-residential look is judgement (the survey's or the compiler's); nothing is measured, and no person has checked it. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1305,6 +1305,21 @@
    "roof_forms": {
     "gable": 0.94,
     "hip": 0.03,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.97,
     "shed": 0.03
    },
    "pitch_deg": [

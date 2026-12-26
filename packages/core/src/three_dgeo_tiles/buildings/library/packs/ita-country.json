@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ita-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "ita-country",
  "name": "Italy",
  "description": "Italy as a whole: rendered palazzine and condominium blocks with balconies and roller shutters, ochre and cream rendered villette under clay tile, stone and brick town houses, precast concrete capannoni, and stone, brick and rendered farmhouses.",
  "evidence": {
   "survey": "docs/reference/building-styles/ITA.md",
   "confidence": "low",
-  "note": "Revised on 25 December 2026 from the country-level survey (docs/reference/building-styles/ITA.md). Statistics behind it: buildings by use and by macro-area, dwellings by period, single- against multi-family counts and the masonry share (ita-1, ita-2, ita-3, ita-6). Italy's census does not record wall finish, roof form or roof covering, and the tables by storeys were not reached, so the weights between looks are judgement steered by those statistics, and every size is judgement, as are the colours other than those checked against photographs (below). Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 29 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ITA.md); the other colours are still judgement."
+  "note": "Revised on 25 December 2026 from the country-level survey (docs/reference/building-styles/ITA.md). Statistics behind it: buildings by use and by macro-area, dwellings by period, single- against multi-family counts and the masonry share (ita-1, ita-2, ita-3, ita-6). Italy's census does not record wall finish, roof form or roof covering, and the tables by storeys were not reached, so the weights between looks are judgement steered by those statistics, and every size is judgement, as are the colours other than those checked against photographs (below). Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 29 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ITA.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -131,6 +131,22 @@
    "roof_forms": {
     "gable": 0.65,
     "hip": 0.2,
+    "shed": 0.1,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.85,
     "shed": 0.1,
     "flat": 0.05
    },

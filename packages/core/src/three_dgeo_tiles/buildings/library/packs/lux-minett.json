@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lux-minett",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "lux-minett",
  "name": "Minett (Red Lands) industrial south, Luxembourg",
  "description": "The steel towns along the French border: long rows of workers' and town houses in plain render or red brick with pale stone bands, slate mansards on the town houses and shop streets of 1900 to 1930, semi-detached pairs and company houses, the largest apartment buildings outside the capital, and brown tile beside the slate.",
  "evidence": {
   "survey": "docs/reference/building-styles/LUX.md",
   "confidence": "low",
-  "note": "The survey's confidence for this region is low: the row, brick and mansard looks rest on three photographs of Esch and one commune's rules (Kayl); the brick shares are its judgement. The class mix rests on statistics of completions (74% of dwellings completed in the canton 1992-2012 were flats). The survey's office row is empty, so commercial_midrise and tower are judgement throughout. No statistics on materials or colours exist for Luxembourg; era shares are from the national 2011 census and are not regional. Colours, windows, doors, porches, balconies and every non-residential look are the compiler's judgement, not yet checked by a person. Looks with a gutland- or moselle- id are copies of looks of the country's first pack, lux-gutland-eislek, and keep its ids. In no_lidar, half-hipped and complex roofs are counted as gable and mansards as hip. Written on 24 December 2026 without web requests, from the survey in the repository and the compiler's general knowledge."
+  "note": "The survey's confidence for this region is low: the row, brick and mansard looks rest on three photographs of Esch and one commune's rules (Kayl); the brick shares are its judgement. The class mix rests on statistics of completions (74% of dwellings completed in the canton 1992-2012 were flats). The survey's office row is empty, so commercial_midrise and tower are judgement throughout. No statistics on materials or colours exist for Luxembourg; era shares are from the national 2011 census and are not regional. Colours, windows, doors, porches, balconies and every non-residential look are the compiler's judgement, not yet checked by a person. Looks with a gutland- or moselle- id are copies of looks of the country's first pack, lux-gutland-eislek, and keep its ids. In no_lidar, half-hipped and complex roofs are counted as gable and mansards as hip. Written on 24 December 2026 without web requests, from the survey in the repository and the compiler's general knowledge. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1738,6 +1738,21 @@
     "gable": 0.9,
     "shed": 0.07,
     "hip": 0.03
+   },
+   "pitch_deg": [
+    30,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.93,
+    "shed": 0.07
    },
    "pitch_deg": [
     30,

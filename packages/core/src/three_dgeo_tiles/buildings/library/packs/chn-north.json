@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "chn-north",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "chn-north",
  "name": "North China",
  "description": "North China (Beijing, Tianjin, Hebei, Shanxi, Inner Mongolia, Shandong, Henan): single-storey brick courtyard houses under tile or flat roofs (two households in three lived on one floor in 2010), grey-brick lane rows in the old cities, six-storey walk-up slabs, Beijing's towers, and steel sheds under blue and red roofs.",
  "evidence": {
   "survey": "docs/reference/building-styles/CHN-REGIONAL.md",
   "confidence": "medium",
-  "note": "Regional pack drawn from chn-country 0.3.0 and the regional survey (CHN-REGIONAL.md, confidence medium). Statistics (2010 census, households, chn-1 and chn-5; 2016 agricultural census, chn-9): the one-storey share of houses (one storey for 85.7% of the households in one- to three-storey buildings here, against 65.1% nationally) moves the country pack's 0.55 by the odds ratio to 0.80; it sets no_lidar storeys and the split between one-storey and taller house looks. Apartment heights move by the region's shares of households at four to six, seven to nine and ten or more storeys (18.3%, 2.5%, 2.5% against 18.4%, 6.1%, 2.8%). The earth looks scale with the adobe share of farm housing (0.02 against 0.04, chn-9) and the old courtyard look with the pre-1949 share of households (0.8% against 1.4%, chn-5); the farmhouses follow the one-storey share. Taken over from the country pack: every retained look's colours (those of the commoner looks checked against 21 Wikimedia Commons photographs, docs/reference/building-styles/photos/CHN.md; the others judgement), windows, roofs and sizes, and the weights of shops, offices, towers, industry and the ratios between outbuildings. Judgement: the new regional looks (chn-hutong-row) and their weights unless their catalogue entry gives a statistic, the looks dropped as not occurring, and every roof-form share (no source counts roof forms). No photograph was viewed and no web request was made in drafting it. Not yet checked by a person."
+  "note": "Regional pack drawn from chn-country 0.3.0 and the regional survey (CHN-REGIONAL.md, confidence medium). Statistics (2010 census, households, chn-1 and chn-5; 2016 agricultural census, chn-9): the one-storey share of houses (one storey for 85.7% of the households in one- to three-storey buildings here, against 65.1% nationally) moves the country pack's 0.55 by the odds ratio to 0.80; it sets no_lidar storeys and the split between one-storey and taller house looks. Apartment heights move by the region's shares of households at four to six, seven to nine and ten or more storeys (18.3%, 2.5%, 2.5% against 18.4%, 6.1%, 2.8%). The earth looks scale with the adobe share of farm housing (0.02 against 0.04, chn-9) and the old courtyard look with the pre-1949 share of households (0.8% against 1.4%, chn-5); the farmhouses follow the one-storey share. Taken over from the country pack: every retained look's colours (those of the commoner looks checked against 21 Wikimedia Commons photographs, docs/reference/building-styles/photos/CHN.md; the others judgement), windows, roofs and sizes, and the weights of shops, offices, towers, industry and the ratios between outbuildings. Judgement: the new regional looks (chn-hutong-row) and their weights unless their catalogue entry gives a statistic, the looks dropped as not occurring, and every roof-form share (no source counts roof forms). No photograph was viewed and no web request was made in drafting it. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3131,6 +3131,22 @@
     "2": 0.2
    },
    "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.8,
+    "flat": 0.15,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    10,
+    27
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.8,
     "flat": 0.15,

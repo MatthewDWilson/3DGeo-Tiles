@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "eth-country",
- "version": "0.3.1",
+ "version": "0.3.2",
  "region": "eth-country",
  "name": "Ethiopia",
  "description": "Ethiopia as a whole: single-storey houses of eucalyptus poles plastered with mud (chika) under corrugated iron, about three quarters of all houses, a fifth of them still round under conical thatch; stone houses of the north, some with flat earth roofs; a smaller share of plastered hollow-block houses; rows of kebele rooms; five-storey concrete-frame condominium blocks; glass-and-panel commercial buildings and a few towers in Addis Ababa; industrial-park sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/ETH.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the houses now follow the wall and roof materials of the 2007 census (eth-1) and of two later household samples (eth-3 to eth-6): mud-and-pole houses were raised from 0.58 to 0.76 of houses, thatched round houses from 0.12 to 0.20 and block houses cut from 0.28 to 0.12; rows follow the urban census shares; farm buildings carry more thatch. Confidence stays low: the census is from 2007, the samples are unweighted case counts, no source separates houses from rows or counts flats, storeys or building age, and nothing describes shops, offices or sheds. Most colours, every window, roof form and pitch, and most sizes are still the writer's judgement; nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights; for houses, rows and farm buildings the storeys are no longer spread, because the stock is almost all single storey. Wall and roof colours of the commoner looks were then checked against 7 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ETH.md); the other colours are still judgement. A second pass sampled 15 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ETH-2.md)."
+  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the houses now follow the wall and roof materials of the 2007 census (eth-1) and of two later household samples (eth-3 to eth-6): mud-and-pole houses were raised from 0.58 to 0.76 of houses, thatched round houses from 0.12 to 0.20 and block houses cut from 0.28 to 0.12; rows follow the urban census shares; farm buildings carry more thatch. Confidence stays low: the census is from 2007, the samples are unweighted case counts, no source separates houses from rows or counts flats, storeys or building age, and nothing describes shops, offices or sheds. Most colours, every window, roof form and pitch, and most sizes are still the writer's judgement; nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights; for houses, rows and farm buildings the storeys are no longer spread, because the stock is almost all single storey. Wall and roof colours of the commoner looks were then checked against 7 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ETH.md); the other colours are still judgement. A second pass sampled 15 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ETH-2.md). The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -142,6 +142,21 @@
    "roof_forms": {
     "gable": 0.44,
     "hip": 0.32,
+    "shed": 0.24
+   },
+   "pitch_deg": [
+    8.0,
+    42.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.76,
     "shed": 0.24
    },
    "pitch_deg": [

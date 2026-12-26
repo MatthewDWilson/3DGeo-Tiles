@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "per-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "per-country",
  "name": "Peru",
  "description": "Peru as a whole: flat-roofed houses of brick between concrete columns, bare or with a rendered and painted front, built floor by floor with the columns left standing for the next one (Lima, the rainless coast and every city); adobe houses under corrugated sheet (calamina) or clay tile in the highlands; timber houses under sheet or palm thatch in the Amazon lowlands; timber-panel and mat shelters on new lots.",
  "evidence": {
   "survey": "docs/reference/building-styles/PER.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/PER.md). Resting on statistics: the shares of masonry, adobe, timber and makeshift walls and of concrete, sheet, tile and thatch roofs among houses and farm dwellings (census 2017, national, urban and rural: per-1, per-2), and houses against flats (per-1). Resting on surveys by research centres: storeys in cities (Lima's buildings, per-3) and the split of bare against finished brick houses (per-7). Resting on literature: sizes of the brick house, the block of flats and the adobe house (per-4, per-5, per-6, per-11). Still judgement: the weight of each apartment and tower look, the colours other than those checked against photographs (below), every window and door, and all shop, mid-rise, shed and farm-shed looks. Nothing is measured from a built site and no person has checked it. Confidence stays low because the apartment weights do not rest on statistics. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PER.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/PER.md). Resting on statistics: the shares of masonry, adobe, timber and makeshift walls and of concrete, sheet, tile and thatch roofs among houses and farm dwellings (census 2017, national, urban and rural: per-1, per-2), and houses against flats (per-1). Resting on surveys by research centres: storeys in cities (Lima's buildings, per-3) and the split of bare against finished brick houses (per-7). Resting on literature: sizes of the brick house, the block of flats and the adobe house (per-4, per-5, per-6, per-11). Still judgement: the weight of each apartment and tower look, the colours other than those checked against photographs (below), every window and door, and all shop, mid-rise, shed and farm-shed looks. Nothing is measured from a built site and no person has checked it. Confidence stays low because the apartment weights do not rest on statistics. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PER.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -118,6 +118,22 @@
     "shed": 0.2,
     "flat": 0.1,
     "hip": 0.05
+   },
+   "pitch_deg": [
+    8,
+    30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.7,
+    "shed": 0.2,
+    "flat": 0.1
    },
    "pitch_deg": [
     8,

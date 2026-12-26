@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mdg-country",
- "version": "0.3.1",
+ "version": "0.3.2",
  "region": "mdg-country",
  "name": "Madagascar",
  "description": "Country-wide second draft, revised from the survey: one-storey earth houses under grass, light coastal houses of palm stems and leaves on posts, plank houses, and the tall red-brick highland house with its pillared veranda under sheet or tile; plastered block houses and villas in the towns; Antananarivo's flats and few towers; rice-terrace farmhouses, granaries and cattle sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/MDG.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on the weighted wall and roof shares of the 2018 census (RGPH-3, mdg-1) and the farm roofs on its report on agricultural households (mdg-2). Confidence stays low because the census groups apartments with collective houses and buildings (11.6%), so the apartment weights do not rest on a statistic for blocks of flats. Every window, roof form and pitch, the number of storeys, and all row, flat, shop, office, industrial and farm weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 15 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MDG.md); the other colours are still judgement. Version 0.3.1 adds mdg-trano-gasy-rendered, the white lime-rendered trano gasy with dark timber balconies and dark grey roofs, from the photo check (2 of 3 trano gasy photos rendered white; 2 overcast boxes, #c7ced2 and #afb8c6, white by eye), at 0.35 of the brick trano gasy's weight; mdg-villa, the rarest house look, is folded into mdg-highland-house-l to stay within seven looks."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on the weighted wall and roof shares of the 2018 census (RGPH-3, mdg-1) and the farm roofs on its report on agricultural households (mdg-2). Confidence stays low because the census groups apartments with collective houses and buildings (11.6%), so the apartment weights do not rest on a statistic for blocks of flats. Every window, roof form and pitch, the number of storeys, and all row, flat, shop, office, industrial and farm weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 15 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MDG.md); the other colours are still judgement. Version 0.3.1 adds mdg-trano-gasy-rendered, the white lime-rendered trano gasy with dark timber balconies and dark grey roofs, from the photo check (2 of 3 trano gasy photos rendered white; 2 overcast boxes, #c7ced2 and #afb8c6, white by eye), at 0.35 of the brick trano gasy's weight; mdg-villa, the rarest house look, is folded into mdg-highland-house-l to stay within seven looks. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -134,6 +134,21 @@
     "3": 0.09
    },
    "storey_m": 2.4,
+   "roof_forms": {
+    "gable": 0.93,
+    "shed": 0.07
+   },
+   "pitch_deg": [
+    15.0,
+    45.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.93,
     "shed": 0.07

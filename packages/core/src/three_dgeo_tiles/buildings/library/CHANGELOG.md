@@ -1,5 +1,11 @@
 # Building style library: changelog
 
+## 0.30.0 — 2026-12-27
+
+- Every pack gains a `no_lidar` entry for `outbuilding` (sheds, garages, stores), so that the templates of ADR 0115 step 3 also cover unobserved outbuildings when a style names a pack. Until now such a footprint kept today's flat block, as did the one unobserved footprint of the Kaiapoi fixture.
+- The entry is judgement and is the same rule in every pack: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's `farm_building` entry (else `detached_house`), and its hip share counted as gable. Each pack's evidence note says so.
+- Every pack takes a patch bump. Products are unchanged unless a style names a pack.
+
 ## 0.29.0 — 2026-12-27
 
 - Eight regional packs for India (the owner approved regional packs for China and India only, hub #41, 26 December): `ind-himalaya`, `ind-north`, `ind-gangetic`, `ind-east`, `ind-north-east`, `ind-west`, `ind-central` and `ind-south`, from the regional survey `docs/reference/building-styles/IND-REGIONAL.md`.

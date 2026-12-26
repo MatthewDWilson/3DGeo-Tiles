@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mwi-country",
- "version": "0.3.1",
+ "version": "0.3.2",
  "region": "mwi-country",
  "name": "Malawi",
  "description": "Country-wide second draft, revised from the survey: one-storey houses of bare burnt brick and of sun-dried mud brick under iron sheets or grass thatch (about two roofs in five thatched), plastered town houses with coloured sheet roofs, rented-room rows, trading-centre shops with pillared verandas, brick institutions, tobacco barns and granaries.",
  "evidence": {
   "survey": "docs/reference/building-styles/MWI.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on statistics: housing-unit types in the 2018 census and wall and roof materials in the IHS5 2019-20 sample (mwi-1 to mwi-4; the sample counts are unweighted). Confidence stays low because the apartment weights rest on nothing (flats are rare and no source counts or describes them). Every window, roof form and pitch, the split of burnt brick into bare and plastered, and all row, shop, office, industrial and farm weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MWI.md); the other colours are still judgement. A second pass sampled 11 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MWI-2.md); its burnt-brick colours come from government buildings, several of them backlit, not from houses, so they were applied at half share."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on statistics: housing-unit types in the 2018 census and wall and roof materials in the IHS5 2019-20 sample (mwi-1 to mwi-4; the sample counts are unweighted). Confidence stays low because the apartment weights rest on nothing (flats are rare and no source counts or describes them). Every window, roof form and pitch, the split of burnt brick into bare and plastered, and all row, shop, office, industrial and farm weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MWI.md); the other colours are still judgement. A second pass sampled 11 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MWI-2.md); its burnt-brick colours come from government buildings, several of them backlit, not from houses, so they were applied at half share. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -130,6 +130,20 @@
    "roof_forms": {
     "gable": 0.54,
     "hip": 0.46
+   },
+   "pitch_deg": [
+    18.0,
+    40.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 1.0
    },
    "pitch_deg": [
     18.0,

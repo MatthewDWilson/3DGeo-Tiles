@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "arg-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "arg-country",
  "name": "Argentina",
  "description": "Argentina as a whole: one-storey houses of rendered brick and hollow brick under flat slabs with a membrane or under corrugated sheet, fewer under tile; long narrow houses and flats between party walls; balconied apartment buildings of eight to twelve storeys in every city centre; brick and sheet sheds; farmhouses with galleries on the pampas.",
  "evidence": {
   "survey": "docs/reference/building-styles/ARG.md",
   "confidence": "low",
-  "note": "Revised from the country-level survey of 25 December 2026 (25 sources, 4 of them statistics). The house weights rest on the weighted national frequencies of a 2014-15 household survey (arg-1): walls 95% masonry, outer walls rendered or clad on 87% of households, roof covering 39% membrane, 22% bare slab or paving, 28% metal sheet and 8.5% tile or slate; and on the 2022 census share of houses (over 76%) and flats (under 20%) (arg-2). That survey is not a census table, it does not separate detached from attached houses, and taking the flats out of its roof shares is the writer's arithmetic. Apartments have a statistic only for their amount, so confidence stays low. No statistic on age or storeys was found. Shops, offices, sheds and farm buildings have no statistics. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ARG.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey of 25 December 2026 (25 sources, 4 of them statistics). The house weights rest on the weighted national frequencies of a 2014-15 household survey (arg-1): walls 95% masonry, outer walls rendered or clad on 87% of households, roof covering 39% membrane, 22% bare slab or paving, 28% metal sheet and 8.5% tile or slate; and on the 2022 census share of houses (over 76%) and flats (under 20%) (arg-2). That survey is not a census table, it does not separate detached from attached houses, and taking the flats out of its roof shares is the writer's arithmetic. Apartments have a statistic only for their amount, so confidence stays low. No statistic on age or storeys was found. Shops, offices, sheds and farm buildings have no statistics. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ARG.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -120,6 +120,22 @@
    "roof_forms": {
     "gable": 0.6,
     "hip": 0.2,
+    "shed": 0.15,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    10,
+    25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.8,
     "shed": 0.15,
     "flat": 0.05
    },
