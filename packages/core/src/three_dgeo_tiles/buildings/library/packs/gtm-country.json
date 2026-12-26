@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "gtm-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "gtm-country",
  "name": "Guatemala",
  "description": "Guatemala as a whole: houses of grey concrete block, painted or left bare, under corrugated metal sheet (lamina) or a concrete slab (terraza) with the reinforcing bars left standing for the next floor; one- and two-storey row houses fill the colonias of Guatemala City; adobe and clay tile survive in the highlands and the colonial towns are painted ochre and red; timber and palm thatch in the hot lowlands; towers only in the capital.",
  "evidence": {
   "survey": "docs/reference/building-styles/GTM.md",
   "confidence": "low",
-  "note": "Revised from the country survey (GTM.md, 31 sources, 6 of them statistics). The weights of the house looks follow the 2018 census as reported: walls of brick, block or concrete 64.7%, adobe 15.3%, timber 12.1%; roofs of metal sheet 68.1% and, from the 2014 survey and the census figures for remittance households, concrete on about a fifth to a quarter. Census tables of dwelling type and age were not found, so the weights of row houses, flats and every non-residential class are judgement, as are the colours other than those checked against photographs (below), all windows and sizes. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 21 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/GTM.md); the other colours are still judgement."
+  "note": "Revised from the country survey (GTM.md, 31 sources, 6 of them statistics). The weights of the house looks follow the 2018 census as reported: walls of brick, block or concrete 64.7%, adobe 15.3%, timber 12.1%; roofs of metal sheet 68.1% and, from the 2014 survey and the census figures for remittance households, concrete on about a fifth to a quarter. Census tables of dwelling type and age were not found, so the weights of row houses, flats and every non-residential class are judgement, as are the colours other than those checked against photographs (below), all windows and sizes. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 21 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/GTM.md); the other colours are still judgement. Painted plinth bands (red-brown #704e4a (Antigua) and teal #72c7bc (Flores)) measured on photographs give the base palette of gtm-casa-colonial, gtm-comercio-colonial (docs/reference/building-styles/photos/GTM.md); nothing draws base yet."
  },
  "no_lidar": {
   "detached_house": {
@@ -1526,7 +1526,17 @@
     "base": {
      "material": "render_rough",
      "height_m": 0.9,
-     "lightness": -0.3
+     "lightness": -0.3,
+     "palette": [
+      {
+       "colour": "#704e4a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#72c7bc",
+       "weight": 0.5
+      }
+     ]
     },
     "windows": {
      "shape": "portrait",
@@ -2560,6 +2570,20 @@
      "depth_m": 10.0,
      "roof_form": "gable",
      "pitch_deg": 25
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 0.9,
+     "palette": [
+      {
+       "colour": "#704e4a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#72c7bc",
+       "weight": 0.5
+      }
+     ]
     }
    }
   ],
