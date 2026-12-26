@@ -76,7 +76,7 @@ built with ``Builder.tube``.
 
 :func:`cap_crown` (a crown grown from its bole top to foliage clumps set on a dome) and
 :func:`pinnate_frond` are also used by ``africa_models``, ``samerica_models`` and
-``sea_models`` (and :func:`cap_crown` by ``conifer2_models``).
+``sea_models`` (and :func:`cap_crown` by ``conifer2_models`` and ``malaysia_models``).
 """
 
 from __future__ import annotations
