@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ton-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "ton-country",
  "name": "Tonga",
  "description": "Tonga as a whole: single-storey houses of painted concrete block and of plywood or boards on a timber frame, in about equal numbers, including the small two-room cyclone house on a slab, all under hipped or gabled iron roofs in white and pastel paint; a few large two-storey family houses; one-room village shops; concrete and glass buildings in the rebuilt centre of Nukuʻalofa; no tall buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/TON.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 25 and 26 December 2026. The weights of the houses and the farm dwellings now rest on the 2021 census counts of households by wall material (wood 49%, concrete 47%; ton-1), with the wood split between plywood and boards in the ratio of the 2019 survey sample (ton-3). Confidence stays low because flats (0.8% of households) and attached houses are counted but not described, and nothing counts shops, offices or sheds: those weights, and every colour, window, roof form and pitch, are still the writer's judgement. No photograph was viewed and nothing is measured."
+  "note": "Second draft, revised from the country-level survey of 25 and 26 December 2026. The weights of the houses and the farm dwellings now rest on the 2021 census counts of households by wall material (wood 49%, concrete 47%; ton-1), with the wood split between plywood and boards in the ratio of the 2019 survey sample (ton-3). Confidence stays low because flats (0.8% of households) and attached houses are counted but not described, and nothing counts shops, offices or sheds: those weights, and every window, roof form and pitch, are still the writer's judgement. Colours were first set by judgement. Nothing is measured from a built site. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TON.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -1759,7 +1759,7 @@
       },
       {
        "colour": "#e3dccb",
-       "weight": 0.2
+       "weight": 0.21
       },
       {
        "colour": "#cfd8dc",
@@ -1767,15 +1767,19 @@
       },
       {
        "colour": "#e6cf9a",
-       "weight": 0.12
+       "weight": 0.11
       },
       {
        "colour": "#b9c7b0",
-       "weight": 0.12
+       "weight": 0.11
       },
       {
        "colour": "#e0b9a0",
-       "weight": 0.12
+       "weight": 0.1
+      },
+      {
+       "colour": "#bb7f87",
+       "weight": 0.03
       }
      ]
     },
@@ -2309,15 +2313,19 @@
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#6f7f8a",
-       "weight": 0.15
+       "weight": 0.14
       },
       {
        "colour": "#5d7a5f",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f60ad",
+       "weight": 0.05
       }
      ]
     },
@@ -2706,15 +2714,19 @@
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#6f7f8a",
-       "weight": 0.15
+       "weight": 0.14
       },
       {
        "colour": "#5d7a5f",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f60ad",
+       "weight": 0.05
       }
      ]
     },

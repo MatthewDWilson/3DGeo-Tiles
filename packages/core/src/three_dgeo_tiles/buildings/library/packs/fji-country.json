@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "fji-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "fji-country",
  "name": "Fiji",
  "description": "Fiji as a whole: single-storey houses of corrugated iron on a timber frame, of rendered concrete block and of painted timber on short piles, in about the shares the 2017 census gives (metal 36%, concrete 37%, wood 24% of walls), nearly all under low corrugated iron roofs with louvre windows; a few duplexes and rows of rental flats; block walk-up flats; two-storey concrete main-street shops with footpath awnings; a small core of concrete offices and a handful of taller buildings in Suva.",
  "evidence": {
   "survey": "docs/reference/building-styles/FJI.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the detached houses and of the farm dwellings now rest on the 2017 census counts of households by wall material (all households for houses, rural households for farms; fji-1) and house sizes on the median floor areas given there. Confidence stays low because nothing counts or describes attached houses, flats, shops, offices or sheds: those weights, and every colour, window, roof form and pitch in the pack, are still the writer's judgement. No photograph was viewed and nothing is measured. Thatched bures stay out: the census finds traditional walls on 0.6% of homes."
+  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the detached houses and of the farm dwellings now rest on the 2017 census counts of households by wall material (all households for houses, rural households for farms; fji-1) and house sizes on the median floor areas given there. Confidence stays low because nothing counts or describes attached houses, flats, shops, offices or sheds: those weights, and every window, roof form and pitch in the pack, are still the writer's judgement. Colours were first set by judgement. Nothing is measured from a built site. Thatched bures stay out: the census finds traditional walls on 0.6% of homes. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/FJI.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -140,27 +140,43 @@
      "palette": [
       {
        "colour": "#b5b7b6",
-       "weight": 0.3
+       "weight": 0.33
+      },
+      {
+       "colour": "#9ca5a8",
+       "weight": 0.06
       },
       {
        "colour": "#c9dbe6",
        "weight": 0.15
       },
       {
+       "colour": "#8cc0cf",
+       "weight": 0.05
+      },
+      {
        "colour": "#cfe0c4",
-       "weight": 0.15
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a9a90",
+       "weight": 0.04
       },
       {
        "colour": "#f2ead6",
-       "weight": 0.15
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d79a",
+       "weight": 0.03
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.13
+       "weight": 0.1
       },
       {
        "colour": "#3f6b4c",
-       "weight": 0.12
+       "weight": 0.06
       }
      ]
     },
@@ -200,7 +216,11 @@
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.35
+       "weight": 0.18
+      },
+      {
+       "colour": "#7a6a66",
+       "weight": 0.17
       },
       {
        "colour": "#9c3b32",
@@ -240,7 +260,11 @@
       },
       {
        "colour": "#cfe0c4",
-       "weight": 0.14
+       "weight": 0.11
+      },
+      {
+       "colour": "#8fa48e",
+       "weight": 0.03
       },
       {
        "colour": "#c9dbe6",
@@ -361,7 +385,11 @@
       },
       {
        "colour": "#cfe0c4",
-       "weight": 0.14
+       "weight": 0.11
+      },
+      {
+       "colour": "#8fa48e",
+       "weight": 0.03
       },
       {
        "colour": "#c9dbe6",
@@ -481,7 +509,11 @@
       },
       {
        "colour": "#cfe0c4",
-       "weight": 0.14
+       "weight": 0.11
+      },
+      {
+       "colour": "#8fa48e",
+       "weight": 0.03
       },
       {
        "colour": "#c9dbe6",
@@ -841,7 +873,11 @@
       },
       {
        "colour": "#cfe0c4",
-       "weight": 0.14
+       "weight": 0.11
+      },
+      {
+       "colour": "#8fa48e",
+       "weight": 0.03
       },
       {
        "colour": "#c9dbe6",
@@ -962,7 +998,11 @@
       },
       {
        "colour": "#cfe0c4",
-       "weight": 0.14
+       "weight": 0.11
+      },
+      {
+       "colour": "#8fa48e",
+       "weight": 0.03
       },
       {
        "colour": "#c9dbe6",
@@ -1195,7 +1235,11 @@
       },
       {
        "colour": "#cfe0c4",
-       "weight": 0.14
+       "weight": 0.11
+      },
+      {
+       "colour": "#8fa48e",
+       "weight": 0.03
       },
       {
        "colour": "#c9dbe6",
@@ -2325,27 +2369,43 @@
      "palette": [
       {
        "colour": "#b5b7b6",
-       "weight": 0.3
+       "weight": 0.33
+      },
+      {
+       "colour": "#9ca5a8",
+       "weight": 0.06
       },
       {
        "colour": "#c9dbe6",
        "weight": 0.15
       },
       {
+       "colour": "#8cc0cf",
+       "weight": 0.05
+      },
+      {
        "colour": "#cfe0c4",
-       "weight": 0.15
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a9a90",
+       "weight": 0.04
       },
       {
        "colour": "#f2ead6",
-       "weight": 0.15
+       "weight": 0.1
+      },
+      {
+       "colour": "#f0d79a",
+       "weight": 0.03
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.13
+       "weight": 0.1
       },
       {
        "colour": "#3f6b4c",
-       "weight": 0.12
+       "weight": 0.06
       }
      ]
     },

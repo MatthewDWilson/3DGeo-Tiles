@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "are-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "are-country",
  "name": "United Arab Emirates",
  "description": "Country-wide second draft, revised from the survey. Beige and white rendered villas of two floors behind boundary walls, the standard villas of citizens' housing estates and the older one-storey national houses, developer town houses, rendered apartment buildings of five to twelve floors over shops, and a very large share of glazed and balconied residential towers in Dubai, Abu Dhabi and Sharjah; metal sheds in the free zones.",
  "evidence": {
   "survey": "docs/reference/building-styles/ARE.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (ARE.md, 26 sources, 9 of them statistics). What rests on statistics: that the older one-storey national and Arabic houses are a large part of the houses (counts of Abu Dhabi emirate 2010 and Sharjah 2015), that developer-built villas dominate recent building in Dubai (municipal completions), that apartment buildings average about thirty flats (same counts), and that tall towers are overwhelmingly residential (lists of tall buildings). There has been no federal census since 2005, so every count is for one emirate and one year, and the weights built on them are estimates; confidence stays low. Still judgement: every roof form and covering, wall finish and colour (no source records them and no photograph could be viewed), all window figures, and the whole of the attached, shop, office, shed and farm classes. Nothing is measured from a built site and no person has checked it."
+  "note": "Second draft of a country-wide pack, revised from the country survey (ARE.md, 26 sources, 9 of them statistics). What rests on statistics: that the older one-storey national and Arabic houses are a large part of the houses (counts of Abu Dhabi emirate 2010 and Sharjah 2015), that developer-built villas dominate recent building in Dubai (municipal completions), that apartment buildings average about thirty flats (same counts), and that tall towers are overwhelmingly residential (lists of tall buildings). There has been no federal census since 2005, so every count is for one emirate and one year, and the weights built on them are estimates; confidence stays low. Still judgement: every roof form and covering, wall finish and colour (no source records them), all window figures, and the whole of the attached, shop, office, shed and farm classes. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ARE.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -1236,23 +1236,31 @@
      "palette": [
       {
        "colour": "#e6d8c0",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#efe6d2",
-       "weight": 0.25
+       "weight": 0.23
       },
       {
        "colour": "#d9c8a8",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.15
+       "weight": 0.13
       },
       {
        "colour": "#cdb894",
-       "weight": 0.1
+       "weight": 0.09
+      },
+      {
+       "colour": "#e8e6e2",
+       "weight": 0.06
+      },
+      {
+       "colour": "#d6c4b6",
+       "weight": 0.04
       }
      ]
     },
@@ -1552,23 +1560,31 @@
      "palette": [
       {
        "colour": "#e6d8c0",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#efe6d2",
-       "weight": 0.25
+       "weight": 0.23
       },
       {
        "colour": "#d9c8a8",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.15
+       "weight": 0.13
       },
       {
        "colour": "#cdb894",
-       "weight": 0.1
+       "weight": 0.09
+      },
+      {
+       "colour": "#e8e6e2",
+       "weight": 0.06
+      },
+      {
+       "colour": "#d6c4b6",
+       "weight": 0.04
       }
      ]
     },
