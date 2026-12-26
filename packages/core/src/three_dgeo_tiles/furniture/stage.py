@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -146,6 +147,9 @@ class FurnitureStage:
         entry = ctx.entry_by_role("infrastructure", required=False)
         records = ov.read_records(ctx.asset_file(entry)) if entry is not None else []
         items = rules.mapped_items(records, spec, aoi, streets, [g for *_, g in lines])
+        # A general model gives way to the one its country uses (ADR 0124).
+        country = crs.region().country
+        items = [replace(it, model=fm.country_model(it.model, country)) for it in items]
 
         sign_spec = spec.get("signs")
         if sign_spec:  # ADR 0121
