@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "3dgeo-tiles"
-version = "0.164.0"
+version = "0.165.0"
 description = "Open, reproducible pipeline that builds OGC 3D Tiles 1.1 from open geospatial data"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
