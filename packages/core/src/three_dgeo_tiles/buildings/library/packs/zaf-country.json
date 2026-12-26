@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "zaf-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "zaf-country",
  "name": "South Africa",
  "description": "Country-wide draft revised from the survey: the small government subsidy house, face-brick and plastered single-storey suburban houses, older township houses, owner-built village houses and corrugated-iron shacks, most of them under corrugated iron and the rest under concrete tile; walled townhouse complexes, walk-up flats, strip malls and veranda shops, brick factories and steel sheds, and farmhouses with a stoep.",
  "evidence": {
   "survey": "docs/reference/building-styles/ZAF.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/ZAF.md). Resting on statistics: households by dwelling type in the 2022 census and the 2023 household survey (zaf-1, zaf-3), the share in subsidised houses (zaf-4) and roof and wall materials (zaf-2, zaf-5, zaf-6), which set the weights of the subsidy house and the shack and the balance of iron, tile and asbestos roofs among the house looks. Resting on literature: the subsidy house's plan (zaf-19, zaf-20), townhouse complexes (zaf-21, zaf-23, zaf-24), estate styles (zaf-22) and new building in the metros by type (zaf-12). Still judgement: face brick against plaster, roof forms, every colour, window and size, and all shop, office, shed and commercial farm looks. Confidence stays low because the apartment and townhouse weights rest on no statistics: the census counts of flats and townhouses could not be opened. No photograph could be viewed. Nothing is measured from a built site and no person has checked it."
+  "note": "Revised from the country survey (docs/reference/building-styles/ZAF.md). Resting on statistics: households by dwelling type in the 2022 census and the 2023 household survey (zaf-1, zaf-3), the share in subsidised houses (zaf-4) and roof and wall materials (zaf-2, zaf-5, zaf-6), which set the weights of the subsidy house and the shack and the balance of iron, tile and asbestos roofs among the house looks. Resting on literature: the subsidy house's plan (zaf-19, zaf-20), townhouse complexes (zaf-21, zaf-23, zaf-24), estate styles (zaf-22) and new building in the metros by type (zaf-12). Still judgement: face brick against plaster, roof forms, the colours other than those checked against photographs (below), every window and size, and all shop, office, shed and commercial farm looks. Confidence stays low because the apartment and townhouse weights rest on no statistics: the census counts of flats and townhouses could not be opened. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 28 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ZAF.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -21,7 +21,7 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#f2efe6",
@@ -37,7 +37,11 @@
       },
       {
        "colour": "#e6c25a",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#d8b0b4",
+       "weight": 0.07
       },
       {
        "colour": "#9cc4a4",
@@ -255,7 +259,11 @@
      "palette": [
       {
        "colour": "#a0553a",
-       "weight": 0.35
+       "weight": 0.2
+      },
+      {
+       "colour": "#856048",
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
@@ -438,15 +446,19 @@
      "fallback_palette": [
       {
        "colour": "#8e8e8a",
-       "weight": 0.5
+       "weight": 0.38
       },
       {
        "colour": "#6f6f6f",
-       "weight": 0.3
+       "weight": 0.33
       },
       {
        "colour": "#b9bdc1",
-       "weight": 0.2
+       "weight": 0.22
+      },
+      {
+       "colour": "#d8cdc6",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.2
@@ -557,7 +569,7 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#f2efe6",
@@ -573,7 +585,11 @@
       },
       {
        "colour": "#e6c25a",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#d8b0b4",
+       "weight": 0.07
       },
       {
        "colour": "#8fc8c0",
@@ -896,7 +912,11 @@
      "palette": [
       {
        "colour": "#a0553a",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#856048",
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
@@ -1170,15 +1190,19 @@
      "fallback_palette": [
       {
        "colour": "#8e8e8a",
-       "weight": 0.5
+       "weight": 0.38
       },
       {
        "colour": "#6f6f6f",
-       "weight": 0.3
+       "weight": 0.33
       },
       {
        "colour": "#b9bdc1",
-       "weight": 0.2
+       "weight": 0.22
+      },
+      {
+       "colour": "#d8cdc6",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.2
@@ -1294,11 +1318,11 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#a9c7dc",
@@ -1310,11 +1334,19 @@
       },
       {
        "colour": "#e6c25a",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
        "colour": "#9a9690",
        "weight": 0.15
+      },
+      {
+       "colour": "#7b8e97",
+       "weight": 0.07
+      },
+      {
+       "colour": "#c6b7d1",
+       "weight": 0.05
       }
      ]
     },
@@ -1403,7 +1435,11 @@
      "palette": [
       {
        "colour": "#a0553a",
-       "weight": 0.35
+       "weight": 0.2
+      },
+      {
+       "colour": "#856048",
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
@@ -2119,7 +2155,11 @@
      "palette": [
       {
        "colour": "#a0553a",
-       "weight": 0.35
+       "weight": 0.2
+      },
+      {
+       "colour": "#856048",
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
@@ -2231,7 +2271,11 @@
      "palette": [
       {
        "colour": "#a0553a",
-       "weight": 0.35
+       "weight": 0.2
+      },
+      {
+       "colour": "#856048",
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
@@ -2431,7 +2475,11 @@
      "palette": [
       {
        "colour": "#a0553a",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#856048",
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
@@ -2981,11 +3029,15 @@
      "fallback_palette": [
       {
        "colour": "#7a6a50",
-       "weight": 0.7
+       "weight": 0.53
+      },
+      {
+       "colour": "#4a4842",
+       "weight": 0.12
       },
       {
        "colour": "#8e8e8a",
-       "weight": 0.3
+       "weight": 0.35
       }
      ],
      "eaves_m": 0.3
