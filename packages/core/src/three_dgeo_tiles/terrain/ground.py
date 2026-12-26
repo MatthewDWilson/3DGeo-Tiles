@@ -385,6 +385,63 @@ def contact_shadow(ndsm: FloatArray, spec: Mapping[str, Any], res_m: float) -> F
 SUN_AZIMUTH_DEG, SUN_ALTITUDE_DEG = 0.0, 40.0
 
 
+#: Version of :func:`ortho_detail`; in the terrain fingerprint only where a style sets
+#: ``ground.ortho_detail``. Bump it when the result changes.
+ORTHO_DETAIL_VERSION = "1"
+
+
+def detail_weight(
+    ev: npt.NDArray[np.float32], classes: npt.NDArray[np.uint8], spec: Mapping[str, Any]
+) -> FloatArray:
+    """How much of each pixel is one of the materials of ``ground.ortho_detail``
+    (0-1): 1 for a listed material, and for the split classes the share of the listed
+    half (the bare part of ``auto``, the paved part of ``garden``)."""
+    wanted = set(spec["ortho_detail"]["materials"])
+    thr, soft = float(spec["green_threshold"]), float(spec["green_soft"])
+    g_share = np.clip((ev[..., 4] - thr) / (2 * soft) + 0.5, 0, 1)
+    w = np.zeros(classes.shape, dtype=np.float32)
+    for k, name in enumerate(MATERIALS):
+        here = classes == k
+        if not here.any():
+            continue
+        if name in SPLIT:
+            green, bare = SPLIT[name]
+            w[here] = (g_share[here] if green in wanted else 0.0) + (
+                (1 - g_share[here]) if bare in wanted else 0.0
+            )
+        elif name in wanted:
+            w[here] = 1.0
+    return w
+
+
+def ortho_detail(
+    rgb: npt.NDArray[np.uint8],
+    ortho: npt.NDArray[np.uint8],
+    weight: FloatArray,
+    spec: Mapping[str, Any],
+    pixel_m: float,
+) -> npt.NDArray[np.uint8]:
+    """``rgb`` with the orthophoto's fine brightness pattern laid over it where
+    ``weight`` is set (ADR 0127): painted lines, patches, joints and stains on paved
+    and bare ground.
+
+    Only brightness relative to the surroundings is taken (the photo's luminance over
+    its own blur of ``sigma_m``), limited to ``limit`` either way and scaled by
+    ``strength``; the generated colour stays. A pixel much darker than its wider
+    surroundings (``shadow_ratio``, a shadow) gets none, nor do its neighbours."""
+    lum = ortho.astype(np.float32).mean(axis=2) / 255.0
+    sigma = max(float(spec["sigma_m"]) / pixel_m, 0.5)
+    local = ndimage.gaussian_filter(lum, sigma, mode="nearest")
+    wide = ndimage.gaussian_filter(lum, 4 * sigma, mode="nearest")
+    shadow = lum < float(spec.get("shadow_ratio", 0.7)) * wide
+    grow = max(1, round(0.5 / pixel_m))
+    keep = ~ndimage.binary_dilation(shadow, iterations=grow)
+    rel = lum / np.maximum(local, 0.05) - 1.0
+    lim = float(spec["limit"])
+    gain = 1.0 + np.clip(float(spec["strength"]) * rel, -lim, lim) * weight * keep
+    return np.clip(np.rint(rgb.astype(np.float32) * gain[..., None]), 0, 255).astype(np.uint8)
+
+
 def hillshade(z: FloatArray, res_m: float) -> FloatArray:
     """Lambertian shading of surface ``z`` (row 0 north) minus that of flat ground:
     0 on flat ground, positive on slopes facing the sun, negative away from it."""
@@ -439,6 +496,17 @@ def cell_ground(
     if g.get("dsm") and any(m.get("canopy_shade") for m in spec["materials"].values()):
         shade = hillshade(_read_on_grid(g["dsm"], bounds, px), (x1 - x0) / px)
     rgb = synthesise(ev, classes, bounds, spec, int(g["seed"]), shade)
+    od = spec.get("ortho_detail")
+    if od and job["ortho"]:  # the photo's fine pattern on paved and bare ground (ADR 0127)
+        photo, ok = cell_rgb(Path(job["ortho"]), bounds, px, aoi, "average")
+        clear = valid.copy()
+        if ndsm is not None:  # nothing that stands on the ground, however low
+            low = np.nan_to_num(ndsm, nan=0.0) > float(od.get("ndsm_max_m", 0.5))
+            clear &= ~ndimage.binary_dilation(low, iterations=max(1, round(1.0 / res)))
+        clear = ndimage.binary_erosion(clear, iterations=1)
+        seen = upsample(clear[..., None].astype(np.float32), outer, bounds, px)[..., 0]
+        weight = detail_weight(ev, classes, spec) * np.clip(seen * 2 - 1, 0, 1) * ok
+        rgb = ortho_detail(rgb, photo, weight, od, (x1 - x0) / px)
     contact = spec.get("contact_shadow")
     if contact and ndsm is not None:  # contact shadows at walls and under trees (ADR 0110)
         hidden = contact_shadow(ndsm, contact, res)

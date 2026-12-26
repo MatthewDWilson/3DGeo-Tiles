@@ -51,7 +51,12 @@ from three_dgeo_tiles.pipeline.runner import (
     style_of,
 )
 from three_dgeo_tiles.prepare.rasters import NODATA
-from three_dgeo_tiles.terrain.ground import CONTACT_SHADOW_VERSION, cell_ground, material_of
+from three_dgeo_tiles.terrain.ground import (
+    CONTACT_SHADOW_VERSION,
+    ORTHO_DETAIL_VERSION,
+    cell_ground,
+    material_of,
+)
 from three_dgeo_tiles.terrain.mesh import (
     Mesh,
     MeshSampler,
@@ -589,6 +594,8 @@ class TerrainStage:
             out["contact_shadow"] = CONTACT_SHADOW_VERSION
         if section.get("detail"):
             out["ground_detail"] = DETAIL_VERSION
+        if section.get("ortho_detail"):
+            out["ortho_detail"] = ORTHO_DETAIL_VERSION  # only with the key (ADR 0127)
         return out
 
     @staticmethod
