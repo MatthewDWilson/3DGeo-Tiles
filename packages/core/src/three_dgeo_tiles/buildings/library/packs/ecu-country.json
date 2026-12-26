@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ecu-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "ecu-country",
  "name": "Ecuador",
  "description": "Ecuador as a whole: concrete-frame houses walled in concrete block, bare grey or rendered and painted, more often under zinc sheet than under a concrete slab; brick and clay tile in the southern highlands; light cane and timber houses under zinc on the coast and in the Amazon lowlands; a little surviving earth building in the highlands.",
  "evidence": {
   "survey": "docs/reference/building-styles/ECU.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/ECU.md). Resting on statistics: houses against flats and the shares of ranchos and mediaguas (census 2022: ecu-1, ecu-2); the roof and wall materials of all dwellings (a household survey of December 2021, ecu-4, national only); block against brick and the roof mix by region among buildings permitted in 2025 (ecu-3: formal building only). Resting on literature: Quito's low concrete-frame and block buildings (ecu-9, ecu-10), highland earth building (ecu-11, ecu-12), coastal timber and bamboo houses (ecu-13, ecu-16). Still judgement: bare block against render, the weight of each apartment and tower look, the colours other than those checked against photographs (below), every window and door, and all shop, mid-rise, shed and farm-shed looks. Nothing is measured from a built site and no person has checked it. Confidence stays low because the apartment weights do not rest on statistics. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ECU.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/ECU.md). Resting on statistics: houses against flats and the shares of ranchos and mediaguas (census 2022: ecu-1, ecu-2); the roof and wall materials of all dwellings (a household survey of December 2021, ecu-4, national only); block against brick and the roof mix by region among buildings permitted in 2025 (ecu-3: formal building only). Resting on literature: Quito's low concrete-frame and block buildings (ecu-9, ecu-10), highland earth building (ecu-11, ecu-12), coastal timber and bamboo houses (ecu-13, ecu-16). Still judgement: bare block against render, the weight of each apartment and tower look, the colours other than those checked against photographs (below), every window and door, and all shop, mid-rise, shed and farm-shed looks. Nothing is measured from a built site and no person has checked it. Confidence stays low because the apartment weights do not rest on statistics. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ECU.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -122,6 +122,22 @@
     "gable": 0.65,
     "shed": 0.2,
     "hip": 0.1,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.75,
+    "shed": 0.2,
     "flat": 0.05
    },
    "pitch_deg": [

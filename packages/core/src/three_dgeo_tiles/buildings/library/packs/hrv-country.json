@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "hrv-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "hrv-country",
  "name": "Croatia",
  "description": "Croatia as a whole: rendered and bare hollow-block family houses under steep clay-tile gables inland, stone and pale rendered houses under low barrel-tile roofs on the coast, house-sized buildings of three to six flats, Central European rendered town blocks, and precast panel housing estates.",
  "evidence": {
   "survey": "docs/reference/building-styles/HRV.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/HRV.md). Statistics exist only for dwellings by kind of building and period of construction (censuses of 2021 and 2011) and, as official estimates, for the number of family houses and multi-residential buildings in continental and coastal Croatia. Croatia publishes nothing on wall or roof material, roof form or storeys, so the weights between looks still rest mostly on judgement guided by those figures and by the literature. Most colours and every window and size are judgement, and there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 25 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/HRV.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/HRV.md). Statistics exist only for dwellings by kind of building and period of construction (censuses of 2021 and 2011) and, as official estimates, for the number of family houses and multi-residential buildings in continental and coastal Croatia. Croatia publishes nothing on wall or roof material, roof form or storeys, so the weights between looks still rest mostly on judgement guided by those figures and by the literature. Most colours and every window and size are judgement, and there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 25 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/HRV.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -124,6 +124,21 @@
     "2": 0.55
    },
    "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.9,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    15,
+    42
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.9,
     "shed": 0.1

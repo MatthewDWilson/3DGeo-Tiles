@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "che-mittelland",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "che-mittelland",
  "name": "Mittelland, Basel and the northern lowlands, Switzerland",
  "description": "The Swiss plateau and its cities (Zurich, Bern, Basel, Lucerne, St. Gallen): rendered masonry houses and blocks under clay-tile gables, flat-roofed blocks and cubes since about 1960, and large hipped timber or half-timbered farmhouses in the countryside.",
@@ -11,7 +11,7 @@
   "measured": [
    "Roof colours of one Zurich product (2,027 sampled roofs, all building types together; survey source che-55), used for flat and grey roofs."
   ],
-  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by literature. All non-residential looks are judgement. Not yet checked by a person."
+  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by literature. All non-residential looks are judgement. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1271,6 +1271,22 @@
    "roof_forms": {
     "gable": 0.5,
     "hip": 0.4,
+    "shed": 0.05,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    30,
+    50
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
     "shed": 0.05,
     "flat": 0.05
    },

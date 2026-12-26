@@ -180,3 +180,57 @@ How step 2 implements sections 3, 4 and 6:
 - **Cache:** a loaded pack is kept by its id and content hash, and a style computes that hash once. A pack edited while a process lives (the API, the EDDIE worker) is therefore loaded again under its new hash, so the looks a build uses always match the hash in its fingerprint.
 - **Recorded:** `style_choices` gains `pack`, `look` and `wall_material`. `roof_material` is not recorded, because `appearance()` chooses no roof material yet.
 - **`material_by_colour` is deferred,** so `REDDISH_TILE_BOOST` still runs when a pack is named. Both `roof_material` and `material_by_colour` move to the step that chooses the roof material from the look.
+
+## Amendment, 27 December 2026: balcony fields
+
+Agreed between `styles` (proposal, at `procgen`'s request) and the Phase 2 agent (schema owner), so that `procgen`'s balcony renderer (workstream H step 4) can build to them.
+
+- **Why:** the renderer will draw a balcony as box geometry in one flat colour: a slab with a railing front, or a closed box. Malta's closed timber balconies (gallarija) are seen in green, maroon, blue and brown in photographs (eye counts, not yet measured colours; docs/reference/building-styles/photos/, MLT). `kind` is free descriptive text in many packs, so it can't become an enum.
+- **`balcony.form`:** optional, `open` (a slab and railing) or `enclosed` (a closed box). Absent means `open`, written as the schema default, so a renderer change can't silently move every look.
+- **`balcony.palette`:** optional, the shape of `wall.palette` (1 to 6 colours whose weights sum to 1, checked by `check_pack`). It is drawn per building from the look's own named `balcony` seed sub-stream, so existing draws don't shift. Absent means the renderer's documented fallback colour, which the renderer's ADR defines.
+- **Products:** unchanged. No look uses the fields yet, and nothing draws balconies yet.
+
+## Amendment, 27 December 2026: step 3, the template functions
+
+The owner approved step 3 on hub #41 (26 December 2026, 18:50Z). Split as in §9: `styles` writes the pure functions in `buildings/templates.py`, and the Phase 2 agent wires them into the buildings stage in a separate PR, which carries the P2 item on #23 (`lod`, `reconstruction_method`).
+
+- **The rectangle:** `fit_rectangle` takes the footprint's minimum rotated rectangle. It accepts only single polygons without holes; a courtyard or a multipolygon keeps today's flat block.
+  - The longer side comes first, and the angle is reduced to [0, π). The angle, centre and sides are rounded to 1e-9, so that ties on square footprints cannot flip the axis between platforms.
+  - `rectangularity` is the footprint's area over the rectangle's. Below 0.85 (`MIN_RECTANGULARITY`) the roof stays flat.
+- **The solid stands on the rectangle, not the mapped outline.** It is built on the rectangle scaled to the footprint's area (`RectFit.scaled_to`), so area and volume stay honest. At rectangularity 0.85 its walls can stand up to about a metre off the mapped outline.
+  - `RectFit.overhang(fp)` is the share of the scaled rectangle outside the footprint. The wiring falls back to the flat block above a cap (about 0.08) and records why.
+  - The companion footprint keeps the mapped outline either way.
+- **The draw:** `draw_no_lidar` draws storeys from the pack's `no_lidar` entry on one stream and the roof form, then the pitch, on another.
+  - The stage seeds them as `<fid>/pack-storeys` and `<fid>/pack-roof-form`.
+  - Keys are taken in a fixed order, so the order of the pack file does not matter.
+  - The pitch is drawn even for a flat roof, so a stream's use never depends on the form.
+  - A test pins the values for fixed seeds.
+- **The height:** where observed neighbours exist, their median still wins, as for every unobserved footprint today. The eaves sit half the roof's rise below it, at least 2.4 m, so the building's mean height is the neighbours'. With no neighbours, the eaves are `storeys × storey_m`, in place of the 6 m default.
+- **The forms:** flat, shed, gable and hip, the four the pack schema allows. `placed_solid` returns walls and roof in world coordinates, wound outwards, without a floor (as `extrude`). `RectFit.floor` closes it.
+  - Tests check that, with the floor, every solid is closed and 2-manifold (every edge in exactly two faces, in opposite directions) with outward faces.
+  - They cover each form, five angles, and oblong and square plans.
+- **Products:** unchanged until the wiring merges. Nothing in a build calls these functions yet.
+
+## Amendment, 27 December 2026: step 3, the wiring
+
+The buildings stage now uses the step-3 functions (`buildings.stage.pack_template`). Nothing changes unless a style names a pack and `buildings.unobserved.mode` is `procedural`.
+
+- **Where:** in the loop that rebuilds unobserved footprints from their neighbours (#54). With a pack, each one first tries its pack's typical building. When the pack has no entry for it, it keeps today's block.
+- **The class:** the building's archetype, when its confidence reaches the style's `pack_min_confidence` and `no_lidar` lists it; its facade group (when `no_lidar` lists it) only when the archetype is not confidently known, so a confident outbuilding never gets its group's house. The packs list archetypes only, so a building of a class they don't list (an outbuilding, a stadium) keeps today's block.
+- **The height:** the median of observed buildings within `procedural_radius_m` wins. When none is that close, the pack's storeys apply, not the site-wide median that today's block falls back to.
+- **The result:**
+  - **A template (LoD2):** the drawn form on the footprint's rectangle, scaled to its area. `reconstruction_method` starts `procedural template:`, and `reconstruction_params` is `{"template": {form, pitch_deg, eaves_m}}`.
+  - **A flat block (LoD1):** on the mapped footprint, at the pack's height, when any of these holds:
+    - the form drawn is flat;
+    - the footprint is not one polygon without holes;
+    - the footprint fills less than 0.85 of its rectangle;
+    - the rectangle would stand more than 0.08 of its area outside the footprint (`TEMPLATE_MAX_OVERHANG`).
+
+    `reconstruction_method` starts `procedural block: flat roof (<why>)`.
+  - **Either way:**
+    - `height_source` is `procedural`;
+    - `style_choices` gains `storeys` and `roof_form`, plus `roof_pitch_deg` for a template;
+    - the method names the pack, the class and where the height came from.
+- **The city model:** it rebuilds each template from the footprint and `reconstruction_params` exactly as the stage placed it, and writes it as one closed LoD2 Solid: the floor, then one surface per wall and roof triangle. The fixture test runs val3dity on it.
+- **The fingerprint:** with a pack, the buildings stage's fingerprint gains `building_templates` (the wiring version, the overhang cap and the rectangularity floor), so a change to them rebuilds the affected sites. Without a pack, the fingerprint and the products are unchanged, and the algorithm version is unchanged.
+- **Measured on the Kaiapoi fixture** with `nzl-canterbury`'s `detached_house` entry: 10 of 41 footprints become pitched templates. The others are L-shaped or irregular, or drew a flat roof. Splitting L-shaped footprints into rectangles is possible later work.

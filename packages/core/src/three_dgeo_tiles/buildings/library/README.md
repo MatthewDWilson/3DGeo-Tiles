@@ -28,7 +28,7 @@ A pack holds, per archetype (ADR 0075), **five to seven looks** (three to seven 
 
 `no_lidar` gives storeys, storey height, roof forms and pitch for sites without LiDAR.
 
-Looks are few because each distinct look in a tile costs texture bytes; variety comes from the colours, which are free. `eaves_m`, `balcony`, `base` and `ground` are kept in the format and not drawn yet. `base` takes one fixed `colour`, a `palette` that varies from building to building (drawn from the look's own `base` seed sub-stream) or a `lightness` relative to the wall, in that order of precedence.
+Looks are few because each distinct look in a tile costs texture bytes; variety comes from the colours, which are free. `eaves_m`, `balcony`, `base` and `ground` are kept in the format and not drawn yet. `base` takes one fixed `colour`, a `palette` that varies from building to building (drawn from the look's own `base` seed sub-stream) or a `lightness` relative to the wall, in that order of precedence. `balcony` may give a `form` (`open`, the default, or `enclosed`) and a `palette` drawn per building from the look's own `balcony` seed sub-stream; without a palette the renderer uses its documented fallback colour.
 
 A pack is a **prior** from the building-style survey (`docs/reference/building-styles/`), not a measurement. Its `evidence` block and `catalogue.json` say what stands behind each look.
 

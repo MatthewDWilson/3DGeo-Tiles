@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "arm-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "arm-country",
  "name": "Armenia",
  "description": "Armenia as a whole: a country built of volcanic tuff. Houses, Soviet apartment blocks and offices alike are faced with cut tuff in pink, orange, brown and black; roofs are low and of seamed tin or fibre-cement sheet; villages add rubble basalt and rendered block; Yerevan adds panel estates and new stone-clad towers.",
  "evidence": {
   "survey": "docs/reference/building-styles/ARM.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (ARM.md, 33 sources, 3 of them statistics, one of which gave figures). The 2020 housing statistics (arm-1) record every multi-apartment building by storeys, outer-wall material, roof shape and year, and now set the weights of the apartment looks, the share of flat roofs and of tall blocks, and the weight of small stone multi-dwelling buildings among attached houses. For houses, 96% of the country's buildings, the statistics give number and area only: every house weight, roof covering, window and size, and the shop, office, industrial and farm classes are still the writer's judgement. Nothing is measured from a built site and no person has checked it. Confidence stays low because the house weights do not rest on statistics. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ARM.md); the other colours are still judgement."
+  "note": "Version 0.2.0, revised from the country-level survey (ARM.md, 33 sources, 3 of them statistics, one of which gave figures). The 2020 housing statistics (arm-1) record every multi-apartment building by storeys, outer-wall material, roof shape and year, and now set the weights of the apartment looks, the share of flat roofs and of tall blocks, and the weight of small stone multi-dwelling buildings among attached houses. For houses, 96% of the country's buildings, the statistics give number and area only: every house weight, roof covering, window and size, and the shop, office, industrial and farm classes are still the writer's judgement. Nothing is measured from a built site and no person has checked it. Confidence stays low because the house weights do not rest on statistics. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ARM.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -129,6 +129,21 @@
    "roof_forms": {
     "gable": 0.4,
     "hip": 0.3,
+    "shed": 0.3
+   },
+   "pitch_deg": [
+    10,
+    25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.7,
     "shed": 0.3
    },
    "pitch_deg": [

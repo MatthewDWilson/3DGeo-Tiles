@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lva-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "lva-country",
  "name": "Latvia",
  "description": "Latvia: white sand-lime-brick houses and blocks of the Soviet years, the prefabricated 'Līvāni' houses of the 1980s, older boarded timber houses, Riga's large-panel estates, rendered and brick tenements and two-storey wooden apartment houses, single farmsteads with boarded barns; fibre-cement and sheet-metal roofs.",
  "evidence": {
   "survey": "docs/reference/building-styles/LVA.md",
   "confidence": "medium",
-  "note": "Second draft, revised from the country survey (LVA.md, 30 sources, 7 of them statistics). The cadastre tables of the renovation strategy of 2020 stand behind the apartment weights (multi-apartment buildings by storeys, wooden walls and period; brick 53.4% and wood 27.8% of them) and behind the tower weights; the weights lean from the share of buildings toward where people live, so small wooden and two-storey buildings weigh less than their count. The house weights by period and material are derived from the censuses of 1989 and 2000, which count floor area and people, not houses, and from the share of buildings built after 2003. Asbestos-cement sheet in roofs rests on a tonnage in the cadastre, not on a share. The split between looks of one period, all sizes and windows, and all row-house, shop, office, industrial and farm weights are judgement; the Līvāni house has no source. Nothing is measured from a built site and no person has checked it. Riga holds a third of the people. Wall and roof colours of the commoner looks were then checked against 26 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LVA.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country survey (LVA.md, 30 sources, 7 of them statistics). The cadastre tables of the renovation strategy of 2020 stand behind the apartment weights (multi-apartment buildings by storeys, wooden walls and period; brick 53.4% and wood 27.8% of them) and behind the tower weights; the weights lean from the share of buildings toward where people live, so small wooden and two-storey buildings weigh less than their count. The house weights by period and material are derived from the censuses of 1989 and 2000, which count floor area and people, not houses, and from the share of buildings built after 2003. Asbestos-cement sheet in roofs rests on a tonnage in the cadastre, not on a share. The split between looks of one period, all sizes and windows, and all row-house, shop, office, industrial and farm weights are judgement; the Līvāni house has no source. Nothing is measured from a built site and no person has checked it. Riga holds a third of the people. Wall and roof colours of the commoner looks were then checked against 26 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LVA.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -128,6 +128,21 @@
     "gable": 0.88,
     "shed": 0.08,
     "hip": 0.04
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.92,
+    "shed": 0.08
    },
    "pitch_deg": [
     15,

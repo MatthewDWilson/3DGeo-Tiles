@@ -1,5 +1,53 @@
 # Building style library: changelog
 
+## 0.30.0 — 2026-12-27
+
+- Every pack gains a `no_lidar` entry for `outbuilding` (sheds, garages, stores), so that the templates of ADR 0115 step 3 also cover unobserved outbuildings when a style names a pack. Until now such a footprint kept today's flat block, as did the one unobserved footprint of the Kaiapoi fixture.
+- The entry is judgement and is the same rule in every pack: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's `farm_building` entry (else `detached_house`), and its hip share counted as gable. Each pack's evidence note says so.
+- Every pack takes a patch bump. Products are unchanged unless a style names a pack.
+
+## 0.29.0 — 2026-12-27
+
+- Eight regional packs for India (the owner approved regional packs for China and India only, hub #41, 26 December): `ind-himalaya`, `ind-north`, `ind-gangetic`, `ind-east`, `ind-north-east`, `ind-west`, `ind-central` and `ind-south`, from the regional survey `docs/reference/building-styles/IND-REGIONAL.md`.
+- Each is derived from `ind-country` 0.3.0.
+  - Weights move only on the census 2011 state shares of roof and wall materials and the 2008-09 dwelling shares (for example stone walls in Rajasthan, tiled roofs in Chhattisgarh and Madhya Pradesh, light walls in the north-east, 'other' dwellings in Maharashtra and Uttar Pradesh). Everything else keeps the country's weights.
+  - The `no_lidar` storeys are the country's. The roof-form shares of the house and farm classes are summed from each pack's own looks (judgement).
+  - Every pack's confidence is low.
+- Regional looks added:
+  - Himalaya: slate-roofed house, hill sheet-roof house and stone farmhouse.
+  - North: Rajasthan sandstone house.
+  - Ganges plain: brick house under country tile.
+  - East: Bengal mud house and Kolkata townhouse.
+  - North-east: Assam-type house and farmhouse.
+  - West: Mumbai residential tower.
+  - Centre: mud house under country tile.
+  - South: laterite tile house and painted concrete house.
+- Not expressible yet: earth roofs, bamboo walls, laterite (tinted stone stands in), curved chala roofs, stilts.
+## 0.28.0 — 2026-12-27
+
+- Seven regional packs for China (the owner approved regional packs for China and India only, hub #41, 26 December): `chn-north-east`, `chn-north`, `chn-north-west`, `chn-yangtze`, `chn-south-coast`, `chn-south-west` and `chn-tibet`, from the regional survey `docs/reference/building-styles/CHN-REGIONAL.md`.
+- Each is derived from `chn-country` 0.3.0. House storeys, structure (earth, brick, concrete) and the old-house share move with the 2010 census by province; apartment heights move with each region's storey bands. Shops, offices, towers, industry and every colour carried over are kept from the country pack, including its photo-checked colours.
+- Regional looks added: north-east coated-steel-roof brick house and row and a seven-storey slab; Beijing hutong row; north-west adobe courtyard house and flat-roof row; Yangtze white-walled house and terrace; south-coast Lingnan brick house, New Territories village house and Hong Kong public-housing tower; south-west timber stilt house and timber row; Tibetan stone, sloping-roof, earth and trader houses, row and farmhouse. Looks that do not occur in a region are dropped, and each pack note says so.
+- `chn-country` stays. All regional packs are opt-in and draft. Not expressible yet: stepped and wok-ear gables, battered walls, stilts, cave dwellings.
+
+## 0.27.0 — 2026-12-27
+
+- First use of the balcony fields (0.26.0), owner's option (c): Malta's closed timber balconies (gallariji) on `mlt-old-town-house`, `mlt-valletta-tenement` and `mlt-old-shopfront` are `form: enclosed` with a measured `balcony.palette` (26 samples on 10 of the photographs already taken: dark bottle green #3a3c30 .27, blue #546987 .24, cream #baa78a .23, off-white #c0b3a7 .17, maroon #753e3e .09; mostly overcast, so darker than the painted timber; `photos/MLT-balconies.md`). Other Maltese balconies stay open (14 of 26 photos with balconies show only open stone or iron ones).
+- Yemen: the facade mean of Sana'a tower houses with their white gypsum tracery, #b09a86, added at 0.10 (half share, cell-grid readings on 3 photos) to `yem-sanaani-tower-house` and `yem-brick-apartment-building`, because the facade renderer will not draw the tracery (procgen, 26 December).
+- Products unchanged: nothing draws balconies yet, and the Yemen change reaches a product only through a style that names the pack.
+
+## 0.26.0 — 2026-12-27
+
+- `balcony.form` (`open` or `enclosed`, default `open`) and `balcony.palette` (1 to 6 colours, weights summing to 1) in the look schemas (packs, shared and national looks), for the balcony renderer to come (workstream H step 4). Evidence: Malta's closed timber balconies, seen in green, maroon, blue and brown (eye counts from photographs, not yet measured colours). `kind` stays free text. No look uses them yet and nothing draws balconies yet, so products are unchanged.
+
+## 0.25.0 — 2026-12-27
+
+- Two new looks the photo notes asked for (owner's option (a), hub #41, 26 December): `mdg-trano-gasy-rendered`, the Merina highland house in white lime render with a dark timber veranda, beside the brick `mdg-trano-gasy` (white render seen on 2 of 3 trano gasy photos; it takes about a third of that look's weight); and `blr-brick-tower`, the Minsk brick residential point block, from the measured brick colours (0.15 of the tower class, judgement: the survey gives no brick share for tower blocks). Madagascar's detached class was at its 7-look cap, so `mdg-villa` (0.06) was folded into the closest look, `mdg-highland-house-l` (plastered, two storeys, L plan). And `kgz-dry-stone-winter-station`, the Kyrgyz shepherds' winter station in dry stone (option (b)): the existing `stone_rubble` wall material carries it, so no new material or schema change was needed; #6f685a measured on one Alai photograph, half of the winter station's weight. The three packs become 0.3.1.
+
+## 0.24.0 — 2026-12-27
+
+- Second photo pass, batch 2: Fiji, Papua New Guinea, Solomon Islands, Vanuatu, Samoa, Tonga, Burkina Faso, Mali, Sudan, and Northland, Gisborne, Hawke's Bay and Southland for the New Zealand packs. 446 more Wikimedia Commons photographs, 88 sampled, no refusal. Changed packs become 0.3.1 (Tonga is unchanged: its one reading was overcast; Gisborne gave nothing to change). Single-photo and cell-grid changes went in at half share; eye-only rows were not applied. Examples: more silver, blue and turquoise roofs in Fiji; weathered grey-brown bush-material walls in Papua New Guinea, Solomon Islands and Vanuatu; pink-brown rust on Burkina Faso's sheet roofs; darker jalous walls in Sudan; lighter red and blue-grey roofs in Northland; Napier's art-deco shops in warmer cream with mint; blue steel roofs and orange-brown brick units in Southland. Dark-clad New Zealand houses are still not settled after both passes, so no dark share was reduced.
+
 ## 0.23.0 — 2026-12-27
 
 - Second photo pass for nine thin countries (Côte d'Ivoire, Kuwait, Ethiopia, Zimbabwe, Lebanon, Oman, Tajikistan, Afghanistan, Malawi): 352 more Wikimedia Commons photographs from categories not used before, 113 sampled, no refusal; those packs become 0.3.1. Almost every reading is a cell-grid mean, so every change went in at half share; eye-only rows were not applied. Examples: the first measurements of Malawi's burnt brick (browner; read on government buildings, so half share), a tan stone share for Kuwait's stone-clad looks, greyer and pinker Afghan mud walls (mainly Herat), measured thatch in Côte d'Ivoire, Ethiopia and Zimbabwe, less saturated old stone in Lebanon, warmer sand on older Omani houses. Kuwait's villas are still unmeasured.

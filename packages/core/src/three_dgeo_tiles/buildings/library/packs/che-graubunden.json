@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "che-graubunden",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "che-graubunden",
  "name": "Graubünden, Switzerland",
  "description": "Three looks in one canton: thick-walled white Engadine houses with small funnel windows and sgraffito, dark Walser log houses and barns on masonry bases in the north and centre, and the rendered houses and blocks of the Chur Rhine valley and the resorts, under gable roofs of fibre cement, metal sheet, tile or stone slab.",
@@ -11,7 +11,7 @@
   "measured": [
    "Roof colours of one Zurich product (2,027 sampled roofs, all building types together; survey source che-55), used only for flat and grey roofs of looks copied from che-mittelland. Nothing is measured in this region."
   ],
-  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025, by canton). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by the survey's literature. The survey has no regional evidence for shops, offices or industry: those classes follow che-mittelland. Batch 2: written without web requests, from the survey and the agent's own knowledge. Not yet checked by a person."
+  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025, by canton). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by the survey's literature. The survey has no regional evidence for shops, offices or industry: those classes follow che-mittelland. Batch 2: written without web requests, from the survey and the agent's own knowledge. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -2785,6 +2785,22 @@
     "1": 0.25,
     "2": 0.5,
     "3": 0.25
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.92,
+    "shed": 0.06,
+    "flat": 0.02
+   },
+   "pitch_deg": [
+    20,
+    40
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
    },
    "storey_m": 2.6,
    "roof_forms": {

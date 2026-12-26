@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "civ-country",
- "version": "0.3.1",
+ "version": "0.3.2",
  "region": "civ-country",
  "name": "Côte d'Ivoire",
  "description": "Country-wide draft, revised from the survey: shared courtyards and private rows of rooms under low sheet roofs, block and earth houses, thatched huts in the villages, sheet-roofed blocks of flats, the concrete towers of the Abidjan Plateau.",
  "evidence": {
   "survey": "docs/reference/building-styles/CIV.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/CIV.md). The weights of the house looks follow the dwelling types of the 2015 national household survey (civ-1) and the roof and wall materials of that survey and of a 2019 listing round Abidjan (civ-2); the sheet roofs of the blocks of flats are an inference from the same tables. The weights of the blocks of flats, and every shop, office, shed and farm look, are still the writer's judgement, as are all colours, sizes, windows and doors. Confidence therefore stays low. no_lidar is read off the looks' typical buildings and weights. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CIV.md), which were too thin to change them on their own; the other colours are still judgement. A second pass sampled 15 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CIV-2.md), and the two passes together changed some of them."
+  "note": "Revised from the country survey (docs/reference/building-styles/CIV.md). The weights of the house looks follow the dwelling types of the 2015 national household survey (civ-1) and the roof and wall materials of that survey and of a 2019 listing round Abidjan (civ-2); the sheet roofs of the blocks of flats are an inference from the same tables. The weights of the blocks of flats, and every shop, office, shed and farm look, are still the writer's judgement, as are all colours, sizes, windows and doors. Confidence therefore stays low. no_lidar is read off the looks' typical buildings and weights. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CIV.md), which were too thin to change them on their own; the other colours are still judgement. A second pass sampled 15 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CIV-2.md), and the two passes together changed some of them. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -139,6 +139,20 @@
    "roof_forms": {
     "gable": 0.9,
     "hip": 0.1
+   },
+   "pitch_deg": [
+    12.0,
+    40.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 1.0
    },
    "pitch_deg": [
     12.0,

@@ -2,6 +2,29 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.25.0]
+
+- **Malaysian rainforest batch** (owner, hub #47, 25 Dec 2026: "Yes add a Malaysian rainforest batch"): five generated forms (impl's `malaysia_models`) from the M12 agent's sourced form report (Tree Flora of Sabah and Sarawak, PROSEA, ICRAF). All evergreen, species-only:
+  - `meranti_red_lowland`: the red merantis *Shorea leprosula* and *S. parvifolia*, also standing in for yellow and white meranti and *Parashorea*: a cauliflower dome on a long clear bole, about 50 m. The bare genus *Shorea* draws it; *S. robusta* (sal) keeps its own model.
+  - `seraya_hill`: *S. curtisii*, the same form with its sea-green, grey-green crown (a `crown_palette` from the report's colours).
+  - `kapur`: *Dryobalanops aromatica* and *D. lanceolata*: the longest clear bole and a broken crown of separate sub-crowns.
+  - `chengal`: *Neobalanocarpus heimii*, with *Hopea odorata* and *Cotylelobium* standing in: straight branches radiating at 40–65° inside a dense, rounded crown about as wide as deep (crown base at about 60% of the height, as the report gives). The crown shape is inferred from the related *Hopea*.
+  - `hopea_subcanopy`: *Hopea nervosa*, giam, and *Vatica*: a narrow tiered crown with flying buttresses and stilt roots, about 24 m.
+  - *Anisoptera* is added to `keruing`.
+- Taxa 1.19.0: genus rules for *Dryobalanops*, *Neobalanocarpus*, *Hopea*, *Parashorea*, *Anisoptera*, *Vatica* and *Cotylelobium*. The genus-family table gains these seven (GBIF Backbone, exact matches).
+
+## [1.24.0]
+
+- **Seventeen generated iconic forms registered** (impl's iconic forms 2 and 3, from the M12 agent's sourced form reports; owner's second iconic list, hub #47). Every one is species-only (`by_shape: false`), chosen by its taxon:
+  - New Zealand: `kauri_mature` and `kauri_ricker` (*Agathis australis*, one size group: the ricker up to 25 m, the mature emergent from 20 m), `nikau_palm` (*Rhopalostylis sapida*).
+  - Africa: `quiver_tree` (*Aloidendron dichotomum*), `kigelia_sausage` (*Kigelia africana*, with its hanging fruit as a fixed `pods_kigelia` part), `umbrella_thorn_flat` and `umbrella_thorn_round` (*Vachellia tortilis*, one size group).
+  - South America: `wax_palm` (*Ceroxylon quindiuense*), `ombu` (*Phytolacca dioica*), `silk_floss` (*Ceiba speciosa*).
+  - Southeast Asia: `tualang` (*Koompassia excelsa*), `keruing` (the genus *Dipterocarpus*).
+  - North America: `bristlecone_strip` and `bristlecone_young` (*Pinus longaeva*, *P. aristata*, one size group), `montezuma_cypress` (*Taxodium mucronatum*).
+  - Socotra and the Pacific: `dragon_blood` (*Dracaena cinnabari*), `pandanus` (*Pandanus tectorius*, with a fixed `pods_pandanus` part).
+- Taxa 1.18.0: genus rules for *Aloidendron*, *Kigelia*, *Ceroxylon*, *Phytolacca*, *Dracaena* and *Pandanus*, and the synonyms *Aloe dichotoma*, *Chorisia speciosa* and *Acacia tortilis*. The genus-family table gains five genera (GBIF Backbone, exact matches).
+- The catalogue gives each model's sourced references and its form report.
+
 ## [1.23.0]
 
 - **The golden shower tree's hanging racemes** (owner, hub #47, 25 Dec 2026: "the long hanging clusters of bright yellow blooms ... are very distinctive"; "build the flower nodes as suggested"; after the first renders: "very bright yellow and dense ... increasing the brightness and doubling the density"). `cassia_fistula` gains a `flower_cassia` part, which the near tiles draw only in its blossom window (profile `cassia-fistula`, about 7 Apr–11 Jun in India):

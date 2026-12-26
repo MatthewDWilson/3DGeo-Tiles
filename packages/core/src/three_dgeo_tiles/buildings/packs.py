@@ -142,6 +142,9 @@ def check_pack(pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any
                 need(look["base"]["material"], "wall", lw)
             if "palette" in look.get("base", {}):
                 _shares(f"{lw}.base.palette", [float(c["weight"]) for c in look["base"]["palette"]])
+            if "palette" in look.get("balcony", {}):
+                bp = look["balcony"]["palette"]
+                _shares(f"{lw}.balcony.palette", [float(c["weight"]) for c in bp])
             _shares(f"{lw}.wall.palette", [float(c["weight"]) for c in look["wall"]["palette"]])
             roof = look["roof"]
             tables = [roof["materials"], *(roof.get("material_by_colour") or {}).values()]

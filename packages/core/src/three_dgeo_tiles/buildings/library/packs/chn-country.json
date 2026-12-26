@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "chn-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "chn-country",
  "name": "China",
  "description": "The whole of China, weighted by where people live: single-storey brick village houses of the north (seven village households in ten lived on one floor in 2010) and two- and three-storey houses of the south with tiled fronts; six-storey brick-and-concrete walk-up slabs of the 1980s and 1990s, painted or tile-faced; estates of concrete lift blocks and thirty-storey towers built since 2000; street rows of roller-door shops; and steel sheds under blue and red coated-steel roofs.",
  "evidence": {
   "survey": "docs/reference/building-styles/CHN.md",
   "confidence": "medium",
-  "note": "Revised from the country-level survey (CHN.md, 31 sources, 10 of them official statistics). The house and apartment weights now rest on the 2010 census tables of households by storeys, load-bearing structure and period built, for cities, towns and villages (chn-1 to chn-8), on the 2016 agricultural census of farm housing by structure (chn-9) and on the 2020 share of households with a lift (chn-12); hence medium. Limits: the census counts households, not buildings, does not separate detached from attached houses and gives structure, not finish; the 2020 tables by storeys were not read, so the decade since 2010 is covered only by the lift figure. The colours other than those checked against photographs (below) and every window, roof-form share, finish split (paint, tile, bare brick) and non-residential weight are judgement. One pack for the whole country is very coarse. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 21 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CHN.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey (CHN.md, 31 sources, 10 of them official statistics). The house and apartment weights now rest on the 2010 census tables of households by storeys, load-bearing structure and period built, for cities, towns and villages (chn-1 to chn-8), on the 2016 agricultural census of farm housing by structure (chn-9) and on the 2020 share of households with a lift (chn-12); hence medium. Limits: the census counts households, not buildings, does not separate detached from attached houses and gives structure, not finish; the 2020 tables by storeys were not read, so the decade since 2010 is covered only by the lift figure. The colours other than those checked against photographs (below) and every window, roof-form share, finish split (paint, tile, bare brick) and non-residential weight are judgement. One pack for the whole country is very coarse. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 21 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CHN.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3136,6 +3136,22 @@
     "2": 0.2
    },
    "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.8,
+    "flat": 0.15,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    10,
+    27
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.8,
     "flat": 0.15,

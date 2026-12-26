@@ -5,6 +5,55 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.164.0] — 2026-12-26
 
 - Traffic signals (workstream H, ADR 0122; furniture library 0.4.0): the style key `furniture.signals` places a signal pole for each approach of a mapped signal, beside the road on the side drivers keep to, facing them. The model follows the country of the build's region (`furniture/library/signals.json`): a generic post by default, a mast arm with yellow heads for the United States (mirrored where traffic keeps left), a backboard with a repeater head for France; a style may override it with `furniture.signals.model`. No shipped style sets the key, so products are unchanged without it. With it: 32 to 46 KB a product on the three test sites.
+## [0.176.0] — 2026-12-26
+
+- Tree library 1.25.0: a Malaysian rainforest batch of five generated forms (owner, hub #47), from the M12 agent's sourced form report: red meranti and seraya (Shorea), kapur (Dryobalanops), chengal (Neobalanocarpus) and a Hopea subcanopy tree; Anisoptera joins keruing. Taxa 1.19.0.
+
+## [0.175.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.30.0): every pack's `no_lidar` gains an `outbuilding` entry, so the ADR 0115 step 3 templates (#219) also cover unobserved sheds, garages and stores when a style names a pack. One storey (a tenth two) of 2.6 m, with the roof forms of the pack's farm buildings and hip counted as gable. This is judgement, and each pack note says so. Products unchanged unless a style names a pack.
+
+## [0.174.0] — 2026-12-27
+
+- Tree library 1.24.0: seventeen generated iconic forms (owner's second iconic list, hub #47), each chosen by its taxon: kauri (mature and ricker), nīkau, quiver tree, sausage tree, umbrella thorns, wax palm, ombú, silk floss tree, tualang, keruing, bristlecone pines, Montezuma cypress, dragon blood tree and pandanus; taxa 1.18.0. The mature kauri was reworked to the owner's review: a stout, clean 6–7 m trunk that divides smoothly into limbs at 40–45°, with a continuous bushy crown from just above the limbs upwards.
+
+## [0.173.0] — 2026-12-27
+
+- ADR 0115 step 3, part 2: template buildings for unobserved footprints. With a pack in the style and `buildings.unobserved.mode: procedural`, a footprint the LiDAR does not confirm becomes its pack's typical building: a pitched LoD2 template (shed, gable or hip) on the footprint's rectangle, scaled to its area. It stays a flat LoD1 block, at the pack's height, when the form drawn is flat, the footprint has holes or more than one part, it fills less than 0.85 of its rectangle, or the rectangle would stand more than 0.08 outside it. Neighbours' median height still wins; the city model writes each template as a closed LoD2 Solid (val3dity-checked on the fixture). Without a pack, products are unchanged.
+
+## [0.172.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.29.0): eight regional packs for India (Himalaya, north, Ganges plain, east, north-east, west, centre, south), from a new regional survey (`docs/reference/building-styles/IND-REGIONAL.md`). It rests on the census 2011 state shares already recorded, because no new state table could be read. Opt-in; `ind-country` stays. Products unchanged unless a style names one of these packs.
+
+## [0.171.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.28.0): seven regional packs for China (north-east, north, north-west, Yangtze, south coast, south-west, Tibet), from a new regional survey (`docs/reference/building-styles/CHN-REGIONAL.md`, the 2010 census by province). The owner approved regional packs for China and India only. Opt-in; `chn-country` stays. Products unchanged unless a style names one of these packs.
+## [0.170.0] — 2026-12-26
+
+- **Street widths measured from the ground model (workstream H, ADR 0128; the owner's direction on hub #41).** On a site whose ground model has a grid of 1 m or finer, each street without a mapped width is measured kerb to kerb, and every layer uses that width in place of the class width where both gutters show. On by default; `road.measured_width: false` in a style switches it off. **This changes the products of LiDAR sites:** 15% to 31% of street length is measured at the three evidence sites, and those streets are drawn a median 1.0 to 5.0 m wider. New: `native_res_m` on ground model sources and lock entries, and `layers/terrain/street_widths.parquet` in the product.
+
+## [0.169.0] — 2026-12-27
+
+- ADR 0115 step 3, part 1 (workstream I): template functions for unobserved buildings in `buildings/templates.py`. They fit the footprint's rectangle and give its rectangularity and overhang, draw storeys, roof form and pitch from a pack's `no_lidar` entry, set the eaves height (neighbours first), and place a closed flat, shed, gable or hip solid on the footprint. The ADR gains a step-3 amendment. Nothing calls them yet; the Phase 2 agent wires them in next. Products unchanged.
+## [0.168.0] — 2026-12-27
+
+- Building styles (workstream I): `FINDINGS.md` brought up to date. The dry-stone house, the rendered trano gasy and the second photo pass are marked done, and the regional-packs item is marked as waiting for the owner. Documentation only.
+
+## [0.167.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.27.0): measured balcony colours for Malta's closed timber balconies (the first use of the balcony fields), and Sana'a's facade colour with its gypsum tracery for Yemen. Products unchanged.
+
+## [0.166.0] — 2026-12-27
+
+- Building style library 0.26.0: optional `balcony.form` (`open`, the default, or `enclosed`) and `balcony.palette` in the look schemas, for the balcony renderer to come (ADR 0115 amendment). No look uses them and nothing draws balconies yet, so products are unchanged.
+
+## [0.165.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.25.0): two new looks, a white-rendered Merina house for Madagascar and a Minsk brick tower for Belarus, and a dry-stone shepherds' winter station for Kyrgyzstan. Products unchanged unless a style names one of these packs.
+
+## [0.164.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.24.0): the second photo pass for the Pacific and Sahel packs and four thin New Zealand areas, with half-share colour corrections. Products unchanged unless a style names one of these packs.
 ## [0.163.0] — 2026-12-26
 
 - Documentation (workstream H): `docs/STREET-REALISM-FINDINGS.md`, the findings and limitations of street-level realism in one place, with a checklist for the review at the end. Asked for by the owner. Products unchanged. The OpenStreetMap coverage list now shows `highway=traffic_signals` as optional, and notes that street lamps can also be placed by rule.

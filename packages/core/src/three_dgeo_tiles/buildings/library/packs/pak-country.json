@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "pak-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "pak-country",
  "name": "Pakistan",
  "description": "Country-wide pack, revised from the survey: rendered plot houses, bare-brick houses and rows, mud villages, hill houses under sheet roofs, Karachi flats and plazas.",
  "evidence": {
   "survey": "docs/reference/building-styles/PAK.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (PAK.md, 31 sources, 3 of them statistics). Household shares of wall and roof material by province (PSLM 2019-20, pak-1) now set the weight of mud houses and the roofs; World Housing Encyclopedia reports and a field inventory of northern towns (pak-6 to pak-11) set the hill looks, the storeys of small-plot rows and the apartment finishes. The statistics record material, not appearance: bare brick against render, every window and size are still the writer's judgement, as are the shop, mid-rise, tower, industrial and farm classes, for which the survey found nothing. The census tables could not be opened. Nothing is measured from a built site and no person has checked it. Confidence stays low because the house weights rest on statistics only in part and the apartment weights not at all. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PAK.md); the other colours are still judgement."
+  "note": "Version 0.2.0, revised from the country-level survey (PAK.md, 31 sources, 3 of them statistics). Household shares of wall and roof material by province (PSLM 2019-20, pak-1) now set the weight of mud houses and the roofs; World Housing Encyclopedia reports and a field inventory of northern towns (pak-6 to pak-11) set the hill looks, the storeys of small-plot rows and the apartment finishes. The statistics record material, not appearance: bare brick against render, every window and size are still the writer's judgement, as are the shop, mid-rise, tower, industrial and farm classes, for which the survey found nothing. The census tables could not be opened. Nothing is measured from a built site and no person has checked it. Confidence stays low because the house weights rest on statistics only in part and the apartment weights not at all. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PAK.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -122,6 +122,21 @@
     "2": 0.2
    },
    "storey_m": 4.1,
+   "roof_forms": {
+    "flat": 0.8,
+    "gable": 0.2
+   },
+   "pitch_deg": [
+    12.0,
+    15.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "flat": 0.8,
     "gable": 0.2
