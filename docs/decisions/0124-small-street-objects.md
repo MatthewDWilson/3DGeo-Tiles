@@ -1,6 +1,6 @@
 # ADR 0124: Small street objects, with country models (H3)
 
-- **Status:** proposed. New models, so the owner looks before the merge.
+- **Status:** accepted (the owner on hub #41, 26 December 2026, answering P2-43: "all look good and are approved").
 - **Date:** 2026-12-26
 - **Related:** ADR 0112 (street furniture), ADR 0122 (traffic signals, whose country idea this generalises), ADR 0120 (opt-in budget)
 
