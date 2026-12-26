@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "bgd-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "bgd-country",
  "name": "Bangladesh",
  "description": "All of Bangladesh as one draft revised from the survey: corrugated-iron houses and brick houses under tin roofs on raised plinths, a few flat-roofed and mud houses, six-storey plastered flats with grilled verandas, rows of tin and brick rented rooms, shutter shophouses and tin bazaar shops, multi-storey garment factories and brick mills under tin roofs.",
  "evidence": {
   "survey": "docs/reference/building-styles/BGD.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/BGD.md). Resting on statistics: the roof and wall materials of households in 2022, urban and rural (bgd-1), which set the weights of the house and farmhouse looks by wall and roof; checked against the exposure model built on the 2022 census (bgd-7), a 2023 official survey as reported in the press (bgd-2) and the 2001 census (bgd-3). Resting on official counts read at second hand: storeys of structures in the Dhaka planning area (bgd-5), which set the balance of low and tall apartment looks. Resting on literature: rural house forms by district (bgd-4), the brick house under tin and the mud house (bgd-9, bgd-10), garment factories in multi-storey buildings (bgd-14, bgd-19). Still judgement: two-slope against four-slope roofs, plastered against bare brick, every window and size, rows of rented rooms, and all shop, office and shed looks. Confidence stays low because the apartment weights rest on one newspaper report, not on statistics read directly, and the census housing tables could not be opened. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 15 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BGD.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/BGD.md). Resting on statistics: the roof and wall materials of households in 2022, urban and rural (bgd-1), which set the weights of the house and farmhouse looks by wall and roof; checked against the exposure model built on the 2022 census (bgd-7), a 2023 official survey as reported in the press (bgd-2) and the 2001 census (bgd-3). Resting on official counts read at second hand: storeys of structures in the Dhaka planning area (bgd-5), which set the balance of low and tall apartment looks. Resting on literature: rural house forms by district (bgd-4), the brick house under tin and the mud house (bgd-9, bgd-10), garment factories in multi-storey buildings (bgd-14, bgd-19). Still judgement: two-slope against four-slope roofs, plastered against bare brick, every window and size, rows of rented rooms, and all shop, office and shed looks. Confidence stays low because the apartment weights rest on one newspaper report, not on statistics read directly, and the census housing tables could not be opened. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 15 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BGD.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -139,6 +139,20 @@
    "roof_forms": {
     "gable": 0.64,
     "hip": 0.36
+   },
+   "pitch_deg": [
+    18.0,
+    30.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 1.0
    },
    "pitch_deg": [
     18.0,

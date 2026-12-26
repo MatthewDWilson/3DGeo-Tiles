@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nor-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "nor-country",
  "name": "Norway",
  "description": "The whole of Norway: timber houses nearly everywhere, white on the coasts and red, ochre, grey or dark stained elsewhere, on concrete basements under dark tiled, slate or metal roofs; two- and four-family timber houses, rendered post-war blocks, rendered city tenements, red barns and log storehouses.",
  "evidence": {
   "survey": "docs/reference/building-styles/NOR.md",
   "confidence": "medium",
-  "note": "Second draft, revised from the country survey (NOR.md, 36 sources, 6 of them statistics). Statistics stand behind the class weights that follow building age: the construction periods of detached, row and block dwellings (Statistics Norway, 2026) and the counts of buildings by type. Literature stands behind the building types themselves. No statistics exist on wall material, roof form, roof material or colour, so the split between white, coloured and dark houses and every roof mix are judgement. The shop, office and industrial looks are judgement throughout. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 24 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NOR.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country survey (NOR.md, 36 sources, 6 of them statistics). Statistics stand behind the class weights that follow building age: the construction periods of detached, row and block dwellings (Statistics Norway, 2026) and the counts of buildings by type. Literature stands behind the building types themselves. No statistics exist on wall material, roof form, roof material or colour, so the split between white, coloured and dark houses and every roof mix are judgement. The shop, office and industrial looks are judgement throughout. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 24 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NOR.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -127,6 +127,21 @@
    "roof_forms": {
     "gable": 0.93,
     "hip": 0.02,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    18,
+    40
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

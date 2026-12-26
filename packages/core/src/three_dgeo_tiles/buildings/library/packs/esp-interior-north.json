@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "esp-interior-north",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "esp-interior-north",
  "name": "Northern Meseta and Ebro valley, Spain",
  "description": "Earth-coloured villages of adobe, rammed earth, brick and stone under pale curved tile; dark slate villages on the mountain edges; facing-brick apartment blocks under tiled roofs in the cities.",
  "evidence": {
   "survey": "docs/reference/building-styles/ESP.md",
   "confidence": "low",
-  "note": "Shares of the three housing classes, storeys and eras come from the 2011 building census. Every share of wall material, roof material and roof form is the survey's judgement, because no Spanish statistic records them. Colours are the survey's (a few photographs) or the compiler's. Every non-residential look copies one national pattern and is judgement. National looks (library/national/esp.json) and shared looks are taken by reference. Nothing is measured: there is no built site in Spain. Not yet checked by a person. No web request was made: survey in the repository and the compiler's own knowledge."
+  "note": "Shares of the three housing classes, storeys and eras come from the 2011 building census. Every share of wall material, roof material and roof form is the survey's judgement, because no Spanish statistic records them. Colours are the survey's (a few photographs) or the compiler's. Every non-residential look copies one national pattern and is judgement. National looks (library/national/esp.json) and shared looks are taken by reference. Nothing is measured: there is no built site in Spain. Not yet checked by a person. No web request was made: survey in the repository and the compiler's own knowledge. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1711,6 +1711,21 @@
     "gable": 0.8,
     "shed": 0.15,
     "hip": 0.05
+   },
+   "pitch_deg": [
+    12,
+    30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.85,
+    "shed": 0.15
    },
    "pitch_deg": [
     12,

@@ -184,7 +184,13 @@ def test_leaf_and_bark_kinds_from_models_json() -> None:
     # a genus may borrow another's bark or the built-in needle leaf (library 1.10.0:
     # Hoheria uses the Plagianthus bark, the stone pine the needle leaf; library 1.13.0:
     # the black pine uses the built-in pine bark)
-    groups = [m for m in stage.TREE_MODELS if m.get("group") and m.get("bark")]
+    # (exported groups only: a generated group, e.g. kauri in library 1.24.0, draws its
+    # module's own materials)
+    groups = [
+        m
+        for m in stage.TREE_MODELS
+        if m.get("group") and m.get("bark") and m.get("source") == "exported"
+    ]
     builtin_bark = {
         k.removeprefix("bark_") for k in inst._BUILTIN_MATERIALS if k.startswith("bark_")
     }

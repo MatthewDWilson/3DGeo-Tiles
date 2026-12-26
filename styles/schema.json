@@ -95,6 +95,16 @@
             "min_confidence": {"$ref": "#/$defs/unit"}
           }
         },
+        "pack": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id"],
+          "description": "Opt-in (ADR 0115 section 6): a building style pack from the library. A building's look comes from the list under its archetype (when its confidence reaches min_confidence; without it facade_group_from_archetype.min_confidence, else 0.5), else under its facade group; it gives the facade colour, the door colour and the unobserved roof fallback (after a calibrated profile's measured palette). Buildings the pack does not cover keep this section's draws. An unknown or invalid pack fails style loading. Base section only.",
+          "properties": {
+            "id": {"type": "string", "pattern": "^[a-z]{3}-[a-z0-9][a-z0-9-]*$", "description": "The pack id (packs/<id>.json in the library, e.g. nzl-canterbury)."},
+            "min_confidence": {"$ref": "#/$defs/unit", "description": "The archetype confidence an archetype's look list needs."}
+          }
+        },
         "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"},
         "door": {
           "description": "One door per building (issue #31), on the footprint edge facing a street (the longest such edge at a corner), from the DEM ground up; drawn on the finest tiles only.",
@@ -228,6 +238,29 @@
         "unpaved": {"$ref": "#/$defs/surface"},
         "width_by_class": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
         "default_width_m": {"type": "number", "exclusiveMinimum": 0},
+        "measured_width": {
+          "description": "Street widths measured from the ground model in place of the class width, where both gutters show (ADR 0128). On where the key is absent, on every site that has LiDAR; false switches it off; an object overrides the measuring settings. A mapped width still wins, and a street is never drawn narrower than its class width.",
+          "default": true,
+          "oneOf": [
+            {"type": "boolean"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "step_m": {"type": "number", "exclusiveMinimum": 0},
+                "min_sections": {"type": "integer", "minimum": 2},
+                "max_cross_slope": {"type": "number", "exclusiveMinimum": 0},
+                "min_offset_m": {"type": "number", "exclusiveMinimum": 0},
+                "max_offset_m": {"type": "number", "exclusiveMinimum": 0},
+                "min_drop_m": {"type": "number", "minimum": 0},
+                "min_rise_m": {"type": "number", "minimum": 0},
+                "agree_m": {"type": "number", "exclusiveMinimum": 0},
+                "max_widen": {"type": "number", "minimum": 1},
+                "min_part_m": {"type": "number", "exclusiveMinimum": 0}
+              }
+            }
+          ]
+        },
         "bridge_structure": {"$ref": "#/$defs/surface", "description": "Bridge deck skirt and underside (the deck top uses the road surface)."},
         "rail_track": {"$ref": "#/$defs/surface", "description": "The two rails of a railway (ADR 0024); the ballast bed uses surface_by_class."},
         "rail_sleeper": {"$ref": "#/$defs/surface", "description": "Railway sleepers (ADR 0024)."},

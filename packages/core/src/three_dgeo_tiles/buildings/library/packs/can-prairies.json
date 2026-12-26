@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "can-prairies",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "can-prairies",
  "name": "Prairies, Canada",
  "description": "Winnipeg, Regina, Saskatoon, Calgary, Edmonton and the farms and railway towns of Manitoba, Saskatchewan and Alberta: wood-frame houses in stucco or siding, mostly detached and low, stucco walk-ups, brick warehouse districts, false-front main streets, timber grain elevators, gambrel barns and arched machine sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/CAN.md",
   "confidence": "low",
-  "note": "Dwelling-type shares are census statistics. The post-war stucco house, the Foursquare, the false-front shop, the grain elevator and the gambrel barn are from literature. The survey found no source for Prairie row houses or apartments. Every weight, material share and colour and every non-residential look is judgement; nothing is measured and no person has checked it. No web request was made for this pack: it rests on the survey page and tables and on the compiler's own knowledge. Looks whose id starts with on- are copies of the can-ontario pack's looks; ids starting with ca- are used in several Canadian packs."
+  "note": "Dwelling-type shares are census statistics. The post-war stucco house, the Foursquare, the false-front shop, the grain elevator and the gambrel barn are from literature. The survey found no source for Prairie row houses or apartments. Every weight, material share and colour and every non-residential look is judgement; nothing is measured and no person has checked it. No web request was made for this pack: it rests on the survey page and tables and on the compiler's own knowledge. Looks whose id starts with on- are copies of the can-ontario pack's looks; ids starting with ca- are used in several Canadian packs. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1569,6 +1569,21 @@
    "pitch_deg": [
     18,
     30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    20,
+    45
    ]
   }
  }

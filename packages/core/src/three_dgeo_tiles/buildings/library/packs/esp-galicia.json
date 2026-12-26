@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "esp-galicia",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "esp-galicia",
  "name": "Galicia, Spain",
  "description": "A wet Atlantic country of scattered houses: grey granite walls, white-painted glazed galleries, slate roofs in the north and east and clay tile in the west and south; rendered and granite-clad apartment blocks under pitched roofs; many houses left unrendered.",
  "evidence": {
   "survey": "docs/reference/building-styles/ESP.md",
   "confidence": "low",
-  "note": "Shares of the three housing classes, storeys and eras come from the 2011 building census. Every share of wall material, roof material and roof form is the survey's judgement, because no Spanish statistic records them. Colours are the survey's (a few photographs) or the compiler's. Every non-residential look copies one national pattern and is judgement. Looks shared with the esp-mediterranean pack keep its ids and labels. Nothing is measured: there is no built site in Spain. Not yet checked by a person. No web request was made: survey in the repository and the compiler's own knowledge."
+  "note": "Shares of the three housing classes, storeys and eras come from the 2011 building census. Every share of wall material, roof material and roof form is the survey's judgement, because no Spanish statistic records them. Colours are the survey's (a few photographs) or the compiler's. Every non-residential look copies one national pattern and is judgement. Looks shared with the esp-mediterranean pack keep its ids and labels. Nothing is measured: there is no built site in Spain. Not yet checked by a person. No web request was made: survey in the repository and the compiler's own knowledge. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -2428,6 +2428,21 @@
    "roof_forms": {
     "gable": 0.7,
     "hip": 0.25,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    20,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

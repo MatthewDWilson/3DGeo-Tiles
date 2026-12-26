@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "vnm-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "vnm-country",
  "name": "Vietnam",
  "description": "Vietnam as a whole: plastered brick houses under sheet metal, concrete slab, fibre-cement and tile roofs. In the towns, narrow street (tube) houses from single-storey rows under sheet metal to four and five storeys under a flat concrete roof, with shophouses of the same kind; in the countryside, single-storey brick houses, two-storey flat-roofed houses, timber houses in the Mekong delta and the mountains; state walk-ups, mini apartment blocks and painted apartment towers in the big cities.",
  "evidence": {
   "survey": "docs/reference/building-styles/VNM.md",
   "confidence": "low",
-  "note": "Revised from the country-level survey (VNM.md), desk research of 25 December 2026, not checked by a person. House weights now lean on statistics: the 2019 census (97.8% of households in single houses, 2.2% in apartment buildings; less permanent and simple houses by region) and the 2020-2021 survey sample of roof and wall materials (sheet metal 46%, concrete slab 25%, fibre-cement 14%, tile 14%; brick walls 67%). Confidence stays low because that sample is unweighted and pools detached and street houses, no statistic gives storeys or roof form, and the apartment weights rest on loose counts. Every window figure and size, and all shop, office, industrial and farm-shed looks, are still judgement. Regional looks (three-bay tile house, metal-roofed house, stilt house, delta timber house) are at an estimated national weight. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/VNM.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey (VNM.md), desk research of 25 December 2026, not checked by a person. House weights now lean on statistics: the 2019 census (97.8% of households in single houses, 2.2% in apartment buildings; less permanent and simple houses by region) and the 2020-2021 survey sample of roof and wall materials (sheet metal 46%, concrete slab 25%, fibre-cement 14%, tile 14%; brick walls 67%). Confidence stays low because that sample is unweighted and pools detached and street houses, no statistic gives storeys or roof form, and the apartment weights rest on loose counts. Every window figure and size, and all shop, office, industrial and farm-shed looks, are still judgement. Regional looks (three-bay tile house, metal-roofed house, stilt house, delta timber house) are at an estimated national weight. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/VNM.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -134,6 +134,22 @@
     "shed": 0.22,
     "flat": 0.13,
     "hip": 0.1
+   },
+   "pitch_deg": [
+    12,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.65,
+    "shed": 0.22,
+    "flat": 0.13
    },
    "pitch_deg": [
     12,

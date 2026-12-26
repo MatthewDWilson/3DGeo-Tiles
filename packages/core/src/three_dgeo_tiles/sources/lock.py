@@ -72,6 +72,9 @@ class LockEntry(BaseModel):
     #: Copied from the descriptor when it declares them (ADR 0105); absent otherwise.
     licence_terms: LicenceTerms | None = None
     attribution: str
+    #: Grid spacing of a ground model source's own data, metres, copied from the
+    #: descriptor (ADR 0128); absent in locks written before it and for other roles.
+    native_res_m: float | None = None
     query: dict[str, Any] = Field(default_factory=dict)
     #: Share of the AOI area covered by this source, 0..1 (None if not computed).
     coverage: float | None = None
@@ -106,6 +109,8 @@ class SourceLock(BaseModel):
         for e in doc["entries"]:
             if e.get("licence_terms") is None:  # only where declared (ADR 0105)
                 e.pop("licence_terms", None)
+            if e.get("native_res_m") is None:  # only where declared (ADR 0128)
+                e.pop("native_res_m", None)
             e["assets"] = sorted(e["assets"], key=lambda a: (a["role"], a["id"]))
         return json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
 

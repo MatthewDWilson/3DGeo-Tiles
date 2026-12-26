@@ -39,6 +39,15 @@ Three keys make the ground look better from eye height. **No profile in this fol
   - `speckle`: the depth of the speckle; 0.06 darkens grains by up to 12%. The road keeps its average colour.
 - **Cost, measured with all three on:** see `docs/evidence/street-realism/README.md`.
 
+## Measured street widths (workstream H, ADR 0128)
+
+A street without a mapped width is drawn at its class width (`road.width_by_class`). On a site whose ground model comes from LiDAR, the build first tries to measure each street's width from the ground model, kerb to kerb, and uses that where both gutters show. This is on by default and needs no key.
+
+- **Switch it off:** `"measured_width": false` in the `road` section.
+- **Tune it:** an object in its place overrides the measuring settings, for example `"measured_width": {"agree_m": 0.5}`. The settings and their defaults are in `street_width.py` and ADR 0128.
+- **What stays:** a mapped width wins, a street is never drawn narrower than its class width, and service roads, footpaths and cycleways keep their class widths.
+- **Where it does nothing:** sites on a coarse ground model, and streets whose gutters do not show (about 70% to 85% of street length at the three evidence sites).
+
 ## Water waves (workstream H, ADR 0117)
 
 A `waves` key in the `water` section gives the water a normal map of its ripple pattern, so that light glints on the crests and the shading moves with the view. **No profile in this folder sets it.** It needs `water.ripple`.
