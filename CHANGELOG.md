@@ -2,9 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.164.0] — 2026-12-26
+
+- Traffic signals (workstream H, ADR 0122; furniture library 0.4.0): the style key `furniture.signals` places a signal pole for each approach of a mapped signal, beside the road on the side drivers keep to, facing them. The model follows the country of the build's region (`furniture/library/signals.json`): a generic post by default, a mast arm with yellow heads for the United States (mirrored where traffic keeps left), a backboard with a repeater head for France; a style may override it with `furniture.signals.model`. No shipped style sets the key, so products are unchanged without it. With it: 32 to 46 KB a product on the three test sites.
 ## [0.163.0] — 2026-12-26
 
-- Documentation (workstream H): `docs/STREET-REALISM-FINDINGS.md`, the findings and limitations of street-level realism in one place, with a checklist for the review at the end. Asked for by the owner. Products unchanged.
+- Documentation (workstream H): `docs/STREET-REALISM-FINDINGS.md`, the findings and limitations of street-level realism in one place, with a checklist for the review at the end. Asked for by the owner. Products unchanged. The OpenStreetMap coverage list now shows `highway=traffic_signals` as optional, and notes that street lamps can also be placed by rule.
 
 ## [0.162.0] — 2026-12-26
 

@@ -2985,7 +2985,7 @@
     "class": "street_lamp"
    },
    "layer": "furniture",
-   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one. The same section can also place lamps by rule along streets with no mapped lamp nearby.",
    "evidence": "sample"
   },
   {
@@ -3047,13 +3047,13 @@
   },
   {
    "tag": "highway=traffic_signals",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "traffic_signals"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. The signal is placed only when the style has a furniture.signals section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -7489,7 +7489,7 @@
    "class": "street_lamp",
    "status": "optional",
    "layer": "furniture",
-   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one."
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one. The same section can also place lamps by rule along streets with no mapped lamp nearby."
   },
   {
    "type": "infrastructure",
@@ -7564,9 +7564,9 @@
   {
    "type": "infrastructure",
    "class": "traffic_signals",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. The signal is placed only when the style has a furniture.signals section, and no supplied style has one."
   },
   {
    "type": "infrastructure",

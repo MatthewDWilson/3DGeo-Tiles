@@ -1,7 +1,7 @@
 {
   "_note": "sha256 of every model buffer of the built library (ADR 0112). A rebuild of this VERSION must give these bytes; a change is a new VERSION with new hashes.",
   "library": "furniture",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "files": {
     "bench.bin": "1e090fee9c4ece07ee83d27780356d5a5395661d7e129612cefde1bcbd39df36",
     "bike_rack.bin": "b651315bd1015fe9adfca46c1b8081495ef15a919facbfee56359ce7650548f6",
@@ -44,6 +44,10 @@
     "power_pole.bin": "a13b516917d00fa64981af79824b7054b6e9f125278e99131e2d7ee336838004",
     "stop_sign.bin": "23fcc065f8200bc8a4c073ed7799cd6ed4f430a2f85e00dd949e50dbf63458e6",
     "street_lamp.bin": "b81fc91f701a9551bff00cb201c67a93c37b9373729a5fc60b2659c06359d17c",
+    "traffic_signal.bin": "d5abfbc8158f6eaa386a8081b66131f8904d6da6f97497923c419a38c3baddd6",
+    "traffic_signal_fr.bin": "7f141656c12718865bf44bc710a2a0afd397a45f88fa67cb78bf1ff621094293",
+    "traffic_signal_us.bin": "e35f75524a34a6616df64ad017f7841b6e397d3f8a4f73d24d37da22ef25473f",
+    "traffic_signal_us_left.bin": "5b7277567406fd8d04b5fe59911415a49cb96450f0302bb704c8a88d6f45fa77",
     "waste_basket.bin": "5015f1dae4416dcaea229dc8939b5be80280838e2eb47f09236882aeb8a48c57"
   }
 }
