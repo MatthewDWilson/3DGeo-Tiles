@@ -11,8 +11,8 @@ Checked on 2026-12-25 with version 0.140.0 (commit `5779276`), the default style
 | Drawn | Drawn by the default style. | 131 |
 | Shown from other data | Present in the model, but built from other data such as LiDAR or the terrain model, not from the mapped feature. | 11 |
 | Partly drawn | Drawn in part or in simplified form. | 41 |
-| Optional, off by default | Supported, but off in every supplied style. | 15 |
-| Received, not drawn | Received from Overture, but not drawn. | 152 |
+| Optional, off by default | Supported, but off in every supplied style. | 16 |
+| Received, not drawn | Received from Overture, but not drawn. | 151 |
 | Not received | Not found in the Overture data that the project reads. | 175 |
 | No physical form | No physical form of its own, such as a business, a label or a boundary. The building is drawn if one is mapped. | 164 |
 
@@ -139,8 +139,10 @@ Supported, but off in every supplied style.
 | --- | --- | --- |
 | `amenity` | bench, bicycle_parking, waste_basket | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
 | `barrier` | bollard | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
-| `highway` | bus_stop, street_lamp | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
+| `highway` | bus_stop | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
+| `highway` | street_lamp | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. The same section can also place lamps by rule along streets with no mapped lamp nearby. |
 | `highway` | give_way, stop | A model exists. The sign is placed only when the style has a furniture.signs section, and no supplied style has one. |
+| `highway` | traffic_signals | A model exists. The signal is placed only when the style has a furniture.signals section, and no supplied style has one. |
 | `highway` | crossing | Painted only when the style switches crossings on, and only where the marking type is mapped. |
 | `power` | pole | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
 | `public_transport` | platform | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
@@ -159,7 +161,7 @@ Received from Overture, but not drawn.
 | `barrier` | block, border_control, bump_gate, bus_trap, cable_barrier, cattle_grid, chain, cycle_barrier, ditch, entrance, full-height_turnstile, gate, hampshire_gate, handrail, height_restrictor, jersey_barrier, kerb, kissing_gate, lift_gate, log, motorcycle_barrier, planter, rope, sally_port, spikes, stile, swing_gate, toll_booth, turnstile, wicket_gate, yes |  |
 | `building:part` | any | Overture supplies building parts, but the project does not read them. The whole footprint is still drawn. |
 | `emergency` | fire_hydrant, siren, water_tank |  |
-| `highway` | milestone, motorway_junction, traffic_signals |  |
+| `highway` | milestone, motorway_junction |  |
 | `landuse` | aquaculture, military, religious, winter_sports | No ground material is assigned, so the area looks like its surroundings. |
 | `leisure` | bird_hide |  |
 | `leisure` | nature_reserve, water_park | No ground material is assigned, so the area looks like its surroundings. |
