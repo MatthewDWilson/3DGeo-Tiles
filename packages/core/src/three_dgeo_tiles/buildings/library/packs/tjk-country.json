@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "tjk-country",
- "version": "0.2.0",
+ "version": "0.3.1",
  "region": "tjk-country",
  "name": "Tajikistan",
  "description": "Tajikistan as a whole: single-storey clay and brick courtyard houses (havli) behind a wall and gate in the valleys where most people live; clay houses with a raised roof over an open loft; flat-roofed stone and clay houses in the mountains; four-storey Soviet brick and panel blocks; and the new towers of Dushanbe.",
  "evidence": {
   "survey": "docs/reference/building-styles/TJK.md",
   "confidence": "low",
-  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics, as unweighted sample counts of 2007: 76% of households in a single-family house and 19% in a flat; walls of earth (mud, adobe, brick earth) 57%, stone 14%, baked brick 12%, concrete 17%; roofs of fibre-cement sheet 68%, concrete slab 15%, earth 12%, metal 5%; two thirds of dwellings from 1961-1990; flats mostly on floors one to four. What rests on literature: brick blocks of two to four storeys with hipped slate roofs; new towers in Dushanbe. The counts are unweighted and old, so confidence stays low. Colours are judgement: no photograph could be viewed. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics, as unweighted sample counts of 2007: 76% of households in a single-family house and 19% in a flat; walls of earth (mud, adobe, brick earth) 57%, stone 14%, baked brick 12%, concrete 17%; roofs of fibre-cement sheet 68%, concrete slab 15%, earth 12%, metal 5%; two thirds of dwellings from 1961-1990; flats mostly on floors one to four. What rests on literature: brick blocks of two to four storeys with hipped slate roofs; new towers in Dushanbe. The counts are unweighted and old, so confidence stays low. Colours were first set by judgement. Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 8 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TJK.md); the other colours are still judgement. A second pass sampled 13 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TJK-2.md)."
  },
  "no_lidar": {
   "detached_house": {
@@ -894,23 +894,27 @@
      "palette": [
       {
        "colour": "#d8c8a4",
-       "weight": 0.3077
+       "weight": 0.28
       },
       {
        "colour": "#c8b48c",
-       "weight": 0.2308
+       "weight": 0.2
       },
       {
        "colour": "#e8e0cc",
-       "weight": 0.1538
+       "weight": 0.16
       },
       {
        "colour": "#b8a078",
-       "weight": 0.0769
+       "weight": 0.09
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.2308
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8aaa6",
+       "weight": 0.07
       }
      ]
     },
@@ -2216,15 +2220,19 @@
      "palette": [
       {
        "colour": "#f4f1e8",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.2
+       "weight": 0.17
+      },
+      {
+       "colour": "#e8d8a0",
+       "weight": 0.1
       }
      ]
     },
@@ -2426,15 +2434,23 @@
      "palette": [
       {
        "colour": "#f4f1e8",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#f0ece0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e8e4dc",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#e0c088",
+       "weight": 0.08
+      },
+      {
+       "colour": "#e0b8a8",
+       "weight": 0.07
       }
      ]
     },
@@ -2527,19 +2543,23 @@
      "palette": [
       {
        "colour": "#d8d0bc",
-       "weight": 0.4
+       "weight": 0.32
       },
       {
        "colour": "#c8c0ac",
-       "weight": 0.3
+       "weight": 0.32
       },
       {
        "colour": "#e4dcc8",
-       "weight": 0.2
+       "weight": 0.21
       },
       {
        "colour": "#b8b0a0",
        "weight": 0.1
+      },
+      {
+       "colour": "#9aaab6",
+       "weight": 0.05
       }
      ]
     },

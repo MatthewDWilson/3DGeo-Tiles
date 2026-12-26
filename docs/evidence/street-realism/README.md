@@ -198,3 +198,14 @@ The three models at the same two Christchurch junctions, from 21 m: the default,
 
 - **Seen:** each pole stands at the kerb on the left of its approach and faces the driver. Signals for other approaches show their dark backs. The mast arm reaches over the lane.
 - **Cost:** at most +0.6% of product size; frame time within the run-to-run spread. Numbers are in ADR 0122.
+## Orthophoto detail on paved and bare ground: not adopted (ADR 0127; 26 December 2026)
+
+Ground textures seen from above, without and with the photo's fine pattern. It arrives as scraps on cleared lots and as speckle on open ground, and hardly shows from the street.
+
+![Orthophoto detail, without and with](ortho-detail/pairs.jpg)
+
+## Street cross-sections from ground LiDAR points (research note; 26 December 2026)
+
+The median cross-section of all street sections in a 300 m window at each site (sections every 5 m, ground-class points, cross slope removed). In these windows the gutter lies about twice as far from the centreline as the modelled road edge. A whole-site check on the 1 m ground model (in `docs/STATUS.md`) narrows this: residential streets are close to their modelled width, and unclassified and central-city streets are too narrow.
+
+![Median street cross-sections against the modelled road edge](kerbs/sections.jpg)

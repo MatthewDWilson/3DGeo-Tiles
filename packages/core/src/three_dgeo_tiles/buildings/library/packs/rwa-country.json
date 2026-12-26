@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "rwa-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "rwa-country",
  "name": "Rwanda",
  "description": "Country-wide second draft, revised from the survey: one-storey houses of sun-dried mud brick (rukarakara) and of mud on poles, about half of them cement-plastered, under iron sheets (three in four) or local clay tiles (one in four); planned-village houses; rows of rented rooms in compounds; a little fired brick on houses, flats and public buildings; Kigali's commercial buildings; smallholding buildings. No thatch.",
  "evidence": {
   "survey": "docs/reference/building-styles/RWA.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the detached houses, the shared rows and the farm dwellings now rest on the 2022 census counts of households by wall material, roof material and type of building, with the 2023/24 living-conditions survey beside them (rwa-1, rwa-3) and a survey of Kigali's unplanned settlements for the rows (rwa-4). Confidence stays low because the apartment weights rest on nothing: storeyed buildings house 0.16% of households and no source describes them. Walls 'with cement' are read as cement-plastered. Every colour, window, roof form and pitch, and all shop, office, industrial and farm-shed weights are still the writer's judgement. No photograph could be viewed and nothing is measured. no_lidar is read off the looks' typical buildings and weights; one-storey houses, rows and farm buildings are no longer spread to two storeys, because the census finds 0.16% of households in storeyed buildings."
+  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the detached houses, the shared rows and the farm dwellings now rest on the 2022 census counts of households by wall material, roof material and type of building, with the 2023/24 living-conditions survey beside them (rwa-1, rwa-3) and a survey of Kigali's unplanned settlements for the rows (rwa-4). Confidence stays low because the apartment weights rest on nothing: storeyed buildings house 0.16% of households and no source describes them. Walls 'with cement' are read as cement-plastered. Every window, roof form and pitch, and all shop, office, industrial and farm-shed weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights; one-storey houses, rows and farm buildings are no longer spread to two storeys, because the census finds 0.16% of households in storeyed buildings. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/RWA.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -221,11 +221,11 @@
      "fallback_palette": [
       {
        "colour": "#b9bdc1",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#8f969c",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#2f5f9a",
@@ -236,8 +236,12 @@
        "weight": 0.1
       },
       {
+       "colour": "#a8605a",
+       "weight": 0.15
+      },
+      {
        "colour": "#a8563a",
-       "weight": 0.25
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.5
@@ -270,19 +274,27 @@
      "palette": [
       {
        "colour": "#b08458",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#c49a6c",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#9a7048",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#d9c8a0",
        "weight": 0.1
+      },
+      {
+       "colour": "#8a7462",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a86a4c",
+       "weight": 0.15
       }
      ]
     },
@@ -555,19 +567,27 @@
      "palette": [
       {
        "colour": "#b08458",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#c49a6c",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#9a7048",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#d9c8a0",
        "weight": 0.1
+      },
+      {
+       "colour": "#8a7462",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a86a4c",
+       "weight": 0.15
       }
      ]
     },
@@ -608,16 +628,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#a8563a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a4a36",
+       "colour": "#a89579",
        "weight": 0.3
       },
       {
+       "colour": "#a8563a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.21
+      },
+      {
        "colour": "#b86a48",
-       "weight": 0.2
+       "weight": 0.14
       }
      ],
      "eaves_m": 0.4
@@ -2475,19 +2499,27 @@
      "palette": [
       {
        "colour": "#b08458",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#c49a6c",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#9a7048",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#d9c8a0",
        "weight": 0.1
+      },
+      {
+       "colour": "#8a7462",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a86a4c",
+       "weight": 0.15
       }
      ]
     },
@@ -2650,19 +2682,27 @@
      "palette": [
       {
        "colour": "#b08458",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#c49a6c",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#9a7048",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#d9c8a0",
        "weight": 0.1
+      },
+      {
+       "colour": "#8a7462",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a86a4c",
+       "weight": 0.15
       }
      ]
     },
@@ -2703,16 +2743,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#a8563a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a4a36",
+       "colour": "#a89579",
        "weight": 0.3
       },
       {
+       "colour": "#a8563a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.21
+      },
+      {
        "colour": "#b86a48",
-       "weight": 0.2
+       "weight": 0.14
       }
      ],
      "eaves_m": 0.4
@@ -2825,19 +2869,27 @@
      "palette": [
       {
        "colour": "#b08458",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#c49a6c",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#9a7048",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#d9c8a0",
        "weight": 0.1
+      },
+      {
+       "colour": "#8a7462",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a86a4c",
+       "weight": 0.15
       }
      ]
     },

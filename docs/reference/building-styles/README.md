@@ -12,6 +12,7 @@ What ordinary buildings look like, by country and region: houses, terraces, apar
 | `tables/regions.csv` | One row per region. |
 | `tables/classes.csv` | One row per region and building class. |
 | `tables/sources.csv` | Every source used: literature, statistics, datasets and reference photographs, with licences. |
+| `FINDINGS.md` | What the workstream found, the limits of its evidence and of what renders today, and the open items for the end-of-work review. |
 | `measured.md` | Counts, heights, footprints, roof forms and roof colours measured from our own built sites, per archetype. |
 | `tables/<ISO3>-regions.csv`, `-classes.csv`, `-sources.csv` | The per-country files the three tables above are joined from. |
 

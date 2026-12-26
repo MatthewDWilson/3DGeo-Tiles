@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "nzl-canterbury",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "nzl-canterbury",
  "name": "Canterbury, New Zealand",
  "description": "Christchurch, the Canterbury plains and their towns: single-storey brick-and-tile and weatherboard houses under steel or tile roofs, a largely rebuilt low- and mid-rise centre, and steel-clad sheds.",
@@ -11,7 +11,7 @@
   "measured": [
    "Sizes and roof colours from the Christchurch and Kaiapoi products (scripts/catalogue/building_style_stats.py)."
   ],
-  "note": "House wall and roof material shares come from a BRANZ survey of 314 greater Christchurch houses. Colours, windows, doors, porches, plans, the dark shares and every non-residential look are the compiler's judgement. The owner has seen version 0.1.0; the looks added in 0.2.0 have not been checked by a person."
+  "note": "House wall and roof material shares come from a BRANZ survey of 314 greater Christchurch houses. Most colours, windows, doors, porches, plans, the dark shares and every non-residential look are the compiler's judgement. The owner has seen version 0.1.0; the looks added in 0.2.0 have not been checked by a person. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-CANTERBURY.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -27,7 +27,41 @@
    {
     "use": "weatherboard",
     "weight": 0.18,
-    "note": "The bungalow and its successors: a lower gable than the villa, casement windows in groups and a porch under the main roof. The villa is its own look from this version."
+    "note": "The bungalow and its successors: a lower gable than the villa, casement windows in groups and a porch under the main roof. The villa is its own look from this version.",
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.29
+     },
+     {
+      "colour": "#e3dccb",
+      "weight": 0.19
+     },
+     {
+      "colour": "#cfd6da",
+      "weight": 0.12
+     },
+     {
+      "colour": "#9aa7a0",
+      "weight": 0.12
+     },
+     {
+      "colour": "#6b6e70",
+      "weight": 0.12
+     },
+     {
+      "colour": "#3d3f41",
+      "weight": 0.1
+     },
+     {
+      "colour": "#26282a",
+      "weight": 0.05
+     },
+     {
+      "colour": "#d8c3c0",
+      "weight": 0.01
+     }
+    ]
    },
    {
     "use": "plaster",
@@ -41,7 +75,35 @@
    {
     "use": "villa",
     "weight": 0.07,
-    "note": "Bay villa: an L plan, with a gabled bay standing forward of the hipped main roof and the veranda beside it. The gable over the bay cannot be given; the whole roof is drawn hipped."
+    "note": "Bay villa: an L plan, with a gabled bay standing forward of the hipped main roof and the veranda beside it. The gable over the bay cannot be given; the whole roof is drawn hipped.",
+    "roof": {
+     "fallback_palette": [
+      {
+       "colour": "#c4c7c7",
+       "weight": 0.22
+      },
+      {
+       "colour": "#828686",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a2a2a2",
+       "weight": 0.1
+      },
+      {
+       "colour": "#65696a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8fa896",
+       "weight": 0.08
+      }
+     ]
+    }
    },
    {
     "use": "black-weatherboard-two-storey",

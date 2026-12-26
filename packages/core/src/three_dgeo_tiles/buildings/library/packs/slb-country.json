@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "slb-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "slb-country",
  "name": "Solomon Islands",
  "description": "Solomon Islands as a whole: village leaf houses of sago palm on short posts, and timber and sheet-clad houses, often on stilts, under low iron or leaf roofs; very few concrete houses; semi-detached and high-set duplex houses in Honiara; timber and concrete trade stores along the main roads; a small core of low concrete offices and hotels in Honiara and no tall buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/SLB.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the houses and the farm dwellings now rest on the 2019 census counts of households by wall and roof material (slb-1): wood 60% and traditional 31% of walls, concrete under 4%; tin 50% and leaf 43% of roofs. Leaf roofs on timber houses were added. Confidence stays low because flats (1.3%) and semi-detached houses (5.9%, 15.6% in Honiara) are counted but not described, raised houses are not counted at all, and nothing counts shops, offices or sheds: those weights, and every colour, window, roof form, pitch and post height, are still the writer's judgement. No photograph was viewed and nothing is measured."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the houses and the farm dwellings now rest on the 2019 census counts of households by wall and roof material (slb-1): wood 60% and traditional 31% of walls, concrete under 4%; tin 50% and leaf 43% of roofs. Leaf roofs on timber houses were added. Confidence stays low because flats (1.3%) and semi-detached houses (5.9%, 15.6% in Honiara) are counted but not described, raised houses are not counted at all, and nothing counts shops, offices or sheds: those weights, and every window, roof form, pitch and post height, are still the writer's judgement. Colours were first set by judgement. Nothing is measured from a built site. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SLB.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -68,15 +68,19 @@
      "fallback_palette": [
       {
        "colour": "#8f7a55",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#6f5e44",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#a8956a",
-       "weight": 0.2
+       "weight": 0.17
+      },
+      {
+       "colour": "#8c7a72",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.6
@@ -545,7 +549,7 @@
      "palette": [
       {
        "colour": "#f2ead6",
-       "weight": 0.24
+       "weight": 0.21
       },
       {
        "colour": "#d8d2bf",
@@ -561,7 +565,7 @@
       },
       {
        "colour": "#f4f1e8",
-       "weight": 0.14
+       "weight": 0.11
       },
       {
        "colour": "#e6cf9a",
@@ -570,6 +574,10 @@
       {
        "colour": "#9fb5a0",
        "weight": 0.05
+      },
+      {
+       "colour": "#aca79c",
+       "weight": 0.06
       }
      ]
     },
@@ -1264,7 +1272,7 @@
      "palette": [
       {
        "colour": "#f2ead6",
-       "weight": 0.24
+       "weight": 0.21
       },
       {
        "colour": "#d8d2bf",
@@ -1280,7 +1288,7 @@
       },
       {
        "colour": "#f4f1e8",
-       "weight": 0.14
+       "weight": 0.11
       },
       {
        "colour": "#e6cf9a",
@@ -1289,6 +1297,10 @@
       {
        "colour": "#9fb5a0",
        "weight": 0.05
+      },
+      {
+       "colour": "#aca79c",
+       "weight": 0.06
       }
      ]
     },
@@ -1388,7 +1400,7 @@
      "palette": [
       {
        "colour": "#f2ead6",
-       "weight": 0.24
+       "weight": 0.21
       },
       {
        "colour": "#d8d2bf",
@@ -1404,7 +1416,7 @@
       },
       {
        "colour": "#f4f1e8",
-       "weight": 0.14
+       "weight": 0.11
       },
       {
        "colour": "#e6cf9a",
@@ -1413,6 +1425,10 @@
       {
        "colour": "#9fb5a0",
        "weight": 0.05
+      },
+      {
+       "colour": "#aca79c",
+       "weight": 0.06
       }
      ]
     },
@@ -1756,7 +1772,7 @@
      "palette": [
       {
        "colour": "#f2ead6",
-       "weight": 0.24
+       "weight": 0.21
       },
       {
        "colour": "#d8d2bf",
@@ -1772,7 +1788,7 @@
       },
       {
        "colour": "#f4f1e8",
-       "weight": 0.14
+       "weight": 0.11
       },
       {
        "colour": "#e6cf9a",
@@ -1781,6 +1797,10 @@
       {
        "colour": "#9fb5a0",
        "weight": 0.05
+      },
+      {
+       "colour": "#aca79c",
+       "weight": 0.06
       }
      ]
     },
@@ -2349,15 +2369,19 @@
      "fallback_palette": [
       {
        "colour": "#8f7a55",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#6f5e44",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#a8956a",
-       "weight": 0.2
+       "weight": 0.17
+      },
+      {
+       "colour": "#8c7a72",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.6

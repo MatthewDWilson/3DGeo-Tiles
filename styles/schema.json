@@ -95,6 +95,16 @@
             "min_confidence": {"$ref": "#/$defs/unit"}
           }
         },
+        "pack": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id"],
+          "description": "Opt-in (ADR 0115 section 6): a building style pack from the library. A building's look comes from the list under its archetype (when its confidence reaches min_confidence; without it facade_group_from_archetype.min_confidence, else 0.5), else under its facade group; it gives the facade colour, the door colour and the unobserved roof fallback (after a calibrated profile's measured palette). Buildings the pack does not cover keep this section's draws. An unknown or invalid pack fails style loading. Base section only.",
+          "properties": {
+            "id": {"type": "string", "pattern": "^[a-z]{3}-[a-z0-9][a-z0-9-]*$", "description": "The pack id (packs/<id>.json in the library, e.g. nzl-canterbury)."},
+            "min_confidence": {"$ref": "#/$defs/unit", "description": "The archetype confidence an archetype's look list needs."}
+          }
+        },
         "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"},
         "door": {
           "description": "One door per building (issue #31), on the footprint edge facing a street (the longest such edge at a corner), from the DEM ground up; drawn on the finest tiles only.",
