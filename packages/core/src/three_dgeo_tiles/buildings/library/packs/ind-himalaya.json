@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ind-himalaya",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "ind-himalaya",
  "name": "Western Himalaya, India",
  "description": "Jammu and Kashmir, Ladakh, Himachal Pradesh and Uttarakhand: two-storey hill houses of rubble stone or timber-laced stone under slate and stone-slab gables, newer plastered houses under painted corrugated-sheet gables, flat-roofed concrete and bare-brick houses in the valleys and towns, stepped bazaar rows and concrete blocks along hill roads.",
  "evidence": {
   "survey": "docs/reference/building-styles/IND-REGIONAL.md",
   "confidence": "low",
-  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-himalaya, survey confidence low) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: brick or stone slab roofs 41-43% and stone walls 25-27% of census houses in Himachal Pradesh and Uttarakhand (ind-1) set the stone and slab looks to 0.30 together (slate house 0.20, flat stone house 0.10, against 0.09 in the country pack); the west-coast tiled house and the mud house are dropped (tiles 3%, and Ladakh's flat mud-roofed house cannot be expressed: there is no earth roof material); the country's low brick sheet-roof house is replaced by a two-storey hill house under painted sheet with the same rescaled weight; the other house looks keep the country's proportions. Farm: the hill stone farmhouse takes the weights of the tiled farmhouse and the mud-and-thatch hut, which do not occur here. Dropped as absent: the southern tiled street house, the Mumbai chawl and the north-light mill; the rest keep the country's proportions. Towers are almost absent (no tall building of note, ind-18); the country's tower looks stay only because every class needs looks. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-himalaya, survey confidence low) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: brick or stone slab roofs 41-43% and stone walls 25-27% of census houses in Himachal Pradesh and Uttarakhand (ind-1) set the stone and slab looks to 0.30 together (slate house 0.20, flat stone house 0.10, against 0.09 in the country pack); the west-coast tiled house and the mud house are dropped (tiles 3%, and Ladakh's flat mud-roofed house cannot be expressed: there is no earth roof material); the country's low brick sheet-roof house is replaced by a two-storey hill house under painted sheet with the same rescaled weight; the other house looks keep the country's proportions. Farm: the hill stone farmhouse takes the weights of the tiled farmhouse and the mud-and-thatch hut, which do not occur here. Dropped as absent: the southern tiled street house, the Mumbai chawl and the north-light mill; the rest keep the country's proportions. Towers are almost absent (no tall building of note, ind-18); the country's tower looks stay only because every class needs looks. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of some looks were then checked against Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/IND-HIMALAYA.md), applied at half share as cell-grid readings; the other colours are still judgement or the country pack's."
  },
  "no_lidar": {
   "detached_house": {
@@ -649,15 +649,23 @@
      "fallback_palette": [
       {
        "colour": "#6f7376",
-       "weight": 0.4
-      },
-      {
-       "colour": "#5f6366",
        "weight": 0.3
       },
       {
        "colour": "#8a8a84",
        "weight": 0.3
+      },
+      {
+       "colour": "#9a9c98",
+       "weight": 0.18
+      },
+      {
+       "colour": "#5f6366",
+       "weight": 0.15
+      },
+      {
+       "colour": "#aaa7a2",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.6
@@ -3144,12 +3152,16 @@
      },
      "fallback_palette": [
       {
-       "colour": "#6f7376",
-       "weight": 0.4
-      },
-      {
        "colour": "#9fa4a6",
        "weight": 0.3
+      },
+      {
+       "colour": "#6f7376",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8a84",
+       "weight": 0.17
       },
       {
        "colour": "#9b3b2f",
@@ -3157,7 +3169,11 @@
       },
       {
        "colour": "#3f6b4a",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#a2abb3",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.6

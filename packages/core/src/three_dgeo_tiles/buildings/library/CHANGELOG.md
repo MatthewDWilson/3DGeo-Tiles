@@ -1,5 +1,16 @@
 # Building style library: changelog
 
+## 0.32.0 — 2026-12-27
+
+- Photo check of the India regional packs (owner-approved, hub #41, 26 December): 315 Commons photos across eight regions, with no refusals (`docs/reference/building-styles/photos/IND-<REGION>.md`). Cell-grid readings went in at half share; eye counts, single photos and low-confidence readings were not applied. All eight packs change (0.1.2):
+  - **Central:** blue, teal and green limewash join the mud country-tile house.
+  - **Roofs:** weathered grey-brown tile across the tiled looks of the east, west, central and south, the Gangetic country-tile house and the south's laterite tile house.
+  - **Himalaya:** lighter, greyer slate.
+  - **North:** darker, greyer Rajasthan sandstone, with Jaisalmer orange.
+  - **Gangetic:** browner bare brick.
+  - **North-east:** bamboo and timber walls and maroon sheet roofs on Assam-type houses.
+  - **South:** more white, plus orange, on painted RCC houses.
+
 ## 0.31.0 — 2026-12-27
 
 - Photo check of the China regional packs (owner-approved, hub #41, 26 December): 40 Commons photos per region, 280 in all, with no refusals (`docs/reference/building-styles/photos/CHN-<REGION>.md`).
