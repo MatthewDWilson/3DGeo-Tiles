@@ -12,6 +12,8 @@ Data: [`tables/IND-regions.csv`](tables/IND-regions.csv), [`tables/IND-classes.c
 |---|---|---|---|---|
 | `ind-country`: India | whole country | This pass surveys the country as one region, for a country-wide style pack. | none | medium |
 
+A regional survey with eight regions followed (27 December 2026, owner's approval on hub #41): [IND-REGIONAL.md](IND-REGIONAL.md).
+
 The parts that differ most, from the state tables of the 2011 census (ind-1, shares of census houses):
 
 - **Tiled-roof states:** Chhattisgarh 65%, Jharkhand 50%, Goa 49%, Madhya Pradesh 46%, Kerala 37%, Karnataka 33%. Machine-made (Mangalore) tiles lead on the coasts of Maharashtra and Karnataka (ind-5, ind-15).

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mng-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "mng-country",
  "name": "Mongolia",
  "description": "All of Mongolia as one first draft: small timber, brick and plastered plot houses under bright metal roofs in the ger districts and provincial centres, Soviet-series panel and stucco apartment blocks, the rendered blocks and towers of Ulaanbaatar's building boom, brick and panel industrial halls, and herders' winter shelters. Gers are not buildings in this format and are left out.",
  "evidence": {
   "survey": "docs/reference/building-styles/MNG.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (MNG.md, 15 sources, 8 of them statistics). HSES 2024 gives households by dwelling (ger 42%, house 22%, flat 34%) and the walls, facade and roof of dwellings other than gers (mng-1 to mng-4); these set the house wall and roof mix. The Ulaanbaatar building inventory (mng-9) sets the storeys of blocks. The HSES figures are unweighted sample cases, the dwelling labels had to be read against 2017, and houses and flats are pooled, so the house weights are derived and confidence stays low. Gers are tents and stay outside the pack. Windows and sizes, the attached, shop, office, industrial and farm classes are the writer's judgement. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MNG.md); the other colours are still judgement."
+  "note": "Version 0.2.0, revised from the country-level survey (MNG.md, 15 sources, 8 of them statistics). HSES 2024 gives households by dwelling (ger 42%, house 22%, flat 34%) and the walls, facade and roof of dwellings other than gers (mng-1 to mng-4); these set the house wall and roof mix. The Ulaanbaatar building inventory (mng-9) sets the storeys of blocks. The HSES figures are unweighted sample cases, the dwelling labels had to be read against 2017, and houses and flats are pooled, so the house weights are derived and confidence stays low. Gers are tents and stay outside the pack. Windows and sizes, the attached, shop, office, industrial and farm classes are the writer's judgement. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MNG.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -139,6 +139,21 @@
     "2": 0.2
    },
    "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.54,
+    "shed": 0.46
+   },
+   "pitch_deg": [
+    10.0,
+    28.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.54,
     "shed": 0.46

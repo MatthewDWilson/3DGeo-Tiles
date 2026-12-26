@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "khm-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "khm-country",
  "name": "Cambodia",
  "description": "All of Cambodia: timber houses on stilts under steep tile or sheet gables, many walled in brick or metal sheet below, plastered villas with coloured tiled hip roofs, the narrow row shophouse with a shop below, gated-estate row houses, Phnom Penh's flats over shops and condominium towers, and the long white garment-factory sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/KHM.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/KHM.md). Resting on statistics: the split between wood, masonry and metal-sheet walls and between iron, tile and fibre-cement roofs, for the country and for rural dwellings, and dwelling floor area (CSES 2021, khm-1; 2012 sample khm-2, khm-3); counted in dwellings, not buildings. Resting on literature: stilt-house form and size (khm-4, khm-5), shophouse and borey forms (khm-6 to khm-10), tower heights (khm-12). Still judgement: every size, window and roof form, the split between stilt, walled-below and ground-level houses, and the apartment, shop, office, shed and farm-outbuilding looks. Confidence stays low because the apartment weights do not rest on statistics. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 11 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KHM.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/KHM.md). Resting on statistics: the split between wood, masonry and metal-sheet walls and between iron, tile and fibre-cement roofs, for the country and for rural dwellings, and dwelling floor area (CSES 2021, khm-1; 2012 sample khm-2, khm-3); counted in dwellings, not buildings. Resting on literature: stilt-house form and size (khm-4, khm-5), shophouse and borey forms (khm-6 to khm-10), tower heights (khm-12). Still judgement: every size, window and roof form, the split between stilt, walled-below and ground-level houses, and the apartment, shop, office, shed and farm-outbuilding looks. Confidence stays low because the apartment weights do not rest on statistics. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 11 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KHM.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -139,6 +139,20 @@
     "3": 0.1
    },
    "storey_m": 2.5,
+   "roof_forms": {
+    "gable": 1
+   },
+   "pitch_deg": [
+    15.0,
+    35.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 1
    },

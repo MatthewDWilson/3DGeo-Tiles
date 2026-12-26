@@ -108,6 +108,7 @@ Before: the same code and style without the key. After: `relief_m` 0.12, `roughn
 - **Seen:** wave relief that follows the ripple colour, and small glints towards the light, on the Porirua stream and the Kaiapoi River. The change on the narrow Avon is slight.
 - **Limits:** see ADR 0117.
 - `water/report.json` holds the poses and frame times, before and after.
+
 ## Parked cars (ADR 0116; style key `furniture.parked_cars`)
 
 Before: the same code and style without the key. After: `occupancy` 0.55, mapped and generated bays.
@@ -123,6 +124,7 @@ Before: the same code and style without the key. After: `occupancy` 0.55, mapped
 - **Seen:** cars stand between the painted lines of mapped bays (Porirua) and of generated rows (Kaiapoi), in five shapes and six colours. From 20 m a car park reads as in use. Up close the cars are plainly simple blocks.
 - **Limits:** see ADR 0116.
 - `cars/report.json` holds the poses and frame times.
+
 ## Raised footpaths (H2, ADR 0112)
 
 Before is the kerbs set above. After adds `road.footpath` (`footway` and `pedestrian`, 0.12 m) to the same style.
@@ -140,6 +142,7 @@ Before is the kerbs set above. After adds `road.footpath` (`footway` and `pedest
 
 - **Seen at 1.7 m:** footpaths stand as slabs level with the kerb top. The grass strip beside them stays lower. Limits: see ADR 0112.
 - `footpaths/report.json` holds the poses and frame times.
+
 ## Roof relief by normal maps: tried, not adopted (ADR 0118)
 
 ![roofs from 16 m up, before and with roof relief](roofs/close-up.jpg)
@@ -186,8 +189,109 @@ Without (left) and with (right): a stop sign and a give-way sign at Kaiapoi, a g
 - **Seen:** each sign stands on the left of its approach and faces the driver. A sign for the opposite direction shows its grey back.
 - **Cost:** at most +0.7% of product size; frame time within the run-to-run spread. Numbers are in ADR 0121.
 
+## Traffic signals (ADR 0122; `furniture.signals`; 26 December 2026)
+
+Without (left) and with (right): central Christchurch, Kaiapoi and Porirua. Eye height 1.7 m; the camera stands on the road 11 m before a signal pole.
+
+![Traffic signals, without and with](signals/pairs.jpg)
+
+The three models at the same two Christchurch junctions, from 21 m: the default, the French one and the US one (`furniture.signals.model`; in a build the model follows the region's country). New Zealand keeps left, so the US mast arm is the mirror image.
+
+![The default, French and US signal models](signals/models.jpg)
+
+- **Seen:** each pole stands at the kerb on the left of its approach and faces the driver. Signals for other approaches show their dark backs. The mast arm reaches over the lane.
+- **Cost:** at most +0.6% of product size; frame time within the run-to-run spread. Numbers are in ADR 0122.
+
+## Small street objects (ADR 0124; more `furniture.classes`; 26 December 2026)
+
+Without and with ten more mapped classes, camera 5 m from the object: hydrant cover plates, a drinking fountain, an information board, a waste container, a vending machine (side on) and a post box.
+
+![Small street objects, without and with](objects/pairs.jpg)
+
+The 13 new models. A New Zealand build uses the cover plate for a hydrant and the red box on a post; the pillar hydrant and the other three post boxes are for other countries (`furniture/library/countries.json`).
+
+![The 13 new models](objects/models.jpg)
+
+## Gates across the way (ADR 0125; `furniture.gates`; 26 December 2026)
+
+Without and with gates, barrier arms and cycle barriers, camera on the way 7 m before the object. The last pair shows the main limit: where a fence is drawn through the gate, the gate barely shows.
+
+![Gates, without and with](gates/pairs.jpg)
+
+The five models.
+
+![The five gate models](gates/models.jpg)
+
 ## Openings at mapped gates (ADR 0126; `barrier.gate_gap_m`; 26 December 2026)
 
 Porirua with the gates of ADR 0125 drawn, without and with the opening in the mapped fence.
 
 ![A fence through its gate, and the fence opened](gate-gaps/pairs.jpg)
+
+## Orthophoto detail on paved and bare ground: not adopted (ADR 0127; 26 December 2026)
+
+Ground textures seen from above, without and with the photo's fine pattern. It arrives as scraps on cleared lots and as speckle on open ground, and hardly shows from the street.
+
+![Orthophoto detail, without and with](ortho-detail/pairs.jpg)
+
+## Street cross-sections from ground LiDAR points (research note; 26 December 2026)
+
+The median cross-section of all street sections in a 300 m window at each site (sections every 5 m, ground-class points, cross slope removed). In these windows the gutter lies about twice as far from the centreline as the modelled road edge. A whole-site check on the 1 m ground model (in `docs/STATUS.md`) narrows this: residential streets are close to their modelled width, and unclassified and central-city streets are too narrow.
+
+![Median street cross-sections against the modelled road edge](kerbs/sections.jpg)
+
+## Street widths measured from the ground model (ADR 0128; 26 December 2026)
+
+Each site was built twice from the same code: with the measurement switched off, and with the default. All six builds are validator clean.
+
+| | Streets measured | Share of street length | Median widening |
+|---|---|---|---|
+| Christchurch 500 m | 5 of 49 | 15% | 5.0 m |
+| Kaiapoi | 103 of 399 | 31% | 3.0 m |
+| Porirua | 53 of 350 | 24% | 1.0 m |
+
+Views from 14 m above four measured streets. In each pair the class width is on the left and the measured width on the right. The wider carriageway now reaches the mapped footpaths, and it carries the same single centre line.
+
+![Class width against measured width](widths/pairs.jpg)
+
+The check against the orthophoto. Red is the class width and yellow the measured width, on crops 56 m across.
+
+![Kaiapoi](widths/ortho-kaiapoi.jpg)
+
+![Christchurch](widths/ortho-christchurch.jpg)
+
+![Porirua](widths/ortho-porirua.jpg)
+
+**Five sites outside New Zealand.** The measurement was run on the cached ground model and road features of each site. Nothing was built.
+
+| Site | Ground model grid | Streets measured | Share of street length | Median widening |
+|---|---|---|---|---|
+| Tucson central (United States) | 1 m | 172 of 1,139 | 14% | 6.0 m |
+| Burlington (United States) | 1 m | 24 of 142 | 17% | 0.5 m |
+| Ottawa, Rockcliffe (Canada) | 1 m | 17 of 428 | 5% | 2.0 m |
+| Zürich central (Switzerland) | 0.5 m | 52 of 846 | 8% | 1.5 m |
+| Luxembourg central | 0.5 m | 10 of 705 | 2% | 1.0 m |
+
+Eight measured streets at each site, from the narrowest to the widest:
+
+- **Tucson:** the measured edge lies on or close to the edge of the seal on all eight, including residential streets measured at 14.5 m to 16 m against a class width of 7 m.
+- **Burlington:** the streets measure at or near their class width, although the seal in the photo is about 2 m wider. The method misses the kerb there, and the street is drawn as before. The median cross-profile of its residential streets explains it: a shallow dish with no kerb step, lowest 3 m to 4 m from the centreline and rising gently from 5 m. The rule places the gutter at the low point, which is inside the edge of the seal.
+- **Ottawa, Zürich and Luxembourg:** the measured width lies between the class width and the real one. The widest streets (tram streets in Zürich, a four-lane road in Luxembourg) are still drawn too narrow.
+- **On none of the 40 streets does the measured edge lie clearly outside the seal.** Away from New Zealand the method errs towards too narrow, which is the safe side: buildings, fences and trees keep their place.
+
+![Tucson](widths/ortho-tucson.jpg)
+
+![Burlington](widths/ortho-burlington.jpg)
+
+![Ottawa](widths/ortho-ottawa.jpg)
+
+![Zürich](widths/ortho-zurich.jpg)
+
+![Luxembourg](widths/ortho-luxembourg.jpg)
+
+**Imagery in these crops:**
+- Kaiapoi, Christchurch and Porirua: Waimakariri District Council, Environment Canterbury and Porirua City Council, via Toitū Te Whenua LINZ, CC BY 4.0.
+- Tucson and Burlington: National Agriculture Imagery Program (NAIP), USDA, public domain.
+- Ottawa: contains information licensed under the Open Government Licence - Ontario (Digital Raster Acquisition Project 2024).
+- Zürich: SWISSIMAGE 10 cm © swisstopo.
+- Luxembourg: Orthophoto 2025 © Administration du cadastre et de la topographie, CC0.

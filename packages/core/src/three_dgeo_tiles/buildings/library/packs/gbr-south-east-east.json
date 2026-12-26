@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "gbr-south-east-east",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "gbr-south-east-east",
  "name": "South East and East of England",
  "description": "Kent to Norfolk and Hampshire to Cambridgeshire: two-storey red and orange brick houses under clay and concrete tiles, with tile-hanging, black or white weatherboard, flint and colour-washed render on a minority; slate-roofed brick terraces; brick and glass offices; pale steel sheds; black weatherboarded barns.",
  "evidence": {
   "survey": "docs/reference/building-styles/GBR.md",
   "confidence": "low",
-  "note": "No 3DGeo-Tiles site in the UK, so nothing is measured. Class shares rest on dwelling-type statistics; the survey's wall, roof and colour shares are its compiler's judgement from literature and photographs. Windows, doors, porches, sizes, every non-residential look and all tower looks are judgement, not yet checked by a person. no_lidar: roof forms and pitch ranges are the survey's (half-hip counted as hip there, complex split between gable and hip, mansard as hip, sawtooth as shed); storey shares are judgement within the survey's ranges."
+  "note": "No 3DGeo-Tiles site in the UK, so nothing is measured. Class shares rest on dwelling-type statistics; the survey's wall, roof and colour shares are its compiler's judgement from literature and photographs. Windows, doors, porches, sizes, every non-residential look and all tower looks are judgement, not yet checked by a person. no_lidar: roof forms and pitch ranges are the survey's (half-hip counted as hip there, complex split between gable and hip, mansard as hip, sawtooth as shed); storey shares are judgement within the survey's ranges. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1080,6 +1080,21 @@
    "roof_forms": {
     "gable": 0.72,
     "hip": 0.2,
+    "shed": 0.08
+   },
+   "pitch_deg": [
+    12,
+    50
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.92,
     "shed": 0.08
    },
    "pitch_deg": [

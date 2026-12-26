@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-california",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "usa-california",
  "name": "California, United States",
  "description": "California: stucco over timber frame on most houses, low roofs with deep eaves in shingle or clay and concrete tile, one-storey post-war ranch tracts, Spanish Colonial Revival and Craftsman bungalows, stucco apartment boxes over parking ('dingbats'), stucco mini-malls, and tilt-up concrete warehouses.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "Every look weight in the three residential classes is the compiler's judgement: the survey's residential shares rest on RECS 2020 microdata and are neither used nor cited here. Shop and shed weights are judgement guided by the survey's rows, which scale the published CBECS 2018 tables by census division. Offices, towers and farm buildings, and all colours, windows, doors, porches and sizes, are judgement. Written without web requests, from the survey and the compiler's own knowledge; consistent with usa-midwest, whose looks are reused with the same ids where they fit. Not yet checked by a person."
+  "note": "Every look weight in the three residential classes is the compiler's judgement: the survey's residential shares rest on RECS 2020 microdata and are neither used nor cited here. Shop and shed weights are judgement guided by the survey's rows, which scale the published CBECS 2018 tables by census division. Offices, towers and farm buildings, and all colours, windows, doors, porches and sizes, are judgement. Written without web requests, from the survey and the compiler's own knowledge; consistent with usa-midwest, whose looks are reused with the same ids where they fit. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -125,6 +125,22 @@
     "2": 0.12
    },
    "storey_m": 4.5,
+   "roof_forms": {
+    "gable": 0.72,
+    "shed": 0.22,
+    "flat": 0.06
+   },
+   "pitch_deg": [
+    10,
+    40
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.72,
     "shed": 0.22,

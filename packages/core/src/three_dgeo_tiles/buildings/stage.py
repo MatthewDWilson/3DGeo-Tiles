@@ -43,6 +43,7 @@ from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import colour
 from three_dgeo_tiles.buildings import roofs as roofs_mod
+from three_dgeo_tiles.buildings import templates as tpl_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 from three_dgeo_tiles.buildings.cityjson import (
     ROOF,
@@ -84,7 +85,13 @@ from three_dgeo_tiles.gltf.writer import (
     TextureSpec,
     write_glb,
 )
-from three_dgeo_tiles.layout import door_edge, street_pieces, street_share
+from three_dgeo_tiles.layout import (
+    apply_street_widths,
+    door_edge,
+    street_pieces,
+    street_share,
+    street_widths,
+)
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -93,7 +100,15 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     style_of,
 )
-from three_dgeo_tiles.style import Style, jitter_colour, pick_colour, pick_variant, tone_rgba
+from three_dgeo_tiles.style import (
+    Style,
+    building_pack,
+    jitter_colour,
+    pick_colour,
+    pick_look,
+    pick_variant,
+    tone_rgba,
+)
 from three_dgeo_tiles.surfaces import hex_rgba
 from three_dgeo_tiles.terrain.mesh import MeshSampler
 from three_dgeo_tiles.terrain.stage import anchor_for, load_cell_mesh, mesh_npz_path
@@ -185,7 +200,60 @@ def appearance(
         fallback = pick_colour(rng, b["roof_fallback_palette"])
         roof = hex_rgba(fallback)
         choices["roof_fallback_colour"] = fallback
+    if style.pack_id is not None:  # ADR 0115: a look from the style's pack (opt-in)
+        facade, roof = _pack_look(style, feature_id, b, group, context, archetype, roof_observed,
+                                  facade, roof, choices)  # fmt: skip
     return hex_rgba(facade), roof, choices  # type: ignore[return-value]
+
+
+def _pack_look(
+    style: Style,
+    feature_id: str,
+    b: Mapping[str, Any],
+    group: str,
+    context: str | None,
+    archetype: tuple[str, float, str] | None,
+    roof_observed: bool,
+    facade: str,
+    roof: tuple[int, ...],
+    choices: dict[str, Any],
+) -> tuple[str, tuple[int, ...]]:
+    """The facade colour and roof colour with a look from the style's pack (ADR 0115),
+    updating ``choices``; unchanged when the pack has no list for the building.
+
+    Every pack draw comes from its own named stream of the building's seed
+    (``<feature_id>/pack-look``, ``/pack-wall``, ``/pack-door``, ``/pack-roof``, as the
+    tree species stream does), never from the section's generator, whose draws
+    :func:`appearance` has already made: so the facade variant and every draw of a
+    building the pack does not cover stay as without the pack. ``facade_jitter`` is
+    applied to the look's colour from the ``pack-wall`` stream, after its palette draw.
+    The roof follows ADR 0115 section 4: an observed colour stays; else a calibrated
+    profile's measured palette (the section's draw, already made); else the look's
+    ``fallback_palette``. The door colour comes from the look only where the section
+    draws a door and the look gives a palette."""
+    looks = style.pack_looks(archetype, group, context)
+    if not looks:
+        return facade, roof
+    look = pick_look(style.rng(f"{feature_id}/pack-look"), looks)
+    wall_rng = style.rng(f"{feature_id}/pack-wall")
+    facade = pick_colour(wall_rng, look["wall"]["palette"])
+    if b.get("facade_jitter"):
+        choices["facade_palette_colour"] = facade
+        facade = jitter_colour(wall_rng, facade, b["facade_jitter"])
+    choices["facade_colour"] = facade
+    if "door_colour" in choices and look.get("door"):
+        door_rng = style.rng(f"{feature_id}/pack-door")
+        choices["door_colour"] = pick_colour(door_rng, look["door"]["palette"])
+    if not roof_observed and not style.roof_palette_measured(b):
+        fallback = pick_colour(
+            style.rng(f"{feature_id}/pack-roof"), look["roof"]["fallback_palette"]
+        )
+        roof = hex_rgba(fallback)
+        choices["roof_fallback_colour"] = fallback
+    choices["pack"] = style.pack_id
+    choices["look"] = str(look["id"])
+    choices["wall_material"] = str(look["wall"]["material"])
+    return facade, roof
 
 
 #: roofer's floor ring is flat (at rf_h_ground, mm-rounded): its lowest vertices.
@@ -306,6 +374,130 @@ def procedural_height(
     near = np.hypot(pts[:, 0] - c.x, pts[:, 1] - c.y) <= radius_m
     use = pts[near] if near.any() else pts
     return float(np.median(use[:, 2])), len(use)
+
+
+#: ADR 0115 step 3: the largest share of a template's rectangle that may lie outside the
+#: mapped footprint (into a neighbour or the road); above it the building stays a block.
+TEMPLATE_MAX_OVERHANG = 0.08
+#: Version of the template wiring below; in the fingerprint only when a style names a pack.
+TEMPLATE_VERSION = "1"
+
+
+def template_mesh(t: tpl_mod.Template) -> TriMesh:
+    """A placed template's walls and roof as one mesh (no floor, like :func:`extrude`)."""
+    tris = np.concatenate([t.walls, t.roof]).reshape(-1, 3)
+    kind = np.asarray([WALL] * len(t.walls) + [ROOF] * len(t.roof))
+    return TriMesh(tris.astype(np.float64), np.arange(len(tris)).reshape(-1, 3), kind)
+
+
+def pack_template(
+    style: Style,
+    no_lidar: Mapping[str, Any],
+    row: Mapping[str, Any],
+    base: float,
+    neighbour_m: float | None,
+    why: str,
+) -> tuple[TriMesh, dict[str, Any]] | None:
+    """An unobserved footprint as its pack's typical building (ADR 0115 step 3), or None
+    when the pack's ``no_lidar`` has no entry for it (the caller keeps today's block).
+
+    - **Class:** the building's archetype when its confidence reaches the style's
+      ``pack_min_confidence`` and ``no_lidar`` has it; its facade group only when the
+      archetype is not confidently known.
+    - **Draws:** storeys from ``<feature_id>/pack-storeys``, roof form and pitch from
+      ``<feature_id>/pack-roof-form`` (:func:`templates.draw_no_lidar`), so no existing
+      draw moves.
+    - **Height:** the median of observed neighbours within the radius (``neighbour_m``)
+      wins as for every unobserved footprint, with the eaves half the roof's rise below
+      it; with none that close, the pack's storeys x storey height
+      (:func:`templates.template_eaves`).
+    - **Solid:** a pitched template on the footprint's rectangle scaled to its area
+      (LoD2), or a flat block on the footprint (LoD1) when the form is flat, the
+      footprint is not one polygon without holes, it fills less than
+      :data:`templates.MIN_RECTANGULARITY` of its rectangle, or the rectangle would
+      stand more than :data:`TEMPLATE_MAX_OVERHANG` outside it.
+
+    Returns the mesh and the record's new values; a template's ``roofer`` value (written
+    to the companion as ``reconstruction_params``) becomes ``{"template": {form,
+    pitch_deg, eaves_m}}``, which the city model rebuilds the solid from."""
+    sc = json.loads(row["style_choices"]) if row.get("style_choices") else {}
+    name, conf = sc.get("archetype"), sc.get("archetype_confidence")
+    threshold = style.pack_min_confidence
+    confident = name is not None and conf is not None and float(conf) >= threshold
+    if confident and name in no_lidar:
+        key = str(name)
+    elif not confident and sc.get("facade_group") in no_lidar:
+        # only when the archetype is not known: a confident outbuilding the pack does
+        # not list must not get its group's house
+        key = str(sc["facade_group"])
+    else:
+        return None
+    fid = str(row["feature_id"])
+    draw = tpl_mod.draw_no_lidar(
+        no_lidar[key], style.rng(f"{fid}/pack-storeys"), style.rng(f"{fid}/pack-roof-form")
+    )
+    fp = row["geometry"]
+    fit = tpl_mod.fit_rectangle(fp)
+    flat_why = None
+    if draw.form == "flat":
+        flat_why = "a flat roof"
+    elif fit is None:
+        flat_why = "not one polygon without holes"
+    elif fit.rectangularity < tpl_mod.MIN_RECTANGULARITY:
+        flat_why = f"rectangularity {fit.rectangularity:.2f}"
+    else:
+        fit = fit.scaled_to(float(fp.area))
+        over = fit.overhang(fp)
+        if over > TEMPLATE_MAX_OVERHANG:
+            flat_why = f"overhang {over:.2f}"
+    height_from = (
+        "the neighbours' median height" if neighbour_m is not None
+        else f"{draw.storeys} storeys of {draw.storey_m:g} m"
+    )  # fmt: skip
+    pack = f"pack {style.pack_id}, no_lidar.{key}"
+    form = draw.form if flat_why is None else "flat"
+    choices = {**sc, "storeys": draw.storeys, "roof_form": form}
+    if flat_why is not None:
+        eaves = tpl_mod.template_eaves(draw, neighbour_m, 0.0)
+        mesh = extrude(fp, base, base + eaves)
+        top = base + eaves
+        values: dict[str, Any] = {
+            "lod": "LoD1",
+            "reconstruction_method": (
+                f"procedural block: flat roof ({flat_why}); height from {height_from} "
+                f"({pack}; {why})"
+            ),
+        }
+    else:
+        assert fit is not None
+        rise = tpl_mod.roof_rise(fit, draw.form, draw.pitch_deg)
+        eaves = tpl_mod.template_eaves(draw, neighbour_m, rise)
+        t = tpl_mod.placed_solid(fit, base, eaves, draw.form, draw.pitch_deg)
+        mesh = template_mesh(t)
+        top = t.height_m
+        choices["roof_pitch_deg"] = round(draw.pitch_deg, 3)
+        # exactly what the city model needs to rebuild this solid (citymodel.objects)
+        params = {"form": draw.form, "pitch_deg": draw.pitch_deg, "eaves_m": eaves}
+        values = {
+            "lod": "LoD2",
+            "reconstruction_method": (
+                f"procedural template: {draw.form} {draw.pitch_deg:.0f}° on the footprint's "
+                f"rectangle; height from {height_from} ({pack}; {why})"
+            ),
+            # the companion writes this as reconstruction_params: the parameters used,
+            # in place of roofer's, which built nothing here
+            "roofer": {"template": params},
+        }
+    values.update(
+        {
+            "height_source": "procedural",
+            "height_m": round(top - base, 3),
+            "roof_elev_max_m": round(top, 3),
+            "synthetic_appearance": 1,
+            "style_choices": json.dumps(choices, sort_keys=True),
+        }
+    )
+    return mesh, values
 
 
 def lidar_capture_end(entries: Any) -> str | None:
@@ -1351,12 +1543,25 @@ class BuildingsStage:
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
         """The roof normal maps' version and size, only when the style sets roof
-        relief (ADR 0118); the relief values are in the style section itself."""
-        rt = style_of(ctx).section("building").get("roof_texture") or {}
-        if not rt.get("relief"):
-            return None
-        # the default sizes are code, not style, so a change to them must change the fingerprint
-        return {"roof_normal": detail.ROOF_NORMAL_VERSION, "roof_normal_px": dict(ROOF_NORMAL_PX)}
+        relief (ADR 0118); the relief values are in the style section itself. The
+        building style pack's id and content hash, only when the style names one (ADR
+        0115 section 6): the pack is library data, not style, so without this a pack
+        edit would not rebuild. Without either, None: the fingerprint is unchanged."""
+        style = style_of(ctx)
+        extra: dict[str, Any] = {}
+        rt = style.section("building").get("roof_texture") or {}
+        if rt.get("relief"):
+            # the default sizes are code, not style: a change to them must change the fingerprint
+            extra["roof_normal"] = detail.ROOF_NORMAL_VERSION
+            extra["roof_normal_px"] = dict(ROOF_NORMAL_PX)
+        if style.pack_id is not None:
+            extra["building_pack"] = {"id": style.pack_id, "sha256": style.pack_sha256}
+            extra["building_templates"] = {  # ADR 0115 step 3
+                "version": TEMPLATE_VERSION,
+                "max_overhang": TEMPLATE_MAX_OVERHANG,
+                "min_rectangularity": tpl_mod.MIN_RECTANGULARITY,
+            }
+        return extra or None
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -1391,7 +1596,10 @@ class BuildingsStage:
         road = style.section("road")
         pieces = (
             street_pieces(
-                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
+                apply_street_widths(
+                    gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]),
+                    street_widths(upstream["terrain"]),
+                ).to_dict("records"),
                 road["width_by_class"],
                 float(road["default_width_m"]),
                 clip=aoi.buffer(100.0),
@@ -1679,10 +1887,33 @@ class BuildingsStage:
                 for r in records
                 if r["height_source"] != "not_observed" and r.get("height_m")
             ]
+            # ADR 0115 step 3: with a pack, its typical building for that class
+            no_lidar = (
+                building_pack(style.pack_id, style.pack_sha256).get("no_lidar") or {}
+                if style.pack_id is not None
+                else {}
+            )
             for row, roof in pending_procedural:
                 fp = row["geometry"]
                 height, n_used = procedural_height(fp, observed, radius)
                 base = float(row["base_elev_m"])
+                why = unobserved_why[row["feature_id"]]
+                # neighbours within the radius only: the site-wide median fallback is
+                # weaker evidence than the pack's storeys
+                c = fp.centroid
+                near = any(math.hypot(x - c.x, y - c.y) <= radius for x, y, _ in observed)
+                made = (
+                    pack_template(style, no_lidar, row, base, height if near else None, why)
+                    if no_lidar
+                    else None
+                )
+                if made is not None:
+                    block, values = made
+                    row.update(values)
+                    by_l3.setdefault(row["l3"], []).append((row, block, roof))
+                    by_l1.setdefault(row["l3"].ancestor(1), []).append((row, block, roof))
+                    records.append(row)
+                    continue
                 block = extrude(fp, base, base + height)
                 row.update(
                     {

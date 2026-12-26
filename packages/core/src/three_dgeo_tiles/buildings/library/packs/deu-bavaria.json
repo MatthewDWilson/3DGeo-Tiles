@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "deu-bavaria",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "deu-bavaria",
  "name": "Bavaria, Germany",
  "description": "Bavaria: white and pastel rendered houses under clay and concrete tiles; in the south broad, shallow gable roofs with wide eaves, timber balconies and dark boarded gables and barns; in Franconia steep red plain-tiled roofs with almost no overhang, sandstone and half-timber. No brick, and very little slate.",
  "evidence": {
   "survey": "docs/reference/building-styles/DEU.md",
   "confidence": "low",
-  "note": "Every class row for this region is low confidence. The render share rests on the IWU survey's South part (85% single-leaf masonry, about 95% of it rendered); the split between the shallow-roofed south and steep-roofed Franconia has no source and is judgement (about three to one by buildings here). Roof materials, all colours, windows, doors, balconies and every tower look are judgement. Looks that also fit here are copied from deu-rhine-ruhr with the same ids. No web request was made for this pack: it rests on the survey page and tables in the repository and on the writer's own knowledge. Nothing is measured from a built site and no person has checked it."
+  "note": "Every class row for this region is low confidence. The render share rests on the IWU survey's South part (85% single-leaf masonry, about 95% of it rendered); the split between the shallow-roofed south and steep-roofed Franconia has no source and is judgement (about three to one by buildings here). Roof materials, all colours, windows, doors, balconies and every tower look are judgement. Looks that also fit here are copied from deu-rhine-ruhr with the same ids. No web request was made for this pack: it rests on the survey page and tables in the repository and on the writer's own knowledge. Nothing is measured from a built site and no person has checked it. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -129,6 +129,21 @@
    "roof_forms": {
     "gable": 0.86,
     "hip": 0.08,
+    "shed": 0.06
+   },
+   "pitch_deg": [
+    20,
+    50
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.94,
     "shed": 0.06
    },
    "pitch_deg": [

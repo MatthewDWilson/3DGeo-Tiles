@@ -102,6 +102,10 @@ class SourceDescriptor(BaseModel):
     attribution: str
     crs: str | None = None
     vertical_crs: str | None = None
+    #: Grid spacing of the source's own data, metres (``role: dem`` sources). Prepare
+    #: resamples every ground model to one grid, so the grid does not say whether the
+    #: model can show a kerb (ADR 0128).
+    native_res_m: float | None = None
     required: bool = True
     credential: CredentialSpec | None = None
     params: dict[str, Any] = Field(default_factory=dict)

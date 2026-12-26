@@ -551,10 +551,41 @@
       },
       "colour": {
        "type": "string",
-       "pattern": "^#[0-9a-fA-F]{6}$"
+       "pattern": "^#[0-9a-fA-F]{6}$",
+       "description": "One fixed colour for every building of the look."
+      },
+      "palette": {
+       "description": "Colours that vary from building to building, as painted plinth bands do along one street (ADR 0115 amendment, base palette). Drawn per building from the look's own 'base' seed sub-stream; precedence colour > palette > lightness, and colour and palette together are refused.",
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 6,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "colour",
+         "weight"
+        ],
+        "properties": {
+         "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       }
       }
      },
-     "description": "Kept for the ground step; the first renderer ignores it."
+     "description": "Kept for the ground step; the first renderer ignores it.",
+     "not": {
+      "required": [
+       "colour",
+       "palette"
+      ]
+     }
     },
     "windows": {
      "type": "object",
@@ -903,6 +934,38 @@
       },
       "kind": {
        "type": "string"
+      },
+      "form": {
+       "enum": [
+        "open",
+        "enclosed"
+       ],
+       "default": "open",
+       "description": "open: a slab with a railing front; enclosed: a closed box (for example Malta's timber gallarija). Absent means open (ADR 0115 amendment, balcony fields)."
+      },
+      "palette": {
+       "description": "Balcony colours that vary from building to building, drawn per building from the look's own 'balcony' seed sub-stream (ADR 0115 amendment, balcony fields). Absent: the renderer's documented fallback colour.",
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 6,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "colour",
+         "weight"
+        ],
+        "properties": {
+         "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       }
       }
      }
     },

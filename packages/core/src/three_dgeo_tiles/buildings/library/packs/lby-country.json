@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lby-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "lby-country",
  "name": "Libya",
  "description": "Country-wide second draft, revised from the survey. Nearly everyone lives on the coast, in Tripoli, Benghazi and Misrata: flat-roofed houses of two or three floors in rendered or bare concrete block behind compound walls, family buildings over roller-shutter shops, state apartment blocks of the 1970s and 1980s, unfinished grey frames from projects stopped in 2011; medinas and Italian-period streets in the old centres.",
  "evidence": {
   "survey": "docs/reference/building-styles/LBY.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (LBY.md, 15 sources, none of them official statistics: Libya's housing tables could not be reached). The house-type split rests on one questionnaire of 109 owners in the north and the apartment weights on counts of state building in 1975-1986; everything else, including the split between render and bare block, is judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LBY.md); the other colours are still judgement."
+  "note": "Second draft of a country-wide pack, revised from the country survey (LBY.md, 15 sources, none of them official statistics: Libya's housing tables could not be reached). The house-type split rests on one questionnaire of 109 owners in the north and the apartment weights on counts of state building in 1975-1986; everything else, including the split between render and bare block, is judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LBY.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3064,6 +3064,22 @@
     "2": 0.1
    },
    "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.65,
+    "gable": 0.25,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    6,
+    20
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "flat": 0.65,
     "gable": 0.25,

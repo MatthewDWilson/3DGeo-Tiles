@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "hun-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "hun-country",
  "name": "Hungary",
  "description": "Hungary: single-storey rendered houses everywhere: the square 'cube house' with a pyramid roof from the 1960s and 1970s, long peasant houses with a side veranda, closed rows of low town houses with gateways; larger two-storey houses from the 1980s on; large-panel estates; Budapest's courtyard tenements.",
  "evidence": {
   "survey": "docs/reference/building-styles/HUN.md",
   "confidence": "medium",
-  "note": "Second draft of a country-wide pack, revised from the country survey (HUN.md, 25 sources, 3 of them statistics). The weights of the house and apartment looks rest on statistics: houses by building period and blocks of flats by size and construction system (KSH counts of 2012 in the TABULA brochure), dwellings by wall material, including adobe and panel, by year of construction and by building size (2011 census), and the published counts of cube houses. Confidence is medium for those two classes only. Still judgement: every roof covering, all window figures, the split of looks inside one building period, and the whole of the attached, shop, office, tower, shed and farm classes. Nothing is measured from a built site and no person has checked it. Budapest's inner city would need its own pack. Wall and roof colours of the commoner looks were then checked against 24 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/HUN.md); the other colours are still judgement."
+  "note": "Second draft of a country-wide pack, revised from the country survey (HUN.md, 25 sources, 3 of them statistics). The weights of the house and apartment looks rest on statistics: houses by building period and blocks of flats by size and construction system (KSH counts of 2012 in the TABULA brochure), dwellings by wall material, including adobe and panel, by year of construction and by building size (2011 census), and the published counts of cube houses. Confidence is medium for those two classes only. Still judgement: every roof covering, all window figures, the split of looks inside one building period, and the whole of the attached, shop, office, tower, shed and farm classes. Nothing is measured from a built site and no person has checked it. Budapest's inner city would need its own pack. Wall and roof colours of the commoner looks were then checked against 24 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/HUN.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -127,6 +127,21 @@
     "gable": 0.85,
     "shed": 0.1,
     "hip": 0.05
+   },
+   "pitch_deg": [
+    15,
+    42
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
+    "shed": 0.1
    },
    "pitch_deg": [
     15,

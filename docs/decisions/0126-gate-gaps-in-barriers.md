@@ -1,6 +1,6 @@
 # ADR 0126: An opening in a mapped barrier at a mapped gate
 
-- **Status:** proposed. It changes the barriers layer when the key is on, so the owner looks before the merge. The barrier layer is the Phase 2 agent's; the design below was agreed with it on 26 December 2026.
+- **Status:** accepted (the owner on hub #41, 26 December 2026, answering P2-45: "all look good and are approved"). It changes the barriers layer when the key is on. The barrier layer is the Phase 2 agent's; the design below was agreed with it on 26 December 2026.
 - **Date:** 2026-12-26
 - **Related:** ADR 0038 (barriers), ADR 0125 (gates across the way, PR #196)
 

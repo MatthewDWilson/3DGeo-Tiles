@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "can-british-columbia",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "can-british-columbia",
  "name": "British Columbia, Canada",
  "description": "Vancouver, Victoria and the south coast of British Columbia: wood-frame houses in stucco and wood siding under low-pitched roofs, the Vancouver Special, cedar West Coast houses, stucco and fibre-cement low-rise condominiums and slim glass residential towers on podiums. The interior is closer to the Prairies.",
  "evidence": {
   "survey": "docs/reference/building-styles/CAN.md",
   "confidence": "low",
-  "note": "Dwelling-type shares are census statistics. The mid-century stucco house, the Vancouver Special, the stucco low-rise condominium (a non-random CMHC sample of 46 buildings) and the glass towers are from literature; the survey rates the region medium for these. Every weight, material share and colour and every non-residential look is judgement; nothing is measured and no person has checked it. No web request was made for this pack: it rests on the survey page and tables and on the compiler's own knowledge. Looks whose id starts with on- are copies of the can-ontario pack's looks; ids starting with ca- are used in several Canadian packs."
+  "note": "Dwelling-type shares are census statistics. The mid-century stucco house, the Vancouver Special, the stucco low-rise condominium (a non-random CMHC sample of 46 buildings) and the glass towers are from literature; the survey rates the region medium for these. Every weight, material share and colour and every non-residential look is judgement; nothing is measured and no person has checked it. No web request was made for this pack: it rests on the survey page and tables and on the compiler's own knowledge. Looks whose id starts with on- are copies of the can-ontario pack's looks; ids starting with ca- are used in several Canadian packs. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1708,6 +1708,21 @@
    "pitch_deg": [
     15,
     30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.97,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    20,
+    45
    ]
   }
  }

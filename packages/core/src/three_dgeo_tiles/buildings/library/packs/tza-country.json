@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "tza-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "tza-country",
  "name": "Tanzania",
  "description": "Tanzania as a whole: detached single-storey houses of burnt brick, of sun-dried brick or poles and mud, and of cement block plastered or left bare, in about the shares of the 2022 census, nearly all under corrugated iron sheets with some thatch on the earth houses; Swahili houses and rows of rented rooms in the towns; three- and four-storey walk-up flats and the taller concrete-frame blocks of central Dar es Salaam; single-storey shop rows; a small core of offices and towers in Dar es Salaam.",
  "evidence": {
   "survey": "docs/reference/building-styles/TZA.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the houses now rest on the 2022 census of households by wall and roof material (tza-1) and the 2022 building census (tza-2): burnt brick was raised from 0.18 to 0.35 of houses, earth houses from 0.20 to 0.35 and block houses cut from 0.62 to 0.30. The heights of the apartment looks follow the building census's count of multi-storey buildings by storeys, but that count covers every use and does not say whether it starts at the ground floor, and nothing describes the blocks; so confidence stays low although the house weights are statistical. Most colours and every window, roof form, pitch and size are still the writer's judgement; nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights; for houses, rows and farm buildings the storeys are no longer spread, because the stock is almost all single storey. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TZA.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the houses now rest on the 2022 census of households by wall and roof material (tza-1) and the 2022 building census (tza-2): burnt brick was raised from 0.18 to 0.35 of houses, earth houses from 0.20 to 0.35 and block houses cut from 0.62 to 0.30. The heights of the apartment looks follow the building census's count of multi-storey buildings by storeys, but that count covers every use and does not say whether it starts at the ground floor, and nothing describes the blocks; so confidence stays low although the house weights are statistical. Most colours and every window, roof form, pitch and size are still the writer's judgement; nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights; for houses, rows and farm buildings the storeys are no longer spread, because the stock is almost all single storey. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TZA.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -144,6 +144,21 @@
    "roof_forms": {
     "gable": 0.48,
     "hip": 0.38,
+    "shed": 0.14
+   },
+   "pitch_deg": [
+    10.0,
+    40.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.86,
     "shed": 0.14
    },
    "pitch_deg": [

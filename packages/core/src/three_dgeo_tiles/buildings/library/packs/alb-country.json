@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "alb-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "alb-country",
  "name": "Albania",
  "description": "Albania: single-storey brick houses under low tiled roofs or flat concrete slabs, most of them built since 1990, with fewer two-storey frame houses; five-storey blocks of brick and silicate brick from 1960 to 1990; tall concrete-frame blocks since, in Tirana, Durrës and the coastal towns; stone houses in the south and the mountains.",
  "evidence": {
   "survey": "docs/reference/building-styles/ALB.md",
   "confidence": "medium",
-  "note": "Revised from the country-level survey (ALB.md, 24 sources, 4 of them official statistics). Resting on statistics: the share of single-storey against taller houses (2011 census), the weight of house looks by period (2011 census), the weight of blocks built before and after 1991 and their heights (2011 census), and the hotel share of mid-rise buildings (permits of 2024). Resting on engineering literature: brick and silicate-brick template blocks, panel blocks, frame blocks with brick infill, flat roofs on blocks, tiled timber roofs or flat slabs on houses. Still judgement: the split between tiled and flat-roofed houses, render against bare brick, every window and size, and the whole of the shop, office, industrial and farm classes. The floor counts are of 2011; nothing is measured from a built site and no person has checked it. Tirana and Durrës, the coast, the south and the northern mountains are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ALB.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey (ALB.md, 24 sources, 4 of them official statistics). Resting on statistics: the share of single-storey against taller houses (2011 census), the weight of house looks by period (2011 census), the weight of blocks built before and after 1991 and their heights (2011 census), and the hotel share of mid-rise buildings (permits of 2024). Resting on engineering literature: brick and silicate-brick template blocks, panel blocks, frame blocks with brick infill, flat roofs on blocks, tiled timber roofs or flat slabs on houses. Still judgement: the split between tiled and flat-roofed houses, render against bare brick, every window and size, and the whole of the shop, office, industrial and farm classes. The floor counts are of 2011; nothing is measured from a built site and no person has checked it. Tirana and Durrës, the coast, the south and the northern mountains are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ALB.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -138,6 +138,22 @@
    "roof_forms": {
     "gable": 0.6,
     "hip": 0.05,
+    "shed": 0.25,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    12,
+    30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.65,
     "shed": 0.25,
     "flat": 0.1
    },

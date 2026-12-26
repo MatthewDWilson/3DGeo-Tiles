@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "phl-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "phl-country",
  "name": "Philippines",
  "description": "The Philippines as a whole: small single-storey houses under low galvanized iron roofs, most of plastered concrete hollow block painted cream, white and pastel, the rest of wood, of bamboo, or of block below and timber above; rowhouses, duplexes and townhouses in housing projects and estates and self-built rows in informal settlements; low apartment buildings; concrete commercial buildings with canopies; condominium and office towers in Metro Manila and Cebu.",
  "evidence": {
   "survey": "docs/reference/building-styles/PHL.md",
   "confidence": "low",
-  "note": "Revised from the country-level survey (PHL.md), desk research of 25 December 2026, not checked by a person. The house, attached-house and apartment weights rest on the 2020 Census of Population and Housing: type of building, outer wall and roof material, number of storeys, year built and floor area of occupied housing units. Medium, not high, because the census was read at second hand in a news report of the statistics office's release (the office's pages refused the fetch), it counts housing units and not buildings, and it gives no materials by building type or by region. Every roof form, window figure and exact size, and all shop, office, industrial and farm-building looks, are still judgement. The weights lean to Luzon and the large cities; the Cordillera, Batanes and the Muslim south are not separately described. Confidence set to low when the pack was staged: the census was read at second hand, in a news report. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PHL.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey (PHL.md), desk research of 25 December 2026, not checked by a person. The house, attached-house and apartment weights rest on the 2020 Census of Population and Housing: type of building, outer wall and roof material, number of storeys, year built and floor area of occupied housing units. Medium, not high, because the census was read at second hand in a news report of the statistics office's release (the office's pages refused the fetch), it counts housing units and not buildings, and it gives no materials by building type or by region. Every roof form, window figure and exact size, and all shop, office, industrial and farm-building looks, are still judgement. The weights lean to Luzon and the large cities; the Cordillera, Batanes and the Muslim south are not separately described. Confidence set to low when the pack was staged: the census was read at second hand, in a news report. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PHL.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -127,6 +127,21 @@
    "roof_forms": {
     "gable": 0.7,
     "hip": 0.15,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    12,
+    40
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.85,
     "shed": 0.15
    },
    "pitch_deg": [
