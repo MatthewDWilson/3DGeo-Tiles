@@ -1,5 +1,12 @@
 # Building style library: changelog
 
+## 0.28.0 — 2026-12-27
+
+- Seven regional packs for China (the owner approved regional packs for China and India only, hub #41, 26 December): `chn-north-east`, `chn-north`, `chn-north-west`, `chn-yangtze`, `chn-south-coast`, `chn-south-west` and `chn-tibet`, from the regional survey `docs/reference/building-styles/CHN-REGIONAL.md`.
+- Each is derived from `chn-country` 0.3.0. House storeys, structure (earth, brick, concrete) and the old-house share move with the 2010 census by province; apartment heights move with each region's storey bands. Shops, offices, towers, industry and every colour carried over are kept from the country pack, including its photo-checked colours.
+- Regional looks added: north-east coated-steel-roof brick house and row and a seven-storey slab; Beijing hutong row; north-west adobe courtyard house and flat-roof row; Yangtze white-walled house and terrace; south-coast Lingnan brick house, New Territories village house and Hong Kong public-housing tower; south-west timber stilt house and timber row; Tibetan stone, sloping-roof, earth and trader houses, row and farmhouse. Looks that do not occur in a region are dropped, and each pack note says so.
+- `chn-country` stays. All regional packs are opt-in and draft. Not expressible yet: stepped and wok-ear gables, battered walls, stilts, cave dwellings.
+
 ## 0.27.0 — 2026-12-27
 
 - First use of the balcony fields (0.26.0), owner's option (c): Malta's closed timber balconies (gallariji) on `mlt-old-town-house`, `mlt-valletta-tenement` and `mlt-old-shopfront` are `form: enclosed` with a measured `balcony.palette` (26 samples on 10 of the photographs already taken: dark bottle green #3a3c30 .27, blue #546987 .24, cream #baa78a .23, off-white #c0b3a7 .17, maroon #753e3e .09; mostly overcast, so darker than the painted timber; `photos/MLT-balconies.md`). Other Maltese balconies stay open (14 of 26 photos with balconies show only open stone or iron ones).
