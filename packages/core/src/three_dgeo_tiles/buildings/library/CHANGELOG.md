@@ -1,5 +1,17 @@
 # Building style library: changelog
 
+## 0.31.0 — 2026-12-27
+
+- Photo check of the China regional packs (owner-approved, hub #41, 26 December): 40 Commons photos per region, 280 in all, with no refusals (`docs/reference/building-styles/photos/CHN-<REGION>.md`).
+- Cell-grid readings went in at half share; eye counts and single-photo readings were not applied. Six packs change (0.1.2):
+  - **North-east:** the seven-storey brick slab gains mauve-brown brick, and painted walk-ups a peach.
+  - **North-west:** measured earth tones for the adobe courtyard house and the flat-roof row.
+  - **Yangtze:** a weathered whitewash and lighter grey tile for the white-walled house and terrace.
+  - **South coast:** neutral to warm grey brick for the Lingnan house (the draft was green-grey).
+  - **South-west:** weathered grey-brown fir for the stilt and timber row houses, under mid-grey rather than near-black tile.
+  - **Tibet:** weathered whitewash, grey granite facing on the newer Lhasa rows, and greyer earth.
+- `chn-north` is unchanged: all three of its readings were single-photo or eye counts.
+
 ## 0.30.0 — 2026-12-27
 
 - Every pack gains a `no_lidar` entry for `outbuilding` (sheds, garages, stores), so that the templates of ADR 0115 step 3 also cover unobserved outbuildings when a style names a pack. Until now such a footprint kept today's flat block, as did the one unobserved footprint of the Kaiapoi fixture.

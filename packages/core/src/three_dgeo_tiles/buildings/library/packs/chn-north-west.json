@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "chn-north-west",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "chn-north-west",
  "name": "North-west China",
  "description": "North-west China and the loess plateau (Shaanxi, Gansu, Qinghai, Ningxia, Xinjiang): single-storey brick and earth houses, many flat-roofed (63% of households lived on one floor in 2010 and 16% in earth and other structures), a young stock of walk-up slabs and lift blocks in the cities, and steel sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/CHN-REGIONAL.md",
   "confidence": "low",
-  "note": "Regional pack drawn from chn-country 0.3.0 and the regional survey (CHN-REGIONAL.md, confidence low). Statistics (2010 census, households, chn-1 and chn-5; 2016 agricultural census, chn-9): the one-storey share of houses (one storey for 84.2% of the households in one- to three-storey buildings here, against 65.1% nationally) moves the country pack's 0.55 by the odds ratio to 0.78; it sets no_lidar storeys and the split between one-storey and taller house looks. Apartment heights move by the region's shares of households at four to six, seven to nine and ten or more storeys (19.6%, 3.8%, 1.7% against 18.4%, 6.1%, 2.8%). The earth looks scale with the adobe share of farm housing (0.09 against 0.04, chn-9) and the old courtyard look with the pre-1949 share of households (0.5% against 1.4%, chn-5); the farmhouses follow the one-storey share. Taken over from the country pack: every retained look's colours (those of the commoner looks checked against 21 Wikimedia Commons photographs, docs/reference/building-styles/photos/CHN.md; the others judgement), windows, roofs and sizes, and the weights of shops, offices, towers, industry and the ratios between outbuildings. Judgement: the new regional looks (chn-adobe-courtyard-house, chn-flat-roof-row) and their weights unless their catalogue entry gives a statistic, the looks dropped as not occurring, and every roof-form share (no source counts roof forms). No photograph was viewed and no web request was made in drafting it. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Regional pack drawn from chn-country 0.3.0 and the regional survey (CHN-REGIONAL.md, confidence low). Statistics (2010 census, households, chn-1 and chn-5; 2016 agricultural census, chn-9): the one-storey share of houses (one storey for 84.2% of the households in one- to three-storey buildings here, against 65.1% nationally) moves the country pack's 0.55 by the odds ratio to 0.78; it sets no_lidar storeys and the split between one-storey and taller house looks. Apartment heights move by the region's shares of households at four to six, seven to nine and ten or more storeys (19.6%, 3.8%, 1.7% against 18.4%, 6.1%, 2.8%). The earth looks scale with the adobe share of farm housing (0.09 against 0.04, chn-9) and the old courtyard look with the pre-1949 share of households (0.5% against 1.4%, chn-5); the farmhouses follow the one-storey share. Taken over from the country pack: every retained look's colours (those of the commoner looks checked against 21 Wikimedia Commons photographs, docs/reference/building-styles/photos/CHN.md; the others judgement), windows, roofs and sizes, and the weights of shops, offices, towers, industry and the ratios between outbuildings. Judgement: the new regional looks (chn-adobe-courtyard-house, chn-flat-roof-row) and their weights unless their catalogue entry gives a statistic, the looks dropped as not occurring, and every roof-form share (no source counts roof forms). No web request was made in drafting it. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of some looks were then checked against Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/CHN-NORTH-WEST.md), applied at half share as cell-grid readings; the other colours are still judgement or the country pack's."
  },
  "looks": {
   "detached_house": [
@@ -598,19 +598,31 @@
      "palette": [
       {
        "colour": "#b89a6a",
-       "weight": 0.35
+       "weight": 0.28
       },
       {
        "colour": "#a88858",
-       "weight": 0.25
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8a880",
+       "weight": 0.15
       },
       {
        "colour": "#c8a878",
-       "weight": 0.25
+       "weight": 0.13
+      },
+      {
+       "colour": "#d8bc94",
+       "weight": 0.1
       },
       {
        "colour": "#8a7060",
-       "weight": 0.15
+       "weight": 0.07
+      },
+      {
+       "colour": "#c0a090",
+       "weight": 0.07
       }
      ]
     },
@@ -964,19 +976,31 @@
      "palette": [
       {
        "colour": "#d8d0b8",
-       "weight": 0.35
-      },
-      {
-       "colour": "#e0d8c8",
        "weight": 0.3
       },
       {
-       "colour": "#c8b898",
-       "weight": 0.2
+       "colour": "#e0d8c8",
+       "weight": 0.25
       },
       {
        "colour": "#f0eee6",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#c8b898",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c8a890",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c2a08c",
+       "weight": 0.07
+      },
+      {
+       "colour": "#d8b797",
+       "weight": 0.05
       }
      ]
     },
@@ -1131,23 +1155,23 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#d8c8a8",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#e4c8b8",
        "weight": 0.15
       },
       {
-       "colour": "#e0c890",
-       "weight": 0.1
+       "colour": "#c8b898",
+       "weight": 0.12
       },
       {
-       "colour": "#c8b898",
-       "weight": 0.15
+       "colour": "#e0c890",
+       "weight": 0.1
       },
       {
        "colour": "#d8d4cc",
@@ -1156,6 +1180,14 @@
       {
        "colour": "#b8846a",
        "weight": 0.1
+      },
+      {
+       "colour": "#d8b797",
+       "weight": 0.05
+      },
+      {
+       "colour": "#b8d8e0",
+       "weight": 0.02
       }
      ]
     },
