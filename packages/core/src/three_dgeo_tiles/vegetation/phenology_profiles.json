@@ -1023,6 +1023,214 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/ulmus-americana/"
    ]
+  },
+  "grass-tussock-red": {
+   "genus": "",
+   "group": "red tussock (Chionochloa rubra) heads",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#D3C29C",
+    "start": -49,
+    "end": 101,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "sparse straw panicles above the clump, in mast years",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-tussock-silver": {
+   "genus": "",
+   "group": "silver tussock (Poa cita) heads",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#9A915A",
+    "start": -49,
+    "end": 101,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "faint panicles in the top of the clump",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-toetoe": {
+   "genus": "",
+   "group": "toetoe (Austroderia) plumes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#DABB86",
+    "start": -110,
+    "end": 131,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "narrow drooping cream pennant plumes, ageing to straw",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-harakeke": {
+   "genus": "",
+   "group": "harakeke (Phormium tenax) flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#870A0C",
+    "start": -80,
+    "end": 11,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "dull red tubular flowers along the kōrari",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-grass-rough": {
+   "genus": "",
+   "group": "rough verge grass heads",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#C2AD7A",
+    "start": -49,
+    "end": 101,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "mixed seed heads, ageing to straw",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-marram": {
+   "genus": "",
+   "group": "marram (Calamagrostis arenaria) spikes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#D8C8A0",
+    "start": -49,
+    "end": 223,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "beige dense spikes",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-pampas": {
+   "genus": "",
+   "group": "pampas (Cortaderia selloana) plumes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#EFE6CF",
+    "start": 71,
+    "end": 254,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "erect cream plumes",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-bluestem-little": {
+   "genus": "",
+   "group": "little bluestem (Schizachyrium scoparium) heads",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#B08A6A",
+    "start": 43,
+    "end": 192,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "fine fluffy heads",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
   }
  },
  "genera": {

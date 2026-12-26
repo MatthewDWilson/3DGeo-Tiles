@@ -126,7 +126,10 @@ def test_profiles_are_consistent() -> None:
         if p.get("blossom"):
             bl = p["blossom"]
             assert len(bl["colour"]) == 7 and bl["colour"].startswith("#"), pid
-            assert 0 < bl["strength"] <= 1 and 0 < bl["end"] - bl["start"] < 120, pid
+            # tree blossom lasts weeks; grass heads stand for months as seed heads (the
+            # M12 agent's target forms, 27 Dec 2026: 150-270 days)
+            longest = 300 if pid.startswith("grass-") else 120
+            assert 0 < bl["strength"] <= 1 and 0 < bl["end"] - bl["start"] < longest, pid
         for c in p["colours"]:
             assert len(c) == 7 and c.startswith("#"), (pid, c)
         if p["habit"] == "deciduous":
