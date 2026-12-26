@@ -84,7 +84,13 @@ from three_dgeo_tiles.gltf.writer import (
     TextureSpec,
     write_glb,
 )
-from three_dgeo_tiles.layout import door_edge, street_pieces, street_share
+from three_dgeo_tiles.layout import (
+    apply_street_widths,
+    door_edge,
+    street_pieces,
+    street_share,
+    street_widths,
+)
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -1459,7 +1465,10 @@ class BuildingsStage:
         road = style.section("road")
         pieces = (
             street_pieces(
-                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
+                apply_street_widths(
+                    gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]),
+                    street_widths(upstream["terrain"]),
+                ).to_dict("records"),
                 road["width_by_class"],
                 float(road["default_width_m"]),
                 clip=aoi.buffer(100.0),

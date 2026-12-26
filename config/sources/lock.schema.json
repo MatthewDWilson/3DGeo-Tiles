@@ -80,6 +80,18 @@
           ],
           "default": null
         },
+        "native_res_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Native Res M"
+        },
         "query": {
           "additionalProperties": true,
           "title": "Query",
