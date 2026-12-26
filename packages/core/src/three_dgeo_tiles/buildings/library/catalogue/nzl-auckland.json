@@ -6,13 +6,13 @@
  "looks": {
   "brick-clad-apartments": {
    "description": "Recent apartment blocks of four to six storeys faced in brick veneer or brick slips, red, grey or charcoal, with recessed balconies: much of the new public and build-to-rent housing along Auckland's main roads.",
-   "evidence": "New regional look. Weight: the survey's judged brick share for apartments (0.10). Everything else: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "evidence": "New regional look. Weight: the survey's judged brick share for apartments (0.10). Everything else: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge. Version 0.3.0: weight 0.10 kept (survey's judged brick share 0.10); still judgement.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/NZL.md"
   },
   "three-storey-terrace": {
    "description": "The narrow three-storey terraced house of Auckland's recent intensification: brick veneer below, often with sheet or board cladding above, a garage or living room on the ground floor and a low mono-pitch steel roof. Drawn as one house of a row.",
-   "evidence": "New regional look. Statistics for the type's weight only loosely: the survey gives storeys 1 to 3 (2 typical) for Auckland joined houses and 27.9% joined dwellings in 2023 (census). Weight 0.15, material and colours: judgement. A 0.25 share of the bricks is charcoal. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "evidence": "New regional look. Statistics for the type's weight only loosely: the survey gives storeys 1 to 3 (2 typical) for Auckland joined houses and 27.9% joined dwellings in 2023 (census). Weight 0.15, material and colours: judgement. A 0.25 share of the bricks is charcoal. No web request was made: this rests on the survey in the repository and the compiler's own knowledge. Version 0.3.0: weight 0.15 kept; the survey (census, nzl-3, nzl-5) supports a large post-2015 townhouse share of two or three storeys.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/NZL.md"
   }

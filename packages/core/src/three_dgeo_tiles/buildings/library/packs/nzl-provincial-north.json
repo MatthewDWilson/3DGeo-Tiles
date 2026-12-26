@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-provincial-north",
- "version": "0.1.1",
+ "version": "0.3.0",
  "region": "nzl-provincial-north",
  "name": "Provincial North Island and upper South Island, New Zealand",
  "description": "The North Island outside Auckland and Wellington with Nelson, Tasman and Marlborough: the national pattern of single-storey weatherboard and brick veneer houses under steel or tile roofs, low main streets with parapets and verandahs, and steel-clad sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
   "confidence": "medium",
-  "note": "The nzl-canterbury looks with the national weights. House wall and roof shares are the national BRANZ house surveys of 2018-19 and 2010-11 (statistics); the split between looks, most colours and every non-residential weight are judgement. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-PROVINCIAL-NORTH.md); the other colours are still judgement.",
+  "note": "The nzl-canterbury looks with the national weights. House wall and roof shares are the national BRANZ house surveys of 2018-19 and 2010-11 (statistics); the split between looks, most colours and every non-residential weight are judgement. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-PROVINCIAL-NORTH.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the villa cut towards its national share (5% of dwellings, nzl-19) in favour of the bungalow and later weatherboard house, and joined-house weights moved towards the survey's judged wall shares; confidence medium as in the survey's region table, because house materials, storeys and ages are national statistics.",
   "measured": [
    "Roof colours and farm roof forms from the Northland rural product, 309 buildings (docs/reference/building-styles/measured.md): one small rural site."
   ]
@@ -173,8 +173,8 @@
    },
    {
     "use": "weatherboard",
-    "weight": 0.37,
-    "note": "The bungalow and its successors: a lower gable than the villa, casement windows in groups and a porch under the main roof. The villa is its own look from this version.",
+    "weight": 0.4,
+    "note": "The bungalow and its successors: a lower gable than the villa, casement windows in groups and a porch under the main roof. The villa is its own look from this version. Version 0.3.0: weight 0.37 to 0.40, taken from the villa: the bungalow of 1920 to 1936 (113,000 dwellings in 2006) and the weatherboard state and later houses carry most of the national timber share (survey, nzl-19).",
     "roof": {
      "fallback_palette": [
       {
@@ -210,8 +210,8 @@
    },
    {
     "use": "villa",
-    "weight": 0.1,
-    "note": "Bay villa: an L plan, with a gabled bay standing forward of the hipped main roof and the veranda beside it. The gable over the bay cannot be given; the whole roof is drawn hipped.",
+    "weight": 0.07,
+    "note": "Bay villa: an L plan, with a gabled bay standing forward of the hipped main roof and the veranda beside it. The gable over the bay cannot be given; the whole roof is drawn hipped. Version 0.3.0: weight 0.10 to 0.07. Villas are 86,000 of 1.61 million dwellings nationally (5%) and all houses before 1940 about 10% (survey, nzl-19, nzl-3).",
     "roof": {
      "fallback_palette": [
       {
@@ -255,23 +255,28 @@
   "attached_house": [
    {
     "use": "brick-units",
-    "weight": 0.32
+    "weight": 0.3,
+    "note": "Version 0.3.0: weight 0.32 to 0.30, towards the survey's judged wall shares (brick 0.35, fibre-cement 0.20, weatherboard 0.15, render 0.15, block 0.10)."
    },
    {
     "use": "block-flats",
-    "weight": 0.16
+    "weight": 0.12,
+    "note": "Version 0.3.0: weight 0.16 to 0.12 (survey's judged block share 0.10)."
    },
    {
     "use": "townhouse-dark",
-    "weight": 0.14
+    "weight": 0.18,
+    "note": "Version 0.3.0: weight 0.14 to 0.18 (survey's judged fibre-cement share 0.20)."
    },
    {
     "use": "rendered-townhouse",
-    "weight": 0.12
+    "weight": 0.13,
+    "note": "Version 0.3.0: weight 0.12 to 0.13 (survey's judged render share 0.15)."
    },
    {
     "use": "weatherboard-townhouse",
-    "weight": 0.12
+    "weight": 0.13,
+    "note": "Version 0.3.0: weight 0.12 to 0.13 (survey's judged weatherboard share 0.15)."
    },
    {
     "use": "brick-townhouse",

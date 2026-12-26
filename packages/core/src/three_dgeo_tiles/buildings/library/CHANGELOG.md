@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.20.0 — 2026-12-26
+
+- New Zealand regional packs Auckland, Wellington, Otago-Southland, West Coast and provincial North Island revised from the New Zealand survey (docs/reference/building-styles/NZL.md); all six regional packs are now 0.3.0 (surveyed and photo-checked). Only weights between looks changed: no colour, look or id. Examples: Auckland more brick-veneer two-storey houses and dark townhouses, fewer villas, the 1988–2004 plaster-clad house kept; Wellington more two-storey timber on steep sites, less plaster; Dunedin more brick villas; West Coast more fibre-cement. No dark share went down. Outside the national pattern, material shares are the survey's judgement, as each pack's catalogue says. Auckland's confidence rises to medium, as the survey's region table gives.
+
 ## 0.19.0 — 2026-12-26
 
 - New Zealand regional packs (Auckland, Wellington, Canterbury, Otago-Southland, West Coast, provincial North Island): wall and roof colours checked against 76 sampled Wikimedia Commons photographs. Canterbury (surveyed) becomes 0.3.0; the five drafts become 0.1.1. Examples: red roofs in Wellington's inner suburbs; grey-green and green villa roofs in Auckland and Canterbury; paler, more orange terracotta in Otago-Southland; strong render colours on West Coast shops. Commons leans towards heritage villas, so no dark or black share was reduced (black houses are common in New Zealand), and the brick share is not settled.
