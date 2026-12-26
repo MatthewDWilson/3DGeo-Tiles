@@ -2,6 +2,18 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.143.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.10.0): wall and roof colours of 12 more country packs (Argentina, Chile, Colombia, Peru, South Africa, Kenya, Morocco, Algeria, Iran, Saudi Arabia, Malaysia, Sri Lanka) checked against Wikimedia Commons photographs and corrected. 42 of the 128 country packs are now checked. Products unchanged.
+
+## [0.142.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.9.0): wall and roof colours of 12 more country packs (Russia, Ukraine, Romania, Czechia, Greece, Portugal, Austria, Belgium, Sweden, Norway, Finland, Hungary) checked against Wikimedia Commons photographs and corrected; corrections also extended to 28 looks of the same class that shared the corrected palette. 30 of the 128 country packs are now checked. Notes and provenance in `docs/reference/building-styles/photos/`. Products unchanged.
+
+## [0.141.0] — 2026-12-26
+
+- Seasonal flower node (plan §5.4 amendment, ADR 0092 amendment): flowers that hang or stand clear of the leaves are their own instanced node in seasonal near tiles (`flower_<kind>` parts, `flower_flag` 2^23), shown through the profile's blossom window, also at tropical sites. Its material is alpha-cut, double-sided, untinted and self-lit at 0.6. First user: the golden shower tree's 380 hanging racemes (the m12 agent's library 1.23.0), with Cassia's blossom strength 1.0. Products change only where Cassia fistula is placed in a seasonal product.
+
 ## [0.140.0] — 2026-12-25
 
 - Give-way and stop signs and bicycle stands (workstream H, ADR 0121; furniture library 0.3.0): four new generated models (`give_way_sign`, `stop_sign`, `bike_stand`, `bike_rack`). With the style key `furniture.signs`, mapped sign points become a sign beside the road, on the side drivers keep to, facing the drivers it is for. Bicycle parking is placed through `furniture.classes`, with the new variant `single` for a capacity of 1 or 2.

@@ -1,5 +1,14 @@
 # Building style library: changelog
 
+## 0.10.0 — 2026-12-26
+
+- Argentina, Chile, Colombia, Peru, South Africa, Kenya, Morocco, Algeria, Iran, Saudi Arabia, Malaysia and Sri Lanka (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 185 sampled Wikimedia Commons photographs, and the corrections extended to 3 more looks sharing a corrected palette. Examples: duller, browner brick and weathered tile in Argentina, Colombia and Peru; red adobe and grey or purple weatherboard in Chile; browner South African face brick; duller Kenyan mud walls and weathered thatch; redder, darker Moroccan earth walls; salmon old shophouses in Malaysia. Evidence is thin for Iran, Saudi Arabia and Sri Lanka (5 to 8 photos), so their changes are small.
+
+## 0.9.0 — 2026-12-26
+
+- Russia, Ukraine, Romania, Czechia, Greece, Portugal, Austria, Belgium, Sweden, Norway, Finland and Hungary (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 322 sampled Wikimedia Commons photographs. Examples: weathered brown clay tile instead of bright red in Czechia, Greece, Portugal, Austria and Hungary; maroon and green metal roofs in Russia and Ukraine; stronger village colours in Romania; coloured town houses in Lisbon and Porto; saturated yellow render in Austria; browner Belgian brick; lighter, more orange Falu red in Sweden.
+- Corrections extended to 28 more looks with an identical original palette in the same class, in 12 packs (France, Japan, Italy, India, Indonesia, Egypt, Nigeria, the Philippines, Czechia, Greece, Portugal, Finland).
+
 ## 0.8.0 — 2026-12-26
 
 - Italy, Poland, the Netherlands, India, China, Indonesia, Türkiye, Egypt, Nigeria, Viet Nam, Thailand, the Philippines, Pakistan, Bangladesh and South Korea (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 295 sampled Wikimedia Commons photographs. Examples: weathered brown-red Italian roofs and grey render; dark grey Polish timber houses and buff clinker; browner Dutch brick and dark grey roof tile; grey cement render and ochre limewash in India; white and pale grey Chinese towers; rust-streaked zinc in Indonesia; the coloured old houses of Istanbul; dustier Egyptian brick; darker, greyer Nigerian mud walls; darker, browner Vietnamese tile; rust-streaked tin instead of painted tin in Bangladesh; cool white Korean apartment towers with accent panels and browner brick. A change resting on a single photo is applied at half strength.
