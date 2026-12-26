@@ -65,15 +65,18 @@ def test_conductors_hang_between_the_same_insulators() -> None:
 def test_tubes_are_closed_thin_and_face_outwards() -> None:
     line = np.array([[0.0, 5.0, 0.0], [10.0, 4.0, 0.0], [20.0, 5.0, 3.0]])
     pos, nrm, idx = wires.tubes([line, line + np.array([0.0, 0.0, 1.0])], 0.04)
-    quads = 2 * 2 * wires.SIDES
-    assert pos.shape == nrm.shape == (4 * quads, 3) and idx.shape == (6 * quads,)
+    quads = 2 * 2 * wires.SIDES  # two wires of two pieces
+    rings = 2 * 3 * wires.SIDES  # two wires of three points
+    assert pos.shape == nrm.shape == (rings, 3) and idx.shape == (6 * quads,)
     assert pos.dtype == np.float32 and idx.dtype == np.uint32
     assert np.allclose(np.linalg.norm(nrm, axis=1), 1.0, atol=1e-5)
+    # every triangle faces away from the wire, as its vertices' normals do
     a, b, c = (pos[idx[k::3]].astype(np.float64) for k in range(3))
-    facing = np.einsum("ij,ij->i", np.cross(b - a, c - a), nrm[idx[0::3]])
-    assert (facing > 0).all()
+    face = np.cross(b - a, c - a)
+    for k in range(3):
+        assert (np.einsum("ij,ij->i", face, nrm[idx[k::3]]) > 0).all()
     # every vertex of the first tube is the wire's radius from its centreline
-    first = pos[: 4 * quads // 2].astype(np.float64)
+    first = pos[: rings // 2].astype(np.float64)
     d = np.min(
         [np.linalg.norm(np.cross(first - p, q - p), axis=1) / np.linalg.norm(q - p)
          for p, q in itertools.pairwise(line)],

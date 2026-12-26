@@ -160,9 +160,12 @@ def centrelines(
 def tubes(
     lines: Sequence[npt.NDArray[np.float64]], width_m: float
 ) -> tuple[npt.NDArray[np.float32], npt.NDArray[np.float32], npt.NDArray[np.uint32]]:
-    """Polylines (glTF axes, +y up) as flat-shaded tubes ``width_m`` across with
-    :data:`SIDES` sides: positions, normals and triangle indices. Each side of each
-    segment is its own quad, wound counter-clockwise seen from outside."""
+    """Polylines (glTF axes, +y up) as tubes ``width_m`` across with :data:`SIDES`
+    sides: positions, normals and triangle indices. Each point of a line has one ring
+    of vertices, shared by the pieces either side of it, with normals pointing away
+    from the wire (a span is a few kilobytes less than with flat sides, and a wire this
+    thin shows no difference). Triangles are wound counter-clockwise seen from outside.
+    The ends are open."""
     r = width_m / 2.0
     up = np.array([0.0, 1.0, 0.0])
     pos: list[npt.NDArray[np.float64]] = []
@@ -175,22 +178,23 @@ def tubes(
         side = np.cross(d, up)
         side /= np.linalg.norm(side, axis=1, keepdims=True)
         top = np.cross(side, d)
-        ring = [
-            line + r * (math.cos(a) * side + math.sin(a) * top)
-            for a in (math.pi / 2 + 2 * math.pi * j / SIDES for j in range(SIDES))
-        ]
-        for j in range(SIDES):
-            p, q = ring[j], ring[(j + 1) % SIDES]
-            for k in range(len(line) - 1):
-                quad = np.array([p[k], p[k + 1], q[k + 1], q[k]])
-                normal = np.cross(quad[1] - quad[0], quad[3] - quad[0])
-                normal /= np.linalg.norm(normal)
-                if normal @ (quad.mean(0) - (line[k] + line[k + 1]) / 2) < 0:
-                    quad, normal = quad[::-1], -normal
-                pos.append(quad)
-                nrm.append(np.tile(normal, (4, 1)))
-                idx += [n, n + 1, n + 2, n, n + 2, n + 3]
-                n += 4
+        # ring vertex j of point k is at n + k * SIDES + j
+        radial = np.stack(
+            [
+                math.cos(a) * side + math.sin(a) * top
+                for a in (math.pi / 2 + 2 * math.pi * j / SIDES for j in range(SIDES))
+            ],
+            axis=1,
+        )
+        pos.append((line[:, None, :] + r * radial).reshape(-1, 3))
+        nrm.append(radial.reshape(-1, 3))
+        for k in range(len(line) - 1):
+            for j in range(SIDES):
+                a0, a1 = n + k * SIDES + j, n + k * SIDES + (j + 1) % SIDES
+                b0, b1 = a0 + SIDES, a1 + SIDES
+                # the ring runs clockwise seen along the wire's direction
+                idx += [a0, b1, a1, a0, b0, b1]
+        n += len(line) * SIDES
     if not pos:
         return (
             np.zeros((0, 3), dtype=np.float32),
