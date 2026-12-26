@@ -3,8 +3,14 @@
 
 Pure functions: a rectangle, an eaves height, a roof form and a pitch give the wall and
 roof triangles of a closed solid. They are used by the building gallery today, and are the
-shapes ADR 0115 plans for sites without LiDAR (near-rectangular footprints only). Nothing in
-a build calls them yet.
+shapes ADR 0115 plans for sites without LiDAR (near-rectangular footprints only).
+
+Step 3 of ADR 0115 (§5) adds the pieces for an unobserved footprint whose style names a
+pack: :func:`fit_rectangle` (the footprint's minimum rotated rectangle and how well the
+footprint fills it), :func:`draw_no_lidar` (storeys, roof form and pitch from the pack's
+``no_lidar`` entry), :func:`template_eaves` (the eaves height, neighbours first) and
+:func:`placed_solid` (the template turned and moved onto the footprint, in world
+coordinates). The buildings stage wires them in.
 
 Coordinates are local and in metres: ``x`` along the rectangle's first side, ``y`` along its
 second, ``z`` up from the wall base at 0. The rectangle is centred on the origin. The ridge
@@ -14,11 +20,15 @@ runs along the longer side. Triangles are wound anticlockwise seen from outside.
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
 import numpy.typing as npt
+import shapely
+from shapely.geometry import Polygon
+from shapely.geometry.base import BaseGeometry
 
 FloatArray = npt.NDArray[np.float64]
 
@@ -261,3 +271,177 @@ def is_closed(t: Template, tol: float = 1e-9) -> bool:
         for u, v in ((a, b), (b, c), (c, a)):
             edges[(int(u), int(v))] = edges.get((int(u), int(v)), 0) + 1
     return all(n == 1 and edges.get((v, u)) == 1 for (u, v), n in edges.items())
+
+
+# --- ADR 0115 step 3: sites without LiDAR -------------------------------------------
+
+#: A footprint must fill at least this share of its minimum rotated rectangle to get a
+#: pitched template roof (ADR 0115 §5); a less rectangular one keeps a flat roof.
+MIN_RECTANGULARITY = 0.85
+#: The pitch range used when a pack's ``no_lidar`` entry gives none.
+DEFAULT_PITCH_DEG = (20.0, 30.0)
+#: The lowest eaves a template gets when its height comes from the neighbours.
+MIN_EAVES_M = 2.4
+#: Forms :func:`placed_solid` draws; the pack schema allows exactly these four.
+NO_LIDAR_FORMS = ("flat", "shed", "gable", "hip")
+
+
+@dataclass(frozen=True)
+class RectFit:
+    """A footprint's minimum rotated rectangle: centre, the direction of its first side
+    (radians, anticlockwise from x), the side lengths ``width_m`` (along that direction)
+    and ``depth_m``, and ``rectangularity``, the footprint's area over the rectangle's."""
+
+    cx: float
+    cy: float
+    angle: float
+    width_m: float
+    depth_m: float
+    rectangularity: float
+
+    def scaled_to(self, area_m2: float) -> RectFit:
+        """The same rectangle scaled about its centre to ``area_m2``, so that a template
+        on it keeps the footprint's area."""
+        k = math.sqrt(area_m2 / (self.width_m * self.depth_m))
+        return RectFit(
+            self.cx, self.cy, self.angle, self.width_m * k, self.depth_m * k, self.rectangularity
+        )
+
+    def corners(self) -> FloatArray:
+        """The four corners (x, y), anticlockwise, starting at the local south-west."""
+        c, s = math.cos(self.angle), math.sin(self.angle)
+        hx, hy = self.width_m / 2, self.depth_m / 2
+        local = np.asarray([(-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy)], dtype=np.float64)
+        return np.column_stack(
+            [
+                self.cx + c * local[:, 0] - s * local[:, 1],
+                self.cy + s * local[:, 0] + c * local[:, 1],
+            ]
+        )
+
+    def overhang(self, fp: BaseGeometry) -> float:
+        """The share of this rectangle's area that lies outside the footprint ``fp``: how
+        far a template on it would stand off the mapped outline (into a neighbour or the
+        road). The wiring keeps a flat block above a cap."""
+        rect = Polygon(self.corners())
+        return float(rect.difference(fp).area / rect.area)
+
+    def floor(self, ground_m: float) -> FloatArray:
+        """The two floor triangles at ``ground_m``, facing down, which close a solid from
+        :func:`placed_solid` on this rectangle (the city model adds its floor itself)."""
+        p = [(float(x), float(y), ground_m) for x, y in self.corners()]
+        return np.asarray([[p[0], p[2], p[1]], [p[0], p[3], p[2]]], dtype=np.float64)
+
+
+def fit_rectangle(fp: BaseGeometry) -> RectFit | None:
+    """The minimum rotated rectangle of a single polygon without holes, or None for any
+    other geometry (a multipolygon, a courtyard, a degenerate shape)."""
+    if not isinstance(fp, Polygon) or fp.interiors or fp.is_empty or fp.area <= 0:
+        return None
+    rect = shapely.minimum_rotated_rectangle(fp)
+    if not isinstance(rect, Polygon) or rect.area <= 0:
+        return None
+    xy = np.asarray(rect.exterior.coords)[:4, :2]
+    e1, e2 = xy[1] - xy[0], xy[2] - xy[1]
+    w, d = float(np.hypot(*e1)), float(np.hypot(*e2))
+    if w <= 0 or d <= 0:
+        return None
+    if w < d:  # the first side is the longer one, so that ties cannot flip the axis
+        e1, w, d = e2, d, w
+    angle = math.atan2(float(e1[1]), float(e1[0])) % math.pi  # a side has two directions
+    if angle >= math.pi - 1e-9:
+        angle = 0.0
+    c = xy.mean(axis=0)
+    r = _rounded
+    return RectFit(
+        r(c[0]), r(c[1]), r(angle), r(w), r(d), min(1.0, r(fp.area / rect.area)),
+    )  # fmt: skip
+
+
+def _rounded(v: float) -> float:
+    """``v`` rounded to 1e-9 (metres or radians), so that floating-point noise from the
+    rectangle fit cannot differ between platforms in what is built."""
+    return round(float(v), 9)
+
+
+def _weighted(rng: np.random.Generator, shares: Mapping[str, float], keys: list[str]) -> str:
+    """One key of ``shares``, in the fixed order ``keys``, with one uniform draw."""
+    w = np.asarray([float(shares[k]) for k in keys], dtype=np.float64)
+    u = float(rng.random()) * float(w.sum())
+    i = int(np.searchsorted(np.cumsum(w), u, side="right"))
+    return keys[min(i, len(keys) - 1)]
+
+
+@dataclass(frozen=True)
+class NoLidarDraw:
+    """What a pack's ``no_lidar`` entry gives one building: storeys, their height, the
+    roof form and the pitch (degrees; 0 for a flat roof)."""
+
+    storeys: int
+    storey_m: float
+    form: str
+    pitch_deg: float
+
+
+def draw_no_lidar(
+    spec: Mapping[str, Any], storeys_rng: np.random.Generator, roof_rng: np.random.Generator
+) -> NoLidarDraw:
+    """Storeys from ``spec["storeys"]`` with ``storeys_rng``; the roof form from
+    ``spec["roof_forms"]`` and then the pitch, uniform in ``spec["pitch_deg"]``
+    (:data:`DEFAULT_PITCH_DEG` when absent), with ``roof_rng``. Keys are taken in a fixed
+    order (storeys by number, forms by name), so the draw does not depend on the order
+    of the pack file. The pitch is drawn even for a flat roof, so that the stream's use
+    does not depend on the form."""
+    storeys = spec["storeys"]
+    n = int(_weighted(storeys_rng, storeys, sorted(storeys, key=int)))
+    forms = spec["roof_forms"]
+    form = _weighted(roof_rng, forms, sorted(forms))
+    lo, hi = (float(v) for v in spec.get("pitch_deg") or DEFAULT_PITCH_DEG)
+    lo, hi = min(lo, hi), max(lo, hi)
+    pitch = lo + float(roof_rng.random()) * (hi - lo)
+    return NoLidarDraw(n, float(spec["storey_m"]), form, 0.0 if form == "flat" else pitch)
+
+
+def template_eaves(draw: NoLidarDraw, neighbour_m: float | None, rise: float) -> float:
+    """The eaves height of a template building (ADR 0115 §5).
+
+    Where observed neighbours give a median height, it wins, as for every unobserved
+    footprint today: the eaves sit half the roof's ``rise`` below it, so that the
+    building's mean height is the neighbours' (at least :data:`MIN_EAVES_M`). Without
+    neighbours the pack's ``storeys × storey_m`` is the eaves height, in place of the
+    6 m default."""
+    if neighbour_m is not None:
+        return max(MIN_EAVES_M, float(neighbour_m) - rise / 2.0)
+    return draw.storeys * draw.storey_m
+
+
+def roof_rise(fit: RectFit, form: str, pitch_deg: float) -> float:
+    """How far the roof of ``form`` rises above the eaves on ``fit``."""
+    if form == "flat":
+        return 0.0
+    short = min(fit.width_m, fit.depth_m)
+    return rise_m(short if form == "shed" else short / 2.0, pitch_deg)
+
+
+def placed_solid(
+    fit: RectFit, ground_m: float, eaves_m: float, form: str, pitch_deg: float
+) -> Template:
+    """The template on ``fit``: built in local coordinates, turned by ``fit.angle``,
+    moved to the centre, and raised to ``ground_m``. Walls and roof are wound
+    anticlockwise seen from outside, as :func:`template` builds them (a rotation keeps
+    the winding). The floor is left out, as for every building solid."""
+    if form not in NO_LIDAR_FORMS:
+        raise TemplateError(f"no_lidar form {form!r}; one of {', '.join(NO_LIDAR_FORMS)}")
+    t = template(fit.width_m, fit.depth_m, eaves_m, form, pitch_deg if form != "flat" else 25.0)
+    c, s = math.cos(fit.angle), math.sin(fit.angle)
+
+    def place(tri: FloatArray) -> FloatArray:
+        out = tri.copy()
+        out[..., 0] = fit.cx + c * tri[..., 0] - s * tri[..., 1]
+        out[..., 1] = fit.cy + s * tri[..., 0] + c * tri[..., 1]
+        out[..., 2] = ground_m + tri[..., 2]
+        return out
+
+    return Template(
+        place(t.walls), place(t.roof), ground_m + t.eaves_m, ground_m + t.height_m, t.form
+    )
