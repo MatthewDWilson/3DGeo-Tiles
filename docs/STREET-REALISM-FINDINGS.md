@@ -387,7 +387,6 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No signal shows a phase.** The lenses are unlit colours.
 - **One head height and one housing colour per country.** The United States alone has several regional kinds.
 - **Width is the road's modelled width,** as for the signs.
-- **Waiting for the owner's look** before the merge, because the models are new.
 
 ## Small street objects (merged, 0.179.0)
 
@@ -412,7 +411,6 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **A hydrant plate is moved off the carriageway** like other furniture. Real covers are often in the road.
 - **Vending machines, charging posts and information boards have no content:** no brand, screen or map.
 - **Not drawn:** bicycle rental docks, ATMs, artwork, fountains, toilets and catenary masts.
-- **Waiting for the owner's look** before the merge.
 
 ## Overhead wires (merged, 0.182.0)
 
@@ -439,7 +437,6 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No service lines to houses and no transformers.**
 - **Three wires on every span,** whatever the real line carries.
 - **Open question:** poles invented along a mapped line would draw wires in more places, but the poles would be guesses. Left for a later step with its own evidence.
-- **Waiting for the owner's look** before the merge.
 
 ## Gates across the way (merged, 0.180.0)
 
@@ -466,7 +463,6 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No blocks or swing gates are mapped in the three areas,** so those models are checked by unit tests and the model sheet only.
 - **Not drawn:** kissing gates, stiles and cattle grids (34 points in the cached areas together).
 - **Whole-product sizes were not compared,** because the buildings layer differs by more than this option's cost from run to run.
-- **Waiting for the owner's look** before the merge.
 
 ## Openings in barriers at gates (merged, 0.181.0)
 
@@ -489,7 +485,6 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **The opening does not know the gate model.** Its width comes from the style, so the two must be kept in step by hand (3.8 m and 1.2 m in the evidence).
 - **A gate more than 1 m from its barrier opens nothing.**
 - **Alone, this change leaves a plain gap.** The pictures need the gates (merged, 0.180.0).
-- **Waiting for the owner's look** before the merge.
 
 ## Orthophoto detail on paved and bare ground (tried and not adopted)
 
