@@ -135,7 +135,7 @@ def test_a_plain_mesh_is_written_beside_the_instances(tmp_path) -> None:  # type
     kw = {"library_uri": "lib/", "materials": fm.MATERIALS}
 
     def read(name: str, **more):  # type: ignore[no-untyped-def]
-        box, size = inst.instanced_glb(tmp_path / name, places, rows, lib, **kw, **more)
+        box, _size = inst.instanced_glb(tmp_path / name, places, rows, lib, **kw, **more)
         data = (tmp_path / name).read_bytes()
         n = struct.unpack_from("<I", data, 12)[0]
         return json.loads(data[20 : 20 + n]), box, data
