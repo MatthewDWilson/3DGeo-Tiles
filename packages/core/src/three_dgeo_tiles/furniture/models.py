@@ -44,6 +44,8 @@ MATERIALS: dict[str, dict[str, Any]] = {
     # Road signs (ADR 0121): the red and the white of a give-way or stop sign.
     "sign_red": {"texture": None, "alpha": False, "color": [0.72, 0.08, 0.08, 1.0]},
     "sign_white": {"texture": None, "alpha": False, "color": [0.93, 0.93, 0.91, 1.0]},
+    # Overhead wires (ADR 0123): not a model's material; the wires are a mesh of their own.
+    "wire": {"texture": None, "alpha": False, "color": [0.10, 0.10, 0.11, 1.0]},
     # Parked cars (ADR 0116): one body material per paint colour, and one dark
     # material for the glass and the tyres (a third material costs 0.6 KB per model per tile).
     "glass": {"texture": None, "alpha": False, "color": [0.10, 0.13, 0.16, 1.0]},

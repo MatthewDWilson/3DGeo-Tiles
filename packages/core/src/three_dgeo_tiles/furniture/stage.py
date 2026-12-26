@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -30,7 +31,7 @@ from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
-from three_dgeo_tiles.furniture import cars, rules
+from three_dgeo_tiles.furniture import cars, rules, wires
 from three_dgeo_tiles.furniture import models as fm
 from three_dgeo_tiles.layout import street_surfaces
 from three_dgeo_tiles.logging import get_logger
@@ -96,6 +97,27 @@ def _row(item: rules.Item, height_m: float, style_ref: str) -> dict[str, Any]:
     }
 
 
+def _span_row(span: wires.Span, style_ref: str) -> dict[str, Any]:
+    """The property-table row of the wires between two poles (ADR 0123)."""
+    return {
+        "feature_id": span.feature_id,
+        "feature_type": "furniture",
+        "name": "",
+        "class": span.cls,
+        "source_provider": "overture",
+        "source_record_id": span.source_record_id,
+        "height_m": wires.ATTACH_M,
+        "height_confidence": 0.3,
+        "height_source": "default",  # the pole model's height, not a measurement
+        "lod": "n/a",
+        "reconstruction_method": (
+            f"mapped: OSM {span.cls} between two mapped poles; generated wires (ADR 0123)"
+        ),
+        "synthetic_appearance": 1,
+        "style_profile": style_ref,
+    }
+
+
 class FurnitureStage:
     name = "furniture"
     writes_glb = True
@@ -115,6 +137,8 @@ class FurnitureStage:
             fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
         if style_of(ctx).section(SECTION).get("signs") is not None:
             fp["signs"] = rules.SIGNS_VERSION  # only with the key (ADR 0121)
+        if style_of(ctx).section(SECTION).get("wires") is not None:
+            fp["wires"] = wires.WIRES_VERSION  # only with the key (ADR 0123)
         return fp
 
     def run(
@@ -176,6 +200,22 @@ class FurnitureStage:
                 aoi,
             )
             items += placed
+        # Wires between the mapped poles that are placed (ADR 0123). A pole that carries
+        # wires turns its cross-arm across the line.
+        wire_spec = spec.get("wires")
+        pole_of: list[int] = []
+        span_list: list[wires.Span] = []
+        tangents: dict[int, tuple[float, float]] = {}
+        if wire_spec:
+            pole_of = [
+                i for i, it in enumerate(items)
+                if it.cls == "power_pole" and it.source == rules.MAPPED
+            ]  # fmt: skip
+            pole_xy = [(items[i].x, items[i].y) for i in pole_of]
+            span_list = wires.spans(records, wire_spec, pole_xy, aoi)
+            tangents = wires.pole_tangents(span_list, pole_xy)
+            for j, facing in tangents.items():
+                items[pole_of[j]] = replace(items[pole_of[j]], facing=facing)
         if not items:
             log.info("furniture: none in the AOI")
             return {"furniture": 0}
@@ -200,6 +240,14 @@ class FurnitureStage:
             by_cell.setdefault(grid.cell_at(leaf, it.x, it.y), []).append(i)
         if not by_cell:
             return {"furniture": 0}
+        # A span is written with its first pole's tile; both poles need ground.
+        spans_of: dict[Cell, list[wires.Span]] = {}
+        for sp in span_list:
+            a, b = pole_of[sp.a], pole_of[sp.b]
+            if np.isfinite(z[a]) and np.isfinite(z[b]):
+                spans_of.setdefault(grid.cell_at(leaf, items[a].x, items[a].y), []).append(sp)
+        pole_xy = [(items[i].x, items[i].y) for i in pole_of]
+        pole_z = [float(z[i]) for i in pole_of]
 
         # The library is bundled in the layer: about 45 KB for every model.
         lib_rel = f"assets/{fm.LIBRARY_ID}/{fm.LIBRARY_VERSION}/"
@@ -217,6 +265,7 @@ class FurnitureStage:
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
         tile_of: dict[int, str] = {}
+        span_tile: dict[str, str] = {}
         for cell in sorted(by_cell):
             idx = sorted(by_cell[cell], key=lambda i: items[i].feature_id)
             xyz = np.column_stack([xs[idx], ys[idx], z[idx]])
@@ -232,11 +281,40 @@ class FurnitureStage:
                 for k, i in enumerate(idx)
             ]
             rows = [_row(items[i], heights[items[i].model], style.ref) for i in idx]
+            plain: list[inst.PlainMesh] = []
+            cell_spans = spans_of.get(cell, [])
+            if cell_spans and wire_spec:
+                parts = []
+                for m, sp in enumerate(cell_spans):
+                    cables = [
+                        np.asarray(
+                            enu_to_gltf(nztm_to_enu(ln, anchor, transformer)), dtype=np.float64
+                        )
+                        for ln in wires.centrelines(sp, pole_xy, pole_z, tangents, wire_spec)
+                    ]
+                    p3, n3, i3 = wires.tubes(cables, float(wire_spec.get("width_m", 0.04)))
+                    parts.append((p3, n3, i3, np.full(len(p3), len(idx) + m, dtype=np.float32)))
+                    rows.append(_span_row(sp, style.ref))
+                    span_tile[sp.feature_id] = grid.tile_id(cell)
+                offsets = np.cumsum([0] + [len(q[0]) for q in parts[:-1]])
+                plain.append(
+                    inst.PlainMesh(
+                        "wires",
+                        "wire",
+                        np.concatenate([q[0] for q in parts]),
+                        np.concatenate([q[1] for q in parts]),
+                        np.concatenate(
+                            [q[2] + np.uint32(o) for q, o in zip(parts, offsets, strict=True)]
+                        ),
+                        np.concatenate([q[3] for q in parts]),
+                    )
+                )
             uri = content_uri(cell)
             up = "../" * (len(Path(uri).parts) - 1)
             box, size = inst.instanced_glb(
                 ws.path / uri, placements, rows, lib,
                 library_uri=up + lib_rel, roughness=roughness, materials=fm.MATERIALS,
+                plain=plain,
             )  # fmt: skip
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size
@@ -283,6 +361,32 @@ class FurnitureStage:
                     "fallback_reason": "",
                 }
             )
+        for sp in span_list:
+            if sp.feature_id not in span_tile:
+                continue
+            a, b = pole_of[sp.a], pole_of[sp.b]
+            companion.append(
+                {
+                    **_span_row(sp, style.ref),
+                    "geometry": shapely.LineString(
+                        [(items[a].x, items[a].y), (items[b].x, items[b].y)]
+                    ),
+                    "tile_ids": [span_tile[sp.feature_id]],
+                    "ground_elev_m": round(float(min(z[a], z[b])), 2),
+                    "base_elev_m": round(float(min(z[a], z[b])) + wires.ATTACH_M, 2),
+                    "vertical_datum": crs.region().vertical_crs,
+                    "licence_refs": licence[rules.MAPPED],
+                    "algorithm_version": f"{self.name}@{self.algorithm_version}",
+                    "reconstruction_params": params,
+                    "style_seed": str(style.seed(sp.feature_id)),
+                    "style_choices": json.dumps(
+                        {"wires": len(wires.ARM_M), "span_m": round(sp.length_m, 1)},
+                        sort_keys=True,
+                    ),
+                    "fallback_reason": "",
+                }
+            )
+        companion.sort(key=lambda r: str(r["feature_id"]))
         self._write_companion(ws.path / "_companion.parquet", companion)
 
         counts: dict[str, int] = {}
@@ -294,6 +398,8 @@ class FurnitureStage:
             "mapped": sum(1 for i in tile_of if items[i].source == rules.MAPPED),
             "rule": sum(1 for i in tile_of if items[i].source == rules.RULE),
         }
+        if wire_spec:
+            summary["wire_spans"] = len(span_tile)
         lib_bytes = sum(p.stat().st_size for p in (ws.path / lib_rel).iterdir())
         qa = {
             "summary": summary,
