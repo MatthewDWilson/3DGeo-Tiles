@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.11.0 — 2026-12-26
+
+- Venezuela, Ecuador, Bolivia, Uruguay, Guatemala, the Dominican Republic, Ireland, Denmark, Slovakia, Croatia, Serbia and Bulgaria (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 256 sampled Wikimedia Commons photographs, and the corrections extended to 6 more looks sharing a corrected palette. Examples: browner or greyer clay tile across Latin America, inland Croatia and old Serbian villages; ochre render in Venezuela and Bolivia; duller colonial colours in Guatemala; weathered boards in the Dominican Republic; lighter, greyer Irish slate and bolder painted terraces; lighter, more orange Danish tile and darker thatch; re-clad Slovak panel blocks (in the pack's own override of the shared panel looks). Bulgaria's evidence is thin (16 photos), so its roof change is applied at half share.
+
 ## 0.10.0 — 2026-12-26
 
 - Argentina, Chile, Colombia, Peru, South Africa, Kenya, Morocco, Algeria, Iran, Saudi Arabia, Malaysia and Sri Lanka (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 185 sampled Wikimedia Commons photographs, and the corrections extended to 3 more looks sharing a corrected palette. Examples: duller, browner brick and weathered tile in Argentina, Colombia and Peru; red adobe and grey or purple weatherboard in Chile; browner South African face brick; duller Kenyan mud walls and weathered thatch; redder, darker Moroccan earth walls; salmon old shophouses in Malaysia. Evidence is thin for Iran, Saudi Arabia and Sri Lanka (5 to 8 photos), so their changes are small.
