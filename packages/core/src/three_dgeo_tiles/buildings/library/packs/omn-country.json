@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "omn-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "omn-country",
  "name": "Oman",
  "description": "Country-wide second draft, revised from the survey. White and light rendered concrete on nearly everything: two-floor villas and the plainer Arabian houses on walled plots, twin villas, white flats over shops in Muscat, low office blocks, very few buildings above twelve floors.",
  "evidence": {
   "survey": "docs/reference/building-styles/OMN.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (OMN.md, 16 sources, 3 of them statistics read through press reports). What rests on statistics: the balance between detached houses, twin villas and multi-storey buildings (E-Census 2020 building counts) and the large share of Arabian houses. The split of looks inside each class, all colours (read from the municipal colour rules), sizes beyond the plot rules, and every shop, office, shed and farm look are judgement. No photograph could be viewed. Not yet looked at by the owner."
+  "note": "Second draft of a country-wide pack, revised from the country survey (OMN.md, 16 sources, 3 of them statistics read through press reports). What rests on statistics: the balance between detached houses, twin villas and multi-storey buildings (E-Census 2020 building counts) and the large share of Arabian houses. The split of looks inside each class, the colours as first written (read from the municipal colour rules), sizes beyond the plot rules, and every shop, office, shed and farm look are judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 4 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/OMN.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -217,19 +217,23 @@
      "palette": [
       {
        "colour": "#e4dccc",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#d8ceb8",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#ccc0a8",
-       "weight": 0.2
+       "weight": 0.21
       },
       {
        "colour": "#ece8e0",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#d6c2a4",
+       "weight": 0.05
       }
      ]
     },
@@ -505,19 +509,23 @@
      "palette": [
       {
        "colour": "#e4dccc",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#d8ceb8",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#ccc0a8",
-       "weight": 0.2
+       "weight": 0.21
       },
       {
        "colour": "#ece8e0",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#d6c2a4",
+       "weight": 0.05
       }
      ]
     },
@@ -605,15 +613,19 @@
      "palette": [
       {
        "colour": "#b09468",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#9c8058",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#c0a478",
-       "weight": 0.2
+       "weight": 0.17
+      },
+      {
+       "colour": "#dcc09c",
+       "weight": 0.1
       }
      ]
     },
@@ -860,19 +872,23 @@
      "palette": [
       {
        "colour": "#e4dccc",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#d8ceb8",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#ccc0a8",
-       "weight": 0.2
+       "weight": 0.21
       },
       {
        "colour": "#ece8e0",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#d6c2a4",
+       "weight": 0.05
       }
      ]
     },
@@ -1117,15 +1133,19 @@
      "palette": [
       {
        "colour": "#b09468",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#9c8058",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#c0a478",
-       "weight": 0.2
+       "weight": 0.17
+      },
+      {
+       "colour": "#dcc09c",
+       "weight": 0.1
       }
      ]
     },
@@ -1363,19 +1383,23 @@
      "palette": [
       {
        "colour": "#e4dccc",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#d8ceb8",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#ccc0a8",
-       "weight": 0.2
+       "weight": 0.21
       },
       {
        "colour": "#ece8e0",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#d6c2a4",
+       "weight": 0.05
       }
      ]
     },
@@ -2509,15 +2533,19 @@
      "palette": [
       {
        "colour": "#b09468",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#9c8058",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#c0a478",
-       "weight": 0.2
+       "weight": 0.17
+      },
+      {
+       "colour": "#dcc09c",
+       "weight": 0.1
       }
      ]
     },

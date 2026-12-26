@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.14.0 — 2026-12-26
+
+- Angola, Namibia, Botswana, Rwanda, Malawi, Madagascar, Jordan, Lebanon, Iraq, Kuwait, Qatar and Oman (pack version 0.3.0): wall and roof colours of the commoner looks checked against 136 sampled Wikimedia Commons photographs, and the corrections extended to 2 more looks sharing a corrected palette. Examples: weathered brown and grey colonial tile in Angola; yellow German-era shops and grey zinc shacks in Namibia; earth-brown rondavels and grey thatch in Botswana; browner adobe in Rwanda; lighter, more orange red-earth walls and grey thatch in Madagascar; warmer, pinker limestone in Jordan; grey village stone in Lebanon; weathered yellow brick in Iraq; warm render shares in Qatar and Oman. Evidence is thin for Lebanon (7 photos), Kuwait (4, no change) and Oman (4); every change in Lebanon and Oman is at half share. A white-rendered Madagascan trano gasy would need a new look and is deferred.
+
 ## 0.13.0 — 2026-12-26
 
 - Israel, Tunisia, Ghana, Tanzania, Uganda, Ethiopia, Senegal, Côte d'Ivoire, Cameroon, Mozambique, Zambia and Zimbabwe (pack version 0.3.0): wall and roof colours of the commoner looks checked against 166 sampled Wikimedia Commons photographs, and the corrections extended to 8 more looks sharing a corrected palette. Examples: greyer weathered stone and walk-up blocks in Israel; southern ochre in Tunisia; much darker, browner mud walls in Ghana and Uganda; rusted and red-painted sheet roofs in Tanzania; grey old thatch in Ghana, Cameroon and Mozambique; sand-coloured render, block and slab roofs in Senegal; mauve-brown rust in Cameroon. Evidence is thin for Tunisia (9 photos), Ethiopia (7, every change at half share), Zambia (10), Zimbabwe (9, grid readings only, half share) and Côte d'Ivoire (12, no change).
