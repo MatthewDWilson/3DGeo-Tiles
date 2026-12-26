@@ -8,7 +8,7 @@ Data: [`tables/CHN-regions.csv`](tables/CHN-regions.csv), [`tables/CHN-classes.c
 
 ## Region
 
-This is a country-level survey with one region, `chn-country`, covering the whole country. It was not split, and one region is very coarse for China. The parts that differ most:
+This is a country-level survey with one region, `chn-country`, covering the whole country. One region is very coarse for China, so a regional survey with seven regions followed (27 December 2026, owner's approval on hub #41): [CHN-REGIONAL.md](CHN-REGIONAL.md). The parts that differ most:
 
 - **North against south.** Single-storey buildings house 76% of households in Hebei, 73% in Shandong, 72% in Gansu and 63% in Heilongjiang. In Zhejiang the figure is 16%, in Fujian 21% and in Guangdong 28%; there two- and three-storey buildings lead (50% in Zhejiang, 45% in Fujian) (chn-1).
 - **The north-east** keeps the most brick-and-timber farm housing: 42.5% in 2016, against 18.9% in the centre (chn-9).

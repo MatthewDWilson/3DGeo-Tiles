@@ -1,6 +1,6 @@
 {
  "files": {
-  "VERSION": "8056838d30429d7dff5aab40c0cbae02afaa75c7016b6cc9cd586563d31bea17",
+  "VERSION": "a68641c6aacd345c4931a6217331d2bf43398c7bc134666a2f756953eab407aa",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
   "national/bra.json": "e9763836d1ad611232c905a9f433efb7dc234cf9b51519777531c135dec1540c",
@@ -57,6 +57,13 @@
   "packs/che-valais.json": "2aeb6832f539cccb706b69359a63463561c79f0e7f7a55afeee23a9e9bc2fa42",
   "packs/chl-country.json": "5c49eec03784aaa0585ae62acca1be16a72afae0c985f8d903d30512229776be",
   "packs/chn-country.json": "ab618316b4852980999f0a88577e01735aac82651bc8f84f4ff970bc851f21a0",
+  "packs/chn-north-east.json": "f0f34bba908aa6054dc6b21e675dd45a5be3c21addce53a1b565651e27c814c8",
+  "packs/chn-north-west.json": "1dbc2f6850cd4b7c28acedcac7a5a89f04837aec3adaf6d3efc862b7614e6b08",
+  "packs/chn-north.json": "3896e972fed10a2979926e148873dc71628f4552b60fa66fa3e4985d3f4ec8f1",
+  "packs/chn-south-coast.json": "62e689afe24eae610398696b902cd56fd653a6c8c497ecf3684233172afad771",
+  "packs/chn-south-west.json": "42992163e5cb68d4e0718e9852545d8ba11bdfda100fec3a115a8bb6fda1ba40",
+  "packs/chn-tibet.json": "c82761118ae221c86bde75a519072dfee2d832253fcf8cbbdb7a939990496be1",
+  "packs/chn-yangtze.json": "889f07dba8189409ceab86dd90d8d03a71dc3a3de53b93d385405c975b633b3e",
   "packs/civ-country.json": "67dff4994365a3e691ce6ae8c04b435f823fc5cd193c155e14e2ca6132337a38",
   "packs/cmr-country.json": "79b295e5b54f2a5ef75c0611d03982afd3595c810849289874f12b525c817e27",
   "packs/cod-country.json": "3d077aec46a93d123cbbc0230fd0853f02f1b0d1b0d74958b814bfdf017088a7",
@@ -107,7 +114,15 @@
   "packs/hti-country.json": "57c96d94057de8ac70e013baf86bee49a8970de1fe33b46743bc141d745f0cfd",
   "packs/hun-country.json": "559c85d1d46c65f99e66b50a9afea5c4a9251cc6ad3506abf524164029332d9f",
   "packs/idn-country.json": "b6900750f83d8c5c4bbae60b6435255364c36f13129bcdec8a0f391c541a0ff1",
+  "packs/ind-central.json": "06766ee800f4dda0a8e71cd317872f3431583efb38935a3ceab33597657ae012",
   "packs/ind-country.json": "693c8edb65110c84ffe268d0a97366e242d9fc900e80a77e957bad0a7074ebf9",
+  "packs/ind-east.json": "cd625a961eaad3b7b9f93441036a7f66768e96bc4f747b0893ab658b63492364",
+  "packs/ind-gangetic.json": "03e71ea2e04a9c08675b240b841729e922f777b23a164c9756904c6ee6e75a13",
+  "packs/ind-himalaya.json": "bb9ecb01031e808c654be36003cfd19d787ada75621c64b7660ad4bf6068ba1e",
+  "packs/ind-north-east.json": "2dfcef1ebe1d81689aab5d1bec2ae9bb841a7363613b548287e055d7cd2ecf23",
+  "packs/ind-north.json": "5f05abf6e80999bb1b36f4395c1ad5bcebe7e95baa99e6b0325c77d94f94cd73",
+  "packs/ind-south.json": "c78eff38d17dd682960f489673ca929678e1e0cd8dfe38a7514b115c28d5ec9e",
+  "packs/ind-west.json": "651095b4ea512dc7935b2be6205e1c2650358fb51ec6a8cf1c9f28ab8220a56b",
   "packs/irl-country.json": "5f6b790398e22a4cc837f66b08dd2bf75c4bf431d4c7ec434eaecbe96159db0b",
   "packs/irn-country.json": "74f7658ee8a09838961789789882822a0ea419ed71725eeeba695f9ddc584ac4",
   "packs/irq-country.json": "eb4dd9b2a41821f76e4cd3c2099963af2abbccbc4f85708f34cb132c49f718b0",
@@ -214,5 +229,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.27.0"
+ "version": "0.29.0"
 }
