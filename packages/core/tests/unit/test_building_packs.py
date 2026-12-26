@@ -228,3 +228,45 @@ def test_every_pack_follows_the_look_rules() -> None:
             assert low <= len(group) <= 7, (pid, key)
         plans = {look["typical"].get("plan", "rect") for look in pack["looks"]["detached_house"]}
         assert plans - {"rect"}, pid
+
+
+def test_every_pack_covers_outbuildings_without_lidar() -> None:
+    """Library 0.30.0: each pack's no_lidar has an outbuilding entry (one storey, a tenth
+    two, of 2.6 m; no hip), so unobserved sheds get a template (ADR 0115 step 3)."""
+    for pid in packs.pack_ids():
+        nl = packs.load_pack(pid).get("no_lidar") or {}
+        if not nl:
+            continue
+        ob = nl.get("outbuilding")
+        assert ob is not None, pid
+        assert ob["storeys"] == {"1": 0.9, "2": 0.1} and ob["storey_m"] == 2.6, pid
+        assert "hip" not in ob["roof_forms"], pid
+        assert abs(sum(ob["roof_forms"].values()) - 1.0) <= packs.WEIGHT_TOL, pid
+
+
+def test_an_unobserved_outbuilding_gets_a_template(tmp_path: Path) -> None:
+    """With a real pack, an outbuilding footprint is no longer left as today's block."""
+    import shapely
+
+    from three_dgeo_tiles.buildings.stage import pack_template
+    from three_dgeo_tiles.style import load_style
+
+    styles = Path(__file__).resolve().parents[4] / "styles"
+    doc = json.loads((styles / "default.json").read_text(encoding="utf-8"))
+    doc.update(id="ob", version="1.0.0", global_seed=7)
+    doc["building"] = {**doc["building"], "pack": {"id": "nzl-canterbury"}}
+    (tmp_path / "schema.json").write_text((styles / "schema.json").read_text(encoding="utf-8"))
+    (tmp_path / "style.json").write_text(json.dumps(doc))
+    style = load_style(tmp_path / "style.json")
+    no_lidar = packs.load_pack("nzl-canterbury")["no_lidar"]
+    sc = {"facade_group": "residential", "archetype": "outbuilding", "archetype_confidence": 0.9}
+    row = {
+        "feature_id": "bldg:t:ob",
+        "geometry": shapely.box(1000.0, 5000.0, 1006.0, 5004.0),
+        "style_choices": json.dumps(sc),
+    }
+    made = pack_template(style, no_lidar, row, 10.0, None, "no_building")
+    assert made is not None
+    _mesh, values = made
+    assert values["height_m"] >= 2.6 - 1e-9
+    assert "no_lidar.outbuilding" in values["reconstruction_method"]
