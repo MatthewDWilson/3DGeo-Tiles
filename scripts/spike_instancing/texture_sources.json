@@ -5811,7 +5811,7 @@
   {
    "file": "bark_rhopalostylis.png",
    "kind": "bark",
-   "description": "Nikau palm (Rhopalostylis sapida) mature stem below the crownshaft: grey-green with regular pale leaf-scar rings (Tasman Region, New Zealand, 2026-04-28)",
+   "description": "Nikau palm (Rhopalostylis sapida) mature stem below the crownshaft: grey-green with regular pale leaf-scar rings (Tasman Region, New Zealand, 2026-04-28); brought to a green stem (mean 105, 125, 90): sources give the trunk as green between grey-green leaf scars (NZPCN; Moore and Edgar 1970), the photo's stem had greyed",
    "title": "iNaturalist photo 648949670",
    "crop": [
     0.42,
@@ -5834,7 +5834,12 @@
    "quality_grade": "research",
    "sha1_note": "computed on download; iNaturalist publishes no checksum",
    "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0"
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "mean_colour": [
+    105,
+    125,
+    90
+   ]
   },
   {
    "file": "bark_agathis.png",
