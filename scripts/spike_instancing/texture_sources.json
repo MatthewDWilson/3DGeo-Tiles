@@ -5779,6 +5779,90 @@
     120,
     63
    ]
+  },
+  {
+   "file": "bark_aloidendron.png",
+   "kind": "bark",
+   "description": "Quiver tree (Aloidendron dichotomum) trunk bark: pale golden-buff, peeling in thin papery sheets with sharp torn edges (Erongo Region, Namibia, 2023-11-04)",
+   "title": "iNaturalist photo 333315249",
+   "crop": [
+    0.12,
+    0.04,
+    0.96,
+    0.96
+   ],
+   "page": "https://www.inaturalist.org/observations/190182566",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/333315249/original.jpeg",
+   "sha1": "d3bb357014b4d5af7079315a724de9317aa523f8",
+   "width": 2048,
+   "height": 1536,
+   "author": "dune_ninja",
+   "observation": "https://www.inaturalist.org/observations/190182566",
+   "observer": "dune_ninja",
+   "photo_id": 333315249,
+   "attribution": "dune_ninja, no rights reserved (CC0)",
+   "tile": "separable",
+   "source": "iNaturalist",
+   "quality_grade": "research",
+   "sha1_note": "computed on download; iNaturalist publishes no checksum",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "file": "bark_rhopalostylis.png",
+   "kind": "bark",
+   "description": "Nikau palm (Rhopalostylis sapida) mature stem below the crownshaft: grey-green with regular pale leaf-scar rings (Tasman Region, New Zealand, 2026-04-28)",
+   "title": "iNaturalist photo 648949670",
+   "crop": [
+    0.42,
+    0.3,
+    0.56,
+    0.405
+   ],
+   "page": "https://www.inaturalist.org/observations/355857271",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/648949670/original.jpg",
+   "sha1": "4b87c86562df87e6c58a807b6953b3107e6d0d9e",
+   "width": 1536,
+   "height": 2048,
+   "author": "Mitch Van Dyke",
+   "observation": "https://www.inaturalist.org/observations/355857271",
+   "observer": "mitchvandyke",
+   "photo_id": 648949670,
+   "attribution": "(c) Mitch Van Dyke, some rights reserved (CC BY)",
+   "tile": "separable",
+   "source": "iNaturalist",
+   "quality_grade": "research",
+   "sha1_note": "computed on download; iNaturalist publishes no checksum",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+   "file": "bark_agathis.png",
+   "kind": "bark",
+   "description": "Kauri (Agathis australis) trunk bark: smooth pale grey with dimpled hammer-mark scars where flakes have fallen (Whenuakite, New Zealand, 2023-03-19)",
+   "title": "iNaturalist photo 261891906",
+   "crop": [
+    0.0,
+    0.02,
+    1.0,
+    0.72
+   ],
+   "page": "https://www.inaturalist.org/observations/151757130",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/261891906/original.jpeg",
+   "sha1": "0efe512982aa24c2c79f4497aa4e27eee126f594",
+   "width": 1152,
+   "height": 2048,
+   "author": "Henry Hart",
+   "observation": "https://www.inaturalist.org/observations/151757130",
+   "observer": "henryahh",
+   "photo_id": 261891906,
+   "attribution": "Henry Hart, no rights reserved (CC0)",
+   "tile": "separable",
+   "source": "iNaturalist",
+   "quality_grade": "research",
+   "sha1_note": "computed on download; iNaturalist publishes no checksum",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
  ]
 }
