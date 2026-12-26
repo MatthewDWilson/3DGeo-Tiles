@@ -62,5 +62,9 @@
     "vending_machine.bin": "5fbbdb8f04c944984004e2f35ecf7f8ef03f978107f883abe8b7235e347420fb",
     "waste_basket.bin": "5015f1dae4416dcaea229dc8939b5be80280838e2eb47f09236882aeb8a48c57",
     "waste_container.bin": "c8280835a81f8da1f7f88af8155a0b601c61e5711b6f2f8989c8379ff263b199"
+  },
+  "tables": {
+    "countries.json": "5e2332f99eba261a3438dd7278e70792c46c3842db622c5316afcc82b94af79a",
+    "signals.json": "0494a779a99629e7b5f6225e3531fe0678f30d84b0e5b70055560b428e1bb7cb"
   }
 }

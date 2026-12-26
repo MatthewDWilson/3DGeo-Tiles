@@ -64,6 +64,8 @@ These are mapped points like benches and bins, so they go through `furniture.cla
 - **Only general names have entries.** A style that names `post_box_us` gets it everywhere. A style that names `post_box` gets the local one.
 - **First entries:** `fire_hydrant` becomes `fire_hydrant_plate` in NZ, GB, IE and AU. `post_box` becomes `post_box_us` in US, `post_box_pillar` in GB, and `post_box_yellow` in FR, DE, CH, AT, ES, SE, GR, BR, LU, TR, UA and CY.
 - **Adding a country** is one line, plus a model if the look is new.
+- **Which objects are swapped:** the mapped objects named in `furniture.classes` only. Rule lamps, signs, signals and parked cars are left out on purpose: none has a country entry yet, signals have their own table, and a sign's look by country is a later step.
+- **Guarded like the models:** `library.lock` holds the sha256 of `countries.json` and `signals.json`, and a test compares them. A change to either table is a new library VERSION, which is in the furniture fingerprint, so site builds rebuild.
 
 The signals keep their own table (`signals.json`) for now, because a signal's model is not named in the style's `classes`. The two can be joined later without changing a style key.
 

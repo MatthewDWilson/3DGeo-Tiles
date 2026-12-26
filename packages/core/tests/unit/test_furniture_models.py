@@ -71,6 +71,14 @@ def test_models_rebuild_to_the_locked_bytes() -> None:
         assert files[lm.bin_name] == hashlib.sha256(lm.blob).hexdigest(), name
 
 
+def test_country_tables_are_locked() -> None:
+    """A change to a country table is a library change: new VERSION, new hash (ADR 0124)."""
+    tables = _json("library.lock")["tables"]
+    assert set(tables) == {"countries.json", "signals.json"}
+    for name, digest in tables.items():
+        assert digest == hashlib.sha256((fm.LIBRARY_DIR / name).read_bytes()).hexdigest(), name
+
+
 def test_every_class_has_a_default_model() -> None:
     by_class: dict[str, set[str]] = {}
     for row in fm.model_table().values():
@@ -144,6 +152,7 @@ def test_a_general_model_gives_way_to_its_country_model() -> None:
         assert table[model]["variant"] == "default", model
         assert all(len(c) == 2 and c.isupper() for c in by_country)
         for other in by_country.values():
+            assert other in fm.GENERATED_MODELS, other  # a typo must fail here
             assert table[other]["class"] == table[model]["class"]
             assert other not in fm.country_models()  # a country's model is final
     assert fm.country_model("fire_hydrant", "NZ") == "fire_hydrant_plate"
