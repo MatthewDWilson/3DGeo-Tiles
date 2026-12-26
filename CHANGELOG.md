@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.163.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.24.0): the second photo pass for the Pacific and Sahel packs and four thin New Zealand areas, with half-share colour corrections. Products unchanged unless a style names one of these packs.
+
 ## [0.161.0] — 2026-12-27
 
 - Building styles (workstream I, library 0.23.0): a second photo pass for nine countries whose first pass was too thin (Côte d'Ivoire, Kuwait, Ethiopia, Zimbabwe, Lebanon, Oman, Tajikistan, Afghanistan, Malawi), with half-share colour corrections. Products unchanged unless a style names one of these packs.

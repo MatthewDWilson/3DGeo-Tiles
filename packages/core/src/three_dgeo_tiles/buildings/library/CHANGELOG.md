@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.24.0 — 2026-12-27
+
+- Second photo pass, batch 2: Fiji, Papua New Guinea, Solomon Islands, Vanuatu, Samoa, Tonga, Burkina Faso, Mali, Sudan, and Northland, Gisborne, Hawke's Bay and Southland for the New Zealand packs. 446 more Wikimedia Commons photographs, 88 sampled, no refusal. Changed packs become 0.3.1 (Tonga is unchanged: its one reading was overcast; Gisborne gave nothing to change). Single-photo and cell-grid changes went in at half share; eye-only rows were not applied. Examples: more silver, blue and turquoise roofs in Fiji; weathered grey-brown bush-material walls in Papua New Guinea, Solomon Islands and Vanuatu; pink-brown rust on Burkina Faso's sheet roofs; darker jalous walls in Sudan; lighter red and blue-grey roofs in Northland; Napier's art-deco shops in warmer cream with mint; blue steel roofs and orange-brown brick units in Southland. Dark-clad New Zealand houses are still not settled after both passes, so no dark share was reduced.
+
 ## 0.23.0 — 2026-12-27
 
 - Second photo pass for nine thin countries (Côte d'Ivoire, Kuwait, Ethiopia, Zimbabwe, Lebanon, Oman, Tajikistan, Afghanistan, Malawi): 352 more Wikimedia Commons photographs from categories not used before, 113 sampled, no refusal; those packs become 0.3.1. Almost every reading is a cell-grid mean, so every change went in at half share; eye-only rows were not applied. Examples: the first measurements of Malawi's burnt brick (browner; read on government buildings, so half share), a tan stone share for Kuwait's stone-clad looks, greyer and pinker Afghan mud walls (mainly Herat), measured thatch in Côte d'Ivoire, Ethiopia and Zimbabwe, less saturated old stone in Lebanon, warmer sand on older Omani houses. Kuwait's villas are still unmeasured.
