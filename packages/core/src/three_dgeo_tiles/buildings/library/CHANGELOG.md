@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.16.0 — 2026-12-26
+
+- Taiwan, Singapore, Myanmar, Mongolia, Uzbekistan, Kyrgyzstan, Iceland, Cyprus, Malta, Moldova, Tajikistan and Afghanistan (pack version 0.3.0): wall and roof colours of the commoner looks checked against 145 sampled Wikimedia Commons photographs, and the corrections extended to 13 more looks sharing a corrected palette. Examples: more varied sheet roofs and weathered tile walls in Taiwan; rust, pink-red and teal corrugated roofs and greyer timber in Myanmar; browner brick and muted red roofs in Mongolia; paler, greyer yellow brick in Uzbekistan (half share, one sunlit wall); grey-painted corrugated iron and crimson-to-maroon roofs in Iceland; sandstone and ochre old-town rows in Cyprus; weathered limestone in Malta; greyer dried mud in Afghanistan. Evidence is thin for Singapore, Uzbekistan and Kyrgyzstan (9 photos each), Tajikistan (8) and Afghanistan (7); every change in Tajikistan and Afghanistan is at half share. A Kyrgyz dry-stone house would need a new wall material and is deferred.
+
 ## 0.15.0 — 2026-12-26
 
 - Costa Rica, Panama, Honduras, El Salvador, Nicaragua, Cuba, Paraguay, Jamaica, Haiti, Nepal, Cambodia and Laos (pack version 0.3.0): wall and roof colours of the commoner looks checked against 184 sampled Wikimedia Commons photographs, and the corrections extended to 17 more looks sharing a corrected palette. Examples: old clay tile much browner and greyer across Central America and Paraguay; faded, pinker red sheet roofs in Costa Rica; strong turquoise and blue on Panamanian timber houses; darker, weathered Havana fronts and stronger blues on Cuban placa houses; a wider zinc-roof mix in Jamaica; rust-heavy sheet roofs and a softer pink in Haiti; red-ochre hill houses with slate roofs in Nepal; silver-grey weathered timber on Cambodian stilt houses; darker timber houses in Laos. Painted plinth bands (Central America) are left to the facade renderer, not the palettes.

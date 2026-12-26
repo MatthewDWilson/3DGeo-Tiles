@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mda-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "mda-country",
  "name": "Moldova",
  "description": "Moldova: a country of villages and of one large city. Single-storey houses of sawn shell limestone or adobe, rendered and painted white, blue or green, under hip roofs of fibre-cement sheet or metal tile, with a veranda and a gated yard; larger new houses built with money earned abroad, many left in bare limestone block; in Chișinău and Bălți walk-up and panel blocks faced in the same pale limestone, and recent tall blocks.",
  "evidence": {
   "survey": "docs/reference/building-styles/MDA.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (MDA.md, 14 sources, 6 of them statistics). Census 2024 (mda-2) gives residential buildings (97.7% houses), apartment buildings by storeys and buildings by period; census 2014 (mda-1, mda-3) gives dwellings by wall material, stone and adobe the main ones. These set the house weights by wall material and period and the apartment weights and storeys. The wall-material labels of mda-1 are read from a scrambled infographic and the split between houses and flats is derived. Roof coverings, colours, windows and sizes, and the shop, office, industrial and farm classes are the writer's judgement. Transnistria is outside the statistics. No photograph could be viewed; nothing is measured; no person has checked it. Confidence set to low when the pack was staged: the census wall-material labels were read from a scrambled text layout, and their split between houses and flats is the compiler's derivation."
+  "note": "Version 0.2.0, revised from the country-level survey (MDA.md, 14 sources, 6 of them statistics). Census 2024 (mda-2) gives residential buildings (97.7% houses), apartment buildings by storeys and buildings by period; census 2014 (mda-1, mda-3) gives dwellings by wall material, stone and adobe the main ones. These set the house weights by wall material and period and the apartment weights and storeys. The wall-material labels of mda-1 are read from a scrambled infographic and the split between houses and flats is derived. Roof coverings, colours, windows and sizes, and the shop, office, industrial and farm classes are the writer's judgement. Transnistria is outside the statistics. Nothing is measured from a built site; no person has checked it. Confidence set to low when the pack was staged: the census wall-material labels were read from a scrambled text layout, and their split between houses and flats is the compiler's derivation. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MDA.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -1121,23 +1121,27 @@
      "palette": [
       {
        "colour": "#ead9a0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.25
+       "weight": 0.26
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.15
+       "weight": 0.16
       },
       {
        "colour": "#e3c1b4",
-       "weight": 0.15
+       "weight": 0.11
+      },
+      {
+       "colour": "#c99a80",
+       "weight": 0.05
       },
       {
        "colour": "#c5d2b8",
-       "weight": 0.15
+       "weight": 0.16
       }
      ]
     },
@@ -1428,7 +1432,7 @@
      "palette": [
       {
        "colour": "#e0d6bc",
-       "weight": 0.35
+       "weight": 0.25
       },
       {
        "colour": "#d6c9a6",
@@ -1441,6 +1445,10 @@
       {
        "colour": "#c9c4b8",
        "weight": 0.15
+      },
+      {
+       "colour": "#b8ab90",
+       "weight": 0.1
       }
      ]
     },
@@ -1533,23 +1541,27 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.25
+       "weight": 0.26
       },
       {
        "colour": "#d6d6d2",
-       "weight": 0.15
+       "weight": 0.16
       },
       {
        "colour": "#d9b36c",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#f0d8a8",
+       "weight": 0.05
       },
       {
        "colour": "#e3c1b4",
-       "weight": 0.15
+       "weight": 0.16
       }
      ]
     },
@@ -1632,7 +1644,7 @@
      "palette": [
       {
        "colour": "#e0d6bc",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#d6c9a6",
@@ -1641,6 +1653,10 @@
       {
        "colour": "#c9bc9a",
        "weight": 0.3
+      },
+      {
+       "colour": "#b8ab90",
+       "weight": 0.1
       }
      ]
     },
@@ -2147,19 +2163,23 @@
      "palette": [
       {
        "colour": "#ead9a0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.32
       },
       {
        "colour": "#e3c1b4",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#c99a80",
+       "weight": 0.05
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.2
+       "weight": 0.21
       }
      ]
     },
@@ -2366,7 +2386,7 @@
      "palette": [
       {
        "colour": "#e0d6bc",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#d6c9a6",
@@ -2375,6 +2395,10 @@
       {
        "colour": "#e8dcc0",
        "weight": 0.3
+      },
+      {
+       "colour": "#b8ab90",
+       "weight": 0.1
       }
      ]
     },
@@ -2491,23 +2515,27 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#d6d6d2",
-       "weight": 0.25
+       "weight": 0.26
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.15
+       "weight": 0.16
       },
       {
        "colour": "#d9b36c",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#f0d8a8",
+       "weight": 0.05
       },
       {
        "colour": "#5a7a8a",
-       "weight": 0.1
+       "weight": 0.11
       }
      ]
     },
@@ -2682,7 +2710,7 @@
      "palette": [
       {
        "colour": "#e6dcc0",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#ddd0ae",
@@ -2694,6 +2722,10 @@
       },
       {
        "colour": "#c9bc9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8ab90",
        "weight": 0.1
       }
      ]
