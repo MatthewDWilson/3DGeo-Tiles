@@ -151,6 +151,8 @@ The country-wide drafts, written from general knowledge, gave too much weight to
 - **Not expressible in a pack:** two wall materials on one building, dormers, bay windows, parapets in front of pitched roofs, open under-storeys and piles, barrel roofs, and an empty class.
 
 ## 5. Open items for the end-of-work review
+Street-level and facade-rendering findings are in [`docs/STREET-REALISM-FINDINGS.md`](../../STREET-REALISM-FINDINGS.md) (workstream H); several items below are procgen's.
+
 Who acts: **styles** (packs, survey, materials list), **Phase 2** (style and pack schema owner), **procgen** (facade renderer and material generators), **owner** (decisions).
 
 ### From the facade notes
