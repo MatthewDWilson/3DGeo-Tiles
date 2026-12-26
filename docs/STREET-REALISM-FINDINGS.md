@@ -32,7 +32,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 | Mapped pedestrian crossings | merged in 0.132.0 | ADR 0119 |
 | Give-way and stop signs, bicycle stands | merged in 0.140.0 | ADR 0121 |
 | Traffic signals | merged (0.178.0) | ADR 0122 |
-| Small street objects | open PR #192, waiting for the owner | ADR 0124 (proposed) |
+| Small street objects | merged (0.179.0) | ADR 0124 |
 | Overhead wires | open PR #193, waiting for the owner | ADR 0123 (proposed) |
 | Gates across the way | open PR #196, waiting for the owner | ADR 0125 (proposed) |
 | Openings in barriers at gates | open PR #199, waiting for the owner | ADR 0126 (proposed) |
@@ -389,7 +389,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Width is the road's modelled width,** as for the signs.
 - **Waiting for the owner's look** before the merge, because the models are new.
 
-## Small street objects (open PR #192)
+## Small street objects (merged, 0.179.0)
 
 ### What it does
 
@@ -402,7 +402,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Placed:** Porirua 145 (128 of them hydrant plates), Christchurch 500 m 25 (18), Kaiapoi 7 (3). All six builds are validator clean.
 - **Cost:** product 126.38 MB to 126.54 MB (+0.12%), 7.441 MB to 7.483 MB (+0.6%), 169.36 MB to 169.39 MB (+0.02%).
 - **Frame time:** 769 ms to 808 ms, 327 ms to 329 ms, 1,425 ms to 1,421 ms, within the run-to-run spread.
-- **Seen from 5 m:** the yellow plates lie flat on the berm beside the kerb, and the other objects stand upright at a believable size. Images on the pull-request branch: `evidence/street-realism/objects/pairs.jpg` and `evidence/street-realism/objects/models.jpg`.
+- **Seen from 5 m:** the yellow plates lie flat on the berm beside the kerb, and the other objects stand upright at a believable size. Images: `evidence/street-realism/objects/pairs.jpg` and `evidence/street-realism/objects/models.jpg`.
 - **5 of 17 views picked at new objects showed nothing new.** In 3 the camera stood inside a building or behind a tree. In 2 the object was outside the frame after the move off the carriageway.
 
 ### Limitations and open questions
@@ -657,7 +657,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - [ ] Whether any option becomes a default in a shipped style: contact shadows, ground detail, road detail, furniture, kerbs, raised footpaths, parked cars, water waves, crossings, signs.
 - [ ] Whether 25% is also the right figure for frame time (ADR 0120 applies it by the agents' reading).
 - [ ] Confirm CC BY 4.0 for the furniture models (ADR 0116).
-- [ ] Look at and merge, or not: small street objects (PR #192), overhead wires (PR #193), gates (PR #196), openings in barriers at gates (PR #199).
+- [ ] Look at and merge, or not: overhead wires (PR #193), gates (PR #196), openings in barriers at gates (PR #199).
 - [ ] Whether to draw crossings that the map tags only as "marked", which means drawing what the data does not state (ADR 0119).
 - [ ] Whether to invent poles along a mapped power line so that wires can be drawn in more places (ADR 0123).
 
