@@ -40,6 +40,7 @@ The first pass and the country-wide surveys raised eight method questions. They 
 
 - **The class tables gain three columns at the end,** in every country: `stock_basis`, `evidence_detail` and `wall_basis`.
   - The join script checks their vocabularies, and checks that `evidence_detail` names known groups and terms.
-  - The new columns start empty. Filling them from the existing notes is a follow-up, done row by row from what each note says. Nothing is invented: a note that is silent leaves the cell empty.
+  - The new columns were filled in the same change, row by row from what each note says. Nothing is invented: a note that is silent leaves the cell empty. Of 1,498 rows, 1,170 have `evidence_detail`, 296 `stock_basis` and 171 `wall_basis`.
+  - **Reading rules used:** where a group mixes evidence, the strongest is recorded, as for `evidence`. A note that calls a share judgement keeps judgement. Shutters and balconies count under `windows`, eaves under `roofs`. A wall share that separates render from bare block records the `finish`, even where the masonry total comes from structure statistics.
 - **The survey README** replaces the open questions with these answers and links here.
 - **No pack, schema or product changes.**

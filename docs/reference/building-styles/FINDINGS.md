@@ -181,7 +181,7 @@ Who acts: **styles** (packs, survey, materials list), **Phase 2** (style and pac
 12. **Format gaps from section 4** (two wall materials, dormers, bay windows, parapets, piles, barrel roofs, an empty class):
     - Phase 2: schema.
     - procgen: rendering.
-13. **Survey method questions 1 to 8:** answered in ADR 0130 (three new columns, class rules, vocabulary). The new columns are still to be filled from each row's note. styles.
+13. **Survey method questions 1 to 8:** answered in ADR 0130 (three new columns, class rules, vocabulary). The new columns are filled from each row's note: of 1,498 rows, 1,170 have `evidence_detail`, 296 `stock_basis` and 171 `wall_basis`; a silent note leaves the cell empty. styles.
 14. **Survey vocabulary gaps:** an earth roof has no `roof_materials` term (Afghanistan, Tajikistan). There are also the missing terms in method question 5. styles.
 15. **The owner's window rules** from the look at the ten packs: no window above the line where the roof slope begins unless it is whole, and no window against the front door. They are in the gallery preview and were passed to procgen; the cell renderer must keep them. procgen.
 16. **ADR 0115 steps:**
