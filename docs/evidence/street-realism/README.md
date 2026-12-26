@@ -219,3 +219,37 @@ The check against the orthophoto. Red is the class width and yellow the measured
 ![Christchurch](widths/ortho-christchurch.jpg)
 
 ![Porirua](widths/ortho-porirua.jpg)
+
+**Five sites outside New Zealand.** The measurement was run on the cached ground model and road features of each site. Nothing was built.
+
+| Site | Ground model grid | Streets measured | Share of street length | Median widening |
+|---|---|---|---|---|
+| Tucson central (United States) | 1 m | 172 of 1,139 | 14% | 6.0 m |
+| Burlington (United States) | 1 m | 24 of 142 | 17% | 0.5 m |
+| Ottawa, Rockcliffe (Canada) | 1 m | 17 of 428 | 5% | 2.0 m |
+| Zürich central (Switzerland) | 0.5 m | 52 of 846 | 8% | 1.5 m |
+| Luxembourg central | 0.5 m | 10 of 705 | 2% | 1.0 m |
+
+Eight measured streets at each site, from the narrowest to the widest:
+
+- **Tucson:** the measured edge lies on or close to the edge of the seal on all eight, including residential streets measured at 14.5 m to 16 m against a class width of 7 m.
+- **Burlington:** the streets measure at or near their class width, although the seal in the photo is about 2 m wider. The method misses the kerb there, and the street is drawn as before.
+- **Ottawa, Zürich and Luxembourg:** the measured width lies between the class width and the real one. The widest streets (tram streets in Zürich, a four-lane road in Luxembourg) are still drawn too narrow.
+- **On none of the 40 streets does the measured edge lie clearly outside the seal.** Away from New Zealand the method errs towards too narrow, which is the safe side: buildings, fences and trees keep their place.
+
+![Tucson](widths/ortho-tucson.jpg)
+
+![Burlington](widths/ortho-burlington.jpg)
+
+![Ottawa](widths/ortho-ottawa.jpg)
+
+![Zürich](widths/ortho-zurich.jpg)
+
+![Luxembourg](widths/ortho-luxembourg.jpg)
+
+**Imagery in these crops:**
+- Kaiapoi, Christchurch and Porirua: Waimakariri District Council, Environment Canterbury and Porirua City Council, via Toitū Te Whenua LINZ, CC BY 4.0.
+- Tucson and Burlington: National Agriculture Imagery Program (NAIP), USDA, public domain.
+- Ottawa: contains information licensed under the Open Government Licence - Ontario (Digital Raster Acquisition Project 2024).
+- Zürich: SWISSIMAGE 10 cm © swisstopo.
+- Luxembourg: Orthophoto 2025 © Administration du cadastre et de la topographie, CC0.

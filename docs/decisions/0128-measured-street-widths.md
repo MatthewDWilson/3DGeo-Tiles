@@ -94,6 +94,25 @@ Checked against the orthophoto on 14 measured streets (`docs/evidence/street-rea
 
 Two limits show in the same figures. Where the mapped centreline is not in the middle of the street, the measured width is right but sits off to one side by the same amount (a Kaiapoi street measured at 9.0 m). And measured streets in the margin around the area lie outside the photo, so they could not be checked. One of them is the widest of all, the 19.0 m street at Kaiapoi.
 
+### Five sites outside New Zealand (measured only, not built)
+
+The measuring function was run on the cached ground model and road features of five sites on other providers' data. No product was built from it.
+
+| Site | Ground model grid | Streets measured | Share of street length | Median widening |
+|---|---|---|---|---|
+| Tucson central (United States) | 1 m | 172 of 1,139 | 14% | 6.0 m |
+| Burlington (United States) | 1 m | 24 of 142 | 17% | 0.5 m |
+| Ottawa, Rockcliffe (Canada) | 1 m | 17 of 428 | 5% | 2.0 m |
+| Zürich central (Switzerland) | 0.5 m | 52 of 846 | 8% | 1.5 m |
+| Luxembourg central | 0.5 m | 10 of 705 | 2% | 1.0 m |
+
+Eight measured streets at each site, spread from the narrowest to the widest, were drawn over the site's orthophoto (`docs/evidence/street-realism/widths/ortho-tucson.jpg`, `ortho-burlington.jpg`, `ortho-ottawa.jpg`, `ortho-zurich.jpg`, `ortho-luxembourg.jpg`):
+
+- **Tucson:** the measured edge lies on or close to the edge of the seal on all eight, including residential streets measured at 14.5 m to 16 m against a class width of 7 m.
+- **Burlington:** the streets measure at or near their class width, although the seal in the photo is about 2 m wider. The method misses the kerb there, and the street is drawn as before.
+- **Ottawa, Zürich and Luxembourg:** the measured width lies between the class width and the real one. The widest streets (tram streets in Zürich, a four-lane road in Luxembourg) are still drawn too narrow.
+- **On none of the 40 streets does the measured edge lie clearly outside the seal.** Away from New Zealand the method errs towards too narrow, which is the safe side: buildings, fences and trees keep their place.
+
 ### What changes in the products
 
 | | Road surface area | Transport layer | Other layers |
@@ -116,15 +135,14 @@ Close views along measured streets, without and with: `docs/evidence/street-real
 
 ## Limitations
 
-- **Coverage.** Between 15% and 31% of street length is measured at the three sites. The rest keeps the class width, so a town still has streets drawn too narrow. The measurement only ever widens, so a street that is not measured is no worse than before.
+- **Coverage.** Between 15% and 31% of street length is measured at the three New Zealand sites, and less elsewhere. The rest keeps the class width, so a town still has streets drawn too narrow. The measurement only ever widens, so a street that is not measured is no worse than before.
 - **One width, centred on the mapped centreline.** A street with parking on one side, or a centreline mapped off-centre, is drawn the right width in the wrong place by up to a metre or two. Offsets for each side are the planned second step. They need a change in every stage that draws a road edge, to be agreed with the Phase 2 and M12 agents.
 - **One width a street feature.** Where the parts of one mapped street measure differently, the median is used.
 - **Kerb to kerb includes parking bays and painted medians.** The carriageway is drawn that wide, and the lane markings spread over it.
 - **A footpath mapped inside the real carriageway disappears** under the wider street (3 at Kaiapoi).
 - **A 1 m ground model blurs a kerb.** A low or flush kerb, or one under trees, is not found. LiDAR points could find more on dense surveys, at the cost of a second method.
-- **Evidence is three New Zealand sites.** Streets with open drains, swales or no kerb (common outside towns and in other countries) are expected not to measure, which leaves them as they are. That has not been tested on such a site.
+- **Built evidence is three New Zealand sites.** Five sites in four other countries were measured and checked against their photos, but not built. There the share measured is lower (2% to 17% of street length) and the measured width tends to fall short of the real one. Streets with open drains, swales or no kerb are expected not to measure, which leaves them as they are.
 - **The settings are first values.** The 3 cm drop, 4 cm rise, 1 m agreement and 30 m minimum part were set on these sites and checked by eye against the photo, not fitted to surveyed kerb lines.
-- **Sites on other providers' 1 m models** (United States, Canada, Luxembourg, Switzerland) are switched on by the same rule and have not been built with it yet.
 
 ## Alternatives considered
 

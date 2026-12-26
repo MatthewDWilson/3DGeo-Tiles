@@ -583,17 +583,22 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Checked against the orthophoto on 14 measured streets:** the measured edge lies on the kerb line, and takes in parking bays where a street has them. Images on the pull-request branch: `evidence/street-realism/widths/ortho-kaiapoi.jpg`, `ortho-christchurch.jpg`, `ortho-porirua.jpg`.
 - **Product changes:** Kaiapoi road area 624,977 m² to 667,257 m² (+6.8%). No building was lost or gained at any site. Product size changes by under 0.1%.
 - **Seen from 14 m:** the wider carriageway reaches the mapped footpaths. Image on the pull-request branch: `evidence/street-realism/widths/pairs.jpg`.
+- **Five sites outside New Zealand, measured but not built:** 14% of street length at Tucson (median widening 6.0 m), 17% at Burlington (0.5 m), 5% at Ottawa (2.0 m), 8% at Zürich (1.5 m) and 2% at Luxembourg (1.0 m). On eight streets at each, drawn over the orthophoto:
+  - at Tucson the measured edge lies on or close to the edge of the seal;
+  - at Burlington the method misses the kerb, and the streets stay at about their class width;
+  - at Ottawa, Zürich and Luxembourg the measured width lies between the class width and the real one;
+  - on none of the 40 does the measured edge lie clearly outside the seal.
 - **Tried and not adopted:** a rule that looks only for the rise at the kerb measured 2% of street length at Kaiapoi against 31%.
 
 ### Limitations and open questions
 
-- **Most street length is not measured:** 69% to 85% at the three sites keeps its class width. No gutter shows in the 1 m ground model on rural roads, embankments, streets that fall to one side and streets with low kerbs. A town therefore still has streets drawn too narrow.
+- **Most street length is not measured:** 69% to 85% at the three sites keeps its class width. No gutter shows in the 1 m ground model on rural roads, embankments, streets that fall to one side and streets with low kerbs. A town therefore still has streets drawn too narrow. Outside New Zealand the share measured is lower still.
 - **The width is centred on the mapped centreline.** Where the centreline is off-centre, or a street has parking on one side, the street is the right width in the wrong place by up to a metre or two. Offsets for each side are the planned second step and need a change in every stage that draws a road edge.
 - **Lane markings do not follow.** A street now 13 m wide still carries one centre line.
 - **Kerb to kerb includes parking bays and painted medians.**
 - **A footpath mapped inside the real carriageway disappears** under the wider street (3 footpaths and 1 cycleway at Kaiapoi).
 - **The settings are first values,** checked by eye against the photo, not fitted to surveyed kerb lines.
-- **Evidence is three New Zealand sites.** Sites on other providers' 1 m models (United States, Canada, Luxembourg, Switzerland) are switched on by the same rule and have not been built with it. Streets with open drains or no kerb are expected not to measure, which has not been tested.
+- **Built evidence is three New Zealand sites.** The five sites in other countries were measured and checked against their photos, but not built. Streets with open drains or no kerb are expected not to measure, which has not been tested.
 - **The widest measured street (19.0 m, Kaiapoi) lies outside the orthophoto** and could not be checked.
 - **Existing sites keep their old source locks.** For those the build reads the ground model's grid from the shipped source list. A copy of the software installed without that list measures nothing from an old lock until the sources are fetched again.
 
@@ -658,7 +663,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 
 **Open technical questions**
 
-- [ ] Street widths: 69% to 85% of street length is still at its class width. Next steps are offsets for each side, lane markings that follow the width, and a build on a site outside New Zealand.
+- [ ] Street widths: 69% to 85% of street length is still at its class width at the New Zealand sites, and more elsewhere. Next steps are offsets for each side, lane markings that follow the width, a full build on a site outside New Zealand, and the reason the kerb is missed at Burlington.
 - [ ] Kerbs stay at the modelled edge. Kerb steps in LiDAR are not a basis for placing them.
 - [ ] Whether central Christchurch has low or flush kerbs (not checked).
 - [ ] Contact shadows do not reach the road layer.
