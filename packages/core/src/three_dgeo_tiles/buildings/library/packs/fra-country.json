@@ -26,23 +26,27 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#d9c9a8",
        "weight": 0.2
       },
       {
-       "colour": "#ead9a0",
+       "colour": "#c9c6bd",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a8a39c",
        "weight": 0.1
       },
       {
-       "colour": "#d9b67a",
-       "weight": 0.08
+       "colour": "#ead9a0",
+       "weight": 0.03
       },
       {
-       "colour": "#c9c6bd",
-       "weight": 0.07
+       "colour": "#d9b67a",
+       "weight": 0.03
       }
      ]
     },
@@ -790,11 +794,11 @@
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
-       "colour": "#6b4a3a",
-       "weight": 0.1
+       "colour": "#c88a68",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.5
