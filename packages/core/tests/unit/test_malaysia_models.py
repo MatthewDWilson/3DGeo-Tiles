@@ -58,13 +58,13 @@ def _lobes(m: inst.Model, facts: dict[str, Any]) -> list[np.ndarray]:
             if np.isin(np.flatnonzero(lab == i), used).any()]  # fmt: skip
 
 
-def _bare_bole(m: inst.Model, f: dict[str, Any], above: float) -> None:
+def _bare_bole(m: inst.Model, f: dict[str, Any], above: float, hang: float = 0.0) -> None:
     """Nothing wider than the bole between ``above`` and 1 m under the bole's top, and no
-    foliage below the bole's top: a clear bole."""
+    foliage more than ``hang`` below the bole's top: a clear bole."""
     bark = _metres(m, f, "bark")
     mid = bark[(bark[:, 1] > above) & (bark[:, 1] < f["bole"] - 1.0)]
     assert len(mid) and np.hypot(mid[:, 0], mid[:, 2]).max() < 0.7 * f["dbh"] + 0.05
-    assert _metres(m, f, "leaves")[:, 1].min() > f["bole"]
+    assert _metres(m, f, "leaves")[:, 1].min() > f["bole"] - hang
 
 
 def test_models_listed() -> None:
@@ -120,7 +120,8 @@ def test_emergents_have_a_clear_bole_and_buttresses(name: str) -> None:
     buttresses reach out past the trunk at the ground."""
     for sd in (1, 2, 3):
         m, f = MAKERS[name](sd)
-        _bare_bole(m, f, f["buttress_h"] + 1.0)
+        # (the chengal's crown hangs round the bole's top to hide the limbs' bases)
+        _bare_bole(m, f, f["buttress_h"] + 1.0, 1.5 if name == "chengal" else 0.0)
         foot = _metres(m, f, "bark")
         foot = foot[foot[:, 1] < 0.3]
         assert np.hypot(foot[:, 0], foot[:, 2]).max() > f["dbh"] / 2 + 0.8
@@ -360,6 +361,49 @@ def test_chengal_dome_is_filled_so_the_limbs_show_only_from_below() -> None:
             seen = (bark & ~leaf & under).sum() / max(int((bark & under).sum()), 1)
             assert seen <= 0.05, (sd, ax, seen)
             assert (bark & ~under).any()  # the limbs and bole under the dome
+
+
+def test_chengal_straight_limbs_hidden_under_a_deep_crown() -> None:
+    """The M12 agent's gallery review (report section 3.4): straight branches at 40-65
+    degrees from vertical, with no outward bow and turn-up, under a crown 40% of the
+    height deep whose lower foliage reaches down to the crown base (about 60% of the
+    height) and hides the limbs' bases. On every seed, seen from either side, the bark
+    showing (not behind foliage) above the crown base and within the crown's width is at
+    most 5% of the foliage's area, and each limb is straight (its path at most 5% of its
+    length off its chord)."""
+    for sd in (501, *range(20)):
+        m, f = my._chengal(sd)
+        assert 0.52 - 1e-9 <= f["bole"] / f["height"] <= 0.68 + 1e-9
+        assert f["crown_base"] == f["bole"]  # the crown starts at the bole's top
+        assert _metres(m, f, "leaves")[:, 1].min() < f["bole"] + 0.5  # its foliage hangs there
+        for path in f["limb_paths"]:
+            d = path[-1] - path[0]
+            ln = float(np.linalg.norm(d))
+            el = math.degrees(math.atan2(d[1], math.hypot(d[0], d[2])))
+            assert 25.0 - 1e-6 <= el <= 50.0 + 1e-6  # 40-65 degrees from vertical
+            rel = path - path[0]
+            off = np.linalg.norm(rel - np.outer(rel @ d / ln, d / ln), axis=1)
+            assert off.max() <= 0.05 * ln  # straight: no bow, no turn-up
+        for ax in (0, 2):
+            leaf, bark, _ = _side_masks(m, f, ax)
+            rows = (f["top"] - (np.arange(leaf.shape[0]) + 0.5) * 0.1)[:, None]
+            cols = np.flatnonzero(leaf.any(axis=0))
+            inside = np.zeros_like(leaf)
+            inside[:, cols.min() : cols.max() + 1] = True
+            seen = bark & ~leaf & inside & (rows > f["crown_base"])
+            assert seen.sum() <= 0.05 * leaf.sum(), (sd, ax, seen.sum() / leaf.sum())
+    # straightness, on the drawn bark: every limb tube's centre line is its chord
+    m, f = my._chengal(501)
+    bark = _metres(m, f, "bark")
+    for path in f["limb_paths"]:
+        p0, p1 = path[0], path[-1]
+        ln = float(np.linalg.norm(p1 - p0))
+        u = (p1 - p0) / ln
+        t = (bark - p0) @ u
+        near = bark[(t > 0.05 * ln) & (t < 0.95 * ln)]
+        off = np.linalg.norm(near - p0 - np.outer((near - p0) @ u, u), axis=1)
+        # the limb's own ring sits within its radius of the chord: no bow
+        assert np.sort(off)[: 7 * 2].max() < 0.05 * ln
 
 
 def test_hopea_flying_buttresses_and_stilt_roots() -> None:

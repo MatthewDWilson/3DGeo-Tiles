@@ -92,10 +92,13 @@ angles** are judgements or the report's estimates throughout: no source gives on
     *Hopea*'s crown "hemispherical, with many small straight branches radiating from the
     bole apex" (PROSEA Hopea-m), the report proposes (judgement) an even hemispherical
     dome on 8-14 medium, straight branches leaving the bole top at 40-65 degrees from
-    vertical, 18 ± 5 m across at 48 m, dense foliage. Here the dome is a half-ellipsoid
-    about as deep as its radius on a rounded underside half as deep, its foliage clumps
-    spread evenly over its shell (dart throwing), dense enough that, seen from the side,
-    the limbs show only under it (judgement; tested). This is the weakest-supported form
+    vertical, 18 ± 5 m across at 48 m, 40% of the height deep, dense foliage. Here the
+    crown is a rounded ellipsoid from just under the bole's top to the tree's top (deeper
+    than a hemisphere, so its lower foliage hides the limbs' bases from the side), its
+    foliage clumps spread evenly over its shell (dart throwing); the limbs are straight
+    from the bole's top to three quarters of the way to the crown's surface, with straight
+    branchlets to the clumps (judgements; the side view and the straightness are tested).
+    This is the weakest-supported form
     here; the report asks for it to be checked against photographs. Its dark green is
     for the leaf texture (no new material here).
   The report's 20% "irregular and low-branched" variant (clear bole 8-15 m; an estimate)
@@ -406,30 +409,29 @@ def _chengal(seed: int) -> tuple[Model, dict[str, Any]]:
     heights = _buttresses(b, rng, r, n_b, b_h, 4.0, lambda hk: reach * rng.uniform(0.85, 1.15),
                           (0.4, 0.55), (0.6, 1.4), 0.3, 1.5, 0.1)  # fmt: skip
     top_r = _bole(b, r, bole, rng.uniform(0.85, 0.93), 0.12)
-    # the dome: ``crown_r`` across, a half-ellipsoid about as deep as its radius on a
-    # rounded underside half as deep, its top at the tree's top; the
-    # limbs radiate from the bole's top to under it (the dome's shape and fill are
-    # judgements: no source describes the crown)
-    cr = 0.2 * crown_r  # foliage clump (half-width; its lobes reach about 1.6 x that)
+    # the crown: an ellipsoid ``crown_r`` across from just under the bole's top to the
+    # tree's top (40 ± 8% of the height deep), so its lower foliage hangs down to the crown
+    # base (the bole's top) and hides the limbs' bases from the side (the shape and fill
+    # are judgements: no source describes the crown)
+    cr = 0.22 * crown_r  # foliage clump (half-width; its lobes reach about 1.6 x that)
+    y_base = bole - 1.0  # the lowest foliage wraps the bole's top and the limbs' bases
+    yc, ax_v = (y_base + h) / 2, (h - y_base) / 2
     rr0 = crown_r - 1.5 * cr
-    up_v = 0.95 * crown_r - 1.2 * cr
-    yc = h - 0.95 * crown_r
-    dn_v = 0.5 * crown_r
 
     def shell(th: float, ph: float, inset: float) -> F:  # th from the top, 0-pi
-        v = up_v if th < math.pi / 2 else dn_v
+        vv = ax_v - (1.2 if th < math.pi / 2 else 0.6) * cr
         p: F = np.array([math.sin(th) * math.cos(ph) * rr0 * inset,
-                         yc + math.cos(th) * v * inset,
+                         yc + math.cos(th) * vv * inset,
                          math.sin(th) * math.sin(ph) * rr0 * inset])  # fmt: skip
         return p
 
-    # clump centres spread evenly over the dome's shell (dart throwing, at least 1.4 x a
+    # clump centres spread evenly over the crown's shell (dart throwing, at least 1.4 x a
     # clump's half-width apart, up to 15% inside it)
     clumps: list[F] = [shell(0.0, 0.0, 1.0)]
     for _ in range(3000):
         th = math.acos(rng.uniform(-1.0, 1.0))
         p = shell(th, rng.uniform(0, 2 * math.pi), rng.uniform(0.85, 1.0))
-        if all(float(np.linalg.norm(p - q)) >= 1.4 * cr for q in clumps):
+        if all(float(np.linalg.norm(p - q)) >= 1.25 * cr for q in clumps):
             clumps.append(p)
     groups = _by_azimuth(rng, [q for q in clumps if math.hypot(q[0], q[2]) > 0.3 * crown_r],
                          n_limbs)  # fmt: skip
@@ -439,9 +441,32 @@ def _chengal(seed: int) -> tuple[Model, dict[str, Any]]:
             k = min(range(n_limbs), key=lambda i: abs(math.remainder(
                 az - math.atan2(*np.mean(groups[i], axis=0)[[2, 0]]), 2 * math.pi)))  # fmt: skip
             groups[k].append(q)
+    # the limbs: straight, from the bole's top at 40-65 degrees from vertical towards their
+    # run of clumps, out to three quarters of the way to the crown's surface; straight
+    # branchlets from the limb's outer part to each clump
+    base = UP * (bole - top_r * 0.2)
     limb_r = top_r * rng.uniform(0.28, 0.36)
-    deps, _ = _limbs(b, rng, UP * (bole - top_r * 0.2), groups, (25.0, 50.0), limb_r,
-                     crown_r * 0.5, (0.5, 0.8), 0.0, 7)  # fmt: skip
+    deps: list[float] = []
+    limbs: list[F] = []
+    s_all = np.linspace(0.0, 3.0 * max(crown_r, ax_v), 400)
+    for grp in groups:
+        g_c = np.mean(grp, axis=0)
+        o = out(math.atan2(g_c[2], g_c[0]) + rng.uniform(-0.1, 0.1))
+        el = rng.uniform(25.0, 50.0)
+        deps.append(el)
+        d = o * math.cos(math.radians(el)) + UP * math.sin(math.radians(el))
+        e = np.hypot(s_all * math.cos(math.radians(el)) / crown_r,
+                     (base[1] + s_all * math.sin(math.radians(el)) - yc) / ax_v)  # fmt: skip
+        inside = np.flatnonzero(e <= 0.75)
+        ln = float(s_all[inside[-1]] if len(inside) else s_all[int(np.argmin(e))])
+        path = np.array([base + d * ln * t for t in (0.0, 0.35, 0.7, 1.0)])
+        b.tube(BARK, path, np.linspace(limb_r, limb_r * 0.45, 4), 7, v_scale=0.5)
+        limbs.append(path)
+        for q in grp:
+            t = float(np.clip((q - base) @ d / ln, 0.4, 1.0))
+            p0 = base + d * ln * t
+            r0 = max(0.03, limb_r * (1.0 - 0.55 * t) * 0.5)
+            b.tube(BARK, np.array([p0, q]), [r0, 0.03], 5, v_scale=0.5)
     for q in clumps:
         clump(b, rng, q, cr * rng.uniform(0.9, 1.1), 0.75, 3, LEAF)
     m = b.model("chengal", f"{SRC}.chengal(seed={seed})")
@@ -449,13 +474,14 @@ def _chengal(seed: int) -> tuple[Model, dict[str, Any]]:
                              "crown_r": crown_r, "depth": depth, "buttresses": float(n_b),
                              "buttress_h": max(heights), "reach": reach,
                              "limbs": float(n_limbs), "limb_el_min": min(deps),
-                             "limb_el_max": max(deps), "clumps": len(clumps)}  # fmt: skip
+                             "limb_el_max": max(deps), "clumps": len(clumps),
+                             "crown_base": bole, "limb_paths": limbs}  # fmt: skip
     return m, facts
 
 
 def chengal(seed: int = 501) -> Model:
     """Chengal (*Neobalanocarpus heimii*): a long, straight bole on tall, stout buttresses
-    under an even, hemispherical dome of many straight radiating branches (the crown
+    under an even, dense, rounded crown of many straight radiating branches (the crown
     inferred from the genus's affinity with *Hopea*)."""
     return _chengal(seed)[0]
 
