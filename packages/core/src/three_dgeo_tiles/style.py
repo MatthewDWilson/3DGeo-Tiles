@@ -9,6 +9,10 @@
 - :attr:`Style.sha256` is the hash of the canonical JSON; style-consuming stages put it
   in their fingerprint (§5.8), so changing the style re-runs only them.
 - Scope is advisory: a profile whose scope excludes the AOI logs a warning only.
+- ``building.pack`` (ADR 0115: ``{"id", "min_confidence"}``) names a building style pack
+  in the library (``buildings/library/packs/<id>.json``): it is loaded and validated
+  with the style, and :meth:`Style.pack_looks` gives a building's look list. Without the
+  key nothing here changes a draw.
 """
 
 from __future__ import annotations
@@ -29,10 +33,55 @@ from three_dgeo_tiles.logging import get_logger
 log = get_logger(__name__)
 
 WEIGHT_TOL = 1e-6
+#: ADR 0115 section 3: the archetype confidence a pack's archetype list needs when neither
+#: ``building.pack.min_confidence`` nor ``facade_group_from_archetype.min_confidence``
+#: (ADR 0077) gives one. 0.5 is the value the shipped styles use there, so ``unknown``
+#: (0.2) never reaches an archetype list.
+PACK_MIN_CONFIDENCE = 0.5
+#: The evidence entry a calibrated profile (ADR 0083) writes for its measured roof palette.
+MEASURED_ROOF_PALETTE = "building.roof_fallback_palette"
 
 
 class StyleError(ValueError):
     pass
+
+
+#: Loaded building style packs by id (loaded once per process; tests may insert one).
+_PACKS: dict[str, Mapping[str, Any]] = {}
+
+
+def building_pack(pack_id: str) -> Mapping[str, Any]:
+    """The building style pack ``pack_id`` from the library, validated against its schema
+    and the materials, with its shared looks filled in (ADR 0115). Raises StyleError."""
+    if pack_id not in _PACKS:
+        from three_dgeo_tiles.buildings.packs import PackError, load_pack, pack_ids
+
+        known = pack_ids()
+        if pack_id not in known:
+            near = [p for p in known if p[:3] == pack_id[:3]]
+            hint = f"packs for {pack_id[:3]}: {', '.join(near)}" if near else f"{len(known)} packs"
+            raise StyleError(
+                f"building.pack: unknown building style pack {pack_id!r} ({hint}; see "
+                "buildings/library/packs/)"
+            )
+        try:
+            _PACKS[pack_id] = load_pack(pack_id)
+        except PackError as e:
+            raise StyleError(f"building.pack: {e}") from None
+    return _PACKS[pack_id]
+
+
+def when_matches(
+    when: Mapping[str, Any] | None, context: str | None, group: str, archetype: str | None
+) -> bool:
+    """The ``context_rules`` matcher (ADR 0072, 0075): every key given must hold."""
+    if not when:
+        return True
+    if "context" in when and context not in when["context"]:
+        return False
+    if "facade_group" in when and group not in when["facade_group"]:
+        return False
+    return not ("archetype" in when and archetype not in when["archetype"])
 
 
 def default_style_path() -> Path:
@@ -110,15 +159,81 @@ class Style:
         with facade ``group``: the first matching ``context_rules`` entry merged over the
         base section, and that rule's ID; else the base section and None (ADR 0072)."""
         for rule in self.doc.get("context_rules") or ():
-            when = rule["when"]
-            if "context" in when and context not in when["context"]:
-                continue
-            if "facade_group" in when and group not in when["facade_group"]:
-                continue
-            if "archetype" in when and archetype not in when["archetype"]:  # ADR 0075
+            if not when_matches(rule["when"], context, group, archetype):
                 continue
             return merged_building(self.doc["building"], rule), str(rule["id"])
         return self.doc["building"], None
+
+    @property
+    def pack_id(self) -> str | None:
+        """The building style pack the style names (``building.pack.id``, ADR 0115), or None."""
+        pack = self.doc["building"].get("pack")
+        return None if pack is None else str(pack["id"])
+
+    @property
+    def pack_min_confidence(self) -> float:
+        """The archetype confidence a pack's archetype list needs (ADR 0115 sections 3 and
+        6): ``building.pack.min_confidence`` when given; else the ``min_confidence`` of
+        ``facade_group_from_archetype`` (ADR 0077, default 0) when the style has that
+        option; else :data:`PACK_MIN_CONFIDENCE`."""
+        pack = self.doc["building"].get("pack") or {}
+        if "min_confidence" in pack:
+            return float(pack["min_confidence"])
+        opt = self.doc["building"].get("facade_group_from_archetype")
+        if opt:
+            return float(opt.get("min_confidence", 0.0))
+        return PACK_MIN_CONFIDENCE
+
+    def pack_looks(
+        self,
+        archetype: tuple[str, float, str] | None,
+        group: str,
+        context: str | None,
+    ) -> list[tuple[Mapping[str, Any], float]]:
+        """A building's look list from the style's pack, as ``(look, weight)`` with the
+        weights normalised (ADR 0115 section 3); empty without a pack or a list.
+
+        The list is the one under the building's archetype when its confidence reaches
+        :attr:`pack_min_confidence` and the pack has one; else the one under its facade
+        ``group``. Looks whose ``when`` does not match are dropped and the weights
+        renormalised; if none match, the whole list is used."""
+        pid = self.pack_id
+        if pid is None:
+            return []
+        looks_by_key = building_pack(pid)["looks"]
+        looks: Sequence[Mapping[str, Any]] = ()
+        name = archetype[0] if archetype is not None else None
+        if archetype is not None and archetype[1] >= self.pack_min_confidence:
+            looks = looks_by_key.get(archetype[0]) or ()
+        if not looks:
+            looks = looks_by_key.get(group) or ()
+        if not looks:
+            return []
+        kept = [lk for lk in looks if when_matches(lk.get("when"), context, group, name)]
+        kept = kept or list(looks)
+        weights = _normalise([float(lk["weight"]) for lk in kept], f"{pid}: looks")
+        return list(zip(kept, weights, strict=True))
+
+    @property
+    def pack_sha256(self) -> str | None:
+        """The pack's content hash for the buildings fingerprint (its file, the materials
+        and the shared looks it draws on; ADR 0115 section 6), or None without a pack."""
+        pid = self.pack_id
+        if pid is None:
+            return None
+        from three_dgeo_tiles.buildings.packs import pack_sha256
+
+        return pack_sha256(pid)
+
+    def roof_palette_measured(self, section: Mapping[str, Any]) -> bool:
+        """Whether ``section``'s roof fallback palette is a calibrated profile's measured
+        palette (ADR 0083): the profile's ``evidence.measured`` lists it, and no context
+        rule replaced it."""
+        measured = (self.doc.get("evidence") or {}).get("measured") or ()
+        if not any(str(m).split(":", 1)[0].strip() == MEASURED_ROOF_PALETTE for m in measured):
+            return False
+        base = self.doc["building"]["roof_fallback_palette"]
+        return canonical(section["roof_fallback_palette"]) == canonical(base)
 
     def facade_group(self, group: str, archetype: tuple[str, float, str] | None) -> str:
         """The facade group for a building whose mapped class gave ``group``: with the
@@ -246,6 +361,14 @@ def pick_variant(rng: np.random.Generator, variants: Sequence[Mapping[str, Any]]
     return int(rng.choice(len(variants), p=w))
 
 
+def pick_look(
+    rng: np.random.Generator, looks: Sequence[tuple[Mapping[str, Any], float]]
+) -> Mapping[str, Any]:
+    """A weighted choice from :meth:`Style.pack_looks` (one draw from ``rng``)."""
+    w = _normalise([wt for _, wt in looks], "looks")
+    return looks[int(rng.choice(len(looks), p=w))][0]
+
+
 def pick_weighted(rng: np.random.Generator, weights: Mapping[str, float]) -> str:
     keys = sorted(weights)
     w = _normalise([weights[k] for k in keys], "weights")
@@ -286,6 +409,8 @@ def validate_style(doc: Mapping[str, Any], schema: Mapping[str, Any]) -> None:
     tids = [r["id"] for r in doc["tree"].get("context_rules") or ()]
     if len(tids) != len(set(tids)):
         raise StyleError("tree.context_rules: rule IDs must be unique")
+    if doc["building"].get("pack") is not None:  # ADR 0115: an unknown or bad pack fails here
+        building_pack(str(doc["building"]["pack"]["id"]))
 
 
 def _validate_tree(t: Mapping[str, Any], where: str) -> None:
