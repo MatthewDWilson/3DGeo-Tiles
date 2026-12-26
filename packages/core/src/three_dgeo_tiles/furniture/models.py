@@ -49,6 +49,8 @@ MATERIALS: dict[str, dict[str, Any]] = {
     "lens_amber": {"texture": None, "alpha": False, "color": [0.85, 0.55, 0.08, 1.0]},
     "lens_green": {"texture": None, "alpha": False, "color": [0.10, 0.55, 0.28, 1.0]},
     "signal_yellow": {"texture": None, "alpha": False, "color": [0.88, 0.70, 0.10, 1.0]},
+    # Small street objects (ADR 0124): the green of a bin.
+    "bin_green": {"texture": None, "alpha": False, "color": [0.16, 0.36, 0.22, 1.0]},
     # Parked cars (ADR 0116): one body material per paint colour, and one dark
     # material for the glass and the tyres (a third material costs 0.6 KB per model per tile).
     "glass": {"texture": None, "alpha": False, "color": [0.10, 0.13, 0.16, 1.0]},
@@ -321,6 +323,136 @@ def traffic_signal_fr() -> Model:
     return _model("traffic_signal_fr", m)
 
 
+def fire_hydrant() -> Model:
+    """A red pillar hydrant, 0.72 m tall, with two side outlets and one facing +z."""
+    m = _Mesh()
+    m.post("sign_red", 0.0, 0.05, 0.13)
+    m.post("sign_red", 0.05, 0.62, 0.09)
+    m.post("sign_red", 0.62, 0.72, 0.11, 0.05, base=True)
+    m.box("sign_red", (-0.16, 0.42, -0.04), (0.16, 0.5, 0.04))
+    m.box("sign_red", (-0.05, 0.38, 0.08), (0.05, 0.48, 0.17))
+    return _model("fire_hydrant", m)
+
+
+def fire_hydrant_plate() -> Model:
+    """An underground hydrant as it shows at the surface: a yellow cover plate, 0.4 m
+    square, as in New Zealand, Britain, Ireland and Australia."""
+    m = _Mesh()
+    m.box("sign", (-0.2, 0.0, -0.2), (0.2, 0.02, 0.2))
+    return _model("fire_hydrant_plate", m)
+
+
+def _slot(m: _Mesh, half: float, y: float, z: float) -> None:
+    """A dark posting slot ``2 * half`` wide on a front at ``z``."""
+    m.box("dark", (-half, y, z), (half, y + 0.03, z + 0.006))
+
+
+def post_box() -> Model:
+    """A red post box on a post, 1.45 m tall, its slot facing +z."""
+    m = _Mesh()
+    m.post("dark", 0.0, 0.9, 0.05)
+    m.box("sign_red", (-0.22, 0.9, -0.16), (0.22, 1.45, 0.16))
+    _slot(m, 0.14, 1.28, 0.16)
+    return _model("post_box", m)
+
+
+def post_box_us() -> Model:
+    """A blue collection box as in the USA: a wide body on four short legs with a
+    stepped, rounded top, 1.18 m tall, facing +z."""
+    m = _Mesh()
+    for x in (-0.25, 0.21):
+        for z in (-0.22, 0.18):
+            m.box("dark", (x, 0.0, z), (x + 0.04, 0.12, z + 0.04))
+    m.box("paint_blue", (-0.28, 0.12, -0.25), (0.28, 1.0, 0.25))
+    m.box("paint_blue", (-0.28, 1.0, -0.18), (0.28, 1.12, 0.18))
+    m.box("paint_blue", (-0.28, 1.12, -0.09), (0.28, 1.18, 0.09))
+    _slot(m, 0.2, 0.9, 0.25)
+    return _model("post_box_us", m)
+
+
+def post_box_yellow() -> Model:
+    """A yellow post box on a pedestal, 1.35 m tall, as in France, Germany and much of
+    Europe. Its slot faces +z."""
+    m = _Mesh()
+    m.box("dark", (-0.12, 0.0, -0.1), (0.12, 0.7, 0.1))
+    m.box("sign", (-0.24, 0.7, -0.17), (0.24, 1.35, 0.17))
+    _slot(m, 0.16, 1.18, 0.17)
+    return _model("post_box_yellow", m)
+
+
+def post_box_pillar() -> Model:
+    """A red pillar box as in Britain: a round pillar with a domed cap, 1.6 m tall,
+    its slot facing +z."""
+    m = _Mesh()
+    m.post("dark", 0.0, 0.12, 0.21)
+    m.post("sign_red", 0.12, 1.45, 0.2)
+    m.post("sign_red", 1.45, 1.6, 0.23, 0.08, base=True)
+    _slot(m, 0.07, 1.2, 0.2)
+    return _model("post_box_pillar", m)
+
+
+def drinking_fountain() -> Model:
+    """A steel drinking fountain: a pedestal with a bowl, 0.95 m tall."""
+    m = _Mesh()
+    m.post("steel", 0.0, 0.85, 0.09, 0.07)
+    m.post("steel", 0.85, 0.95, 0.07, 0.17, base=True)
+    return _model("drinking_fountain", m)
+
+
+def vending_machine() -> Model:
+    """A vending machine, 1 m wide and 1.83 m tall, its dark window facing +z."""
+    m = _Mesh()
+    m.box("paint_white", (-0.5, 0.0, -0.4), (0.5, 1.83, 0.4))
+    m.box("glass", (-0.42, 0.6, 0.4), (0.42, 1.7, 0.41))
+    return _model("vending_machine", m)
+
+
+def information_board() -> Model:
+    """An information board: a white panel between two timber posts, 1.9 m tall,
+    facing +z."""
+    m = _Mesh()
+    for x in (-0.62, 0.54):
+        m.box("timber", (x, 0.0, -0.04), (x + 0.08, 1.9, 0.04))
+    m.box("sign_white", (-0.54, 1.0, -0.02), (0.54, 1.8, 0.02))
+    return _model("information_board", m)
+
+
+def recycling_bin() -> Model:
+    """A green recycling bin with a yellow lid, 1.05 m tall."""
+    m = _Mesh()
+    m.box("bin_green", (-0.3, 0.0, -0.35), (0.3, 0.95, 0.35))
+    m.box("sign", (-0.32, 0.95, -0.37), (0.32, 1.05, 0.37))
+    return _model("recycling_bin", m)
+
+
+def waste_container() -> Model:
+    """A large green waste container on wheels with a dark lid, 1.8 m long."""
+    m = _Mesh()
+    for x in (-0.8, 0.68):
+        for z in (-0.5, 0.42):
+            m.box("dark", (x, 0.0, z), (x + 0.12, 0.15, z + 0.08))
+    m.box("bin_green", (-0.9, 0.15, -0.55), (0.9, 1.15, 0.55))
+    m.box("dark", (-0.92, 1.15, -0.57), (0.92, 1.25, 0.57))
+    return _model("waste_container", m)
+
+
+def charging_station() -> Model:
+    """A charging post for electric cars: a slim white pedestal, 1.45 m tall, its dark
+    screen facing +z."""
+    m = _Mesh()
+    m.box("paint_white", (-0.12, 0.0, -0.1), (0.12, 1.45, 0.1))
+    m.box("glass", (-0.09, 1.0, 0.1), (0.09, 1.3, 0.106))
+    return _model("charging_station", m)
+
+
+def street_cabinet() -> Model:
+    """A grey street cabinet on a dark plinth, 1.1 m wide and 1.15 m tall."""
+    m = _Mesh()
+    m.box("dark", (-0.57, 0.0, -0.22), (0.57, 0.05, 0.22))
+    m.box("steel", (-0.55, 0.05, -0.2), (0.55, 1.15, 0.2))
+    return _model("street_cabinet", m)
+
+
 def _hoop(m: _Mesh, z: float) -> None:
     for x in (-0.35, 0.35):
         m.post("steel", 0.0, 0.78, 0.025, x=x, z=z)
@@ -466,16 +598,29 @@ GENERATED_MODELS: dict[str, Callable[[], Model]] = {
     "bollard": bollard,
     "bus_shelter": bus_shelter,
     "bus_stop": bus_stop,
+    "charging_station": charging_station,
+    "drinking_fountain": drinking_fountain,
+    "fire_hydrant": fire_hydrant,
+    "fire_hydrant_plate": fire_hydrant_plate,
     "give_way_sign": give_way_sign,
+    "information_board": information_board,
     "path_lamp": path_lamp,
+    "post_box": post_box,
+    "post_box_pillar": post_box_pillar,
+    "post_box_us": post_box_us,
+    "post_box_yellow": post_box_yellow,
     "power_pole": power_pole,
+    "recycling_bin": recycling_bin,
     "stop_sign": stop_sign,
+    "street_cabinet": street_cabinet,
     "street_lamp": street_lamp,
     "traffic_signal": traffic_signal,
     "traffic_signal_fr": traffic_signal_fr,
     "traffic_signal_us": traffic_signal_us,
     "traffic_signal_us_left": traffic_signal_us_left,
+    "vending_machine": vending_machine,
     "waste_basket": waste_basket,
+    "waste_container": waste_container,
 }
 
 
@@ -500,6 +645,24 @@ def signal_model(country: str, override: str | None = None, traffic_side: str = 
     if name not in GENERATED_MODELS:
         raise ValueError(f"furniture: unknown signal model {name!r}")
     return str(name)
+
+
+COUNTRIES_PATH = LIBRARY_DIR / "countries.json"
+
+
+def country_models() -> Mapping[str, Mapping[str, str]]:
+    """``library/countries.json``: for a model, the model that stands for it in a
+    country (ADR 0124)."""
+    doc = json.loads(COUNTRIES_PATH.read_text(encoding="utf-8"))
+    models: Mapping[str, Mapping[str, str]] = doc["models"]
+    return models
+
+
+def country_model(model: str, country: str) -> str:
+    """``model`` as it looks in a region's ``country`` (ISO 3166-1 alpha-2): the entry
+    of ``countries.json``, or ``model`` itself. A style that names a country's model
+    directly keeps it everywhere, since only the general names have entries."""
+    return str(country_models().get(model, {}).get(country.upper(), model))
 
 
 def model_table() -> Mapping[str, Mapping[str, Any]]:

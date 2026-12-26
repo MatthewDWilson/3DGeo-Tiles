@@ -1,7 +1,7 @@
 {
   "_note": "sha256 of every model buffer of the built library (ADR 0112). A rebuild of this VERSION must give these bytes; a change is a new VERSION with new hashes.",
   "library": "furniture",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "files": {
     "bench.bin": "1e090fee9c4ece07ee83d27780356d5a5395661d7e129612cefde1bcbd39df36",
     "bike_rack.bin": "b651315bd1015fe9adfca46c1b8081495ef15a919facbfee56359ce7650548f6",
@@ -39,15 +39,32 @@
     "car_van_red.bin": "7980cc09e0e321aec3a2a728677d25d1dd138c913117d0d185700d2f1b9b02a7",
     "car_van_silver.bin": "7980cc09e0e321aec3a2a728677d25d1dd138c913117d0d185700d2f1b9b02a7",
     "car_van_white.bin": "7980cc09e0e321aec3a2a728677d25d1dd138c913117d0d185700d2f1b9b02a7",
+    "charging_station.bin": "2ebf73577bee5da7f3023094d2a27b88d3c73704f51e2d8f1d730acd9148ad5e",
+    "drinking_fountain.bin": "882224f10be9c323cec2ac7f3a2ba49226b785ee0ff40596f32038add95843eb",
+    "fire_hydrant.bin": "62f1557af47ab41768def2e5e9569ffe93ac7666c4084825ee01e322d0fa3bd9",
+    "fire_hydrant_plate.bin": "cb7039bba08ac9531bf5f81bbf658d3b10502219232dbb6708f5f64d81f61c29",
     "give_way_sign.bin": "2e7ab5000b10ef443d2ac59f2b23d5dafe4b219b376853fad0919f3e497d6cfc",
+    "information_board.bin": "b6e479d732a2b3a202dfbfedce3bbce8a9ae698c3a9668923d9eac3149085f6c",
     "path_lamp.bin": "c2d61e6e8d967e147d37f516031cd779132a788ae81b2ef986b20d38abc77b80",
+    "post_box.bin": "3efb6b29e071ead5b9667d3cb358e527046c5fab6aa433bb27379b2992987495",
+    "post_box_pillar.bin": "8fc80da8e2bc04d67277be9f851f1d253d470ea04e731e9b08e1cc401c79a5cc",
+    "post_box_us.bin": "a45fa05b5a6d68d9ddff505a44b73f215583d1ac69367620b9f516d5f1f84484",
+    "post_box_yellow.bin": "108a7f4f458808c578f54b9f7fd6134aec2e0dc9d7094bf3e674c2d8b470c528",
     "power_pole.bin": "a13b516917d00fa64981af79824b7054b6e9f125278e99131e2d7ee336838004",
+    "recycling_bin.bin": "a7fb3ddd3e3d01caa716461ab6f0dc5e0c816b9250f89025b3ef6999e3ab80c3",
     "stop_sign.bin": "23fcc065f8200bc8a4c073ed7799cd6ed4f430a2f85e00dd949e50dbf63458e6",
+    "street_cabinet.bin": "db82101c54eedfde99360e00ef6c95410bd5fe3560585e4990446fd49bac9100",
     "street_lamp.bin": "b81fc91f701a9551bff00cb201c67a93c37b9373729a5fc60b2659c06359d17c",
     "traffic_signal.bin": "d5abfbc8158f6eaa386a8081b66131f8904d6da6f97497923c419a38c3baddd6",
     "traffic_signal_fr.bin": "7f141656c12718865bf44bc710a2a0afd397a45f88fa67cb78bf1ff621094293",
     "traffic_signal_us.bin": "e35f75524a34a6616df64ad017f7841b6e397d3f8a4f73d24d37da22ef25473f",
     "traffic_signal_us_left.bin": "5b7277567406fd8d04b5fe59911415a49cb96450f0302bb704c8a88d6f45fa77",
-    "waste_basket.bin": "5015f1dae4416dcaea229dc8939b5be80280838e2eb47f09236882aeb8a48c57"
+    "vending_machine.bin": "5fbbdb8f04c944984004e2f35ecf7f8ef03f978107f883abe8b7235e347420fb",
+    "waste_basket.bin": "5015f1dae4416dcaea229dc8939b5be80280838e2eb47f09236882aeb8a48c57",
+    "waste_container.bin": "c8280835a81f8da1f7f88af8155a0b601c61e5711b6f2f8989c8379ff263b199"
+  },
+  "tables": {
+    "countries.json": "5e2332f99eba261a3438dd7278e70792c46c3842db622c5316afcc82b94af79a",
+    "signals.json": "0494a779a99629e7b5f6225e3531fe0678f30d84b0e5b70055560b428e1bb7cb"
   }
 }

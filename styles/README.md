@@ -176,6 +176,32 @@ A style option inside `furniture`; without it there are none.
 - **Keeping left:** a model whose shape depends on the side of the road (the US mast arm) is mirrored where the region keeps left.
 - **Not drawn:** pedestrian signals, a second head on the far side, and a lit phase.
 
+## Small street objects (workstream H, ADR 0124)
+
+More mapped classes can be named in `furniture.classes`; no shipped style names them.
+
+```json
+"furniture": {
+  "classes": {
+    "fire_hydrant": "fire_hydrant",
+    "post_box": "post_box",
+    "drinking_water": "drinking_fountain",
+    "vending_machine": "vending_machine",
+    "information": "information_board",
+    "recycling": "recycling_bin",
+    "waste_disposal": "waste_container",
+    "charging_station": "charging_station",
+    "street_cabinet": "street_cabinet",
+    "utility_pole": "power_pole"
+  }
+}
+```
+
+- **Placed like other mapped furniture:** moved off the carriageway, facing the nearest street.
+- **Country models:** a general model gives way to the one for the country of the build's region, from `furniture/library/countries.json`. `fire_hydrant` becomes the yellow cover plate of an underground hydrant in NZ, GB, IE and AU. `post_box` becomes a blue box on legs in US, a red pillar in GB and a yellow box in 12 countries.
+- **Forcing one look:** name the specific model (`post_box_us`, `fire_hydrant_plate`); only general names are swapped.
+- **Not drawn yet:** gates, lift gates and blocks, which need a rule that puts them across the way.
+
 ## Pedestrian crossings (workstream H, ADR 0119)
 
 Mapped pedestrian crossings are a style option: without `road.markings.crossings` there are none, and the transport layer is what it was.
