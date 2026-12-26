@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.153.0] — 2026-12-26
+
+- Openings at mapped gates (ADR 0126): the style key `barrier.gate_gap_m` cuts a mapped fence, wall or hedge at each mapped gate within 1 m of it, by one width or by a width for each gate class, with a narrower one for gates on foot ways. No shipped style sets the key, so products are unchanged without it. With it: 59, 2 and 7 openings on the three test sites.
+
 ## [0.152.0] — 2026-12-26
 
 - Building styles (workstream I, library 0.19.0): wall and roof colours of the six New Zealand regional packs checked against Wikimedia Commons photographs and corrected where the evidence allows. Products unchanged.

@@ -427,3 +427,29 @@ def test_gate_gap_is_a_style_option_no_style_sets() -> None:
         doc["barrier"]["gate_gap_m"] = bad
         with pytest.raises(jsonschema.ValidationError):
             jsonschema.validate(doc, schema)
+
+
+def test_gate_gap_enters_the_fingerprint_only_with_the_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import json
+
+    from three_dgeo_tiles.barriers import stage as bs
+    from three_dgeo_tiles.style import default_style_path
+
+    doc = json.loads(default_style_path().read_text())
+
+    class _Style:
+        def __init__(self, doc: dict) -> None:
+            self.doc = doc
+
+        def section(self, name: str) -> dict:
+            return self.doc[name]
+
+    monkeypatch.setattr(bs, "style_of", lambda ctx: ctx)
+    st = bs.BarriersStage()
+    assert st.extra_fingerprint(_Style(doc)) is None  # type: ignore[arg-type]
+    assert st.extra_fingerprint(_Style({})) is None  # type: ignore[arg-type]
+    on = {**doc, "barrier": {**doc["barrier"], "gate_gap_m": 3.8}}
+    fp = st.extra_fingerprint(_Style(on))  # type: ignore[arg-type]
+    assert fp == {"gate_gap": rules.GATE_GAP_VERSION}
