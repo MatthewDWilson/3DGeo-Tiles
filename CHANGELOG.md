@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.161.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.23.0): a second photo pass for nine countries whose first pass was too thin (Côte d'Ivoire, Kuwait, Ethiopia, Zimbabwe, Lebanon, Oman, Tajikistan, Afghanistan, Malawi), with half-share colour corrections. Products unchanged unless a style names one of these packs.
+
 ## [0.160.0] — 2026-12-27
 
 - Building style packs reach the buildings stage (ADR 0115 step 2): a style may name a pack (`building.pack: {"id": ..., "min_confidence": ...}`); a building whose archetype or facade group the pack covers gets a look, which sets its facade, door and unobserved roof fallback colours (after the orthophoto and a calibrated profile's palette), and `style_choices` records `pack`, `look` and `wall_material`. The pack's content hash enters the buildings fingerprint only when a pack is named. Styles that name no pack give unchanged output (pinned by tests). Opt-in: no shipped style names a pack.

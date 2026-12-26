@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lbn-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "lbn-country",
  "name": "Lebanon",
  "description": "Country-wide second draft, revised from the survey. A country of flats: concrete-frame apartment buildings of six to ten floors with balconies across their fronts, older Mandate and modernist blocks, stone houses with red-tiled hipped roofs and the triple-arched central hall house, and residential towers in Beirut.",
  "evidence": {
   "survey": "docs/reference/building-styles/LBN.md",
   "confidence": "low",
-  "note": "Second draft, revised from the survey (LBN.md). Only the type and age of dwellings rest on statistics; the weights between looks, materials, the colours as first written, sizes and windows are judgement guided by descriptions. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 7 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LBN.md); the other colours are still judgement."
+  "note": "Second draft, revised from the survey (LBN.md). Only the type and age of dwellings rest on statistics; the weights between looks, materials, the colours as first written, sizes and windows are judgement guided by descriptions. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 7 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LBN.md); the other colours are still judgement. A second pass sampled 14 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LBN-2.md)."
  },
  "looks": {
   "detached_house": [
@@ -344,23 +344,27 @@
      "palette": [
       {
        "colour": "#d8b878",
-       "weight": 0.38
+       "weight": 0.29
       },
       {
        "colour": "#cca868",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#e0c890",
-       "weight": 0.19
+       "weight": 0.14
       },
       {
        "colour": "#c4bba8",
-       "weight": 0.1
+       "weight": 0.15
       },
       {
        "colour": "#a89c84",
-       "weight": 0.08
+       "weight": 0.12
+      },
+      {
+       "colour": "#b8a688",
+       "weight": 0.1
       }
      ]
     },
@@ -834,23 +838,27 @@
      "palette": [
       {
        "colour": "#d8b878",
-       "weight": 0.38
+       "weight": 0.29
       },
       {
        "colour": "#cca868",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#e0c890",
-       "weight": 0.19
+       "weight": 0.14
       },
       {
        "colour": "#c4bba8",
-       "weight": 0.1
+       "weight": 0.15
       },
       {
        "colour": "#a89c84",
-       "weight": 0.08
+       "weight": 0.12
+      },
+      {
+       "colour": "#b8a688",
+       "weight": 0.1
       }
      ]
     },
@@ -1935,23 +1943,27 @@
      "palette": [
       {
        "colour": "#d8b878",
-       "weight": 0.38
+       "weight": 0.29
       },
       {
        "colour": "#cca868",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#e0c890",
-       "weight": 0.19
+       "weight": 0.14
       },
       {
        "colour": "#c4bba8",
-       "weight": 0.1
+       "weight": 0.15
       },
       {
        "colour": "#a89c84",
-       "weight": 0.08
+       "weight": 0.12
+      },
+      {
+       "colour": "#b8a688",
+       "weight": 0.1
       }
      ]
     },
@@ -2160,23 +2172,27 @@
      "palette": [
       {
        "colour": "#d8b878",
-       "weight": 0.38
+       "weight": 0.29
       },
       {
        "colour": "#cca868",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#e0c890",
-       "weight": 0.19
+       "weight": 0.14
       },
       {
        "colour": "#c4bba8",
-       "weight": 0.1
+       "weight": 0.15
       },
       {
        "colour": "#a89c84",
-       "weight": 0.08
+       "weight": 0.12
+      },
+      {
+       "colour": "#b8a688",
+       "weight": 0.1
       }
      ]
     },
@@ -2846,23 +2862,27 @@
      "palette": [
       {
        "colour": "#d8b878",
-       "weight": 0.38
+       "weight": 0.29
       },
       {
        "colour": "#cca868",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#e0c890",
-       "weight": 0.19
+       "weight": 0.14
       },
       {
        "colour": "#c4bba8",
-       "weight": 0.1
+       "weight": 0.15
       },
       {
        "colour": "#a89c84",
-       "weight": 0.08
+       "weight": 0.12
+      },
+      {
+       "colour": "#b8a688",
+       "weight": 0.1
       }
      ]
     },
