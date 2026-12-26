@@ -82,7 +82,7 @@ Three sites built without and with the key above, every other H option of ADR 01
 
 - **One width for each model.** A model is not stretched to its way: a 3.8 m gate stands on a 3 m drive and on a 6 m road alike. An instance has one scale for all three axes.
 - **Every gate is drawn closed.** The map rarely says, and a closed gate is what a still picture shows best.
-- **A gate in a fence does not open the fence.** The barrier layer draws the fence through; the gate stands in it. This is the main weakness seen in the results. The fix is a gap in the fence at a mapped gate, which is a change to the barrier layer and is proposed as the next step.
+- **A gate in a fence does not open the fence.** The barrier layer draws the fence through; the gate stands in it. This is the main weakness seen in the results. The fix is an opening in the fence at a mapped gate: ADR 0126 (`barrier.gate_gap_m`, PR #199), which opened the fence in all 9 of those views.
 - **One look for all gates:** no wrought iron, no timber leaf, no automatic sliding gate.
 - **Gates off every way** (about 1 in 10) are left out: there is nothing to say which way they face.
 - **Not drawn:** kissing gates, stiles, cattle grids (34 points in the cached areas together).
