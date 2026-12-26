@@ -144,3 +144,63 @@ def test_rerun_is_identical(built: dict[str, Any]) -> None:
     again = run_stage(CitymodelStage(), ctx, res)
     after = {p.name: sha256_file(p) for p in sorted((again.dir / "citymodel").rglob("*.json"))}
     assert before == after
+
+
+def test_pack_templates_for_unobserved_footprints(
+    built: dict[str, Any], tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR 0115 step 3: with a pack and mode ``procedural``, the unobserved footprints
+    become the pack's typical buildings: LoD2 templates where the footprint is
+    rectangular enough, flat blocks otherwise. The city model writes each template as
+    one closed LoD2 Solid, and val3dity accepts every one.
+
+    The fixture's one unobserved footprint is an outbuilding, a class no pack lists
+    (it stays today's block); the test gives the real pack a gable entry for it."""
+    from three_dgeo_tiles.buildings import stage as stage_mod
+    from three_dgeo_tiles.style import building_pack, default_style_path, load_style
+
+    def with_outbuilding(pack_id: str, sha256: str | None = None) -> dict[str, Any]:
+        pack = dict(building_pack(pack_id, sha256))
+        shed = {"storeys": {"1": 1.0}, "storey_m": 2.7, "roof_forms": {"gable": 1.0}}
+        pack["no_lidar"] = {**pack["no_lidar"], "outbuilding": shed}
+        return pack
+
+    monkeypatch.setattr(stage_mod, "building_pack", with_outbuilding)
+
+    tmp = tmp_path_factory.mktemp("templates")
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["id"], doc["global_seed"] = "test-templates", 7
+    doc["building"]["pack"] = {"id": "nzl-canterbury", "min_confidence": 0.0}
+    (tmp / "schema.json").write_bytes((default_style_path().parent / "schema.json").read_bytes())
+    (tmp / "style.json").write_text(json.dumps(doc))
+    ctx = built["ctx"]
+    unobs = {"mode": "procedural", "max_height_m": 1.0, "procedural_radius_m": 150}
+    t_ctx = dataclasses.replace(
+        ctx,
+        style=load_style(tmp / "style.json"),
+        config={**ctx.config, "buildings": {**ctx.config["buildings"], "unobserved": unobs}},
+        work_root=tmp / "work",
+    )
+    stages = [
+        PrepareStage(), FeaturesStage(), TerrainStage(), TransportStage(), WaterStage(),
+        ContextStage(), BuildingsStage(), CitymodelStage(),
+    ]  # fmt: skip
+    res = Pipeline(stages).run(t_ctx)  # type: ignore[arg-type]
+    comp = gpd.read_parquet(res["buildings"].dir / "_companion.parquet")
+    made = comp[comp["height_source"] == "procedural"]
+    assert len(made) > 0
+    tpl = made[made["lod"] == "LoD2"]
+    assert len(tpl), "no unobserved footprint became a template"
+    assert tpl["reconstruction_method"].str.startswith("procedural template: ").all()
+    flat = made[made["lod"] == "LoD1"]
+    assert flat["reconstruction_method"].str.startswith("procedural block: ").all()
+    cm = res["citymodel"].dir
+    docs = [json.loads(p.read_text()) for p in (cm / "citymodel").glob("1/*.city.json")]
+    objs = {k: v for d in docs for k, v in d["CityObjects"].items()}
+    for fid in tpl["feature_id"]:
+        geoms = objs[fid]["geometry"]
+        assert [g["lod"] for g in geoms] == ["2"] and geoms[0]["type"] == "Solid", fid
+    qa = json.loads((cm / "citymodel_qa.json").read_text())
+    if HAVE_TOOLS:
+        bad = set(qa["val3dity"]["invalid_ids"]) & set(tpl["feature_id"])
+        assert not bad, bad

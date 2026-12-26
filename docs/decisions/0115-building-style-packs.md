@@ -210,3 +210,27 @@ The owner approved step 3 on hub #41 (26 December 2026, 18:50Z). Split as in §9
   - Tests check that, with the floor, every solid is closed and 2-manifold (every edge in exactly two faces, in opposite directions) with outward faces.
   - They cover each form, five angles, and oblong and square plans.
 - **Products:** unchanged until the wiring merges. Nothing in a build calls these functions yet.
+
+## Amendment, 27 December 2026: step 3, the wiring
+
+The buildings stage now uses the step-3 functions (`buildings.stage.pack_template`). Nothing changes unless a style names a pack and `buildings.unobserved.mode` is `procedural`.
+
+- **Where:** in the loop that rebuilds unobserved footprints from their neighbours (#54). With a pack, each one first tries its pack's typical building. When the pack has no entry for it, it keeps today's block.
+- **The class:** the building's archetype, when its confidence reaches the style's `pack_min_confidence` and `no_lidar` lists it; its facade group (when `no_lidar` lists it) only when the archetype is not confidently known, so a confident outbuilding never gets its group's house. The packs list archetypes only, so a building of a class they don't list (an outbuilding, a stadium) keeps today's block.
+- **The height:** the median of observed buildings within `procedural_radius_m` wins. When none is that close, the pack's storeys apply, not the site-wide median that today's block falls back to.
+- **The result:**
+  - **A template (LoD2):** the drawn form on the footprint's rectangle, scaled to its area. `reconstruction_method` starts `procedural template:`, and `reconstruction_params` is `{"template": {form, pitch_deg, eaves_m}}`.
+  - **A flat block (LoD1):** on the mapped footprint, at the pack's height, when any of these holds:
+    - the form drawn is flat;
+    - the footprint is not one polygon without holes;
+    - the footprint fills less than 0.85 of its rectangle;
+    - the rectangle would stand more than 0.08 of its area outside the footprint (`TEMPLATE_MAX_OVERHANG`).
+
+    `reconstruction_method` starts `procedural block: flat roof (<why>)`.
+  - **Either way:**
+    - `height_source` is `procedural`;
+    - `style_choices` gains `storeys` and `roof_form`, plus `roof_pitch_deg` for a template;
+    - the method names the pack, the class and where the height came from.
+- **The city model:** it rebuilds each template from the footprint and `reconstruction_params` exactly as the stage placed it, and writes it as one closed LoD2 Solid: the floor, then one surface per wall and roof triangle. The fixture test runs val3dity on it.
+- **The fingerprint:** with a pack, the buildings stage's fingerprint gains `building_templates` (the wiring version, the overhang cap and the rectangularity floor), so a change to them rebuilds the affected sites. Without a pack, the fingerprint and the products are unchanged, and the algorithm version is unchanged.
+- **Measured on the Kaiapoi fixture** with `nzl-canterbury`'s `detached_house` entry: 10 of 41 footprints become pitched templates. The others are L-shaped or irregular, or drew a flat roof. Splitting L-shaped footprints into rectangles is possible later work.

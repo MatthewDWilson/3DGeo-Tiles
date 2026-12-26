@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.173.0] — 2026-12-27
+
+- ADR 0115 step 3, part 2: template buildings for unobserved footprints. With a pack in the style and `buildings.unobserved.mode: procedural`, a footprint the LiDAR does not confirm becomes its pack's typical building: a pitched LoD2 template (shed, gable or hip) on the footprint's rectangle, scaled to its area. It stays a flat LoD1 block, at the pack's height, when the form drawn is flat, the footprint has holes or more than one part, it fills less than 0.85 of its rectangle, or the rectangle would stand more than 0.08 outside it. Neighbours' median height still wins; the city model writes each template as a closed LoD2 Solid (val3dity-checked on the fixture). Without a pack, products are unchanged.
+
 ## [0.170.0] — 2026-12-26
 
 - **Street widths measured from the ground model (workstream H, ADR 0128; the owner's direction on hub #41).** On a site whose ground model has a grid of 1 m or finer, each street without a mapped width is measured kerb to kerb, and every layer uses that width in place of the class width where both gutters show. On by default; `road.measured_width: false` in a style switches it off. **This changes the products of LiDAR sites:** 15% to 31% of street length is measured at the three evidence sites, and those streets are drawn a median 1.0 to 5.0 m wider. New: `native_res_m` on ground model sources and lock entries, and `layers/terrain/street_widths.parquet` in the product.
