@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.174.0] — 2026-12-27
+
+- Tree library 1.24.0: seventeen generated iconic forms (owner's second iconic list, hub #47), each chosen by its taxon: kauri (mature and ricker), nīkau, quiver tree, sausage tree, umbrella thorns, wax palm, ombú, silk floss tree, tualang, keruing, bristlecone pines, Montezuma cypress, dragon blood tree and pandanus; taxa 1.18.0. The mature kauri was reworked to the owner's review: a stout, clean 6–7 m trunk that divides smoothly into limbs at 40–45°, with a continuous bushy crown from just above the limbs upwards.
+
 ## [0.173.0] — 2026-12-27
 
 - ADR 0115 step 3, part 2: template buildings for unobserved footprints. With a pack in the style and `buildings.unobserved.mode: procedural`, a footprint the LiDAR does not confirm becomes its pack's typical building: a pitched LoD2 template (shed, gable or hip) on the footprint's rectangle, scaled to its area. It stays a flat LoD1 block, at the pack's height, when the form drawn is flat, the footprint has holes or more than one part, it fills less than 0.85 of its rectangle, or the rectangle would stand more than 0.08 outside it. Neighbours' median height still wins; the city model writes each template as a closed LoD2 Solid (val3dity-checked on the fixture). Without a pack, products are unchanged.
