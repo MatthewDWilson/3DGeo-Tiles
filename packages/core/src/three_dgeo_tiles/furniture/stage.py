@@ -116,6 +116,8 @@ class FurnitureStage:
             fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
         if style_of(ctx).section(SECTION).get("signs") is not None:
             fp["signs"] = rules.SIGNS_VERSION  # only with the key (ADR 0121)
+        if style_of(ctx).section(SECTION).get("gates") is not None:
+            fp["gates"] = rules.GATES_VERSION  # only with the key (ADR 0125)
         signals = style_of(ctx).section(SECTION).get("signals")
         if signals is not None:  # only with the key (ADR 0122)
             # the country map is library data: a change to it must rebuild
@@ -172,6 +174,15 @@ class FurnitureStage:
                 for it in rules.signal_items(
                     records, signal_spec, aoi, lines, model, crs.region().traffic_side
                 )
+                if it.feature_id not in taken
+            ]
+        gate_spec = spec.get("gates")
+        if gate_spec:  # ADR 0125
+            taken = {it.feature_id for it in items}
+            ways = rules.way_lines(transport, clip=halo)
+            items += [
+                it
+                for it in rules.gate_items(records, gate_spec, aoi, ways)
                 if it.feature_id not in taken
             ]
         lamp_spec = spec.get("rule_lamps")
