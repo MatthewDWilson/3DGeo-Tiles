@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "slv-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "slv-country",
  "name": "El Salvador",
  "description": "El Salvador as a whole: low, earthquake-wary building; one-storey houses of fired clay brick or concrete block between concrete columns (sistema mixto), rendered and painted, under zinc-coated sheet or corrugated fibre-cement; very large estates of small one-storey row houses around San Salvador; adobe and cane-and-mud under clay tile in the older towns and the countryside; houses walled in metal sheet in the poorest settlements; four-storey walk-up blocks and a few towers in the capital.",
  "evidence": {
   "survey": "docs/reference/building-styles/SLV.md",
   "confidence": "low",
-  "note": "Revised from the country survey (SLV.md, 16 sources, 3 of them statistics). The weights of the house looks follow the 2024 census as reported in the press: walls of brick, block or concrete 77-79%, adobe 11.2%, metal sheet 7.9%; roofs of metal sheet 58%, asbestos-cement sheet 25%, tile 13%; independent houses 95% and flats 1.9% of occupied dwellings. The census tables themselves could not be opened, and there is no split by area; the apartment, row-house and non-residential weights, all windows and sizes are judgement. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SLV.md); the other colours are still judgement."
+  "note": "Revised from the country survey (SLV.md, 16 sources, 3 of them statistics). The weights of the house looks follow the 2024 census as reported in the press: walls of brick, block or concrete 77-79%, adobe 11.2%, metal sheet 7.9%; roofs of metal sheet 58%, asbestos-cement sheet 25%, tile 13%; independent houses 95% and flats 1.9% of occupied dwellings. The census tables themselves could not be opened, and there is no split by area; the apartment, row-house and non-residential weights, all windows and sizes are judgement. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SLV.md); the other colours are still judgement. Painted plinth bands (dark red #3b2426 (Ataco) and yellow #a88647) measured on photographs give the base palette of slv-casa-de-pueblo, slv-comercio-portal (docs/reference/building-styles/photos/SLV.md); nothing draws base yet."
  },
  "no_lidar": {
   "detached_house": {
@@ -1549,7 +1549,17 @@
     "base": {
      "material": "render_rough",
      "height_m": 0.9,
-     "lightness": -0.3
+     "lightness": -0.3,
+     "palette": [
+      {
+       "colour": "#3b2426",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a88647",
+       "weight": 0.5
+      }
+     ]
     },
     "windows": {
      "shape": "portrait",
@@ -2485,6 +2495,20 @@
      "depth_m": 10.0,
      "roof_form": "gable",
      "pitch_deg": 25
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 0.9,
+     "palette": [
+      {
+       "colour": "#3b2426",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a88647",
+       "weight": 0.5
+      }
+     ]
     }
    }
   ],

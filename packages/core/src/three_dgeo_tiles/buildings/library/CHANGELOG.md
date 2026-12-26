@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.22.0 — 2026-12-27
+
+- First use of `base.palette` (0.21.0): measured painted plinth bands on photographs give two-colour base palettes to the town and colonial looks of Guatemala (red-brown #704e4a, teal #72c7bc), the Dominican Republic (green #345e5c, red #996f69) and El Salvador (dark red #3b2426, yellow #a88647); those packs become 0.3.1. Uruguay (#235e2e), Nicaragua (#dd7446), Cuba (#2f5d67) and Costa Rica (#815343) have one measured colour each, which would give every house on a street the same band, so they keep their darker-than-wall `lightness`; Honduras's bands were judged by eye only. Nothing draws `base` yet, so products are unchanged.
+
 ## 0.21.0 — 2026-12-26
 
 - `base.palette` in the look schemas (packs, shared and national looks): colours that vary from building to building, as painted plinth bands do along a street (photo notes for eight Latin American packs). Same shape as `wall.palette`, at most six colours, weights summing to 1. Precedence `colour` > `palette` > `lightness`; `colour` and `palette` together are refused. No look uses it yet, and nothing draws `base` yet, so products are unchanged.
