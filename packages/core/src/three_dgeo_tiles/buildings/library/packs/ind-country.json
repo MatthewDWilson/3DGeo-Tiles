@@ -1555,24 +1555,28 @@
      "material": "render_smooth",
      "palette": [
       {
+       "colour": "#efe6cf",
+       "weight": 0.3
+      },
+      {
        "colour": "#f3f0e8",
-       "weight": 0.333
+       "weight": 0.2
       },
       {
-       "colour": "#e6e0d2",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c9b89a",
-       "weight": 0.167
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.167
+       "colour": "#d9cdb0",
+       "weight": 0.2
       },
       {
        "colour": "#b5674a",
-       "weight": 0.083
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.1
       }
      ]
     },

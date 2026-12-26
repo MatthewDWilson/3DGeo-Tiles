@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "bgr-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "bgr-country",
  "name": "Bulgaria",
  "description": "Bulgaria: low brick family houses, more than half of one storey and most of the rest of two, under low four-sided tile roofs, rendered or left as bare brick; old village houses of stone, timber and adobe, many standing empty; townspeople in brick cooperative blocks, large-panel estates and concrete-frame blocks with brick infill, with glazed-in balconies and patchwork insulation.",
  "evidence": {
   "survey": "docs/reference/building-styles/BGR.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (BGR.md, 23 sources, 6 of them statistics). The 2021 census (bgr-1, bgr-2) now sets the storeys of houses, the split between older timber-floored brick houses, slab houses and houses of stone or adobe, the share of recent buildings, and the share of panel blocks among blocks. It records structure, not appearance: roof forms and coverings, render against bare brick, every colour, window and size are still the writer's judgement, as are the row-house, shop, office, industrial and farm classes, for which the survey found nothing. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on the census only in part."
+  "note": "Version 0.2.0, revised from the country-level survey (BGR.md, 23 sources, 6 of them statistics). The 2021 census (bgr-1, bgr-2) now sets the storeys of houses, the split between older timber-floored brick houses, slab houses and houses of stone or adobe, the share of recent buildings, and the share of panel blocks among blocks. It records structure, not appearance: roof forms and coverings, render against bare brick, most colours, every window and size are still the writer's judgement, as are the row-house, shop, office, industrial and farm classes, for which the survey found nothing. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on the census only in part. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BGR.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -157,7 +157,11 @@
       },
       {
        "colour": "#d6d6d2",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8cfb4",
+       "weight": 0.1
       },
       {
        "colour": "#c9c4b8",
@@ -218,19 +222,23 @@
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.45
+       "weight": 0.38
       },
       {
        "colour": "#b5593c",
-       "weight": 0.25
-      },
-      {
-       "colour": "#7a3b2a",
        "weight": 0.2
       },
       {
+       "colour": "#8a7068",
+       "weight": 0.13
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.17
+      },
+      {
        "colour": "#6b4a3a",
-       "weight": 0.1
+       "weight": 0.12
       }
      ],
      "eaves_m": 0.4
@@ -270,7 +278,11 @@
       },
       {
        "colour": "#d6d6d2",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8cfb4",
+       "weight": 0.1
       },
       {
        "colour": "#c9c4b8",
@@ -331,19 +343,23 @@
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.45
+       "weight": 0.38
       },
       {
        "colour": "#b5593c",
-       "weight": 0.25
-      },
-      {
-       "colour": "#7a3b2a",
        "weight": 0.2
       },
       {
+       "colour": "#8a7068",
+       "weight": 0.13
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.17
+      },
+      {
        "colour": "#6b4a3a",
-       "weight": 0.1
+       "weight": 0.12
       }
      ],
      "eaves_m": 0.4
@@ -936,7 +952,11 @@
       },
       {
        "colour": "#d6d6d2",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8cfb4",
+       "weight": 0.1
       },
       {
        "colour": "#ead9a0",
@@ -1045,7 +1065,11 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.15
+       "weight": 0.12
+      },
+      {
+       "colour": "#b8913f",
+       "weight": 0.03
       },
       {
        "colour": "#e3c1b4",
@@ -2090,7 +2114,11 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.15
+       "weight": 0.12
+      },
+      {
+       "colour": "#b8913f",
+       "weight": 0.03
       },
       {
        "colour": "#e3c1b4",

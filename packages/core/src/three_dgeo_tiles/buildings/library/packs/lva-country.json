@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lva-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "lva-country",
  "name": "Latvia",
  "description": "Latvia: white sand-lime-brick houses and blocks of the Soviet years, the prefabricated 'Līvāni' houses of the 1980s, older boarded timber houses, Riga's large-panel estates, rendered and brick tenements and two-storey wooden apartment houses, single farmsteads with boarded barns; fibre-cement and sheet-metal roofs.",
  "evidence": {
   "survey": "docs/reference/building-styles/LVA.md",
   "confidence": "medium",
-  "note": "Second draft, revised from the country survey (LVA.md, 30 sources, 7 of them statistics). The cadastre tables of the renovation strategy of 2020 stand behind the apartment weights (multi-apartment buildings by storeys, wooden walls and period; brick 53.4% and wood 27.8% of them) and behind the tower weights; the weights lean from the share of buildings toward where people live, so small wooden and two-storey buildings weigh less than their count. The house weights by period and material are derived from the censuses of 1989 and 2000, which count floor area and people, not houses, and from the share of buildings built after 2003. Asbestos-cement sheet in roofs rests on a tonnage in the cadastre, not on a share. The split between looks of one period, every colour, all sizes and windows, and all row-house, shop, office, industrial and farm weights are judgement; the Līvāni house has no source. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Riga holds a third of the people."
+  "note": "Second draft, revised from the country survey (LVA.md, 30 sources, 7 of them statistics). The cadastre tables of the renovation strategy of 2020 stand behind the apartment weights (multi-apartment buildings by storeys, wooden walls and period; brick 53.4% and wood 27.8% of them) and behind the tower weights; the weights lean from the share of buildings toward where people live, so small wooden and two-storey buildings weigh less than their count. The house weights by period and material are derived from the censuses of 1989 and 2000, which count floor area and people, not houses, and from the share of buildings built after 2003. Asbestos-cement sheet in roofs rests on a tonnage in the cadastre, not on a share. The split between looks of one period, all sizes and windows, and all row-house, shop, office, industrial and farm weights are judgement; the Līvāni house has no source. Nothing is measured from a built site and no person has checked it. Riga holds a third of the people. Wall and roof colours of the commoner looks were then checked against 26 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LVA.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -248,32 +248,40 @@
      "material": "weatherboard_painted",
      "palette": [
       {
-       "colour": "#c9a25a",
+       "colour": "#9ea3a0",
        "weight": 0.2
       },
       {
-       "colour": "#7a8a5a",
-       "weight": 0.18
+       "colour": "#8a7a6a",
+       "weight": 0.15
       },
       {
-       "colour": "#8a7a6a",
-       "weight": 0.18
+       "colour": "#4a4038",
+       "weight": 0.15
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.14
+       "weight": 0.1
       },
       {
        "colour": "#e8dcc0",
        "weight": 0.12
       },
       {
-       "colour": "#5a7a8a",
+       "colour": "#c9a25a",
        "weight": 0.1
       },
       {
+       "colour": "#7a8a5a",
+       "weight": 0.06
+      },
+      {
+       "colour": "#5a7a8a",
+       "weight": 0.06
+      },
+      {
        "colour": "#8e4a36",
-       "weight": 0.08
+       "weight": 0.06
       }
      ]
     },
@@ -373,15 +381,19 @@
        "weight": 0.25
       },
       {
-       "colour": "#c9a25a",
-       "weight": 0.2
-      },
-      {
        "colour": "#8a7a6a",
        "weight": 0.2
       },
       {
+       "colour": "#4a4038",
+       "weight": 0.07
+      },
+      {
        "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9a25a",
        "weight": 0.15
       },
       {
@@ -390,7 +402,7 @@
       },
       {
        "colour": "#7a8a5a",
-       "weight": 0.1
+       "weight": 0.08
       }
      ]
     },
@@ -1440,11 +1452,11 @@
      "palette": [
       {
        "colour": "#e4e2dc",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#d6d6d2",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#c9c4b8",
@@ -1452,10 +1464,14 @@
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
-       "colour": "#a5553c",
+       "colour": "#b0654a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#927865",
        "weight": 0.1
       }
      ]
@@ -1539,32 +1555,40 @@
      "material": "weatherboard_painted",
      "palette": [
       {
-       "colour": "#c9a25a",
+       "colour": "#9ea3a0",
        "weight": 0.2
       },
       {
-       "colour": "#7a8a5a",
-       "weight": 0.18
+       "colour": "#8a7a6a",
+       "weight": 0.15
       },
       {
-       "colour": "#8a7a6a",
-       "weight": 0.18
+       "colour": "#4a4038",
+       "weight": 0.15
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.14
+       "weight": 0.1
       },
       {
        "colour": "#e8dcc0",
        "weight": 0.12
       },
       {
-       "colour": "#5a7a8a",
+       "colour": "#c9a25a",
        "weight": 0.1
       },
       {
+       "colour": "#7a8a5a",
+       "weight": 0.06
+      },
+      {
+       "colour": "#5a7a8a",
+       "weight": 0.06
+      },
+      {
        "colour": "#8e4a36",
-       "weight": 0.08
+       "weight": 0.06
       }
      ]
     },
@@ -1664,11 +1688,11 @@
      "palette": [
       {
        "colour": "#e4e2dc",
-       "weight": 0.35
+       "weight": 0.3
       },
       {
        "colour": "#d6d6d2",
-       "weight": 0.15
+       "weight": 0.1
       },
       {
        "colour": "#e8dcc0",
@@ -1676,11 +1700,19 @@
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#a5553c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#b0654a",
        "weight": 0.15
+      },
+      {
+       "colour": "#927865",
+       "weight": 0.1
       }
      ]
     },

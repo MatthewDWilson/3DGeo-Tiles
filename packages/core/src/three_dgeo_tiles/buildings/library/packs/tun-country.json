@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "tun-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "tun-country",
  "name": "Tunisia",
  "description": "Country-wide draft, revised from the survey. Low flat-roofed houses of hollow brick in a concrete frame, rendered and painted white with blue joinery or left in bare red brick, most of them attached or paired and raised a floor at a time (half of all dwellings are attached houses, a quarter villas, a sixth courtyard houses); young apartment buildings of four to nine floors in Greater Tunis and the coastal cities, under a tenth of dwellings; medina and vaulted Djerba houses as a small remainder.",
  "evidence": {
   "survey": "docs/reference/building-styles/TUN.md",
   "confidence": "medium",
-  "note": "Revised from the country survey of 25 December 2026 (desk research, not checked by a person). The house weights rest on the censuses of 2014 and 2024 by type of dwelling, urban and rural, and on the 2014 census roof materials; the apartment weights on the census counts of apartments from 1975 to 2024, which date the stock. On that basis confidence is medium, with these limits: the census counts dwellings, not buildings, and has no storeys; bare brick against render is a reading of one survey answer and one study of Tunis; the split between kinds of recent apartment building is judgement. Every size and colour, and every weight outside houses, apartments and towers, is judgement; no photograph could be viewed. Not yet looked at by the owner."
+  "note": "Revised from the country survey of 25 December 2026 (desk research, not checked by a person). The house weights rest on the censuses of 2014 and 2024 by type of dwelling, urban and rural, and on the 2014 census roof materials; the apartment weights on the census counts of apartments from 1975 to 2024, which date the stock. On that basis confidence is medium, with these limits: the census counts dwellings, not buildings, and has no storeys; bare brick against render is a reading of one survey answer and one study of Tunis; the split between kinds of recent apartment building is judgement. Every size, most colours, and every weight outside houses, apartments and towers, are judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TUN.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -144,7 +144,11 @@
      "palette": [
       {
        "colour": "#f6f4ee",
-       "weight": 0.6
+       "weight": 0.45
+      },
+      {
+       "colour": "#c19862",
+       "weight": 0.15
       },
       {
        "colour": "#f0ece0",
@@ -421,7 +425,11 @@
      "palette": [
       {
        "colour": "#f6f4ee",
-       "weight": 0.6
+       "weight": 0.45
+      },
+      {
+       "colour": "#c19862",
+       "weight": 0.15
       },
       {
        "colour": "#f0ece0",
@@ -773,15 +781,19 @@
      "palette": [
       {
        "colour": "#f6f4ee",
-       "weight": 0.462
+       "weight": 0.31
+      },
+      {
+       "colour": "#c19862",
+       "weight": 0.15
       },
       {
        "colour": "#f0ece0",
-       "weight": 0.231
+       "weight": 0.23
       },
       {
        "colour": "#e8e0cc",
-       "weight": 0.077
+       "weight": 0.08
       },
       {
        "colour": "#b8694a",
@@ -1134,15 +1146,19 @@
      "palette": [
       {
        "colour": "#f6f4ee",
-       "weight": 0.6
+       "weight": 0.57
       },
       {
        "colour": "#f0ece0",
-       "weight": 0.3
+       "weight": 0.29
       },
       {
        "colour": "#e8e0cc",
-       "weight": 0.1
+       "weight": 0.09
+      },
+      {
+       "colour": "#a8a59e",
+       "weight": 0.05
       }
      ]
     },
@@ -1662,15 +1678,19 @@
      "palette": [
       {
        "colour": "#f6f4ee",
-       "weight": 0.5
+       "weight": 0.48
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#e8d8b8",
-       "weight": 0.2
+       "weight": 0.19
+      },
+      {
+       "colour": "#a8a59e",
+       "weight": 0.05
       }
      ]
     },
@@ -1838,19 +1858,23 @@
      "palette": [
       {
        "colour": "#f6f4ee",
-       "weight": 0.545
+       "weight": 0.4
+      },
+      {
+       "colour": "#c8b8a0",
+       "weight": 0.15
       },
       {
        "colour": "#f0ece0",
-       "weight": 0.273
+       "weight": 0.27
       },
       {
        "colour": "#e8e0cc",
-       "weight": 0.091
+       "weight": 0.09
       },
       {
        "colour": "#b8694a",
-       "weight": 0.091
+       "weight": 0.09
       }
      ]
     },
@@ -1930,7 +1954,15 @@
      "palette": [
       {
        "colour": "#f6f4ee",
-       "weight": 0.5
+       "weight": 0.2
+      },
+      {
+       "colour": "#c19862",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c8b8a0",
+       "weight": 0.15
       },
       {
        "colour": "#f0ece0",
@@ -1938,11 +1970,11 @@
       },
       {
        "colour": "#e8e0cc",
-       "weight": 0.083
+       "weight": 0.08
       },
       {
        "colour": "#b8694a",
-       "weight": 0.167
+       "weight": 0.17
       }
      ]
     },
@@ -2186,7 +2218,11 @@
      "palette": [
       {
        "colour": "#f6f4ee",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#c8b8a0",
+       "weight": 0.15
       },
       {
        "colour": "#f0e8d4",

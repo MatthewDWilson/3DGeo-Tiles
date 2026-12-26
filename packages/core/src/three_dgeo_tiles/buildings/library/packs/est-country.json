@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "est-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "est-country",
  "name": "Estonia",
  "description": "Estonia: boarded timber houses old and new, white sand-lime-brick houses and row houses of the Soviet years, large-panel estates in Tallinn, Tartu and the north-east, two-storey wooden apartment houses in the older suburbs, limestone and fieldstone farm buildings; sheet-metal and fibre-cement roofs rather than tile.",
  "evidence": {
   "survey": "docs/reference/building-styles/EST.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country survey (EST.md, 30 sources, 7 of them statistics). The census of 2021 stands behind the counts of houses and blocks and, by derivation from sentences in its releases, behind the age shares of houses and flats; the 30% of pre-war houses and the 61% of timber houses come from a paper and a university news item that report register figures. The census tables by period could not be read, and no statistic of wall or roof material exists apart from those two figures, so confidence stays low. The split between looks of one period, every colour, all sizes and windows, and all row-house, shop, office, industrial and farm weights are judgement. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Tallinn and its ring hold about a third of the people and weigh accordingly."
+  "note": "Second draft, revised from the country survey (EST.md, 30 sources, 7 of them statistics). The census of 2021 stands behind the counts of houses and blocks and, by derivation from sentences in its releases, behind the age shares of houses and flats; the 30% of pre-war houses and the 61% of timber houses come from a paper and a university news item that report register figures. The census tables by period could not be read, and no statistic of wall or roof material exists apart from those two figures, so confidence stays low. The split between looks of one period, all sizes and windows, and all row-house, shop, office, industrial and farm weights are judgement. Nothing is measured from a built site and no person has checked it. Tallinn and its ring hold about a third of the people and weigh accordingly. Wall and roof colours of the commoner looks were then checked against 20 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/EST.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -146,23 +146,27 @@
      "palette": [
       {
        "colour": "#c9a25a",
-       "weight": 0.2
+       "weight": 0.12
+      },
+      {
+       "colour": "#a88d4c",
+       "weight": 0.12
       },
       {
        "colour": "#7a8a5a",
-       "weight": 0.18
+       "weight": 0.12
       },
       {
        "colour": "#8a7a6a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#6b4a3a",
        "weight": 0.14
       },
       {
-       "colour": "#e8dcc0",
+       "colour": "#5a4a3a",
        "weight": 0.12
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.16
       },
       {
        "colour": "#5a7a8a",
@@ -170,7 +174,11 @@
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.08
+       "weight": 0.06
+      },
+      {
+       "colour": "#9a9a98",
+       "weight": 0.06
       }
      ]
     },
@@ -223,19 +231,23 @@
      "fallback_palette": [
       {
        "colour": "#8c8c88",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#6f7072",
-       "weight": 0.25
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
       },
       {
        "colour": "#6b4a3a",
        "weight": 0.15
       },
       {
-       "colour": "#3d3f43",
-       "weight": 0.1
+       "colour": "#8e4a52",
+       "weight": 0.15
       },
       {
        "colour": "#a5492f",
@@ -345,19 +357,23 @@
      "fallback_palette": [
       {
        "colour": "#8c8c88",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#6f7072",
-       "weight": 0.25
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
       },
       {
        "colour": "#6b4a3a",
        "weight": 0.15
       },
       {
-       "colour": "#3d3f43",
-       "weight": 0.1
+       "colour": "#8e4a52",
+       "weight": 0.15
       },
       {
        "colour": "#a5492f",
@@ -499,7 +515,11 @@
       },
       {
        "colour": "#2f3033",
-       "weight": 0.14
+       "weight": 0.11
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.03
       },
       {
        "colour": "#ead9a0",
@@ -693,19 +713,23 @@
      "fallback_palette": [
       {
        "colour": "#8c8c88",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#6f7072",
-       "weight": 0.25
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
       },
       {
        "colour": "#6b4a3a",
        "weight": 0.15
       },
       {
-       "colour": "#3d3f43",
-       "weight": 0.1
+       "colour": "#8e4a52",
+       "weight": 0.15
       },
       {
        "colour": "#a5492f",
@@ -1213,19 +1237,23 @@
      "fallback_palette": [
       {
        "colour": "#8c8c88",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#6f7072",
-       "weight": 0.25
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
       },
       {
        "colour": "#6b4a3a",
        "weight": 0.15
       },
       {
-       "colour": "#3d3f43",
-       "weight": 0.1
+       "colour": "#8e4a52",
+       "weight": 0.15
       },
       {
        "colour": "#a5492f",
@@ -1598,7 +1626,7 @@
      "palette": [
       {
        "colour": "#e4e2dc",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#d6d6d2",
@@ -1610,11 +1638,23 @@
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#a5553c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a867c",
        "weight": 0.1
+      },
+      {
+       "colour": "#b9c8b4",
+       "weight": 0.05
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.05
       }
      ]
     },
@@ -1700,23 +1740,27 @@
      "palette": [
       {
        "colour": "#c9a25a",
-       "weight": 0.2
+       "weight": 0.12
+      },
+      {
+       "colour": "#a88d4c",
+       "weight": 0.12
       },
       {
        "colour": "#7a8a5a",
-       "weight": 0.18
+       "weight": 0.12
       },
       {
        "colour": "#8a7a6a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#6b4a3a",
        "weight": 0.14
       },
       {
-       "colour": "#e8dcc0",
+       "colour": "#5a4a3a",
        "weight": 0.12
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.16
       },
       {
        "colour": "#5a7a8a",
@@ -1724,7 +1768,11 @@
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.08
+       "weight": 0.06
+      },
+      {
+       "colour": "#9a9a98",
+       "weight": 0.06
       }
      ]
     },
@@ -1780,19 +1828,23 @@
      "fallback_palette": [
       {
        "colour": "#8c8c88",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#6f7072",
-       "weight": 0.25
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
       },
       {
        "colour": "#6b4a3a",
        "weight": 0.15
       },
       {
-       "colour": "#3d3f43",
-       "weight": 0.1
+       "colour": "#8e4a52",
+       "weight": 0.15
       },
       {
        "colour": "#a5492f",
@@ -1824,7 +1876,7 @@
      "palette": [
       {
        "colour": "#e4e2dc",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#d6d6d2",
@@ -1836,11 +1888,23 @@
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#a5553c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a867c",
        "weight": 0.1
+      },
+      {
+       "colour": "#b9c8b4",
+       "weight": 0.05
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.05
       }
      ]
     },
@@ -2001,19 +2065,23 @@
      "fallback_palette": [
       {
        "colour": "#8c8c88",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#6f7072",
-       "weight": 0.25
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
       },
       {
        "colour": "#6b4a3a",
        "weight": 0.15
       },
       {
-       "colour": "#3d3f43",
-       "weight": 0.1
+       "colour": "#8e4a52",
+       "weight": 0.15
       },
       {
        "colour": "#a5492f",
@@ -2051,23 +2119,27 @@
      "palette": [
       {
        "colour": "#c9a25a",
-       "weight": 0.2
+       "weight": 0.12
+      },
+      {
+       "colour": "#a88d4c",
+       "weight": 0.12
       },
       {
        "colour": "#7a8a5a",
-       "weight": 0.18
+       "weight": 0.12
       },
       {
        "colour": "#8a7a6a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#6b4a3a",
        "weight": 0.14
       },
       {
-       "colour": "#e8dcc0",
+       "colour": "#5a4a3a",
        "weight": 0.12
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.16
       },
       {
        "colour": "#5a7a8a",
@@ -2075,7 +2147,11 @@
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.08
+       "weight": 0.06
+      },
+      {
+       "colour": "#9a9a98",
+       "weight": 0.06
       }
      ]
     },

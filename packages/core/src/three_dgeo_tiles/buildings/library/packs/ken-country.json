@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ken-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "ken-country",
  "name": "Kenya",
  "description": "Country-wide draft revised from the survey: mud-walled, timber, brick, stone and block houses under iron-sheet (mabati) roofs, a few still thatched; rows of single rooms in stone, mud and iron sheet and the corridor-plan Swahili house; five- to ten-storey stone tenement flats in the towns; rows of small shops with verandas, stone godowns, and smallholding houses and sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/KEN.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/KEN.md). Resting on statistics: wall and roof materials of households in the 2019 census, nationally and by county, read from reports of its tables (ken-1, ken-2, ken-3), and unweighted sample counts from the statistics bureau's archive for dwelling type, walls and roofs in 2015-16 and for renters in 2012/13 (ken-5 to ken-11); these set the weights of the house looks by wall, the rows of rooms and the cut in maisonettes and tiled roofs. Resting on literature: Nairobi's shacks and tenements (ken-16 to ken-19), the coast (ken-20), building stone (ken-24, ken-25). Still judgement: the step from households to buildings, roof forms, every colour, window and size, the corridor plan of the Swahili house, and all shop, office, shed and farm-outbuilding looks. Confidence stays low because the census volume itself could not be opened, the survey counts are unweighted, and the apartment weights rest on descriptions of Nairobi, not on statistics. No photograph could be viewed. Nothing is measured from a built site and no person has checked it."
+  "note": "Revised from the country survey (docs/reference/building-styles/KEN.md). Resting on statistics: wall and roof materials of households in the 2019 census, nationally and by county, read from reports of its tables (ken-1, ken-2, ken-3), and unweighted sample counts from the statistics bureau's archive for dwelling type, walls and roofs in 2015-16 and for renters in 2012/13 (ken-5 to ken-11); these set the weights of the house looks by wall, the rows of rooms and the cut in maisonettes and tiled roofs. Resting on literature: Nairobi's shacks and tenements (ken-16 to ken-19), the coast (ken-20), building stone (ken-24, ken-25). Still judgement: the step from households to buildings, roof forms, the colours other than those checked against photographs (below), every window and size, the corridor plan of the Swahili house, and all shop, office, shed and farm-outbuilding looks. Confidence stays low because the census volume itself could not be opened, the survey counts are unweighted, and the apartment weights rest on descriptions of Nairobi, not on statistics. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KEN.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -21,15 +21,23 @@
      "palette": [
       {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#a68456",
+       "weight": 0.2
       },
       {
        "colour": "#c09060",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#7b6e5b",
+       "weight": 0.15
       }
      ]
     },
@@ -229,16 +237,20 @@
      "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#b0a898",
-       "weight": 0.4
-      },
-      {
        "colour": "#8f8a80",
        "weight": 0.3
       },
       {
+       "colour": "#b0a898",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a7064",
+       "weight": 0.25
+      },
+      {
        "colour": "#c0b8a8",
-       "weight": 0.2
+       "weight": 0.1
       },
       {
        "colour": "#a8a59c",
@@ -635,15 +647,23 @@
      "palette": [
       {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#a68456",
+       "weight": 0.2
       },
       {
        "colour": "#c09060",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#7b6e5b",
+       "weight": 0.15
       }
      ]
     },
@@ -674,11 +694,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8a68",
-       "weight": 0.5
+       "weight": 0.3
       },
       {
        "colour": "#7a6a50",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#605c58",
+       "weight": 0.35
       }
      ],
      "eaves_m": 0.6
@@ -807,15 +831,23 @@
      "palette": [
       {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#a68456",
+       "weight": 0.2
       },
       {
        "colour": "#c09060",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#7b6e5b",
+       "weight": 0.15
       }
      ]
     },
@@ -1146,7 +1178,11 @@
      "fallback_palette": [
       {
        "colour": "#a85a40",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#a07a6c",
+       "weight": 0.15
       },
       {
        "colour": "#8a3a30",
@@ -1251,7 +1287,11 @@
      "fallback_palette": [
       {
        "colour": "#a85a40",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#a07a6c",
+       "weight": 0.15
       },
       {
        "colour": "#6f6f6f",
@@ -1371,16 +1411,20 @@
      "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#b0a898",
-       "weight": 0.4
-      },
-      {
        "colour": "#8f8a80",
        "weight": 0.3
       },
       {
+       "colour": "#b0a898",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a7064",
+       "weight": 0.25
+      },
+      {
        "colour": "#c0b8a8",
-       "weight": 0.2
+       "weight": 0.1
       },
       {
        "colour": "#a8a59c",
@@ -1637,11 +1681,15 @@
      "fallback_palette": [
       {
        "colour": "#a85a40",
-       "weight": 0.7
+       "weight": 0.4
+      },
+      {
+       "colour": "#a07a6c",
+       "weight": 0.35
       },
       {
        "colour": "#6b4a32",
-       "weight": 0.3
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.5
@@ -2294,11 +2342,11 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.21
       },
       {
        "colour": "#c8c5bc",
@@ -2311,6 +2359,10 @@
       {
        "colour": "#c47a50",
        "weight": 0.1
+      },
+      {
+       "colour": "#c8b070",
+       "weight": 0.08
       }
      ]
     },
@@ -2412,7 +2464,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.35
+       "weight": 0.31
       },
       {
        "colour": "#9a9690",
@@ -2420,7 +2472,7 @@
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#4a4b4d",
@@ -2429,6 +2481,10 @@
       {
        "colour": "#c47a50",
        "weight": 0.1
+      },
+      {
+       "colour": "#c8b070",
+       "weight": 0.08
       }
      ]
     },
@@ -2683,15 +2739,23 @@
      "palette": [
       {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#a68456",
+       "weight": 0.2
       },
       {
        "colour": "#c09060",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#7b6e5b",
+       "weight": 0.15
       }
      ]
     },
@@ -3024,15 +3088,23 @@
      "palette": [
       {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#a68456",
+       "weight": 0.2
       },
       {
        "colour": "#c09060",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#7b6e5b",
+       "weight": 0.15
       }
      ]
     },
@@ -3063,11 +3135,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8a68",
-       "weight": 0.5
+       "weight": 0.3
       },
       {
        "colour": "#7a6a50",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#605c58",
+       "weight": 0.35
       }
      ],
      "eaves_m": 0.6

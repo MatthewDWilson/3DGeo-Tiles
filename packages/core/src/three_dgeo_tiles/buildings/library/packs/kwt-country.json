@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "kwt-country",
- "version": "0.2.0",
+ "version": "0.3.1",
  "region": "kwt-country",
  "name": "Kuwait",
  "description": "Country-wide second draft, revised from the survey. Large flat-roofed family villas of up to three floors behind plot walls, rendered or faced in beige stone, many of them state-built; investment apartment buildings of six to twelve floors in a few districts; strip shops and co-operative centres; office towers in Kuwait City.",
  "evidence": {
   "survey": "docs/reference/building-styles/KWT.md",
   "confidence": "low",
-  "note": "Second draft, revised from the survey (KWT.md). The shares of villas and apartment buildings, the number of state-built houses and the housing rules rest on official counts and rules; the weights between looks, finishes, colours, sizes and windows are judgement. Not yet looked at by the owner."
+  "note": "Second draft, revised from the survey (KWT.md). The shares of villas and apartment buildings, the number of state-built houses and the housing rules rest on official counts and rules; the weights between looks, finishes, colours, sizes and windows are judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 4 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KWT.md), which were too thin to change them on their own; the other colours are still judgement. A second pass sampled 6 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KWT-2.md), and the two passes together changed some of them."
  },
  "no_lidar": {
   "detached_house": {
@@ -240,19 +240,23 @@
      "palette": [
       {
        "colour": "#e4d8bc",
-       "weight": 0.4
+       "weight": 0.36
       },
       {
        "colour": "#d8c8a4",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#ece4d0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#c8b890",
-       "weight": 0.1
+       "weight": 0.12
+      },
+      {
+       "colour": "#a88a68",
+       "weight": 0.08
       }
      ]
     },
@@ -983,19 +987,23 @@
      "palette": [
       {
        "colour": "#e4d8bc",
-       "weight": 0.4
+       "weight": 0.36
       },
       {
        "colour": "#d8c8a4",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#ece4d0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#c8b890",
-       "weight": 0.1
+       "weight": 0.12
+      },
+      {
+       "colour": "#a88a68",
+       "weight": 0.08
       }
      ]
     },
@@ -1510,19 +1518,23 @@
      "palette": [
       {
        "colour": "#e4d8bc",
-       "weight": 0.4
+       "weight": 0.36
       },
       {
        "colour": "#d8c8a4",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#ece4d0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#c8b890",
-       "weight": 0.1
+       "weight": 0.12
+      },
+      {
+       "colour": "#a88a68",
+       "weight": 0.08
       }
      ]
     },
@@ -1986,19 +1998,23 @@
      "palette": [
       {
        "colour": "#e4d8bc",
-       "weight": 0.4
+       "weight": 0.36
       },
       {
        "colour": "#d8c8a4",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#ece4d0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#c8b890",
-       "weight": 0.1
+       "weight": 0.12
+      },
+      {
+       "colour": "#a88a68",
+       "weight": 0.08
       }
      ]
     },

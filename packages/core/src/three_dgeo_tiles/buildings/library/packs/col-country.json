@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "col-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "col-country",
  "name": "Colombia",
  "description": "Colombia as a whole: brick everywhere in the Andean cities, as facing brick on houses, apartment buildings and towers and as bare clay block on self-built houses; rendered and brightly painted houses on the Caribbean coast and in small towns; fibre-cement and zinc roofs or bare slabs; whitewashed tile-roofed houses with coloured woodwork in the coffee country.",
  "evidence": {
   "survey": "docs/reference/building-styles/COL.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/COL.md). Resting on statistics: houses against apartments (census 2018, col-1); roof coverings and the shares of masonry, plank and earth walls, from regional tables of the 2022 quality-of-life survey that are unweighted sample counts, combined with rough population weights (col-3; col-2, col-4, col-5). Resting on literature: storeys of self-built houses (col-10), the owner-built house and the five-storey block (col-8, col-9), brick in Bogota (col-15). Still judgement: bare brick against render, every apartment and tower weight, every colour, window and size, and all shop, office and shed looks. No photograph was viewed, nothing is measured from a built site and no person has checked it. Weighted by where people live (the Andean cities most, then the Caribbean coast)."
+  "note": "Revised from the country survey (docs/reference/building-styles/COL.md). Resting on statistics: houses against apartments (census 2018, col-1); roof coverings and the shares of masonry, plank and earth walls, from regional tables of the 2022 quality-of-life survey that are unweighted sample counts, combined with rough population weights (col-3; col-2, col-4, col-5). Resting on literature: storeys of self-built houses (col-10), the owner-built house and the five-storey block (col-8, col-9), brick in Bogota (col-15). Still judgement: bare brick against render, every apartment and tower weight, the colours other than those checked against photographs (below), every window and size, and all shop, office and shed looks. Nothing is measured from a built site and no person has checked it. Weighted by where people live (the Andean cities most, then the Caribbean coast). Wall and roof colours of the commoner looks were then checked against 23 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/COL.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -153,11 +153,11 @@
       },
       {
        "colour": "#9cc4a4",
-       "weight": 0.1
+       "weight": 0.07
       },
       {
        "colour": "#a9c7dc",
-       "weight": 0.1
+       "weight": 0.07
       },
       {
        "colour": "#edb98a",
@@ -178,6 +178,10 @@
       {
        "colour": "#9a9690",
        "weight": 0.04
+      },
+      {
+       "colour": "#c0442a",
+       "weight": 0.06
       }
      ]
     },
@@ -276,19 +280,23 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c47a4a",
+       "colour": "#a0705a",
        "weight": 0.3
       },
       {
-       "colour": "#a5523a",
+       "colour": "#a76345",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a6a58",
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
+       "colour": "#b8683f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a89080",
        "weight": 0.1
       }
      ]
@@ -380,15 +388,19 @@
      "material": "hollow_clay_block",
      "palette": [
       {
+       "colour": "#a87058",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6a58",
+       "weight": 0.3
+      },
+      {
        "colour": "#c0704a",
-       "weight": 0.6
+       "weight": 0.2
       },
       {
-       "colour": "#b8683f",
-       "weight": 0.25
-      },
-      {
-       "colour": "#a85e40",
+       "colour": "#a08470",
        "weight": 0.15
       }
      ]
@@ -664,16 +676,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
-      },
-      {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.35
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a6458",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.8
@@ -894,19 +910,23 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c47a4a",
+       "colour": "#a0705a",
        "weight": 0.3
       },
       {
-       "colour": "#a5523a",
+       "colour": "#a76345",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a6a58",
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
+       "colour": "#b8683f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a89080",
        "weight": 0.1
       }
      ]
@@ -1003,15 +1023,19 @@
      "material": "hollow_clay_block",
      "palette": [
       {
+       "colour": "#a87058",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6a58",
+       "weight": 0.3
+      },
+      {
        "colour": "#c0704a",
-       "weight": 0.6
+       "weight": 0.2
       },
       {
-       "colour": "#b8683f",
-       "weight": 0.25
-      },
-      {
-       "colour": "#a85e40",
+       "colour": "#a08470",
        "weight": 0.15
       }
      ]
@@ -1109,11 +1133,11 @@
       },
       {
        "colour": "#9cc4a4",
-       "weight": 0.1
+       "weight": 0.07
       },
       {
        "colour": "#a9c7dc",
-       "weight": 0.1
+       "weight": 0.07
       },
       {
        "colour": "#edb98a",
@@ -1134,6 +1158,10 @@
       {
        "colour": "#9a9690",
        "weight": 0.04
+      },
+      {
+       "colour": "#c0442a",
+       "weight": 0.06
       }
      ]
     },
@@ -1234,19 +1262,23 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c47a4a",
+       "colour": "#a0705a",
        "weight": 0.3
       },
       {
-       "colour": "#a5523a",
+       "colour": "#a76345",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a6a58",
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
+       "colour": "#b8683f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a89080",
        "weight": 0.1
       }
      ]
@@ -1303,16 +1335,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
-      },
-      {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.35
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a6458",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.3
@@ -1513,16 +1549,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
-      },
-      {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.35
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a6458",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.8
@@ -1546,19 +1586,23 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c47a4a",
+       "colour": "#a0705a",
        "weight": 0.3
       },
       {
-       "colour": "#a5523a",
+       "colour": "#a76345",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a6a58",
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
+       "colour": "#b8683f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a89080",
        "weight": 0.1
       }
      ]
@@ -1827,15 +1871,19 @@
      "material": "hollow_clay_block",
      "palette": [
       {
+       "colour": "#a87058",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6a58",
+       "weight": 0.3
+      },
+      {
        "colour": "#c0704a",
-       "weight": 0.6
+       "weight": 0.2
       },
       {
-       "colour": "#b8683f",
-       "weight": 0.25
-      },
-      {
-       "colour": "#a85e40",
+       "colour": "#a08470",
        "weight": 0.15
       }
      ]
@@ -1947,11 +1995,11 @@
       },
       {
        "colour": "#9cc4a4",
-       "weight": 0.1
+       "weight": 0.07
       },
       {
        "colour": "#a9c7dc",
-       "weight": 0.1
+       "weight": 0.07
       },
       {
        "colour": "#edb98a",
@@ -1972,6 +2020,10 @@
       {
        "colour": "#9a9690",
        "weight": 0.04
+      },
+      {
+       "colour": "#c0442a",
+       "weight": 0.06
       }
      ]
     },
@@ -2060,19 +2112,23 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c47a4a",
+       "colour": "#a0705a",
        "weight": 0.3
       },
       {
-       "colour": "#a5523a",
+       "colour": "#a76345",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a6a58",
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
+       "colour": "#b8683f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a89080",
        "weight": 0.1
       }
      ]
@@ -2248,16 +2304,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
-      },
-      {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.35
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a6458",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.6
@@ -2293,19 +2353,23 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c47a4a",
+       "colour": "#a0705a",
        "weight": 0.3
       },
       {
-       "colour": "#a5523a",
+       "colour": "#a76345",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a6a58",
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
+       "colour": "#b8683f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a89080",
        "weight": 0.1
       }
      ]
@@ -2403,19 +2467,23 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c47a4a",
+       "colour": "#a0705a",
        "weight": 0.3
       },
       {
-       "colour": "#a5523a",
+       "colour": "#a76345",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a6a58",
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
+       "colour": "#b8683f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a89080",
        "weight": 0.1
       }
      ]
@@ -2919,16 +2987,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
-      },
-      {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.35
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a6458",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.9
@@ -3125,19 +3197,23 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c47a4a",
+       "colour": "#a0705a",
        "weight": 0.3
       },
       {
-       "colour": "#a5523a",
+       "colour": "#a76345",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a6a58",
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
+       "colour": "#b8683f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a89080",
        "weight": 0.1
       }
      ]

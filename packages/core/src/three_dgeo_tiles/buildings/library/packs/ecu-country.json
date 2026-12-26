@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ecu-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "ecu-country",
  "name": "Ecuador",
  "description": "Ecuador as a whole: concrete-frame houses walled in concrete block, bare grey or rendered and painted, more often under zinc sheet than under a concrete slab; brick and clay tile in the southern highlands; light cane and timber houses under zinc on the coast and in the Amazon lowlands; a little surviving earth building in the highlands.",
  "evidence": {
   "survey": "docs/reference/building-styles/ECU.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/ECU.md). Resting on statistics: houses against flats and the shares of ranchos and mediaguas (census 2022: ecu-1, ecu-2); the roof and wall materials of all dwellings (a household survey of December 2021, ecu-4, national only); block against brick and the roof mix by region among buildings permitted in 2025 (ecu-3: formal building only). Resting on literature: Quito's low concrete-frame and block buildings (ecu-9, ecu-10), highland earth building (ecu-11, ecu-12), coastal timber and bamboo houses (ecu-13, ecu-16). Still judgement: bare block against render, the weight of each apartment and tower look, every colour, window and door, and all shop, mid-rise, shed and farm-shed looks. No photograph could be viewed, nothing is measured from a built site and no person has checked it. Confidence stays low because the apartment weights do not rest on statistics."
+  "note": "Revised from the country survey (docs/reference/building-styles/ECU.md). Resting on statistics: houses against flats and the shares of ranchos and mediaguas (census 2022: ecu-1, ecu-2); the roof and wall materials of all dwellings (a household survey of December 2021, ecu-4, national only); block against brick and the roof mix by region among buildings permitted in 2025 (ecu-3: formal building only). Resting on literature: Quito's low concrete-frame and block buildings (ecu-9, ecu-10), highland earth building (ecu-11, ecu-12), coastal timber and bamboo houses (ecu-13, ecu-16). Still judgement: bare block against render, the weight of each apartment and tower look, the colours other than those checked against photographs (below), every window and door, and all shop, mid-rise, shed and farm-shed looks. Nothing is measured from a built site and no person has checked it. Confidence stays low because the apartment weights do not rest on statistics. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ECU.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -142,7 +142,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#ead9b0",
@@ -166,7 +166,7 @@
       },
       {
        "colour": "#e3a0a0",
-       "weight": 0.05
+       "weight": 0.08
       },
       {
        "colour": "#5d8fc4",
@@ -615,11 +615,11 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
+       "colour": "#b07a6a",
+       "weight": 0.3
       },
       {
-       "colour": "#c47a4a",
+       "colour": "#b8683f",
        "weight": 0.3
       },
       {
@@ -627,8 +627,8 @@
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
-       "weight": 0.1
+       "colour": "#8a6a55",
+       "weight": 0.2
       }
      ]
     },
@@ -684,16 +684,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a6a5a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7d6d59",
+       "weight": 0.2
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a69383",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.6
@@ -779,16 +787,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a6a5a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7d6d59",
+       "weight": 0.2
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a69383",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.8
@@ -821,16 +837,24 @@
      "material": "timber_board_vertical",
      "palette": [
       {
-       "colour": "#b5a070",
-       "weight": 0.35
+       "colour": "#9c8a5e",
+       "weight": 0.23
       },
       {
-       "colour": "#9c8a5e",
-       "weight": 0.25
+       "colour": "#b5a070",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8978a",
+       "weight": 0.11
       },
       {
        "colour": "#8a7a66",
-       "weight": 0.15
+       "weight": 0.11
       },
       {
        "colour": "#a9c7dc",
@@ -920,7 +944,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#ead9b0",
@@ -944,7 +968,7 @@
       },
       {
        "colour": "#e3a0a0",
-       "weight": 0.05
+       "weight": 0.08
       },
       {
        "colour": "#5d8fc4",
@@ -1263,7 +1287,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.6
+       "weight": 0.57
       },
       {
        "colour": "#ead9b0",
@@ -1271,15 +1295,19 @@
       },
       {
        "colour": "#f0d27a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#a9c7dc",
        "weight": 0.08
       },
       {
-       "colour": "#e3a0a0",
+       "colour": "#a9c7dc",
        "weight": 0.07
+      },
+      {
+       "colour": "#e3a0a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c8704a",
+       "weight": 0.03
       }
      ]
     },
@@ -1336,16 +1364,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a6a5a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7d6d59",
+       "weight": 0.2
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a69383",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.7
@@ -1371,11 +1407,11 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
+       "colour": "#b07a6a",
+       "weight": 0.3
       },
       {
-       "colour": "#c47a4a",
+       "colour": "#b8683f",
        "weight": 0.3
       },
       {
@@ -1383,8 +1419,8 @@
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
-       "weight": 0.1
+       "colour": "#8a6a55",
+       "weight": 0.2
       }
      ]
     },
@@ -1443,16 +1479,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a6a5a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7d6d59",
+       "weight": 0.2
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a69383",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.4
@@ -1878,11 +1922,11 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#b8683f",
-       "weight": 0.4
+       "colour": "#b07a6a",
+       "weight": 0.3
       },
       {
-       "colour": "#c47a4a",
+       "colour": "#b8683f",
        "weight": 0.3
       },
       {
@@ -1890,8 +1934,8 @@
        "weight": 0.2
       },
       {
-       "colour": "#d09060",
-       "weight": 0.1
+       "colour": "#8a6a55",
+       "weight": 0.2
       }
      ]
     },
@@ -1980,7 +2024,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#ead9b0",
@@ -2004,7 +2048,7 @@
       },
       {
        "colour": "#e3a0a0",
-       "weight": 0.05
+       "weight": 0.08
       },
       {
        "colour": "#5d8fc4",
@@ -2347,23 +2391,27 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.55
+       "weight": 0.57
       },
       {
        "colour": "#ead9b0",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#f0d27a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#a9c7dc",
        "weight": 0.08
       },
       {
-       "colour": "#e3a0a0",
+       "colour": "#a9c7dc",
        "weight": 0.07
+      },
+      {
+       "colour": "#e3a0a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c8704a",
+       "weight": 0.03
       }
      ]
     },
@@ -2424,16 +2472,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a6a5a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7d6d59",
+       "weight": 0.2
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
-       "colour": "#a04a34",
-       "weight": 0.2
+       "colour": "#b4603c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a69383",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.7
@@ -3014,12 +3070,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.45
+       "colour": "#8a6a5a",
+       "weight": 0.23
+      },
+      {
+       "colour": "#7d6d59",
+       "weight": 0.13
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.2
+       "weight": 0.13
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a69383",
+       "weight": 0.06
       },
       {
        "colour": "#9a9da0",
@@ -3059,16 +3127,24 @@
      "material": "timber_board_vertical",
      "palette": [
       {
-       "colour": "#b5a070",
-       "weight": 0.4
+       "colour": "#9c8a5e",
+       "weight": 0.27
       },
       {
-       "colour": "#9c8a5e",
-       "weight": 0.3
+       "colour": "#b5a070",
+       "weight": 0.18
+      },
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#a8978a",
+       "weight": 0.14
       },
       {
        "colour": "#8a7a66",
-       "weight": 0.2
+       "weight": 0.13
       },
       {
        "colour": "#a9c7dc",
@@ -3213,23 +3289,35 @@
      "palette": [
       {
        "colour": "#8a7a66",
-       "weight": 0.4
-      },
-      {
-       "colour": "#7a5a3c",
        "weight": 0.3
       },
       {
-       "colour": "#a9c7dc",
+       "colour": "#7b7974",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a706a",
        "weight": 0.1
+      },
+      {
+       "colour": "#bcb28a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.05
       },
       {
        "colour": "#b9d6b0",
-       "weight": 0.1
+       "weight": 0.05
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.1
+       "weight": 0.05
       }
      ]
     },

@@ -1,0 +1,230 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ind-acp-glass-office": {
+   "description": "A commercial building of the 2000s onward: silver, blue or red composite panels with strips of reflective glass.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on ordinary office and commercial buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-acp-office-tower": {
+   "description": "A commercial tower with bands of composite panel and tinted glass.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on this kind of tower; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-acp-showroom": {
+   "description": "A newer shop, bank branch, jeweller or vehicle showroom with a front of aluminium composite panels and tinted glass over a plain concrete building.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on shop buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-arcaded-commercial": {
+   "description": "The stone or stuccoed commercial building of the old business districts of Mumbai, Kolkata and Chennai: tall storeys, arched windows, a covered footpath arcade.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on ordinary office and commercial buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft. Common only in the old port cities and some princely capitals.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-bare-frame-block": {
+   "description": "A self-built block of rented rooms or flats on the edge of a city: concrete frame and bare brick infill, only the street front plastered, if at all.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on this kind of block; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-brick-farm-store": {
+   "description": "A small bare-brick building in the fields for the tube-well pump, tools or grain.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.12 in the country pack, 0.11 here (see the pack note for why). Country evidence: Judgement: the survey found no source on farm outbuildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-brick-shed-sheet-roof": {
+   "description": "The older small factory and warehouse (godown): brick walls, bare or colour-washed, steel or timber trusses, a roof of asbestos-cement or metal sheets.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on industrial buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-cattle-shed": {
+   "description": "A low shed for cattle and fodder beside the house: brick piers or a back wall, open front, sheet or thatch roof.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.18 in the country pack, 0.17 here (see the pack note for why). Country evidence: Judgement: the survey found no source on farm outbuildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-colony-quarters-row": {
+   "description": "One house of a row: government, railway or company quarters and housing-board row houses, plain two-storey fronts in weathered cream or yellow colour-wash.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.12 in the country pack, 0.13 here (see the pack note for why). Country evidence: Judgement: the survey found no source on houses in rows; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-commercial-complex-lowrise": {
+   "description": "Shops on the ground floor and offices, clinics and coaching classes above, reached by an open corridor; the front is covered in signboards.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on shop buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-commercial-rendered-midrise": {
+   "description": "The usual city-centre commercial building: five to seven storeys of painted concrete with bands of windows, shops below, signboards and air-conditioner units over the front.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on ordinary office and commercial buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-exposed-brick-house": {
+   "description": "A fired-brick house left without plaster, common across the northern plains and on town edges everywhere: one or two rooms deep, flat slab roof, small windows.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.14 in the country pack, 0.16 here (see the pack note for why). Country evidence: Census houses of 2011 by roof and wall material (ind-1), moved forward to about 2020 with the health survey as read in ind-4 and ind-5. The census does not record plaster, so the share left bare is judgement. The roof now has more brick or stone slab on beams (15% of roofs in 2011, 45% in Uttar Pradesh), after ind-7. The share of unplastered houses is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-housing-board-flats": {
+   "description": "Long, plain four-storey blocks of public housing, colour-washed yellow or cream and streaked by the monsoon, with open stairs and residents' own enclosed balconies.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.14 in the country pack, 0.15 here (see the pack note for why). Country evidence: Judgement: the survey found no source on this kind of block; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-informal-brick-row": {
+   "description": "One house of a row: a room or two per floor in bare or part-plastered brick, a roof of asbestos-cement or metal sheets, the upper room reached by an outside ladder or stair.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.26 in the country pack, 0.28 here (see the pack note for why). Country evidence: Weight raised from 0.20: slum households are 17.4% of urban households and 78% of their houses are permanent (ind-3), so the slab share of the roof is raised too. Form and colours are judgement. Informal housing ranges from sheet-and-tarpaulin shelters to four-storey brick.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-laterite-tile-house": {
+   "description": "The house of the coast of Kerala, Karnataka and Goa: walls of red laterite blocks, bare or lime-plastered, under a steep hipped roof of red Mangalore tiles with deep eaves and a pillared veranda.",
+   "evidence": "New regional look. Weight 0.12: tiles roofed 49% of census houses in Goa, 37% in Kerala and 33% in Karnataka, and mortared stone (laterite) walls were 63% in Goa and 48% in Kerala (ind-1); the regional survey moves these forward to tiles 0.25 and stone 0.18 of the region's house walls, here split between this look, the plastered tiled house (0.13) and the flat-roofed stone house (0.06). The split is judgement. Form from ind-15 and ind-17; colours and size judgement. No web request was made: this rests on the regional survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-mud-thatch-hut": {
+   "description": "A labourer's or small farmer's hut: mud or wattle-and-daub walls, steep thatch roof with low eaves.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.12 in the country pack, 0.11 here (see the pack note for why). Country evidence: Thatch and other light roofs were 21% of rural census houses in 2011 and mud and other light walls 42% (ind-1), both falling since. Form from ind-10.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-northlight-mill": {
+   "description": "A textile mill or engineering works of the colonial and early independence years: stone or brick walls and rows of north-light roofs.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on industrial buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft. Many have been cleared; the share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-old-town-house": {
+   "description": "One house of a row in an old bazaar quarter: tall and narrow, lime-plastered and colour-washed, shuttered portrait windows, a projecting timber or iron balcony.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.10 in the country pack, 0.11 here (see the pack note for why). Country evidence: Judgement: the survey found no source on houses in rows; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft. Old towns differ greatly between regions; this is a northern and western average.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-older-concrete-tower": {
+   "description": "An office or apartment tower of the 1970s to 1990s, as at Nariman Point in Mumbai: a weathered concrete grid of sunshades and square windows.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on this kind of tower; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-painted-rcc-house": {
+   "description": "The flat-roofed plastered concrete house of the Deccan, Tamil Nadu and Kerala, painted in bright pastels (yellow, green, blue, pink, lilac), with a front veranda.",
+   "evidence": "New regional look. Weight 0.20: the country's single-storey house weight (0.18), which it replaces with the same form and a brighter palette, rescaled with the looks the census does not split. Over eight in ten houses were durable in Tamil Nadu, Andhra Pradesh and Kerala in 2019-21 (ind-4). The brighter colours are the regional survey's judgement; no photograph was viewed. No web request was made: this rests on the regional survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-plot-row-house": {
+   "description": "One house of a row: the commonest town house, built to both side boundaries on a narrow plot, plastered and painted front with balconies and grilles, blank side walls, flat roof with a water tank.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.34 in the country pack, 0.37 here (see the pack note for why). Country evidence: Judgement: the survey found no source on houses in rows; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-poultry-shed": {
+   "description": "A long, low, mesh-sided broiler or layer shed with a sheet roof, common around the southern and western cities.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.10 in the country pack, 0.09 here (see the pack note for why). Country evidence: Judgement: the survey found no source on farm outbuildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-rcc-factory-block": {
+   "description": "A flat-roofed block of two to four storeys for garments, printing, light engineering or small units in an industrial estate ('gala' buildings).",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on industrial buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-rcc-house-two-storey": {
+   "description": "The ordinary pucca house of towns and better-off villages: brick walls in a concrete frame, plastered and painted in cream, yellow, pink or pale green, a flat roof used as a terrace with a parapet and a stair head, a front balcony and steel window grilles.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.16 in the country pack, 0.18 here (see the pack note for why). Country evidence: Census houses of 2011 by roof and wall material (ind-1), moved forward to about 2020 with the health survey as read in ind-4 and ind-5. Weight cut from 0.30: nothing shows two storeys to be the commoner house, and ind-8 describes floors added over the years. Colours, balcony and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-residential-tower": {
+   "description": "The apartment tower of the big cities: fifteen to forty storeys of painted concrete in cream with brown, orange or grey bands, stacked balconies and service ducts.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Weight raised from 0.50: about five in six of the tallest buildings are residential, nearly all since 2010 (ind-18). Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-sheet-roof-house": {
+   "description": "A one-storey brick house, bare or whitewashed, under a low two-slope roof of corrugated metal or asbestos-cement sheets: the house of the north-east and the hills, of poorer town edges, and of villages where sheet has replaced thatch and tile.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.14 in the country pack, 0.15 here (see the pack note for why). Country evidence: New in 0.2.0. Census houses of 2011 by roof and wall material (ind-1), moved forward to about 2020 with the health survey as read in ind-4 and ind-5. The census puts sheet and concrete roofs in one class; ind-5 shows sheet dominant in the north-east and concrete under half of rural durable roofs, so about a sixth of roofs is taken as sheet: an estimate. Wall, size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-sheet-roof-shop": {
+   "description": "A one-room roadside shop, tea stall or repair shed in brick or sheet with a lean-to metal roof.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on shop buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-shutter-shophouse": {
+   "description": "The ordinary bazaar building: rolling steel shutters and signboards at street level, two floors of rooms above with a balcony, flat roof.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on shop buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-single-storey-shop-row": {
+   "description": "A row of small lock-up shops, each a shutter wide, under one flat slab that juts out as a canopy.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight unchanged (see the pack note for why). Country evidence: Judgement: the survey found no source on shop buildings; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-society-midrise": {
+   "description": "A lift-served block in a gated housing society, common in Mumbai, Pune, Bengaluru, Hyderabad and the Delhi region: painted concrete with stacked balconies.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.18 in the country pack, 0.19 here (see the pack note for why). Country evidence: Five to ten storeys and 3.2 m storeys from ind-6. The weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-stilt-apartment": {
+   "description": "A developer's block of the last twenty years: parking under the building on columns, four or five floors of flats, textured paint in cream with brown, grey or orange bands.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.26 in the country pack, 0.27 here (see the pack note for why). Country evidence: Parking under the building on bare columns is usual in towns and the storey is 3.2 m (ind-6); weight raised a little from 0.22. Colours and balconies are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-stone-house-flat-roof": {
+   "description": "A house of mortared stone, sandstone, granite, basalt or laterite by region, under a flat roof of stone slabs or brick on beams, or now a concrete slab: Rajasthan, the Deccan, Goa and Kerala, and the hill states.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.09 in the country pack, 0.06 here (see the pack note for why). Country evidence: New in 0.2.0. Stone walls were 14% of census houses in 2011, 63% in Goa, 48% in Kerala, 39% in Rajasthan (ind-1); the weight is below that because many stone walls are plastered. Roof, size, plan and colours are judgement. One look stands for several regional stones; the L plan follows the northern flat-roofed house of ind-7.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-tiled-farmhouse": {
+   "description": "The farmhouse of the Deccan, central India and the south: mud-plastered or lime-washed walls under a low roof of clay tiles, a veranda along the yard.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.20 in the country pack, 0.26 here (see the pack note for why). Country evidence: Weight raised from 0.16: tiles roofed 27% of rural census houses in 2011 (ind-1). Form from ind-9.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-tiled-roof-house": {
+   "description": "The house of Kerala, the Konkan and coastal Karnataka, and of older southern towns: plastered laterite or brick, a hipped roof of red interlocking clay tiles with deep eaves, a pillared front veranda.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.17 in the country pack, 0.13 here (see the pack note for why). Country evidence: Census houses of 2011 by roof and wall material (ind-1), moved forward to about 2020 with the health survey as read in ind-4 and ind-5. Weight raised from 0.10: tiles were 22% of roofs in 2011, over a third in Kerala, Karnataka, Goa and central India. Form from ind-9, ind-15 and ind-17; hip against gable and the colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-tiled-street-house": {
+   "description": "One house of a row in a southern town or village street: a long narrow house sharing side walls, a raised sitting veranda (thinnai) to the street, roof of clay tiles sloping to the street.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.10 in the country pack, 0.11 here (see the pack note for why). Country evidence: Judgement: the survey found no source on houses in rows; weight, form, colours and sizes are the writer's general knowledge, unchanged from the draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-village-pucca-farmhouse": {
+   "description": "A farmer's pucca house: plastered and brightly painted brick under a flat slab, a front veranda on columns, stair to the roof where crops are dried.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.28 in the country pack, 0.26 here (see the pack note for why). Country evidence: Rural census houses of 2011: 35% sheet or concrete roofs, 43% burnt brick walls (ind-1); concrete has risen since (ind-5). The weight is an estimate; no source counts farm buildings.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  },
+  "ind-walkup-flats": {
+   "description": "The ordinary small apartment building: a concrete frame with plastered brick infill, painted in two colours, balconies with grilles and drying clothes, water tanks on the roof.",
+   "evidence": "Taken over from the country pack ind-country 0.3.0, weight 0.28 in the country pack, 0.29 here (see the pack note for why). Country evidence: Flats house 12.9% of households (ind-2); the frame-and-brick block is described in ind-6 and blocks of up to four floors in a caption (ind-23). The weight among apartment looks is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/IND-REGIONAL.md"
+  }
+ }
+}

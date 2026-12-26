@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "zmb-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "zmb-country",
  "name": "Zambia",
  "description": "Country-wide second draft, revised from the survey: one-storey houses of burnt brick, sun-dried brick and cement block under iron sheets or asbestos-cement, thatched huts (a quarter of all units), semi-detached and terraced council and mine houses, rented-room rows, a few walk-up flats, Cairo Road's towers, smallholding buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/ZMB.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the detached houses, the rows and the farm dwellings now rest on the 2022 census counts of housing units by type, wall and roof (zmb-1), with two sample surveys beside them (zmb-3, zmb-5) and the UN-Habitat housing profile (zmb-7). Confidence stays low because the apartment weights rest on nothing: flats are 3% of units but no source describes the blocks. Every colour, window, roof form and pitch is still judgement, and no photograph was viewed."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the detached houses, the rows and the farm dwellings now rest on the 2022 census counts of housing units by type, wall and roof (zmb-1), with two sample surveys beside them (zmb-3, zmb-5) and the UN-Habitat housing profile (zmb-7). Confidence stays low because the apartment weights rest on nothing: flats are 3% of units but no source describes the blocks. Every window, roof form and pitch is still judgement. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ZMB.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -326,23 +326,27 @@
      "palette": [
       {
        "colour": "#e8e0cc",
-       "weight": 0.3
+       "weight": 0.29
       },
       {
        "colour": "#ecd9a8",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#e6c8a0",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#d9d0b8",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#c8d6c0",
        "weight": 0.1
+      },
+      {
+       "colour": "#9a9c98",
+       "weight": 0.05
       }
      ]
     },
@@ -1121,23 +1125,27 @@
      "palette": [
       {
        "colour": "#e8e0cc",
-       "weight": 0.3
+       "weight": 0.29
       },
       {
        "colour": "#ecd9a8",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#e6c8a0",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#d9d0b8",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#c8d6c0",
        "weight": 0.1
+      },
+      {
+       "colour": "#9a9c98",
+       "weight": 0.05
       }
      ]
     },

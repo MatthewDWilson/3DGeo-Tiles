@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-auckland",
- "version": "0.1.0",
+ "version": "0.3.0",
  "region": "nzl-auckland",
  "name": "Auckland, New Zealand",
  "description": "Auckland: timber villa and bungalow inner suburbs, brick and weatherboard post-war suburbs, plaster-clad houses of 1988 to 2004, more two-storey houses, townhouse terraces and apartments than anywhere else in the country, and the largest centre of towers.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
-  "confidence": "low",
-  "note": "Mostly the nzl-canterbury looks with other weights. Dwelling-type and age shares are census statistics; the survey has no Auckland split of wall or roof materials (its row copies the national BRANZ shares), so the split between looks, the colours and every non-residential weight are judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+  "confidence": "medium",
+  "note": "Mostly the nzl-canterbury looks with other weights. Dwelling-type and age shares are census statistics; the survey has no Auckland split of wall or roof materials (its row copies the national BRANZ shares), so the split between looks, most colours and every non-residential weight are judgement. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 15 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-AUCKLAND.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: brick-veneer houses set to the national 0.33 (more of the two-storey brick house) and the villa share cut towards the national pre-1940 share; townhouse and apartment weights moved towards the survey's judged wall shares; confidence medium as in the survey's region table, because dwelling types and ages are census statistics.",
   "measured": [
    "Roof colours from the Auckland product, all 52,485 buildings together (docs/reference/building-styles/measured.md); the product records no archetypes."
   ]
@@ -148,8 +148,8 @@
    },
    {
     "use": "brick-and-longrun",
-    "weight": 0.14,
-    "note": "L plan: the double garage stands forward of the house as a wing. A 0.15 share of the bricks is charcoal.",
+    "weight": 0.16,
+    "note": "L plan: the double garage stands forward of the house as a wing. A 0.15 share of the bricks is charcoal. Version 0.3.0: weight 0.14 to 0.16, so brick veneer is 0.33 of houses, the national survey share (nzl-8; the survey has no Auckland split); drawn with two storeys because more than half of new Auckland houses reported in 2023 had two storeys (nzl-11, nzl-12) and 42.4% of Auckland homes date from 2000 or later (nzl-3).",
     "typical": {
      "storeys": 2,
      "width_m": 13.0,
@@ -168,7 +168,7 @@
      "fallback_palette": [
       {
        "colour": "#8a8a88",
-       "weight": 0.24
+       "weight": 0.21
       },
       {
        "colour": "#6e7271",
@@ -189,6 +189,10 @@
       {
        "colour": "#4c5558",
        "weight": 0.11
+      },
+      {
+       "colour": "#6c4b4b",
+       "weight": 0.03
       }
      ]
     }
@@ -203,12 +207,13 @@
       "pressed_metal_tile": 0.2
      },
      "eaves_m": 0.15
-    }
+    },
+    "note": "The plaster-clad 'Mediterranean' house of 1988 to 2004 with a complex roof, parapets and small eaves, which the survey names for Auckland (nzl-35). Weight 0.19 kept: above the national render share (0.11) because the survey expects more plaster-clad houses in Auckland than the national cell shows."
    },
    {
     "use": "villa",
-    "weight": 0.13,
-    "note": "Bay villa: an L plan, with a gabled bay standing forward of the hipped main roof and the veranda beside it. The gable over the bay cannot be given; the whole roof is drawn hipped.",
+    "weight": 0.11,
+    "note": "Bay villa: an L plan, with a gabled bay standing forward of the hipped main roof and the veranda beside it. The gable over the bay cannot be given; the whole roof is drawn hipped. Version 0.3.0: weight 0.13 to 0.11. Villas are 86,000 of 1.61 million dwellings nationally (2006) and houses before 1940 about 10% (survey, nzl-19, nzl-3); Auckland's inner suburbs hold more than the average, but 0.13 was above the whole pre-1940 share.",
     "wall_palette": [
      {
       "colour": "#f2efe6",
@@ -239,7 +244,7 @@
      "fallback_palette": [
       {
        "colour": "#8a8a88",
-       "weight": 0.24
+       "weight": 0.23
       },
       {
        "colour": "#6e7271",
@@ -255,11 +260,15 @@
       },
       {
        "colour": "#afa59d",
-       "weight": 0.14
+       "weight": 0.1
       },
       {
        "colour": "#4c5558",
        "weight": 0.11
+      },
+      {
+       "colour": "#8a9c94",
+       "weight": 0.05
       }
      ]
     }
@@ -278,7 +287,8 @@
   "attached_house": [
    {
     "use": "townhouse-dark",
-    "weight": 0.22
+    "weight": 0.24,
+    "note": "Version 0.3.0: weight 0.22 to 0.24. Joined dwellings rose from 19.2% (2018) to 27.9% (2023) of occupied dwellings, mostly two- and three-storey townhouses since 2015 (census, nzl-3, nzl-5); fibre-cement is the survey's second wall material for them."
    },
    {
     "use": "brick-units",
@@ -290,11 +300,13 @@
    },
    {
     "use": "weatherboard-townhouse",
-    "weight": 0.13
+    "weight": 0.15,
+    "note": "Version 0.3.0: weight 0.13 to 0.15 (survey's judged weatherboard share 0.15)."
    },
    {
     "use": "brick-townhouse",
-    "weight": 0.14
+    "weight": 0.1,
+    "note": "Version 0.3.0: weight 0.14 to 0.10, towards the survey's judged wall shares for Auckland joined houses (brick 0.30, fibre-cement 0.25, render 0.20, weatherboard 0.15)."
    },
    {
     "use": "black-metal-townhouse",
@@ -417,19 +429,21 @@
   "apartment_block": [
    {
     "use": "concrete-panel-block",
-    "weight": 0.34,
+    "weight": 0.4,
     "typical": {
      "storeys": 6,
      "width_m": 30.0,
      "depth_m": 16.0
-    }
+    },
+    "note": "Version 0.3.0: weight 0.34 to 0.40, towards the survey's judged concrete and precast shares (0.35 and 0.25)."
    },
    {
     "use": "rendered-block",
-    "weight": 0.2,
+    "weight": 0.14,
     "typical": {
      "storeys": 4
-    }
+    },
+    "note": "Version 0.3.0: weight 0.20 to 0.14, near the survey's judged render share (0.15); the plaster-clad blocks of 1988 to 2004 (nzl-35) are part of it."
    },
    {
     "use": "brick-walk-up",

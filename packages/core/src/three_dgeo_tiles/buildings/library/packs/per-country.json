@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "per-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "per-country",
  "name": "Peru",
  "description": "Peru as a whole: flat-roofed houses of brick between concrete columns, bare or with a rendered and painted front, built floor by floor with the columns left standing for the next one (Lima, the rainless coast and every city); adobe houses under corrugated sheet (calamina) or clay tile in the highlands; timber houses under sheet or palm thatch in the Amazon lowlands; timber-panel and mat shelters on new lots.",
  "evidence": {
   "survey": "docs/reference/building-styles/PER.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/PER.md). Resting on statistics: the shares of masonry, adobe, timber and makeshift walls and of concrete, sheet, tile and thatch roofs among houses and farm dwellings (census 2017, national, urban and rural: per-1, per-2), and houses against flats (per-1). Resting on surveys by research centres: storeys in cities (Lima's buildings, per-3) and the split of bare against finished brick houses (per-7). Resting on literature: sizes of the brick house, the block of flats and the adobe house (per-4, per-5, per-6, per-11). Still judgement: the weight of each apartment and tower look, every colour, window and door, and all shop, mid-rise, shed and farm-shed looks. No photograph could be viewed, nothing is measured from a built site and no person has checked it. Confidence stays low because the apartment weights do not rest on statistics."
+  "note": "Revised from the country survey (docs/reference/building-styles/PER.md). Resting on statistics: the shares of masonry, adobe, timber and makeshift walls and of concrete, sheet, tile and thatch roofs among houses and farm dwellings (census 2017, national, urban and rural: per-1, per-2), and houses against flats (per-1). Resting on surveys by research centres: storeys in cities (Lima's buildings, per-3) and the split of bare against finished brick houses (per-7). Resting on literature: sizes of the brick house, the block of flats and the adobe house (per-4, per-5, per-6, per-11). Still judgement: the weight of each apartment and tower look, the colours other than those checked against photographs (below), every window and door, and all shop, mid-rise, shed and farm-shed looks. Nothing is measured from a built site and no person has checked it. Confidence stays low because the apartment weights do not rest on statistics. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PER.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -136,20 +136,24 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#a07060",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a5c",
+       "weight": 0.25
+      },
+      {
        "colour": "#b5623f",
-       "weight": 0.4
+       "weight": 0.2
       },
       {
        "colour": "#a8553a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c27148",
-       "weight": 0.25
-      },
-      {
-       "colour": "#9a4e38",
        "weight": 0.1
+      },
+      {
+       "colour": "#9a8a7e",
+       "weight": 0.15
       }
      ]
     },
@@ -236,23 +240,27 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.22
+       "weight": 0.18
       },
       {
        "colour": "#ead9b0",
-       "weight": 0.16
+       "weight": 0.12
+      },
+      {
+       "colour": "#c4bab0",
+       "weight": 0.05
       },
       {
        "colour": "#f0d27a",
-       "weight": 0.1
+       "weight": 0.11
       },
       {
        "colour": "#edb98a",
-       "weight": 0.1
+       "weight": 0.11
       },
       {
        "colour": "#b9d6b0",
-       "weight": 0.09
+       "weight": 0.1
       },
       {
        "colour": "#a9c7dc",
@@ -432,10 +440,14 @@
      "fallback_palette": [
       {
        "colour": "#b4603c",
-       "weight": 0.4
+       "weight": 0.2
       },
       {
        "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6e5a4e",
        "weight": 0.2
       },
       {
@@ -900,20 +912,24 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#a07060",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a5c",
+       "weight": 0.25
+      },
+      {
        "colour": "#b5623f",
-       "weight": 0.4
+       "weight": 0.2
       },
       {
        "colour": "#a8553a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c27148",
-       "weight": 0.25
-      },
-      {
-       "colour": "#9a4e38",
        "weight": 0.1
+      },
+      {
+       "colour": "#9a8a7e",
+       "weight": 0.15
       }
      ]
     },
@@ -998,23 +1014,27 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.22
+       "weight": 0.18
       },
       {
        "colour": "#ead9b0",
-       "weight": 0.16
+       "weight": 0.12
+      },
+      {
+       "colour": "#c4bab0",
+       "weight": 0.05
       },
       {
        "colour": "#f0d27a",
-       "weight": 0.1
+       "weight": 0.11
       },
       {
        "colour": "#edb98a",
-       "weight": 0.1
+       "weight": 0.11
       },
       {
        "colour": "#b9d6b0",
-       "weight": 0.09
+       "weight": 0.1
       },
       {
        "colour": "#a9c7dc",
@@ -1207,7 +1227,7 @@
      "fallback_palette": [
       {
        "colour": "#b4603c",
-       "weight": 0.5
+       "weight": 0.3
       },
       {
        "colour": "#8a5a44",
@@ -1215,6 +1235,10 @@
       },
       {
        "colour": "#a04a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6e5a4e",
        "weight": 0.2
       }
      ],
@@ -1742,20 +1766,24 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#a07060",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a5c",
+       "weight": 0.25
+      },
+      {
        "colour": "#b5623f",
-       "weight": 0.4
+       "weight": 0.2
       },
       {
        "colour": "#a8553a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c27148",
-       "weight": 0.25
-      },
-      {
-       "colour": "#9a4e38",
        "weight": 0.1
+      },
+      {
+       "colour": "#9a8a7e",
+       "weight": 0.15
       }
      ]
     },
@@ -1941,15 +1969,19 @@
      "palette": [
       {
        "colour": "#a8553a",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#b5623f",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#8f4a36",
-       "weight": 0.3
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a6050",
+       "weight": 0.25
       }
      ]
     },
@@ -2038,23 +2070,27 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.22
+       "weight": 0.18
       },
       {
        "colour": "#ead9b0",
-       "weight": 0.16
+       "weight": 0.12
+      },
+      {
+       "colour": "#c4bab0",
+       "weight": 0.05
       },
       {
        "colour": "#f0d27a",
-       "weight": 0.1
+       "weight": 0.11
       },
       {
        "colour": "#edb98a",
-       "weight": 0.1
+       "weight": 0.11
       },
       {
        "colour": "#b9d6b0",
-       "weight": 0.09
+       "weight": 0.1
       },
       {
        "colour": "#a9c7dc",
@@ -2166,20 +2202,24 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#a07060",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a5c",
+       "weight": 0.25
+      },
+      {
        "colour": "#b5623f",
-       "weight": 0.4
+       "weight": 0.2
       },
       {
        "colour": "#a8553a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c27148",
-       "weight": 0.25
-      },
-      {
-       "colour": "#9a4e38",
        "weight": 0.1
+      },
+      {
+       "colour": "#9a8a7e",
+       "weight": 0.15
       }
      ]
     },

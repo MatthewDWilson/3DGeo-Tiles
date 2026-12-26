@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "fin-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "fin-country",
  "name": "Finland",
  "description": "The whole of Finland: boarded one-and-a-half-storey veteran's houses, low brick houses and row houses of the 1970s and 1980s, factory-built timber houses, precast concrete apartment blocks in every town, rendered city blocks under sheet-metal roofs, red-ochre barns and log outbuildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/FIN.md",
   "confidence": "medium",
-  "note": "Second draft, revised from the country survey (FIN.md, 34 sources, 9 of them statistics). Statistics stand behind the counts of buildings by type and storeys, the timber frame of 85% of residential buildings and the age shares of houses, rows and blocks (Statistics Finland; the age shares are derived from three reviews, not read from one table). Sample counts from condition surveys stand behind the finishes of precast blocks, and a trade study behind stock-wide facade materials. Roof forms, roof material shares, every colour and all shop, office, industrial and farm weights are judgement, and no photograph could be viewed. Nothing is measured from a built site and no person has checked it."
+  "note": "Second draft, revised from the country survey (FIN.md, 34 sources, 9 of them statistics). Statistics stand behind the counts of buildings by type and storeys, the timber frame of 85% of residential buildings and the age shares of houses, rows and blocks (Statistics Finland; the age shares are derived from three reviews, not read from one table). Sample counts from condition surveys stand behind the finishes of precast blocks, and a trade study behind stock-wide facade materials. Roof forms, roof material shares and all shop, office, industrial and farm weights are judgement. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/FIN.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -147,26 +147,34 @@
      "palette": [
       {
        "colour": "#e3cf8c",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#f1efe8",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b9c4a8",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#c9cac6",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#d8cdb4",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
        "colour": "#7d2e25",
+       "weight": 0.08
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3328",
        "weight": 0.1
       }
      ]
@@ -221,11 +229,11 @@
      "fallback_palette": [
       {
        "colour": "#2a2a2c",
-       "weight": 0.35
+       "weight": 0.2
       },
       {
        "colour": "#7c2f28",
-       "weight": 0.2
+       "weight": 0.35
       },
       {
        "colour": "#55585b",
@@ -358,26 +366,30 @@
      "palette": [
       {
        "colour": "#e3cf8c",
-       "weight": 0.22
+       "weight": 0.11
       },
       {
        "colour": "#f1efe8",
-       "weight": 0.22
+       "weight": 0.21
       },
       {
        "colour": "#c9cac6",
-       "weight": 0.18
+       "weight": 0.17
       },
       {
        "colour": "#4e3a2c",
-       "weight": 0.15
+       "weight": 0.2
       },
       {
        "colour": "#7d2e25",
-       "weight": 0.13
+       "weight": 0.12
       },
       {
        "colour": "#b9c4a8",
+       "weight": 0.09
+      },
+      {
+       "colour": "#5a3328",
        "weight": 0.1
       }
      ]
@@ -524,7 +536,7 @@
      "fallback_palette": [
       {
        "colour": "#2a2a2c",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#2f3033",
@@ -536,7 +548,7 @@
       },
       {
        "colour": "#7c2f28",
-       "weight": 0.15
+       "weight": 0.3
       },
       {
        "colour": "#a5492f",
@@ -577,11 +589,15 @@
      "palette": [
       {
        "colour": "#7d2e25",
-       "weight": 0.85
+       "weight": 0.77
       },
       {
        "colour": "#d2a94e",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#8b5539",
+       "weight": 0.1
       }
      ]
     },
@@ -814,7 +830,7 @@
      "fallback_palette": [
       {
        "colour": "#2a2a2c",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#2f3033",
@@ -826,7 +842,7 @@
       },
       {
        "colour": "#7c2f28",
-       "weight": 0.15
+       "weight": 0.3
       },
       {
        "colour": "#a5492f",
@@ -1437,7 +1453,7 @@
        "weight": 0.25
       },
       {
-       "colour": "#c9cac6",
+       "colour": "#8f8a80",
        "weight": 0.25
       },
       {
@@ -2616,10 +2632,14 @@
      "palette": [
       {
        "colour": "#7d2e25",
-       "weight": 0.9
+       "weight": 0.81
       },
       {
        "colour": "#8f3a2c",
+       "weight": 0.09
+      },
+      {
+       "colour": "#8b5539",
        "weight": 0.1
       }
      ]

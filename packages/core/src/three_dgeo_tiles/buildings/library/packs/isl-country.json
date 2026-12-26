@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "isl-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "isl-country",
  "name": "Iceland",
  "description": "The whole country, weighted by where people live (63% of dwellings are in the capital region). In-situ concrete is the wall of 81% of dwellings: rendered and painted white, cream or pale grey, or dashed with crushed stone (steinað) in the 1930s to 1950s. Timber is 9% of dwellings and about a fifth of houses, commoner in the south and east. Roofs are low-pitched and of painted corrugated metal, often red. Just over half of all dwellings are flats, mostly in blocks of three to five storeys. The older town centres keep timber houses clad in painted corrugated iron, a small part of the stock. Newer blocks are overclad in metal or panel. Farms are concrete farmhouses with concrete byres and steel sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/ISL.md",
   "confidence": "medium",
-  "note": "Revised from the country-level survey of 25 December 2026 (31 sources, 8 of them statistics). The house and apartment weights rest on the 2021 census tables of Statistics Iceland: dwellings by wall material (81% concrete, 9% wood), by type of building (53% in buildings of three or more dwellings) and by period of construction, with storeys from the property register for the capital area (isl-1 to isl-4, isl-9). No table crosses material with building type, so the division between looks inside a class is the writer's arithmetic on those tables. Finishes (painted render against stone-dashed render against overcladding), roof forms, every colour and all sizes are judgement; no photograph was viewed. Shops, offices, sheds and farm buildings have no statistics and stay judgement. The corrugated-iron wall cladding is stood in for by metal_ribbed. Nothing is measured from a built site and no person has checked it."
+  "note": "Revised from the country-level survey of 25 December 2026 (31 sources, 8 of them statistics). The house and apartment weights rest on the 2021 census tables of Statistics Iceland: dwellings by wall material (81% concrete, 9% wood), by type of building (53% in buildings of three or more dwellings) and by period of construction, with storeys from the property register for the capital area (isl-1 to isl-4, isl-9). No table crosses material with building type, so the division between looks inside a class is the writer's arithmetic on those tables. Finishes (painted render against stone-dashed render against overcladding), roof forms, the colours and all sizes are judgement. Shops, offices, sheds and farm buildings have no statistics and stay judgement. The corrugated-iron wall cladding is stood in for by metal_ribbed. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ISL.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -149,27 +149,35 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.45
+       "weight": 0.37
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#d5d2c8",
-       "weight": 0.15
+       "weight": 0.21
       },
       {
        "colour": "#e6cf8a",
-       "weight": 0.08
+       "weight": 0.09
       },
       {
        "colour": "#b8cbd6",
-       "weight": 0.06
+       "weight": 0.07
       },
       {
        "colour": "#c5d4b0",
-       "weight": 0.06
+       "weight": 0.04
+      },
+      {
+       "colour": "#3f679e",
+       "weight": 0.03
+      },
+      {
+       "colour": "#c49a3a",
+       "weight": 0.03
       }
      ]
     },
@@ -215,7 +223,15 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8505e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.05
       },
       {
        "colour": "#6b6e70",
@@ -322,7 +338,15 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8505e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.05
       },
       {
        "colour": "#6b6e70",
@@ -540,7 +564,15 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8505e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.05
       },
       {
        "colour": "#6b6e70",
@@ -588,19 +620,23 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.5
+       "weight": 0.47
       },
       {
        "colour": "#d5d2c8",
-       "weight": 0.25
+       "weight": 0.21
       },
       {
        "colour": "#a8a59c",
-       "weight": 0.15
+       "weight": 0.16
+      },
+      {
+       "colour": "#7d8483",
+       "weight": 0.05
       },
       {
        "colour": "#4b4d50",
-       "weight": 0.1
+       "weight": 0.11
       }
      ]
     },
@@ -691,35 +727,39 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.17
+      },
+      {
+       "colour": "#b0b1af",
+       "weight": 0.22
       },
       {
        "colour": "#9c3a30",
-       "weight": 0.15
+       "weight": 0.11
+      },
+      {
+       "colour": "#6e3a40",
+       "weight": 0.04
       },
       {
        "colour": "#3f5f7f",
-       "weight": 0.12
+       "weight": 0.11
       },
       {
        "colour": "#e6cf8a",
-       "weight": 0.12
+       "weight": 0.13
       },
       {
        "colour": "#3f5a48",
-       "weight": 0.1
-      },
-      {
-       "colour": "#b8cbd6",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
        "colour": "#d5d2c8",
-       "weight": 0.1
+       "weight": 0.09
       },
       {
-       "colour": "#2b2b2b",
-       "weight": 0.06
+       "colour": "#41494b",
+       "weight": 0.05
       }
      ]
     },
@@ -769,7 +809,15 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.4
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8505e",
+       "weight": 0.13
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.07
       },
       {
        "colour": "#2b2b2b",
@@ -899,19 +947,27 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.5
+       "weight": 0.47
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#d5d2c8",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#e6cf8a",
-       "weight": 0.1
+       "weight": 0.09
+      },
+      {
+       "colour": "#3f679e",
+       "weight": 0.03
+      },
+      {
+       "colour": "#c49a3a",
+       "weight": 0.03
       }
      ]
     },
@@ -958,7 +1014,15 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8505e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.05
       },
       {
        "colour": "#6b6e70",
@@ -1064,7 +1128,15 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8505e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.05
       },
       {
        "colour": "#6b6e70",
@@ -1395,31 +1467,39 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.19
       },
       {
        "colour": "#9c3a30",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#e6cf8a",
-       "weight": 0.15
+       "weight": 0.11
       },
       {
        "colour": "#3f5f7f",
-       "weight": 0.15
+       "weight": 0.11
       },
       {
        "colour": "#3f5a48",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
        "colour": "#d5d2c8",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
-       "colour": "#2b2b2b",
-       "weight": 0.1
+       "colour": "#b0b1af",
+       "weight": 0.22
+      },
+      {
+       "colour": "#6e3a40",
+       "weight": 0.04
+      },
+      {
+       "colour": "#41494b",
+       "weight": 0.05
       }
      ]
     },
@@ -1507,15 +1587,15 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.45
+       "weight": 0.42
       },
       {
        "colour": "#d5d2c8",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.15
+       "weight": 0.14
       },
       {
        "colour": "#e6cf8a",
@@ -1523,7 +1603,15 @@
       },
       {
        "colour": "#b8cbd6",
-       "weight": 0.1
+       "weight": 0.09
+      },
+      {
+       "colour": "#3f679e",
+       "weight": 0.03
+      },
+      {
+       "colour": "#c49a3a",
+       "weight": 0.03
       }
      ]
     },
@@ -1569,7 +1657,15 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8505e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.05
       },
       {
        "colour": "#6b6e70",
@@ -1691,7 +1787,15 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8505e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.05
       },
       {
        "colour": "#6b6e70",
@@ -1910,7 +2014,15 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8505e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.05
       },
       {
        "colour": "#6b6e70",
@@ -1971,27 +2083,35 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.19
       },
       {
        "colour": "#9c3a30",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#3f5a48",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#e6cf8a",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#3f5f7f",
-       "weight": 0.15
+       "weight": 0.11
       },
       {
-       "colour": "#2b2b2b",
-       "weight": 0.1
+       "colour": "#b0b1af",
+       "weight": 0.22
+      },
+      {
+       "colour": "#6e3a40",
+       "weight": 0.04
+      },
+      {
+       "colour": "#41494b",
+       "weight": 0.05
       }
      ]
     },
@@ -2306,7 +2426,15 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8505e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.05
       },
       {
        "colour": "#6b6e70",
@@ -2522,19 +2650,23 @@
      "fallback_palette": [
       {
        "colour": "#9c3a30",
-       "weight": 0.55
+       "weight": 0.44
+      },
+      {
+       "colour": "#5a3038",
+       "weight": 0.08
       },
       {
        "colour": "#3f5a48",
-       "weight": 0.15
+       "weight": 0.16
       },
       {
        "colour": "#6b6e70",
-       "weight": 0.15
+       "weight": 0.16
       },
       {
        "colour": "#2b2b2b",
-       "weight": 0.15
+       "weight": 0.16
       }
      ],
      "eaves_m": 0.3

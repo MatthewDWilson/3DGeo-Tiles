@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "pan-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "pan-country",
  "name": "Panama",
  "description": "Panama as a whole: half the country lives in and around Panama City. Houses are of concrete block, rendered and painted, of one storey under a low zinc roof with wide eaves against the rain; large estates of identical small houses spread west and east of the capital; the capital itself is a wall of very tall residential towers in painted concrete and glass; the interior keeps tile-roofed houses with a street porch, the Caribbean side timber houses on posts.",
  "evidence": {
   "survey": "docs/reference/building-styles/PAN.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/PAN.md). Resting on statistics, the census of 2023: individual houses 86.3% and apartments 12.1% of occupied dwellings (pan-1); walls of block or concrete 88.4%, timber 7.4%, metal sheet 1.8%, palm or cane 1.1%, quincha or adobe 0.65%; roofs of metal 82.3%, concrete slab 7.5% (nine tenths of it in the province of Panama), tile-profile sheet 6.6%, tile 2.25%, palm 1.2%; rural dwellings one fifth timber (pan-2); 105 dwellings per apartment building in the capital's permits of 2025 (pan-3). Resting on literature: towers of 30 to 74 floors (pan-13), public slab blocks of 10 and 13 floors (pan-11), quincha (pan-7, pan-9), timber tenements mostly gone (pan-10), Canal Zone quarters (pan-16). Still judgement: detached against joined houses, render against bare block, roof forms, every colour, window and size, the split between apartment and tower looks, and all shop, office and shed looks. No photograph was viewed, nothing is measured from a built site and no person has checked it. Weighted by where people live (Panama City, San Miguelito, Panama Oeste and Colon most)."
+  "note": "Revised from the country survey (docs/reference/building-styles/PAN.md). Resting on statistics, the census of 2023: individual houses 86.3% and apartments 12.1% of occupied dwellings (pan-1); walls of block or concrete 88.4%, timber 7.4%, metal sheet 1.8%, palm or cane 1.1%, quincha or adobe 0.65%; roofs of metal 82.3%, concrete slab 7.5% (nine tenths of it in the province of Panama), tile-profile sheet 6.6%, tile 2.25%, palm 1.2%; rural dwellings one fifth timber (pan-2); 105 dwellings per apartment building in the capital's permits of 2025 (pan-3). Resting on literature: towers of 30 to 74 floors (pan-13), public slab blocks of 10 and 13 floors (pan-11), quincha (pan-7, pan-9), timber tenements mostly gone (pan-10), Canal Zone quarters (pan-16). Still judgement: detached against joined houses, render against bare block, roof forms, every window and size, the split between apartment and tower looks, and all shop, office and shed looks. Nothing is measured from a built site and no person has checked it. Weighted by where people live (Panama City, San Miguelito, Panama Oeste and Colon most). Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PAN.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -141,7 +141,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.22
+       "weight": 0.19
       },
       {
        "colour": "#e8dcc0",
@@ -154,6 +154,10 @@
       {
        "colour": "#e6c25a",
        "weight": 0.1
+      },
+      {
+       "colour": "#e4ce88",
+       "weight": 0.03
       },
       {
        "colour": "#9cc4a4",
@@ -237,7 +241,11 @@
      "fallback_palette": [
       {
        "colour": "#9a9da0",
-       "weight": 0.35
+       "weight": 0.33
+      },
+      {
+       "colour": "#b8a07a",
+       "weight": 0.02
       },
       {
        "colour": "#b8bcbd",
@@ -481,7 +489,11 @@
      "fallback_palette": [
       {
        "colour": "#9a9da0",
-       "weight": 0.35
+       "weight": 0.33
+      },
+      {
+       "colour": "#b8a07a",
+       "weight": 0.02
       },
       {
        "colour": "#b8bcbd",
@@ -644,7 +656,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.45
+       "weight": 0.42
       },
       {
        "colour": "#e8dcc0",
@@ -661,6 +673,10 @@
       {
        "colour": "#e6c25a",
        "weight": 0.1
+      },
+      {
+       "colour": "#e4ce88",
+       "weight": 0.03
       },
       {
        "colour": "#edb98a",
@@ -767,11 +783,19 @@
       },
       {
        "colour": "#a9c7dc",
-       "weight": 0.15
+       "weight": 0.09
+      },
+      {
+       "colour": "#1a88b0",
+       "weight": 0.06
       },
       {
        "colour": "#9cc4a4",
-       "weight": 0.15
+       "weight": 0.07
+      },
+      {
+       "colour": "#2a8a78",
+       "weight": 0.08
       },
       {
        "colour": "#e6c25a",
@@ -842,7 +866,11 @@
      "fallback_palette": [
       {
        "colour": "#9a9da0",
-       "weight": 0.35
+       "weight": 0.33
+      },
+      {
+       "colour": "#b8a07a",
+       "weight": 0.02
       },
       {
        "colour": "#b8bcbd",
@@ -890,11 +918,11 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.5
+       "weight": 0.65
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#d8d2c0",
@@ -945,16 +973,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#7a3b32",
-       "weight": 0.4
+       "colour": "#d8d8d4",
+       "weight": 0.2
       },
       {
-       "colour": "#a33a2e",
-       "weight": 0.3
+       "colour": "#b8bcbd",
+       "weight": 0.14
       },
       {
        "colour": "#9a9da0",
-       "weight": 0.3
+       "weight": 0.23
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.28
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.15
       }
      ],
      "eaves_m": 1.2
@@ -1203,7 +1239,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#e8dcc0",
@@ -1220,6 +1256,10 @@
       {
        "colour": "#e6c25a",
        "weight": 0.11
+      },
+      {
+       "colour": "#e4ce88",
+       "weight": 0.03
       },
       {
        "colour": "#edb98a",
@@ -1326,11 +1366,19 @@
       },
       {
        "colour": "#a9c7dc",
-       "weight": 0.15
+       "weight": 0.09
+      },
+      {
+       "colour": "#1a88b0",
+       "weight": 0.06
       },
       {
        "colour": "#9cc4a4",
-       "weight": 0.15
+       "weight": 0.07
+      },
+      {
+       "colour": "#2a8a78",
+       "weight": 0.08
       },
       {
        "colour": "#e6c25a",
@@ -1566,23 +1614,23 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.38
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.2
+       "weight": 0.22
       },
       {
        "colour": "#e6c25a",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#edb98a",
-       "weight": 0.13
+       "weight": 0.09
       },
       {
        "colour": "#a9c7dc",
-       "weight": 0.12
+       "weight": 0.09
       },
       {
        "colour": "#d98a6a",
@@ -2963,15 +3011,19 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.45
+       "weight": 0.43
       },
       {
        "colour": "#b89a78",
-       "weight": 0.35
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8b07e",
+       "weight": 0.1
       },
       {
        "colour": "#c8ad8a",
-       "weight": 0.2
+       "weight": 0.17
       }
      ]
     },

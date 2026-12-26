@@ -436,15 +436,15 @@
      "palette": [
       {
        "colour": "#e6dfd0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#d8d0c0",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#c9c5bd",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#f0eee8",
@@ -452,7 +452,15 @@
       },
       {
        "colour": "#b9a58c",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#4a4644",
+       "weight": 0.07
+      },
+      {
+       "colour": "#5a4438",
+       "weight": 0.05
       }
      ]
     },
@@ -1102,12 +1110,12 @@
      },
      "fallback_palette": [
       {
-       "colour": "#4a4a4c",
-       "weight": 0.4
+       "colour": "#5e646b",
+       "weight": 0.35
       },
       {
-       "colour": "#3a3d42",
-       "weight": 0.25
+       "colour": "#4a4a4c",
+       "weight": 0.3
       },
       {
        "colour": "#5a4a40",

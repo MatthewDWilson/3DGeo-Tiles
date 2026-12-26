@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mne-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "mne-country",
  "name": "Montenegro",
  "description": "Montenegro: on the coast, stone houses with barrel-tile roofs and green shutters beside rendered houses and blocks of holiday flats with deep balconies; in Podgorica and the central towns, self-built rendered family houses, small blocks of flats on house plots and socialist and recent blocks; in the northern mountains, houses with steep sheet-metal roofs.",
  "evidence": {
   "survey": "docs/reference/building-styles/MNE.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (MNE.md, 31 sources, 6 of them statistics). The 2023 census (mne-1, mne-2: dwellings by kind of building, wall material, period, floor, use and municipality) now sets the height of blocks, the weight of small blocks, the weight of coastal and recent looks and the share of stone; a household survey of 2018 (mne-5) sets the share of sheet-metal roofs; papers on the stone houses of the coast (mne-7, mne-9) set that look's size and roof pitch. Cautions: the census counts dwellings, not buildings, and gives the wall structure, not the finish; the survey figures are unweighted cases. No source read describes an ordinary house or block, so roof forms, finishes, every colour and window, and the shop, office, industrial and farm classes are still the writer's judgement. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence stays low: the census fixes how many dwellings are in houses and in blocks, but the weights between looks rest on it only in part. The coast, the central lowland with Podgorica and Nikšić, and the mountain north are mixed at their national weight."
+  "note": "Version 0.2.0, revised from the country-level survey (MNE.md, 31 sources, 6 of them statistics). The 2023 census (mne-1, mne-2: dwellings by kind of building, wall material, period, floor, use and municipality) now sets the height of blocks, the weight of small blocks, the weight of coastal and recent looks and the share of stone; a household survey of 2018 (mne-5) sets the share of sheet-metal roofs; papers on the stone houses of the coast (mne-7, mne-9) set that look's size and roof pitch. Cautions: the census counts dwellings, not buildings, and gives the wall structure, not the finish; the survey figures are unweighted cases. No source read describes an ordinary house or block, so roof forms, finishes, every window, and the shop, office, industrial and farm classes are still the writer's judgement. Nothing is measured from a built site and no person has checked it. Confidence stays low: the census fixes how many dwellings are in houses and in blocks, but the weights between looks rest on it only in part. The coast, the central lowland with Podgorica and Nikšić, and the mountain north are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MNE.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -234,23 +234,27 @@
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.15
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a5a58",
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.15
+       "weight": 0.13
       },
       {
        "colour": "#3d3f43",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#8c8c88",
-       "weight": 0.1
+       "weight": 0.09
       }
      ],
      "eaves_m": 0.5
@@ -344,7 +348,11 @@
      "fallback_palette": [
       {
        "colour": "#b5593c",
-       "weight": 0.45
+       "weight": 0.35
+      },
+      {
+       "colour": "#a07060",
+       "weight": 0.1
       },
       {
        "colour": "#a5492f",
@@ -454,23 +462,27 @@
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.15
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a5a58",
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.15
+       "weight": 0.13
       },
       {
        "colour": "#3d3f43",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#8c8c88",
-       "weight": 0.1
+       "weight": 0.09
       }
      ],
      "eaves_m": 0.4
@@ -559,7 +571,11 @@
      "fallback_palette": [
       {
        "colour": "#b5593c",
-       "weight": 0.45
+       "weight": 0.35
+      },
+      {
+       "colour": "#a07060",
+       "weight": 0.1
       },
       {
        "colour": "#a5492f",
@@ -656,23 +672,27 @@
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.15
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a5a58",
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.15
+       "weight": 0.13
       },
       {
        "colour": "#3d3f43",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#8c8c88",
-       "weight": 0.1
+       "weight": 0.09
       }
      ],
      "eaves_m": 0.4
@@ -710,7 +730,11 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.45
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9a98",
+       "weight": 0.05
       },
       {
        "colour": "#e8dcc0",
@@ -776,23 +800,31 @@
      "fallback_palette": [
       {
        "colour": "#8c8c88",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3d3f43",
        "weight": 0.2
       },
       {
+       "colour": "#7a5a58",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a4a44",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.16
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.13
+      },
+      {
        "colour": "#6b4a3a",
-       "weight": 0.15
+       "weight": 0.1
       },
       {
        "colour": "#4a6a4a",
-       "weight": 0.1
+       "weight": 0.06
       }
      ],
      "eaves_m": 0.6
@@ -979,7 +1011,11 @@
      "fallback_palette": [
       {
        "colour": "#b5593c",
-       "weight": 0.45
+       "weight": 0.35
+      },
+      {
+       "colour": "#a07060",
+       "weight": 0.1
       },
       {
        "colour": "#a5492f",
@@ -1085,19 +1121,23 @@
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.45
+       "weight": 0.41
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.25
+       "weight": 0.23
+      },
+      {
+       "colour": "#7a5a58",
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.15
+       "weight": 0.13
       },
       {
        "colour": "#3d3f43",
-       "weight": 0.15
+       "weight": 0.13
       }
      ],
      "eaves_m": 0.5
@@ -2220,7 +2260,11 @@
      "fallback_palette": [
       {
        "colour": "#b5593c",
-       "weight": 0.45
+       "weight": 0.35
+      },
+      {
+       "colour": "#a07060",
+       "weight": 0.1
       },
       {
        "colour": "#a5492f",
@@ -2843,7 +2887,11 @@
      "palette": [
       {
        "colour": "#8a7a6a",
-       "weight": 0.4
+       "weight": 0.33
+      },
+      {
+       "colour": "#b8aca4",
+       "weight": 0.07
       },
       {
        "colour": "#9a938a",

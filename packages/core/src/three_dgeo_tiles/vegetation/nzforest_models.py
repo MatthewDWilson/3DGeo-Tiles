@@ -8,28 +8,44 @@ seed, uniformly within the report's proposed value ± range (clipped to its rang
 gives one).
 
 - ``kauri_mature``: *Agathis australis*, the mature emergent:
-  - 40 ± 8 m tall (30-53 m; Allan "up to 30 m. or rarely up to 60 m.", Earle 30-50 m);
+  - drawn as an old emergent, robust (the owner on hub #47, 26 Dec 2026: "the width of the
+    trunk can be up to 16 m, and height 50 m ... needs to be much more robust"; DOC "growing
+    to over 50 m tall", "trunk girths up to 16 m"): 45 ± 4 m tall (35-52 m; Allan "up to
+    30 m. or rarely up to 60 m.", Earle 30-50 m);
   - a remarkably cylindrical bole "with almost no visible taper, often 15 m or more to the
     first branch" (Earle), self-pruned ("basal branches are progressively abscissed",
-    NZPCN): DBH 1.8 ± 0.8 m (1.0-4.0 m), its diameter at the first limb 0.85-0.95 x the
-    DBH and a short flare to about 1.2 x over the bottom 1-2 m (both the report's
-    estimates). The clear bole (report: 15 ± 5 m, giants 10-30 m) is derived: it reaches
-    to 3-5 m under the cap, so the flat limbs end in it (a judgement), and comes out at
-    14-30 m, the upper part of the report's range;
+    NZPCN): DBH 0.13-0.155 x the height (5.9-7.0 m at 45 m: the owner's direction on hub
+    #47, 26 Dec 2026, from the NZPCN side view of an emergent, "perhaps to 6 or 7 m";
+    thicker than the measured giants, NZTR Tāne Mahuta 4.92 m on 45.2 m and Te Matua
+    Ngahere 5.34 m on 37.4 m), its
+    diameter at the first limb 0.85-0.95 x the DBH and a short flare to about 1.2 x over
+    the bottom 1-2 m (both the report's estimates). The clear bole is 0.34-0.42 x the
+    height (Tāne Mahuta 17.7 of 45.2 m; the report: 15 ± 5 m, giants 10-30 m), and the
+    massive limbs spread from it under the cap;
   - no branches below the crown;
-  - a broad, flat to domed cap (Earle "globular or flat-topped"), 24-30 m across (the
-    upper part of the report's 22 ± 8 m estimate, at the coordinator's request; the
-    measured giants are 30-38 m), 1/3-2/5 of the height deep (estimate), wider than
+  - a broad, flat to domed cap (Earle "globular or flat-topped"), 0.72-0.85 x the height across
+    (the measured giants: NZTR Tāne Mahuta 38.4 m, Te Matua Ngahere 30.0 m; Earle "nearly
+    35 m wide"), 1/3-2/5 of the height deep (estimate), wider than
     deep;
   - 5 ± 2 massive primary limbs (3-7; the report's estimate) from the top of the bole,
-    0.5-0.7 x the bole's diameter where they leave it and still 0.85 x that at the first
-    fork, spreading wide and fairly flat at 10-35 degrees above horizontal out to
-    0.4-0.6 of the cap's radius (judgements at the coordinator's request, flatter and
-    thicker than the report's estimates of 30-60 degrees and 0.3-0.5 x; the report notes
-    that Tāne Mahuta's branches are tree-sized), then forking
+    0.35-0.5 x the diameter a bole of DBH 0.095 x the height would have (so they did
+    not thicken with the trunk: the owner, "without increasing the branch diametres")
+    and still 0.85 x that at the first
+    fork, rising at 38-48 degrees above horizontal out to 0.4-0.6 of the cap's radius
+    (the owner on hub #47, 26 Dec 2026, from photographs: "more like 40-45 degrees" and
+    about 30% less robust than first drawn; within the report's estimates of 30-60
+    degrees and 0.3-0.5 x; the report notes that Tāne Mahuta's branches are tree-sized),
+    then forking
     outwards and up two to three times and ending in separate rounded clumps of foliage
     (NZPCN: leaves "mostly towards the ends of the branches"), so the cap is lumpy: the
-    emergent "cauliflower" crown.
+    emergent "cauliflower" crown. One more clump sits on the upper half of each limb and
+    a column of two to three steps, two clumps a step, rises from its fork to the cap's
+    underside, so the foliage is one continuous bushy mass from the forks up (the owner,
+    from the NZPCN side view: "more vegetation at a lower level, just above where the
+    branches are", "more foliage at the mid level and spread upwards", "the middle
+    should still be more dense"). The trunk divides smoothly (the owner: "is there a way
+    to make this join smooth?"): above the clear bole it narrows to a ring the limbs
+    leave from side by side, touching, its top just as wide as their outer edges.
 - ``kauri_ricker``: the juvenile ("ricker") form, which persists "for fifty years or
   more" (Earle):
   - 15 ± 5 m tall, DBH 0.35 ± 0.15 m (both the report's estimates: no source gives ricker
@@ -168,7 +184,8 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
               limb_taper: float = 0.7, gap: float = 0.0, gnarl: float = 0.0,
               cards: int = 14,
               spread: tuple[float, float] | None = None, layer_share: float = 0.3,
-              outward: bool = False) -> tuple[list[Segment], list[float], list[int]]:  # fmt: skip
+              outward: bool = False,
+              root_ring: float = 0.0) -> tuple[list[Segment], list[float], list[int]]:  # fmt: skip
     """A crown of ``n_limbs`` limbs from ``base`` (the bole's top), each leaving it at
     ``angles`` (degrees above horizontal) and climbing to a first fork at most ``bare`` of
     the crown's radius out, then forking (:func:`_grow`) to ``per_limb`` foliage clumps set
@@ -183,8 +200,10 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
     instead runs out along its departure line to a first fork ``spread`` of the crown's
     radius out, rising only a little more than the line (a wide, flat limb); with
     ``outward`` too, its clumps lie outside 0.8 x that radius, so the forks spread out and
-    up. Returns the drawn segments (the limbs first), the limbs' departure angles and each
-    twig's fork depth."""
+    up. With ``root_ring``, each limb's root sits that far out from ``base`` towards its
+    own azimuth, so the limbs leave side by side from a ring (a trunk dividing) rather
+    than from one point. Returns the drawn segments (the limbs first), the limbs'
+    departure angles and each twig's fork depth."""
     limbs: list[Segment] = []
     segs: list[Segment] = []
     deps: list[float] = []
@@ -194,6 +213,7 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
     for i in range(n_limbs):
         az = az0 + sector * (i + rng.uniform(-wander, wander))
         o = out(az)
+        root = base + o * root_ring
         el = rng.uniform(*angles)
         deps.append(el)
         d = o * math.cos(math.radians(el)) + UP * math.sin(math.radians(el))
@@ -214,15 +234,15 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
         # curving up where the line would run out past ``bare`` of the radius
         if spread is not None:
             rise = reach * math.tan(math.radians(el)) * rng.uniform(1.0, 1.3)
-            fork = base + o * reach + UP * rise
-            ctrl = base + d * reach * 0.5 / math.cos(math.radians(el))
+            fork = root + o * reach + UP * rise
+            ctrl = root + d * reach * 0.5 / math.cos(math.radians(el))
         else:
             y_lo = min(float(min(t[1] for t in targets)), dome(crown_r * 0.6))
             rise = max(1.0, (y_lo - base[1]) * rng.uniform(*climb))
             reach = min(rise / max(math.tan(math.radians(el)), 1e-3), crown_r * bare)
             fork = base + o * reach + UP * rise
             ctrl = base + d * min(reach / max(math.cos(math.radians(el)), 1e-3), rise) * 0.45
-        path = curve(base, ctrl, fork, 7)
+        path = curve(root, ctrl, fork, 7)
         if gnarl:
             ln = _arc(path)
             for j in range(1, 6):
@@ -279,21 +299,48 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
     """The mature kauri and the numbers the tests check (metres, before normalisation)."""
     rng = np.random.default_rng(seed)
     b = Builder()
-    h = draw(rng, 40.0, 8.0, 30.0, 53.0)
-    r = draw(rng, 1.8, 0.8, 1.0, 4.0) / 2
-    crown_r = rng.uniform(24.0, 30.0) / 2  # the upper part of 22 ± 8 m (a judgement)
+    # an old emergent, robust (the owner, hub #47, 26 Dec 2026): DOC "over 50 m tall",
+    # "trunk girths up to 16 m"; NZTR Tane Mahuta DBH 4.92 m, crown 38.4 m
+    # proportions of the giants, so they hold at any display height (the library scales
+    # by height): DBH 0.08-0.11 x H (Tane Mahuta 4.92 m on 45.2 m, Te Matua Ngahere
+    # 5.34 m on 37.4 m), crown 0.72-0.85 x H (38.4 m and 30.0 m), clear bole 0.34-0.42 x H
+    # (Tane Mahuta 17.7 m)
+    # the trunk thicker still, at the owner's direction from the NZPCN side view of an
+    # emergent (hub #47, 26 Dec 2026, 12:34 UTC: "perhaps to 6 or 7 m, without increasing
+    # the branch diametres"): DBH 0.13-0.155 x H, 5.9-7.0 m at 45 m, beyond the measured
+    # giants' 4.9-5.3 m
+    h = draw(rng, 45.0, 4.0, 35.0, 52.0)
+    r = h * rng.uniform(0.13, 0.155) / 2
+    crown_r = h * rng.uniform(0.72, 0.85) / 2
     depth = h * rng.uniform(1 / 3, 0.4)
-    # the bole reaches to 3-5 m under the cap, so the flat limbs end in the cap (a
-    # judgement): it comes out 14-30 m, the upper part of the report's 15 ± 5 m
-    bole = min(30.0, max(10.0, h - depth - rng.uniform(3.0, 5.0)))
+    bole = h * rng.uniform(0.34, 0.42)
     top_ratio = rng.uniform(0.85, 0.95)
     flare = rng.uniform(1.0, 2.0)
     n_limbs = round(draw(rng, 5.0, 2.0, 3.0, 7.0))
+    # the owner (hub #47, 26 Dec 2026): "more like 40-45 degrees" and "maybe 30% less"
+    # robust than 0.5-0.7 x the bole; sized from the bole as it was then (DBH 0.095 x H),
+    # not the thicker one, so the limbs keep their diameter (the owner, 12:34 UTC)
+    limb_ref = h * 0.095 / 2 * top_ratio
+    limb_r = limb_ref * rng.uniform(0.35, 0.5)
     ys = np.r_[np.linspace(0.0, 2.0, 4), np.linspace(3.0, bole, 6)]
     radii = r * (1.0 + (top_ratio - 1.0) * ys / bole) * (1.0 + 0.2 * np.exp(-ys / (flare / 2.3)))
-    b.tube(BARK, np.array([UP * y for y in ys]), radii, 14, v_scale=0.4)
     top_r = float(radii[-1])
-    lobe(b, UP * bole, (top_r, top_r * 0.5, top_r), 10, 3, BARK)  # the closed top
+    # a smooth join (the owner, hub #47, 15:49 UTC: "is there a way to make this join
+    # smooth?"): the trunk divides. Above the clear bole it narrows over 1.2 x its radius
+    # to a ring the limbs leave from side by side, each touching its neighbours (ring
+    # radius n x the limb radius / pi), and the trunk's top radius there is the ring's
+    # plus a limb's, so its silhouette runs on into the outer limbs with no rim or step;
+    # the limbs' roots are sunk half a limb radius into it and a low cap closes the
+    # middle among them
+    ring = min(max(n_limbs * limb_r / math.pi * 1.05, 0.3 * top_r), 0.7 * top_r)
+    neck_r = min(0.95 * top_r, ring + limb_r)
+    neck_h = 1.2 * top_r
+    qn = np.array([0.25, 0.5, 0.75, 1.0])
+    ys = np.r_[ys, bole + neck_h * qn]
+    radii = np.r_[radii, neck_r + (top_r - neck_r) * 0.5 * (1.0 + np.cos(np.pi * qn))]
+    b.tube(BARK, np.array([UP * y for y in ys]), radii, 14, v_scale=0.4)
+    split = bole + neck_h - 0.5 * limb_r
+    lobe(b, UP * split, (ring, 0.3 * limb_r, ring), 10, 3, BARK)  # the cap among the roots
     y_edge = h - depth
     p = rng.uniform(2.0, 4.0)  # higher: flatter on top
 
@@ -301,12 +348,41 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
         q = min(1.0, rr / crown_r)
         return float(y_edge + (h - y_edge) * (1.0 - q**p))
 
-    limb_r = top_r * rng.uniform(0.5, 0.7)  # massive: 0.5-0.7 x the bole (judgement)
     segs, deps, forks = cap_crown(
-        b, rng, UP * (bole - top_r * 0.3), n_limbs, (10.0, 35.0), crown_r, dome, limb_r,
-        (8, 11), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
+        b, rng, UP * split, n_limbs, (38.0, 48.0), crown_r, dome, limb_r,
+        (5, 7), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
         limb_taper=0.85, taper=0.8, spread=(0.4, 0.6), wander=0.15,
+        root_ring=ring,
     )  # fmt: skip
+    # one bushy mass from the forks up (the owner, hub #47, 26 Dec 2026: "more vegetation
+    # at a lower level, just above where the branches are", 12:34 UTC; "more foliage at
+    # the mid level and spread upwards ... the one continuous bushy mass", 14:05 UTC):
+    # a clump on the upper half of each limb, then a column of clumps from its fork up to
+    # the cap's underside, so no bare band shows between them; from their own stream, so
+    # the rest of the tree is drawn as before
+    lrng = np.random.default_rng([seed, 7])
+    for path, _, _ in segs[:n_limbs]:
+        t = lrng.uniform(0.5, 0.8) * (len(path) - 1)
+        k = min(int(t), len(path) - 2)
+        pt = path[k] + (path[k + 1] - path[k]) * (t - k)
+        cr = crown_r * lrng.uniform(0.13, 0.17)
+        side = out(lrng.uniform(0, 2 * math.pi)) * cr * lrng.uniform(0.3, 0.6)
+        clump(b, lrng, pt + side + UP * cr * 0.4, cr, 0.65, 3, LEAF)
+        fork = path[-1]
+        rf = float(np.hypot(fork[0], fork[2]))
+        az = math.atan2(fork[2], fork[0])
+        under = dome(rf) - crown_r * 0.2  # about where the cap's lowest clumps hang
+        # denser (the owner, 15:49 UTC: "the middle should still be more dense"): steps
+        # about 0.75 x a clump's radius apart, two clumps a step either side of the limb
+        cr_col = crown_r * 0.17
+        n_col = min(3, max(2, math.ceil((under - fork[1]) / (0.75 * cr_col))))
+        for q in range(n_col):
+            y = fork[1] + (under - fork[1]) * (q + lrng.uniform(0.2, 0.5)) / n_col
+            for sgn in (-1.0, 1.0):
+                rr = rf * lrng.uniform(0.85, 1.25)
+                a = az + sgn * lrng.uniform(0.1, 0.4)
+                c = np.array([rr * math.cos(a), y, rr * math.sin(a)])
+                clump(b, lrng, c, crown_r * lrng.uniform(0.15, 0.19), 0.65, 2, LEAF)
     dep_meas = [math.degrees(math.atan2(p[1][1] - p[0][1], float(np.hypot(*(p[1] - p[0])[[0, 2]]))))
                 for p, _, _ in segs[:n_limbs]]  # fmt: skip
     m = b.model("kauri_mature", f"three_dgeo_tiles.vegetation.nzforest_models.kauri(seed={seed})")
@@ -315,6 +391,7 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
              "limb_el_min": min(deps), "limb_el_max": max(deps),
              "limb_dep_max": max(dep_meas), "limb_r_min": min(q[1] for q in segs[:n_limbs]),
              "limb_r1_min": min(q[2] for q in segs[:n_limbs]), "bole_top_r": top_r,
+             "limb_ref": limb_ref, "split": split, "neck_r": neck_r,
              "forks_min": float(min(forks)), "forks_max": float(max(forks))}  # fmt: skip
     return m, facts
 

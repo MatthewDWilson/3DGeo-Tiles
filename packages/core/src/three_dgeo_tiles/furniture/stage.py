@@ -32,7 +32,7 @@ from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.furniture import cars, rules
 from three_dgeo_tiles.furniture import models as fm
-from three_dgeo_tiles.layout import street_surfaces
+from three_dgeo_tiles.layout import apply_street_widths, street_surfaces, street_widths
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
 from three_dgeo_tiles.surfaces import DemSampler, TerrainSampler
@@ -129,7 +129,12 @@ class FurnitureStage:
         grid, aoi = ctx.grid, ctx.aoi.nztm
         halo = aoi.buffer(float(spec.get("margin_m", 30.0)))
 
-        transport = _rows(feats.dir / feats.outputs["transport"]["file"])
+        transport = list(
+            apply_street_widths(
+                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]),
+                street_widths(terr),
+            ).to_dict("records")
+        )
         widths, default_w = road["width_by_class"], float(road["default_width_m"])
         lines = rules.street_lines(transport, widths, default_w, clip=halo)
         streets = street_surfaces(transport, widths, default_w, clip=halo)

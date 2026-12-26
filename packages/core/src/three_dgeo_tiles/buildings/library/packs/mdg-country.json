@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mdg-country",
- "version": "0.2.0",
+ "version": "0.3.1",
  "region": "mdg-country",
  "name": "Madagascar",
  "description": "Country-wide second draft, revised from the survey: one-storey earth houses under grass, light coastal houses of palm stems and leaves on posts, plank houses, and the tall red-brick highland house with its pillared veranda under sheet or tile; plastered block houses and villas in the towns; Antananarivo's flats and few towers; rice-terrace farmhouses, granaries and cattle sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/MDG.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on the weighted wall and roof shares of the 2018 census (RGPH-3, mdg-1) and the farm roofs on its report on agricultural households (mdg-2). Confidence stays low because the census groups apartments with collective houses and buildings (11.6%), so the apartment weights do not rest on a statistic for blocks of flats. Every colour, window, roof form and pitch, the number of storeys, and all row, flat, shop, office, industrial and farm weights are still the writer's judgement. No photograph could be viewed and nothing is measured. no_lidar is read off the looks' typical buildings and weights."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on the weighted wall and roof shares of the 2018 census (RGPH-3, mdg-1) and the farm roofs on its report on agricultural households (mdg-2). Confidence stays low because the census groups apartments with collective houses and buildings (11.6%), so the apartment weights do not rest on a statistic for blocks of flats. Every window, roof form and pitch, the number of storeys, and all row, flat, shop, office, industrial and farm weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 15 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MDG.md); the other colours are still judgement. Version 0.3.1 adds mdg-trano-gasy-rendered, the white lime-rendered trano gasy with dark timber balconies and dark grey roofs, from the photo check (2 of 3 trano gasy photos rendered white; 2 overcast boxes, #c7ced2 and #afb8c6, white by eye), at 0.35 of the brick trano gasy's weight; mdg-villa, the rarest house look, is folded into mdg-highland-house-l to stay within seven looks."
  },
  "no_lidar": {
   "detached_house": {
@@ -155,20 +155,32 @@
      "material": "adobe",
      "palette": [
       {
-       "colour": "#a8502e",
-       "weight": 0.4
+       "colour": "#b8603a",
+       "weight": 0.25
       },
       {
-       "colour": "#b8603a",
-       "weight": 0.3
+       "colour": "#c87850",
+       "weight": 0.14
+      },
+      {
+       "colour": "#d49070",
+       "weight": 0.07
+      },
+      {
+       "colour": "#a8502e",
+       "weight": 0.25
       },
       {
        "colour": "#944428",
-       "weight": 0.2
+       "weight": 0.09
       },
       {
        "colour": "#c27048",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a5e44",
+       "weight": 0.15
       }
      ]
     },
@@ -212,11 +224,19 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.5
+       "weight": 0.26
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.25
+       "weight": 0.19
+      },
+      {
+       "colour": "#77807c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b0aca8",
+       "weight": 0.15
       },
       {
        "colour": "#b9bdc1",
@@ -305,11 +325,19 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.35
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#77807c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b0aca8",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.5
@@ -325,7 +353,7 @@
    {
     "id": "mdg-trano-gasy",
     "label": "Highland two-storey brick house with a pillared veranda",
-    "weight": 0.14,
+    "weight": 0.091,
     "eras": "1870-now",
     "wall": {
      "material": "brick",
@@ -419,6 +447,106 @@
     }
    },
    {
+    "id": "mdg-trano-gasy-rendered",
+    "label": "Highland two-storey house in white lime render, dark timber balcony",
+    "weight": 0.049,
+    "eras": "1870-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ebe8e0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e4e0d4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d8d4c8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c7ced2",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 2.7,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3426",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.1,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4e52",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a5f61",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3e4246",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "dark brown timber upper veranda on slender columns"
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 5.5,
+     "roof_form": "gable",
+     "pitch_deg": 45.0
+    }
+   },
+   {
     "id": "mdg-plank-house",
     "label": "Timber plank house, sheet roof",
     "weight": 0.1,
@@ -428,15 +556,19 @@
      "palette": [
       {
        "colour": "#8a6a4a",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#6b4a32",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#a08060",
-       "weight": 0.2
+       "weight": 0.18
+      },
+      {
+       "colour": "#7a7670",
+       "weight": 0.12
       },
       {
        "colour": "#4a7a9a",
@@ -444,7 +576,7 @@
       },
       {
        "colour": "#3a7a5a",
-       "weight": 0.1
+       "weight": 0.07
       }
      ]
     },
@@ -500,11 +632,19 @@
       },
       {
        "colour": "#9a8660",
-       "weight": 0.3
+       "weight": 0.14
       },
       {
        "colour": "#7d6c4c",
        "weight": 0.1
+      },
+      {
+       "colour": "#77807c",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b0aca8",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.4
@@ -520,7 +660,7 @@
    {
     "id": "mdg-highland-house-l",
     "label": "Plastered highland house with a rear wing, L plan",
-    "weight": 0.1,
+    "weight": 0.16,
     "eras": "1900-now",
     "wall": {
      "material": "render_rough",
@@ -723,107 +863,6 @@
      "roof_form": "gable",
      "pitch_deg": 22.0
     }
-   },
-   {
-    "id": "mdg-villa",
-    "label": "Modern villa, L plan",
-    "weight": 0.06,
-    "eras": "1980-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.4
-      },
-      {
-       "colour": "#ece0c4",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e8cf9a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#c9b89a",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.2,
-     "storey_m": 2.9,
-     "width": 0.48,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 1.0,
-     "height_m": 2.1
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.5,
-      "clay_pantile": 0.3,
-      "pressed_metal_tile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8a4a36",
-       "weight": 0.5
-      },
-      {
-       "colour": "#a8563a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4034",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "balcony": {
-     "share": 0.6,
-     "kind": "railed balcony"
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.8,
-     "width_share": 0.35
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 12.0,
-     "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 32.0,
-     "plan": "L",
-     "wing_m": [
-      5.0,
-      4.0
-     ]
-    }
    }
   ],
   "attached_house": [
@@ -837,19 +876,23 @@
      "palette": [
       {
        "colour": "#b05a38",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#c06c46",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#9a4a2e",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#c8805a",
-       "weight": 0.1
+       "weight": 0.09
+      },
+      {
+       "colour": "#c8a080",
+       "weight": 0.07
       }
      ]
     },
@@ -928,19 +971,23 @@
      "palette": [
       {
        "colour": "#b05a38",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#c06c46",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#9a4a2e",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#c8805a",
-       "weight": 0.1
+       "weight": 0.09
+      },
+      {
+       "colour": "#c8a080",
+       "weight": 0.07
       }
      ]
     },
@@ -1197,15 +1244,19 @@
      "palette": [
       {
        "colour": "#8a6a4a",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#6b4a32",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#a08060",
-       "weight": 0.2
+       "weight": 0.18
+      },
+      {
+       "colour": "#7a7670",
+       "weight": 0.12
       },
       {
        "colour": "#4a7a9a",
@@ -1213,7 +1264,7 @@
       },
       {
        "colour": "#3a7a5a",
-       "weight": 0.1
+       "weight": 0.07
       }
      ]
     },
@@ -1759,19 +1810,23 @@
      "palette": [
       {
        "colour": "#b05a38",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#c06c46",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#9a4a2e",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#c8805a",
-       "weight": 0.1
+       "weight": 0.09
+      },
+      {
+       "colour": "#c8a080",
+       "weight": 0.07
       }
      ]
     },
@@ -1957,15 +2012,19 @@
      "palette": [
       {
        "colour": "#8a6a4a",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#6b4a32",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#a08060",
-       "weight": 0.2
+       "weight": 0.18
+      },
+      {
+       "colour": "#7a7670",
+       "weight": 0.12
       },
       {
        "colour": "#4a7a9a",
@@ -1973,7 +2032,7 @@
       },
       {
        "colour": "#3a7a5a",
-       "weight": 0.1
+       "weight": 0.07
       }
      ]
     },
@@ -2392,15 +2451,19 @@
      "palette": [
       {
        "colour": "#8a6a4a",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#6b4a32",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#a08060",
-       "weight": 0.2
+       "weight": 0.18
+      },
+      {
+       "colour": "#7a7670",
+       "weight": 0.12
       },
       {
        "colour": "#4a7a9a",
@@ -2408,7 +2471,7 @@
       },
       {
        "colour": "#3a7a5a",
-       "weight": 0.1
+       "weight": 0.07
       }
      ]
     },
@@ -2486,20 +2549,32 @@
      "material": "adobe",
      "palette": [
       {
-       "colour": "#a8502e",
-       "weight": 0.4
+       "colour": "#b8603a",
+       "weight": 0.25
       },
       {
-       "colour": "#b8603a",
-       "weight": 0.3
+       "colour": "#c87850",
+       "weight": 0.14
+      },
+      {
+       "colour": "#d49070",
+       "weight": 0.07
+      },
+      {
+       "colour": "#a8502e",
+       "weight": 0.25
       },
       {
        "colour": "#944428",
-       "weight": 0.2
+       "weight": 0.09
       },
       {
        "colour": "#c27048",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a5e44",
+       "weight": 0.15
       }
      ]
     },
@@ -2543,7 +2618,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.36
+      },
+      {
+       "colour": "#77807c",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b0aca8",
+       "weight": 0.12
       },
       {
        "colour": "#8f969c",
@@ -2632,11 +2715,19 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.35
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#77807c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b0aca8",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.5
@@ -2810,11 +2901,19 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.35
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#77807c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b0aca8",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.4
@@ -2888,11 +2987,19 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.35
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#77807c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b0aca8",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.3
@@ -2947,11 +3054,19 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.35
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#77807c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b0aca8",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.4

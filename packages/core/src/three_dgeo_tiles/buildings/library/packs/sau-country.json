@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "sau-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "sau-country",
  "name": "Saudi Arabia",
  "description": "Country-wide second draft, revised from the survey. Flat-roofed concrete buildings throughout: walled two-floor villas in beige render or pale limestone, many of them divided into flats by floor, the older and plainer popular houses, plain apartment buildings that hold half of all dwellings, strip shops and glass towers.",
  "evidence": {
   "survey": "docs/reference/building-styles/SAU.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (SAU.md, 23 sources, 3 of them statistics read through press reports, plus one paper that tabulates the census by region). What rests on statistics: the balance between villas, villas divided by floor and the older 'traditional' houses (census 2022 and the 2024 housing survey, turned from dwellings into buildings by the survey's own arithmetic), and the regional weight of apartments. The split of looks inside the apartment class and inside the villas is still judgement, so confidence stays low. Also judgement: every roof, finish and colour (colours follow one written description of Riyadh villas and one of Riyadh stone; no photograph could be viewed), all window figures and storeys, and the whole of the attached, shop, office, shed and farm classes. no_lidar for the house, row and apartment classes is read again off the looks. Nothing is measured from a built site and no person has checked it."
+  "note": "Second draft of a country-wide pack, revised from the country survey (SAU.md, 23 sources, 3 of them statistics read through press reports, plus one paper that tabulates the census by region). What rests on statistics: the balance between villas, villas divided by floor and the older 'traditional' houses (census 2022 and the 2024 housing survey, turned from dwellings into buildings by the survey's own arithmetic), and the regional weight of apartments. The split of looks inside the apartment class and inside the villas is still judgement, so confidence stays low. Also judgement: every roof and finish, the colours as first written (they follow one written description of Riyadh villas and one of Riyadh stone), all window figures and storeys, and the whole of the attached, shop, office, shed and farm classes. no_lidar for the house, row and apartment classes is read again off the looks. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 5 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SAU.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -903,19 +903,23 @@
      "palette": [
       {
        "colour": "#d9c8a8",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#cfc4b0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e0d2b4",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b8a888",
        "weight": 0.1
+      },
+      {
+       "colour": "#a08c74",
+       "weight": 0.15
       }
      ]
     },
@@ -1355,18 +1359,26 @@
      "palette": [
       {
        "colour": "#e6d9bc",
-       "weight": 0.4
+       "weight": 0.32
       },
       {
        "colour": "#d9c8a8",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#c8b08a",
+       "weight": 0.11
+      },
+      {
+       "colour": "#d4b8a0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#ece8de",
        "weight": 0.1
       }
      ]
@@ -1598,19 +1610,23 @@
      "palette": [
       {
        "colour": "#d8ccb0",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#cfc4b0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e0d8c4",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b8a888",
        "weight": 0.1
+      },
+      {
+       "colour": "#a08c74",
+       "weight": 0.15
       }
      ]
     },
@@ -1697,18 +1713,26 @@
      "palette": [
       {
        "colour": "#e6d9bc",
-       "weight": 0.4
+       "weight": 0.32
       },
       {
        "colour": "#d9c8a8",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#c8b08a",
+       "weight": 0.11
+      },
+      {
+       "colour": "#d4b8a0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#ece8de",
        "weight": 0.1
       }
      ]
@@ -1976,18 +2000,26 @@
      "palette": [
       {
        "colour": "#e6d9bc",
-       "weight": 0.4
+       "weight": 0.32
       },
       {
        "colour": "#d9c8a8",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#c8b08a",
+       "weight": 0.11
+      },
+      {
+       "colour": "#d4b8a0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#ece8de",
        "weight": 0.1
       }
      ]

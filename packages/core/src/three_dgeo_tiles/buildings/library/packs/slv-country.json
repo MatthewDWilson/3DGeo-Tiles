@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "slv-country",
- "version": "0.2.0",
+ "version": "0.3.1",
  "region": "slv-country",
  "name": "El Salvador",
  "description": "El Salvador as a whole: low, earthquake-wary building; one-storey houses of fired clay brick or concrete block between concrete columns (sistema mixto), rendered and painted, under zinc-coated sheet or corrugated fibre-cement; very large estates of small one-storey row houses around San Salvador; adobe and cane-and-mud under clay tile in the older towns and the countryside; houses walled in metal sheet in the poorest settlements; four-storey walk-up blocks and a few towers in the capital.",
  "evidence": {
   "survey": "docs/reference/building-styles/SLV.md",
   "confidence": "low",
-  "note": "Revised from the country survey (SLV.md, 16 sources, 3 of them statistics). The weights of the house looks follow the 2024 census as reported in the press: walls of brick, block or concrete 77-79%, adobe 11.2%, metal sheet 7.9%; roofs of metal sheet 58%, asbestos-cement sheet 25%, tile 13%; independent houses 95% and flats 1.9% of occupied dwellings. The census tables themselves could not be opened, and there is no split by area; the apartment, row-house and non-residential weights, all colours, windows and sizes are judgement. No photograph could be viewed. Confidence stays low."
+  "note": "Revised from the country survey (SLV.md, 16 sources, 3 of them statistics). The weights of the house looks follow the 2024 census as reported in the press: walls of brick, block or concrete 77-79%, adobe 11.2%, metal sheet 7.9%; roofs of metal sheet 58%, asbestos-cement sheet 25%, tile 13%; independent houses 95% and flats 1.9% of occupied dwellings. The census tables themselves could not be opened, and there is no split by area; the apartment, row-house and non-residential weights, all windows and sizes are judgement. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SLV.md); the other colours are still judgement. Painted plinth bands (dark red #3b2426 (Ataco) and yellow #a88647) measured on photographs give the base palette of slv-casa-de-pueblo, slv-comercio-portal (docs/reference/building-styles/photos/SLV.md); nothing draws base yet."
  },
  "no_lidar": {
   "detached_house": {
@@ -141,11 +141,11 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.12
+       "weight": 0.1
       },
       {
        "colour": "#e6c25a",
@@ -165,7 +165,7 @@
       },
       {
        "colour": "#e08a3c",
-       "weight": 0.06
+       "weight": 0.07
       },
       {
        "colour": "#5d8fc4",
@@ -181,6 +181,10 @@
       },
       {
        "colour": "#c8503c",
+       "weight": 0.04
+      },
+      {
+       "colour": "#8b6033",
        "weight": 0.03
       }
      ]
@@ -290,15 +294,19 @@
      "palette": [
       {
        "colour": "#9a9892",
-       "weight": 0.5
+       "weight": 0.48
       },
       {
        "colour": "#8c8a85",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#a8a59e",
-       "weight": 0.2
+       "weight": 0.17
+      },
+      {
+       "colour": "#c4b8a2",
+       "weight": 0.07
       }
      ]
     },
@@ -388,11 +396,11 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.12
+       "weight": 0.1
       },
       {
        "colour": "#e6c25a",
@@ -412,7 +420,7 @@
       },
       {
        "colour": "#e08a3c",
-       "weight": 0.06
+       "weight": 0.07
       },
       {
        "colour": "#5d8fc4",
@@ -428,6 +436,10 @@
       },
       {
        "colour": "#c8503c",
+       "weight": 0.04
+      },
+      {
+       "colour": "#8b6033",
        "weight": 0.03
       }
      ]
@@ -531,15 +543,19 @@
      "palette": [
       {
        "colour": "#a8583c",
-       "weight": 0.45
-      },
-      {
-       "colour": "#b86a48",
        "weight": 0.3
       },
       {
        "colour": "#8f4a36",
        "weight": 0.25
+      },
+      {
+       "colour": "#70504a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
       }
      ]
     },
@@ -822,16 +838,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a5a44",
+       "weight": 0.35
       },
       {
-       "colour": "#8a5a44",
-       "weight": 0.3
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9a8478",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a6a70",
+       "weight": 0.1
       },
       {
        "colour": "#a04a34",
-       "weight": 0.2
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.7
@@ -1443,16 +1467,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a5a44",
+       "weight": 0.35
       },
       {
-       "colour": "#8a5a44",
-       "weight": 0.3
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9a8478",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a6a70",
+       "weight": 0.1
       },
       {
        "colour": "#a04a34",
-       "weight": 0.2
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.2
@@ -1503,7 +1535,11 @@
       },
       {
        "colour": "#5d8fc4",
-       "weight": 0.08
+       "weight": 0.04
+      },
+      {
+       "colour": "#4a6a90",
+       "weight": 0.04
       }
      ]
     },
@@ -1513,7 +1549,17 @@
     "base": {
      "material": "render_rough",
      "height_m": 0.9,
-     "lightness": -0.3
+     "lightness": -0.3,
+     "palette": [
+      {
+       "colour": "#3b2426",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a88647",
+       "weight": 0.5
+      }
+     ]
     },
     "windows": {
      "shape": "portrait",
@@ -1566,16 +1612,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a5a44",
+       "weight": 0.35
       },
       {
-       "colour": "#8a5a44",
-       "weight": 0.3
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9a8478",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a6a70",
+       "weight": 0.1
       },
       {
        "colour": "#a04a34",
-       "weight": 0.2
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.6
@@ -2347,7 +2401,11 @@
       },
       {
        "colour": "#5d8fc4",
-       "weight": 0.08
+       "weight": 0.04
+      },
+      {
+       "colour": "#4a6a90",
+       "weight": 0.04
       }
      ]
     },
@@ -2404,16 +2462,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a5a44",
+       "weight": 0.35
       },
       {
-       "colour": "#8a5a44",
-       "weight": 0.3
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9a8478",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a6a70",
+       "weight": 0.1
       },
       {
        "colour": "#a04a34",
-       "weight": 0.2
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.6
@@ -2429,6 +2495,20 @@
      "depth_m": 10.0,
      "roof_form": "gable",
      "pitch_deg": 25
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 0.9,
+     "palette": [
+      {
+       "colour": "#3b2426",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a88647",
+       "weight": 0.5
+      }
+     ]
     }
    }
   ],
@@ -2935,11 +3015,15 @@
      "palette": [
       {
        "colour": "#b89a78",
-       "weight": 0.4
+       "weight": 0.38
+      },
+      {
+       "colour": "#7a5a40",
+       "weight": 0.05
       },
       {
        "colour": "#c8ad8a",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#f2efe6",
@@ -2987,16 +3071,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a5a44",
+       "weight": 0.35
       },
       {
-       "colour": "#8a5a44",
-       "weight": 0.3
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9a8478",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a6a70",
+       "weight": 0.1
       },
       {
        "colour": "#a04a34",
-       "weight": 0.2
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.7
@@ -3228,16 +3320,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
+       "colour": "#8a5a44",
+       "weight": 0.35
       },
       {
-       "colour": "#8a5a44",
-       "weight": 0.3
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9a8478",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a6a70",
+       "weight": 0.1
       },
       {
        "colour": "#a04a34",
-       "weight": 0.2
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.7

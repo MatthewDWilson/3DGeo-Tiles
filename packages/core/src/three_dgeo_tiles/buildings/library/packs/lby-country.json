@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lby-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "lby-country",
  "name": "Libya",
  "description": "Country-wide second draft, revised from the survey. Nearly everyone lives on the coast, in Tripoli, Benghazi and Misrata: flat-roofed houses of two or three floors in rendered or bare concrete block behind compound walls, family buildings over roller-shutter shops, state apartment blocks of the 1970s and 1980s, unfinished grey frames from projects stopped in 2011; medinas and Italian-period streets in the old centres.",
  "evidence": {
   "survey": "docs/reference/building-styles/LBY.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (LBY.md, 15 sources, none of them official statistics: Libya's housing tables could not be reached). The house-type split rests on one questionnaire of 109 owners in the north and the apartment weights on counts of state building in 1975-1986; everything else, including all colours and the split between render and bare block, is judgement. No photograph could be viewed. Not yet looked at by the owner."
+  "note": "Second draft of a country-wide pack, revised from the country survey (LBY.md, 15 sources, none of them official statistics: Libya's housing tables could not be reached). The house-type split rests on one questionnaire of 109 owners in the north and the apartment weights on counts of state building in 1975-1986; everything else, including the split between render and bare block, is judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/LBY.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -22,23 +22,31 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.25
+       "weight": 0.19
       },
       {
        "colour": "#dcc8a0",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#f4f2ec",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#d0b890",
        "weight": 0.1
+      },
+      {
+       "colour": "#d8b888",
+       "weight": 0.09
+      },
+      {
+       "colour": "#c8bea6",
+       "weight": 0.05
       }
      ]
     },
@@ -91,19 +99,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -129,23 +141,31 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.25
+       "weight": 0.19
       },
       {
        "colour": "#dcc8a0",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#f4f2ec",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#d0b890",
        "weight": 0.1
+      },
+      {
+       "colour": "#d8b888",
+       "weight": 0.09
+      },
+      {
+       "colour": "#c8bea6",
+       "weight": 0.05
       }
      ]
     },
@@ -197,19 +217,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -296,19 +320,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -330,7 +358,7 @@
      "palette": [
       {
        "colour": "#e6dcc8",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#d8ccb0",
@@ -338,7 +366,11 @@
       },
       {
        "colour": "#f0ece0",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.1
       }
      ]
     },
@@ -386,19 +418,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -615,15 +651,19 @@
      "palette": [
       {
        "colour": "#b08f66",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#a07f5a",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c09f78",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#866650",
+       "weight": 0.13
       }
      ]
     },
@@ -666,15 +706,19 @@
      "fallback_palette": [
       {
        "colour": "#a88c66",
-       "weight": 0.5
+       "weight": 0.42
       },
       {
        "colour": "#9a8468",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#b5aa98",
        "weight": 0.2
+      },
+      {
+       "colour": "#d4bea0",
+       "weight": 0.13
       }
      ],
      "eaves_m": 0.0
@@ -698,23 +742,31 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.25
+       "weight": 0.19
       },
       {
        "colour": "#dcc8a0",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#f4f2ec",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#d0b890",
        "weight": 0.1
+      },
+      {
+       "colour": "#d8b888",
+       "weight": 0.09
+      },
+      {
+       "colour": "#c8bea6",
+       "weight": 0.05
       }
      ]
     },
@@ -769,19 +821,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -870,19 +926,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -904,7 +964,7 @@
      "palette": [
       {
        "colour": "#e6dcc8",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#d8ccb0",
@@ -912,7 +972,11 @@
       },
       {
        "colour": "#f0ece0",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.1
       }
      ]
     },
@@ -960,19 +1024,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -1186,23 +1254,31 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.25
+       "weight": 0.19
       },
       {
        "colour": "#dcc8a0",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#f4f2ec",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#d0b890",
        "weight": 0.1
+      },
+      {
+       "colour": "#d8b888",
+       "weight": 0.09
+      },
+      {
+       "colour": "#c8bea6",
+       "weight": 0.05
       }
      ]
     },
@@ -1255,19 +1331,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -1295,7 +1375,7 @@
      "palette": [
       {
        "colour": "#e6dcc8",
-       "weight": 0.35
+       "weight": 0.3
       },
       {
        "colour": "#d8ccb0",
@@ -1303,11 +1383,15 @@
       },
       {
        "colour": "#f0ece0",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#c8b898",
        "weight": 0.2
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.1
       }
      ]
     },
@@ -1354,19 +1438,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -1397,23 +1485,31 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.25
+       "weight": 0.19
       },
       {
        "colour": "#dcc8a0",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#f4f2ec",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#d0b890",
        "weight": 0.1
+      },
+      {
+       "colour": "#d8b888",
+       "weight": 0.09
+      },
+      {
+       "colour": "#c8bea6",
+       "weight": 0.05
       }
      ]
     },
@@ -1565,19 +1661,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -1777,19 +1877,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -1811,23 +1915,31 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.25
+       "weight": 0.19
       },
       {
        "colour": "#dcc8a0",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#f4f2ec",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#d0b890",
        "weight": 0.1
+      },
+      {
+       "colour": "#d8b888",
+       "weight": 0.09
+      },
+      {
+       "colour": "#c8bea6",
+       "weight": 0.05
       }
      ]
     },
@@ -1882,19 +1994,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -2040,23 +2156,31 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.25
+       "weight": 0.19
       },
       {
        "colour": "#dcc8a0",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#f4f2ec",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#d0b890",
        "weight": 0.1
+      },
+      {
+       "colour": "#d8b888",
+       "weight": 0.09
+      },
+      {
+       "colour": "#c8bea6",
+       "weight": 0.05
       }
      ]
     },
@@ -2324,19 +2448,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -2435,19 +2563,23 @@
      "fallback_palette": [
       {
        "colour": "#b5aa98",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#9c9488",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8a8074",
        "weight": 0.1
+      },
+      {
+       "colour": "#a88c6c",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.0
@@ -2746,15 +2878,19 @@
      "palette": [
       {
        "colour": "#b08f66",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#a07f5a",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c09f78",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#866650",
+       "weight": 0.13
       }
      ]
     },
@@ -2797,15 +2933,19 @@
      "fallback_palette": [
       {
        "colour": "#a88c66",
-       "weight": 0.5
+       "weight": 0.42
       },
       {
        "colour": "#9a8468",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#b5aa98",
        "weight": 0.2
+      },
+      {
+       "colour": "#d4bea0",
+       "weight": 0.13
       }
      ],
      "eaves_m": 0.0

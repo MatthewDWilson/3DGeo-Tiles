@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "gha-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "gha-country",
  "name": "Ghana",
  "description": "Country-wide draft revised from the survey: single-storey rendered sandcrete-block houses and mud houses under metal sheet roofs, compound houses of rooms round a courtyard, a few storey houses, semi-detached estate houses, walk-up flats and multi-storey compounds, container shops, timber kiosks and rows of stores, and block warehouses.",
  "evidence": {
   "survey": "docs/reference/building-styles/GHA.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/GHA.md). Resting on statistics, the 2021 census: dwelling units by type, outer wall and roof, urban, rural and by region (gha-1: detached 63.3%, compound rooms 20.9%, semi-detached 8.0%, flats 3.1%; cement block or concrete 64.1%, mud or earth 29.6%; metal sheet 82.1%, slate or asbestos 8.8%, thatch 3.1%), and structures by type and completion (gha-2: 95.8% of conventional detached and semi-detached structures have a ground floor only; containers, kiosks and wooden structures are a fifth of all structures; about 12% of structures in residential use are roofed but unfinished). These set the weights of the house, semi-detached, farm and small-shop looks, the roof materials and the storeys in no_lidar. Resting on literature: the compound house and its decline (gha-3 to gha-5), sandcrete and sheet roofs (gha-4, gha-6, gha-9), containers (gha-10, gha-11). Still judgement: roof forms and pitches, every colour, window and size, the split between apartment looks, block-built shops, and every office, tower and shed look. Confidence stays low although the house weights rest on the census: the census counts flats and tall structures but nothing tells the apartment looks apart, so their weights are judgement. No photograph could be viewed. Nothing is measured from a built site and no person has checked it."
+  "note": "Revised from the country survey (docs/reference/building-styles/GHA.md). Resting on statistics, the 2021 census: dwelling units by type, outer wall and roof, urban, rural and by region (gha-1: detached 63.3%, compound rooms 20.9%, semi-detached 8.0%, flats 3.1%; cement block or concrete 64.1%, mud or earth 29.6%; metal sheet 82.1%, slate or asbestos 8.8%, thatch 3.1%), and structures by type and completion (gha-2: 95.8% of conventional detached and semi-detached structures have a ground floor only; containers, kiosks and wooden structures are a fifth of all structures; about 12% of structures in residential use are roofed but unfinished). These set the weights of the house, semi-detached, farm and small-shop looks, the roof materials and the storeys in no_lidar. Resting on literature: the compound house and its decline (gha-3 to gha-5), sandcrete and sheet roofs (gha-4, gha-6, gha-9), containers (gha-10, gha-11). Still judgement: roof forms and pitches, most colours, every window and size, the split between apartment looks, block-built shops, and every office, tower and shed look. Confidence stays low although the house weights rest on the census: the census counts flats and tall structures but nothing tells the apartment looks apart, so their weights are judgement. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/GHA.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -25,7 +25,11 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.22
+       "weight": 0.12
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.1
       },
       {
        "colour": "#e8b890",
@@ -154,15 +158,23 @@
      "palette": [
       {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.25
       },
       {
-       "colour": "#c09060",
-       "weight": 0.3
+       "colour": "#8a6a55",
+       "weight": 0.25
       },
       {
        "colour": "#8a5a44",
        "weight": 0.2
+      },
+      {
+       "colour": "#6a5a4c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.15
       }
      ]
     },
@@ -202,15 +214,19 @@
      "fallback_palette": [
       {
        "colour": "#8e8e8a",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#8a4a30",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#b9bdc1",
-       "weight": 0.25
+       "weight": 0.23
+      },
+      {
+       "colour": "#c8d2d8",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.5
@@ -305,15 +321,19 @@
      "fallback_palette": [
       {
        "colour": "#8e8e8a",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#8a4a30",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#b9bdc1",
-       "weight": 0.25
+       "weight": 0.23
+      },
+      {
+       "colour": "#c8d2d8",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.6
@@ -434,12 +454,20 @@
      "material": "adobe",
      "palette": [
       {
-       "colour": "#c09060",
-       "weight": 0.5
+       "colour": "#a8744a",
+       "weight": 0.3
       },
       {
-       "colour": "#a8744a",
-       "weight": 0.35
+       "colour": "#8a6a55",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6a5a4c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.15
       },
       {
        "colour": "#d8c8a8",
@@ -520,7 +548,11 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.1
       },
       {
        "colour": "#d8c8a8",
@@ -617,7 +649,11 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.1
       },
       {
        "colour": "#e8dcc0",
@@ -922,15 +958,19 @@
      "fallback_palette": [
       {
        "colour": "#8e8e8a",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#8a4a30",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#b9bdc1",
-       "weight": 0.25
+       "weight": 0.23
+      },
+      {
+       "colour": "#c8d2d8",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.6
@@ -1110,15 +1150,19 @@
      "fallback_palette": [
       {
        "colour": "#8e8e8a",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#8a4a30",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#b9bdc1",
-       "weight": 0.25
+       "weight": 0.23
+      },
+      {
+       "colour": "#c8d2d8",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.5
@@ -2610,15 +2654,23 @@
      "palette": [
       {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.25
       },
       {
-       "colour": "#c09060",
-       "weight": 0.3
+       "colour": "#8a6a55",
+       "weight": 0.25
       },
       {
        "colour": "#8a5a44",
        "weight": 0.2
+      },
+      {
+       "colour": "#6a5a4c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.15
       }
      ]
     },
@@ -2771,12 +2823,20 @@
      "material": "adobe",
      "palette": [
       {
-       "colour": "#c09060",
-       "weight": 0.5
+       "colour": "#a8744a",
+       "weight": 0.3
       },
       {
-       "colour": "#a8744a",
-       "weight": 0.35
+       "colour": "#8a6a55",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6a5a4c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.15
       },
       {
        "colour": "#d8c8a8",
@@ -2856,11 +2916,19 @@
      "palette": [
       {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6a55",
+       "weight": 0.29
+      },
+      {
+       "colour": "#6a5a4c",
+       "weight": 0.18
       },
       {
        "colour": "#c09060",
-       "weight": 0.5
+       "weight": 0.18
       }
      ]
     },
@@ -2890,12 +2958,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#9a8a68",
-       "weight": 0.5
+       "colour": "#5e5048",
+       "weight": 0.38
       },
       {
        "colour": "#7a6a50",
-       "weight": 0.5
+       "weight": 0.33
+      },
+      {
+       "colour": "#9a8a68",
+       "weight": 0.22
+      },
+      {
+       "colour": "#c88d4b",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.5
