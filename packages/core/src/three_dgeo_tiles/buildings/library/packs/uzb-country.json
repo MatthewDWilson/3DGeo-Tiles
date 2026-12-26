@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "uzb-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "uzb-country",
  "name": "Uzbekistan",
  "description": "Uzbekistan as a whole: single-storey courtyard houses (hovli) of pale yellow fired brick or of clay, turned inward behind a street wall and gate; white standard-design rural houses; four-storey Soviet panel and brick blocks with sun-screens; and new beige blocks and towers in Tashkent and the regional capitals.",
  "evidence": {
   "survey": "docs/reference/building-styles/UZB.md",
   "confidence": "medium",
-  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics: 79.9% of dwellings are individual houses and 88% of households live in one; about 70% of residential buildings are of earth (pakhsa, mud or unfired brick) and the living fund is 42% loam, 27% unfired brick, 18% burnt brick and 13% concrete; 46,476 blocks of flats, 27% of five storeys or more; roofs of sampled households 70% fibre-cement sheet and 13% metal (unweighted); plaster is the commonest wall finish. The house and apartment weights rest on these, so confidence is medium; the look of walls (plastered earth against bare brick), roof forms and the other colours are judgement. Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/UZB.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics: 79.9% of dwellings are individual houses and 88% of households live in one; about 70% of residential buildings are of earth (pakhsa, mud or unfired brick) and the living fund is 42% loam, 27% unfired brick, 18% burnt brick and 13% concrete; 46,476 blocks of flats, 27% of five storeys or more; roofs of sampled households 70% fibre-cement sheet and 13% metal (unweighted); plaster is the commonest wall finish. The house and apartment weights rest on these, so confidence is medium; the look of walls (plastered earth against bare brick), roof forms and the other colours are judgement. Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/UZB.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -129,6 +129,22 @@
     "shed": 0.25,
     "flat": 0.15,
     "hip": 0.05
+   },
+   "pitch_deg": [
+    8,
+    22
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.6,
+    "shed": 0.25,
+    "flat": 0.15
    },
    "pitch_deg": [
     8,

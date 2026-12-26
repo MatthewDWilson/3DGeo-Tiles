@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "sdn-country",
- "version": "0.3.1",
+ "version": "0.3.2",
  "region": "sdn-country",
  "name": "Sudan",
  "description": "Country-wide second draft, revised from the 2014 MICS survey: round thatched houses and cane-walled houses of the west, south and east, flat-roofed mud courtyard houses (jalous) of the north and centre, red-brick courtyard houses behind walls and steel gates in the towns, storeyed villas and blocks of family flats in greater Khartoum, souq shop rows, brick warehouses and village farm buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/SDN.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (SDN.md, 14 sources, 4 of them statistics). What rests on statistics: the house weights between thatched, mud and finished (brick, plastered) houses, set to the weighted wall and roof shares of the 2014 MICS survey, and the rural farm weights. The survey is of 2014, before the war. Apartment, shop, office, shed and tower weights and the split inside the finished houses are judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SDN.md); the other colours are still judgement. A second pass sampled 8 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SDN-2.md)."
+  "note": "Second draft of a country-wide pack, revised from the country survey (SDN.md, 14 sources, 4 of them statistics). What rests on statistics: the house weights between thatched, mud and finished (brick, plastered) houses, set to the weighted wall and roof shares of the 2014 MICS survey, and the rural farm weights. The survey is of 2014, before the war. Apartment, shop, office, shed and tower weights and the split inside the finished houses are judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SDN.md); the other colours are still judgement. A second pass sampled 8 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SDN-2.md). The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -134,6 +134,22 @@
     "hip": 0.34,
     "shed": 0.21,
     "gable": 0.05
+   },
+   "pitch_deg": [
+    6.0,
+    45.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "flat": 0.4,
+    "shed": 0.21,
+    "gable": 0.39
    },
    "pitch_deg": [
     6.0,

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "rus-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "rus-country",
  "name": "Russia",
  "description": "Russia: a country of apartment blocks, from five-storey walk-ups of brick and large panels to nine- and seventeen-storey panel slabs and the very large recent towers; in villages, small towns and city outskirts single-storey log and boarded houses with three front windows, brick houses in the south, houses re-clad in siding with metal-tile roofs, dachas, and the large brick 'cottages' built since the 1990s.",
  "evidence": {
   "survey": "docs/reference/building-styles/RUS.md",
   "confidence": "low",
-  "note": "Revised from the country-level survey (RUS.md) on 25 December 2026. The survey could open no official statistics: the statistics office's site and every other .ru address tried did not answer. It rests on a journal article that reports the 1989 census and the 2015 stock of large cities, on World Housing Encyclopedia reports and on encyclopedia pages. These support the types and the direction of the weights but not the weights themselves, so every weight, size and window figure is still the writer's judgement and confidence stays low. Nothing is measured from a built site and no person has checked it. The looks are weighted towards European Russia. Wall and roof colours of the commoner looks were then checked against 30 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/RUS.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey (RUS.md) on 25 December 2026. The survey could open no official statistics: the statistics office's site and every other .ru address tried did not answer. It rests on a journal article that reports the 1989 census and the 2015 stock of large cities, on World Housing Encyclopedia reports and on encyclopedia pages. These support the types and the direction of the weights but not the weights themselves, so every weight, size and window figure is still the writer's judgement and confidence stays low. Nothing is measured from a built site and no person has checked it. The looks are weighted towards European Russia. Wall and roof colours of the commoner looks were then checked against 30 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/RUS.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -130,6 +130,21 @@
     "gable": 0.85,
     "shed": 0.12,
     "hip": 0.03
+   },
+   "pitch_deg": [
+    15,
+    40
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.88,
+    "shed": 0.12
    },
    "pitch_deg": [
     15,

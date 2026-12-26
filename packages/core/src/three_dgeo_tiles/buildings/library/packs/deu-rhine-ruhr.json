@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "deu-rhine-ruhr",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "deu-rhine-ruhr",
  "name": "Rhineland, Ruhr and Westphalia, Germany",
  "description": "North Rhine-Westphalia: clinker-faced and rendered gable houses in about equal parts, plain rendered and brick apartment blocks of the post-war rebuilding, Ruhr colliery housing and brick works, brick and half-timbered hall farms in the Münsterland, and slate-hung houses in the Bergisches Land and Sauerland.",
  "evidence": {
   "survey": "docs/reference/building-styles/DEU.md",
   "confidence": "low",
-  "note": "Class rows for this region are low confidence. Wall shares lean on the IWU survey of residential buildings (its North part includes this Land) and, for non-residential classes, on the national dataNWG facade figures; the survey compiler set the regional split by judgement. Roof materials, roof forms, all colours, windows, doors, porches, balconies and every tower look are judgement, not yet checked by a person. Nothing is measured from a built site. Revised in a second pass for the library's new materials and roof forms."
+  "note": "Class rows for this region are low confidence. Wall shares lean on the IWU survey of residential buildings (its North part includes this Land) and, for non-residential classes, on the national dataNWG facade figures; the survey compiler set the regional split by judgement. Roof materials, roof forms, all colours, windows, doors, porches, balconies and every tower look are judgement, not yet checked by a person. Nothing is measured from a built site. Revised in a second pass for the library's new materials and roof forms. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1103,6 +1103,21 @@
    "roof_forms": {
     "gable": 0.78,
     "hip": 0.14,
+    "shed": 0.08
+   },
+   "pitch_deg": [
+    35,
+    50
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.92,
     "shed": 0.08
    },
    "pitch_deg": [

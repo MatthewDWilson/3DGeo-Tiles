@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "geo-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "geo-country",
  "name": "Georgia",
  "description": "Georgia (the country) as a whole: two-storey village houses of concrete block, rendered or bare, with a full-width balcony and an outside stair under a hipped tin roof; raised timber houses in the west; brick houses with carved wooden balconies in old Tbilisi and Kakheti; Soviet panel blocks grown over with self-built extensions; and new frame blocks and towers in Tbilisi and Batumi.",
  "evidence": {
   "survey": "docs/reference/building-styles/GEO.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (GEO.md, 26 sources, 5 of them statistics). Geostat's 2022 household energy survey (geo-1) gives dwelling type, period and wall material for towns and villages, and an unweighted 2018 sample gives roof and wall material (geo-2, geo-3). They now set the share of recent houses and blocks, the weight of timber, brick and stone houses, and the share of fibre-cement sheet and tile on house roofs. They count households, not buildings, and record nothing of form or finish: the split between one and two-storey houses, rendered and bare block, every roof form, window and size, the kinds of block, and the attached, shop, office, industrial and farm classes are still the writer's judgement. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on statistics only in part. Wall and roof colours of the commoner looks were then checked against 20 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/GEO.md); the other colours are still judgement."
+  "note": "Version 0.2.0, revised from the country-level survey (GEO.md, 26 sources, 5 of them statistics). Geostat's 2022 household energy survey (geo-1) gives dwelling type, period and wall material for towns and villages, and an unweighted 2018 sample gives roof and wall material (geo-2, geo-3). They now set the share of recent houses and blocks, the weight of timber, brick and stone houses, and the share of fibre-cement sheet and tile on house roofs. They count households, not buildings, and record nothing of form or finish: the split between one and two-storey houses, rendered and bare block, every roof form, window and size, the kinds of block, and the attached, shop, office, industrial and farm classes are still the writer's judgement. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on statistics only in part. Wall and roof colours of the commoner looks were then checked against 20 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/GEO.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -130,6 +130,21 @@
    "roof_forms": {
     "gable": 0.5,
     "hip": 0.4,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    15,
+    30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
     "shed": 0.1
    },
    "pitch_deg": [

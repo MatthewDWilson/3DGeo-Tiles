@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "pan-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "pan-country",
  "name": "Panama",
  "description": "Panama as a whole: half the country lives in and around Panama City. Houses are of concrete block, rendered and painted, of one storey under a low zinc roof with wide eaves against the rain; large estates of identical small houses spread west and east of the capital; the capital itself is a wall of very tall residential towers in painted concrete and glass; the interior keeps tile-roofed houses with a street porch, the Caribbean side timber houses on posts.",
  "evidence": {
   "survey": "docs/reference/building-styles/PAN.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/PAN.md). Resting on statistics, the census of 2023: individual houses 86.3% and apartments 12.1% of occupied dwellings (pan-1); walls of block or concrete 88.4%, timber 7.4%, metal sheet 1.8%, palm or cane 1.1%, quincha or adobe 0.65%; roofs of metal 82.3%, concrete slab 7.5% (nine tenths of it in the province of Panama), tile-profile sheet 6.6%, tile 2.25%, palm 1.2%; rural dwellings one fifth timber (pan-2); 105 dwellings per apartment building in the capital's permits of 2025 (pan-3). Resting on literature: towers of 30 to 74 floors (pan-13), public slab blocks of 10 and 13 floors (pan-11), quincha (pan-7, pan-9), timber tenements mostly gone (pan-10), Canal Zone quarters (pan-16). Still judgement: detached against joined houses, render against bare block, roof forms, every window and size, the split between apartment and tower looks, and all shop, office and shed looks. Nothing is measured from a built site and no person has checked it. Weighted by where people live (Panama City, San Miguelito, Panama Oeste and Colon most). Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PAN.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/PAN.md). Resting on statistics, the census of 2023: individual houses 86.3% and apartments 12.1% of occupied dwellings (pan-1); walls of block or concrete 88.4%, timber 7.4%, metal sheet 1.8%, palm or cane 1.1%, quincha or adobe 0.65%; roofs of metal 82.3%, concrete slab 7.5% (nine tenths of it in the province of Panama), tile-profile sheet 6.6%, tile 2.25%, palm 1.2%; rural dwellings one fifth timber (pan-2); 105 dwellings per apartment building in the capital's permits of 2025 (pan-3). Resting on literature: towers of 30 to 74 floors (pan-13), public slab blocks of 10 and 13 floors (pan-11), quincha (pan-7, pan-9), timber tenements mostly gone (pan-10), Canal Zone quarters (pan-16). Still judgement: detached against joined houses, render against bare block, roof forms, every window and size, the split between apartment and tower looks, and all shop, office and shed looks. Nothing is measured from a built site and no person has checked it. Weighted by where people live (Panama City, San Miguelito, Panama Oeste and Colon most). Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PAN.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -121,6 +121,21 @@
    "roof_forms": {
     "gable": 0.6,
     "hip": 0.25,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    12,
+    40
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.85,
     "shed": 0.15
    },
    "pitch_deg": [

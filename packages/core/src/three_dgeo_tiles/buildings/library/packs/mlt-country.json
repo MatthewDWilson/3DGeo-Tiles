@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mlt-country",
- "version": "0.3.1",
+ "version": "0.3.2",
  "region": "mlt-country",
  "name": "Malta",
  "description": "Malta: an almost continuous town of honey-coloured limestone. Terraced houses and maisonettes two or three storeys high with flat roofs, closed timber balconies and painted doors; narrow apartment blocks of four to six storeys built on the plots of demolished houses, with garage doors at the street; converted farmhouses and detached villas at the edges; pitched roofs are all but unknown.",
  "evidence": {
   "survey": "docs/reference/building-styles/MLT.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (MLT.md, 15 sources, 4 of them statistics, taken from news reports because the statistics office refused every request). EU-SILC 2021 (mlt-1) gives inhabited dwellings: 59.5% apartments or maisonettes, 35.8% semi-detached or terraced houses, about 4.7% detached and other. These and the hollow concrete block replacing limestone (mlt-8) set the attached and apartment changes; one social housing block (mlt-5) sets a storey count; towers follow the list of tall buildings (mlt-12). Every weight within a class beyond those, colours, windows and the stone against render split, and the shop, office, industrial and farm classes are the writer's judgement. Nothing is measured from a built site; no person has checked it. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MLT.md); the other colours are still judgement. The closed timber balconies (gallariji) of the old-town house, the Valletta tenement and the old shopfront are `enclosed`, with a balcony palette measured on 10 of the photographs already taken (26 samples: dark bottle green, blue, cream, off-white, maroon; mostly overcast, so darker than the painted timber; docs/reference/building-styles/photos/MLT-balconies.md). Nothing draws balconies yet."
+  "note": "Version 0.2.0, revised from the country-level survey (MLT.md, 15 sources, 4 of them statistics, taken from news reports because the statistics office refused every request). EU-SILC 2021 (mlt-1) gives inhabited dwellings: 59.5% apartments or maisonettes, 35.8% semi-detached or terraced houses, about 4.7% detached and other. These and the hollow concrete block replacing limestone (mlt-8) set the attached and apartment changes; one social housing block (mlt-5) sets a storey count; towers follow the list of tall buildings (mlt-12). Every weight within a class beyond those, colours, windows and the stone against render split, and the shop, office, industrial and farm classes are the writer's judgement. Nothing is measured from a built site; no person has checked it. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MLT.md); the other colours are still judgement. The closed timber balconies (gallariji) of the old-town house, the Valletta tenement and the old shopfront are `enclosed`, with a balcony palette measured on 10 of the photographs already taken (26 samples: dark bottle green, blue, cream, off-white, maroon; mostly overcast, so darker than the painted timber; docs/reference/building-styles/photos/MLT-balconies.md). Nothing draws balconies yet. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -104,6 +104,22 @@
     "2": 0.2
    },
    "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.85,
+    "gable": 0.1,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "flat": 0.85,
     "gable": 0.1,

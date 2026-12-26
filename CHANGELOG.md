@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.175.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.30.0): every pack's `no_lidar` gains an `outbuilding` entry, so the ADR 0115 step 3 templates (#219) also cover unobserved sheds, garages and stores when a style names a pack. One storey (a tenth two) of 2.6 m, with the roof forms of the pack's farm buildings and hip counted as gable. This is judgement, and each pack note says so. Products unchanged unless a style names a pack.
+
 ## [0.174.0] — 2026-12-27
 
 - Tree library 1.24.0: seventeen generated iconic forms (owner's second iconic list, hub #47), each chosen by its taxon: kauri (mature and ricker), nīkau, quiver tree, sausage tree, umbrella thorns, wax palm, ombú, silk floss tree, tualang, keruing, bristlecone pines, Montezuma cypress, dragon blood tree and pandanus; taxa 1.18.0. The mature kauri was reworked to the owner's review: a stout, clean 6–7 m trunk that divides smoothly into limbs at 40–45°, with a continuous bushy crown from just above the limbs upwards.

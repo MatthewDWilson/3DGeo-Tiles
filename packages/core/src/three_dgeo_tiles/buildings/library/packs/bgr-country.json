@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "bgr-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "bgr-country",
  "name": "Bulgaria",
  "description": "Bulgaria: low brick family houses, more than half of one storey and most of the rest of two, under low four-sided tile roofs, rendered or left as bare brick; old village houses of stone, timber and adobe, many standing empty; townspeople in brick cooperative blocks, large-panel estates and concrete-frame blocks with brick infill, with glazed-in balconies and patchwork insulation.",
  "evidence": {
   "survey": "docs/reference/building-styles/BGR.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (BGR.md, 23 sources, 6 of them statistics). The 2021 census (bgr-1, bgr-2) now sets the storeys of houses, the split between older timber-floored brick houses, slab houses and houses of stone or adobe, the share of recent buildings, and the share of panel blocks among blocks. It records structure, not appearance: roof forms and coverings, render against bare brick, most colours, every window and size are still the writer's judgement, as are the row-house, shop, office, industrial and farm classes, for which the survey found nothing. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on the census only in part. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BGR.md); the other colours are still judgement."
+  "note": "Version 0.2.0, revised from the country-level survey (BGR.md, 23 sources, 6 of them statistics). The 2021 census (bgr-1, bgr-2) now sets the storeys of houses, the split between older timber-floored brick houses, slab houses and houses of stone or adobe, the share of recent buildings, and the share of panel blocks among blocks. It records structure, not appearance: roof forms and coverings, render against bare brick, most colours, every window and size are still the writer's judgement, as are the row-house, shop, office, industrial and farm classes, for which the survey found nothing. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on the census only in part. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BGR.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -129,6 +129,21 @@
     "gable": 0.8,
     "shed": 0.12,
     "hip": 0.08
+   },
+   "pitch_deg": [
+    12,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.88,
+    "shed": 0.12
    },
    "pitch_deg": [
     12,

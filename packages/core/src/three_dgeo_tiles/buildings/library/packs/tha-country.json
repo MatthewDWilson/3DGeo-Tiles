@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "tha-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "tha-country",
  "name": "Thailand",
  "description": "Thailand as a whole, weighted by where people live: seven households in ten are in detached houses, three fifths of them rendered masonry houses of one and two storeys under coloured concrete tile or metal sheet, the rest half-masonry houses and timber houses on stilts; rows of two-storey townhouses and single-storey rented rooms, concrete shophouses of three and four storeys along every main street, five-storey rental apartment blocks, eight-storey condominiums and painted concrete condominium towers in Greater Bangkok, and steel or block sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/THA.md",
   "confidence": "low",
-  "note": "Revised from the building-style survey of Thailand (desk research, 25 December 2026; 31 sources, 5 of them statistics). Resting on statistics: the weights of masonry, half-masonry and timber houses in detached_house (construction material of dwellings in 2024, tha-1 and tha-2, from which the split of detached houses is derived), the overall share of metal against tile roofs on houses (2019 household survey, tha-4), and the half-masonry farmhouse. Still judgement: single- against two-storey houses, the split of roof tiles into concrete, fibre cement and clay, all attached-house and apartment weights beyond the size of the classes, all non-residential weights, and every window and door. The pack is national; Greater Bangkok differs most. Confidence stays low because the apartment weights are judgement. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/THA.md); the other colours are still judgement."
+  "note": "Revised from the building-style survey of Thailand (desk research, 25 December 2026; 31 sources, 5 of them statistics). Resting on statistics: the weights of masonry, half-masonry and timber houses in detached_house (construction material of dwellings in 2024, tha-1 and tha-2, from which the split of detached houses is derived), the overall share of metal against tile roofs on houses (2019 household survey, tha-4), and the half-masonry farmhouse. Still judgement: single- against two-storey houses, the split of roof tiles into concrete, fibre cement and clay, all attached-house and apartment weights beyond the size of the classes, all non-residential weights, and every window and door. The pack is national; Greater Bangkok differs most. Confidence stays low because the apartment weights are judgement. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/THA.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3857,6 +3857,21 @@
     "gable": 0.85,
     "shed": 0.1,
     "hip": 0.05
+   },
+   "pitch_deg": [
+    12,
+    38
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
+    "shed": 0.1
    },
    "pitch_deg": [
     12,

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "prt-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "prt-country",
  "name": "Portugal",
  "description": "Portugal as a whole: white and pastel rendered houses of one and two storeys under red clay tile, rendered and tile-faced apartment blocks with tiled roofs, granite houses in the north, long low whitewashed rows with coloured bands in the south.",
  "evidence": {
   "survey": "docs/reference/building-styles/PRT.md",
   "confidence": "medium",
-  "note": "Revised on 25 December 2026 from the country-level survey (docs/reference/building-styles/PRT.md). The weights of the house, row-house and apartment looks rest on the 2011 census of buildings (prt-2): building type, floors, main exterior cladding, roof and period, for all 3,544,389 buildings. The census is of 2011, records only the main cladding, and does not separate gable from hip roofs or record any colour: the roof form, every size, and all shop, office, industrial and farm looks are judgement. Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 34 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PRT.md); the other colours are still judgement."
+  "note": "Revised on 25 December 2026 from the country-level survey (docs/reference/building-styles/PRT.md). The weights of the house, row-house and apartment looks rest on the 2011 census of buildings (prt-2): building type, floors, main exterior cladding, roof and period, for all 3,544,389 buildings. The census is of 2011, records only the main cladding, and does not separate gable from hip roofs or record any colour: the roof form, every size, and all shop, office, industrial and farm looks are judgement. Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 34 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PRT.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -131,6 +131,21 @@
     "gable": 0.8,
     "shed": 0.12,
     "hip": 0.08
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.88,
+    "shed": 0.12
    },
    "pitch_deg": [
     12,

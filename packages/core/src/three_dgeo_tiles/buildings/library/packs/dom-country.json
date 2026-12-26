@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "dom-country",
- "version": "0.3.1",
+ "version": "0.3.2",
  "region": "dom-country",
  "name": "Dominican Republic",
  "description": "The Dominican Republic as a whole: houses of rendered concrete block painted in strong or pastel colours behind iron grilles, with a front gallery and a carport, under a zinc roof or a flat concrete slab; brightly painted board houses under zinc in the countryside and old town quarters; four-storey walk-up apartment buildings; many painted concrete residential towers in Santo Domingo.",
  "evidence": {
   "survey": "docs/reference/building-styles/DOM.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/DOM.md). Resting on statistics: block, board and zinc-walled houses, and houses under zinc against houses under a slab (2022 census, all occupied dwellings by wall and roof material, with apartments taken out by the compiler's estimate; dom-1, dom-2, dom-5); block against board farm dwellings (the census's rural counts, dom-1, dom-2); the lead of the two-level house among attached houses (duplex houses, dom-5). The census figures are taken from newspapers that reproduce the statistics office's tables. Still judgement: every weight among flats, shops, offices, towers and sheds, and the colours other than those checked against photographs (below), every window, roof form and size. Nothing is measured from a built site and no person has checked it. Weighted by where people live (greater Santo Domingo most, then Santiago and the Cibao). Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/DOM.md); the other colours are still judgement. Painted plinth bands (green #345e5c and red #996f69 (Las Salinas)) measured on photographs give the base palette of dom-casa-barrio-dos-niveles, dom-casa-barrio-un-nivel, dom-colmado, dom-casa-dos-niveles (docs/reference/building-styles/photos/DOM.md); nothing draws base yet."
+  "note": "Revised from the country survey (docs/reference/building-styles/DOM.md). Resting on statistics: block, board and zinc-walled houses, and houses under zinc against houses under a slab (2022 census, all occupied dwellings by wall and roof material, with apartments taken out by the compiler's estimate; dom-1, dom-2, dom-5); block against board farm dwellings (the census's rural counts, dom-1, dom-2); the lead of the two-level house among attached houses (duplex houses, dom-5). The census figures are taken from newspapers that reproduce the statistics office's tables. Still judgement: every weight among flats, shops, offices, towers and sheds, and the colours other than those checked against photographs (below), every window, roof form and size. Nothing is measured from a built site and no person has checked it. Weighted by where people live (greater Santo Domingo most, then Santiago and the Cibao). Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/DOM.md); the other colours are still judgement. Painted plinth bands (green #345e5c and red #996f69 (Las Salinas)) measured on photographs give the base palette of dom-casa-barrio-dos-niveles, dom-casa-barrio-un-nivel, dom-colmado, dom-casa-dos-niveles (docs/reference/building-styles/photos/DOM.md); nothing draws base yet. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -116,6 +116,22 @@
    "roof_forms": {
     "gable": 0.55,
     "hip": 0.2,
+    "flat": 0.15,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    12,
+    40
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.75,
     "flat": 0.15,
     "shed": 0.1
    },

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nic-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "nic-country",
  "name": "Nicaragua",
  "description": "Nicaragua as a whole: a low country of one-storey houses under corrugated zinc sheet; block or brick between concrete columns, painted or bare, in Managua and the Pacific towns; the half-and-half house (minifalda) with a block lower wall and boards above; houses of quarry-stone blocks; plank houses in the countryside; one-storey colonial houses of earth and timber under clay tile in Leon, Granada and Masaya; painted timber houses on posts on the Caribbean coast; very few tall buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/NIC.md",
   "confidence": "low",
-  "note": "Revised from the country survey (NIC.md, 19 sources, 3 of them statistics). The weights of the house looks follow the 2022 household survey: walls of concrete block 42.4%, wood 14.3%, brick 10.8%, quarry stone 10.3%, adobe or taquezal 8.4%, block and boards (minifalda) 6.2%; roofs of zinc 94.7%, tile 4.0%; the farm looks follow the rural walls of the 2005 census (wood 40.2%). Houses are 99% of dwellings; no statistics describe flats, so the apartment weights, the row-house weights, every non-residential class, all windows and sizes are judgement. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NIC.md); the other colours are still judgement."
+  "note": "Revised from the country survey (NIC.md, 19 sources, 3 of them statistics). The weights of the house looks follow the 2022 household survey: walls of concrete block 42.4%, wood 14.3%, brick 10.8%, quarry stone 10.3%, adobe or taquezal 8.4%, block and boards (minifalda) 6.2%; roofs of zinc 94.7%, tile 4.0%; the farm looks follow the rural walls of the 2005 census (wood 40.2%). Houses are 99% of dwellings; no statistics describe flats, so the apartment weights, the row-house weights, every non-residential class, all windows and sizes are judgement. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NIC.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -119,6 +119,21 @@
     "gable": 0.7,
     "shed": 0.15,
     "hip": 0.15
+   },
+   "pitch_deg": [
+    10,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.85,
+    "shed": 0.15
    },
    "pitch_deg": [
     10,

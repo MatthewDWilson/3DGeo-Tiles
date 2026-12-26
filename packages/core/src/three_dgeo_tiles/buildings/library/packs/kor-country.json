@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "kor-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "kor-country",
  "name": "South Korea",
  "description": "The whole of South Korea. Two thirds of homes are in painted concrete apartment slabs and towers of five storeys or more, in large estates; by count of buildings the brick and stone-faced walk-ups of up to four storeys, the newer ones on columns over parking, are commoner. Detached houses are a fifth of homes and mostly old and single-storey: rendered or brick houses under coloured metal tile, grey asbestos-cement slate or a flat cement roof, with a few tiled hanok. Sign-covered neighbourhood commercial buildings and blue-roofed panel factories fill the rest.",
  "evidence": {
   "survey": "docs/reference/building-styles/KOR.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/KOR.md). Resting on statistics, read mostly from press reports of the official releases: housing units by kind and their age (2025 and 2020 censuses, kor-1, kor-3), buildings by number of storeys and floor area by kind of housing (building register, kor-4, kor-8); these moved the weights towards single-storey houses, older houses and low blocks. Resting on literature: slate roofs on rural houses (kor-9, kor-10), rural roof types in eight villages (kor-13), apartment paint colours in words (kor-15), legal kinds of low block and pilotis (kor-16, kor-17). Confidence stays low because nothing was found on wall materials, so the split between brick, stone-faced and rendered looks is still judgement, and storeys by kind of building are inferred from all buildings. All shop, office, industrial and farm-shed looks rest on no source. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KOR.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/KOR.md). Resting on statistics, read mostly from press reports of the official releases: housing units by kind and their age (2025 and 2020 censuses, kor-1, kor-3), buildings by number of storeys and floor area by kind of housing (building register, kor-4, kor-8); these moved the weights towards single-storey houses, older houses and low blocks. Resting on literature: slate roofs on rural houses (kor-9, kor-10), rural roof types in eight villages (kor-13), apartment paint colours in words (kor-15), legal kinds of low block and pilotis (kor-16, kor-17). Confidence stays low because nothing was found on wall materials, so the split between brick, stone-faced and rendered looks is still judgement, and storeys by kind of building are inferred from all buildings. All shop, office, industrial and farm-shed looks rest on no source. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KOR.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3056,6 +3056,21 @@
    "roof_forms": {
     "gable": 0.55,
     "hip": 0.35,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    12,
+    28
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
     "shed": 0.1
    },
    "pitch_deg": [

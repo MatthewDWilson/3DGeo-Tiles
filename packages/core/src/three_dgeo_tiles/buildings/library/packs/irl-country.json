@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "irl-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "irl-country",
  "name": "Ireland",
  "description": "The Republic of Ireland as a whole: rendered block houses painted white or cream under concrete tiles or slate, bungalows and dormer houses in the countryside, semi-detached estates in the towns, red-brick and Georgian terraces in the cities, painted main-street shops, steel and block farm sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/IRL.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country survey (IRL.md). The split between detached, semi-detached, terraced and apartment dwellings and their ages rest on the 2022 census (irl-1, irl-3), and the share of bungalows on the national address database (irl-8). What the walls and roofs are made of rests on a typology study and design guides without shares: render against brick, concrete tile against slate, most colours, windows and sizes are judgement, so confidence stays low. Nothing is measured from a built site. Weights follow dwellings; a quarter of dwellings are one-off rural houses (irl-5), which is why bungalows weigh so much. Dublin would merit its own pack. Wall and roof colours of the commoner looks were then checked against 30 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/IRL.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country survey (IRL.md). The split between detached, semi-detached, terraced and apartment dwellings and their ages rest on the 2022 census (irl-1, irl-3), and the share of bungalows on the national address database (irl-8). What the walls and roofs are made of rests on a typology study and design guides without shares: render against brick, concrete tile against slate, most colours, windows and sizes are judgement, so confidence stays low. Nothing is measured from a built site. Weights follow dwellings; a quarter of dwellings are one-off rural houses (irl-5), which is why bungalows weigh so much. Dublin would merit its own pack. Wall and roof colours of the commoner looks were then checked against 30 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/IRL.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -2720,6 +2720,21 @@
     "2": 0.05
    },
    "storey_m": 4.0,
+   "roof_forms": {
+    "gable": 0.9,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    12,
+    40
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.9,
     "shed": 0.1

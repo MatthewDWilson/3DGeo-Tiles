@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "kgz-country",
- "version": "0.3.1",
+ "version": "0.3.2",
  "region": "kgz-country",
  "name": "Kyrgyzstan",
  "description": "Kyrgyzstan as a whole: single-storey whitewashed clay and brick houses with gabled fibre-cement roofs and blue window frames in the Chuy valley and round Issyk-Kul; metal-roofed houses of the new settlements round Bishkek; clay courtyard houses in the south; four and five-storey earthquake-series panel blocks; and the brick-faced new towers of Bishkek and Osh.",
  "evidence": {
   "survey": "docs/reference/building-styles/KGZ.md",
   "confidence": "low",
-  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics: three quarters of households live in individual houses and a fifth in flats (census 2009); roofs of sampled households are 69% fibre-cement sheet, 20% metal and 10% concrete slab (survey 2018, unweighted); timber walls are under 1%. What rests on literature: about 40% of buildings earthen and over half masonry; panel blocks 35-40% of multi-storey housing in Bishkek; sizes, storey heights and windows of six building types. The weights of the apartment looks rest on literature, not statistics, so confidence stays low. Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KGZ.md); the other colours are still judgement. A dry-stone winter station (`kgz-dry-stone-winter-station`, stone_rubble, #6f685a measured on one Alai photograph; docs/reference/building-styles/photos/KGZ.md) takes half the winter station's weight."
+  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics: three quarters of households live in individual houses and a fifth in flats (census 2009); roofs of sampled households are 69% fibre-cement sheet, 20% metal and 10% concrete slab (survey 2018, unweighted); timber walls are under 1%. What rests on literature: about 40% of buildings earthen and over half masonry; panel blocks 35-40% of multi-storey housing in Bishkek; sizes, storey heights and windows of six building types. The weights of the apartment looks rest on literature, not statistics, so confidence stays low. Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KGZ.md); the other colours are still judgement. A dry-stone winter station (`kgz-dry-stone-winter-station`, stone_rubble, #6f685a measured on one Alai photograph; docs/reference/building-styles/photos/KGZ.md) takes half the winter station's weight. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -135,6 +135,22 @@
     "2": 0.02
    },
    "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.65,
+    "shed": 0.3,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    10,
+    28
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.65,
     "shed": 0.3,

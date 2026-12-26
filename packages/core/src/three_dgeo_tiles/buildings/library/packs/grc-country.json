@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "grc-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "grc-country",
  "name": "Greece",
  "description": "Greece as a whole: single- and two-storey rendered houses under low tiled roofs or flat slab roofs, small concrete-frame apartment buildings of three to five flats, the city polykatoikia with continuous balconies (often on pilotis), neoclassical town houses, stone village houses and whitewashed island houses.",
  "evidence": {
   "survey": "docs/reference/building-styles/GRC.md",
   "confidence": "medium",
-  "note": "Revised from the country survey (docs/reference/building-styles/GRC.md), which rests on the 2021 Buildings Census of ELSTAT: roof kind (terrace 38.8%, tiled 51.5%, sheet 9.6% of all buildings), frame material, storeys, buildings on pilotis, dwellings per residential building, use and period of construction. The census does not cross roof or material with use in the tables that could be read, so the split of those shares between classes is derived, and is said so in each catalogue entry. Every window and size is still judgement: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 30 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/GRC.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/GRC.md), which rests on the 2021 Buildings Census of ELSTAT: roof kind (terrace 38.8%, tiled 51.5%, sheet 9.6% of all buildings), frame material, storeys, buildings on pilotis, dwellings per residential building, use and period of construction. The census does not cross roof or material with use in the tables that could be read, so the split of those shares between classes is derived, and is said so in each catalogue entry. Every window and size is still judgement: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 30 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/GRC.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -121,6 +121,22 @@
     "gable": 0.45,
     "flat": 0.3,
     "hip": 0.15,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    10,
+    22
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.6,
+    "flat": 0.3,
     "shed": 0.1
    },
    "pitch_deg": [

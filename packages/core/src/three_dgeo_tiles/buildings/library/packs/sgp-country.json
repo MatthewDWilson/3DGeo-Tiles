@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "sgp-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "sgp-country",
  "name": "Singapore",
  "description": "Singapore, a city-state where 77% of resident households live in public housing: long painted slab blocks of 10 to 13 storeys, newer precast blocks of 14 to 19 and towers of 20 to 40; private condominium blocks and towers, conserved shophouses with five-foot ways, two-storey terrace and semi-detached houses and rebuilt contemporary houses in the landed estates, flatted factories and multi-storey warehouses. Farm buildings are few.",
  "evidence": {
   "survey": "docs/reference/building-styles/SGP.md",
   "confidence": "low",
-  "note": "Revised from the building-style survey of Singapore (desk research, 25 December 2026; 32 sources, 7 of them statistics). Resting on statistics: the weights and storeys of the public housing looks in apartment_block and tower (the housing board's block register, sgp-4), the share of semi-detached pairs against terrace houses (sgp-6) and the small weight of the black and white house (sgp-13). Still judgement: the split between public and private blocks by building, the looks of detached and terrace houses and their weights, all non-residential and farm weights, and every window, door and roof material share. Confidence stays low. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SGP.md); the other colours are still judgement."
+  "note": "Revised from the building-style survey of Singapore (desk research, 25 December 2026; 32 sources, 7 of them statistics). Resting on statistics: the weights and storeys of the public housing looks in apartment_block and tower (the housing board's block register, sgp-4), the share of semi-detached pairs against terrace houses (sgp-6) and the small weight of the black and white house (sgp-13). Still judgement: the split between public and private blocks by building, the looks of detached and terrace houses and their weights, all non-residential and farm weights, and every window, door and roof material share. Confidence stays low. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SGP.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3528,6 +3528,21 @@
     "2": 0.1
    },
    "storey_m": 3.5,
+   "roof_forms": {
+    "gable": 0.85,
+    "flat": 0.15
+   },
+   "pitch_deg": [
+    10,
+    18
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.85,
     "flat": 0.15

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mar-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "mar-country",
  "name": "Morocco",
  "description": "Country-wide draft, revised from the survey. Flat-roofed rendered houses of two or three floors on narrow plots with a garage or shop at the ground (the modern Moroccan house, half of all households), white and cream on the Atlantic coast and in the north, red-pink ochre in Marrakesh and the south; young apartment blocks of four to six floors in the cities; stone and rammed-earth houses under earth roofs in the Atlas and the valleys south of it.",
  "evidence": {
   "survey": "docs/reference/building-styles/MAR.md",
   "confidence": "low",
-  "note": "Revised from the country survey of 25 December 2026 (desk research, not checked by a person). The house weights rest on the 2014 census: households by type of dwelling, wall material and roof material (the last two as case counts of the census sample), moved a little towards block and slab for the change reported by the 2024 census. The apartment weights rest only on the age of the stock and on judgement, so confidence stays low. Sizes are judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 15 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MAR.md); the other colours are still judgement."
+  "note": "Revised from the country survey of 25 December 2026 (desk research, not checked by a person). The house weights rest on the 2014 census: households by type of dwelling, wall material and roof material (the last two as case counts of the census sample), moved a little towards block and slab for the change reported by the 2024 census. The apartment weights rest only on the age of the stock and on judgement, so confidence stays low. Sizes are judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 15 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MAR.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3098,6 +3098,22 @@
     "2": 0.2
    },
    "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.75,
+    "gable": 0.15,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "flat": 0.75,
     "gable": 0.15,

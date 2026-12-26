@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "slb-country",
- "version": "0.3.1",
+ "version": "0.3.2",
  "region": "slb-country",
  "name": "Solomon Islands",
  "description": "Solomon Islands as a whole: village leaf houses of sago palm on short posts, and timber and sheet-clad houses, often on stilts, under low iron or leaf roofs; very few concrete houses; semi-detached and high-set duplex houses in Honiara; timber and concrete trade stores along the main roads; a small core of low concrete offices and hotels in Honiara and no tall buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/SLB.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the houses and the farm dwellings now rest on the 2019 census counts of households by wall and roof material (slb-1): wood 60% and traditional 31% of walls, concrete under 4%; tin 50% and leaf 43% of roofs. Leaf roofs on timber houses were added. Confidence stays low because flats (1.3%) and semi-detached houses (5.9%, 15.6% in Honiara) are counted but not described, raised houses are not counted at all, and nothing counts shops, offices or sheds: those weights, and every window, roof form, pitch and post height, are still the writer's judgement. Colours were first set by judgement. Nothing is measured from a built site. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SLB.md); the other colours are still judgement. A second pass sampled 4 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SLB-2.md)."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the houses and the farm dwellings now rest on the 2019 census counts of households by wall and roof material (slb-1): wood 60% and traditional 31% of walls, concrete under 4%; tin 50% and leaf 43% of roofs. Leaf roofs on timber houses were added. Confidence stays low because flats (1.3%) and semi-detached houses (5.9%, 15.6% in Honiara) are counted but not described, raised houses are not counted at all, and nothing counts shops, offices or sheds: those weights, and every window, roof form, pitch and post height, are still the writer's judgement. Colours were first set by judgement. Nothing is measured from a built site. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SLB.md); the other colours are still judgement. A second pass sampled 4 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SLB-2.md). The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -2842,6 +2842,21 @@
    "roof_forms": {
     "gable": 0.6,
     "hip": 0.3,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    12,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
     "shed": 0.1
    },
    "pitch_deg": [

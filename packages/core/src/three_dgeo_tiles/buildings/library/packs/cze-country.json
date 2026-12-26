@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "cze-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "cze-country",
  "name": "Czechia",
  "description": "Czechia: rendered brick houses, from interwar and post-war gabled houses to the boxy flat-roofed family houses of the 1960s to 1980s and today's catalogue bungalows; long single-storey village houses; large-panel estates, now insulated and painted in pastels; rendered tenements in the city centres.",
  "evidence": {
   "survey": "docs/reference/building-styles/CZE.md",
   "confidence": "medium",
-  "note": "Revised from the country survey (docs/reference/building-styles/CZE.md). Resting on census statistics (cze-1): the storeys and building periods of family houses, which set the weights of the house looks; and the wall material, storeys and periods of apartment houses, which set the weights of panel blocks against masonry blocks of each era. Resting on literature: constructions and roofs by period (cze-10), roof-covering demand (cze-13). Still judgement: the split between looks of the same era, every window and size figure, the row-house weights (the census tables read do not separate them) and all non-residential weights. Nothing is measured from a built site and no person has checked it. Bohemia and Moravia are not separated. Wall and roof colours of the commoner looks were then checked against 32 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CZE.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/CZE.md). Resting on census statistics (cze-1): the storeys and building periods of family houses, which set the weights of the house looks; and the wall material, storeys and periods of apartment houses, which set the weights of panel blocks against masonry blocks of each era. Resting on literature: constructions and roofs by period (cze-10), roof-covering demand (cze-13). Still judgement: the split between looks of the same era, every window and size figure, the row-house weights (the census tables read do not separate them) and all non-residential weights. Nothing is measured from a built site and no person has checked it. Bohemia and Moravia are not separated. Wall and roof colours of the commoner looks were then checked against 32 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CZE.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -129,6 +129,21 @@
    "roof_forms": {
     "gable": 0.85,
     "hip": 0.08,
+    "shed": 0.07
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.93,
     "shed": 0.07
    },
    "pitch_deg": [

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "bra-northeast",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "bra-northeast",
  "name": "Northeast Brazil",
  "description": "Maranhao to Bahia: single-storey rendered houses under clay tiles with no slab, painted in strong colours, many with parapet street fronts, some fronts clad in ceramic tile; colonial rows in the old ports; self-built hillside districts; slim seafront towers; small veranda houses and a few earth houses in the dry interior.",
  "evidence": {
   "survey": "docs/reference/building-styles/BRA.md",
   "confidence": "low",
-  "note": "Wall-finish and roof-structure shares come from PNAD Continua 2025 for all dwellings in the region's states, storeys from the 2010 census favela survey and the GEM model, as compiled in the survey page. Rendered masonry is 0.91 of dwellings, tiles without a slab 0.71, timber nil. Roof forms, the clay tile / fibre cement / metal split, every colour, windows, doors, porches and all non-residential looks are judgement. No web request was made for this pack: it rests on the survey in the repository and the writer's own knowledge. Nothing is measured from a product, and no person has checked it."
+  "note": "Wall-finish and roof-structure shares come from PNAD Continua 2025 for all dwellings in the region's states, storeys from the 2010 census favela survey and the GEM model, as compiled in the survey page. Rendered masonry is 0.91 of dwellings, tiles without a slab 0.71, timber nil. Roof forms, the clay tile / fibre cement / metal split, every colour, windows, doors, porches and all non-residential looks are judgement. No web request was made for this pack: it rests on the survey in the repository and the writer's own knowledge. Nothing is measured from a product, and no person has checked it. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1529,6 +1529,21 @@
    "roof_forms": {
     "gable": 0.85,
     "hip": 0.1,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    15,
+    25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

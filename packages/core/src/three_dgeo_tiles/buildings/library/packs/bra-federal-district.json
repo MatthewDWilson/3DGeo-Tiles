@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "bra-federal-district",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "bra-federal-district",
  "name": "Federal District (Brasília)",
  "description": "The planned modernist capital and its satellite towns: slab apartment blocks on columns in the superblocks of the Plano Piloto, long government office slabs, shop rows between the superblocks, towers in the newer districts, and, where most people live, small rendered houses and wall-to-wall self-built houses with many slab roofs.",
  "evidence": {
   "survey": "docs/reference/building-styles/BRA.md",
   "confidence": "low",
-  "note": "Statistics (PNAD Contínua 2025, all dwellings of the Federal District, as compiled in the survey): houses 0.61 and flats 0.385 of dwellings, rendered masonry 0.97, unrendered 0.03, tiles without slab 0.34, tiles over slab 0.33, slab only 0.31. Literature (survey source bra-21): superblock slabs of six floors over an open ground floor on columns in the 100 to 300 series and three floors in the 400 series. Everything else is judgement: roof forms, the tile, sheet and metal split, every colour, windows, doors, porches, the sizes of the slab blocks, the towers of the newer districts and all non-residential looks. The survey had no usable photograph of Brasília's blocks. The satellite towns follow bra-centre-west with more slab roofs, as the survey says. No web request was made for this pack: it rests on the survey in the repository and the writer's own knowledge. Nothing is measured from a product, and no person has checked it."
+  "note": "Statistics (PNAD Contínua 2025, all dwellings of the Federal District, as compiled in the survey): houses 0.61 and flats 0.385 of dwellings, rendered masonry 0.97, unrendered 0.03, tiles without slab 0.34, tiles over slab 0.33, slab only 0.31. Literature (survey source bra-21): superblock slabs of six floors over an open ground floor on columns in the 100 to 300 series and three floors in the 400 series. Everything else is judgement: roof forms, the tile, sheet and metal split, every colour, windows, doors, porches, the sizes of the slab blocks, the towers of the newer districts and all non-residential looks. The survey had no usable photograph of Brasília's blocks. The satellite towns follow bra-centre-west with more slab roofs, as the survey says. No web request was made for this pack: it rests on the survey in the repository and the writer's own knowledge. Nothing is measured from a product, and no person has checked it. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1326,6 +1326,21 @@
    "roof_forms": {
     "gable": 0.65,
     "hip": 0.25,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
     "shed": 0.1
    },
    "pitch_deg": [

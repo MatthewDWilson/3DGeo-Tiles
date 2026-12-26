@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "cri-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "cri-country",
  "name": "Costa Rica",
  "description": "Costa Rica as a whole: single-storey houses of concrete block or of prefabricated concrete posts and panels, rendered and painted, behind iron grilles and a carport, under low roofs of corrugated metal sheet that are often painted red; older painted timber houses; rows of joined houses in the estates of the Central Valley; few tall buildings outside San Jose.",
  "evidence": {
   "survey": "docs/reference/building-styles/CRI.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/CRI.md). Resting on statistics, all of them unweighted counts from survey files: metal sheet on 97.7% of roofs (cri-3, cri-6); walls of block or brick 60%, precast concrete 14%, timber 11%, masonry base with timber or sheet above 8%, fibre-cement sheet 5% (cri-2, cri-5); independent houses 63%, houses in rows 32%, flats under 2% of dwellings (cri-1, cri-9). Resting on literature: the precast post-and-plank house (cri-11), one and two storeys of block in San Jose (cri-12), the towers (cri-17 to cri-19), timber houses of Limon (cri-14). Still judgement: render against bare block, roof forms, every window and size, every apartment and tower weight, and all shop, office, shed and farm looks. Nothing is measured from a built site and no person has checked it. Weighted by where people live (the Central region holds 61% of dwellings, cri-8). Wall and roof colours of the commoner looks were then checked against 21 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CRI.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/CRI.md). Resting on statistics, all of them unweighted counts from survey files: metal sheet on 97.7% of roofs (cri-3, cri-6); walls of block or brick 60%, precast concrete 14%, timber 11%, masonry base with timber or sheet above 8%, fibre-cement sheet 5% (cri-2, cri-5); independent houses 63%, houses in rows 32%, flats under 2% of dwellings (cri-1, cri-9). Resting on literature: the precast post-and-plank house (cri-11), one and two storeys of block in San Jose (cri-12), the towers (cri-17 to cri-19), timber houses of Limon (cri-14). Still judgement: render against bare block, roof forms, every window and size, every apartment and tower weight, and all shop, office, shed and farm looks. Nothing is measured from a built site and no person has checked it. Weighted by where people live (the Central region holds 61% of dwellings, cri-8). Wall and roof colours of the commoner looks were then checked against 21 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CRI.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -121,6 +121,21 @@
    "roof_forms": {
     "gable": 0.65,
     "hip": 0.15,
+    "shed": 0.2
+   },
+   "pitch_deg": [
+    10,
+    25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.8,
     "shed": 0.2
    },
    "pitch_deg": [
