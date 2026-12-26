@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "qat-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "qat-country",
  "name": "Qatar",
  "description": "Country-wide second draft, revised from the survey. Beige concrete villas behind plot walls and compounds of houses alike, the older popular houses, rendered apartment buildings of four to eight floors, a large share of workers' accommodation blocks, and the glass towers of West Bay and Lusail.",
  "evidence": {
   "survey": "docs/reference/building-styles/QAT.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (QAT.md, 26 sources, 7 of them statistics read through the news agency, press reports and one site that reproduces census tables). What rests on statistics: the share of older popular houses among houses (census 2015), the dominance of villas in new building (permits 2023 and 2024), the youth of the apartment stock (censuses 2010 to 2020), the weight of workers' accommodation (population in labour camps, 2015 and 2020) and the uses of towers between 90 and 149 m. Each was turned into a weight by the survey's own arithmetic, and the split of looks inside the villas and the apartment buildings is still judgement, so confidence stays low. Also judgement: every roof, finish and colour (beige rests on one essay; no photograph could be viewed), all window figures and storeys, and the whole of the shop, mid-rise, shed and farm classes. no_lidar for the house, row, apartment and tower classes is read again off the looks. Nothing is measured from a built site and no person has checked it."
+  "note": "Second draft of a country-wide pack, revised from the country survey (QAT.md, 26 sources, 7 of them statistics read through the news agency, press reports and one site that reproduces census tables). What rests on statistics: the share of older popular houses among houses (census 2015), the dominance of villas in new building (permits 2023 and 2024), the youth of the apartment stock (censuses 2010 to 2020), the weight of workers' accommodation (population in labour camps, 2015 and 2020) and the uses of towers between 90 and 149 m. Each was turned into a weight by the survey's own arithmetic, and the split of looks inside the villas and the apartment buildings is still judgement, so confidence stays low. Also judgement: every roof and finish, the colours as first written (beige rests on one essay), all window figures and storeys, and the whole of the shop, mid-rise, shed and farm classes. no_lidar for the house, row, apartment and tower classes is read again off the looks. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/QAT.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -511,19 +511,27 @@
      "palette": [
       {
        "colour": "#d9cdb4",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#cfc4b0",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c4b498",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#e0d8c8",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#d6bd86",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d4ab98",
+       "weight": 0.03
       }
      ]
     },
@@ -970,19 +978,27 @@
      "palette": [
       {
        "colour": "#d9cdb4",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#cfc4b0",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c4b498",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#e0d8c8",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#d6bd86",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d4ab98",
+       "weight": 0.03
       }
      ]
     },
@@ -1240,19 +1256,27 @@
      "palette": [
       {
        "colour": "#e6d9bc",
-       "weight": 0.4
+       "weight": 0.34
       },
       {
        "colour": "#d9c8a8",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#c8b08a",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#e6cc9c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#dcc0b0",
+       "weight": 0.05
       }
      ]
     },
@@ -1325,19 +1349,27 @@
      "palette": [
       {
        "colour": "#d9cdb4",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#cfc4b0",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c4b498",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#e0d8c8",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#d6bd86",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d4ab98",
+       "weight": 0.03
       }
      ]
     },
@@ -1604,19 +1636,27 @@
      "palette": [
       {
        "colour": "#e6d9bc",
-       "weight": 0.4
+       "weight": 0.34
       },
       {
        "colour": "#d9c8a8",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#c8b08a",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#e6cc9c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#dcc0b0",
+       "weight": 0.05
       }
      ]
     },
@@ -1690,19 +1730,27 @@
      "palette": [
       {
        "colour": "#d9cdb4",
-       "weight": 0.4
+       "weight": 0.38
       },
       {
        "colour": "#cfc4b0",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c4b498",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#e0d8c8",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#d6bd86",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d4ab98",
+       "weight": 0.03
       }
      ]
     },
@@ -1888,19 +1936,27 @@
      "palette": [
       {
        "colour": "#e6d9bc",
-       "weight": 0.4
+       "weight": 0.34
       },
       {
        "colour": "#d9c8a8",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#c8b08a",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#e6cc9c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#dcc0b0",
+       "weight": 0.05
       }
      ]
     },
@@ -2085,19 +2141,27 @@
      "palette": [
       {
        "colour": "#e6d9bc",
-       "weight": 0.4
+       "weight": 0.34
       },
       {
        "colour": "#d9c8a8",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#c8b08a",
-       "weight": 0.1
+       "weight": 0.11
+      },
+      {
+       "colour": "#e6cc9c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#dcc0b0",
+       "weight": 0.05
       }
      ]
     },

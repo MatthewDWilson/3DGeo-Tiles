@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mmr-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "mmr-country",
  "name": "Myanmar",
  "description": "All of Myanmar: dark oiled timber houses on posts and woven bamboo houses under corrugated iron or leaf thatch, which together house nearly four in five households; plastered brick houses in pale green, blue and cream in the towns; Yangon's eight-storey walk-up flats, colonial brick core and condominium towers; tin-roofed sheds and markets.",
  "evidence": {
   "survey": "docs/reference/building-styles/MMR.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/MMR.md). Resting on statistics: the split between timber, bamboo and brick houses and between sheet and leaf roofs (2014 census, mmr-1, and the 2015 sample, mmr-2, mmr-3), counted in households, not buildings. Resting on literature: the walk-up's weight and height and the colonial storey height (mmr-6, mmr-9), tower heights (mmr-10). Still judgement: every colour, size, window and roof form, the split between the brick looks, and the attached, shop, office, shed and farm-outbuilding looks. No photograph was viewed. Confidence stays low because the apartment weights rest on literature, not statistics. no_lidar is read off the looks' typical buildings and weights."
+  "note": "Revised from the country survey (docs/reference/building-styles/MMR.md). Resting on statistics: the split between timber, bamboo and brick houses and between sheet and leaf roofs (2014 census, mmr-1, and the 2015 sample, mmr-2, mmr-3), counted in households, not buildings. Resting on literature: the walk-up's weight and height and the colonial storey height (mmr-6, mmr-9), tower heights (mmr-10). Still judgement: every size, window and roof form, the split between the brick looks, and the attached, shop, office, shed and farm-outbuilding looks. Confidence stays low because the apartment weights rest on literature, not statistics. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MMR.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -169,23 +169,35 @@
      "palette": [
       {
        "colour": "#5e4634",
-       "weight": 0.333
+       "weight": 0.26
       },
       {
        "colour": "#4a3a2e",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#7a5a40",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#8f7658",
-       "weight": 0.083
+       "weight": 0.06
       },
       {
        "colour": "#3f7a6a",
-       "weight": 0.084
+       "weight": 0.07
+      },
+      {
+       "colour": "#6e6460",
+       "weight": 0.12
+      },
+      {
+       "colour": "#9a6e4c",
+       "weight": 0.04
+      },
+      {
+       "colour": "#8f5a4e",
+       "weight": 0.05
       }
      ]
     },
@@ -236,19 +248,19 @@
        "weight": 0.2
       },
       {
-       "colour": "#7a5a4a",
-       "weight": 0.2
-      },
-      {
        "colour": "#2f5f9a",
        "weight": 0.1
       },
       {
-       "colour": "#a03a30",
+       "colour": "#6a4c44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c0707a",
        "weight": 0.1
       },
       {
-       "colour": "#3a7a4a",
+       "colour": "#35505f",
        "weight": 0.1
       }
      ],
@@ -277,14 +289,18 @@
      "palette": [
       {
        "colour": "#c9b07a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b59a66",
        "weight": 0.3
       },
       {
-       "colour": "#9a8660",
+       "colour": "#b59a66",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b4a4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8070",
        "weight": 0.2
       }
      ]
@@ -325,7 +341,7 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.4
+       "weight": 0.28
       },
       {
        "colour": "#b9bdc1",
@@ -338,6 +354,10 @@
       {
        "colour": "#8f969c",
        "weight": 0.1
+      },
+      {
+       "colour": "#a89c94",
+       "weight": 0.12
       }
      ],
      "eaves_m": 0.6
@@ -788,19 +808,19 @@
        "weight": 0.2
       },
       {
-       "colour": "#7a5a4a",
-       "weight": 0.2
-      },
-      {
        "colour": "#2f5f9a",
        "weight": 0.1
       },
       {
-       "colour": "#a03a30",
+       "colour": "#6a4c44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c0707a",
        "weight": 0.1
       },
       {
-       "colour": "#3a7a4a",
+       "colour": "#35505f",
        "weight": 0.1
       }
      ],
@@ -1009,7 +1029,7 @@
        "weight": 0.3
       },
       {
-       "colour": "#7a5a4a",
+       "colour": "#6a4c44",
        "weight": 0.2
       },
       {
@@ -1102,7 +1122,7 @@
        "weight": 0.3
       },
       {
-       "colour": "#7a5a4a",
+       "colour": "#6a4c44",
        "weight": 0.2
       },
       {
@@ -1130,23 +1150,35 @@
      "palette": [
       {
        "colour": "#5e4634",
-       "weight": 0.333
+       "weight": 0.26
       },
       {
        "colour": "#4a3a2e",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#7a5a40",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#8f7658",
-       "weight": 0.083
+       "weight": 0.06
       },
       {
        "colour": "#3f7a6a",
-       "weight": 0.084
+       "weight": 0.07
+      },
+      {
+       "colour": "#6e6460",
+       "weight": 0.12
+      },
+      {
+       "colour": "#9a6e4c",
+       "weight": 0.04
+      },
+      {
+       "colour": "#8f5a4e",
+       "weight": 0.05
       }
      ]
     },
@@ -1196,19 +1228,19 @@
        "weight": 0.2
       },
       {
-       "colour": "#7a5a4a",
-       "weight": 0.2
-      },
-      {
        "colour": "#2f5f9a",
        "weight": 0.1
       },
       {
-       "colour": "#a03a30",
+       "colour": "#6a4c44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c0707a",
        "weight": 0.1
       },
       {
-       "colour": "#3a7a4a",
+       "colour": "#35505f",
        "weight": 0.1
       }
      ],
@@ -1376,7 +1408,7 @@
        "weight": 0.3
       },
       {
-       "colour": "#7a5a4a",
+       "colour": "#6a4c44",
        "weight": 0.2
       },
       {
@@ -1406,27 +1438,31 @@
      "palette": [
       {
        "colour": "#e8e2d2",
-       "weight": 0.214
+       "weight": 0.2
       },
       {
        "colour": "#b9d6b0",
-       "weight": 0.214
+       "weight": 0.2
       },
       {
        "colour": "#a9c8dc",
-       "weight": 0.214
+       "weight": 0.2
       },
       {
        "colour": "#ecd9a0",
-       "weight": 0.143
+       "weight": 0.14
       },
       {
        "colour": "#e6b8c0",
-       "weight": 0.071
+       "weight": 0.07
       },
       {
        "colour": "#c9c2b0",
-       "weight": 0.144
+       "weight": 0.14
+      },
+      {
+       "colour": "#8a8780",
+       "weight": 0.05
       }
      ]
     },
@@ -1770,23 +1806,31 @@
      "palette": [
       {
        "colour": "#d9d0b8",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#c9c2b0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#a9c8dc",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#b9d6b0",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
        "colour": "#ecd9a0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#8a8780",
        "weight": 0.1
+      },
+      {
+       "colour": "#7fa0a0",
+       "weight": 0.05
       }
      ]
     },
@@ -1886,35 +1930,39 @@
      "palette": [
       {
        "colour": "#f3f0e8",
-       "weight": 0.19
+       "weight": 0.18
       },
       {
        "colour": "#efe6cf",
-       "weight": 0.19
+       "weight": 0.18
       },
       {
        "colour": "#ecd9a0",
-       "weight": 0.143
+       "weight": 0.14
       },
       {
        "colour": "#b9d6b0",
-       "weight": 0.143
+       "weight": 0.14
       },
       {
        "colour": "#a9c8dc",
-       "weight": 0.143
+       "weight": 0.14
       },
       {
        "colour": "#e9c39a",
-       "weight": 0.048
+       "weight": 0.04
       },
       {
        "colour": "#e6b8c0",
-       "weight": 0.048
+       "weight": 0.04
       },
       {
        "colour": "#c9c2b0",
-       "weight": 0.095
+       "weight": 0.09
+      },
+      {
+       "colour": "#8a8780",
+       "weight": 0.05
       }
      ]
     },
@@ -1968,7 +2016,7 @@
        "weight": 0.3
       },
       {
-       "colour": "#7a5a4a",
+       "colour": "#6a4c44",
        "weight": 0.2
       },
       {
@@ -2062,7 +2110,7 @@
        "weight": 0.3
       },
       {
-       "colour": "#7a5a4a",
+       "colour": "#6a4c44",
        "weight": 0.2
       },
       {
@@ -2180,19 +2228,27 @@
      "palette": [
       {
        "colour": "#d9d0b8",
-       "weight": 0.4
+       "weight": 0.34
       },
       {
        "colour": "#ecd9a0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#c9c2b0",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#a9c8dc",
+       "weight": 0.08
+      },
+      {
+       "colour": "#8a8780",
        "weight": 0.1
+      },
+      {
+       "colour": "#7fa0a0",
+       "weight": 0.05
       }
      ]
     },
@@ -2344,7 +2400,7 @@
        "weight": 0.3
       },
       {
-       "colour": "#7a5a4a",
+       "colour": "#6a4c44",
        "weight": 0.2
       },
       {
@@ -3188,14 +3244,18 @@
      "palette": [
       {
        "colour": "#c9b07a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b59a66",
        "weight": 0.3
       },
       {
-       "colour": "#9a8660",
+       "colour": "#b59a66",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b4a4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8070",
        "weight": 0.2
       }
      ]
@@ -3236,11 +3296,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.48
       },
       {
        "colour": "#7d6c4c",
        "weight": 0.4
+      },
+      {
+       "colour": "#a89c94",
+       "weight": 0.12
       }
      ],
      "eaves_m": 0.6
@@ -3269,23 +3333,35 @@
      "palette": [
       {
        "colour": "#5e4634",
-       "weight": 0.333
+       "weight": 0.26
       },
       {
        "colour": "#4a3a2e",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#7a5a40",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#8f7658",
-       "weight": 0.083
+       "weight": 0.06
       },
       {
        "colour": "#3f7a6a",
-       "weight": 0.084
+       "weight": 0.07
+      },
+      {
+       "colour": "#6e6460",
+       "weight": 0.12
+      },
+      {
+       "colour": "#9a6e4c",
+       "weight": 0.04
+      },
+      {
+       "colour": "#8f5a4e",
+       "weight": 0.05
       }
      ]
     },
@@ -3409,11 +3485,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.48
       },
       {
        "colour": "#7d6c4c",
        "weight": 0.4
+      },
+      {
+       "colour": "#a89c94",
+       "weight": 0.12
       }
      ],
      "eaves_m": 0.6
@@ -3637,14 +3717,18 @@
      "palette": [
       {
        "colour": "#c9b07a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b59a66",
        "weight": 0.3
       },
       {
-       "colour": "#9a8660",
+       "colour": "#b59a66",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b4a4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8070",
        "weight": 0.2
       }
      ]
@@ -3684,11 +3768,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.48
       },
       {
        "colour": "#7d6c4c",
        "weight": 0.4
+      },
+      {
+       "colour": "#a89c94",
+       "weight": 0.12
       }
      ],
      "eaves_m": 0.5

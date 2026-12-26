@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "svn-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "svn-country",
  "name": "Slovenia",
  "description": "Slovenia: 54% of the 864,000 dwellings are in one-dwelling houses and 37% in buildings of three or more dwellings. The pack is large white rendered self-built houses of the 1960s to 1980s (square or rectangular, 25 to 30 degree gable roofs, balconies); older farmhouses and regional houses, which are nearly a third of all houses (Alpine with timber gables, stone with barrel tile on the Karst and coast, long and low in the Pannonian north-east); brick blocks of four to six storeys, slab blocks and residential towers; timber hayracks on the farms.",
  "evidence": {
   "survey": "docs/reference/building-styles/SVN.md",
   "confidence": "medium",
-  "note": "Revised from the country-level survey (SVN.md, 21 sources, 7 of them statistics). What rests on statistics: the buildings register as tabulated for the national residential typology (518,598 residential buildings in six age classes for single-unit and for multi-unit houses) and the 2021 register-based census (dwellings by type of building and by period) set the weights between old, post-war and recent houses and blocks. The typology page does not print the year limits of its age classes, so the mapping of looks to classes is partly judgement. The roof pitch and covering of the self-built house are from a typology study. What is still judgement: the split between the regional old houses, the attached class as a whole, every non-residential weight, and all colours, sizes and window figures. No statistic on wall or roof material was found. No photograph was viewed and no person has checked the pack. The Alpine, central, Pannonian and Littoral parts are mixed at their national weight."
+  "note": "Revised from the country-level survey (SVN.md, 21 sources, 7 of them statistics). What rests on statistics: the buildings register as tabulated for the national residential typology (518,598 residential buildings in six age classes for single-unit and for multi-unit houses) and the 2021 register-based census (dwellings by type of building and by period) set the weights between old, post-war and recent houses and blocks. The typology page does not print the year limits of its age classes, so the mapping of looks to classes is partly judgement. The roof pitch and covering of the self-built house are from a typology study. What is still judgement: the split between the regional old houses, the attached class as a whole, every non-residential weight, and all sizes and window figures. No statistic on wall or roof material was found. No person has checked the pack. The Alpine, central, Pannonian and Littoral parts are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 20 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SVN.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -488,19 +488,31 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.5
+       "weight": 0.25
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#ead9a0",
        "weight": 0.15
       },
       {
-       "colour": "#d6d6d2",
+       "colour": "#dcc798",
        "weight": 0.1
+      },
+      {
+       "colour": "#bfa590",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9b8a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.05
       }
      ]
     },
@@ -550,19 +562,27 @@
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.45
+       "weight": 0.35
+      },
+      {
+       "colour": "#a87060",
+       "weight": 0.08
+      },
+      {
+       "colour": "#857a72",
+       "weight": 0.1
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.25
+       "weight": 0.18
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#3d3f43",
-       "weight": 0.15
+       "weight": 0.17
       }
      ],
      "eaves_m": 0.4
@@ -659,19 +679,27 @@
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.45
+       "weight": 0.35
+      },
+      {
+       "colour": "#a87060",
+       "weight": 0.08
+      },
+      {
+       "colour": "#857a72",
+       "weight": 0.1
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.25
+       "weight": 0.18
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#3d3f43",
-       "weight": 0.15
+       "weight": 0.17
       }
      ],
      "eaves_m": 0.4
@@ -1244,7 +1272,11 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.15
+       "weight": 0.09
+      },
+      {
+       "colour": "#8a8a88",
+       "weight": 0.06
       },
       {
        "colour": "#e3c1b4",
@@ -2068,7 +2100,11 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.15
+       "weight": 0.09
+      },
+      {
+       "colour": "#8a8a88",
+       "weight": 0.06
       },
       {
        "colour": "#e3c1b4",

@@ -1,5 +1,91 @@
 # Building style library: changelog
 
+## 0.28.0 — 2026-12-27
+
+- Seven regional packs for China (the owner approved regional packs for China and India only, hub #41, 26 December): `chn-north-east`, `chn-north`, `chn-north-west`, `chn-yangtze`, `chn-south-coast`, `chn-south-west` and `chn-tibet`, from the regional survey `docs/reference/building-styles/CHN-REGIONAL.md`.
+- Each is derived from `chn-country` 0.3.0. House storeys, structure (earth, brick, concrete) and the old-house share move with the 2010 census by province; apartment heights move with each region's storey bands. Shops, offices, towers, industry and every colour carried over are kept from the country pack, including its photo-checked colours.
+- Regional looks added: north-east coated-steel-roof brick house and row and a seven-storey slab; Beijing hutong row; north-west adobe courtyard house and flat-roof row; Yangtze white-walled house and terrace; south-coast Lingnan brick house, New Territories village house and Hong Kong public-housing tower; south-west timber stilt house and timber row; Tibetan stone, sloping-roof, earth and trader houses, row and farmhouse. Looks that do not occur in a region are dropped, and each pack note says so.
+- `chn-country` stays. All regional packs are opt-in and draft. Not expressible yet: stepped and wok-ear gables, battered walls, stilts, cave dwellings.
+
+## 0.27.0 — 2026-12-27
+
+- First use of the balcony fields (0.26.0), owner's option (c): Malta's closed timber balconies (gallariji) on `mlt-old-town-house`, `mlt-valletta-tenement` and `mlt-old-shopfront` are `form: enclosed` with a measured `balcony.palette` (26 samples on 10 of the photographs already taken: dark bottle green #3a3c30 .27, blue #546987 .24, cream #baa78a .23, off-white #c0b3a7 .17, maroon #753e3e .09; mostly overcast, so darker than the painted timber; `photos/MLT-balconies.md`). Other Maltese balconies stay open (14 of 26 photos with balconies show only open stone or iron ones).
+- Yemen: the facade mean of Sana'a tower houses with their white gypsum tracery, #b09a86, added at 0.10 (half share, cell-grid readings on 3 photos) to `yem-sanaani-tower-house` and `yem-brick-apartment-building`, because the facade renderer will not draw the tracery (procgen, 26 December).
+- Products unchanged: nothing draws balconies yet, and the Yemen change reaches a product only through a style that names the pack.
+
+## 0.26.0 — 2026-12-27
+
+- `balcony.form` (`open` or `enclosed`, default `open`) and `balcony.palette` (1 to 6 colours, weights summing to 1) in the look schemas (packs, shared and national looks), for the balcony renderer to come (workstream H step 4). Evidence: Malta's closed timber balconies, seen in green, maroon, blue and brown (eye counts from photographs, not yet measured colours). `kind` stays free text. No look uses them yet and nothing draws balconies yet, so products are unchanged.
+
+## 0.25.0 — 2026-12-27
+
+- Two new looks the photo notes asked for (owner's option (a), hub #41, 26 December): `mdg-trano-gasy-rendered`, the Merina highland house in white lime render with a dark timber veranda, beside the brick `mdg-trano-gasy` (white render seen on 2 of 3 trano gasy photos; it takes about a third of that look's weight); and `blr-brick-tower`, the Minsk brick residential point block, from the measured brick colours (0.15 of the tower class, judgement: the survey gives no brick share for tower blocks). Madagascar's detached class was at its 7-look cap, so `mdg-villa` (0.06) was folded into the closest look, `mdg-highland-house-l` (plastered, two storeys, L plan). And `kgz-dry-stone-winter-station`, the Kyrgyz shepherds' winter station in dry stone (option (b)): the existing `stone_rubble` wall material carries it, so no new material or schema change was needed; #6f685a measured on one Alai photograph, half of the winter station's weight. The three packs become 0.3.1.
+
+## 0.24.0 — 2026-12-27
+
+- Second photo pass, batch 2: Fiji, Papua New Guinea, Solomon Islands, Vanuatu, Samoa, Tonga, Burkina Faso, Mali, Sudan, and Northland, Gisborne, Hawke's Bay and Southland for the New Zealand packs. 446 more Wikimedia Commons photographs, 88 sampled, no refusal. Changed packs become 0.3.1 (Tonga is unchanged: its one reading was overcast; Gisborne gave nothing to change). Single-photo and cell-grid changes went in at half share; eye-only rows were not applied. Examples: more silver, blue and turquoise roofs in Fiji; weathered grey-brown bush-material walls in Papua New Guinea, Solomon Islands and Vanuatu; pink-brown rust on Burkina Faso's sheet roofs; darker jalous walls in Sudan; lighter red and blue-grey roofs in Northland; Napier's art-deco shops in warmer cream with mint; blue steel roofs and orange-brown brick units in Southland. Dark-clad New Zealand houses are still not settled after both passes, so no dark share was reduced.
+
+## 0.23.0 — 2026-12-27
+
+- Second photo pass for nine thin countries (Côte d'Ivoire, Kuwait, Ethiopia, Zimbabwe, Lebanon, Oman, Tajikistan, Afghanistan, Malawi): 352 more Wikimedia Commons photographs from categories not used before, 113 sampled, no refusal; those packs become 0.3.1. Almost every reading is a cell-grid mean, so every change went in at half share; eye-only rows were not applied. Examples: the first measurements of Malawi's burnt brick (browner; read on government buildings, so half share), a tan stone share for Kuwait's stone-clad looks, greyer and pinker Afghan mud walls (mainly Herat), measured thatch in Côte d'Ivoire, Ethiopia and Zimbabwe, less saturated old stone in Lebanon, warmer sand on older Omani houses. Kuwait's villas are still unmeasured.
+
+## 0.22.0 — 2026-12-27
+
+- First use of `base.palette` (0.21.0): measured painted plinth bands on photographs give two-colour base palettes to the town and colonial looks of Guatemala (red-brown #704e4a, teal #72c7bc), the Dominican Republic (green #345e5c, red #996f69) and El Salvador (dark red #3b2426, yellow #a88647); those packs become 0.3.1. Uruguay (#235e2e), Nicaragua (#dd7446), Cuba (#2f5d67) and Costa Rica (#815343) have one measured colour each, which would give every house on a street the same band, so they keep their darker-than-wall `lightness`; Honduras's bands were judged by eye only. Nothing draws `base` yet, so products are unchanged.
+
+## 0.21.0 — 2026-12-26
+
+- `base.palette` in the look schemas (packs, shared and national looks): colours that vary from building to building, as painted plinth bands do along a street (photo notes for eight Latin American packs). Same shape as `wall.palette`, at most six colours, weights summing to 1. Precedence `colour` > `palette` > `lightness`; `colour` and `palette` together are refused. No look uses it yet, and nothing draws `base` yet, so products are unchanged.
+
+## 0.20.0 — 2026-12-26
+
+- New Zealand regional packs Auckland, Wellington, Otago-Southland, West Coast and provincial North Island revised from the New Zealand survey (docs/reference/building-styles/NZL.md); all six regional packs are now 0.3.0 (surveyed and photo-checked). Only weights between looks changed: no colour, look or id. Examples: Auckland more brick-veneer two-storey houses and dark townhouses, fewer villas, the 1988–2004 plaster-clad house kept; Wellington more two-storey timber on steep sites, less plaster; Dunedin more brick villas; West Coast more fibre-cement. No dark share went down. Outside the national pattern, material shares are the survey's judgement, as each pack's catalogue says. Auckland's confidence rises to medium, as the survey's region table gives.
+
+## 0.19.0 — 2026-12-26
+
+- New Zealand regional packs (Auckland, Wellington, Canterbury, Otago-Southland, West Coast, provincial North Island): wall and roof colours checked against 76 sampled Wikimedia Commons photographs. Canterbury (surveyed) becomes 0.3.0; the five drafts become 0.1.1. Examples: red roofs in Wellington's inner suburbs; grey-green and green villa roofs in Auckland and Canterbury; paler, more orange terracotta in Otago-Southland; strong render colours on West Coast shops. Commons leans towards heritage villas, so no dark or black share was reduced (black houses are common in New Zealand), and the brick share is not settled.
+
+## 0.18.0 — 2026-12-26
+
+- Shared looks: the measured mid-grey of Chișinău precast panels (#878f96) added at 0.10 to `intl-precast-slab-block` and `intl-precast-residential-tower`, the other colours scaled. Evidence: two photographs (docs/reference/building-styles/photos/MDA.md); one city, so a tenth share only. Packs that override these palettes (Poland, Czechia, Slovakia and others) are unchanged.
+
+## 0.17.0 — 2026-12-26
+
+- Fiji, Papua New Guinea, Solomon Islands, Vanuatu, Samoa, Tonga, Burkina Faso, DR Congo, Libya, Mali, Sudan, Yemen, the United Arab Emirates and Belarus (pack version 0.3.0): wall and roof colours of the commoner looks checked against 155 sampled Wikimedia Commons photographs, and the corrections extended to 19 more looks sharing a corrected palette. All 128 country packs are now photo-checked. Examples: weathered iron and painted timber in Fiji and Samoa; darker banco and greyer thatch in Burkina Faso; browner village brick in DR Congo; warm sand render in Libya; salmon blocks in Bamako; buff brick in Sudan; Sana'a bare brick; pale grey fibre-cement village roofs and browner red metal in Belarus. The Pacific and Sahel samples are thin (4 to 12 photos) and largely eye judgement, which is not applied; their changes are at half share. Sahel readings are grid readings only.
+
+## 0.16.0 — 2026-12-26
+
+- Taiwan, Singapore, Myanmar, Mongolia, Uzbekistan, Kyrgyzstan, Iceland, Cyprus, Malta, Moldova, Tajikistan and Afghanistan (pack version 0.3.0): wall and roof colours of the commoner looks checked against 145 sampled Wikimedia Commons photographs, and the corrections extended to 13 more looks sharing a corrected palette. Examples: more varied sheet roofs and weathered tile walls in Taiwan; rust, pink-red and teal corrugated roofs and greyer timber in Myanmar; browner brick and muted red roofs in Mongolia; paler, greyer yellow brick in Uzbekistan (half share, one sunlit wall); grey-painted corrugated iron and crimson-to-maroon roofs in Iceland; sandstone and ochre old-town rows in Cyprus; weathered limestone in Malta; greyer dried mud in Afghanistan. Evidence is thin for Singapore, Uzbekistan and Kyrgyzstan (9 photos each), Tajikistan (8) and Afghanistan (7); every change in Tajikistan and Afghanistan is at half share. A Kyrgyz dry-stone house would need a new wall material and is deferred.
+
+## 0.15.0 — 2026-12-26
+
+- Costa Rica, Panama, Honduras, El Salvador, Nicaragua, Cuba, Paraguay, Jamaica, Haiti, Nepal, Cambodia and Laos (pack version 0.3.0): wall and roof colours of the commoner looks checked against 184 sampled Wikimedia Commons photographs, and the corrections extended to 17 more looks sharing a corrected palette. Examples: old clay tile much browner and greyer across Central America and Paraguay; faded, pinker red sheet roofs in Costa Rica; strong turquoise and blue on Panamanian timber houses; darker, weathered Havana fronts and stronger blues on Cuban placa houses; a wider zinc-roof mix in Jamaica; rust-heavy sheet roofs and a softer pink in Haiti; red-ochre hill houses with slate roofs in Nepal; silver-grey weathered timber on Cambodian stilt houses; darker timber houses in Laos. Painted plinth bands (Central America) are left to the facade renderer, not the palettes.
+
+## 0.14.0 — 2026-12-26
+
+- Angola, Namibia, Botswana, Rwanda, Malawi, Madagascar, Jordan, Lebanon, Iraq, Kuwait, Qatar and Oman (pack version 0.3.0): wall and roof colours of the commoner looks checked against 136 sampled Wikimedia Commons photographs, and the corrections extended to 2 more looks sharing a corrected palette. Examples: weathered brown and grey colonial tile in Angola; yellow German-era shops and grey zinc shacks in Namibia; earth-brown rondavels and grey thatch in Botswana; browner adobe in Rwanda; lighter, more orange red-earth walls and grey thatch in Madagascar; warmer, pinker limestone in Jordan; grey village stone in Lebanon; weathered yellow brick in Iraq; warm render shares in Qatar and Oman. Evidence is thin for Lebanon (7 photos), Kuwait (4, no change) and Oman (4); every change in Lebanon and Oman is at half share. A white-rendered Madagascan trano gasy would need a new look and is deferred.
+
+## 0.13.0 — 2026-12-26
+
+- Israel, Tunisia, Ghana, Tanzania, Uganda, Ethiopia, Senegal, Côte d'Ivoire, Cameroon, Mozambique, Zambia and Zimbabwe (pack version 0.3.0): wall and roof colours of the commoner looks checked against 166 sampled Wikimedia Commons photographs, and the corrections extended to 8 more looks sharing a corrected palette. Examples: greyer weathered stone and walk-up blocks in Israel; southern ochre in Tunisia; much darker, browner mud walls in Ghana and Uganda; rusted and red-painted sheet roofs in Tanzania; grey old thatch in Ghana, Cameroon and Mozambique; sand-coloured render, block and slab roofs in Senegal; mauve-brown rust in Cameroon. Evidence is thin for Tunisia (9 photos), Ethiopia (7, every change at half share), Zambia (10), Zimbabwe (9, grid readings only, half share) and Côte d'Ivoire (12, no change).
+
+## 0.12.0 — 2026-12-26
+
+- Estonia, Latvia, Lithuania, Slovenia, Bosnia and Herzegovina, Albania, Georgia, Armenia, Azerbaijan, Kazakhstan, North Macedonia and Montenegro (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 198 sampled Wikimedia Commons photographs, and the corrections extended to 11 more looks sharing a corrected palette. Examples: greyer, darker and green-painted Baltic boarded houses and red village roofs; less bright Slovenian farmhouses; paler tan brick and stronger render in Albania (at half share, since Commons favours colourful houses); more orange Yerevan tuff and browner Gyumri black tuff; darker Absheron limestone; bright red metal tile on new Kazakh houses; weathered tile in North Macedonia; brown and red metal roofs on Montenegrin mountain houses. Changes resting on one photo or on grid readings only are at half share; colours judged by eye only are not applied. Bosnia (10 photos) mostly confirms the pack.
+
+## 0.11.0 — 2026-12-26
+
+- Venezuela, Ecuador, Bolivia, Uruguay, Guatemala, the Dominican Republic, Ireland, Denmark, Slovakia, Croatia, Serbia and Bulgaria (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 256 sampled Wikimedia Commons photographs, and the corrections extended to 6 more looks sharing a corrected palette. Examples: browner or greyer clay tile across Latin America, inland Croatia and old Serbian villages; ochre render in Venezuela and Bolivia; duller colonial colours in Guatemala; weathered boards in the Dominican Republic; lighter, greyer Irish slate and bolder painted terraces; lighter, more orange Danish tile and darker thatch; re-clad Slovak panel blocks (in the pack's own override of the shared panel looks). Bulgaria's evidence is thin (16 photos), so its roof change is applied at half share.
+
+## 0.10.0 — 2026-12-26
+
+- Argentina, Chile, Colombia, Peru, South Africa, Kenya, Morocco, Algeria, Iran, Saudi Arabia, Malaysia and Sri Lanka (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 185 sampled Wikimedia Commons photographs, and the corrections extended to 3 more looks sharing a corrected palette. Examples: duller, browner brick and weathered tile in Argentina, Colombia and Peru; red adobe and grey or purple weatherboard in Chile; browner South African face brick; duller Kenyan mud walls and weathered thatch; redder, darker Moroccan earth walls; salmon old shophouses in Malaysia. Evidence is thin for Iran, Saudi Arabia and Sri Lanka (5 to 8 photos), so their changes are small.
+
+## 0.9.0 — 2026-12-26
+
+- Russia, Ukraine, Romania, Czechia, Greece, Portugal, Austria, Belgium, Sweden, Norway, Finland and Hungary (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 322 sampled Wikimedia Commons photographs. Examples: weathered brown clay tile instead of bright red in Czechia, Greece, Portugal, Austria and Hungary; maroon and green metal roofs in Russia and Ukraine; stronger village colours in Romania; coloured town houses in Lisbon and Porto; saturated yellow render in Austria; browner Belgian brick; lighter, more orange Falu red in Sweden.
+- Corrections extended to 28 more looks with an identical original palette in the same class, in 12 packs (France, Japan, Italy, India, Indonesia, Egypt, Nigeria, the Philippines, Czechia, Greece, Portugal, Finland).
+
 ## 0.8.0 — 2026-12-26
 
 - Italy, Poland, the Netherlands, India, China, Indonesia, Türkiye, Egypt, Nigeria, Viet Nam, Thailand, the Philippines, Pakistan, Bangladesh and South Korea (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 295 sampled Wikimedia Commons photographs. Examples: weathered brown-red Italian roofs and grey render; dark grey Polish timber houses and buff clinker; browner Dutch brick and dark grey roof tile; grey cement render and ochre limewash in India; white and pale grey Chinese towers; rust-streaked zinc in Indonesia; the coloured old houses of Istanbul; dustier Egyptian brick; darker, greyer Nigerian mud walls; darker, browner Vietnamese tile; rust-streaked tin instead of painted tin in Bangladesh; cool white Korean apartment towers with accent panels and browner brick. A change resting on a single photo is applied at half strength.

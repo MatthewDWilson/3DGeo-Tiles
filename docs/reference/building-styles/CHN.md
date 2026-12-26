@@ -8,7 +8,7 @@ Data: [`tables/CHN-regions.csv`](tables/CHN-regions.csv), [`tables/CHN-classes.c
 
 ## Region
 
-This is a country-level survey with one region, `chn-country`, covering the whole country. It was not split, and one region is very coarse for China. The parts that differ most:
+This is a country-level survey with one region, `chn-country`, covering the whole country. One region is very coarse for China, so a regional survey with seven regions followed (27 December 2026, owner's approval on hub #41): [CHN-REGIONAL.md](CHN-REGIONAL.md). The parts that differ most:
 
 - **North against south.** Single-storey buildings house 76% of households in Hebei, 73% in Shandong, 72% in Gansu and 63% in Heilongjiang. In Zhejiang the figure is 16%, in Fujian 21% and in Guangdong 28%; there two- and three-storey buildings lead (50% in Zhejiang, 45% in Fujian) (chn-1).
 - **The north-east** keeps the most brick-and-timber farm housing: 42.5% in 2016, against 18.9% in the centre (chn-9).
@@ -119,4 +119,4 @@ The farmhouse is the village house above. Sheds, farms and greenhouses use coate
 
 ## How some sources were read
 
-The eight 2010 census tables (chn-1 to chn-8) were read by a script of the compiler's while the web tools were at their usage limit. Table 9-1c for villages (chn-4) had timed out in the page reader and was then read by the script; it was read again through the page reader on 2026-12-25, and the storey and structure counts match the figures used here. This was outside the survey's method, which allows web search and page reading tools only; the rule was tightened on 2026-12-25. The requests went to public pages under a plain client name, no refused request was repeated, and nothing was saved. The owner chose to keep these sources with this note (hub #41, 2026-12-25).
+The eight 2010 census tables (chn-1 to chn-8) were read by a script of the compiler's while the web tools were at their usage limit. Table 9-1c for villages (chn-4) had timed out in the page reader and was then read by the script; an attempt to read it again through the page reader on 2026-12-25 returned garbled text, so its figures could not be re-confirmed and rest on the script's reading alone. This was outside the survey's method, which allows web search and page reading tools only; the rule was tightened on 2026-12-25. The requests went to public pages under a plain client name, no refused request was repeated, and nothing was saved. The owner chose to keep these sources with this note (hub #41, 2026-12-25).

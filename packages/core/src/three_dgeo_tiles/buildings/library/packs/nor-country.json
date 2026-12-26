@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nor-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "nor-country",
  "name": "Norway",
  "description": "The whole of Norway: timber houses nearly everywhere, white on the coasts and red, ochre, grey or dark stained elsewhere, on concrete basements under dark tiled, slate or metal roofs; two- and four-family timber houses, rendered post-war blocks, rendered city tenements, red barns and log storehouses.",
  "evidence": {
   "survey": "docs/reference/building-styles/NOR.md",
   "confidence": "medium",
-  "note": "Second draft, revised from the country survey (NOR.md, 36 sources, 6 of them statistics). Statistics stand behind the class weights that follow building age: the construction periods of detached, row and block dwellings (Statistics Norway, 2026) and the counts of buildings by type. Literature stands behind the building types themselves. No statistics exist on wall material, roof form, roof material or colour, so the split between white, coloured and dark houses, every palette and every roof mix is judgement, and no photograph could be viewed. The shop, office and industrial looks are judgement throughout. Nothing is measured from a built site and no person has checked it."
+  "note": "Second draft, revised from the country survey (NOR.md, 36 sources, 6 of them statistics). Statistics stand behind the class weights that follow building age: the construction periods of detached, row and block dwellings (Statistics Norway, 2026) and the counts of buildings by type. Literature stands behind the building types themselves. No statistics exist on wall material, roof form, roof material or colour, so the split between white, coloured and dark houses and every roof mix are judgement. The shop, office and industrial looks are judgement throughout. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 24 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NOR.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -147,7 +147,11 @@
      "palette": [
       {
        "colour": "#f1efe8",
-       "weight": 0.85
+       "weight": 0.65
+      },
+      {
+       "colour": "#d6d7d3",
+       "weight": 0.2
       },
       {
        "colour": "#e9e2cf",
@@ -259,7 +263,11 @@
       },
       {
        "colour": "#d2a94e",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#d49a63",
+       "weight": 0.1
       },
       {
        "colour": "#8a8f8c",
@@ -836,23 +844,27 @@
      "palette": [
       {
        "colour": "#f1efe8",
-       "weight": 0.25
+       "weight": 0.21
       },
       {
        "colour": "#7d2e25",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#d2a94e",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
-       "colour": "#8a8f8c",
+       "colour": "#bfc0bd",
        "weight": 0.2
       },
       {
        "colour": "#4e3a2c",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#a39d92",
+       "weight": 0.15
       }
      ]
     },
@@ -931,11 +943,15 @@
      "palette": [
       {
        "colour": "#f1efe8",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
-       "colour": "#8a8f8c",
+       "colour": "#bfc0bd",
        "weight": 0.2
+      },
+      {
+       "colour": "#a39d92",
+       "weight": 0.15
       },
       {
        "colour": "#d2a94e",
@@ -943,11 +959,11 @@
       },
       {
        "colour": "#7d2e25",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#6f8593",
-       "weight": 0.1
+       "weight": 0.08
       }
      ]
     },
@@ -1261,7 +1277,11 @@
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.55
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a48",
+       "weight": 0.25
       },
       {
        "colour": "#4a4f57",
@@ -1371,18 +1391,22 @@
      "palette": [
       {
        "colour": "#f1efe8",
-       "weight": 0.4
+       "weight": 0.33
       },
       {
        "colour": "#d2a94e",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
-       "colour": "#8a8f8c",
+       "colour": "#bfc0bd",
        "weight": 0.2
       },
       {
        "colour": "#b9c4a8",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a39d92",
        "weight": 0.15
       }
      ]
@@ -1932,7 +1956,11 @@
       },
       {
        "colour": "#a5492f",
-       "weight": 0.3
+       "weight": 0.16
+      },
+      {
+       "colour": "#8a5a48",
+       "weight": 0.14
       }
      ],
      "eaves_m": 0.3

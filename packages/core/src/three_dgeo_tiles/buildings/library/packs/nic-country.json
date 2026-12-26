@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nic-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "nic-country",
  "name": "Nicaragua",
  "description": "Nicaragua as a whole: a low country of one-storey houses under corrugated zinc sheet; block or brick between concrete columns, painted or bare, in Managua and the Pacific towns; the half-and-half house (minifalda) with a block lower wall and boards above; houses of quarry-stone blocks; plank houses in the countryside; one-storey colonial houses of earth and timber under clay tile in Leon, Granada and Masaya; painted timber houses on posts on the Caribbean coast; very few tall buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/NIC.md",
   "confidence": "low",
-  "note": "Revised from the country survey (NIC.md, 19 sources, 3 of them statistics). The weights of the house looks follow the 2022 household survey: walls of concrete block 42.4%, wood 14.3%, brick 10.8%, quarry stone 10.3%, adobe or taquezal 8.4%, block and boards (minifalda) 6.2%; roofs of zinc 94.7%, tile 4.0%; the farm looks follow the rural walls of the 2005 census (wood 40.2%). Houses are 99% of dwellings; no statistics describe flats, so the apartment weights, the row-house weights, every non-residential class, all colours, windows and sizes are judgement. No photograph could be viewed. Confidence stays low."
+  "note": "Revised from the country survey (NIC.md, 19 sources, 3 of them statistics). The weights of the house looks follow the 2022 household survey: walls of concrete block 42.4%, wood 14.3%, brick 10.8%, quarry stone 10.3%, adobe or taquezal 8.4%, block and boards (minifalda) 6.2%; roofs of zinc 94.7%, tile 4.0%; the farm looks follow the rural walls of the 2005 census (wood 40.2%). Houses are 99% of dwellings; no statistics describe flats, so the apartment weights, the row-house weights, every non-residential class, all windows and sizes are judgement. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NIC.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -138,7 +138,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#e8dcc0",
@@ -179,6 +179,14 @@
       {
        "colour": "#c8503c",
        "weight": 0.03
+      },
+      {
+       "colour": "#a14f65",
+       "weight": 0.02
+      },
+      {
+       "colour": "#6fa866",
+       "weight": 0.02
       }
      ]
     },
@@ -396,7 +404,7 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.16
+       "weight": 0.12
       },
       {
        "colour": "#e6c25a",
@@ -417,6 +425,14 @@
       {
        "colour": "#4fa39a",
        "weight": 0.05
+      },
+      {
+       "colour": "#a14f65",
+       "weight": 0.02
+      },
+      {
+       "colour": "#6fa866",
+       "weight": 0.02
       }
      ]
     },
@@ -736,11 +752,15 @@
      "palette": [
       {
        "colour": "#b8a58a",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#a8957a",
        "weight": 0.25
+      },
+      {
+       "colour": "#8a8676",
+       "weight": 0.05
       },
       {
        "colour": "#c9b89c",
@@ -1125,39 +1145,55 @@
      "palette": [
       {
        "colour": "#e0b04a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.16
-      },
-      {
-       "colour": "#c8503c",
-       "weight": 0.13
-      },
-      {
-       "colour": "#d98a4a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#5d8fc4",
        "weight": 0.1
       },
       {
+       "colour": "#b08a48",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d0bc98",
+       "weight": 0.06
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#c8503c",
+       "weight": 0.06
+      },
+      {
+       "colour": "#d09888",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d98a4a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#5d8fc4",
+       "weight": 0.05
+      },
+      {
+       "colour": "#3b5b85",
+       "weight": 0.04
+      },
+      {
        "colour": "#a9c7dc",
-       "weight": 0.09
+       "weight": 0.06
       },
       {
        "colour": "#9cc4a4",
-       "weight": 0.09
+       "weight": 0.08
       },
       {
        "colour": "#d9708f",
-       "weight": 0.07
+       "weight": 0.06
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.06
+       "weight": 0.08
       }
      ]
     },
@@ -1220,16 +1256,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a5a44",
+       "colour": "#6a564c",
        "weight": 0.3
       },
       {
-       "colour": "#a04a34",
+       "colour": "#86685a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a44",
        "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a04a34",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.8
@@ -2253,15 +2297,23 @@
       },
       {
        "colour": "#e0b04a",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#b08a48",
+       "weight": 0.1
       },
       {
        "colour": "#e8dcc0",
        "weight": 0.12
       },
       {
+       "colour": "#d09888",
+       "weight": 0.06
+      },
+      {
        "colour": "#c8503c",
-       "weight": 0.1
+       "weight": 0.04
       },
       {
        "colour": "#a9c7dc",
@@ -2334,16 +2386,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a5a44",
+       "colour": "#6a564c",
        "weight": 0.3
       },
       {
-       "colour": "#a04a34",
+       "colour": "#86685a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a44",
        "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a04a34",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.8
@@ -3007,16 +3067,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#b4603c",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a5a44",
+       "colour": "#6a564c",
        "weight": 0.3
       },
       {
-       "colour": "#a04a34",
+       "colour": "#86685a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a44",
        "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a04a34",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.7

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "arm-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "arm-country",
  "name": "Armenia",
  "description": "Armenia as a whole: a country built of volcanic tuff. Houses, Soviet apartment blocks and offices alike are faced with cut tuff in pink, orange, brown and black; roofs are low and of seamed tin or fibre-cement sheet; villages add rubble basalt and rendered block; Yerevan adds panel estates and new stone-clad towers.",
  "evidence": {
   "survey": "docs/reference/building-styles/ARM.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (ARM.md, 33 sources, 3 of them statistics, one of which gave figures). The 2020 housing statistics (arm-1) record every multi-apartment building by storeys, outer-wall material, roof shape and year, and now set the weights of the apartment looks, the share of flat roofs and of tall blocks, and the weight of small stone multi-dwelling buildings among attached houses. For houses, 96% of the country's buildings, the statistics give number and area only: every house weight, every colour, roof covering, window and size, and the shop, office, industrial and farm classes are still the writer's judgement. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence stays low because the house weights do not rest on statistics."
+  "note": "Version 0.2.0, revised from the country-level survey (ARM.md, 33 sources, 3 of them statistics, one of which gave figures). The 2020 housing statistics (arm-1) record every multi-apartment building by storeys, outer-wall material, roof shape and year, and now set the weights of the apartment looks, the share of flat roofs and of tall blocks, and the weight of small stone multi-dwelling buildings among attached houses. For houses, 96% of the country's buildings, the statistics give number and area only: every house weight, roof covering, window and size, and the shop, office, industrial and farm classes are still the writer's judgement. Nothing is measured from a built site and no person has checked it. Confidence stays low because the house weights do not rest on statistics. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ARM.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -598,15 +598,23 @@
      "palette": [
       {
        "colour": "#3a3838",
-       "weight": 0.5
+       "weight": 0.37
+      },
+      {
+       "colour": "#4a3e36",
+       "weight": 0.32
       },
       {
        "colour": "#4a4644",
-       "weight": 0.3
+       "weight": 0.16
       },
       {
        "colour": "#2e2c2c",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#6a4a40",
+       "weight": 0.05
       }
      ]
     },
@@ -1014,23 +1022,27 @@
      "palette": [
       {
        "colour": "#f1ead8",
-       "weight": 0.3077
+       "weight": 0.26
+      },
+      {
+       "colour": "#b88a64",
+       "weight": 0.05
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.2308
+       "weight": 0.23
       },
       {
        "colour": "#f4f1e8",
-       "weight": 0.1538
+       "weight": 0.15
       },
       {
        "colour": "#e0b8a8",
-       "weight": 0.0769
+       "weight": 0.08
       },
       {
        "colour": "#c98f78",
-       "weight": 0.2308
+       "weight": 0.23
       }
      ]
     },
@@ -1092,19 +1104,23 @@
      "fallback_palette": [
       {
        "colour": "#8a8f93",
-       "weight": 0.4
+       "weight": 0.41
       },
       {
        "colour": "#a8aaac",
-       "weight": 0.3
+       "weight": 0.23
+      },
+      {
+       "colour": "#9a3a30",
+       "weight": 0.12
       },
       {
        "colour": "#7a4a3a",
-       "weight": 0.2
+       "weight": 0.12
       },
       {
        "colour": "#9a9a94",
-       "weight": 0.1
+       "weight": 0.12
       }
      ],
      "eaves_m": 0.3
@@ -1127,15 +1143,23 @@
      "palette": [
       {
        "colour": "#3a3838",
-       "weight": 0.5
+       "weight": 0.37
+      },
+      {
+       "colour": "#4a3e36",
+       "weight": 0.32
       },
       {
        "colour": "#4a4644",
-       "weight": 0.3
+       "weight": 0.16
       },
       {
        "colour": "#2e2c2c",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#6a4a40",
+       "weight": 0.05
       }
      ]
     },
@@ -1185,19 +1209,23 @@
      "fallback_palette": [
       {
        "colour": "#8a8f93",
-       "weight": 0.4
+       "weight": 0.41
       },
       {
        "colour": "#a8aaac",
-       "weight": 0.3
+       "weight": 0.23
+      },
+      {
+       "colour": "#9a3a30",
+       "weight": 0.12
       },
       {
        "colour": "#7a4a3a",
-       "weight": 0.2
+       "weight": 0.12
       },
       {
        "colour": "#9a9a94",
-       "weight": 0.1
+       "weight": 0.12
       }
      ],
      "eaves_m": 0.4
@@ -1426,24 +1454,28 @@
      "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#c4866e",
-       "weight": 0.3333
+       "colour": "#c4a07e",
+       "weight": 0.15
       },
       {
-       "colour": "#b87a66",
+       "colour": "#c4866e",
        "weight": 0.25
       },
       {
+       "colour": "#b87a66",
+       "weight": 0.18
+      },
+      {
+       "colour": "#a89a98",
+       "weight": 0.18
+      },
+      {
        "colour": "#d09a80",
-       "weight": 0.1667
+       "weight": 0.12
       },
       {
        "colour": "#9a6a5a",
-       "weight": 0.0833
-      },
-      {
-       "colour": "#d09a6a",
-       "weight": 0.1667
+       "weight": 0.12
       }
      ]
     },
@@ -1784,20 +1816,28 @@
      "material": "stone_ashlar",
      "palette": [
       {
+       "colour": "#c4a07e",
+       "weight": 0.15
+      },
+      {
        "colour": "#c4866e",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#b87a66",
-       "weight": 0.3
+       "weight": 0.18
+      },
+      {
+       "colour": "#a89a98",
+       "weight": 0.18
       },
       {
        "colour": "#d09a80",
-       "weight": 0.2
+       "weight": 0.12
       },
       {
        "colour": "#9a6a5a",
-       "weight": 0.1
+       "weight": 0.12
       }
      ]
     },
@@ -2324,20 +2364,28 @@
      "material": "stone_ashlar",
      "palette": [
       {
+       "colour": "#c4a07e",
+       "weight": 0.15
+      },
+      {
        "colour": "#c4866e",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
        "colour": "#b87a66",
-       "weight": 0.3
+       "weight": 0.18
+      },
+      {
+       "colour": "#a89a98",
+       "weight": 0.18
       },
       {
        "colour": "#d09a80",
-       "weight": 0.2
+       "weight": 0.12
       },
       {
        "colour": "#9a6a5a",
-       "weight": 0.1
+       "weight": 0.12
       }
      ]
     },
@@ -2435,24 +2483,28 @@
      "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#c4866e",
-       "weight": 0.3333
+       "colour": "#c4a07e",
+       "weight": 0.15
       },
       {
-       "colour": "#b87a66",
+       "colour": "#c4866e",
        "weight": 0.25
       },
       {
+       "colour": "#b87a66",
+       "weight": 0.18
+      },
+      {
+       "colour": "#a89a98",
+       "weight": 0.18
+      },
+      {
        "colour": "#d09a80",
-       "weight": 0.1667
+       "weight": 0.12
       },
       {
        "colour": "#9a6a5a",
-       "weight": 0.0833
-      },
-      {
-       "colour": "#d09a6a",
-       "weight": 0.1667
+       "weight": 0.12
       }
      ]
     },

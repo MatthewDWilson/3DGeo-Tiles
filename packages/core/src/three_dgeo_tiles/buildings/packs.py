@@ -3,9 +3,9 @@
 
 ``buildings/library/`` holds ``materials.json`` (wall and roof materials, shared), one
 ``packs/<region_id>.json`` per survey region, their JSON Schemas, ``catalogue.json`` and
-``library.lock``. This module loads and checks them. **No build reads the library yet:** a
-style will name a pack with ``building.pack`` in a later step (ADR 0115 section 9), so
-products are unchanged by anything here.
+``library.lock``. This module loads and checks them. A build reads a pack only when its
+style names one with ``building.pack`` (ADR 0115 step 2; see ``style.building_pack``),
+so products built with any other style are unchanged by anything here.
 """
 
 from __future__ import annotations
@@ -140,6 +140,11 @@ def check_pack(pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any
             need(look["wall"]["material"], "wall", lw)
             if "material" in look.get("base", {}):
                 need(look["base"]["material"], "wall", lw)
+            if "palette" in look.get("base", {}):
+                _shares(f"{lw}.base.palette", [float(c["weight"]) for c in look["base"]["palette"]])
+            if "palette" in look.get("balcony", {}):
+                bp = look["balcony"]["palette"]
+                _shares(f"{lw}.balcony.palette", [float(c["weight"]) for c in bp])
             _shares(f"{lw}.wall.palette", [float(c["weight"]) for c in look["wall"]["palette"]])
             roof = look["roof"]
             tables = [roof["materials"], *(roof.get("material_by_colour") or {}).values()]

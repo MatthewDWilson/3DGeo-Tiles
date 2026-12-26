@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "sgp-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "sgp-country",
  "name": "Singapore",
  "description": "Singapore, a city-state where 77% of resident households live in public housing: long painted slab blocks of 10 to 13 storeys, newer precast blocks of 14 to 19 and towers of 20 to 40; private condominium blocks and towers, conserved shophouses with five-foot ways, two-storey terrace and semi-detached houses and rebuilt contemporary houses in the landed estates, flatted factories and multi-storey warehouses. Farm buildings are few.",
  "evidence": {
   "survey": "docs/reference/building-styles/SGP.md",
   "confidence": "low",
-  "note": "Revised from the building-style survey of Singapore (desk research, 25 December 2026; 32 sources, 7 of them statistics). Resting on statistics: the weights and storeys of the public housing looks in apartment_block and tower (the housing board's block register, sgp-4), the share of semi-detached pairs against terrace houses (sgp-6) and the small weight of the black and white house (sgp-13). Still judgement: the split between public and private blocks by building, the looks of detached and terrace houses and their weights, all non-residential and farm weights, and every colour, window, door and roof material share. No photograph was viewed. Confidence stays low. Not yet checked by a person."
+  "note": "Revised from the building-style survey of Singapore (desk research, 25 December 2026; 32 sources, 7 of them statistics). Resting on statistics: the weights and storeys of the public housing looks in apartment_block and tower (the housing board's block register, sgp-4), the share of semi-detached pairs against terrace houses (sgp-6) and the small weight of the black and white house (sgp-13). Still judgement: the split between public and private blocks by building, the looks of detached and terrace houses and their weights, all non-residential and farm weights, and every window, door and roof material share. Confidence stays low. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SGP.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -622,19 +622,23 @@
      "fallback_palette": [
       {
        "colour": "#a5502f",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#8c4a30",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#b5603a",
-       "weight": 0.15
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#ad6560",
+       "weight": 0.25
       }
      ],
      "eaves_m": 1.0
@@ -997,27 +1001,35 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.23
       },
       {
        "colour": "#c9dbe6",
-       "weight": 0.15
+       "weight": 0.14
       },
       {
        "colour": "#cfe0c0",
-       "weight": 0.15
+       "weight": 0.14
       },
       {
        "colour": "#e6c3bd",
-       "weight": 0.15
+       "weight": 0.13
       },
       {
        "colour": "#ead9a0",
-       "weight": 0.15
+       "weight": 0.13
       },
       {
        "colour": "#efe4c4",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#c86a70",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a8b6c0",
+       "weight": 0.05
       }
      ]
     },
@@ -1073,19 +1085,23 @@
      "fallback_palette": [
       {
        "colour": "#a5502f",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#8c4a30",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#b5603a",
-       "weight": 0.15
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#ad6560",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.3
@@ -1816,31 +1832,39 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#efe4c4",
-       "weight": 0.15
+       "weight": 0.13
       },
       {
        "colour": "#c9dbe6",
-       "weight": 0.12
-      },
-      {
-       "colour": "#cfe0c0",
-       "weight": 0.12
-      },
-      {
-       "colour": "#e6c3bd",
        "weight": 0.11
       },
       {
+       "colour": "#cfe0c0",
+       "weight": 0.11
+      },
+      {
+       "colour": "#e6c3bd",
+       "weight": 0.1
+      },
+      {
        "colour": "#ead9a0",
-       "weight": 0.12
+       "weight": 0.11
       },
       {
        "colour": "#d5cfc2",
-       "weight": 0.08
+       "weight": 0.07
+      },
+      {
+       "colour": "#c86a70",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a8b6c0",
+       "weight": 0.05
       }
      ]
     },
@@ -1896,19 +1920,23 @@
      "fallback_palette": [
       {
        "colour": "#a5502f",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#8c4a30",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#b5603a",
-       "weight": 0.15
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#ad6560",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.3

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "alb-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "alb-country",
  "name": "Albania",
  "description": "Albania: single-storey brick houses under low tiled roofs or flat concrete slabs, most of them built since 1990, with fewer two-storey frame houses; five-storey blocks of brick and silicate brick from 1960 to 1990; tall concrete-frame blocks since, in Tirana, Durrës and the coastal towns; stone houses in the south and the mountains.",
  "evidence": {
   "survey": "docs/reference/building-styles/ALB.md",
   "confidence": "medium",
-  "note": "Revised from the country-level survey (ALB.md, 24 sources, 4 of them official statistics). Resting on statistics: the share of single-storey against taller houses (2011 census), the weight of house looks by period (2011 census), the weight of blocks built before and after 1991 and their heights (2011 census), and the hotel share of mid-rise buildings (permits of 2024). Resting on engineering literature: brick and silicate-brick template blocks, panel blocks, frame blocks with brick infill, flat roofs on blocks, tiled timber roofs or flat slabs on houses. Still judgement: the split between tiled and flat-roofed houses, render against bare brick, every colour, window and size, and the whole of the shop, office, industrial and farm classes. The floor counts are of 2011; no photograph could be viewed; nothing is measured from a built site and no person has checked it. Tirana and Durrës, the coast, the south and the northern mountains are mixed at their national weight."
+  "note": "Revised from the country-level survey (ALB.md, 24 sources, 4 of them official statistics). Resting on statistics: the share of single-storey against taller houses (2011 census), the weight of house looks by period (2011 census), the weight of blocks built before and after 1991 and their heights (2011 census), and the hotel share of mid-rise buildings (permits of 2024). Resting on engineering literature: brick and silicate-brick template blocks, panel blocks, frame blocks with brick infill, flat roofs on blocks, tiled timber roofs or flat slabs on houses. Still judgement: the split between tiled and flat-roofed houses, render against bare brick, every window and size, and the whole of the shop, office, industrial and farm classes. The floor counts are of 2011; nothing is measured from a built site and no person has checked it. Tirana and Durrës, the coast, the south and the northern mountains are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ALB.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -159,15 +159,15 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#ead9a0",
-       "weight": 0.18
+       "weight": 0.17
       },
       {
        "colour": "#e8c9a0",
-       "weight": 0.16
+       "weight": 0.15
       },
       {
        "colour": "#d9b36c",
@@ -175,19 +175,23 @@
       },
       {
        "colour": "#e3c1b4",
-       "weight": 0.12
+       "weight": 0.11
+      },
+      {
+       "colour": "#db9683",
+       "weight": 0.05
       },
       {
        "colour": "#c47a52",
-       "weight": 0.1
+       "weight": 0.11
       },
       {
        "colour": "#c5d2b8",
-       "weight": 0.07
+       "weight": 0.06
       },
       {
        "colour": "#b8c7d6",
-       "weight": 0.05
+       "weight": 0.04
       }
      ]
     },
@@ -275,7 +279,11 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.5
+       "weight": 0.45
+      },
+      {
+       "colour": "#c9a66a",
+       "weight": 0.05
       },
       {
        "colour": "#e8dcc0",
@@ -476,15 +484,15 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#ead9a0",
-       "weight": 0.18
+       "weight": 0.17
       },
       {
        "colour": "#e8c9a0",
-       "weight": 0.16
+       "weight": 0.15
       },
       {
        "colour": "#d9b36c",
@@ -492,19 +500,23 @@
       },
       {
        "colour": "#e3c1b4",
-       "weight": 0.12
+       "weight": 0.11
+      },
+      {
+       "colour": "#db9683",
+       "weight": 0.05
       },
       {
        "colour": "#c47a52",
-       "weight": 0.1
+       "weight": 0.11
       },
       {
        "colour": "#c5d2b8",
-       "weight": 0.07
+       "weight": 0.06
       },
       {
        "colour": "#b8c7d6",
-       "weight": 0.05
+       "weight": 0.04
       }
      ]
     },
@@ -597,15 +609,19 @@
      "palette": [
       {
        "colour": "#b5593c",
-       "weight": 0.45
+       "weight": 0.43
       },
       {
        "colour": "#a5553c",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#c46a48",
-       "weight": 0.15
+       "weight": 0.12
+      },
+      {
+       "colour": "#9d9389",
+       "weight": 0.07
       },
       {
        "colour": "#b8b2a6",
@@ -810,15 +826,19 @@
      "palette": [
       {
        "colour": "#b8b2a6",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c9c4b8",
-       "weight": 0.3
+       "weight": 0.28
+      },
+      {
+       "colour": "#9e8562",
+       "weight": 0.1
       },
       {
        "colour": "#9a938a",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#d6d6d2",
@@ -911,12 +931,16 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#bf9468",
+       "weight": 0.25
+      },
+      {
        "colour": "#a5553c",
-       "weight": 0.35
+       "weight": 0.25
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.25
+       "weight": 0.1
       },
       {
        "colour": "#c9c4b8",
@@ -1004,15 +1028,15 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#ead9a0",
-       "weight": 0.18
+       "weight": 0.17
       },
       {
        "colour": "#e8c9a0",
-       "weight": 0.16
+       "weight": 0.15
       },
       {
        "colour": "#d9b36c",
@@ -1020,19 +1044,23 @@
       },
       {
        "colour": "#e3c1b4",
-       "weight": 0.12
+       "weight": 0.11
+      },
+      {
+       "colour": "#db9683",
+       "weight": 0.05
       },
       {
        "colour": "#c47a52",
-       "weight": 0.1
+       "weight": 0.11
       },
       {
        "colour": "#c5d2b8",
-       "weight": 0.07
+       "weight": 0.06
       },
       {
        "colour": "#b8c7d6",
-       "weight": 0.05
+       "weight": 0.04
       }
      ]
     },
@@ -1440,12 +1468,16 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#bf9468",
+       "weight": 0.25
+      },
+      {
        "colour": "#a5553c",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.2
+       "weight": 0.1
       },
       {
        "colour": "#c9c4b8",
@@ -1453,11 +1485,11 @@
       },
       {
        "colour": "#d8d2c4",
-       "weight": 0.15
+       "weight": 0.1
       },
       {
        "colour": "#e8c9a0",
-       "weight": 0.15
+       "weight": 0.1
       }
      ]
     },
@@ -1905,15 +1937,15 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.2
+       "weight": 0.19
       },
       {
        "colour": "#ead9a0",
-       "weight": 0.18
+       "weight": 0.17
       },
       {
        "colour": "#e8c9a0",
-       "weight": 0.16
+       "weight": 0.15
       },
       {
        "colour": "#d9b36c",
@@ -1921,19 +1953,23 @@
       },
       {
        "colour": "#e3c1b4",
-       "weight": 0.12
+       "weight": 0.11
+      },
+      {
+       "colour": "#db9683",
+       "weight": 0.05
       },
       {
        "colour": "#c47a52",
-       "weight": 0.1
+       "weight": 0.11
       },
       {
        "colour": "#c5d2b8",
-       "weight": 0.07
+       "weight": 0.06
       },
       {
        "colour": "#b8c7d6",
-       "weight": 0.05
+       "weight": 0.04
       }
      ]
     },
@@ -2340,12 +2376,16 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#bf9468",
+       "weight": 0.25
+      },
+      {
        "colour": "#a5553c",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.25
+       "weight": 0.1
       },
       {
        "colour": "#c9c4b8",
@@ -2534,15 +2574,19 @@
      "palette": [
       {
        "colour": "#b8b2a6",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c9c4b8",
-       "weight": 0.3
+       "weight": 0.28
+      },
+      {
+       "colour": "#9e8562",
+       "weight": 0.1
       },
       {
        "colour": "#9a938a",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#d6d6d2",
@@ -2714,12 +2758,16 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#bf9468",
+       "weight": 0.2
+      },
+      {
        "colour": "#a5553c",
-       "weight": 0.35
+       "weight": 0.25
       },
       {
        "colour": "#8e4a36",
-       "weight": 0.2
+       "weight": 0.1
       },
       {
        "colour": "#d8d2c4",

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "kgz-country",
- "version": "0.2.0",
+ "version": "0.3.1",
  "region": "kgz-country",
  "name": "Kyrgyzstan",
  "description": "Kyrgyzstan as a whole: single-storey whitewashed clay and brick houses with gabled fibre-cement roofs and blue window frames in the Chuy valley and round Issyk-Kul; metal-roofed houses of the new settlements round Bishkek; clay courtyard houses in the south; four and five-storey earthquake-series panel blocks; and the brick-faced new towers of Bishkek and Osh.",
  "evidence": {
   "survey": "docs/reference/building-styles/KGZ.md",
   "confidence": "low",
-  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics: three quarters of households live in individual houses and a fifth in flats (census 2009); roofs of sampled households are 69% fibre-cement sheet, 20% metal and 10% concrete slab (survey 2018, unweighted); timber walls are under 1%. What rests on literature: about 40% of buildings earthen and over half masonry; panel blocks 35-40% of multi-storey housing in Bishkek; sizes, storey heights and windows of six building types. The weights of the apartment looks rest on literature, not statistics, so confidence stays low. Colours are judgement: no photograph could be viewed. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics: three quarters of households live in individual houses and a fifth in flats (census 2009); roofs of sampled households are 69% fibre-cement sheet, 20% metal and 10% concrete slab (survey 2018, unweighted); timber walls are under 1%. What rests on literature: about 40% of buildings earthen and over half masonry; panel blocks 35-40% of multi-storey housing in Bishkek; sizes, storey heights and windows of six building types. The weights of the apartment looks rest on literature, not statistics, so confidence stays low. Nothing is measured: there is no built site. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KGZ.md); the other colours are still judgement. A dry-stone winter station (`kgz-dry-stone-winter-station`, stone_rubble, #6f685a measured on one Alai photograph; docs/reference/building-styles/photos/KGZ.md) takes half the winter station's weight."
  },
  "no_lidar": {
   "detached_house": {
@@ -158,18 +158,22 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.5
+       "weight": 0.48
       },
       {
        "colour": "#e8e4d8",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#dfe6ea",
-       "weight": 0.1
+       "weight": 0.05
       },
       {
        "colour": "#e8dcc0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8e4e8",
        "weight": 0.1
       }
      ]
@@ -885,14 +889,18 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.5
+       "weight": 0.48
       },
       {
        "colour": "#e8e4d8",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#dfe6ea",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d8e4e8",
        "weight": 0.1
       },
       {
@@ -1300,23 +1308,27 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3077
+       "weight": 0.29
       },
       {
        "colour": "#f0e8d4",
-       "weight": 0.2308
+       "weight": 0.22
       },
       {
        "colour": "#d8c8a4",
-       "weight": 0.1538
+       "weight": 0.15
       },
       {
        "colour": "#e0c8a8",
-       "weight": 0.0769
+       "weight": 0.07
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.2308
+       "weight": 0.22
+      },
+      {
+       "colour": "#b95943",
+       "weight": 0.05
       }
      ]
     },
@@ -1515,23 +1527,27 @@
      "palette": [
       {
        "colour": "#b86a48",
-       "weight": 0.3077
+       "weight": 0.31
       },
       {
        "colour": "#c88a5a",
-       "weight": 0.2308
+       "weight": 0.23
       },
       {
        "colour": "#a8563c",
-       "weight": 0.1538
+       "weight": 0.15
       },
       {
        "colour": "#d8b878",
-       "weight": 0.0769
+       "weight": 0.08
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.2308
+       "weight": 0.18
+      },
+      {
+       "colour": "#5a6a8a",
+       "weight": 0.05
       }
      ]
     },
@@ -1743,26 +1759,26 @@
      "palette": [
       {
        "colour": "#f0e0a8",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#f1ead8",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e0b8a8",
        "weight": 0.1
       },
       {
-       "colour": "#c8d0b8",
-       "weight": 0.1
-      },
-      {
        "colour": "#d8d4cc",
-       "weight": 0.1
+       "weight": 0.15
       },
       {
-       "colour": "#e8c8a0",
+       "colour": "#d0c4b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8a898",
        "weight": 0.1
       }
      ]
@@ -1861,26 +1877,26 @@
      "palette": [
       {
        "colour": "#f0e0a8",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#f1ead8",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e0b8a8",
        "weight": 0.1
       },
       {
-       "colour": "#c8d0b8",
-       "weight": 0.1
-      },
-      {
        "colour": "#d8d4cc",
-       "weight": 0.1
+       "weight": 0.15
       },
       {
-       "colour": "#e8c8a0",
+       "colour": "#d0c4b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8a898",
        "weight": 0.1
       }
      ]
@@ -2611,23 +2627,27 @@
       },
       {
        "colour": "#c88a5a",
-       "weight": 0.1875
+       "weight": 0.19
       },
       {
        "colour": "#a8563c",
-       "weight": 0.125
+       "weight": 0.13
       },
       {
        "colour": "#d8b878",
-       "weight": 0.0625
+       "weight": 0.06
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#d8d4cc",
-       "weight": 0.125
+       "weight": 0.12
+      },
+      {
+       "colour": "#5a6a8a",
+       "weight": 0.05
       }
      ]
     },
@@ -3249,7 +3269,7 @@
    {
     "id": "kgz-shepherds-winter-station",
     "label": "Shepherds' winter station",
-    "weight": 0.12,
+    "weight": 0.06,
     "wall": {
      "material": "adobe",
      "palette": [
@@ -3272,6 +3292,98 @@
       {
        "colour": "#f2efe6",
        "weight": 0.1667
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#6b5a48"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b5a48",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a4036",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.3846
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.2308
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.1538
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2308
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 36.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "kgz-dry-stone-winter-station",
+    "label": "Shepherds' winter station in dry stone",
+    "weight": 0.06,
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#6f685a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7d766a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5f5a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8478",
+       "weight": 0.15
       }
      ]
     },

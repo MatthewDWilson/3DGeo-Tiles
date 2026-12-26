@@ -730,16 +730,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
+       "colour": "#a8a09a",
        "weight": 0.35
       },
       {
        "colour": "#b9bdc1",
        "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a6a54",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.4
@@ -936,16 +944,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
+       "colour": "#a8a09a",
        "weight": 0.35
       },
       {
        "colour": "#b9bdc1",
        "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a6a54",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.5
@@ -1238,10 +1254,14 @@
       },
       {
        "colour": "#3f6a4a",
-       "weight": 0.15
+       "weight": 0.07
       },
       {
        "colour": "#6b4a32",
+       "weight": 0.08
+      },
+      {
+       "colour": "#363e4c",
        "weight": 0.15
       },
       {
@@ -1347,16 +1367,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
+       "colour": "#a8a09a",
        "weight": 0.35
       },
       {
        "colour": "#b9bdc1",
        "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a6a54",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.4
@@ -2980,20 +3008,28 @@
      },
      "fallback_palette": [
       {
+       "colour": "#c9cdcf",
+       "weight": 0.35
+      },
+      {
        "colour": "#b9bdc1",
-       "weight": 0.5
+       "weight": 0.25
       },
       {
        "colour": "#8e8e8a",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8a09a",
+       "weight": 0.1
       },
       {
        "colour": "#8a3a30",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
-       "colour": "#3f6a4a",
-       "weight": 0.1
+       "colour": "#4a7aa0",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.6

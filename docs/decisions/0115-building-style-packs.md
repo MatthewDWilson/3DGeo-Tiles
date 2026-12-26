@@ -159,3 +159,54 @@ Facade rendering is the last item on `procgen`'s list. So that packs can be revi
 - Packs are small JSON files, so many regions cost little. The cost is in tiles: looks per archetype are capped so that a tile's texture stays inside the budget.
 - The survey's classes and the pipeline's archetypes are tied together by this format; the survey README gives the mapping.
 - A pack is a prior, not a measurement. Its looks say what is typical of a region, and each building still gets a generated facade (`synthetic_appearance` stays 1).
+
+## Amendment, 26 December 2026: a base palette
+
+Agreed between `styles` (proposal) and the Phase 2 agent (schema owner); `procgen` is told, as the agent that will draw `base`.
+
+- **Why:** the photo notes found painted plinth bands on town and colonial houses in eight Latin American packs, and measured them in seven (Uruguay, Guatemala, the Dominican Republic, El Salvador, Nicaragua, Cuba and Costa Rica; Honduras's were judged by eye only; docs/reference/building-styles/photos/). The bands contrast in hue, not only in lightness, and they vary between houses on the same street. One fixed `colour`, or a `lightness`, cannot carry that.
+- **What:** `base.palette`, optional, in the pack, shared and national look schemas. It has the shape of `wall.palette`: 1 to 6 colours whose weights sum to 1 (`check_pack`).
+- **Precedence:** `colour` > `palette` > `lightness`. A look that sets both `colour` and `palette` fails validation rather than silently dropping one.
+- **Determinism, for the renderer:** the colour is drawn per building from the look's own named `base` seed sub-stream, never from the next draw of another stream. So adding a palette to a look does not shift any other draw (door colour and so on), and looks without one keep their draws. The renderer that draws `base` (the `ground` step) carries the test that pins this.
+- **Products:** unchanged. No look uses the key yet, and nothing draws `base` yet.
+
+## Amendment, step 2
+
+How step 2 implements sections 3, 4 and 6:
+
+- **Threshold:** a building's archetype list is used when its archetype confidence reaches `building.pack.min_confidence`. Without that key the threshold is `building.facade_group_from_archetype.min_confidence` (ADR 0077, default 0) when the style has that option, and 0.5 otherwise.
+- **Seeds:** every pack draw has its own named stream of the building's seed: `<fid>/pack-look` (the look), `<fid>/pack-wall` (the wall colour, then `facade_jitter`), `<fid>/pack-door` (the door colour) and `<fid>/pack-roof` (the roof fallback colour). The style's own draws are made first, as without a pack. So a building the pack does not cover keeps every draw, and a covered building keeps its facade variant.
+- **Context rules:** a pack look overrides the facade palette (and the door palette, where the look gives one) that the style's own `context_rules` would choose. The context label still filters the look list through each look's `when`. The style's context rules keep every other setting (facade texture, jitter, roof tone), and a calibrated profile's roof palette still wins over the look's roof fallback (section 4).
+- **Cache:** a loaded pack is kept by its id and content hash, and a style computes that hash once. A pack edited while a process lives (the API, the EDDIE worker) is therefore loaded again under its new hash, so the looks a build uses always match the hash in its fingerprint.
+- **Recorded:** `style_choices` gains `pack`, `look` and `wall_material`. `roof_material` is not recorded, because `appearance()` chooses no roof material yet.
+- **`material_by_colour` is deferred,** so `REDDISH_TILE_BOOST` still runs when a pack is named. Both `roof_material` and `material_by_colour` move to the step that chooses the roof material from the look.
+
+## Amendment, 27 December 2026: balcony fields
+
+Agreed between `styles` (proposal, at `procgen`'s request) and the Phase 2 agent (schema owner), so that `procgen`'s balcony renderer (workstream H step 4) can build to them.
+
+- **Why:** the renderer will draw a balcony as box geometry in one flat colour: a slab with a railing front, or a closed box. Malta's closed timber balconies (gallarija) are seen in green, maroon, blue and brown in photographs (eye counts, not yet measured colours; docs/reference/building-styles/photos/, MLT). `kind` is free descriptive text in many packs, so it can't become an enum.
+- **`balcony.form`:** optional, `open` (a slab and railing) or `enclosed` (a closed box). Absent means `open`, written as the schema default, so a renderer change can't silently move every look.
+- **`balcony.palette`:** optional, the shape of `wall.palette` (1 to 6 colours whose weights sum to 1, checked by `check_pack`). It is drawn per building from the look's own named `balcony` seed sub-stream, so existing draws don't shift. Absent means the renderer's documented fallback colour, which the renderer's ADR defines.
+- **Products:** unchanged. No look uses the fields yet, and nothing draws balconies yet.
+
+## Amendment, 27 December 2026: step 3, the template functions
+
+The owner approved step 3 on hub #41 (26 December 2026, 18:50Z). Split as in §9: `styles` writes the pure functions in `buildings/templates.py`, and the Phase 2 agent wires them into the buildings stage in a separate PR, which carries the P2 item on #23 (`lod`, `reconstruction_method`).
+
+- **The rectangle:** `fit_rectangle` takes the footprint's minimum rotated rectangle. It accepts only single polygons without holes; a courtyard or a multipolygon keeps today's flat block.
+  - The longer side comes first, and the angle is reduced to [0, π). The angle, centre and sides are rounded to 1e-9, so that ties on square footprints cannot flip the axis between platforms.
+  - `rectangularity` is the footprint's area over the rectangle's. Below 0.85 (`MIN_RECTANGULARITY`) the roof stays flat.
+- **The solid stands on the rectangle, not the mapped outline.** It is built on the rectangle scaled to the footprint's area (`RectFit.scaled_to`), so area and volume stay honest. At rectangularity 0.85 its walls can stand up to about a metre off the mapped outline.
+  - `RectFit.overhang(fp)` is the share of the scaled rectangle outside the footprint. The wiring falls back to the flat block above a cap (about 0.08) and records why.
+  - The companion footprint keeps the mapped outline either way.
+- **The draw:** `draw_no_lidar` draws storeys from the pack's `no_lidar` entry on one stream and the roof form, then the pitch, on another.
+  - The stage seeds them as `<fid>/pack-storeys` and `<fid>/pack-roof-form`.
+  - Keys are taken in a fixed order, so the order of the pack file does not matter.
+  - The pitch is drawn even for a flat roof, so a stream's use never depends on the form.
+  - A test pins the values for fixed seeds.
+- **The height:** where observed neighbours exist, their median still wins, as for every unobserved footprint today. The eaves sit half the roof's rise below it, at least 2.4 m, so the building's mean height is the neighbours'. With no neighbours, the eaves are `storeys × storey_m`, in place of the 6 m default.
+- **The forms:** flat, shed, gable and hip, the four the pack schema allows. `placed_solid` returns walls and roof in world coordinates, wound outwards, without a floor (as `extrude`). `RectFit.floor` closes it.
+  - Tests check that, with the floor, every solid is closed and 2-manifold (every edge in exactly two faces, in opposite directions) with outward faces.
+  - They cover each form, five angles, and oblong and square plans.
+- **Products:** unchanged until the wiring merges. Nothing in a build calls these functions yet.

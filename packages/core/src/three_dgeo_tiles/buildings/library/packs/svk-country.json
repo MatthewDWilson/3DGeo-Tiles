@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "svk-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "svk-country",
  "name": "Slovakia",
  "description": "Slovakia: 88% of the 1.23 million houses are family houses and they hold 49% of the dwellings; 46% of dwellings are in apartment buildings, of which 44% are large-panel. The pack is rendered masonry houses, above all the two-storey square house of the 1960s to 1980s (flat-roofed 'kocka' or low pyramid roof), older long single-storey village houses, and bungalows and attic houses since 2000; insulated and repainted panel estates; a few log houses in the north.",
  "evidence": {
   "survey": "docs/reference/building-styles/SVK.md",
   "confidence": "medium",
-  "note": "Revised from the country-level survey (SVK.md, 24 sources, 7 of them statistics). What rests on statistics: the 2021 census as reported by the Statistical Office and by the public broadcaster (houses by type, period of construction and bearing material; dwellings by type of building) sets the weights between house eras (18% of houses from before 1946, 29% from 1961-1980, 17% from 2001-2020) and the 3% share of timber; the count of panel apartment buildings sets the panel share of the apartment class. What is still judgement: the split inside each era (flat against pyramid roof on the square house, bungalow against attic house), the attached class as a whole, every non-residential weight, and all colours, sizes and window figures. The census tables themselves could not be opened (the data pages returned no data), so the figures are headline values and two period bands (1946-1960, 1981-2000) are not known separately. No photograph was viewed and no person has checked the pack. Regions are mixed at their national weight."
+  "note": "Revised from the country-level survey (SVK.md, 24 sources, 7 of them statistics). What rests on statistics: the 2021 census as reported by the Statistical Office and by the public broadcaster (houses by type, period of construction and bearing material; dwellings by type of building) sets the weights between house eras (18% of houses from before 1946, 29% from 1961-1980, 17% from 2001-2020) and the 3% share of timber; the count of panel apartment buildings sets the panel share of the apartment class. What is still judgement: the split inside each era (flat against pyramid roof on the square house, bungalow against attic house), the attached class as a whole, every non-residential weight, and most colours, all sizes and window figures. The census tables themselves could not be opened (the data pages returned no data), so the figures are headline values and two period bands (1946-1960, 1981-2000) are not known separately. No person has checked the pack. Regions are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 27 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SVK.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -230,19 +230,27 @@
      "fallback_palette": [
       {
        "colour": "#8c8c88",
-       "weight": 0.35
+       "weight": 0.33
+      },
+      {
+       "colour": "#d27a58",
+       "weight": 0.16
       },
       {
        "colour": "#a5492f",
-       "weight": 0.25
+       "weight": 0.16
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#3d3f43",
-       "weight": 0.2
+       "weight": 0.11
+      },
+      {
+       "colour": "#d8d2c4",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.4
@@ -275,23 +283,31 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.35
+       "weight": 0.31
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.2
+       "weight": 0.21
       },
       {
-       "colour": "#ead9a0",
-       "weight": 0.2
+       "colour": "#f3dc9c",
+       "weight": 0.21
       },
       {
        "colour": "#c5d2b8",
-       "weight": 0.1
+       "weight": 0.07
       },
       {
        "colour": "#d6d6d2",
-       "weight": 0.15
+       "weight": 0.1
+      },
+      {
+       "colour": "#f5dcc0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b0c0cc",
+       "weight": 0.02
       }
      ]
     },
@@ -343,24 +359,32 @@
      },
      "fallback_palette": [
       {
-       "colour": "#a5492f",
-       "weight": 0.35
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
+       "colour": "#d27a58",
        "weight": 0.25
       },
       {
-       "colour": "#8c8c88",
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
        "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a99884",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.4
@@ -453,24 +477,32 @@
      },
      "fallback_palette": [
       {
-       "colour": "#a5492f",
-       "weight": 0.35
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
+       "colour": "#d27a58",
        "weight": 0.25
       },
       {
-       "colour": "#8c8c88",
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
        "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a99884",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.5
@@ -800,24 +832,32 @@
      },
      "fallback_palette": [
       {
-       "colour": "#a5492f",
-       "weight": 0.35
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
+       "colour": "#d27a58",
        "weight": 0.25
       },
       {
-       "colour": "#8c8c88",
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
        "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a99884",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.5
@@ -1128,24 +1168,32 @@
      },
      "fallback_palette": [
       {
-       "colour": "#a5492f",
-       "weight": 0.35
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
+       "colour": "#d27a58",
        "weight": 0.25
       },
       {
-       "colour": "#8c8c88",
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
        "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a99884",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.4
@@ -1281,7 +1329,7 @@
      "palette": [
       {
        "colour": "#ead9a0",
-       "weight": 0.25
+       "weight": 0.24
       },
       {
        "colour": "#e8dcc0",
@@ -1301,7 +1349,11 @@
       },
       {
        "colour": "#d9b36c",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#dba34e",
+       "weight": 0.06
       },
       {
        "colour": "#b8c7d6",
@@ -1586,32 +1638,32 @@
     "note": "The panelák: slabs of up to thirteen storeys and four-storey walk-ups (Petržalka, Košice, every district town). 33,666 of the 77,113 apartment buildings are panel-built and 93% of those are renovated, so the insulated, painted look is the rule.",
     "wall_palette": [
      {
-      "colour": "#e8dcc0",
-      "weight": 0.22
+      "colour": "#a49672",
+      "weight": 0.2
      },
      {
-      "colour": "#ead9a0",
-      "weight": 0.18
+      "colour": "#8a8861",
+      "weight": 0.15
      },
      {
-      "colour": "#d6d6d2",
-      "weight": 0.18
+      "colour": "#786e64",
+      "weight": 0.2
      },
      {
-      "colour": "#f2efe6",
-      "weight": 0.14
+      "colour": "#918e90",
+      "weight": 0.15
      },
      {
-      "colour": "#c5d2b8",
+      "colour": "#dfdddf",
+      "weight": 0.15
+     },
+     {
+      "colour": "#66646a",
       "weight": 0.1
      },
      {
-      "colour": "#e3c1b4",
-      "weight": 0.1
-     },
-     {
-      "colour": "#b8c7d6",
-      "weight": 0.08
+      "colour": "#6a3530",
+      "weight": 0.05
      }
     ]
    },
@@ -1790,24 +1842,32 @@
      },
      "fallback_palette": [
       {
-       "colour": "#a5492f",
-       "weight": 0.35
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
+       "colour": "#d27a58",
        "weight": 0.25
       },
       {
-       "colour": "#8c8c88",
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
        "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a99884",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.4
@@ -1835,32 +1895,32 @@
     "note": "Point blocks of the panel estates.",
     "wall_palette": [
      {
-      "colour": "#e8dcc0",
-      "weight": 0.22
+      "colour": "#a49672",
+      "weight": 0.2
      },
      {
-      "colour": "#ead9a0",
-      "weight": 0.18
+      "colour": "#8a8861",
+      "weight": 0.15
      },
      {
-      "colour": "#d6d6d2",
-      "weight": 0.18
+      "colour": "#786e64",
+      "weight": 0.2
      },
      {
-      "colour": "#f2efe6",
-      "weight": 0.14
+      "colour": "#918e90",
+      "weight": 0.15
      },
      {
-      "colour": "#c5d2b8",
+      "colour": "#dfdddf",
+      "weight": 0.15
+     },
+     {
+      "colour": "#66646a",
       "weight": 0.1
      },
      {
-      "colour": "#e3c1b4",
-      "weight": 0.1
-     },
-     {
-      "colour": "#b8c7d6",
-      "weight": 0.08
+      "colour": "#6a3530",
+      "weight": 0.05
      }
     ]
    },
@@ -1991,7 +2051,7 @@
      "palette": [
       {
        "colour": "#ead9a0",
-       "weight": 0.25
+       "weight": 0.24
       },
       {
        "colour": "#e8dcc0",
@@ -2011,7 +2071,11 @@
       },
       {
        "colour": "#d9b36c",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#dba34e",
+       "weight": 0.06
       },
       {
        "colour": "#b8c7d6",
@@ -2250,32 +2314,32 @@
     "note": "Panel point towers of about thirteen storeys on every large estate.",
     "wall_palette": [
      {
-      "colour": "#e8dcc0",
-      "weight": 0.22
+      "colour": "#a49672",
+      "weight": 0.2
      },
      {
-      "colour": "#ead9a0",
-      "weight": 0.18
+      "colour": "#8a8861",
+      "weight": 0.15
      },
      {
-      "colour": "#d6d6d2",
-      "weight": 0.18
+      "colour": "#786e64",
+      "weight": 0.2
      },
      {
-      "colour": "#f2efe6",
-      "weight": 0.14
+      "colour": "#918e90",
+      "weight": 0.15
      },
      {
-      "colour": "#c5d2b8",
+      "colour": "#dfdddf",
+      "weight": 0.15
+     },
+     {
+      "colour": "#66646a",
       "weight": 0.1
      },
      {
-      "colour": "#e3c1b4",
-      "weight": 0.1
-     },
-     {
-      "colour": "#b8c7d6",
-      "weight": 0.08
+      "colour": "#6a3530",
+      "weight": 0.05
      }
     ]
    },

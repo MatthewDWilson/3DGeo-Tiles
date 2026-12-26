@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "png-country",
- "version": "0.2.0",
+ "version": "0.3.1",
  "region": "png-country",
  "name": "Papua New Guinea",
  "description": "Papua New Guinea as a whole: village houses of woven walls under thatch or roofing iron, low and thatched with kunai grass in the highlands and on posts along the coast; in the towns, light framed houses clad in fibre-cement sheet, plywood or weatherboard, on posts or on the ground, with louvres and low corrugated iron roofs; self-built settlement houses of iron and offcuts; fenced compounds of townhouses and low apartment blocks; block trade stores and steel sheds; a few office blocks and towers in Port Moresby.",
  "evidence": {
   "survey": "docs/reference/building-styles/PNG.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the houses now lean on two phone surveys of 2021 that record wall and roof material (png-1, png-2, png-5, png-6): bush-material houses were raised from 0.18 to 0.40 of houses, more of them given iron roofs, and masonry houses cut. Those samples are unweighted and lean to better-off households, and the official household survey report could not be fetched, so confidence stays low. The pack is still weighted towards towns: by population alone bush-material houses would be more than half. Attached houses, flats, shops, offices, sheds and plantation buildings rest on no statistics, and every colour, window, roof form and size is the writer's judgement. No photograph was viewed and nothing is measured."
+  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the houses now lean on two phone surveys of 2021 that record wall and roof material (png-1, png-2, png-5, png-6): bush-material houses were raised from 0.18 to 0.40 of houses, more of them given iron roofs, and masonry houses cut. Those samples are unweighted and lean to better-off households, and the official household survey report could not be fetched, so confidence stays low. The pack is still weighted towards towns: by population alone bush-material houses would be more than half. Attached houses, flats, shops, offices, sheds and plantation buildings rest on no statistics, and every window, roof form and size is the writer's judgement. Colours were first set by judgement. Nothing is measured from a built site. Wall and roof colours of the commoner looks were then checked against 4 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PNG.md); the other colours are still judgement. A second pass sampled 3 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PNG-2.md)."
  },
  "no_lidar": {
   "detached_house": {
@@ -141,15 +141,23 @@
      "palette": [
       {
        "colour": "#b89b6a",
-       "weight": 0.45
+       "weight": 0.25
       },
       {
        "colour": "#9c8256",
-       "weight": 0.35
+       "weight": 0.25
       },
       {
        "colour": "#8a6b4a",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#857869",
+       "weight": 0.25
+      },
+      {
+       "colour": "#766e66",
+       "weight": 0.1
       }
      ]
     },
@@ -191,11 +199,15 @@
      "fallback_palette": [
       {
        "colour": "#8d7a5b",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#77694f",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#9c908c",
+       "weight": 0.1
       },
       {
        "colour": "#b5b7b6",
@@ -461,15 +473,19 @@
      "palette": [
       {
        "colour": "#9c8256",
-       "weight": 0.5
+       "weight": 0.43
       },
       {
        "colour": "#b89b6a",
-       "weight": 0.3
+       "weight": 0.22
       },
       {
        "colour": "#77694f",
        "weight": 0.2
+      },
+      {
+       "colour": "#857869",
+       "weight": 0.15
       }
      ]
     },
@@ -2181,7 +2197,11 @@
      "palette": [
       {
        "colour": "#8a6b4a",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a736b",
+       "weight": 0.15
       },
       {
        "colour": "#b89b6a",
@@ -2262,15 +2282,23 @@
      "palette": [
       {
        "colour": "#b89b6a",
-       "weight": 0.45
+       "weight": 0.25
       },
       {
        "colour": "#9c8256",
-       "weight": 0.35
+       "weight": 0.25
       },
       {
        "colour": "#8a6b4a",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#857869",
+       "weight": 0.25
+      },
+      {
+       "colour": "#766e66",
+       "weight": 0.1
       }
      ]
     },
@@ -2312,11 +2340,15 @@
      "fallback_palette": [
       {
        "colour": "#8d7a5b",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#77694f",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#9c908c",
+       "weight": 0.1
       },
       {
        "colour": "#b5b7b6",
@@ -2344,15 +2376,19 @@
      "palette": [
       {
        "colour": "#9c8256",
-       "weight": 0.5
+       "weight": 0.43
       },
       {
        "colour": "#b89b6a",
-       "weight": 0.3
+       "weight": 0.22
       },
       {
        "colour": "#77694f",
        "weight": 0.2
+      },
+      {
+       "colour": "#857869",
+       "weight": 0.15
       }
      ]
     },

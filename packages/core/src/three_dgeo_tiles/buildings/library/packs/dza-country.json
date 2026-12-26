@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "dza-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "dza-country",
  "name": "Algeria",
  "description": "Country-wide draft, revised from the survey. Flat-roofed concrete-frame family houses of two or three floors over a garage or shop, faced in cream, ochre and pink cement render or left for years in bare hollow brick and block (six dwellings in ten are individual houses); ranks of rendered state housing blocks around every town, the bulk of the apartments since 1999; a remainder of traditional houses, of colonial blocks and tile-roofed houses in the northern centres and Kabylie, and of earth and ochre render in the Sahara.",
  "evidence": {
   "survey": "docs/reference/building-styles/DZA.md",
   "confidence": "low",
-  "note": "Revised from the country survey of 25 December 2026 (desk research, not checked by a person). The house weights rest on the 2008 census by type of construction and on the roof and wall materials of two household surveys (case counts); the apartment weights on the 2008 census and on the dwellings completed by programme from 1999 to 2018 as a minister reported them. On that basis confidence is medium, with these limits: the split between bare brick and render is a reading of an ambiguous survey answer, the census does not separate detached from attached houses, and no table of storeys or age was found. Every size and colour, and every weight outside houses and apartments, is judgement; no photograph could be viewed. Not yet looked at by the owner. Confidence set to low when the pack was staged: the census table and housing-programme figures were read at second hand, and their items do not sum to the stated total."
+  "note": "Revised from the country survey of 25 December 2026 (desk research, not checked by a person). The house weights rest on the 2008 census by type of construction and on the roof and wall materials of two household surveys (case counts); the apartment weights on the 2008 census and on the dwellings completed by programme from 1999 to 2018 as a minister reported them. On that basis confidence is medium, with these limits: the split between bare brick and render is a reading of an ambiguous survey answer, the census does not separate detached from attached houses, and no table of storeys or age was found. Every size, and every weight outside houses and apartments, is judgement. Not yet looked at by the owner. Confidence set to low when the pack was staged: the census table and housing-programme figures were read at second hand, and their items do not sum to the stated total. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/DZA.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -22,19 +22,23 @@
      "palette": [
       {
        "colour": "#e6d8be",
-       "weight": 0.28
+       "weight": 0.22
       },
       {
        "colour": "#efe6d2",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#d9c3a0",
-       "weight": 0.17
+       "weight": 0.12
       },
       {
        "colour": "#f2efe6",
        "weight": 0.15
+      },
+      {
+       "colour": "#e2e2de",
+       "weight": 0.13
       },
       {
        "colour": "#e0b8a0",
@@ -433,19 +437,23 @@
      "palette": [
       {
        "colour": "#e6d8be",
-       "weight": 0.28
+       "weight": 0.22
       },
       {
        "colour": "#efe6d2",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#d9c3a0",
-       "weight": 0.17
+       "weight": 0.12
       },
       {
        "colour": "#f2efe6",
        "weight": 0.15
+      },
+      {
+       "colour": "#e2e2de",
+       "weight": 0.13
       },
       {
        "colour": "#e0b8a0",
@@ -511,18 +519,22 @@
      "fallback_palette": [
       {
        "colour": "#b0563c",
-       "weight": 0.45
+       "weight": 0.4
       },
       {
        "colour": "#a04a34",
-       "weight": 0.25
+       "weight": 0.23
       },
       {
        "colour": "#c06a4a",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8f4a38",
+       "weight": 0.1
+      },
+      {
+       "colour": "#94705f",
        "weight": 0.1
       }
      ],
@@ -702,18 +714,22 @@
      "fallback_palette": [
       {
        "colour": "#b0563c",
-       "weight": 0.45
+       "weight": 0.4
       },
       {
        "colour": "#a04a34",
-       "weight": 0.25
+       "weight": 0.23
       },
       {
        "colour": "#c06a4a",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8f4a38",
+       "weight": 0.1
+      },
+      {
+       "colour": "#94705f",
        "weight": 0.1
       }
      ],
@@ -739,19 +755,23 @@
      "palette": [
       {
        "colour": "#e6d8be",
-       "weight": 0.28
+       "weight": 0.22
       },
       {
        "colour": "#efe6d2",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#d9c3a0",
-       "weight": 0.17
+       "weight": 0.12
       },
       {
        "colour": "#f2efe6",
        "weight": 0.15
+      },
+      {
+       "colour": "#e2e2de",
+       "weight": 0.13
       },
       {
        "colour": "#e0b8a0",
@@ -962,19 +982,23 @@
      "palette": [
       {
        "colour": "#e6d8be",
-       "weight": 0.28
+       "weight": 0.22
       },
       {
        "colour": "#efe6d2",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#d9c3a0",
-       "weight": 0.17
+       "weight": 0.12
       },
       {
        "colour": "#f2efe6",
        "weight": 0.15
+      },
+      {
+       "colour": "#e2e2de",
+       "weight": 0.13
       },
       {
        "colour": "#e0b8a0",
@@ -1139,18 +1163,22 @@
      "fallback_palette": [
       {
        "colour": "#b0563c",
-       "weight": 0.45
+       "weight": 0.4
       },
       {
        "colour": "#a04a34",
-       "weight": 0.25
+       "weight": 0.23
       },
       {
        "colour": "#c06a4a",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8f4a38",
+       "weight": 0.1
+      },
+      {
+       "colour": "#94705f",
        "weight": 0.1
       }
      ],
@@ -1238,18 +1266,22 @@
      "fallback_palette": [
       {
        "colour": "#b0563c",
-       "weight": 0.45
+       "weight": 0.4
       },
       {
        "colour": "#a04a34",
-       "weight": 0.25
+       "weight": 0.23
       },
       {
        "colour": "#c06a4a",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#8f4a38",
+       "weight": 0.1
+      },
+      {
+       "colour": "#94705f",
        "weight": 0.1
       }
      ],
@@ -1364,7 +1396,7 @@
      "palette": [
       {
        "colour": "#b08f66",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#a07f5a",
@@ -1372,11 +1404,15 @@
       },
       {
        "colour": "#c09f78",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.25
+       "weight": 0.2
+      },
+      {
+       "colour": "#7b5a3a",
+       "weight": 0.15
       }
      ]
     },
@@ -1671,15 +1707,23 @@
      "palette": [
       {
        "colour": "#f4f2ec",
-       "weight": 0.6
+       "weight": 0.45
       },
       {
        "colour": "#ece8dc",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#e0d8c4",
        "weight": 0.1
+      },
+      {
+       "colour": "#c8c8c4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8c8a0",
+       "weight": 0.15
       }
      ]
     },
@@ -2523,11 +2567,19 @@
      "palette": [
       {
        "colour": "#f4f2ec",
-       "weight": 0.6
+       "weight": 0.5
       },
       {
        "colour": "#ece8dc",
-       "weight": 0.4
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c8c4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8c8a0",
+       "weight": 0.1
       }
      ]
     },
@@ -3315,15 +3367,19 @@
      "palette": [
       {
        "colour": "#b08f66",
-       "weight": 0.4
+       "weight": 0.34
       },
       {
        "colour": "#a07f5a",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#c09f78",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#7b5a3a",
+       "weight": 0.15
       }
      ]
     },

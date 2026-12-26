@@ -2848,15 +2848,19 @@
      "palette": [
       {
        "colour": "#a8573c",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9a4f38",
        "weight": 0.25
       },
       {
-       "colour": "#b5644a",
+       "colour": "#9a6a52",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c7060",
        "weight": 0.2
+      },
+      {
+       "colour": "#b5644a",
+       "weight": 0.15
       },
       {
        "colour": "#8c4a36",

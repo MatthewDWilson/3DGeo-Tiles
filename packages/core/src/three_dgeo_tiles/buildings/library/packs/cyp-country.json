@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "cyp-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "cyp-country",
  "name": "Cyprus",
  "description": "Cyprus: concrete-frame houses and small apartment blocks, rendered white or cream, with flat roofs carrying solar water heaters and tanks or with low hip roofs of clay tile; deep verandas and balconies, shutters, open ground floors for parking; stone houses round courtyards in the villages and old town cores; recent glass towers in Limassol.",
  "evidence": {
   "survey": "docs/reference/building-styles/CYP.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (CYP.md, 16 sources, 6 of them statistics). The 2021 census gives dwellings by type of building (cyp-4): 39.4% in detached houses, 13.5% in two-dwelling houses, 31.9% in apartment buildings, 6.6% in mixed-use buildings. These set the weight of semi-detached houses and of shops with flats; the World Housing Encyclopedia sets the size and storeys of the ordinary block (cyp-6). The census gives no roof, wall, storey or period figure, so the weights of looks within the house and apartment classes, all colours, windows and roof coverings, and the industrial and farm classes are still the writer's judgement. Covers the government-controlled area by statistics and the north by assumption. No photograph could be viewed; nothing is measured; no person has checked it. Confidence stays low."
+  "note": "Version 0.2.0, revised from the country-level survey (CYP.md, 16 sources, 6 of them statistics). The 2021 census gives dwellings by type of building (cyp-4): 39.4% in detached houses, 13.5% in two-dwelling houses, 31.9% in apartment buildings, 6.6% in mixed-use buildings. These set the weight of semi-detached houses and of shops with flats; the World Housing Encyclopedia sets the size and storeys of the ordinary block (cyp-6). The census gives no roof, wall, storey or period figure, so the weights of looks within the house and apartment classes, colours, windows and roof coverings, and the industrial and farm classes are still the writer's judgement. Covers the government-controlled area by statistics and the north by assumption. Nothing is measured from a built site; no person has checked it. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CYP.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -326,15 +326,19 @@
      "fallback_palette": [
       {
        "colour": "#b5573a",
-       "weight": 0.5
+       "weight": 0.49
       },
       {
        "colour": "#a5492f",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c06a45",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#b07a58",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.5
@@ -579,19 +583,23 @@
      "palette": [
       {
        "colour": "#d9c9a6",
-       "weight": 0.35
+       "weight": 0.34
       },
       {
        "colour": "#c9b58a",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#b8a88a",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#e2d6ba",
-       "weight": 0.15
+       "weight": 0.11
+      },
+      {
+       "colour": "#9a8a74",
+       "weight": 0.1
       }
      ]
     },
@@ -644,15 +652,19 @@
      "fallback_palette": [
       {
        "colour": "#b5573a",
-       "weight": 0.5
+       "weight": 0.49
       },
       {
        "colour": "#a5492f",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c06a45",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#b07a58",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.3
@@ -1110,19 +1122,27 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#e2cfa0",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#f4f1e8",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#d9c08a",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#b89a5a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c8b08a",
+       "weight": 0.1
       }
      ]
     },
@@ -1178,15 +1198,19 @@
      "fallback_palette": [
       {
        "colour": "#b5573a",
-       "weight": 0.5
+       "weight": 0.49
       },
       {
        "colour": "#a5492f",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c06a45",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#b07a58",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.2
@@ -1316,19 +1340,23 @@
      "palette": [
       {
        "colour": "#d9c9a6",
-       "weight": 0.35
+       "weight": 0.34
       },
       {
        "colour": "#c9b58a",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#b8a88a",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#e2d6ba",
-       "weight": 0.15
+       "weight": 0.11
+      },
+      {
+       "colour": "#9a8a74",
+       "weight": 0.1
       }
      ]
     },
@@ -1377,15 +1405,19 @@
      "fallback_palette": [
       {
        "colour": "#b5573a",
-       "weight": 0.5
+       "weight": 0.49
       },
       {
        "colour": "#a5492f",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c06a45",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#b07a58",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.2
@@ -1990,15 +2022,19 @@
      "fallback_palette": [
       {
        "colour": "#b5573a",
-       "weight": 0.5
+       "weight": 0.49
       },
       {
        "colour": "#a5492f",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c06a45",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#b07a58",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.3
@@ -2773,15 +2809,19 @@
      "palette": [
       {
        "colour": "#d9c9a6",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#c9b58a",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#b8a88a",
-       "weight": 0.35
+       "weight": 0.31
+      },
+      {
+       "colour": "#9a8a74",
+       "weight": 0.1
       }
      ]
     },
@@ -2822,15 +2862,19 @@
      "fallback_palette": [
       {
        "colour": "#b5573a",
-       "weight": 0.5
+       "weight": 0.49
       },
       {
        "colour": "#a5492f",
-       "weight": 0.3
+       "weight": 0.27
       },
       {
        "colour": "#c06a45",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#b07a58",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.2
