@@ -52,6 +52,12 @@
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
   },
+  "kgz-dry-stone-winter-station": {
+   "description": "The shepherds' winter station built of dry stone instead of clay: a long low shed and herders' house of unmortared field stone, on the high pastures of the south (Alai).",
+   "evidence": "Photograph: one Alai dry-stone house measured #6f685a (docs/reference/building-styles/photos/KGZ.md); the other wall colours are judgement around it. Single photo, so it takes half of the winter station's weight. Uses the existing stone_rubble wall material.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md"
+  },
   "kgz-farm-household": {
    "description": "A village household: the whitewashed house with a wing of summer kitchen, store and byre along the yard, hay stacked on the byre roof.",
    "evidence": "Statistics: 94.5% of rural households live in an individual house (kgz-1). Literature: up to 80% of rural houses are of clay (kgz-18). Nothing was found on the yard buildings. Colours and anything not named here are the writer's judgement.",
@@ -120,7 +126,7 @@
   },
   "kgz-shepherds-winter-station": {
    "description": "A long sheep shed (koshara) with a small herders' house at one end, standing alone in a mountain valley or on the winter pastures.",
-   "evidence": "Literature: metal roofs with open gables on old houses of two mountain villages (kgz-17), on which the roof mix was moved towards metal; yurts serve the summer pastures and are not drawn (kgz-16). The building itself is judgement. Colours and anything not named here are the writer's judgement.",
+   "evidence": "Literature: metal roofs with open gables on old houses of two mountain villages (kgz-17), on which the roof mix was moved towards metal; yurts serve the summer pastures and are not drawn (kgz-16). The building itself is judgement. Colours and anything not named here are the writer's judgement. From 0.3.1 it gives half its weight to the dry-stone variant.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/KGZ.md (kgz-16, kgz-17)"
   },

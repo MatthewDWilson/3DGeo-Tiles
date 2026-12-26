@@ -10,7 +10,7 @@ Written on 27 December 2026 at the owner's request, so that what the work found,
 - **What the pilot rows rest on:** literature 173, statistics 168, judgement 143, photographs 8, measured 5.
 - **`measured.md`:** counts, heights, footprints, roofer roof forms and orthophoto roof colours per archetype, from 12 of our own products (Kaiapoi, Christchurch, Auckland and others).
 
-### Style library (`packages/core/src/three_dgeo_tiles/buildings/library/`, version 0.22.0)
+### Style library (`packages/core/src/three_dgeo_tiles/buildings/library/`, version 0.27.0)
 - **199 packs:** 71 regional and 128 country-wide. 30 packs are medium confidence (25 country-wide, plus Canterbury, New South Wales, Ontario, provincial North Island and Auckland). The other 169 are low.
 - **9,471 looks** in the packs (counted at 0.22.0). They draw on 27 shared looks (`shared.json`, the same building in many countries) and 321 national looks (`national/<iso3>.json`, for the 10 pilot countries). Each class has 5 to 7 looks, raised from the drafted 3 to 5 after the owner looked at the first pack.
 - **39 materials:** 22 wall, 17 roof. All are generated from parameters, with no image files.
@@ -151,6 +151,8 @@ The country-wide drafts, written from general knowledge, gave too much weight to
 - **Not expressible in a pack:** two wall materials on one building, dormers, bay windows, parapets in front of pitched roofs, open under-storeys and piles, barrel roofs, and an empty class.
 
 ## 5. Open items for the end-of-work review
+Street-level and facade-rendering findings are in [`docs/STREET-REALISM-FINDINGS.md`](../../STREET-REALISM-FINDINGS.md) (workstream H); several items below are procgen's.
+
 Who acts: **styles** (packs, survey, materials list), **Phase 2** (style and pack schema owner), **procgen** (facade renderer and material generators), **owner** (decisions).
 
 ### From the facade notes
@@ -158,36 +160,22 @@ Who acts: **styles** (packs, survey, materials list), **Phase 2** (style and pac
    - The format holds them: `base.palette`, filled for Guatemala, the Dominican Republic and El Salvador.
    - procgen: draw `base` in the `ground` step and carry the seed test.
    - styles: decide whether the four single-colour countries need a second photo pass.
-2. **Malta's closed timber balconies** in green, maroon or red, blue and brown. These are facade detail, not wall palette.
-   - procgen: draw balconies.
-   - Phase 2: decide whether `balcony` needs its own palette.
+2. **Malta's closed timber balconies:** done in library 0.27.0. `balcony.form` and `balcony.palette` (0.26.0) carry them, measured on 10 photos (`photos/MLT-balconies.md`). procgen draws balconies in step 4.
 3. **Moldova's precast-panel grey:** added to the shared panel looks at 0.10 (0.18.0), from one city.
    - styles and Phase 2: confirm or revise it with photos from other cities.
 4. **Afghanistan:** brown and orange-brown commercial cladding, and red-orange tiled towers. Noted, not applied.
    - styles: palette.
    - procgen: cladding pattern.
-5. **Kyrgyzstan's dry-stone house** (#6f685a) needs a new stone wall material.
-   - styles: add it to `materials.json`.
-   - procgen: write its generator.
-   - Phase 2: review it as a schema addition.
-6. **Madagascar's white-rendered trano gasy** needs a new look. Deferred. styles.
-7. **Sana'a tracery** (Yemen): the pack carries only bare brick. If the renderer draws the white gypsum tracery, brick alone is right. If not, the facade average (#b09a86) should be added to the palette.
-   - procgen decides.
-   - styles then adjusts the palette.
+5. **Kyrgyzstan's dry-stone house** (#6f685a): done in library 0.25.0 as `kgz-dry-stone-winter-station`, on the existing `stone_rubble` wall material (no new material needed), at half share because it rests on one photo.
+6. **Madagascar's white-rendered trano gasy:** done in library 0.25.0 as `mdg-trano-gasy-rendered`. `mdg-villa` was folded into `mdg-highland-house-l` because of the 7-look cap. A Minsk brick tower (`blr-brick-tower`) was added in the same version.
+7. **Sana'a tracery** (Yemen): the step-4 renderer will not model tracery (procgen, 26 December), so the facade mean #b09a86 was added at 0.10 to the tower house and brick apartment palettes (library 0.27.0). A painted window surround in white gypsum over brick is a possible later procgen item. Its colour is not measured (the tracery is a few pixels wide on the photographs), and its width is judgement: about 0.2–0.4 m around each window and in bands between floors.
 
 ### Other open items
-8. **Second photo pass for thin countries**, with other categories:
-   - Côte d'Ivoire and Kuwait (unchanged).
-   - The six half-share countries.
-   - The Pacific and Sahel packs.
-   - Malawi's brick.
-   - Kuwait's possible tan stone share.
-   - The New Zealand regions with few photos (Northland, Gisborne, Hawke's Bay, Southland).
-   - Owner: approve the fetching. styles: run it.
+8. **Second photo pass for thin countries:** done in library 0.23.0 and 0.24.0 (owner's option (d)). 22 areas, 798 photos, 201 sampled (`photos/<ISO3>-2.md`). NZ dark-clad and brick shares are still unsettled (item 9).
 9. **New Zealand dark-clad and brick shares:** both kept from the survey because the photos cannot settle them.
    - owner, or a person who knows the stock: check them.
 10. **Looks the pack notes propose but nobody has written** (national looks proposed in the pack notes). styles.
-11. **Regions that country-wide packs would need** (each pack note lists them). China, Russia and India first. styles.
+11. **Regions that country-wide packs would need** (each pack note lists them). China, Russia and India first. The owner has asked for packs at country level only outside New Zealand, so this waits for the owner's decision. styles.
 12. **Format gaps from section 4** (two wall materials, dormers, bay windows, parapets, piles, barrel roofs, an empty class):
     - Phase 2: schema.
     - procgen: rendering.

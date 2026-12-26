@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-provincial-north",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "nzl-provincial-north",
  "name": "Provincial North Island and upper South Island, New Zealand",
  "description": "The North Island outside Auckland and Wellington with Nelson, Tasman and Marlborough: the national pattern of single-storey weatherboard and brick veneer houses under steel or tile roofs, low main streets with parapets and verandahs, and steel-clad sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
   "confidence": "medium",
-  "note": "The nzl-canterbury looks with the national weights. House wall and roof shares are the national BRANZ house surveys of 2018-19 and 2010-11 (statistics); the split between looks, most colours and every non-residential weight are judgement. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-PROVINCIAL-NORTH.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the villa cut towards its national share (5% of dwellings, nzl-19) in favour of the bungalow and later weatherboard house, and joined-house weights moved towards the survey's judged wall shares; confidence medium as in the survey's region table, because house materials, storeys and ages are national statistics.",
+  "note": "The nzl-canterbury looks with the national weights. House wall and roof shares are the national BRANZ house surveys of 2018-19 and 2010-11 (statistics); the split between looks, most colours and every non-residential weight are judgement. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-PROVINCIAL-NORTH.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the villa cut towards its national share (5% of dwellings, nzl-19) in favour of the bungalow and later weatherboard house, and joined-house weights moved towards the survey's judged wall shares; confidence medium as in the survey's region table, because house materials, storeys and ages are national statistics. A second pass sampled 30 more Wikimedia Commons photographs (December 2026): 12 of Northland (docs/reference/building-styles/photos/NZL-NORTHLAND-2.md), 4 of Gisborne (NZL-GISBORNE-2.md) and 14 of Hawke's Bay (NZL-HAWKES-BAY-2.md); the weatherboard roof change rests on Northland alone and the art-deco-shop wall change on Napier alone.",
   "measured": [
    "Roof colours and farm roof forms from the Northland rural product, 309 buildings (docs/reference/building-styles/measured.md): one small rural site."
   ]
@@ -179,7 +179,7 @@
      "fallback_palette": [
       {
        "colour": "#6b6f72",
-       "weight": 0.25
+       "weight": 0.15
       },
       {
        "colour": "#3a3d40",
@@ -200,6 +200,14 @@
       {
        "colour": "#6e4c3a",
        "weight": 0.1
+      },
+      {
+       "colour": "#b0605c",
+       "weight": 0.06
+      },
+      {
+       "colour": "#8aa2ba",
+       "weight": 0.04
       }
      ]
     }
@@ -506,27 +514,39 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#ead9b0",
-       "weight": 0.2
+       "weight": 0.17
+      },
+      {
+       "colour": "#d8bc98",
+       "weight": 0.08
       },
       {
        "colour": "#e9cfc0",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#e0b8a0",
+       "weight": 0.05
       },
       {
        "colour": "#cfe0d0",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#c4dcd8",
+       "weight": 0.03
       },
       {
        "colour": "#d8e2ea",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
        "colour": "#e3dccb",
-       "weight": 0.1
+       "weight": 0.08
       }
      ]
     },

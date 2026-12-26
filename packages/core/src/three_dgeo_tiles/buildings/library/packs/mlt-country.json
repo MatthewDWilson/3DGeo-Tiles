@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mlt-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "mlt-country",
  "name": "Malta",
  "description": "Malta: an almost continuous town of honey-coloured limestone. Terraced houses and maisonettes two or three storeys high with flat roofs, closed timber balconies and painted doors; narrow apartment blocks of four to six storeys built on the plots of demolished houses, with garage doors at the street; converted farmhouses and detached villas at the edges; pitched roofs are all but unknown.",
  "evidence": {
   "survey": "docs/reference/building-styles/MLT.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (MLT.md, 15 sources, 4 of them statistics, taken from news reports because the statistics office refused every request). EU-SILC 2021 (mlt-1) gives inhabited dwellings: 59.5% apartments or maisonettes, 35.8% semi-detached or terraced houses, about 4.7% detached and other. These and the hollow concrete block replacing limestone (mlt-8) set the attached and apartment changes; one social housing block (mlt-5) sets a storey count; towers follow the list of tall buildings (mlt-12). Every weight within a class beyond those, colours, windows and the stone against render split, and the shop, office, industrial and farm classes are the writer's judgement. Nothing is measured from a built site; no person has checked it. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MLT.md); the other colours are still judgement."
+  "note": "Version 0.2.0, revised from the country-level survey (MLT.md, 15 sources, 4 of them statistics, taken from news reports because the statistics office refused every request). EU-SILC 2021 (mlt-1) gives inhabited dwellings: 59.5% apartments or maisonettes, 35.8% semi-detached or terraced houses, about 4.7% detached and other. These and the hollow concrete block replacing limestone (mlt-8) set the attached and apartment changes; one social housing block (mlt-5) sets a storey count; towers follow the list of tall buildings (mlt-12). Every weight within a class beyond those, colours, windows and the stone against render split, and the shop, office, industrial and farm classes are the writer's judgement. Nothing is measured from a built site; no person has checked it. Confidence stays low. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MLT.md); the other colours are still judgement. The closed timber balconies (gallariji) of the old-town house, the Valletta tenement and the old shopfront are `enclosed`, with a balcony palette measured on 10 of the photographs already taken (26 samples: dark bottle green, blue, cream, off-white, maroon; mostly overcast, so darker than the painted timber; docs/reference/building-styles/photos/MLT-balconies.md). Nothing draws balconies yet."
  },
  "no_lidar": {
   "detached_house": {
@@ -1127,7 +1127,30 @@
     },
     "balcony": {
      "share": 0.9,
-     "kind": "closed timber balconies (gallariji), some iron balconies"
+     "kind": "closed timber balconies (gallariji), some iron balconies",
+     "form": "enclosed",
+     "palette": [
+      {
+       "colour": "#3a3c30",
+       "weight": 0.27
+      },
+      {
+       "colour": "#546987",
+       "weight": 0.24
+      },
+      {
+       "colour": "#baa78a",
+       "weight": 0.23
+      },
+      {
+       "colour": "#c0b3a7",
+       "weight": 0.17
+      },
+      {
+       "colour": "#753e3e",
+       "weight": 0.09
+      }
+     ]
     },
     "typical": {
      "storeys": 3,
@@ -2086,7 +2109,30 @@
     },
     "balcony": {
      "share": 0.9,
-     "kind": "closed timber balconies stacked floor on floor"
+     "kind": "closed timber balconies stacked floor on floor",
+     "form": "enclosed",
+     "palette": [
+      {
+       "colour": "#3a3c30",
+       "weight": 0.27
+      },
+      {
+       "colour": "#546987",
+       "weight": 0.24
+      },
+      {
+       "colour": "#baa78a",
+       "weight": 0.23
+      },
+      {
+       "colour": "#c0b3a7",
+       "weight": 0.17
+      },
+      {
+       "colour": "#753e3e",
+       "weight": 0.09
+      }
+     ]
     },
     "typical": {
      "storeys": 5,
@@ -2298,7 +2344,30 @@
     },
     "balcony": {
      "share": 0.9,
-     "kind": "closed timber balconies"
+     "kind": "closed timber balconies",
+     "form": "enclosed",
+     "palette": [
+      {
+       "colour": "#3a3c30",
+       "weight": 0.27
+      },
+      {
+       "colour": "#546987",
+       "weight": 0.24
+      },
+      {
+       "colour": "#baa78a",
+       "weight": 0.23
+      },
+      {
+       "colour": "#c0b3a7",
+       "weight": 0.17
+      },
+      {
+       "colour": "#753e3e",
+       "weight": 0.09
+      }
+     ]
     },
     "typical": {
      "storeys": 3,

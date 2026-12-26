@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "blr-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "blr-country",
  "name": "Belarus",
  "description": "Belarus: a country of apartment blocks, from five-storey walk-ups of white sand-lime brick under low sheet roofs and large-panel slabs to the painted-panel estates and 19-storey towers of Minsk; rebuilt Stalin-era town centres; boarded and bare log village houses, white-brick private houses, recent brick or rendered 'cottages'; asbestos-cement sheet on three pitched roofs in four.",
  "evidence": {
   "survey": "docs/reference/building-styles/BLR.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (BLR.md). One household survey of 2019 gives wall and roof material (blr-1, blr-2), and it moved the house and apartment weights and the roof coverings. Confidence stays low: the counts are unweighted and are of households, not buildings; turning them into weights needs an assumed share of households in houses; and the statistics office could not be reached. Every size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 27 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BLR.md); the other colours are still judgement."
+  "note": "Version 0.2.0, revised from the country-level survey (BLR.md). One household survey of 2019 gives wall and roof material (blr-1, blr-2), and it moved the house and apartment weights and the roof coverings. Confidence stays low: the counts are unweighted and are of households, not buildings; turning them into weights needs an assumed share of households in houses; and the statistics office could not be reached. Every size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 27 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BLR.md); the other colours are still judgement. Version 0.3.1 adds blr-brick-tower, the Minsk brick residential tower of 9 to 16 storeys, with a wall palette from cell-grid readings of brick towers in 2 photographs (Anharskaja red-brown, panoramio 116 salmon and peach; docs/reference/building-styles/photos/BLR.md) and a judged weight of 0.15 taken proportionally from the other tower looks."
  },
  "no_lidar": {
   "detached_house": {
@@ -2538,8 +2538,8 @@
   "tower": [
    {
     "use": "intl-precast-residential-tower",
-    "weight": 0.46,
-    "note": "Large-panel point blocks. Survey: the 19-storey M111-90 tower is numerous in Minsk and other cities, and newer series run to 24 storeys (blr-12, blr-13); storeys 16 to 19, weight .42 to .46.",
+    "weight": 0.391,
+    "note": "Large-panel point blocks. Survey: the 19-storey M111-90 tower is numerous in Minsk and other cities, and newer series run to 24 storeys (blr-12, blr-13); storeys 16 to 19, weight .42 to .46 (0.39 from 0.3.1, after the brick tower took 0.15 of the class).",
     "typical": {
      "storeys": 19
     }
@@ -2547,7 +2547,7 @@
    {
     "id": "blr-monolith-tower",
     "label": "Recent concrete-frame residential tower",
-    "weight": 0.26,
+    "weight": 0.221,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -2647,16 +2647,122 @@
     }
    },
    {
+    "id": "blr-brick-tower",
+    "label": "Brick residential tower of the 1960s to 1980s, 9 to 16 storeys",
+    "weight": 0.15,
+    "eras": "1962-1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a38b80",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9b7f76",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5897b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b49c8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b69b88",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c7b19f",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.45,
+     "height": 0.52,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6f7072",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.9,
+      "gravel": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "concrete balconies, many since glazed"
+    },
+    "typical": {
+     "storeys": 12,
+     "width_m": 24.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.08
+    }
+   },
+   {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.1
+    "weight": 0.085
    },
    {
     "use": "intl-rainscreen-tower",
-    "weight": 0.1
+    "weight": 0.085
    },
    {
     "use": "intl-precast-office-tower",
-    "weight": 0.08
+    "weight": 0.068
    }
   ],
   "industrial_shed": [
