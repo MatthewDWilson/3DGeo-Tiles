@@ -17,9 +17,9 @@ from three_dgeo_tiles.vegetation import nzforest_models as nz
 
 SIZES = {"kauri_mature": "large", "kauri_ricker": "medium", "nikau_palm": "palm"}
 MATERIALS = {
-    "kauri_mature": {"bark", "leaves_broadleaf"},
-    "kauri_ricker": {"bark", "leaves_broadleaf"},
-    "nikau_palm": {"bark_crownshaft", "bark_palm", "leaves_strap"},
+    "kauri_mature": {"bark_agathis", "leaves_broadleaf"},
+    "kauri_ricker": {"bark_agathis", "leaves_broadleaf"},
+    "nikau_palm": {"bark_rhopalostylis", "bark_crownshaft", "bark_palm", "leaves_strap"},
 }
 MAKERS = {"kauri_mature": nz._kauri, "kauri_ricker": nz._ricker, "nikau_palm": nz._nikau}
 
@@ -222,7 +222,7 @@ def test_nikau_green_ringed_stem_and_short_bulging_crownshaft() -> None:
         y_mid = f["top_h"] - f["shaft_len"] / 2
         p = _section(m, f, y_mid, "bark_crownshaft")
         r_mid = float(np.hypot(p[:, 0] - p[:, 0].mean(), p[:, 2] - p[:, 2].mean()).max())
-        q = _section(m, f, 0.5 * (f["top_h"] - f["shaft_len"]), "bark_crownshaft")
+        q = _section(m, f, 0.5 * (f["top_h"] - f["shaft_len"]), "bark_rhopalostylis")
         r_stem = float(np.hypot(q[:, 0] - q[:, 0].mean(), q[:, 2] - q[:, 2].mean()).max())
         assert 1.25 <= r_mid / r_stem <= 1.7, (sd, r_mid / r_stem)
         assert 0.4 <= f["shaft_len"] <= 1.0

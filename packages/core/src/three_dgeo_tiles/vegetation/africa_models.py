@@ -62,7 +62,7 @@ import numpy.typing as npt
 
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
-from three_dgeo_tiles.vegetation.emergent_models import draw, out, raw_top
+from three_dgeo_tiles.vegetation.emergent_models import bark_fallback, draw, out, raw_top, renamed
 from three_dgeo_tiles.vegetation.nzforest_models import cap_crown
 from three_dgeo_tiles.vegetation.rosette_models import _unit
 
@@ -80,6 +80,12 @@ FRUIT = "pods_kigelia"
 #: tints the strap texture; the tree library has no untextured materials).
 MATERIALS: dict[str, dict[str, Any]] = {
     FRUIT: {"texture": "bark.png", "alpha": False, "color": [0.85, 0.8, 0.66, 1.0]},
+    # the quiver tree's own bark (the M12 agent's photo texture, 26 Dec 2026): golden,
+    # papery sheets
+    "bark_aloidendron": {"texture": "bark_aloidendron.png", "alpha": False, "color": [1, 1, 1, 1]},
+}
+TEXTURES: dict[str, Callable[[], bytes]] = {
+    "bark_aloidendron.png": bark_fallback((196, 170, 120), 33),  # pale gold
 }
 
 
@@ -190,7 +196,7 @@ def quiver(seed: int = 331) -> Model:
     """Quiver tree (*Aloidendron dichotomum*): a strongly tapered trunk forking at about
     half its height, then strict binary forks to a rounded crown of blue-green leaf
     rosettes."""
-    return _quiver(seed)[0]
+    return renamed(_quiver(seed)[0], {BARK: "bark_aloidendron"})
 
 
 # --- sausage tree ------------------------------------------------------------------------
