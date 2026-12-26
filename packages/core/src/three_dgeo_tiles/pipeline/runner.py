@@ -287,6 +287,9 @@ def _lock_inputs(ctx: BuildContext, roles: tuple[str, ...]) -> list[dict[str, An
         if e.role in roles:
             doc = e.model_dump(mode="json")
             doc.pop("retrieved_at", None)  # re-resolving the same versions changes nothing
+            # ADR 0128: describes the source, not its data; terrain's own fingerprint
+            # entry says whether streets are measured.
+            doc.pop("native_res_m", None)
             for asset in doc.get("assets", []):
                 # Where a file is cached is not what it holds: the sha256 is (ADR 0028).
                 asset.pop("path", None)
