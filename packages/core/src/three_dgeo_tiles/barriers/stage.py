@@ -195,6 +195,13 @@ class BarriersStage:
     config_key = "barriers"
     style_sections: tuple[str, ...] = ("barrier", "road")
 
+    def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
+        """The gate-gap version, only where the style sets ``barrier.gate_gap_m``."""
+        style = style_of(ctx)
+        if "barrier" not in style.doc or style.section("barrier").get("gate_gap_m") is None:
+            return None
+        return {"gate_gap": rules.GATE_GAP_VERSION}
+
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
     ) -> dict[str, Any]:
@@ -210,11 +217,8 @@ class BarriersStage:
         halo = aoi.buffer(float(cfg["margin_m"]))
 
         entry = ctx.entry_by_role("infrastructure", required=False)
-        mapped = (
-            rules.mapped_barriers(ov.read_records(ctx.asset_file(entry)), spec, halo)
-            if entry is not None
-            else []
-        )
+        records = ov.read_records(ctx.asset_file(entry)) if entry is not None else []
+        mapped = rules.mapped_barriers(records, spec, halo)
 
         road = style.section("road")
         transport = _rows(feats.dir / feats.outputs["transport"]["file"])
@@ -226,6 +230,18 @@ class BarriersStage:
         streets = street_surfaces(
             as_street, road["width_by_class"], float(road["default_width_m"]), clip=halo
         )
+        # An opening at each mapped gate (ADR 0126), only with the style key. The rule
+        # lines below keep clear of the whole mapped line, as without the key.
+        mapped_whole, gate_gaps = mapped, 0
+        gap = spec.get("gate_gap_m")
+        if gap is not None:
+            foot = [
+                t["geometry"]
+                for t in transport
+                if t.get("class") in rules.FOOT_WAY_CLASSES and t["geometry"].intersects(halo)
+            ]
+            gates = rules.gate_points(records, gap, halo, foot)
+            mapped, gate_gaps = rules.open_at_gates(mapped, gates)
         land = _rows(feats.dir / feats.outputs["land"]["file"]) if "land" in feats.outputs else []
         zone = rules.inter(rules.residential_zone(land, rc["residential_classes"]), halo)
         buildings = _rows(feats.dir / feats.outputs["buildings"]["file"])
@@ -240,7 +256,7 @@ class BarriersStage:
                 obstacles.append(t["geometry"].buffer(w / 2))
         if "water" in feats.outputs:
             obstacles += [w["geometry"] for w in _rows(feats.dir / feats.outputs["water"]["file"])]
-        obstacles += [b.line.buffer(float(rc["mapped_clear_m"])) for b in mapped]
+        obstacles += [b.line.buffer(float(rc["mapped_clear_m"])) for b in mapped_whole]
         obs_tree = shapely.STRtree(obstacles)
 
         parcels, parcel_source = self._parcels(ctx, halo, cfg)
@@ -499,6 +515,8 @@ class BarriersStage:
             ),
             "length_km": round(sum(c["length_m"] for c in companion) / 1000, 2),
         }
+        if gap is not None:
+            summary["gate_gaps"] = gate_gaps  # in the halo too, so it can exceed the AOI's
         qa = {
             "summary": summary,
             "by_role_and_type": dict(sorted(counts.items())),

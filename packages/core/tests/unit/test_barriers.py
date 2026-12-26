@@ -362,3 +362,104 @@ def test_ground_elev_is_the_ground_not_the_mesh() -> None:
     z = _ground_along([_shp.LineString([(0, 0), (100, 0)])], ground, 3.0)
     assert len(z) >= 34
     assert float(np.median(z)) == pytest.approx(10.5, abs=0.02)
+
+
+def test_gates_open_mapped_barriers() -> None:
+    """ADR 0126: a mapped gate within 1 m of a mapped barrier cuts an opening in it."""
+    box = shapely.box(X0 - 50, Y0 - 50, X0 + 50, Y0 + 50)
+
+    def rec(rid: str, cls: str, geom: object) -> dict:
+        return {"id": rid, "subtype": "barrier", "class": cls, "geometry": geom}
+
+    recs = [
+        rec("a", "fence", shapely.LineString([(X0, Y0), (X0 + 20, Y0)])),
+        rec("b", "fence", shapely.LineString([(X0, Y0 + 10), (X0 + 20, Y0 + 10)])),
+        rec("g1", "gate", shapely.Point(X0 + 10, Y0 + 0.4)),
+        rec("g2", "lift_gate", shapely.Point(X0 + 1, Y0)),
+        rec("g3", "gate", shapely.Point(X0 + 10, Y0 + 5)),
+        rec("g4", "bollard", shapely.Point(X0 + 5, Y0)),
+        rec("g5", "gate", shapely.Point(X0 + 500, Y0)),
+    ]
+    mapped = rules.mapped_barriers(recs, SPEC, box)
+    gates = rules.gate_points(recs, 3.0, box)
+    assert [(round(x - X0, 1), w) for x, _, w in gates] == [(1.0, 3.0), (10.0, 3.0), (10.0, 3.0)]
+    opened, n = rules.open_at_gates(mapped, gates)
+    assert n == 2 and [b.feature_id for b in opened] == [b.feature_id for b in mapped]
+    a, b = opened
+    # g2 cuts 0 to 2.5 (the line's start), g1 cuts 8.5 to 11.5; fence b is untouched
+    spans = [(round(p.coords[0][0] - X0, 2), round(p.coords[-1][0] - X0, 2)) for p in a.line.geoms]
+    assert spans == [(2.5, 8.5), (11.5, 20.0)]
+    assert b.line.equals(mapped[1].line) and a.type == mapped[0].type
+    # a width by class: a class left out opens nothing
+    by_class = rules.gate_points(recs, {"gate": 1.2}, box)
+    assert [w for *_, w in by_class] == [1.2, 1.2]
+    # the foot width, for a gate on a way for people on foot
+    path = shapely.LineString([(X0 + 10, Y0 - 5), (X0 + 10, Y0 + 2)])
+    on_foot = rules.gate_points(recs, {"gate": 3.8, "lift_gate": 4.0, "foot": 1.2}, box, [path])
+    assert [w for *_, w in on_foot] == [4.0, 1.2, 3.8]
+    # a sliver left at an end is dropped; a fence that is all opening goes
+    line = shapely.LineString([(X0, Y0), (X0 + 1.8, Y0)])
+    short = [rules.Boundary("barrier:x", "paling_fence", "mapped", line)]
+    cut, n = rules.open_at_gates(short, [(X0 + 1.1, Y0, 1.0)])
+    assert n == 1 and cut[0].line.length == pytest.approx(0.6)
+    cut, n = rules.open_at_gates(short, [(X0 + 0.9, Y0, 1.6)])
+    assert n == 1 and cut == []
+    assert rules.open_at_gates(mapped, []) == (mapped, 0)
+    # a closed ring: an opening at its start wraps round the seam, and the rest is one piece
+    ring = shapely.LineString(shapely.box(X0, Y0, X0 + 10, Y0 + 10).exterior.coords)
+    start = ring.coords[0]
+    yard = [rules.Boundary("barrier:r", "paling_fence", "mapped", ring)]
+    cut, n = rules.open_at_gates(yard, [(start[0], start[1], 3.0)])
+    assert n == 1 and cut[0].line.geom_type == "LineString"
+    assert cut[0].line.length == pytest.approx(37.0)
+    assert cut[0].line.distance(shapely.Point(start)) == pytest.approx(1.5)
+    cut, n = rules.open_at_gates(yard, [(X0 + 5, Y0, 3.0)])  # away from the seam
+    assert n == 1 and cut[0].line.length == pytest.approx(37.0)
+
+
+def test_gate_gap_is_a_style_option_no_style_sets() -> None:
+    import json
+
+    import jsonschema
+
+    from three_dgeo_tiles.style import default_style_path
+
+    styles = default_style_path().parent
+    schema = json.loads((styles / "schema.json").read_text())
+    for path in sorted(styles.glob("*.json")):
+        if path.name != "schema.json":
+            assert "gate_gap_m" not in json.loads(path.read_text()).get("barrier", {}), path.name
+    doc = json.loads(default_style_path().read_text())
+    for good in (3.0, {"gate": 1.2, "lift_gate": 3.5, "foot": 1.0}):
+        doc["barrier"]["gate_gap_m"] = good
+        jsonschema.validate(doc, schema)
+    for bad in (0, -1, 40, {}, {"bollard": 1.0}, "wide"):
+        doc["barrier"]["gate_gap_m"] = bad
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(doc, schema)
+
+
+def test_gate_gap_enters_the_fingerprint_only_with_the_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import json
+
+    from three_dgeo_tiles.barriers import stage as bs
+    from three_dgeo_tiles.style import default_style_path
+
+    doc = json.loads(default_style_path().read_text())
+
+    class _Style:
+        def __init__(self, doc: dict) -> None:
+            self.doc = doc
+
+        def section(self, name: str) -> dict:
+            return self.doc[name]
+
+    monkeypatch.setattr(bs, "style_of", lambda ctx: ctx)
+    st = bs.BarriersStage()
+    assert st.extra_fingerprint(_Style(doc)) is None  # type: ignore[arg-type]
+    assert st.extra_fingerprint(_Style({})) is None  # type: ignore[arg-type]
+    on = {**doc, "barrier": {**doc["barrier"], "gate_gap_m": 3.8}}
+    fp = st.extra_fingerprint(_Style(on))  # type: ignore[arg-type]
+    assert fp == {"gate_gap": rules.GATE_GAP_VERSION}

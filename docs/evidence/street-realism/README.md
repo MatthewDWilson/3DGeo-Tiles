@@ -185,3 +185,9 @@ Without (left) and with (right): a stop sign and a give-way sign at Kaiapoi, a g
 
 - **Seen:** each sign stands on the left of its approach and faces the driver. A sign for the opposite direction shows its grey back.
 - **Cost:** at most +0.7% of product size; frame time within the run-to-run spread. Numbers are in ADR 0121.
+
+## Openings at mapped gates (ADR 0126; `barrier.gate_gap_m`; 26 December 2026)
+
+Porirua with the gates of ADR 0125 drawn, without and with the opening in the mapped fence.
+
+![A fence through its gate, and the fence opened](gate-gaps/pairs.jpg)

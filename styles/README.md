@@ -158,6 +158,20 @@ Both are style options inside `furniture`; without them there are none.
 - **Bicycle stands:** placed like other mapped furniture. `single` is used where the map gives a capacity of 1 or 2; everything else gets `default`.
 - **Not drawn:** traffic signals.
 
+## Openings at mapped gates (ADR 0126)
+
+A style option inside `barrier`; without it a mapped fence runs through its gates.
+
+```json
+"barrier": {
+  "gate_gap_m": {"gate": 3.8, "swing_gate": 3.8, "lift_gate": 4.0, "foot": 1.2}
+}
+```
+
+- **What:** a mapped barrier is cut for this width at each mapped gate within 1 m of it. One number serves every gate; a map gives a width by class, and `foot` is the width for a gate on a footway, path or cycleway.
+- **Not opened:** generated (parcel-inferred) barriers, and anything at a block, bollard or cycle barrier.
+- **With `furniture.gates`:** keep the widths in step with the gate models (3.8 m and 1.2 m).
+
 ## Pedestrian crossings (workstream H, ADR 0119)
 
 Mapped pedestrian crossings are a style option: without `road.markings.crossings` there are none, and the transport layer is what it was.
