@@ -64,9 +64,11 @@ def _lines(geom: BaseGeometry) -> list[BaseGeometry]:
 
 
 def marking_lines(
-    row: Mapping[str, Any], width: float, spec: Mapping[str, Any]
+    row: Mapping[str, Any], width: float, spec: Mapping[str, Any], reserved: float = 0.0
 ) -> list[tuple[float, str]]:
-    """``[(offset_m, "solid" | "dashed" | "lane")]`` across a road (left positive)."""
+    """``[(offset_m, "solid" | "dashed" | "lane")]`` across a road (left positive).
+    ``reserved``: width on each side that is not for traffic lanes (a parking strip,
+    ADR 0129), so an arterial's lane lines are set out on what is left."""
     scheme = (spec.get("by_class") or {}).get(row.get("class"))
     if scheme is None or width < float(spec["min_width_m"]):
         return []
@@ -83,9 +85,10 @@ def marking_lines(
     out = [(0.0, "dashed")]
     if scheme == "arterial":
         out += edges
-        per_side = max(1, int((edge) // lane))
+        room = edge - reserved
+        per_side = max(1, int((room) // lane))
         if per_side > 1:
-            step = edge / per_side
+            step = room / per_side
             for k in range(1, per_side):
                 out += [(k * step, "lane"), (-k * step, "lane")]
     else:
@@ -108,13 +111,14 @@ def _dashes(line: BaseGeometry, dash: float, gap: float) -> list[BaseGeometry]:
 
 def road_markings(line: BaseGeometry, row: Mapping[str, Any], width: float,
                   spec: Mapping[str, Any], mouths: BaseGeometry | None = None,
-                  extra: Sequence[BaseGeometry] = ()) -> BaseGeometry:  # fmt: skip
+                  extra: Sequence[BaseGeometry] = (),
+                  reserved: float = 0.0) -> BaseGeometry:  # fmt: skip
     """The marking polygons of one road segment (possibly empty).
 
     ``mouths``: areas where the edge lines are cut (junction mouths). ``extra``:
     further marking polygons of this road (give-way lines).
     """
-    plan = marking_lines(row, width, spec)
+    plan = marking_lines(row, width, spec, reserved)
     if not plan and not extra:
         return shapely.Polygon()
     half = float(spec["line_width_m"]) / 2

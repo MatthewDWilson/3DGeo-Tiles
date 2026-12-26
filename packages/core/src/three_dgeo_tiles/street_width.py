@@ -35,7 +35,7 @@ log = get_logger(__name__)
 FloatArray = npt.NDArray[np.float64]
 Sampler = Callable[[FloatArray, FloatArray], FloatArray]
 
-VERSION = "1"
+VERSION = "2"
 
 DEFAULTS: dict[str, float] = {
     "step_m": 5.0,  # spacing of the cross-sections along the part
@@ -288,7 +288,9 @@ def measure_streets(
     """One measured width a street, and a summary. ``transport`` is the road feature
     records; ``sampler_for`` gives the ground sampler for a part. A street is a public
     street without a mapped width (a mapped width wins); its width is the median of the
-    widths of its measured at-grade parts. Rows sorted by feature id, widths to 0.01 m."""
+    widths of its measured at-grade parts. ``left_m`` and ``right_m`` are the medians of
+    the parts' gutter offsets either side of the mapped centreline (left of its
+    direction), before the cap. Rows sorted by feature id, widths to 0.01 m."""
     s = settings_of(road)
     assert s is not None
     rows: list[dict[str, Any]] = []
@@ -303,6 +305,7 @@ def measure_streets(
             continue
         class_w = float(road["width_by_class"].get(str(cls), road["default_width_m"]))
         widths: list[float] = []
+        sides: list[tuple[float, float]] = []
         sections = 0
         for geom in at_grade_parts(rec):
             for part in parts(geom, s["min_part_m"]):
@@ -311,6 +314,7 @@ def measure_streets(
                 if m is None or m.width_m < class_w:
                     continue
                 widths.append(min(m.width_m, s["max_widen"] * class_w))
+                sides.append((m.left_m, m.right_m))
                 sections += m.sections
                 measured_length += part.length
         streets += 1
@@ -320,6 +324,8 @@ def measure_streets(
                     "feature_id": str(rec.get("feature_id")),
                     "width_m": round(float(np.median(widths)), 2),
                     "class_width_m": class_w,
+                    "left_m": round(float(np.median([a for a, _ in sides])), 2),
+                    "right_m": round(float(np.median([b for _, b in sides])), 2),
                     "parts": len(widths),
                     "sections": sections,
                 }

@@ -204,6 +204,8 @@ def measured_street_widths(
         "feature_id": "string",
         "width_m": "float64",
         "class_width_m": "float64",
+        "left_m": "float64",
+        "right_m": "float64",
         "parts": "int32",
         "sections": "int32",
     }

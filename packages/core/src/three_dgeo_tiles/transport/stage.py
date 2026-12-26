@@ -46,7 +46,12 @@ from three_dgeo_tiles.detail import DETAIL_VERSION, normal_map_png, speckle_gain
 from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSlot, TextureSpec
-from three_dgeo_tiles.layout import apply_street_widths, at_grade_parts, street_widths
+from three_dgeo_tiles.layout import (
+    apply_street_widths,
+    at_grade_parts,
+    street_sides,
+    street_widths,
+)
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -82,6 +87,7 @@ from three_dgeo_tiles.tiles.tileset import (
     write_json,
 )
 from three_dgeo_tiles.transport import crossings as crossings_mod
+from three_dgeo_tiles.transport import parking as parking_mod
 from three_dgeo_tiles.transport.bridges import (
     DECK,
     GROUND,
@@ -628,7 +634,11 @@ class TransportStage:
         }
         crossing_points = self._crossing_points(ctx, cfg, halo)
         crossing_stats: dict[str, int] = {}
-        marks = self._markings(rows, cfg, halo, crossing_points, crossing_stats)
+        parking_stats: dict[str, Any] = {}
+        sides = street_sides(terr) if (cfg.get("markings") or {}).get("parking") else {}
+        marks = self._markings(
+            rows, cfg, halo, crossing_points, crossing_stats, sides, parking_stats
+        )
         kerbs: dict[str, str] = {}
         if cfg.get("kerb"):  # ADR 0112: along paved roads of the listed classes
             kspec = cfg["kerb"]
@@ -858,6 +868,8 @@ class TransportStage:
             ),
             "triangles": n_mark_tris,
         }
+        if cfg["markings"].get("parking"):  # ADR 0129; only when on
+            qa["parking_strips"] = parking_stats
         if cfg["markings"].get("crossings"):  # ADR 0119; only when on
             qa["crossings"] = {
                 "mapped": len(crossing_points),
@@ -915,8 +927,12 @@ class TransportStage:
         halo: BaseGeometry,
         crossing_points: Sequence[tuple[str, float, float, str]] = (),
         crossing_stats: dict[str, int] | None = None,
+        sides: Mapping[str, tuple[float, float]] | None = None,
+        parking_stats: dict[str, Any] | None = None,
     ) -> dict[str, str]:
-        """WKB of each road's marking polygons (ADR 0032); roads without any are left out."""
+        """WKB of each road's marking polygons (ADR 0032); roads without any are left out.
+        ``sides``: the measured gutter offsets of the measured streets, for the parking
+        strips (ADR 0129); ``parking_stats`` is filled with their counts."""
         spec = cfg.get("markings") or {}
         if not spec.get("by_class"):
             return {}
@@ -946,11 +962,16 @@ class TransportStage:
                 crossing_stats["roads"] = len(cross)
                 crossing_stats["polygons"] = sum(len(v) for v in cross.values())
         clear = shapely.union_all([a for v in areas.values() for a in v]) if areas else None
+        strips = TransportStage._parking_strips(rows, roads, cfg, mouths, sides, parking_stats)
         out = {}
         for fid, line in lines.items():
             rec = rows[fid]
             extra = [robust_intersection(g, halo) for g in give.get(fid, [])]
-            g = road_markings(line, rec, width_for(rec, cfg), spec, mouths.get(fid), extra)
+            reserved, strip_polys = strips.get(fid, (0.0, []))
+            extra += [robust_intersection(g, halo) for g in strip_polys]
+            g = road_markings(
+                line, rec, width_for(rec, cfg), spec, mouths.get(fid), extra, reserved
+            )
             # every road's lines stop at a crossing, also a neighbour's (ADR 0119)
             if clear is not None and not g.is_empty and g.intersects(clear):
                 g = polygonal(shapely.difference(g, clear), min_area=0.0)
@@ -959,6 +980,75 @@ class TransportStage:
                 g = polygonal(shapely.union_all([g, *bars]), min_area=0.0)
             if not g.is_empty:
                 out[fid] = shapely.to_wkb(g, hex=True)
+        return out
+
+    @staticmethod
+    def _parking_strips(
+        rows: Mapping[str, Mapping[str, Any]],
+        roads: Sequence[Road],
+        cfg: Mapping[str, Any],
+        mouths: Mapping[str, BaseGeometry],
+        sides: Mapping[str, tuple[float, float]] | None,
+        stats: dict[str, Any] | None,
+    ) -> dict[str, tuple[float, list[BaseGeometry]]]:
+        """``road id -> (strip width, marking polygons)`` of the kerbside parking strips
+        (ADR 0129): on the at-grade marked streets that were measured, by rule. Empty
+        unless the style has ``road.markings.parking``."""
+        spec = cfg.get("markings") or {}
+        s = parking_mod.settings(spec.get("parking"))
+        if s is None:
+            return {}
+        classes = s.get("classes") or [
+            c for c, scheme in sorted(spec["by_class"].items()) if scheme != "divided"
+        ]
+        at_junction = parking_mod.junction_ends({r.fid: r.line for r in roads})
+        out: dict[str, tuple[float, list[BaseGeometry]]] = {}
+        length: dict[str, float] = {}
+        for r in roads:
+            rec = rows[r.fid]
+            if rec.get("is_bridge") is True or rec.get("is_tunnel") is True:
+                continue
+            outcome, strip, on = parking_mod.strip_plan(
+                rec, r.width, (sides or {}).get(r.fid), classes, s
+            )
+            length[outcome] = length.get(outcome, 0.0) + float(r.line.length)
+            if outcome != parking_mod.DRAWN:
+                continue
+            polys = parking_mod.strip_marks(
+                r.line,
+                r.width,
+                strip,
+                on,
+                s,
+                bays=rec.get("class") in s["bay_classes"],
+                line_width=float(spec["line_width_m"]),
+                kerb_inset=float(spec["edge_inset_m"]),
+                at_junction=at_junction[r.fid],
+                mouths=mouths.get(r.fid),
+            )
+            if polys:
+                out[r.fid] = (strip, polys)
+        if stats is not None:
+            measured = sum(v for k, v in length.items() if k != parking_mod.NOT_MEASURED)
+            stats.update(
+                {
+                    "roads": len(out),
+                    "length_m": {k: round(v, 1) for k, v in sorted(length.items())},
+                    # of the measured street length wide enough for strips, the share
+                    # left without them because the two gutters are not evenly placed
+                    "lopsided_share": round(
+                        length.get(parking_mod.LOPSIDED, 0.0)
+                        / max(
+                            length.get(parking_mod.LOPSIDED, 0.0)
+                            + length.get(parking_mod.DRAWN, 0.0),
+                            1e-9,
+                        ),
+                        3,
+                    )
+                    if measured
+                    else None,
+                }
+            )
         return out
 
     @staticmethod
