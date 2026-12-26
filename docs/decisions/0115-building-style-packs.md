@@ -189,3 +189,24 @@ Agreed between `styles` (proposal, at `procgen`'s request) and the Phase 2 agent
 - **`balcony.form`:** optional, `open` (a slab and railing) or `enclosed` (a closed box). Absent means `open`, written as the schema default, so a renderer change can't silently move every look.
 - **`balcony.palette`:** optional, the shape of `wall.palette` (1 to 6 colours whose weights sum to 1, checked by `check_pack`). It is drawn per building from the look's own named `balcony` seed sub-stream, so existing draws don't shift. Absent means the renderer's documented fallback colour, which the renderer's ADR defines.
 - **Products:** unchanged. No look uses the fields yet, and nothing draws balconies yet.
+
+## Amendment, 27 December 2026: step 3, the template functions
+
+The owner approved step 3 on hub #41 (26 December 2026, 18:50Z). Split as in §9: `styles` writes the pure functions in `buildings/templates.py`, and the Phase 2 agent wires them into the buildings stage in a separate PR, which carries the P2 item on #23 (`lod`, `reconstruction_method`).
+
+- **The rectangle:** `fit_rectangle` takes the footprint's minimum rotated rectangle. It accepts only single polygons without holes; a courtyard or a multipolygon keeps today's flat block.
+  - The longer side comes first, and the angle is reduced to [0, π). The angle, centre and sides are rounded to 1e-9, so that ties on square footprints cannot flip the axis between platforms.
+  - `rectangularity` is the footprint's area over the rectangle's. Below 0.85 (`MIN_RECTANGULARITY`) the roof stays flat.
+- **The solid stands on the rectangle, not the mapped outline.** It is built on the rectangle scaled to the footprint's area (`RectFit.scaled_to`), so area and volume stay honest. At rectangularity 0.85 its walls can stand up to about a metre off the mapped outline.
+  - `RectFit.overhang(fp)` is the share of the scaled rectangle outside the footprint. The wiring falls back to the flat block above a cap (about 0.08) and records why.
+  - The companion footprint keeps the mapped outline either way.
+- **The draw:** `draw_no_lidar` draws storeys from the pack's `no_lidar` entry on one stream and the roof form, then the pitch, on another.
+  - The stage seeds them as `<fid>/pack-storeys` and `<fid>/pack-roof-form`.
+  - Keys are taken in a fixed order, so the order of the pack file does not matter.
+  - The pitch is drawn even for a flat roof, so a stream's use never depends on the form.
+  - A test pins the values for fixed seeds.
+- **The height:** where observed neighbours exist, their median still wins, as for every unobserved footprint today. The eaves sit half the roof's rise below it, at least 2.4 m, so the building's mean height is the neighbours'. With no neighbours, the eaves are `storeys × storey_m`, in place of the 6 m default.
+- **The forms:** flat, shed, gable and hip, the four the pack schema allows. `placed_solid` returns walls and roof in world coordinates, wound outwards, without a floor (as `extrude`). `RectFit.floor` closes it.
+  - Tests check that, with the floor, every solid is closed and 2-manifold (every edge in exactly two faces, in opposite directions) with outward faces.
+  - They cover each form, five angles, and oblong and square plans.
+- **Products:** unchanged until the wiring merges. Nothing in a build calls these functions yet.
