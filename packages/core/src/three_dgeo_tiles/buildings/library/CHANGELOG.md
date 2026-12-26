@@ -1,5 +1,13 @@
 # Building style library: changelog
 
+## 0.19.0 — 2026-12-26
+
+- New Zealand regional packs (Auckland, Wellington, Canterbury, Otago-Southland, West Coast, provincial North Island): wall and roof colours checked against 76 sampled Wikimedia Commons photographs. Canterbury (surveyed) becomes 0.3.0; the five drafts become 0.1.1. Examples: red roofs in Wellington's inner suburbs; grey-green and green villa roofs in Auckland and Canterbury; paler, more orange terracotta in Otago-Southland; strong render colours on West Coast shops. Commons leans towards heritage villas, so no dark or black share was reduced (black houses are common in New Zealand), and the brick share is not settled.
+
+## 0.18.0 — 2026-12-26
+
+- Shared looks: the measured mid-grey of Chișinău precast panels (#878f96) added at 0.10 to `intl-precast-slab-block` and `intl-precast-residential-tower`, the other colours scaled. Evidence: two photographs (docs/reference/building-styles/photos/MDA.md); one city, so a tenth share only. Packs that override these palettes (Poland, Czechia, Slovakia and others) are unchanged.
+
 ## 0.17.0 — 2026-12-26
 
 - Fiji, Papua New Guinea, Solomon Islands, Vanuatu, Samoa, Tonga, Burkina Faso, DR Congo, Libya, Mali, Sudan, Yemen, the United Arab Emirates and Belarus (pack version 0.3.0): wall and roof colours of the commoner looks checked against 155 sampled Wikimedia Commons photographs, and the corrections extended to 19 more looks sharing a corrected palette. All 128 country packs are now photo-checked. Examples: weathered iron and painted timber in Fiji and Samoa; darker banco and greyer thatch in Burkina Faso; browner village brick in DR Congo; warm sand render in Libya; salmon blocks in Bamako; buff brick in Sudan; Sana'a bare brick; pale grey fibre-cement village roofs and browner red metal in Belarus. The Pacific and Sahel samples are thin (4 to 12 photos) and largely eye judgement, which is not applied; their changes are at half share. Sahel readings are grid readings only.

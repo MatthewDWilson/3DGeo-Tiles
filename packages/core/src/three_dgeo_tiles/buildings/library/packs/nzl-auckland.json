@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-auckland",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "nzl-auckland",
  "name": "Auckland, New Zealand",
  "description": "Auckland: timber villa and bungalow inner suburbs, brick and weatherboard post-war suburbs, plaster-clad houses of 1988 to 2004, more two-storey houses, townhouse terraces and apartments than anywhere else in the country, and the largest centre of towers.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
   "confidence": "low",
-  "note": "Mostly the nzl-canterbury looks with other weights. Dwelling-type and age shares are census statistics; the survey has no Auckland split of wall or roof materials (its row copies the national BRANZ shares), so the split between looks, the colours and every non-residential weight are judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+  "note": "Mostly the nzl-canterbury looks with other weights. Dwelling-type and age shares are census statistics; the survey has no Auckland split of wall or roof materials (its row copies the national BRANZ shares), so the split between looks, most colours and every non-residential weight are judgement. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 15 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-AUCKLAND.md); the other colours are still judgement.",
   "measured": [
    "Roof colours from the Auckland product, all 52,485 buildings together (docs/reference/building-styles/measured.md); the product records no archetypes."
   ]
@@ -168,7 +168,7 @@
      "fallback_palette": [
       {
        "colour": "#8a8a88",
-       "weight": 0.24
+       "weight": 0.21
       },
       {
        "colour": "#6e7271",
@@ -189,6 +189,10 @@
       {
        "colour": "#4c5558",
        "weight": 0.11
+      },
+      {
+       "colour": "#6c4b4b",
+       "weight": 0.03
       }
      ]
     }
@@ -239,7 +243,7 @@
      "fallback_palette": [
       {
        "colour": "#8a8a88",
-       "weight": 0.24
+       "weight": 0.23
       },
       {
        "colour": "#6e7271",
@@ -255,11 +259,15 @@
       },
       {
        "colour": "#afa59d",
-       "weight": 0.14
+       "weight": 0.1
       },
       {
        "colour": "#4c5558",
        "weight": 0.11
+      },
+      {
+       "colour": "#8a9c94",
+       "weight": 0.05
       }
      ]
     }

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-west-coast",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "nzl-west-coast",
  "name": "West Coast, New Zealand",
  "description": "Greymouth, Westport, Hokitika, Reefton and the glacier townships: the oldest and smallest houses in the country, almost all detached, in weatherboard, fibre-cement sheet and corrugated iron under corrugated-iron gable roofs, with small one- and two-storey town centres.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
   "confidence": "low",
-  "note": "Mostly the nzl-canterbury looks with other weights. Age (34.5% of homes from before 1950), house size and dwelling types are statistics; roof forms and colours are measured at Franz Josef; the survey found no description of materials, so wall and roof shares and the split between looks are judgement. Apartments, offices and towers are practically absent: those looks are here only because every class needs them. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+  "note": "Mostly the nzl-canterbury looks with other weights. Age (34.5% of homes from before 1950), house size and dwelling types are statistics; roof forms and colours are measured at Franz Josef; the survey found no description of materials, so wall and roof shares and the split between looks are judgement. Apartments, offices and towers are practically absent: those looks are here only because every class needs them. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-WEST-COAST.md); the other colours are still judgement.",
   "measured": [
    "Roof colours and roof forms from the Franz Josef product, 671 buildings, 57 of them detached houses (docs/reference/building-styles/measured.md): one small tourist township."
   ]
@@ -305,7 +305,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.35
+       "weight": 0.31
       },
       {
        "colour": "#e3dccb",
@@ -330,6 +330,10 @@
       {
        "colour": "#3d3f41",
        "weight": 0.07
+      },
+      {
+       "colour": "#8d7b62",
+       "weight": 0.04
       }
      ]
     },
@@ -953,6 +957,28 @@
     "use": "rendered-shop",
     "weight": 0.2,
     "note": "The footpath veranda is given as a full-width canopy 3 m deep, hung from the front wall below the parapet.",
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.33
+     },
+     {
+      "colour": "#e3dccb",
+      "weight": 0.32
+     },
+     {
+      "colour": "#c9b38c",
+      "weight": 0.28
+     },
+     {
+      "colour": "#e0855a",
+      "weight": 0.04
+     },
+     {
+      "colour": "#3f8a7a",
+      "weight": 0.03
+     }
+    ],
     "roof": {
      "fallback_palette": [
       {

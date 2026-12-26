@@ -1,6 +1,6 @@
 {
  "files": {
-  "VERSION": "02d38e98e88f4a8dc2ea40dbb769338601066fc94920b52882a14f21ad97f7ee",
+  "VERSION": "06c53dd4f22b2e0038ca2bb9af32cc1ab7e69898d99cc3bfa22bd965f21aac8f",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
   "national/bra.json": "e9763836d1ad611232c905a9f433efb7dc234cf9b51519777531c135dec1540c",
@@ -151,12 +151,12 @@
   "packs/nld-country.json": "1a8515a0c6fc31e3d79e9123baa36882c5eb17a48f93f6e5c5f52fd9850f20f3",
   "packs/nor-country.json": "b43477422e88d8b53a503917b3775e573b8e187328eba315f4ca268b67d4f980",
   "packs/npl-country.json": "c9db600825cd60760d648dadf09ea677c57d4072aac794924b50f1e3508978c0",
-  "packs/nzl-auckland.json": "c9eee8f3d90be875e51285aead27d379916b8473c3bfd1ca7769bb9d7a219f06",
-  "packs/nzl-canterbury.json": "56353e04c6e5216bdf78968207307e1204160111390470fc4f94cabff6d42ece",
-  "packs/nzl-otago-southland.json": "1480d51dd21e55bcf49bab5d7f82a9bcf10ae6aab95f26af6daf79a85f8c0114",
-  "packs/nzl-provincial-north.json": "0bc1e783c3a973d77caa30d460b128e9fdb623671fa019629b0895a0967b3d38",
-  "packs/nzl-wellington.json": "bbf70fc3dcd2d803df48097cefbfbac99121cd3b38405120f4a058a442c1517f",
-  "packs/nzl-west-coast.json": "c57f3ded722e6290042ae62e39e42753d7d1d1ff364ae98f000ff8765c13a14c",
+  "packs/nzl-auckland.json": "bb240c32022fffa12c475474ecb1b03cc8742763a420d780da76796bff52af57",
+  "packs/nzl-canterbury.json": "5a8d771ab10227c2cebd08b056829aaa50c5d2dcfe35e5021ea8d45d800824f3",
+  "packs/nzl-otago-southland.json": "3c49b6b9b39c6e6a7e2868b8f5b469a96ebeb1e54df28c655d617c17f4b3df0b",
+  "packs/nzl-provincial-north.json": "be4d69cae9b171fd62de6ab324dbf509db5d5c4dd2f33c702c9396a221f948cf",
+  "packs/nzl-wellington.json": "aecb93022e9eacbc114dc18799c10dbd0fe570106a3b544c755332c777782b42",
+  "packs/nzl-west-coast.json": "9671ee3a742c5c04fcf1855a7251f426b38f1282614db1c4c2ffc64d7fb54005",
   "packs/omn-country.json": "298f537342a2c84935675fe38420521e5f8bd04435e13d20e40702c8dc9803cf",
   "packs/pak-country.json": "77c20ab6ae2e38282577480c3b487c2fb708a4012fee70a7803de26c2eea3f93",
   "packs/pan-country.json": "51ea521b8305e1179481e4b9d384e47f1561414d2278263ea4f1c9ea7c0f2012",
@@ -211,8 +211,8 @@
   "packs/zaf-country.json": "36c963518d0675f5e2cf8dc26eb661ddf1085c5ff1d77bce058df4daea701d8a",
   "packs/zmb-country.json": "614c8c8e9a7de1734290257fe4a5fd6762227e3fcf2589cf311d5fb709212717",
   "packs/zwe-country.json": "4a0ea8ce348d9463fcae623e1e4b2281bb59084338ad03a6a2ec6944980d5422",
-  "shared.json": "1cbb5dbdbe97995d2f4a4cf96f517ae1b71eb7f6af2dec6f139818ea8f080562"
+  "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.17.0"
+ "version": "0.19.0"
 }
