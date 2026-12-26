@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.177.0] — 2026-12-27
+
+- Building-style survey (workstream I): ADR 0130 answers the survey's eight method questions. The class tables gain three columns, `stock_basis`, `evidence_detail` and `wall_basis`, which the join script checks, filled row by row from each note (1,170, 296 and 171 of 1,498 rows). FINDINGS.md marks the regional packs, step 3 and the method questions done. Documentation and survey tables only.
+
 ## [0.175.0] — 2026-12-27
 
 - Building styles (workstream I, library 0.30.0): every pack's `no_lidar` gains an `outbuilding` entry, so the ADR 0115 step 3 templates (#219) also cover unobserved sheds, garages and stores when a style names a pack. One storey (a tenth two) of 2.6 m, with the roof forms of the pack's farm buildings and hip counted as gable. This is judgement, and each pack note says so. Products unchanged unless a style names a pack.
