@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "dom-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "dom-country",
  "name": "Dominican Republic",
  "description": "The Dominican Republic as a whole: houses of rendered concrete block painted in strong or pastel colours behind iron grilles, with a front gallery and a carport, under a zinc roof or a flat concrete slab; brightly painted board houses under zinc in the countryside and old town quarters; four-storey walk-up apartment buildings; many painted concrete residential towers in Santo Domingo.",
  "evidence": {
   "survey": "docs/reference/building-styles/DOM.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/DOM.md). Resting on statistics: block, board and zinc-walled houses, and houses under zinc against houses under a slab (2022 census, all occupied dwellings by wall and roof material, with apartments taken out by the compiler's estimate; dom-1, dom-2, dom-5); block against board farm dwellings (the census's rural counts, dom-1, dom-2); the lead of the two-level house among attached houses (duplex houses, dom-5). The census figures are taken from newspapers that reproduce the statistics office's tables. Still judgement: every weight among flats, shops, offices, towers and sheds, and every colour, window, roof form and size. No photograph was viewed, nothing is measured from a built site and no person has checked it. Weighted by where people live (greater Santo Domingo most, then Santiago and the Cibao)."
+  "note": "Revised from the country survey (docs/reference/building-styles/DOM.md). Resting on statistics: block, board and zinc-walled houses, and houses under zinc against houses under a slab (2022 census, all occupied dwellings by wall and roof material, with apartments taken out by the compiler's estimate; dom-1, dom-2, dom-5); block against board farm dwellings (the census's rural counts, dom-1, dom-2); the lead of the two-level house among attached houses (duplex houses, dom-5). The census figures are taken from newspapers that reproduce the statistics office's tables. Still judgement: every weight among flats, shops, offices, towers and sheds, and the colours other than those checked against photographs (below), every window, roof form and size. Nothing is measured from a built site and no person has checked it. Weighted by where people live (greater Santo Domingo most, then Santiago and the Cibao). Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/DOM.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -137,7 +137,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.18
+       "weight": 0.16
       },
       {
        "colour": "#f0e2c0",
@@ -182,6 +182,10 @@
       {
        "colour": "#d98a3c",
        "weight": 0.03
+      },
+      {
+       "colour": "#3f8a5a",
+       "weight": 0.02
       }
      ]
     },
@@ -274,7 +278,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.18
+       "weight": 0.16
       },
       {
        "colour": "#f0e2c0",
@@ -319,6 +323,10 @@
       {
        "colour": "#d98a3c",
        "weight": 0.03
+      },
+      {
+       "colour": "#3f8a5a",
+       "weight": 0.02
       }
      ]
     },
@@ -424,7 +432,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.18
+       "weight": 0.16
       },
       {
        "colour": "#f0e2c0",
@@ -469,6 +477,10 @@
       {
        "colour": "#d98a3c",
        "weight": 0.03
+      },
+      {
+       "colour": "#3f8a5a",
+       "weight": 0.02
       }
      ]
     },
@@ -570,8 +582,8 @@
      "material": "timber_board_vertical",
      "palette": [
       {
-       "colour": "#7fc4c0",
-       "weight": 0.16
+       "colour": "#6aa09a",
+       "weight": 0.08
       },
       {
        "colour": "#e88a9a",
@@ -579,31 +591,43 @@
       },
       {
        "colour": "#e6c25a",
-       "weight": 0.12
+       "weight": 0.11
       },
       {
        "colour": "#5d9fd0",
-       "weight": 0.12
-      },
-      {
-       "colour": "#8fc47a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.12
-      },
-      {
-       "colour": "#f2a98a",
        "weight": 0.1
       },
       {
+       "colour": "#8fc47a",
+       "weight": 0.11
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.11
+      },
+      {
+       "colour": "#f2a98a",
+       "weight": 0.09
+      },
+      {
        "colour": "#a9c7dc",
+       "weight": 0.07
+      },
+      {
+       "colour": "#908377",
+       "weight": 0.05
+      },
+      {
+       "colour": "#87959d",
+       "weight": 0.05
+      },
+      {
+       "colour": "#7fc4c0",
        "weight": 0.08
       },
       {
        "colour": "#8a7a66",
-       "weight": 0.06
+       "weight": 0.03
       }
      ]
     },
@@ -1019,7 +1043,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.18
+       "weight": 0.16
       },
       {
        "colour": "#f0e2c0",
@@ -1064,6 +1088,10 @@
       {
        "colour": "#d98a3c",
        "weight": 0.03
+      },
+      {
+       "colour": "#3f8a5a",
+       "weight": 0.02
       }
      ]
     },
@@ -1161,7 +1189,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.18
+       "weight": 0.16
       },
       {
        "colour": "#f0e2c0",
@@ -1206,6 +1234,10 @@
       {
        "colour": "#d98a3c",
        "weight": 0.03
+      },
+      {
+       "colour": "#3f8a5a",
+       "weight": 0.02
       }
      ]
     },
@@ -2190,7 +2222,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.18
+       "weight": 0.16
       },
       {
        "colour": "#f0e2c0",
@@ -2235,6 +2267,10 @@
       {
        "colour": "#d98a3c",
        "weight": 0.03
+      },
+      {
+       "colour": "#3f8a5a",
+       "weight": 0.02
       }
      ]
     },
