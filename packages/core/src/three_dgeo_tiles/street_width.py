@@ -6,13 +6,15 @@ each side and steps up at the kerb. Cross-sections of the ground model along a s
 part therefore give its width where both gutters show (ADR 0128).
 
 The measuring is a pure function of a centreline and a height sampler. The terrain
-stage runs it where the style sets ``road.measured_width`` and writes one width a
-street (``street_widths.parquet``); ``layout.apply_street_widths`` hands those widths
-to every stage that reads the road features.
+stage runs it on every site that has LiDAR, unless the style sets
+``road.measured_width`` to false, and writes one width a street
+(``street_widths.parquet``). ``layout.apply_street_widths`` hands those widths to
+every stage that reads the road features.
 """
 
 from __future__ import annotations
 
+import functools
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -25,6 +27,10 @@ from affine import Affine
 from shapely.geometry import LineString
 
 from three_dgeo_tiles.layout import MINOR_CLASSES, at_grade_parts
+from three_dgeo_tiles.logging import get_logger
+from three_dgeo_tiles.sources.config import SourceConfigError, load_descriptors
+
+log = get_logger(__name__)
 
 FloatArray = npt.NDArray[np.float64]
 Sampler = Callable[[FloatArray, FloatArray], FloatArray]
@@ -47,6 +53,13 @@ DEFAULTS: dict[str, float] = {
     "max_widen": 2.5,  # a measured width is at most this many times the class width
     "min_part_m": 30.0,  # shorter street parts are not measured
 }
+
+#: Streets are measured where the ground model's own grid is this fine, metres.
+MEASURE_MAX_PIXEL_M = 1.0
+
+#: Terrain is conditioned for a road this far beyond a measured street's edge (the
+#: fixed corridor of ADR 0030 is narrower than the widest measured street).
+CORRIDOR_MARGIN_M = 1.0
 
 #: The file the terrain stage writes, and its key in the stage's outputs.
 FILE = "street_widths.parquet"
@@ -139,21 +152,22 @@ def cross_sections(
 def _gutter(
     profile: FloatArray, off: FloatArray, side: int, s: Mapping[str, float]
 ) -> float | None:
-    """Offset of the gutter on one side of a profile (``side`` 1 left, -1 right): the
-    lowest point within the search range, if the ground rises behind it."""
+    """Offset of the gutter on one side of a profile (``side`` 1 left, -1 right): going
+    out from the centreline, the first low point with the ground rising behind it (the
+    kerb). The ground beyond may fall away again, as on an embankment."""
     out = side * off
     idx = np.flatnonzero((out >= s["min_offset_m"]) & (out <= s["max_offset_m"]))
     idx = idx[np.argsort(out[idx], kind="stable")]
     z = profile[idx]
-    i = int(np.argmin(z))
-    behind = np.flatnonzero(
-        (side * off > out[idx[i]]) & (side * off <= out[idx[i]] + s["rise_within_m"])
-    )
-    if z[i] > -s["min_drop_m"] or not len(behind):
-        return None
-    if float(profile[behind].max() - z[i]) < s["min_rise_m"]:
-        return None
-    return float(out[idx[i]])
+    for i in range(len(idx)):
+        if z[i] > -s["min_drop_m"] or (i > 0 and z[i - 1] < z[i]):
+            continue  # not below the crown, or the ground is rising here already
+        behind = np.flatnonzero((out > out[idx[i]]) & (out <= out[idx[i]] + s["rise_within_m"]))
+        if not len(behind) or profile[behind].min() < z[i]:
+            continue  # the ground still falls behind it
+        if float(profile[behind].max() - z[i]) >= s["min_rise_m"]:
+            return float(out[idx[i]])
+    return None
 
 
 def measure(
@@ -198,23 +212,60 @@ def street_width(
 
 def settings_of(road: Mapping[str, Any]) -> dict[str, float] | None:
     """The measuring settings of a style's ``road`` section, or None where the style
-    does not ask for measured widths (``road.measured_width``: true, or an object that
-    overrides some of ``DEFAULTS``)."""
-    spec = road.get("measured_width")
-    if not spec:
+    switches measured widths off. ``road.measured_width`` is true where it is absent
+    (the owner's decision of 26 December 2026: on by default); false switches it off;
+    an object overrides some of ``DEFAULTS``."""
+    spec = road.get("measured_width", True)
+    if spec is False or spec is None:
         return None
     return _settings(spec if isinstance(spec, Mapping) else None)
 
 
+def measurable(ctx: Any) -> bool:
+    """Whether the site's ground model can show a kerb: its source's own grid
+    (``native_res_m`` of the DEM source's descriptor) is ``MEASURE_MAX_PIXEL_M`` or
+    finer. Coarse ground models (30 m) are resampled to the same 1 m grid in prepare, so
+    the grid does not say. A source without the field is not measured."""
+    entry = ctx.entry_by_role("dem", required=False)
+    if entry is None:
+        return False
+    res = native_res_m(str(entry.source_id))
+    if res is None:
+        log.info("street widths not measured: no native_res_m", source=str(entry.source_id))
+        return False
+    return res <= MEASURE_MAX_PIXEL_M
+
+
+@functools.cache
+def _native_res() -> dict[str, float]:
+    try:
+        descriptors = load_descriptors()
+    except SourceConfigError:  # not a checkout: nothing declared, so nothing measured
+        return {}
+    return {
+        sid: float(d["native_res_m"])
+        for sid, d in descriptors.items()
+        if d.get("native_res_m") is not None
+    }
+
+
+def native_res_m(source_id: str) -> float | None:
+    """Grid spacing of a shipped DEM source's own data, or None where not declared."""
+    return _native_res().get(source_id)
+
+
 def fingerprint(road: Mapping[str, Any]) -> dict[str, Any] | None:
     """What the measured widths depend on besides the ground model and the road
-    features, for the terrain stage's fingerprint; None without the key."""
+    features, for the terrain stage's fingerprint; None where the style switches them
+    off."""
     s = settings_of(road)
     if s is None:
         return None
     return {
         "version": VERSION,
         "settings": s,
+        "corridor_margin_m": CORRIDOR_MARGIN_M,
+        "max_pixel_m": MEASURE_MAX_PIXEL_M,
         "width_by_class": dict(road["width_by_class"]),
         "default_width_m": float(road["default_width_m"]),
     }

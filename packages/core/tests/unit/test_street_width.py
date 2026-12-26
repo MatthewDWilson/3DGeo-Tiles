@@ -123,7 +123,7 @@ def rec(fid: str, line: LineString, **kw):
 
 
 def test_measure_streets_one_width_a_street():
-    road = {**ROAD, "measured_width": True}
+    road = ROAD
     two = MultiLineString([[(0, 0), (80, 0)], [(100, 0), (180, 0)]])
     records = [
         rec("road:b", LINE),
@@ -155,31 +155,71 @@ def test_measure_streets_one_width_a_street():
     assert narrow == []  # narrower than the class width: the class width stays
 
 
-def test_settings_and_fingerprint_only_with_the_key():
-    assert sw.settings_of(ROAD) is None and sw.fingerprint(ROAD) is None
-    assert sw.settings_of({**ROAD, "measured_width": False}) is None
-    on = sw.fingerprint({**ROAD, "measured_width": True})
-    assert on is not None and on["version"] == sw.VERSION
-    assert on["settings"] == sw.DEFAULTS and on["width_by_class"] == ROAD["width_by_class"]
+def test_measured_widths_are_on_unless_the_style_says_no():
+    off = {**ROAD, "measured_width": False}
+    assert sw.settings_of(off) is None and sw.fingerprint(off) is None
+    assert sw.settings_of(ROAD) == sw.DEFAULTS  # the owner's decision: on by default
+    on = sw.fingerprint(ROAD)
+    assert on is not None and on == sw.fingerprint({**ROAD, "measured_width": True})
+    assert on["version"] == sw.VERSION and on["settings"] == sw.DEFAULTS
+    assert on["width_by_class"] == ROAD["width_by_class"]
+    assert on["corridor_margin_m"] == sw.CORRIDOR_MARGIN_M
     tuned = sw.fingerprint({**ROAD, "measured_width": {"agree_m": 0.5}})
     assert tuned is not None and tuned["settings"]["agree_m"] == 0.5 and tuned != on
-    wider = sw.fingerprint({**ROAD, "width_by_class": {"residential": 8.0}, "measured_width": True})
+    wider = sw.fingerprint({**ROAD, "width_by_class": {"residential": 8.0}})
     assert wider != on  # the class width is the floor
 
 
-def test_terrain_fingerprint_gains_the_widths_only_with_the_key():
+def test_terrain_fingerprint_has_the_widths_only_where_they_are_measured():
     from types import SimpleNamespace
 
     from three_dgeo_tiles.terrain.stage import TerrainStage
 
-    def extra(road):
+    def extra(road, dem="linz.elevation.dem_1m"):
         style = SimpleNamespace(section=lambda name: road if name == "road" else {})
-        return TerrainStage().extra_fingerprint(SimpleNamespace(style=style))  # type: ignore[arg-type]
+        entry = SimpleNamespace(source_id=dem) if dem else None
+        ctx = SimpleNamespace(style=style, entry_by_role=lambda role, required=True: entry)
+        return TerrainStage().extra_fingerprint(ctx)  # type: ignore[arg-type]
 
-    assert extra(ROAD) == {}
-    assert extra({**ROAD, "measured_width": True}) == {
-        "street_widths": sw.fingerprint({**ROAD, "measured_width": True})
-    }
+    assert extra(ROAD) == {"street_widths": sw.fingerprint(ROAD)}
+    assert extra({**ROAD, "measured_width": False}) == {}  # the opt-out
+    assert extra(ROAD, dem="model.tap_a03_dtm") == {}  # a 30 m ground model
+    assert extra(ROAD, dem="user.some_dem") == {}  # no native_res_m: not measured
+    assert extra(ROAD, dem=None) == {}
+
+
+def test_every_shipped_ground_model_source_says_its_native_grid():
+    from three_dgeo_tiles.sources.config import load_descriptors
+
+    dems = {sid: d for sid, d in load_descriptors().items() if d["role"] == "dem"}
+    assert len(dems) >= 14
+    assert all(d.get("native_res_m", 0) > 0 for d in dems.values()), dems.keys()
+    assert sw.native_res_m("swisstopo.swissalti3d") == 0.5
+    assert sw.native_res_m("model.mam_eba1012_dtm") == 30.0
+    assert sw.MEASURE_MAX_PIXEL_M == 1.0
+
+
+def test_wide_measured_streets_get_a_wider_terrain_corridor(tmp_path):
+    from types import SimpleNamespace
+
+    import geopandas as gpd
+    from shapely.geometry import box
+
+    from three_dgeo_tiles.terrain.stage import street_corridors
+
+    gpd.GeoDataFrame(
+        {"feature_id": ["road:a", "road:b"]},
+        geometry=[LINE, LineString([(0, 50), (80, 50)])],
+        crs="EPSG:2193",
+    ).to_parquet(tmp_path / "t.parquet")
+    feats = SimpleNamespace(dir=tmp_path, outputs={"transport": {"file": "t.parquet"}})
+    aoi = box(-20, -20, 100, 70)
+    cfg = {"enabled": True, "road_buffer_m": 8.0}
+    # 13 m: 7.5 m a side with the margin, inside the fixed 8 m corridor
+    assert street_corridors(feats, {"road:a": 13.0}, cfg, aoi).is_empty
+    got = street_corridors(feats, {"road:a": 13.0, "road:b": 18.0}, cfg, aoi)
+    assert got.bounds[1] == pytest.approx(40.0) and got.bounds[3] == pytest.approx(60.0)
+    assert street_corridors(feats, {"road:b": 18.0}, {"enabled": False}, aoi).is_empty
 
 
 def test_apply_street_widths_fills_only_roads_without_a_width(tmp_path):
@@ -205,7 +245,7 @@ def test_apply_street_widths_fills_only_roads_without_a_width(tmp_path):
     assert layout.street_widths(res) == {"road:a": 12.5}
 
 
-def test_style_schema_checks_measured_width_and_no_style_sets_it():
+def test_style_schema_checks_measured_width_and_no_shipped_style_sets_it():
     import json
     from pathlib import Path
 
@@ -214,7 +254,7 @@ def test_style_schema_checks_measured_width_and_no_style_sets_it():
     root = Path(__file__).resolve().parents[4] / "styles"
     schema = json.loads((root / "schema.json").read_text())
     doc = json.loads((root / "default.json").read_text())
-    for value in (True, {"agree_m": 0.5, "min_sections": 6}):
+    for value in (True, False, {"agree_m": 0.5, "min_sections": 6}):
         jsonschema.validate({**doc, "road": {**doc["road"], "measured_width": value}}, schema)
     with pytest.raises(jsonschema.ValidationError):
         bad = {**doc["road"], "measured_width": {"reach": 3}}

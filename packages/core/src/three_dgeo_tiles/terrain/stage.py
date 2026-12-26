@@ -132,6 +132,29 @@ def load_cell_mesh(path: Path) -> Mesh:
     return Mesh(xyz, d["tris"].astype(np.int64))
 
 
+def street_corridors(
+    feats: StageResult, widths: Mapping[str, float], cfg: Mapping[str, Any], aoi: BaseGeometry
+) -> BaseGeometry:
+    """The extra corridor of the measured streets that are wider than the fixed road
+    corridor (ADR 0128): half the measured width plus a margin each side."""
+    road_m = float(cfg.get("road_buffer_m", 8.0))
+    wide = {
+        fid: w / 2 + street_width.CORRIDOR_MARGIN_M
+        for fid, w in widths.items()
+        if w / 2 + street_width.CORRIDOR_MARGIN_M > road_m
+    }
+    if not wide or not cfg.get("enabled", True):
+        return shapely.Polygon()
+    gdf = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"])
+    gdf = gdf[gdf["feature_id"].astype(str).isin(wide)]
+    halo = aoi.buffer(max(wide.values()))
+    parts = [
+        shapely.buffer(shapely.intersection(g, halo), wide[str(fid)])
+        for fid, g in zip(gdf["feature_id"], gdf.geometry.values, strict=True)
+    ]
+    return shapely.union_all(parts) if parts else shapely.Polygon()
+
+
 def corridors(feats: StageResult, cfg: Mapping[str, Any], aoi: BaseGeometry) -> BaseGeometry:
     """Where surfaces are draped on the leaf terrain: every transport line buffered by
     ``road_buffer_m`` and every water polygon or line buffered by ``water_buffer_m``
@@ -154,9 +177,9 @@ def corridors(feats: StageResult, cfg: Mapping[str, Any], aoi: BaseGeometry) -> 
 
 def measured_street_widths(
     feats: StageResult, dem_path: Path, road: Mapping[str, Any], out_dir: Path
-) -> dict[str, Any]:
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Measures the streets' widths from the ground model (ADR 0128), writes them to
-    ``street_widths.parquet`` in ``out_dir`` and returns the summary."""
+    ``street_widths.parquet`` in ``out_dir`` and returns the rows and the summary."""
     settings = street_width.settings_of(road)
     assert settings is not None
     reach = settings["reach_m"] + 2.0
@@ -186,7 +209,7 @@ def measured_street_widths(
     }
     frame = pd.DataFrame({c: [r[c] for r in rows] for c in cols}).astype(cols)
     frame.to_parquet(out_dir / street_width.FILE, index=False)
-    return summary
+    return rows, summary
 
 
 def water_burns(
@@ -628,7 +651,11 @@ class TerrainStage:
             out["contact_shadow"] = CONTACT_SHADOW_VERSION
         if section.get("detail"):
             out["ground_detail"] = DETAIL_VERSION
-        widths = street_width.fingerprint(style_of(ctx).section("road"))
+        widths = (
+            street_width.fingerprint(style_of(ctx).section("road"))
+            if street_width.measurable(ctx)
+            else None
+        )
         if widths is not None:  # ADR 0128
             out["street_widths"] = widths
         return out
@@ -696,6 +723,24 @@ class TerrainStage:
         prep, feats = upstream["prepare"], upstream["features"]
         dem = prep.dir / prep.outputs["dem"]["file"]
         under = corridors(feats, cfg.get("under_surfaces", {}), ctx.aoi.nztm)
+        road = style_of(ctx).section("road")
+        measured = (
+            street_width.measurable(ctx)
+            and street_width.settings_of(road) is not None
+            and "transport" in feats.outputs
+        )
+        widths_summary: dict[str, Any] = {}
+        if measured:  # ADR 0128: for the stages that read the road features
+            widths_rows, widths_summary = measured_street_widths(feats, dem, road, ws.path)
+            wide = street_corridors(
+                feats,
+                {r["feature_id"]: r["width_m"] for r in widths_rows},
+                cfg.get("under_surfaces", {}),
+                ctx.aoi.nztm,
+            )
+            if not wide.is_empty:
+                under = shapely.union_all([under, wide])
+            widths_summary["wider_than_corridor_m2"] = round(float(wide.area), 1)
         burns = water_burns(feats, dem, ctx.aoi.nztm)
         ortho = prep.dir / prep.outputs["ortho"]["file"] if "ortho" in prep.outputs else None
         ground = self._ground(ctx, cfg, feats, prep)
@@ -836,10 +881,8 @@ class TerrainStage:
             ),
         }
         qa["anchor"] = {"projected": [anchor.x, anchor.y], "h_ellipsoidal_at_H0": anchor.h}
-        road = style_of(ctx).section("road")
-        measured = street_width.settings_of(road) is not None and "transport" in feats.outputs
-        if measured:  # ADR 0128: for the stages that read the road features
-            qa["street_widths"] = measured_street_widths(feats, dem, road, ws.path)
+        if measured:
+            qa["street_widths"] = widths_summary
         write_json(ws.path / "terrain_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
         log.info("terrain done", tiles=len(tiles), **qa.get("lidar_ground", {}))

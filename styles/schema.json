@@ -229,7 +229,8 @@
         "width_by_class": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
         "default_width_m": {"type": "number", "exclusiveMinimum": 0},
         "measured_width": {
-          "description": "Street widths measured from the ground model in place of the class width, where both gutters show (ADR 0128). true, or an object that overrides the measuring settings. A mapped width still wins, and a street is never drawn narrower than its class width. No shipped style sets it.",
+          "description": "Street widths measured from the ground model in place of the class width, where both gutters show (ADR 0128). On where the key is absent, on every site that has LiDAR; false switches it off; an object overrides the measuring settings. A mapped width still wins, and a street is never drawn narrower than its class width.",
+          "default": true,
           "oneOf": [
             {"type": "boolean"},
             {
