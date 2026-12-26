@@ -52,6 +52,7 @@ A carriageway is crowned. The ground falls from the centreline to a gutter on ea
   - `class_width_m`: the class width it replaces;
   - `parts`: how many parts of the street were measured;
   - `sections`: how many cross-sections they used.
+- The description of `width_m` in the product metadata now reads "mapped (OSM/Overture), else measured from the ground model (ADR 0128), else the style's class width".
 - One helper, `layout.apply_street_widths`, fills the `width_m` of roads that have none. Every stage that reads the road features calls it at the one place it reads them.
 
 | Reader | How it gets the width |
