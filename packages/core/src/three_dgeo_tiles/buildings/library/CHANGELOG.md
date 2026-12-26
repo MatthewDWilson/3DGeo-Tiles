@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.12.0 — 2026-12-26
+
+- Estonia, Latvia, Lithuania, Slovenia, Bosnia and Herzegovina, Albania, Georgia, Armenia, Azerbaijan, Kazakhstan, North Macedonia and Montenegro (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 198 sampled Wikimedia Commons photographs, and the corrections extended to 11 more looks sharing a corrected palette. Examples: greyer, darker and green-painted Baltic boarded houses and red village roofs; less bright Slovenian farmhouses; paler tan brick and stronger render in Albania (at half share, since Commons favours colourful houses); more orange Yerevan tuff and browner Gyumri black tuff; darker Absheron limestone; bright red metal tile on new Kazakh houses; weathered tile in North Macedonia; brown and red metal roofs on Montenegrin mountain houses. Changes resting on one photo or on grid readings only are at half share; colours judged by eye only are not applied. Bosnia (10 photos) mostly confirms the pack.
+
 ## 0.11.0 — 2026-12-26
 
 - Venezuela, Ecuador, Bolivia, Uruguay, Guatemala, the Dominican Republic, Ireland, Denmark, Slovakia, Croatia, Serbia and Bulgaria (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 256 sampled Wikimedia Commons photographs, and the corrections extended to 6 more looks sharing a corrected palette. Examples: browner or greyer clay tile across Latin America, inland Croatia and old Serbian villages; ochre render in Venezuela and Bolivia; duller colonial colours in Guatemala; weathered boards in the Dominican Republic; lighter, greyer Irish slate and bolder painted terraces; lighter, more orange Danish tile and darker thatch; re-clad Slovak panel blocks (in the pack's own override of the shared panel looks). Bulgaria's evidence is thin (16 photos), so its roof change is applied at half share.
