@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.23.0 — 2026-12-27
+
+- Second photo pass for nine thin countries (Côte d'Ivoire, Kuwait, Ethiopia, Zimbabwe, Lebanon, Oman, Tajikistan, Afghanistan, Malawi): 352 more Wikimedia Commons photographs from categories not used before, 113 sampled, no refusal; those packs become 0.3.1. Almost every reading is a cell-grid mean, so every change went in at half share; eye-only rows were not applied. Examples: the first measurements of Malawi's burnt brick (browner; read on government buildings, so half share), a tan stone share for Kuwait's stone-clad looks, greyer and pinker Afghan mud walls (mainly Herat), measured thatch in Côte d'Ivoire, Ethiopia and Zimbabwe, less saturated old stone in Lebanon, warmer sand on older Omani houses. Kuwait's villas are still unmeasured.
+
 ## 0.22.0 — 2026-12-27
 
 - First use of `base.palette` (0.21.0): measured painted plinth bands on photographs give two-colour base palettes to the town and colonial looks of Guatemala (red-brown #704e4a, teal #72c7bc), the Dominican Republic (green #345e5c, red #996f69) and El Salvador (dark red #3b2426, yellow #a88647); those packs become 0.3.1. Uruguay (#235e2e), Nicaragua (#dd7446), Cuba (#2f5d67) and Costa Rica (#815343) have one measured colour each, which would give every house on a street the same band, so they keep their darker-than-wall `lightness`; Honduras's bands were judged by eye only. Nothing draws `base` yet, so products are unchanged.
