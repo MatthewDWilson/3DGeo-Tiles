@@ -335,9 +335,9 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
     ring = min(max(n_limbs * limb_r / math.pi * 1.05, 0.3 * top_r), 0.7 * top_r)
     neck_r = min(0.95 * top_r, ring + limb_r)
     neck_h = 1.2 * top_r
-    q = np.array([0.25, 0.5, 0.75, 1.0])
-    ys = np.r_[ys, bole + neck_h * q]
-    radii = np.r_[radii, neck_r + (top_r - neck_r) * 0.5 * (1.0 + np.cos(np.pi * q))]
+    qn = np.array([0.25, 0.5, 0.75, 1.0])
+    ys = np.r_[ys, bole + neck_h * qn]
+    radii = np.r_[radii, neck_r + (top_r - neck_r) * 0.5 * (1.0 + np.cos(np.pi * qn))]
     b.tube(BARK, np.array([UP * y for y in ys]), radii, 14, v_scale=0.4)
     split = bole + neck_h - 0.5 * limb_r
     lobe(b, UP * split, (ring, 0.3 * limb_r, ring), 10, 3, BARK)  # the cap among the roots
