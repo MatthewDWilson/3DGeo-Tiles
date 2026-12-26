@@ -354,3 +354,27 @@ def test_style_schema_checks_signals_and_no_style_sets_them() -> None:
         doc["furniture"]["signals"] = bad
         with pytest.raises(jsonschema.ValidationError):
             jsonschema.validate(doc, schema)
+
+
+def test_no_shipped_style_names_the_small_object_classes() -> None:
+    import json
+
+    from three_dgeo_tiles.style import default_style_path
+
+    new = {
+        "fire_hydrant",
+        "post_box",
+        "drinking_water",
+        "vending_machine",
+        "information",
+        "recycling",
+        "waste_disposal",
+        "charging_station",
+        "street_cabinet",
+        "utility_pole",
+    }
+    styles = default_style_path().parent
+    for path in sorted(styles.glob("*.json")):
+        if path.name != "schema.json":
+            classes = json.loads(path.read_text()).get("furniture", {}).get("classes", {})
+            assert not new & set(classes), path.name

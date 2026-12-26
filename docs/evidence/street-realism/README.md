@@ -198,3 +198,13 @@ The three models at the same two Christchurch junctions, from 21 m: the default,
 
 - **Seen:** each pole stands at the kerb on the left of its approach and faces the driver. Signals for other approaches show their dark backs. The mast arm reaches over the lane.
 - **Cost:** at most +0.6% of product size; frame time within the run-to-run spread. Numbers are in ADR 0122.
+
+## Small street objects (ADR 0124; more `furniture.classes`; 26 December 2026)
+
+Without and with ten more mapped classes, camera 5 m from the object: hydrant cover plates, a drinking fountain, an information board, a waste container, a vending machine (side on) and a post box.
+
+![Small street objects, without and with](objects/pairs.jpg)
+
+The 13 new models. A New Zealand build uses the cover plate for a hydrant and the red box on a post; the pillar hydrant and the other three post boxes are for other countries (`furniture/library/countries.json`).
+
+![The 13 new models](objects/models.jpg)
