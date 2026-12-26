@@ -5,6 +5,9 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.177.0] — 2026-12-27
 
 - Building-style survey (workstream I): ADR 0130 answers the survey's eight method questions. The class tables gain three columns, `stock_basis`, `evidence_detail` and `wall_basis`, which the join script checks, filled row by row from each note (1,170, 296 and 171 of 1,498 rows). FINDINGS.md marks the regional packs, step 3 and the method questions done. Documentation and survey tables only.
+## [0.176.0] — 2026-12-26
+
+- Tree library 1.25.0: a Malaysian rainforest batch of five generated forms (owner, hub #47), from the M12 agent's sourced form report: red meranti and seraya (Shorea), kapur (Dryobalanops), chengal (Neobalanocarpus) and a Hopea subcanopy tree; Anisoptera joins keruing. Taxa 1.19.0.
 
 ## [0.175.0] — 2026-12-27
 

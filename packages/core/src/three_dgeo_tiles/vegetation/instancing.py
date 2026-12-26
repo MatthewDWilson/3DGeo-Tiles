@@ -1066,6 +1066,13 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
     "conifer2_models": ("bristlecone_strip", "bristlecone_young", "montezuma_cypress"),
     "dryland_models": ("dragon_blood", "umbrella_thorn_flat", "umbrella_thorn_round"),
     "pandanus_models": ("pandanus",),
+    "malaysia_models": (
+        "meranti_red_lowland",
+        "seraya_hill",
+        "kapur",
+        "chengal",
+        "hopea_subcanopy",
+    ),
 }
 
 
