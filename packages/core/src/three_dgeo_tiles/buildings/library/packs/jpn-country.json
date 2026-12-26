@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "jpn-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "jpn-country",
  "name": "Japan",
  "description": "The whole of Japan, weighted by where people live. Just over half of dwellings are detached houses, nearly all timber and two-storey: mortar-rendered or boarded under clay tile if built before the 1990s, clad in cream, grey and white ceramic siding under slate-like sheet or metal since, and under a single slope of dark sheet metal on the newest. The commonest apartment building is the two-storey sided walk-up; above it come concrete blocks of three to fourteen storeys, the tile-faced 'mansion', the five-storey public estate slab and residential towers. City centres add narrow 'pencil' buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/JPN.md",
   "confidence": "medium",
-  "note": "Revised from the country survey (docs/reference/building-styles/JPN.md). Resting on statistics: the split of dwellings into detached, tenement and apartment, their storeys and structure (2023 Housing and Land Survey, jpn-1 to jpn-3), the age of all dwellings (jpn-2) and plain against covered wooden houses in 2018 (jpn-4); these set the storey mixes and the weights of the house and apartment looks by era and height. Resting on sample surveys of new houses, one of them read at second hand: roof coverings, roof forms, siding and window colours (jpn-7 to jpn-10); their use for the stock is the reviser's apportioning by age, and apartment weights by building use an estimate of dwellings a building. Resting on encyclopedia articles: townhouses, estates, towers, farmhouses and storehouses. Still judgement: colours other than those checked against photographs (below), roof pitch, eaves and sizes, and all shop, office, industrial and farm weights. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 25 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/JPN.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/JPN.md). Resting on statistics: the split of dwellings into detached, tenement and apartment, their storeys and structure (2023 Housing and Land Survey, jpn-1 to jpn-3), the age of all dwellings (jpn-2) and plain against covered wooden houses in 2018 (jpn-4); these set the storey mixes and the weights of the house and apartment looks by era and height. Resting on sample surveys of new houses, one of them read at second hand: roof coverings, roof forms, siding and window colours (jpn-7 to jpn-10); their use for the stock is the reviser's apportioning by age, and apartment weights by building use an estimate of dwellings a building. Resting on encyclopedia articles: townhouses, estates, towers, farmhouses and storehouses. Still judgement: colours other than those checked against photographs (below), roof pitch, eaves and sizes, and all shop, office, industrial and farm weights. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 25 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/JPN.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3128,6 +3128,21 @@
    "roof_forms": {
     "gable": 0.5,
     "hip": 0.4,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    20,
+    42
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
     "shed": 0.1
    },
    "pitch_deg": [

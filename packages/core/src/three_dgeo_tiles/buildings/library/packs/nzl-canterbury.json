@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "nzl-canterbury",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "nzl-canterbury",
  "name": "Canterbury, New Zealand",
  "description": "Christchurch, the Canterbury plains and their towns: single-storey brick-and-tile and weatherboard houses under steel or tile roofs, a largely rebuilt low- and mid-rise centre, and steel-clad sheds.",
@@ -11,7 +11,7 @@
   "measured": [
    "Sizes and roof colours from the Christchurch and Kaiapoi products (scripts/catalogue/building_style_stats.py)."
   ],
-  "note": "House wall and roof material shares come from a BRANZ survey of 314 greater Christchurch houses. Most colours, windows, doors, porches, plans, the dark shares and every non-residential look are the compiler's judgement. The owner has seen version 0.1.0; the looks added in 0.2.0 have not been checked by a person. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-CANTERBURY.md); the other colours are still judgement."
+  "note": "House wall and roof material shares come from a BRANZ survey of 314 greater Christchurch houses. Most colours, windows, doors, porches, plans, the dark shares and every non-residential look are the compiler's judgement. The owner has seen version 0.1.0; the looks added in 0.2.0 have not been checked by a person. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-CANTERBURY.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -429,6 +429,22 @@
     "gable": 0.5,
     "shed": 0.2,
     "hip": 0.2,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.7,
+    "shed": 0.2,
     "flat": 0.1
    },
    "pitch_deg": [

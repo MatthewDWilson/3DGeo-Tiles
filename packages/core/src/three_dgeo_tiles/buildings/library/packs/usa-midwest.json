@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-midwest",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "usa-midwest",
  "name": "Midwest and Great Plains, United States",
  "description": "Ohio to Kansas and the Dakotas: sided one- and two-storey houses on basements under asphalt-shingle gables, Foursquares, brick bungalows, flats and courtyard blocks in the Great Lakes cities, brick main streets, metal sheds, and the farm landscape of red barns and steel machine sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "House, row-house and apartment look weights are the compiler's judgement, guided by the Census Survey of Construction's published tables and the literature: the survey's residential shares rest on RECS 2020 microdata and were set aside while decision P2-36 is open. Shop and shed wall and roof shares follow the published CBECS 2018 tables. Offices, towers and farm buildings, and all colours, windows, doors, porches and sizes, are judgement, not yet checked by a person."
+  "note": "House, row-house and apartment look weights are the compiler's judgement, guided by the Census Survey of Construction's published tables and the literature: the survey's residential shares rest on RECS 2020 microdata and were set aside while decision P2-36 is open. Shop and shed wall and roof shares follow the published CBECS 2018 tables. Offices, towers and farm buildings, and all colours, windows, doors, porches and sizes, are judgement, not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1020,6 +1020,21 @@
     "2": 0.25
    },
    "storey_m": 4.0,
+   "roof_forms": {
+    "gable": 0.9,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.9,
     "shed": 0.1

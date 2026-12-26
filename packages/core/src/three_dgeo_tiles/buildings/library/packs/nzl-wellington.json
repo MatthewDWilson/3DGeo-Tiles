@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-wellington",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "nzl-wellington",
  "name": "Wellington, New Zealand",
  "description": "Wellington, the Hutt Valley, Porirua, Kapiti and the Wairarapa: timber houses, many of two storeys on steep narrow sections, steel roofs, many joined dwellings and flats, and a centre of concrete and glass offices.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
   "confidence": "low",
-  "note": "Mostly the nzl-canterbury looks with other weights. The survey's wall and roof shares for Wellington are judgement (the national shares moved towards timber and steel, after the 1916 census remark on wooden houses); storeys rest on BRANZ returns for ten new houses per council and on census dwelling types. Most colours and every non-residential weight are judgement. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-WELLINGTON.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the plaster house cut to the survey's judged render share (0.12) and the two-storey hillside timber house raised to 0.24; confidence low as in the survey's region table, because the region's material shares are judgement.",
+  "note": "Mostly the nzl-canterbury looks with other weights. The survey's wall and roof shares for Wellington are judgement (the national shares moved towards timber and steel, after the 1916 census remark on wooden houses); storeys rest on BRANZ returns for ten new houses per council and on census dwelling types. Most colours and every non-residential weight are judgement. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-WELLINGTON.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the plaster house cut to the survey's judged render share (0.12) and the two-storey hillside timber house raised to 0.24; confidence low as in the survey's region table, because the region's material shares are judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable).",
   "measured": [
    "Roof colours from the Porirua product, all 2,091 buildings together (docs/reference/building-styles/measured.md): Porirua is one post-war suburb and not the whole region."
   ]
@@ -131,6 +131,22 @@
     "gable": 0.5,
     "shed": 0.2,
     "hip": 0.2,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.7,
+    "shed": 0.2,
     "flat": 0.1
    },
    "pitch_deg": [

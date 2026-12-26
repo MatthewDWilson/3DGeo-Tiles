@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "che-jura",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "che-jura",
  "name": "Jura arc, Switzerland",
  "description": "Neuchatel and Jura: old rendered limestone building. Grid-planned watchmaking towns of plain multi-storey blocks, wide low-pitched stone farmhouses on the high plateaux, and the national rendered houses and blocks elsewhere.",
@@ -11,7 +11,7 @@
   "measured": [
    "Nothing is measured in this region. Flat and grey roof colours of the national looks come from one Zurich product (survey source che-55)."
   ],
-  "note": "Storeys and building periods of houses and apartment buildings are federal statistics (GWS 2025, cantons NE and JU). The survey has no statistics on roof form, material or colour and gives no colours for this region, so every look weight, material share and colour is judgement guided by the survey's literature. Shops, offices, industry and row houses have no regional evidence and follow che-mittelland. Batch 3: written without web requests, from the survey and the agent's own knowledge. Not yet checked by a person."
+  "note": "Storeys and building periods of houses and apartment buildings are federal statistics (GWS 2025, cantons NE and JU). The survey has no statistics on roof form, material or colour and gives no colours for this region, so every look weight, material share and colour is judgement guided by the survey's literature. Shops, offices, industry and row houses have no regional evidence and follow che-mittelland. Batch 3: written without web requests, from the survey and the agent's own knowledge. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1459,6 +1459,21 @@
    "roof_forms": {
     "gable": 0.92,
     "hip": 0.05,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    20,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.97,
     "shed": 0.03
    },
    "pitch_deg": [

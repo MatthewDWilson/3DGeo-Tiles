@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mmr-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "mmr-country",
  "name": "Myanmar",
  "description": "All of Myanmar: dark oiled timber houses on posts and woven bamboo houses under corrugated iron or leaf thatch, which together house nearly four in five households; plastered brick houses in pale green, blue and cream in the towns; Yangon's eight-storey walk-up flats, colonial brick core and condominium towers; tin-roofed sheds and markets.",
  "evidence": {
   "survey": "docs/reference/building-styles/MMR.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/MMR.md). Resting on statistics: the split between timber, bamboo and brick houses and between sheet and leaf roofs (2014 census, mmr-1, and the 2015 sample, mmr-2, mmr-3), counted in households, not buildings. Resting on literature: the walk-up's weight and height and the colonial storey height (mmr-6, mmr-9), tower heights (mmr-10). Still judgement: every size, window and roof form, the split between the brick looks, and the attached, shop, office, shed and farm-outbuilding looks. Confidence stays low because the apartment weights rest on literature, not statistics. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MMR.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/MMR.md). Resting on statistics: the split between timber, bamboo and brick houses and between sheet and leaf roofs (2014 census, mmr-1, and the 2015 sample, mmr-2, mmr-3), counted in households, not buildings. Resting on literature: the walk-up's weight and height and the colonial storey height (mmr-6, mmr-9), tower heights (mmr-10). Still judgement: every size, window and roof form, the split between the brick looks, and the attached, shop, office, shed and farm-outbuilding looks. Confidence stays low because the apartment weights rest on literature, not statistics. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MMR.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -147,6 +147,20 @@
     "3": 0.06
    },
    "storey_m": 2.4,
+   "roof_forms": {
+    "gable": 1
+   },
+   "pitch_deg": [
+    22.0,
+    32.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 1
    },

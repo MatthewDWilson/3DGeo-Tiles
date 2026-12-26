@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "bih-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "bih-country",
  "name": "Bosnia and Herzegovina",
  "description": "Bosnia and Herzegovina: family houses of brick and hollow clay block under tiled gable roofs, half of them a ground floor only and a third never rendered; stone houses with low roofs in Herzegovina; rendered blocks of four and five storeys, socialist concrete estates, Austro-Hungarian town centres and old market quarters of low shops.",
  "evidence": {
   "survey": "docs/reference/building-styles/BIH.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (BIH.md, 22 sources, 3 of them statistics). The census of Republika Srpska (bih-3: roof covering, storeys and period of 425,554 buildings) and the household survey of 2011-2012 (bih-4, bih-5: wall finish and roof as the interviewer saw them) now set the single-storey houses, the bare-walled houses and the share of clay tile; the TABULA estimate (bih-1) sets the periods of houses and blocks, and the national typology (bih-2) the typical building of each period. Cautions: the building counts are for one entity, about a third of the country; the survey figures are unweighted cases; the typology's counts are an estimate. Roof forms, every window and size, Herzegovina's stone houses, and the row-house, shop, office, industrial and farm classes are still the writer's judgement. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on statistics only in part. Central and northern Bosnia, the Sava plain and Herzegovina are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BIH.md); the other colours are still judgement."
+  "note": "Version 0.2.0, revised from the country-level survey (BIH.md, 22 sources, 3 of them statistics). The census of Republika Srpska (bih-3: roof covering, storeys and period of 425,554 buildings) and the household survey of 2011-2012 (bih-4, bih-5: wall finish and roof as the interviewer saw them) now set the single-storey houses, the bare-walled houses and the share of clay tile; the TABULA estimate (bih-1) sets the periods of houses and blocks, and the national typology (bih-2) the typical building of each period. Cautions: the building counts are for one entity, about a third of the country; the survey figures are unweighted cases; the typology's counts are an estimate. Roof forms, every window and size, Herzegovina's stone houses, and the row-house, shop, office, industrial and farm classes are still the writer's judgement. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on statistics only in part. Central and northern Bosnia, the Sava plain and Herzegovina are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BIH.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -140,6 +140,21 @@
    "roof_forms": {
     "gable": 0.8,
     "hip": 0.1,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
     "shed": 0.1
    },
    "pitch_deg": [

@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "che-romandie",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "che-romandie",
  "name": "Lake Geneva and Vaud, Switzerland",
  "description": "Geneva, Lausanne and the lake-shore towns with the farm and wine country behind: the national rendered house under a tile roof with more hipped roofs, the tallest and densest apartment stock in the country (19th-century stone and mansard blocks, post-war slabs), and stone and render farm and wine-growers' houses.",
@@ -11,7 +11,7 @@
   "measured": [
    "Roof colours of one Zurich product (2,027 sampled roofs, all building types together; survey source che-55), used only for flat and grey roofs of looks copied from che-mittelland. Nothing is measured in this region."
   ],
-  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025, by canton). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by the survey's literature. The survey has no regional evidence for shops, offices or industry: those classes follow che-mittelland. Batch 2: written without web requests, from the survey and the agent's own knowledge. Not yet checked by a person. The survey rates the split of this region from the Mittelland as low confidence."
+  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025, by canton). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by the survey's literature. The survey has no regional evidence for shops, offices or industry: those classes follow che-mittelland. Batch 2: written without web requests, from the survey and the agent's own knowledge. Not yet checked by a person. The survey rates the split of this region from the Mittelland as low confidence. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1346,6 +1346,21 @@
    "roof_forms": {
     "gable": 0.55,
     "hip": 0.4,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    30,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

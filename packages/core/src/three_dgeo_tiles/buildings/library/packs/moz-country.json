@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "moz-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "moz-country",
  "name": "Mozambique",
  "description": "Country-wide second draft, revised from the survey: one-storey houses of sun-dried adobe, pau-a-pique, cement block, burnt brick and reed, about half under grass thatch and half under zinc; Portuguese modernist blocks of flats in the cement cities; shop rows with verandas, cantinas, warehouses and smallholding buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/MOZ.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on the weighted wall and roof shares of the household budget surveys IOF 2022 and 2019/20 (moz-1, moz-2), with IOF 2014/15 and the 2007 dwelling types as reported by UN-Habitat (moz-3). Confidence stays low because the apartment weights rest only on a 2007 statement that flats are about 10% of Maputo's dwellings, and dwelling type itself is not tabulated. Every window, roof form and pitch, the split of block into bare and plastered, and all row, shop, office, industrial and farm weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MOZ.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on the weighted wall and roof shares of the household budget surveys IOF 2022 and 2019/20 (moz-1, moz-2), with IOF 2014/15 and the 2007 dwelling types as reported by UN-Habitat (moz-3). Confidence stays low because the apartment weights rest only on a 2007 statement that flats are about 10% of Maputo's dwellings, and dwelling type itself is not tabulated. Every window, roof form and pitch, the split of block into bare and plastered, and all row, shop, office, industrial and farm weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MOZ.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -140,6 +140,20 @@
    "roof_forms": {
     "hip": 0.56,
     "gable": 0.44
+   },
+   "pitch_deg": [
+    12.0,
+    40.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 1.0
    },
    "pitch_deg": [
     12.0,

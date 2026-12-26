@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mys-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "mys-country",
  "name": "Malaysia",
  "description": "Malaysia as a whole, weighted by where people live (mostly the towns of the peninsula's west coast): rows of single- and double-storey terrace houses under concrete tile, rendered bungalows with car porches, timber kampung houses on stilts under metal roofs, five-storey walk-up flats and painted condominium towers, rows of shop-offices with a covered five-foot way, pre-war shophouses in the old centres, and terrace factories and steel sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/MYS.md",
   "confidence": "medium",
-  "note": "Country-wide pack revised from the country-level survey of 25 December 2026 (24 sources, 9 of them statistics). The weights of the house and apartment looks rest on counts of dwellings by type: the 2020 census (terrace, link and cluster 37.6%, detached 28.3%, semi-detached 6.6%, flats, apartments and condominiums 21.8%) and the 2010 comparison of the census with the formal property stock, which shows that about five detached houses in six are self-built kampung and village houses. Confidence is medium for those type weights only. Wall and roof materials, timber against masonry kampung houses, the shop, office, industrial and farm weights, and every window, door and roof form are still judgement: no material statistic could be opened. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MYS.md); the other colours are still judgement."
+  "note": "Country-wide pack revised from the country-level survey of 25 December 2026 (24 sources, 9 of them statistics). The weights of the house and apartment looks rest on counts of dwellings by type: the 2020 census (terrace, link and cluster 37.6%, detached 28.3%, semi-detached 6.6%, flats, apartments and condominiums 21.8%) and the 2010 comparison of the census with the formal property stock, which shows that about five detached houses in six are self-built kampung and village houses. Confidence is medium for those type weights only. Wall and roof materials, timber against masonry kampung houses, the shop, office, industrial and farm weights, and every window, door and roof form are still judgement: no material statistic could be opened. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MYS.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3656,6 +3656,21 @@
    "roof_forms": {
     "gable": 0.9,
     "hip": 0.05,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    15,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

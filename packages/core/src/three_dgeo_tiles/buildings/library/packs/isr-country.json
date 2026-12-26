@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "isr-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "isr-country",
  "name": "Israel",
  "description": "Country-wide second draft, revised from the survey. Rendered concrete apartment buildings with flat roofs carrying solar water heaters: small walk-up blocks and long housing blocks of the 1950s to 1970s, recent stone- and tile-clad buildings with sun balconies and many residential towers; flat-roofed family houses in Arab towns and villages; white houses with red tiled roofs in suburbs, moshavim and kibbutzim; pale limestone cladding throughout Jerusalem.",
  "evidence": {
   "survey": "docs/reference/building-styles/ISR.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (ISR.md, 28 sources, 8 of them statistics, most read through press reports of Central Bureau of Statistics releases). What rests on statistics: the balance of small and large apartment buildings (register of dwellings and buildings, 2018 to 2025), the share of the stock older than the 1980 code, the share of households in houses and in flats (household survey 2018-2019), and the weight of Arab localities (Knesset research paper), from which the survey infers the share of their houses. The split of looks inside each of those groups is still judgement, so confidence stays low. Also judgement: tiled against flat roofs on houses, every wall finish and most colours, all window figures, and the whole of the shop, office, shed and farm classes. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 22 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ISR.md); the other colours are still judgement."
+  "note": "Second draft of a country-wide pack, revised from the country survey (ISR.md, 28 sources, 8 of them statistics, most read through press reports of Central Bureau of Statistics releases). What rests on statistics: the balance of small and large apartment buildings (register of dwellings and buildings, 2018 to 2025), the share of the stock older than the 1980 code, the share of households in houses and in flats (household survey 2018-2019), and the weight of Arab localities (Knesset research paper), from which the survey infers the share of their houses. The split of looks inside each of those groups is still judgement, so confidence stays low. Also judgement: tiled against flat roofs on houses, every wall finish and most colours, all window figures, and the whole of the shop, office, shed and farm classes. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 22 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ISR.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -2872,6 +2872,22 @@
     "2": 0.03
    },
    "storey_m": 4.5,
+   "roof_forms": {
+    "gable": 0.7,
+    "shed": 0.15,
+    "flat": 0.15
+   },
+   "pitch_deg": [
+    8,
+    20
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.7,
     "shed": 0.15,
