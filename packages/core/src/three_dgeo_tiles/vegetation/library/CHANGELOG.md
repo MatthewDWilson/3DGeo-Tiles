@@ -2,6 +2,13 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.26.0]
+
+- **Grass and tussock tufts for close views** (owner, hub #47, 26 Dec 2026: "Can we generate some grasses for use in very close views?"; species approved 21:46Z): impl's 15 generated tuft models (`grass_models`), registered species-only, with forms from the M12 agent's sourced reports.
+  - New Zealand: `tussock_red` (*Chionochloa rubra*, with *C. rigida* and *C. flavescens*), `tussock_silver` (*Poa cita*), `toetoe` (*Austroderia*), `harakeke` (*Phormium tenax* and *P. colensoi*), and `grass_rough`, rough verge grass in seed (cocksfoot, tall fescue).
+  - Elsewhere: `marram` (*Calamagrostis arenaria*, syn. *Ammophila arenaria*), `triodia_hummock` (*Triodia*), `pampas` (*Cortaderia selloana*), `bluestem_little` (*Schizachyrium scoparium*, with *Andropogon gerardii*) and `alang_alang` (*Imperata cylindrica*).
+  - `_flowering` variants of red tussock, toetoe, harakeke, *Triodia* and alang-alang carry the heads; placement sets their share. Seasonal heads are flower parts drawn in their windows (profiles `grass-<id>`).
+
 ## [1.25.0]
 
 - **Malaysian rainforest batch** (owner, hub #47, 25 Dec 2026: "Yes add a Malaysian rainforest batch"): five generated forms (impl's `malaysia_models`) from the M12 agent's sourced form report (Tree Flora of Sabah and Sarawak, PROSEA, ICRAF). All evergreen, species-only:
