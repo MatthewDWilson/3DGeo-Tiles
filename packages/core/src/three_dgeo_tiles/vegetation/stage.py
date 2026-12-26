@@ -52,7 +52,12 @@ from three_dgeo_tiles.context.lookup import labels_at
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSpec
-from three_dgeo_tiles.layout import off_street, street_surfaces
+from three_dgeo_tiles.layout import (
+    apply_street_widths,
+    off_street,
+    street_surfaces,
+    street_widths,
+)
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -1118,7 +1123,10 @@ class VegetationStage:
         if off and "transport" in feats.outputs:
             road = style_of(ctx).section("road")
             streets = street_surfaces(
-                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
+                apply_street_widths(
+                    gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]),
+                    street_widths(upstream["terrain"]),
+                ).to_dict("records"),
                 road["width_by_class"],
                 float(road["default_width_m"]),
                 clip=aoi.buffer(margin),

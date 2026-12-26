@@ -46,7 +46,7 @@ from three_dgeo_tiles.detail import DETAIL_VERSION, normal_map_png, speckle_gain
 from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSlot, TextureSpec
-from three_dgeo_tiles.layout import at_grade_parts
+from three_dgeo_tiles.layout import apply_street_widths, at_grade_parts, street_widths
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -516,7 +516,9 @@ class TransportStage:
         cfg = style_config(ctx.config["transport"], style_of(ctx))
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
-        gdf = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"])
+        gdf = apply_street_widths(
+            gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]), street_widths(terr)
+        )
         rows: dict[str, dict[str, Any]] = {}
         skipped: dict[str, str] = {}
         tunnel_m: dict[str, float] = {}
