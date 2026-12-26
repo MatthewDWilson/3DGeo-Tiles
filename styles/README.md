@@ -158,6 +158,23 @@ Both are style options inside `furniture`; without them there are none.
 - **Bicycle stands:** placed like other mapped furniture. `single` is used where the map gives a capacity of 1 or 2; everything else gets `default`.
 - **Not drawn:** traffic signals.
 
+## Overhead wires (workstream H, ADR 0123)
+
+A style option inside `furniture`; without it there are none.
+
+```json
+"furniture": {
+  "wires": {}
+}
+```
+
+- **Where:** between two consecutive points of a mapped line that both lie on a drawn, mapped power pole. No pole is invented.
+- **What:** three wires a span, hanging with `sag` (default 0.025 of the span's length), `width_m` wide (default 0.04).
+- **Which lines:** `classes` (default `["minor_line"]`; `power_line` is possible). A span longer than `max_span_m` (default 120) is left out.
+- **Poles turn:** a pole that carries wires faces along its line.
+- **In the data:** each span is a furniture feature whose `reconstruction_method` contains "generated wires".
+- **Limit:** a wire is under a pixel beyond about 80 m and breaks into dashes.
+
 ## Pedestrian crossings (workstream H, ADR 0119)
 
 Mapped pedestrian crossings are a style option: without `road.markings.crossings` there are none, and the transport layer is what it was.

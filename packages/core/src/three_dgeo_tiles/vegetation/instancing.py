@@ -1413,6 +1413,19 @@ class Placement:
     phenology: int = 0
 
 
+@dataclass(frozen=True)
+class PlainMesh:
+    """Geometry written into an instanced tile as it is, not instanced (ADR 0123: the
+    wires between poles, where every span has its own shape). glTF axes, layer frame."""
+
+    name: str
+    material: str  # a key of the materials table
+    positions: npt.NDArray[np.float32]  # (n, 3)
+    normals: npt.NDArray[np.float32]  # (n, 3)
+    indices: npt.NDArray[np.uint32]  # triangles
+    features: npt.NDArray[np.float32]  # (n,): each vertex's row in the property table
+
+
 def _parts(lm: LibraryModel, leaf_off: bool) -> list[tuple[str, Any]]:
     """The parts drawn with the tree: no leaves when leaf-off, and never fruit or flowers
     (only the fruit and flower nodes of seasonal near tiles draw them; §5.4 amendments,
@@ -1489,6 +1502,7 @@ def instanced_glb(
     blossom_cards: Mapping[str, str] | None = None,
     fruits: Mapping[str, str] | None = None,
     flowers: Mapping[str, str] | None = None,
+    plain: Sequence[PlainMesh] = (),
 ) -> tuple[Box, int]:
     """One node per model used, instanced; models and textures by ``uri`` under
     ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
@@ -1522,7 +1536,11 @@ def instanced_glb(
     model's trees in leaf get one more node holding only them (material ``flower_<kind>``,
     alpha-cut, double-sided, untinted; texture ``flower_<kind>.png``), with codes
     ``phenology.code(profile, the tree's jitter) + phenology.FLOWER_FLAG``, or the flag
-    alone for a tree with no seasons (never shown). Leaf-off trees draw no flowers."""
+    alone for a tree with no seasons (never shown). Leaf-off trees draw no flowers.
+
+    ``plain`` (ADR 0123): meshes written as they are, one node each after the instanced
+    ones, with ``EXT_mesh_features`` naming each vertex's row of the same property
+    table. Without any, the file is what it was."""
     from three_dgeo_tiles.vegetation import phenology
 
     cards = dict(blossom_cards or {}) if seasonal else {}
@@ -1795,6 +1813,64 @@ def instanced_glb(
             g = rot + np.array(p.translation)
             corners_enu.append(np.stack([g[:, 0], -g[:, 2], g[:, 1]], axis=1))  # glTF -> ENU
 
+    for pm in plain:
+        if not len(pm.indices):
+            continue
+        distinct = np.unique(pm.features)
+        if distinct.min() < 0 or distinct.max() >= len(rows):
+            raise ValueError(f"{pm.name}: a feature id is outside the property table")
+        attrs = {
+            "POSITION": accessor(
+                local(pm.positions.astype("<f4").tobytes(), ARRAY_BUFFER), F32,
+                len(pm.positions), "VEC3",
+                min=pm.positions.min(0).tolist(), max=pm.positions.max(0).tolist(),
+            ),
+            "NORMAL": accessor(
+                local(pm.normals.astype("<f4").tobytes(), ARRAY_BUFFER), F32,
+                len(pm.normals), "VEC3",
+            ),
+            "_FEATURE_ID_0": accessor(
+                local(pm.features.astype("<f4").tobytes(), ARRAY_BUFFER), F32,
+                len(pm.features), "SCALAR",
+            ),
+        }  # fmt: skip
+        ind = accessor(
+            local(pm.indices.astype("<u4").tobytes(), ELEMENT_ARRAY_BUFFER), U32,
+            len(pm.indices), "SCALAR",
+        )  # fmt: skip
+        meshes.append(
+            {
+                "name": pm.name,
+                "primitives": [
+                    {
+                        "attributes": attrs,
+                        "indices": ind,
+                        "material": material(pm.material, ""),
+                        "mode": 4,
+                        "extensions": {
+                            "EXT_mesh_features": {
+                                "featureIds": [
+                                    {
+                                        "featureCount": len(distinct),
+                                        "attribute": 0,
+                                        "propertyTable": 0,
+                                    }
+                                ]
+                            }
+                        },
+                    }
+                ],
+            }
+        )
+        nodes.append({"name": pm.name, "mesh": len(meshes) - 1})
+        g = pm.positions.astype(np.float64)
+        plo, phi = g.min(0), g.max(0)
+        pbox = np.array([[x, y, z] for x in (plo[0], phi[0]) for y in (plo[1], phi[1])
+                         for z in (plo[2], phi[2])])  # fmt: skip
+        # glTF -> ENU
+        corners_enu.append(np.stack([pbox[:, 0], -pbox[:, 2], pbox[:, 1]], axis=1))
+    drawn_plain = any(len(pm.indices) for pm in plain)
+
     table = build_property_table(list(rows))
     props: dict[str, Any] = {}
     for col in table.columns:
@@ -1809,6 +1885,7 @@ def instanced_glb(
         "asset": {"version": "2.0", "generator": f"3dgeo-tiles {__version__}"},
         "extensionsUsed": sorted(
             ["EXT_mesh_gpu_instancing", "EXT_instance_features", "EXT_structural_metadata"]
+            + (["EXT_mesh_features"] if drawn_plain else [])
         ),
         "extensionsRequired": ["EXT_mesh_gpu_instancing"],
         "scene": 0,
