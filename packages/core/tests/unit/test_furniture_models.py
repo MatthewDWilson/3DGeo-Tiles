@@ -71,13 +71,23 @@ def test_models_rebuild_to_the_locked_bytes() -> None:
         assert files[lm.bin_name] == hashlib.sha256(lm.blob).hexdigest(), name
 
 
+def test_country_tables_are_locked() -> None:
+    """A change to a country table is a library change: new VERSION, new hash (ADR 0124)."""
+    tables = _json("library.lock")["tables"]
+    assert set(tables) == {"countries.json", "signals.json"}
+    for name, digest in tables.items():
+        assert digest == hashlib.sha256((fm.LIBRARY_DIR / name).read_bytes()).hexdigest(), name
+
+
 def test_every_class_has_a_default_model() -> None:
     by_class: dict[str, set[str]] = {}
     for row in fm.model_table().values():
         by_class.setdefault(row["class"], set()).add(row["variant"])
     assert set(by_class) == {
-        "bench", "bicycle_parking", "bollard", "bus_stop", "give_way", "parked_car",
-        "power_pole", "stop", "street_lamp", "traffic_signals", "waste_basket",
+        "bench", "bicycle_parking", "bollard", "bus_stop", "charging_station",
+        "drinking_water", "fire_hydrant", "give_way", "information", "parked_car",
+        "post_box", "power_pole", "recycling", "stop", "street_cabinet", "street_lamp",
+        "traffic_signals", "vending_machine", "waste_basket", "waste_disposal",
     }  # fmt: skip
     assert all("default" in v for v in by_class.values())
 
@@ -133,3 +143,23 @@ def test_signal_model_follows_the_country() -> None:
     assert max(p.positions[:, 0].max() for p in mirror.parts) == pytest.approx(7.0)
     with pytest.raises(ValueError, match="unknown signal model"):
         fm.signal_model("NZ", "traffic_signal_xx")
+
+
+def test_a_general_model_gives_way_to_its_country_model() -> None:
+    """ADR 0124: countries.json names the model that stands for a general one."""
+    table = fm.model_table()
+    for model, by_country in fm.country_models().items():
+        assert table[model]["variant"] == "default", model
+        assert all(len(c) == 2 and c.isupper() for c in by_country)
+        for other in by_country.values():
+            assert other in fm.GENERATED_MODELS, other  # a typo must fail here
+            assert table[other]["class"] == table[model]["class"]
+            assert other not in fm.country_models()  # a country's model is final
+    assert fm.country_model("fire_hydrant", "NZ") == "fire_hydrant_plate"
+    assert fm.country_model("fire_hydrant", "us") == "fire_hydrant"
+    assert fm.country_model("post_box", "US") == "post_box_us"
+    assert fm.country_model("post_box", "fr") == "post_box_yellow"
+    assert fm.country_model("post_box", "GB") == "post_box_pillar"
+    assert fm.country_model("post_box", "NZ") == "post_box"
+    assert fm.country_model("post_box_us", "FR") == "post_box_us"
+    assert fm.country_model("bench", "FR") == "bench"
