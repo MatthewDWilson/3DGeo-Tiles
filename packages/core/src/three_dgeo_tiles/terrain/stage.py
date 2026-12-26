@@ -18,6 +18,7 @@ from typing import Any
 import geopandas as gpd
 import numpy as np
 import numpy.typing as npt
+import pandas as pd
 import pdal
 import rasterio
 import shapely
@@ -25,6 +26,7 @@ from rasterio.features import geometry_mask
 from rasterio.windows import Window, from_bounds
 from shapely.geometry.base import BaseGeometry
 
+from three_dgeo_tiles import street_width
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, make_anchor, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.detail import (
     DETAIL_VERSION,
@@ -148,6 +150,43 @@ def corridors(feats: StageResult, cfg: Mapping[str, Any], aoi: BaseGeometry) -> 
         if len(geoms):
             parts.append(shapely.union_all(shapely.buffer(geoms, width)))
     return shapely.union_all(parts) if parts else shapely.Polygon()
+
+
+def measured_street_widths(
+    feats: StageResult, dem_path: Path, road: Mapping[str, Any], out_dir: Path
+) -> dict[str, Any]:
+    """Measures the streets' widths from the ground model (ADR 0128), writes them to
+    ``street_widths.parquet`` in ``out_dir`` and returns the summary."""
+    settings = street_width.settings_of(road)
+    assert settings is not None
+    reach = settings["reach_m"] + 2.0
+    records = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records")
+    with rasterio.open(dem_path) as ds:
+
+        def sampler_for(part: Any) -> street_width.Sampler:
+            x0, y0, x1, y1 = part.bounds
+            win = (
+                from_bounds(x0 - reach, y0 - reach, x1 + reach, y1 + reach, ds.transform)
+                .round_offsets()
+                .round_lengths()
+            )
+            z = ds.read(1, window=win, boundless=True, fill_value=NODATA).astype(np.float64)
+            z[z == NODATA] = np.nan
+            if ds.nodata is not None:
+                z[z == ds.nodata] = np.nan
+            return street_width.grid_sampler(z, ds.window_transform(win))
+
+        rows, summary = street_width.measure_streets(records, sampler_for, road)
+    cols = {
+        "feature_id": "string",
+        "width_m": "float64",
+        "class_width_m": "float64",
+        "parts": "int32",
+        "sections": "int32",
+    }
+    frame = pd.DataFrame({c: [r[c] for r in rows] for c in cols}).astype(cols)
+    frame.to_parquet(out_dir / street_width.FILE, index=False)
+    return summary
 
 
 def water_burns(
@@ -589,6 +628,9 @@ class TerrainStage:
             out["contact_shadow"] = CONTACT_SHADOW_VERSION
         if section.get("detail"):
             out["ground_detail"] = DETAIL_VERSION
+        widths = street_width.fingerprint(style_of(ctx).section("road"))
+        if widths is not None:  # ADR 0128
+            out["street_widths"] = widths
         return out
 
     @staticmethod
@@ -794,6 +836,10 @@ class TerrainStage:
             ),
         }
         qa["anchor"] = {"projected": [anchor.x, anchor.y], "h_ellipsoidal_at_H0": anchor.h}
+        road = style_of(ctx).section("road")
+        measured = street_width.settings_of(road) is not None and "transport" in feats.outputs
+        if measured:  # ADR 0128: for the stages that read the road features
+            qa["street_widths"] = measured_street_widths(feats, dem, road, ws.path)
         write_json(ws.path / "terrain_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
         log.info("terrain done", tiles=len(tiles), **qa.get("lidar_ground", {}))
@@ -806,4 +852,5 @@ class TerrainStage:
             "lidar_rmse_m": qa.get("lidar_ground", {}).get("rmse_m"),
             "lidar_p95_m": qa.get("lidar_ground", {}).get("p95_abs_m"),
             "qa_pass": qa.get("pass"),
+            **({street_width.OUTPUT: street_width.FILE} if measured else {}),
         }

@@ -228,6 +228,28 @@
         "unpaved": {"$ref": "#/$defs/surface"},
         "width_by_class": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
         "default_width_m": {"type": "number", "exclusiveMinimum": 0},
+        "measured_width": {
+          "description": "Street widths measured from the ground model in place of the class width, where both gutters show (ADR 0128). true, or an object that overrides the measuring settings. A mapped width still wins, and a street is never drawn narrower than its class width. No shipped style sets it.",
+          "oneOf": [
+            {"type": "boolean"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "step_m": {"type": "number", "exclusiveMinimum": 0},
+                "min_sections": {"type": "integer", "minimum": 2},
+                "max_cross_slope": {"type": "number", "exclusiveMinimum": 0},
+                "min_offset_m": {"type": "number", "exclusiveMinimum": 0},
+                "max_offset_m": {"type": "number", "exclusiveMinimum": 0},
+                "min_drop_m": {"type": "number", "minimum": 0},
+                "min_rise_m": {"type": "number", "minimum": 0},
+                "agree_m": {"type": "number", "exclusiveMinimum": 0},
+                "max_widen": {"type": "number", "minimum": 1},
+                "min_part_m": {"type": "number", "exclusiveMinimum": 0}
+              }
+            }
+          ]
+        },
         "bridge_structure": {"$ref": "#/$defs/surface", "description": "Bridge deck skirt and underside (the deck top uses the road surface)."},
         "rail_track": {"$ref": "#/$defs/surface", "description": "The two rails of a railway (ADR 0024); the ballast bed uses surface_by_class."},
         "rail_sleeper": {"$ref": "#/$defs/surface", "description": "Railway sleepers (ADR 0024)."},

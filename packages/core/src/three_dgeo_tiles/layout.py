@@ -86,6 +86,30 @@ def at_grade_parts(row: Mapping[str, Any]) -> list[BaseGeometry]:
     return _at_grade_parts(row)
 
 
+def street_widths(terrain: Any) -> dict[str, float]:
+    """The measured street widths of a terrain stage result (ADR 0128), by road feature
+    id; empty where the style does not ask for them."""
+    name = terrain.outputs.get("street_widths") if terrain is not None else None
+    if not name:
+        return {}
+    df = pd.read_parquet(terrain.dir / name)
+    return dict(zip(df["feature_id"].astype(str), df["width_m"].astype(float), strict=True))
+
+
+def apply_street_widths(transport: Any, widths: Mapping[str, float]) -> Any:
+    """``transport`` (the road features, a data frame) with the measured widths filled
+    in as ``width_m`` where a road has none: a mapped width wins. The same object when
+    there are no measured widths, so products without them do not change. Every stage
+    reads the road features through this (ADR 0128)."""
+    if not widths:
+        return transport
+    out = transport.copy()
+    current = pd.to_numeric(out["width_m"], errors="coerce")
+    measured = out["feature_id"].astype(str).map(widths)
+    out["width_m"] = current.where(current > 0, measured)
+    return out
+
+
 def street_surfaces(
     transport: Iterable[Mapping[str, Any]],
     width_by_class: Mapping[str, float],
