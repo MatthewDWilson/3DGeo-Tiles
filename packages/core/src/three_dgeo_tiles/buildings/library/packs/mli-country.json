@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mli-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "mli-country",
  "name": "Mali",
  "description": "Country-wide draft, revised from the survey. One-storey banco (earth) houses and family compounds of rooms round a yard, under flat earth roofs in the villages and low sheet roofs or slabs in the towns (two households in three behind banco walls, half in compounds); sand-coloured cement houses and villas in Bamako; low owner-built blocks; ochre neo-Sudanese public buildings; earth granaries.",
  "evidence": {
   "survey": "docs/reference/building-styles/MLI.md",
   "confidence": "medium",
-  "note": "Revised from the country survey of 26 December 2026 (desk research, not checked by a person). The house weights rest on the 2009 census: households by type of building and wall material, and by wall and roof material, national, urban and Bamako; the apartment weights on the walls of households in apartment buildings (a fifth of them banco) in the same census. On that basis confidence is medium, with these limits: the census counts households, not buildings, and is from 2009 (the 2022 report could not be fetched); it gives no storeys or ages; earth roofs are drawn as slabs in earth colours. Every size, and every weight outside houses, apartments and farm buildings, is judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 11 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MLI.md); the other colours are still judgement."
+  "note": "Revised from the country survey of 26 December 2026 (desk research, not checked by a person). The house weights rest on the 2009 census: households by type of building and wall material, and by wall and roof material, national, urban and Bamako; the apartment weights on the walls of households in apartment buildings (a fifth of them banco) in the same census. On that basis confidence is medium, with these limits: the census counts households, not buildings, and is from 2009 (the 2022 report could not be fetched); it gives no storeys or ages; earth roofs are drawn as slabs in earth colours. Every size, and every weight outside houses, apartments and farm buildings, is judgement. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 11 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MLI.md); the other colours are still judgement. A second pass sampled 6 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MLI-2.md)."
  },
  "no_lidar": {
   "detached_house": {
@@ -148,11 +148,11 @@
      "palette": [
       {
        "colour": "#b89468",
-       "weight": 0.35
+       "weight": 0.33
       },
       {
        "colour": "#a88458",
-       "weight": 0.28
+       "weight": 0.26
       },
       {
        "colour": "#c8a678",
@@ -168,7 +168,11 @@
       },
       {
        "colour": "#d4b8a0",
-       "weight": 0.05
+       "weight": 0.06
+      },
+      {
+       "colour": "#b4aa98",
+       "weight": 0.03
       }
      ]
     },
@@ -218,15 +222,19 @@
      "fallback_palette": [
       {
        "colour": "#b09672",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#a08662",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#c0a682",
        "weight": 0.2
+      },
+      {
+       "colour": "#b8ad96",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.0
@@ -669,11 +677,11 @@
      "palette": [
       {
        "colour": "#b89468",
-       "weight": 0.35
+       "weight": 0.33
       },
       {
        "colour": "#a88458",
-       "weight": 0.28
+       "weight": 0.26
       },
       {
        "colour": "#c8a678",
@@ -689,7 +697,11 @@
       },
       {
        "colour": "#d4b8a0",
-       "weight": 0.05
+       "weight": 0.06
+      },
+      {
+       "colour": "#b4aa98",
+       "weight": 0.03
       }
      ]
     },
@@ -859,11 +871,11 @@
      "palette": [
       {
        "colour": "#b89468",
-       "weight": 0.35
+       "weight": 0.33
       },
       {
        "colour": "#a88458",
-       "weight": 0.28
+       "weight": 0.26
       },
       {
        "colour": "#c8a678",
@@ -879,7 +891,11 @@
       },
       {
        "colour": "#d4b8a0",
-       "weight": 0.05
+       "weight": 0.06
+      },
+      {
+       "colour": "#b4aa98",
+       "weight": 0.03
       }
      ]
     },
@@ -929,15 +945,19 @@
      "fallback_palette": [
       {
        "colour": "#b09672",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#a08662",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#c0a682",
        "weight": 0.2
+      },
+      {
+       "colour": "#b8ad96",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.0
@@ -1158,11 +1178,11 @@
      "palette": [
       {
        "colour": "#b89468",
-       "weight": 0.35
+       "weight": 0.33
       },
       {
        "colour": "#a88458",
-       "weight": 0.28
+       "weight": 0.26
       },
       {
        "colour": "#c8a678",
@@ -1178,7 +1198,11 @@
       },
       {
        "colour": "#d4b8a0",
-       "weight": 0.05
+       "weight": 0.06
+      },
+      {
+       "colour": "#b4aa98",
+       "weight": 0.03
       }
      ]
     },
@@ -1220,15 +1244,19 @@
      "fallback_palette": [
       {
        "colour": "#b09672",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#a08662",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#c0a682",
        "weight": 0.2
+      },
+      {
+       "colour": "#b8ad96",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.0
@@ -2832,15 +2860,19 @@
      "fallback_palette": [
       {
        "colour": "#b09672",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#a08662",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#c0a682",
        "weight": 0.2
+      },
+      {
+       "colour": "#b8ad96",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.0

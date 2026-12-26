@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-otago-southland",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "nzl-otago-southland",
  "name": "Otago and Southland, New Zealand",
  "description": "Dunedin, Oamaru, Invercargill, Central Otago and the lakes: more brick, roughcast and stone than elsewhere, with brick villas and a few terraces in Dunedin, Oamaru limestone and bluestone town centres, schist in Central Otago, steeper roofs and some slate.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
   "confidence": "low",
-  "note": "Mostly the nzl-canterbury looks with other weights. No site is built in this region and the survey has no material statistics for it: its shares (brick 0.40, weatherboard 0.30, render 0.17, stone 0.03) are judgement from Heritage New Zealand list entries and a building-stones guide. Only dwelling types and Otago's 23.2% of homes from before 1950 are statistics. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-OTAGO-SOUTHLAND.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the Dunedin brick villa raised within an unchanged brick share, and rendered townhouses raised towards the survey's judged render share; confidence low as in the survey's region table, because no material statistics exist for the region."
+  "note": "Mostly the nzl-canterbury looks with other weights. No site is built in this region and the survey has no material statistics for it: its shares (brick 0.40, weatherboard 0.30, render 0.17, stone 0.03) are judgement from Heritage New Zealand list entries and a building-stones guide. Only dwelling types and Otago's 23.2% of homes from before 1950 are statistics. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-OTAGO-SOUTHLAND.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the Dunedin brick villa raised within an unchanged brick share, and rendered townhouses raised towards the survey's judged render share; confidence low as in the survey's region table, because no material statistics exist for the region. A second pass sampled 6 more Wikimedia Commons photographs of Southland (December 2026; docs/reference/building-styles/photos/NZL-SOUTHLAND-2.md); the weatherboard roof and brick-units wall changes rest on Te Anau in Southland alone."
  },
  "no_lidar": {
   "detached_house": {
@@ -194,7 +194,7 @@
       },
       {
        "colour": "#b8bcbd",
-       "weight": 0.2
+       "weight": 0.08
       },
       {
        "colour": "#8a3b2e",
@@ -207,6 +207,18 @@
       {
        "colour": "#6e4c3a",
        "weight": 0.1
+      },
+      {
+       "colour": "#4a6a88",
+       "weight": 0.06
+      },
+      {
+       "colour": "#9fbcb2",
+       "weight": 0.03
+      },
+      {
+       "colour": "#8a4e46",
+       "weight": 0.03
       }
      ]
     }
@@ -583,7 +595,25 @@
    {
     "use": "brick-units",
     "weight": 0.33,
-    "note": "Version 0.3.0: weight 0.37 to 0.33, towards the survey's judged wall shares for joined houses (brick 0.45, render 0.20)."
+    "note": "Version 0.3.0: weight 0.37 to 0.33, towards the survey's judged wall shares for joined houses (brick 0.45, render 0.20).",
+    "wall_palette": [
+     {
+      "colour": "#8c4a36",
+      "weight": 0.35
+     },
+     {
+      "colour": "#b79a7a",
+      "weight": 0.3
+     },
+     {
+      "colour": "#a0604a",
+      "weight": 0.23
+     },
+     {
+      "colour": "#c27f60",
+      "weight": 0.12
+     }
+    ]
    },
    {
     "use": "townhouse-dark",
