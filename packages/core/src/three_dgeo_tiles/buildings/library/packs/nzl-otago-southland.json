@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-otago-southland",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "nzl-otago-southland",
  "name": "Otago and Southland, New Zealand",
  "description": "Dunedin, Oamaru, Invercargill, Central Otago and the lakes: more brick, roughcast and stone than elsewhere, with brick villas and a few terraces in Dunedin, Oamaru limestone and bluestone town centres, schist in Central Otago, steeper roofs and some slate.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
   "confidence": "low",
-  "note": "Mostly the nzl-canterbury looks with other weights. No site is built in this region and the survey has no material statistics for it: its shares (brick 0.40, weatherboard 0.30, render 0.17, stone 0.03) are judgement from Heritage New Zealand list entries and a building-stones guide. Only dwelling types and Otago's 23.2% of homes from before 1950 are statistics. No web request was made: this rests on the survey in the repository and the compiler's own knowledge."
+  "note": "Mostly the nzl-canterbury looks with other weights. No site is built in this region and the survey has no material statistics for it: its shares (brick 0.40, weatherboard 0.30, render 0.17, stone 0.03) are judgement from Heritage New Zealand list entries and a building-stones guide. Only dwelling types and Otago's 23.2% of homes from before 1950 are statistics. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-OTAGO-SOUTHLAND.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -140,6 +140,30 @@
     "weight": 0.24,
     "typical": {
      "pitch_deg": 28
+    },
+    "roof": {
+     "fallback_palette": [
+      {
+       "colour": "#a0634a",
+       "weight": 0.23
+      },
+      {
+       "colour": "#8a4a38",
+       "weight": 0.12
+      },
+      {
+       "colour": "#6a4a3e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#65696a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a4d50",
+       "weight": 0.2
+      }
+     ]
     }
    },
    {
@@ -273,8 +297,12 @@
      },
      "fallback_palette": [
       {
+       "colour": "#a0634a",
+       "weight": 0.2
+      },
+      {
        "colour": "#8a4a38",
-       "weight": 0.35
+       "weight": 0.15
       },
       {
        "colour": "#6b6f72",
@@ -318,16 +346,20 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#a8705a",
+       "weight": 0.15
+      },
+      {
        "colour": "#8c4a36",
-       "weight": 0.45
+       "weight": 0.38
       },
       {
        "colour": "#7a3e30",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#a0604a",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#e3dccb",
@@ -580,12 +612,16 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#a8705a",
+       "weight": 0.1
+      },
+      {
        "colour": "#8c4a36",
-       "weight": 0.45
+       "weight": 0.38
       },
       {
        "colour": "#7a3e30",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#e3dccb",

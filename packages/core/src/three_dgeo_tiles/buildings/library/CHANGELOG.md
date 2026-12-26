@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.19.0 — 2026-12-26
+
+- New Zealand regional packs (Auckland, Wellington, Canterbury, Otago-Southland, West Coast, provincial North Island): wall and roof colours checked against 76 sampled Wikimedia Commons photographs. Canterbury (surveyed) becomes 0.3.0; the five drafts become 0.1.1. Examples: red roofs in Wellington's inner suburbs; grey-green and green villa roofs in Auckland and Canterbury; paler, more orange terracotta in Otago-Southland; strong render colours on West Coast shops. Commons leans towards heritage villas, so no dark or black share was reduced (black houses are common in New Zealand), and the brick share is not settled.
+
 ## 0.18.0 — 2026-12-26
 
 - Shared looks: the measured mid-grey of Chișinău precast panels (#878f96) added at 0.10 to `intl-precast-slab-block` and `intl-precast-residential-tower`, the other colours scaled. Evidence: two photographs (docs/reference/building-styles/photos/MDA.md); one city, so a tenth share only. Packs that override these palettes (Poland, Czechia, Slovakia and others) are unchanged.

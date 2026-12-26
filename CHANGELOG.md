@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.152.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.19.0): wall and roof colours of the six New Zealand regional packs checked against Wikimedia Commons photographs and corrected where the evidence allows. Products unchanged.
+
 ## [0.151.0] — 2026-12-26
 
 - Building styles (workstream I, library 0.18.0): a measured precast-panel mid-grey added to two shared looks. Products unchanged.
