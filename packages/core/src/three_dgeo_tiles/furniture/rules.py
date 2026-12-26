@@ -256,6 +256,98 @@ def sign_items(
     return sorted(out, key=lambda it: it.feature_id)
 
 
+#: Version of the gate placement (ADR 0125). It enters the furniture fingerprint only
+#: where a style sets ``furniture.gates``.
+GATES_VERSION = "1"
+
+#: A mapped gate further than this from every way's centreline is left out (m).
+GATE_SNAP_M = 1.0
+
+#: Ways for people on foot or on a bicycle: a gate on one is the narrow kind.
+FOOT_CLASSES = frozenset({"footway", "path", "steps", "pedestrian", "cycleway", "bridleway"})
+
+
+def way_lines(
+    transport: Iterable[Mapping[str, Any]], clip: BaseGeometry | None = None
+) -> list[tuple[str, str, BaseGeometry]]:
+    """``(road feature_id, class, centreline)`` of every at-grade way part, the minor
+    classes included (service roads, footways, tracks), sorted."""
+    out = []
+    for row in transport:
+        if row.get("feature_type") != "road" or row.get("subtype") not in (None, "road"):
+            continue
+        for k, part in enumerate(at_grade_parts(row)):
+            if clip is not None and not part.intersects(clip):
+                continue
+            out.append((f"{row.get('feature_id')}#{k}", str(row.get("class")), part))
+    return sorted(out, key=lambda t: t[0])
+
+
+def gate_items(
+    records: Iterable[Mapping[str, Any]],
+    spec: Mapping[str, Any],
+    within: BaseGeometry,
+    ways: Sequence[tuple[str, str, BaseGeometry]],
+) -> list[Item]:
+    """Gates, barrier arms, blocks and cycle barriers (``spec`` is the style's
+    ``furniture.gates``).
+
+    The map puts these points on the way they close. The object stays there, on the
+    centreline, and lies across the way: its front faces along it.
+
+    - **Which model:** the class's entry in ``spec["classes"]``. An entry with
+      variants gives ``wide`` on a way for vehicles and ``default`` on one of
+      :data:`FOOT_CLASSES`.
+    - **Left out:** a point more than ``spec["snap_m"]`` (default
+      :data:`GATE_SNAP_M`) from every way, or outside ``within``.
+    """
+    classes: Mapping[str, Any] = spec["classes"]
+    snap = float(spec.get("snap_m", GATE_SNAP_M))
+    lines = [g for *_, g in ways]
+    if not lines:
+        return []
+    tree = shapely.STRtree(lines)
+    out = []
+    for rec in records:
+        cls = rec.get("class")
+        geom = rec.get("geometry")
+        if cls not in classes or geom is None or geom.geom_type != "Point":
+            continue
+        if not within.contains(geom):
+            continue
+        rid, way_cls, line = ways[int(tree.nearest(geom))]
+        if line.distance(geom) > snap:
+            continue
+        d = float(line.project(geom))
+        q = line.interpolate(d)
+        a = line.interpolate(max(d - 0.5, 0.0))
+        b = line.interpolate(min(d + 0.5, line.length))
+        along = _unit(b.x - a.x, b.y - a.y)
+        if along is None:
+            continue
+        entry = classes[str(cls)]
+        if isinstance(entry, Mapping):
+            model = (
+                entry["default"] if way_cls in FOOT_CLASSES else entry.get("wide", entry["default"])
+            )
+        else:
+            model = entry
+        out.append(
+            Item(
+                feature_id=f"furniture:overture:{rec['id']}",
+                cls=str(cls),
+                model=str(model),
+                x=float(q.x),
+                y=float(q.y),
+                facing=along,
+                source=MAPPED,
+                source_record_id=str(rec["id"]),
+                road_id=rid.split("#")[0],
+            )
+        )
+    return sorted(out, key=lambda it: it.feature_id)
+
+
 #: Version of the signal placement (ADR 0122). It enters the furniture fingerprint only
 #: where a style sets ``furniture.signals``.
 SIGNALS_VERSION = "1"

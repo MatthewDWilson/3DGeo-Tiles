@@ -1,6 +1,21 @@
 {
  "_note": "The furniture models, described for people (ADR 0112). Measured values (size, triangles) are checked against the generated models by a unit test.",
  "models": {
+  "barrier_block": {
+   "description": "A concrete block that closes a way to vehicles: 1 m wide (along x), 0.6 m tall, its top narrower than its foot.",
+   "class": "block",
+   "variant": "default",
+   "height_m": 0.6,
+   "width_m": 1.0,
+   "depth_m": 0.6,
+   "triangles": 10,
+   "materials": [
+    "concrete"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
   "bench": {
    "description": "A 1.8 m bench with a timber seat and back on two steel frames.",
    "class": "bench",
@@ -592,6 +607,21 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.5.0"
   },
+  "cycle_barrier": {
+   "description": "A staggered cycle barrier across a path (along x): two steel hoops 0.95 m wide and 1 m tall, one from each side, 1 m apart along the path.",
+   "class": "cycle_barrier",
+   "variant": "default",
+   "height_m": 1.03,
+   "width_m": 1.86,
+   "depth_m": 1.06,
+   "triangles": 112,
+   "materials": [
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
   "drinking_fountain": {
    "description": "A steel drinking fountain: a pedestal with a bowl, 0.95 m tall.",
    "class": "drinking_water",
@@ -637,6 +667,38 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.5.0"
   },
+  "gate": {
+   "description": "A closed pedestrian gate across a path (along x): two timber posts 1.1 m apart and a steel leaf of two rails and four bars, 1.2 m tall.",
+   "class": "gate",
+   "variant": "default",
+   "height_m": 1.25,
+   "width_m": 1.2,
+   "depth_m": 0.1,
+   "triangles": 96,
+   "materials": [
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
+  "gate_wide": {
+   "description": "A closed vehicle gate across a way (along x): two timber posts 3.6 m apart and a steel leaf of five rails and three stiles, 1.2 m tall.",
+   "class": "gate",
+   "variant": "wide",
+   "height_m": 1.3,
+   "width_m": 3.8,
+   "depth_m": 0.12,
+   "triangles": 120,
+   "materials": [
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
   "give_way_sign": {
    "description": "A give-way sign: a red triangle with a white centre, point down, on a 2.6 m post.",
    "class": "give_way",
@@ -669,6 +731,23 @@
    "source": "generator",
    "licence": "CC-BY-4.0",
    "added_in": "0.5.0"
+  },
+  "lift_gate": {
+   "description": "A lowered barrier arm across a way (along x): a grey cabinet, a white arm 3.6 m long at 1 m with three red bands, and a rest post at its tip.",
+   "class": "lift_gate",
+   "variant": "default",
+   "height_m": 1.1,
+   "width_m": 3.95,
+   "depth_m": 0.34,
+   "triangles": 72,
+   "materials": [
+    "paint_white",
+    "sign_red",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
   },
   "path_lamp": {
    "description": "A 5 m post-top lamp for paths and squares.",

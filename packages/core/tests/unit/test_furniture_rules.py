@@ -378,3 +378,87 @@ def test_no_shipped_style_names_the_small_object_classes() -> None:
         if path.name != "schema.json":
             classes = json.loads(path.read_text()).get("furniture", {}).get("classes", {})
             assert not new & set(classes), path.name
+
+
+GATES = {
+    "classes": {
+        "gate": {"default": "gate", "wide": "gate_wide"},
+        "lift_gate": "lift_gate",
+        "block": "barrier_block",
+    }
+}
+
+
+def test_gates_lie_across_the_way_they_close() -> None:
+    """ADR 0125: the point stays on the centreline; the front faces along the way."""
+    from shapely.geometry import LineString
+
+    ways = [
+        ("road:foot#0", "footway", LineString([(0, 0), (0, 50)])),
+        ("road:svc#0", "service", LineString([(0, 0), (100, 0)])),
+    ]
+    tall = Polygon([(-10, -10), (110, -10), (110, 60), (-10, 60)])
+    recs = [
+        _rec("g1", "gate", 40.3, 0.2),  # on the service road
+        _rec("g2", "gate", 0.1, 30),  # on the footway
+        _rec("g3", "gate", 50, 20),  # on no way
+        _rec("l1", "lift_gate", 80, 0),
+        _rec("b1", "block", 0, 45),
+        _rec("x1", "bench", 20, 0),  # not a gate class
+        _rec("g4", "gate", 200, 0),  # outside
+    ]
+    items = {it.source_record_id: it for it in rules.gate_items(recs, GATES, tall, ways)}
+    assert sorted(items) == ["b1", "g1", "g2", "l1"]
+    g1, g2 = items["g1"], items["g2"]
+    assert (g1.model, round(g1.x, 1), g1.y) == ("gate_wide", 40.3, 0.0)
+    assert g1.facing == pytest.approx((1.0, 0.0)) and g1.road_id == "road:svc"
+    assert (g2.model, g2.x, g2.y) == ("gate", 0.0, 30.0)
+    assert g2.facing == pytest.approx((0.0, 1.0))
+    assert items["l1"].model == "lift_gate" and items["b1"].model == "barrier_block"
+    # a wider snap takes nothing more here; a narrower one drops the offset gate
+    tight = rules.gate_items(recs, {**GATES, "snap_m": 0.1}, tall, ways)
+    assert "g1" not in {it.source_record_id for it in tight}
+    assert rules.gate_items(recs, GATES, tall, []) == []
+
+
+def test_way_lines_keep_the_minor_classes() -> None:
+    from shapely.geometry import LineString
+
+    rows = [
+        {"feature_type": "road", "feature_id": "road:b", "class": "service",
+         "geometry": LineString([(0, 0), (10, 0)])},
+        {"feature_type": "road", "feature_id": "road:a", "class": "footway",
+         "geometry": LineString([(0, 5), (10, 5)])},
+        {"feature_type": "water", "feature_id": "water:1", "class": "river",
+         "geometry": LineString([(0, 9), (10, 9)])},
+    ]  # fmt: skip
+    got = rules.way_lines(rows)
+    assert [(rid, cls) for rid, cls, _ in got] == [("road:a#0", "footway"), ("road:b#0", "service")]
+
+
+def test_style_schema_checks_gates_and_no_style_sets_them() -> None:
+    import json
+
+    import jsonschema
+
+    from three_dgeo_tiles.style import default_style_path
+
+    styles = default_style_path().parent
+    schema = json.loads((styles / "schema.json").read_text())
+    for path in sorted(styles.glob("*.json")):
+        if path.name != "schema.json":
+            furn = json.loads(path.read_text()).get("furniture", {})
+            assert "gates" not in furn, path.name
+    doc = json.loads(default_style_path().read_text())
+    doc["furniture"] = {
+        "roughness": 0.7,
+        "classes": {"bench": "bench"},
+        "max_move_m": 6.0,
+        "face_road_within_m": 15.0,
+        "gates": {**GATES, "snap_m": 1.0},
+    }
+    jsonschema.validate(doc, schema)
+    for bad in ({}, {"classes": {}}, {"classes": {"bench": "bench"}}, {**GATES, "snap_m": 9}):
+        doc["furniture"]["gates"] = bad
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(doc, schema)
