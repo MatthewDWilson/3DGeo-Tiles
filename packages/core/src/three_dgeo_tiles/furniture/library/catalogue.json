@@ -659,6 +659,81 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.1.0"
   },
+  "traffic_signal": {
+   "description": "A generic traffic signal: a 3.4 m dark post with one three-lens head.",
+   "class": "traffic_signals",
+   "variant": "default",
+   "height_m": 3.44,
+   "width_m": 0.3,
+   "depth_m": 0.18,
+   "triangles": 52,
+   "materials": [
+    "dark",
+    "lens_amber",
+    "lens_green",
+    "lens_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "traffic_signal_fr": {
+   "description": "A signal as in France: a 3.4 m post, the main head on a black backboard with a white edge, and a small repeater head at eye height.",
+   "class": "traffic_signals",
+   "variant": "fr",
+   "height_m": 3.4,
+   "width_m": 0.6,
+   "depth_m": 0.33,
+   "triangles": 106,
+   "materials": [
+    "dark",
+    "lens_amber",
+    "lens_green",
+    "lens_red",
+    "sign_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "traffic_signal_us": {
+   "description": "A signal as in the USA: a 6 m pole with a 7 m mast arm over the road and two yellow heads.",
+   "class": "traffic_signals",
+   "variant": "us",
+   "height_m": 6.0,
+   "width_m": 7.13,
+   "depth_m": 0.26,
+   "triangles": 94,
+   "materials": [
+    "lens_amber",
+    "lens_green",
+    "lens_red",
+    "signal_yellow",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "traffic_signal_us_left": {
+   "description": "The US signal mirrored, for regions that keep left: the mast arm reaches to the driver's right.",
+   "class": "traffic_signals",
+   "variant": "us_left",
+   "height_m": 6.0,
+   "width_m": 7.13,
+   "depth_m": 0.26,
+   "triangles": 94,
+   "materials": [
+    "lens_amber",
+    "lens_green",
+    "lens_red",
+    "signal_yellow",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
   "waste_basket": {
    "description": "A round litter bin, 0.9 m tall.",
    "class": "waste_basket",

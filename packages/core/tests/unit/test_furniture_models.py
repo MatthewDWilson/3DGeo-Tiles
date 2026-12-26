@@ -47,7 +47,9 @@ def test_model(name: str) -> None:
     assert 0 < m.triangles <= row["triangle_budget"]
     lo, hi = m.bounds
     assert lo[1] == pytest.approx(0.0, abs=1e-6)  # it stands on the ground
-    assert abs(lo[0] + hi[0]) < 0.6 and lo[2] <= 0.0 <= hi[2]  # near the origin
+    # near the origin; the US signal's mast arm reaches 7 m to one side of its pole
+    assert abs(lo[0] + hi[0]) < 0.6 or name.startswith("traffic_signal_us")
+    assert lo[2] <= 0.0 <= hi[2]
     assert cat["triangles"] == m.triangles
     assert cat["height_m"] == pytest.approx(float(hi[1]), abs=0.006)
     assert cat["class"] == row["class"] and cat["variant"] == row["variant"]
@@ -75,7 +77,7 @@ def test_every_class_has_a_default_model() -> None:
         by_class.setdefault(row["class"], set()).add(row["variant"])
     assert set(by_class) == {
         "bench", "bicycle_parking", "bollard", "bus_stop", "give_way", "parked_car",
-        "power_pole", "stop", "street_lamp", "waste_basket",
+        "power_pole", "stop", "street_lamp", "traffic_signals", "waste_basket",
     }  # fmt: skip
     assert all("default" in v for v in by_class.values())
 
@@ -104,3 +106,30 @@ def test_library_and_tile_are_written_through_the_tree_code(tmp_path: Path) -> N
     # every model in one tile: the cost is the JSON (about 3 KB a model), not the geometry
     assert size < 3200 * len(pl)
     assert box.max[2] == pytest.approx(9.0, abs=0.01)  # the power pole
+
+
+def test_signal_model_follows_the_country() -> None:
+    """ADR 0122: signals.json names the model per country; a style may override it."""
+    doc = fm.signal_models()
+    assert doc["default"] in fm.GENERATED_MODELS
+    assert all(len(c) == 2 and c.isupper() for c in doc["by_country"])
+    assert set(doc["by_country"].values()) <= set(fm.GENERATED_MODELS)
+    assert {*doc["keep_left"], *doc["keep_left"].values()} <= set(fm.GENERATED_MODELS)
+    table = fm.model_table()
+    assert all(
+        table[m]["class"] == "traffic_signals"
+        for m in {doc["default"], *doc["by_country"].values()}
+    )
+    assert fm.signal_model("NZ") == "traffic_signal" == fm.signal_model("zz")
+    assert fm.signal_model("US") == fm.signal_model("us") == "traffic_signal_us"
+    assert fm.signal_model("FR") == "traffic_signal_fr"
+    assert fm.signal_model("NZ", "traffic_signal_fr") == "traffic_signal_fr"
+    # a mast arm reaches over the road: mirrored where the region keeps left
+    assert fm.signal_model("US", None, "left") == "traffic_signal_us_left"
+    assert fm.signal_model("NZ", "traffic_signal_us", "left") == "traffic_signal_us_left"
+    assert fm.signal_model("FR", None, "left") == "traffic_signal_fr"
+    us, mirror = (fm.GENERATED_MODELS[n]() for n in ("traffic_signal_us", "traffic_signal_us_left"))
+    assert min(p.positions[:, 0].min() for p in us.parts) == pytest.approx(-7.0)
+    assert max(p.positions[:, 0].max() for p in mirror.parts) == pytest.approx(7.0)
+    with pytest.raises(ValueError, match="unknown signal model"):
+        fm.signal_model("NZ", "traffic_signal_xx")

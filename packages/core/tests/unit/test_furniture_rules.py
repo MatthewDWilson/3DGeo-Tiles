@@ -251,3 +251,106 @@ def test_style_schema_checks_signs_and_no_style_sets_them() -> None:
         doc["furniture"]["signs"] = bad
         with pytest.raises(jsonschema.ValidationError):
             jsonschema.validate(doc, schema)
+
+
+SIGNALS = {"setback_m": 0.5}
+CROSS = LineString([(250, -200), (250, 0)])  # meets ROAD's middle from the south; 6 m wide
+
+
+def _signal_streets() -> list:
+    west = {**_road("road:w"), "geometry": LineString([(0, 0), (250, 0)])}
+    east = {**_road("road:e"), "geometry": LineString([(250, 0), (500, 0)])}
+    south = {**_road("road:s"), "geometry": CROSS, "width_m": 6.0}
+    return rules.street_lines([west, east, south], {}, 6.0)
+
+
+def test_a_signal_with_a_direction_stands_at_its_stop_line() -> None:
+    """ADR 0122: as a sign, beside the road on the drivers' side, facing them."""
+    streets = _signal_streets()
+    tall = box(-10, -300, 510, 100)
+    recs = [
+        _rec("t1", "traffic_signals", 240, 0, **{"traffic_signals:direction": "forward"}),
+        _rec("t2", "traffic_signals", 260, 0, direction="backward"),
+        _rec("t3", "traffic_signals", 100, 0, **{"traffic_signals:direction": "both"}),
+        _rec("far", "traffic_signals", 100, 50),
+        _rec("g1", "give_way", 120, 0, direction="forward"),
+    ]
+    items = rules.signal_items(recs, SIGNALS, tall, streets, "traffic_signal")
+    by = {it.feature_id.split("overture:")[1]: it for it in items}
+    assert set(by) == {"t1", "t2", "t3:0", "t3:1"}
+    assert (by["t1"].x, by["t1"].y) == pytest.approx((240, 4.5))  # going east: north side
+    assert by["t1"].facing == pytest.approx((-1, 0)) and by["t1"].model == "traffic_signal"
+    assert (by["t2"].x, by["t2"].y) == pytest.approx((260, -4.5))
+    assert by["t2"].facing == pytest.approx((1, 0))
+    assert {(round(by[k].y, 1), by[k].facing[0]) for k in ("t3:0", "t3:1")} == {
+        (4.5, -1),
+        (-4.5, 1),
+    }
+    assert all(it.cls == "traffic_signals" and it.source == rules.MAPPED for it in items)
+    assert {it.source_record_id for it in items} == {"t1", "t2", "t3"}
+    # where traffic keeps right the pole is on the other side
+    (right,) = rules.signal_items(recs[:1], SIGNALS, tall, streets, "traffic_signal_us", "right")
+    assert (right.x, right.y) == pytest.approx((240, -4.5)) and right.model == "traffic_signal_us"
+    assert rules.signal_items(recs, SIGNALS, tall, [], "traffic_signal") == []
+
+
+def test_a_signal_at_a_junction_gives_each_approach_a_pole() -> None:
+    streets = _signal_streets()
+    tall = box(-10, -300, 510, 100)
+    spec = {**SIGNALS, "stop_back_m": 3.0}
+    items = rules.signal_items(
+        [_rec("j1", "traffic_signals", 250, 0)], spec, tall, streets, "traffic_signal"
+    )
+    assert len(items) == 3 and len({it.feature_id for it in items}) == 3
+    by = {it.road_id: it for it in items}
+    # from the west: 3 m before the 8 m wide street's edge... the widest other street
+    assert (by["road:w"].x, by["road:w"].y) == pytest.approx((243, 4.5))
+    assert by["road:w"].facing == pytest.approx((-1, 0))
+    assert (by["road:e"].x, by["road:e"].y) == pytest.approx((257, -4.5))
+    assert by["road:e"].facing == pytest.approx((1, 0))
+    # from the south, going north: the left is west; 3 m before the 8 m road's edge
+    assert (by["road:s"].x, by["road:s"].y) == pytest.approx((246.5, -7))
+    assert by["road:s"].facing == pytest.approx((0, -1))
+    # stop_back_m defaults to 2
+    default = rules.signal_items(
+        [_rec("j1", "traffic_signals", 250, 0)], SIGNALS, tall, streets, "traffic_signal"
+    )
+    assert {round(it.x, 1) for it in default if it.road_id == "road:w"} == {244.0}
+    # mid-street with no direction (a signal crossing): one pole for each way
+    mid = rules.signal_items(
+        [_rec("m1", "traffic_signals", 100, 0)], SIGNALS, tall, streets, "traffic_signal"
+    )
+    assert sorted((it.x, round(it.y, 1)) for it in mid) == [(100, -4.5), (100, 4.5)]
+
+
+def test_style_schema_checks_signals_and_no_style_sets_them() -> None:
+    import json
+
+    import jsonschema
+
+    from three_dgeo_tiles.style import default_style_path
+
+    styles = default_style_path().parent
+    schema = json.loads((styles / "schema.json").read_text())
+    for path in sorted(styles.glob("*.json")):
+        if path.name != "schema.json":
+            furn = json.loads(path.read_text()).get("furniture", {})
+            assert "signals" not in furn, path.name
+    doc = json.loads(default_style_path().read_text())
+    doc["furniture"] = {
+        "roughness": 0.7,
+        "classes": {"bench": "bench"},
+        "max_move_m": 6.0,
+        "face_road_within_m": 15.0,
+        "signals": {"setback_m": 0.5, "stop_back_m": 2.0, "model": "traffic_signal_fr"},
+    }
+    jsonschema.validate(doc, schema)
+    for bad in (
+        {},
+        {"setback_m": -1},
+        {"setback_m": 0.5, "side": "left"},
+        {"setback_m": 0.5, "model": 3},
+    ):
+        doc["furniture"]["signals"] = bad
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(doc, schema)

@@ -530,6 +530,11 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Measured (0.130.0, none / default / strong; validator 0 errors, 0 warnings on all nine builds):** product +1.3% and +3.8% at Porirua, +3.4% and +7.0% at the Christchurch sub-area, +1.5% and +3.5% at Kaiapoi; frame time unchanged.
   - **Seen:** at the strong setting tile courses and corrugated ribs read as relief from 16 m (`docs/evidence/street-realism/roofs/option-strong.jpg`).
 - **All workstream H options together against the 25% budget (ADR 0120; 0.132.0; all six builds validator-clean):** size Porirua +8.7%, Christchurch sub-area +14.2%, Kaiapoi +6.2%; mean frame time +11.1%, +8.5%, +8.0% (software rendering). Roof relief is extra: up to +7.7 points at Christchurch at the strong setting.
+- **H3, traffic signals (ADR 0122; 0.178.0; approved by the owner on hub #41, 26 December 2026; furniture library 0.4.0; asked for by the owner on hub #41, 25 December 2026, 21:12 UTC):** `furniture.signals` places one pole for each approach of a mapped signal, on the drivers' side, facing them. The model follows the region's country through `furniture/library/signals.json` (default, US mast arm with a mirror image for regions that keep left, FR backboard and repeater); a style may override it. No style file sets the key; plan §5.4 is unchanged.
+  - **Placed:** Porirua 6 poles (6 mapped points), Christchurch 500 m 18 (11), Kaiapoi 17 (10). All builds passed QA and the validator (0 errors, 0 warnings).
+  - **Cost:** product +0.03%, +0.6%, +0.02% (32 to 46 KB); frame times within the run-to-run spread (785, 344, 1,498 ms against 810, 329, 1,408 ms). Running total with every H option but roof relief: size +9.1%, +16.3%, +6.5%.
+  - **Seen:** `docs/evidence/street-realism/signals/pairs.jpg` (without and with) and `signals/models.jpg` (the three models at the same two junctions).
+  - **Limit:** the pipeline carries no one-way tag, so at a junction mapped as one point a one-way street leading away still gets a pole.
 - **Street widths measured from the ground model (ADR 0128; 0.170.0; approved by the owner on hub #41, 26 December 2026, P2-47).** The owner asked on hub #41 (26 December 2026) for street width from the LiDAR, generic for any site with LiDAR, and on by default.
   - **What it does:** the terrain stage measures each street kerb to kerb from cross-sections of the ground model and writes `street_widths.parquet`. Every stage that reads the road features uses the measured width in place of the class width. A mapped width wins, and a street is never narrower than its class width.
   - **Where:** sites whose ground model source has a grid of 1 m or finer (`native_res_m`, new on every ground model source). A style switches it off with `road.measured_width: false`.
@@ -564,7 +569,6 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Placed (all three builds validator-clean):** Porirua 87 give-way, 2 stop, 9 racks; Christchurch sub-area 3 give-way, 43 racks, 1 single stand; Kaiapoi 72 give-way, 32 stop, 14 racks, 10 single stands.
   - **Cost:** furniture layer +0.13%, +0.71% and +0.16% of the product; frame time within the run-to-run spread.
   - **Seen:** `docs/evidence/street-realism/signs/pairs.jpg`.
-  - **Not done:** traffic signals (the mapped point is at the middle of the junction; pole positions need a junction rule).
 
 ## Workstream I, regional building styles (agent `styles`; from 2026-12-23, ADR 0114)
 - **Approved** by the owner on hub #41 (2026-12-23 04:23 UTC); recorded as P2-35 on #23. Plan: `docs/PHASE2-PLAN.md` section I.
