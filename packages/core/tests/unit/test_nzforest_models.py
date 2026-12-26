@@ -135,23 +135,23 @@ def test_kauri_broad_flat_cap_of_few_forking_limbs() -> None:
 
 
 def test_kauri_massive_limbs_leave_the_bole_low_and_thick() -> None:
-    """Massive limbs (the report: Tāne Mahuta's branches are tree-sized), drawn at 0.5-0.7
-    x the bole and spreading fairly flat at 10-35 degrees above horizontal (judgements)
+    """Massive limbs (the report: Tāne Mahuta's branches are tree-sized), drawn at 0.35-0.5
+    x the bole and rising at 38-48 degrees above horizontal (the owner's 40-45 degrees)
     before they fork; measured on the paths the generator drew."""
     facts = [nz._kauri(s)[1] for s in range(30)]
     for f in facts:
-        assert f["limb_el_min"] >= 10.0 and f["limb_el_max"] <= 35.0
-        assert f["limb_dep_max"] <= 40.0  # the drawn limb's first stretch
-        assert f["limb_r_min"] >= 0.5 * f["bole_top_r"] - 1e-9
-        assert f["limb_r1_min"] >= 0.85 * 0.5 * f["bole_top_r"] - 1e-9  # thick to the fork
+        assert f["limb_el_min"] >= 38.0 and f["limb_el_max"] <= 48.0
+        assert f["limb_dep_max"] <= 53.0  # the drawn limb's first stretch
+        assert f["limb_r_min"] >= 0.35 * f["bole_top_r"] - 1e-9
+        assert f["limb_r1_min"] >= 0.85 * 0.35 * f["bole_top_r"] - 1e-9  # thick to the fork
     for sd in (312, 1, 2, 3):
         m, f = nz._kauri(sd)
         bark = _metres(m, f, "bark")
         r = np.hypot(bark[:, 0], bark[:, 2])
-        # wide and low: wood a third of the way out to the cap's edge, still low over the
-        # bole's top (a limb at 45 degrees or steeper would be far higher there)
+        # spreading: wood a third of the way out to the cap's edge, not far over the bole's
+        # top (a limb at 60 degrees or steeper would be far higher there)
         ring = bark[(r > 0.3 * f["crown_r"]) & (r < 0.4 * f["crown_r"])]
-        assert ring[:, 1].min() < f["bole"] + 0.4 * f["crown_r"] * np.tan(np.radians(40.0))
+        assert ring[:, 1].min() < f["bole"] + 0.4 * f["crown_r"] * np.tan(np.radians(50.0))
         # and thick: the limbs' wood just outside the bole is deep, top to bottom
         # (the window scales with the bole: a giant's limbs are metres thick)
         tr = f["bole_top_r"]

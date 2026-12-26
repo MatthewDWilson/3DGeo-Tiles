@@ -26,11 +26,12 @@ gives one).
     35 m wide"), 1/3-2/5 of the height deep (estimate), wider than
     deep;
   - 5 ± 2 massive primary limbs (3-7; the report's estimate) from the top of the bole,
-    0.5-0.7 x the bole's diameter where they leave it and still 0.85 x that at the first
-    fork, spreading wide and fairly flat at 10-35 degrees above horizontal out to
-    0.4-0.6 of the cap's radius (judgements at the coordinator's request, flatter and
-    thicker than the report's estimates of 30-60 degrees and 0.3-0.5 x; the report notes
-    that Tāne Mahuta's branches are tree-sized), then forking
+    0.35-0.5 x the bole's diameter where they leave it and still 0.85 x that at the first
+    fork, rising at 38-48 degrees above horizontal out to 0.4-0.6 of the cap's radius
+    (the owner on hub #47, 26 Dec 2026, from photographs: "more like 40-45 degrees" and
+    about 30% less robust than first drawn; within the report's estimates of 30-60
+    degrees and 0.3-0.5 x; the report notes that Tāne Mahuta's branches are tree-sized),
+    then forking
     outwards and up two to three times and ending in separate rounded clumps of foliage
     (NZPCN: leaves "mostly towards the ends of the branches"), so the cap is lumpy: the
     emergent "cauliflower" crown.
@@ -309,9 +310,11 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
         q = min(1.0, rr / crown_r)
         return float(y_edge + (h - y_edge) * (1.0 - q**p))
 
-    limb_r = top_r * rng.uniform(0.5, 0.7)  # massive: 0.5-0.7 x the bole (judgement)
+    # the owner (hub #47, 26 Dec 2026): "more like 40-45 degrees" and "maybe 30% less"
+    # robust than 0.5-0.7 x the bole
+    limb_r = top_r * rng.uniform(0.35, 0.5)
     segs, deps, forks = cap_crown(
-        b, rng, UP * (bole - top_r * 0.3), n_limbs, (10.0, 35.0), crown_r, dome, limb_r,
+        b, rng, UP * (bole - top_r * 0.3), n_limbs, (38.0, 48.0), crown_r, dome, limb_r,
         (8, 11), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
         limb_taper=0.85, taper=0.8, spread=(0.4, 0.6), wander=0.15,
     )  # fmt: skip
