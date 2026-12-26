@@ -39,7 +39,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 | Orthophoto detail on paved and bare ground | tried and not adopted (record merged in 0.157.0, documents only) | ADR 0127 |
 | LiDAR intensity for markings | research, not used yet | ADR 0119, under Alternatives |
 | Kerbs from ground LiDAR points | research, no code in the repository | none |
-| Street widths measured from the ground model | open PR #210, waiting for the owner; on by default at his direction | ADR 0128 (proposed) |
+| Street widths measured from the ground model | merged (0.170.0); on by default at the owner's direction | ADR 0128 |
 | Facade detail | not started (it is step 4 of the building style packs) | ADR 0115, ADR 0118 |
 | Driveways | not started: waits for the owner's key for the land parcels source | none |
 | Small ground relief and kerbs from LiDAR breaklines | research, see the two sections on kerbs and street widths | none |
@@ -550,7 +550,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Not checked:** whether central Christchurch has low or flush kerbs.
 - **Kerb steps alone are not a basis for placing kerbs.** Kerbs stay at the modelled road edge.
 
-## Street widths measured from the ground model (open PR #210)
+## Street widths measured from the ground model (merged, 0.170.0)
 
 ### What it does
 
@@ -580,9 +580,9 @@ The companion document for building styles is `reference/building-styles/FINDING
 **The option as built (ADR 0128)**
 
 - **Share measured (three sites, each built with the measurement off and on, all validator clean):** 5 of 49 streets in Christchurch 500 m (15% of street length, median widening 5.0 m), 103 of 399 at Kaiapoi (31%, 3.0 m), 53 of 350 at Porirua (24%, 1.0 m).
-- **Checked against the orthophoto on 14 measured streets:** the measured edge lies on the kerb line, and takes in parking bays where a street has them. Images on the pull-request branch: `evidence/street-realism/widths/ortho-kaiapoi.jpg`, `ortho-christchurch.jpg`, `ortho-porirua.jpg`.
+- **Checked against the orthophoto on 14 measured streets:** the measured edge lies on the kerb line, and takes in parking bays where a street has them. `evidence/street-realism/widths/ortho-kaiapoi.jpg`, `ortho-christchurch.jpg`, `ortho-porirua.jpg`.
 - **Product changes:** Kaiapoi road area 624,977 m² to 667,257 m² (+6.8%). No building was lost or gained at any site. Product size changes by under 0.1%.
-- **Seen from 14 m:** the wider carriageway reaches the mapped footpaths. Image on the pull-request branch: `evidence/street-realism/widths/pairs.jpg`.
+- **Seen from 14 m:** the wider carriageway reaches the mapped footpaths. `evidence/street-realism/widths/pairs.jpg`.
 - **Five sites outside New Zealand, measured but not built:** 14% of street length at Tucson (median widening 6.0 m), 17% at Burlington (0.5 m), 5% at Ottawa (2.0 m), 8% at Zürich (1.5 m) and 2% at Luxembourg (1.0 m). On eight streets at each, drawn over the orthophoto:
   - at Tucson the measured edge lies on or close to the edge of the seal;
   - at Burlington the method misses the kerb, and the streets stay at about their class width. The streets there have a shallow dished profile with no kerb step in the 1 m ground model, and the rule places the gutter at the low point, inside the edge of the seal;
@@ -594,7 +594,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 
 - **Most street length is not measured:** 69% to 85% at the three sites keeps its class width. No gutter shows in the 1 m ground model on rural roads, embankments, streets that fall to one side and streets with low kerbs. A town therefore still has streets drawn too narrow. Outside New Zealand the share measured is lower still.
 - **The width is centred on the mapped centreline.** Where the centreline is off-centre, or a street has parking on one side, the street is the right width in the wrong place by up to a metre or two. Offsets for each side are the planned second step and need a change in every stage that draws a road edge.
-- **Lane markings do not follow.** A street now 13 m wide still carries one centre line.
+- **Lane markings do not follow.** A street now 13 m wide still carries one centre line. The owner asked (26 December 2026) whether the extra width is kerbside parking, and whether parking bays could be marked from mapped data. The assessment is to follow.
 - **Kerb to kerb includes parking bays and painted medians.**
 - **A footpath mapped inside the real carriageway disappears** under the wider street (3 footpaths and 1 cycleway at Kaiapoi).
 - **The settings are first values,** checked by eye against the photo, not fitted to surveyed kerb lines.
@@ -657,7 +657,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - [ ] Whether any option becomes a default in a shipped style: contact shadows, ground detail, road detail, furniture, kerbs, raised footpaths, parked cars, water waves, crossings, signs.
 - [ ] Whether 25% is also the right figure for frame time (ADR 0120 applies it by the agents' reading).
 - [ ] Confirm CC BY 4.0 for the furniture models (ADR 0116).
-- [ ] Look at and merge, or not: traffic signals (PR #186), small street objects (PR #192), overhead wires (PR #193), gates (PR #196), openings in barriers at gates (PR #199), measured street widths (PR #210, P2-47).
+- [ ] Look at and merge, or not: traffic signals (PR #186), small street objects (PR #192), overhead wires (PR #193), gates (PR #196), openings in barriers at gates (PR #199).
 - [ ] Whether to draw crossings that the map tags only as "marked", which means drawing what the data does not state (ADR 0119).
 - [ ] Whether to invent poles along a mapped power line so that wires can be drawn in more places (ADR 0123).
 

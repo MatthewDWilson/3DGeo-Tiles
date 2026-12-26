@@ -1,6 +1,6 @@
 # ADR 0128: Street widths measured from the ground model
 
-- **Status:** proposed (waits for the owner's look, P2-47: it changes every product built on a LiDAR ground model).
+- **Status:** accepted (the owner on hub #41, 26 December 2026, answering P2-47: "yes, merge as the default"). It changes every product built on a LiDAR ground model.
 - **Date:** 2026-12-26
 - **Related:** ADR 0030 (terrain under roads), ADR 0035 (streets win over footprints), ADR 0112 (kerbs and raised footpaths), ADR 0119, 0121 and 0122 (crossings, signs and signals at the road edge); the research notes in `docs/STATUS.md` (workstream H, 26 December 2026)
 - **Owner's direction (hub #41, 26 December 2026, 12:50 UTC):** street width should be measured from the LiDAR data, the method should be generic for any site that has LiDAR, and it should be on by default, because it is foundational.
