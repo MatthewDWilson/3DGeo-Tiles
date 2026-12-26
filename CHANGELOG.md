@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.167.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.27.0): measured balcony colours for Malta's closed timber balconies (the first use of the balcony fields), and Sana'a's facade colour with its gypsum tracery for Yemen. Products unchanged.
+
 ## [0.166.0] — 2026-12-27
 
 - Building style library 0.26.0: optional `balcony.form` (`open`, the default, or `enclosed`) and `balcony.palette` in the look schemas, for the balcony renderer to come (ADR 0115 amendment). No look uses them and nothing draws balconies yet, so products are unchanged.

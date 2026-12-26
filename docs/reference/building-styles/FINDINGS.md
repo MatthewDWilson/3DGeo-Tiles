@@ -160,9 +160,7 @@ Who acts: **styles** (packs, survey, materials list), **Phase 2** (style and pac
    - The format holds them: `base.palette`, filled for Guatemala, the Dominican Republic and El Salvador.
    - procgen: draw `base` in the `ground` step and carry the seed test.
    - styles: decide whether the four single-colour countries need a second photo pass.
-2. **Malta's closed timber balconies** in green, maroon or red, blue and brown. These are facade detail, not wall palette.
-   - procgen: draw balconies.
-   - Phase 2: decide whether `balcony` needs its own palette.
+2. **Malta's closed timber balconies:** done in library 0.27.0. `balcony.form` and `balcony.palette` (0.26.0) carry them, measured on 10 photos (`photos/MLT-balconies.md`). procgen draws balconies in step 4.
 3. **Moldova's precast-panel grey:** added to the shared panel looks at 0.10 (0.18.0), from one city.
    - styles and Phase 2: confirm or revise it with photos from other cities.
 4. **Afghanistan:** brown and orange-brown commercial cladding, and red-orange tiled towers. Noted, not applied.
@@ -173,9 +171,7 @@ Who acts: **styles** (packs, survey, materials list), **Phase 2** (style and pac
    - procgen: write its generator.
    - Phase 2: review it as a schema addition.
 6. **Madagascar's white-rendered trano gasy** needs a new look. Deferred. styles.
-7. **Sana'a tracery** (Yemen): the pack carries only bare brick. If the renderer draws the white gypsum tracery, brick alone is right. If not, the facade average (#b09a86) should be added to the palette.
-   - procgen decides.
-   - styles then adjusts the palette.
+7. **Sana'a tracery** (Yemen): the step-4 renderer will not model tracery (procgen, 26 December), so the facade mean #b09a86 was added at 0.10 to the tower house and brick apartment palettes (library 0.27.0). A painted window surround in white gypsum over brick is a possible later procgen item. Its colour is not measured (the tracery is a few pixels wide on the photographs), and its width is judgement: about 0.2–0.4 m around each window and in bands between floors.
 
 ### Other open items
 8. **Second photo pass for thin countries**, with other categories:
