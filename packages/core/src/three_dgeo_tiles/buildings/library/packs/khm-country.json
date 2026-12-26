@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "khm-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "khm-country",
  "name": "Cambodia",
  "description": "All of Cambodia: timber houses on stilts under steep tile or sheet gables, many walled in brick or metal sheet below, plastered villas with coloured tiled hip roofs, the narrow row shophouse with a shop below, gated-estate row houses, Phnom Penh's flats over shops and condominium towers, and the long white garment-factory sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/KHM.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/KHM.md). Resting on statistics: the split between wood, masonry and metal-sheet walls and between iron, tile and fibre-cement roofs, for the country and for rural dwellings, and dwelling floor area (CSES 2021, khm-1; 2012 sample khm-2, khm-3); counted in dwellings, not buildings. Resting on literature: stilt-house form and size (khm-4, khm-5), shophouse and borey forms (khm-6 to khm-10), tower heights (khm-12). Still judgement: every colour, size, window and roof form, the split between stilt, walled-below and ground-level houses, and the apartment, shop, office, shed and farm-outbuilding looks. No photograph was viewed. Confidence stays low because the apartment weights do not rest on statistics. no_lidar is read off the looks' typical buildings and weights."
+  "note": "Revised from the country survey (docs/reference/building-styles/KHM.md). Resting on statistics: the split between wood, masonry and metal-sheet walls and between iron, tile and fibre-cement roofs, for the country and for rural dwellings, and dwelling floor area (CSES 2021, khm-1; 2012 sample khm-2, khm-3); counted in dwellings, not buildings. Resting on literature: stilt-house form and size (khm-4, khm-5), shophouse and borey forms (khm-6 to khm-10), tower heights (khm-12). Still judgement: every size, window and roof form, the split between stilt, walled-below and ground-level houses, and the apartment, shop, office, shed and farm-outbuilding looks. Confidence stays low because the apartment weights do not rest on statistics. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 11 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/KHM.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -160,28 +160,40 @@
      "material": "timber_board_vertical",
      "palette": [
       {
+       "colour": "#7e7a72",
+       "weight": 0.27
+      },
+      {
+       "colour": "#686458",
+       "weight": 0.16
+      },
+      {
        "colour": "#7a5a40",
-       "weight": 0.308
-      },
-      {
-       "colour": "#5e4634",
-       "weight": 0.231
-      },
-      {
-       "colour": "#8f7658",
-       "weight": 0.154
+       "weight": 0.16
       },
       {
        "colour": "#4a3a2e",
-       "weight": 0.154
+       "weight": 0.13
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.11
+      },
+      {
+       "colour": "#2e2b28",
+       "weight": 0.03
       },
       {
        "colour": "#3f7a8a",
-       "weight": 0.077
+       "weight": 0.05
       },
       {
        "colour": "#4f7a55",
-       "weight": 0.076
+       "weight": 0.05
+      },
+      {
+       "colour": "#7a3e4e",
+       "weight": 0.04
       }
      ]
     },
@@ -226,7 +238,11 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#d77f63",
+       "weight": 0.15
       },
       {
        "colour": "#b9bdc1",
@@ -545,7 +561,11 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#d77f63",
+       "weight": 0.15
       },
       {
        "colour": "#b86a48",
@@ -785,7 +805,11 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#d77f63",
+       "weight": 0.15
       },
       {
        "colour": "#b86a48",
@@ -838,28 +862,40 @@
      "material": "timber_board_vertical",
      "palette": [
       {
+       "colour": "#7e7a72",
+       "weight": 0.27
+      },
+      {
+       "colour": "#686458",
+       "weight": 0.16
+      },
+      {
        "colour": "#7a5a40",
-       "weight": 0.308
-      },
-      {
-       "colour": "#5e4634",
-       "weight": 0.231
-      },
-      {
-       "colour": "#8f7658",
-       "weight": 0.154
+       "weight": 0.16
       },
       {
        "colour": "#4a3a2e",
-       "weight": 0.154
+       "weight": 0.13
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.11
+      },
+      {
+       "colour": "#2e2b28",
+       "weight": 0.03
       },
       {
        "colour": "#3f7a8a",
-       "weight": 0.077
+       "weight": 0.05
       },
       {
        "colour": "#4f7a55",
-       "weight": 0.076
+       "weight": 0.05
+      },
+      {
+       "colour": "#7a3e4e",
+       "weight": 0.04
       }
      ]
     },
@@ -904,7 +940,11 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#d77f63",
+       "weight": 0.15
       },
       {
        "colour": "#b9bdc1",
@@ -1117,7 +1157,11 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#d77f63",
+       "weight": 0.15
       },
       {
        "colour": "#b86a48",
@@ -1252,19 +1296,27 @@
      "palette": [
       {
        "colour": "#efe6cf",
-       "weight": 0.4
+       "weight": 0.31
       },
       {
        "colour": "#ecd9a0",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#f3f0e8",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#b7b5ab",
+       "weight": 0.16
       },
       {
        "colour": "#d9d0b8",
-       "weight": 0.1
+       "weight": 0.07
+      },
+      {
+       "colour": "#d6632e",
+       "weight": 0.04
       }
      ]
     },
@@ -1308,15 +1360,19 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.5
+       "weight": 0.41
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.3
+       "weight": 0.29
+      },
+      {
+       "colour": "#6e6258",
+       "weight": 0.13
       },
       {
        "colour": "#b86a48",
-       "weight": 0.2
+       "weight": 0.17
       }
      ],
      "eaves_m": 0.4
@@ -2271,19 +2327,27 @@
      "palette": [
       {
        "colour": "#ecd9a0",
-       "weight": 0.4
+       "weight": 0.33
       },
       {
        "colour": "#efe6cf",
-       "weight": 0.3
+       "weight": 0.24
       },
       {
        "colour": "#f3f0e8",
-       "weight": 0.2
+       "weight": 0.16
       },
       {
        "colour": "#d9b88a",
-       "weight": 0.1
+       "weight": 0.08
+      },
+      {
+       "colour": "#b7b5ab",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d6632e",
+       "weight": 0.04
       }
      ]
     },
@@ -2327,15 +2391,19 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.5
+       "weight": 0.41
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.3
+       "weight": 0.29
+      },
+      {
+       "colour": "#6e6258",
+       "weight": 0.13
       },
       {
        "colour": "#b86a48",
-       "weight": 0.2
+       "weight": 0.17
       }
      ],
      "eaves_m": 0.4
@@ -3142,28 +3210,40 @@
      "material": "timber_board_vertical",
      "palette": [
       {
+       "colour": "#7e7a72",
+       "weight": 0.27
+      },
+      {
+       "colour": "#686458",
+       "weight": 0.16
+      },
+      {
        "colour": "#7a5a40",
-       "weight": 0.308
-      },
-      {
-       "colour": "#5e4634",
-       "weight": 0.231
-      },
-      {
-       "colour": "#8f7658",
-       "weight": 0.154
+       "weight": 0.16
       },
       {
        "colour": "#4a3a2e",
-       "weight": 0.154
+       "weight": 0.13
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.11
+      },
+      {
+       "colour": "#2e2b28",
+       "weight": 0.03
       },
       {
        "colour": "#3f7a8a",
-       "weight": 0.077
+       "weight": 0.05
       },
       {
        "colour": "#4f7a55",
-       "weight": 0.076
+       "weight": 0.05
+      },
+      {
+       "colour": "#7a3e4e",
+       "weight": 0.04
       }
      ]
     },

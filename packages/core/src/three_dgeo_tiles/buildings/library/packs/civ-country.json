@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "civ-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "civ-country",
  "name": "Côte d'Ivoire",
  "description": "Country-wide draft, revised from the survey: shared courtyards and private rows of rooms under low sheet roofs, block and earth houses, thatched huts in the villages, sheet-roofed blocks of flats, the concrete towers of the Abidjan Plateau.",
  "evidence": {
   "survey": "docs/reference/building-styles/CIV.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/CIV.md). The weights of the house looks follow the dwelling types of the 2015 national household survey (civ-1) and the roof and wall materials of that survey and of a 2019 listing round Abidjan (civ-2); the sheet roofs of the blocks of flats are an inference from the same tables. The weights of the blocks of flats, and every shop, office, shed and farm look, are still the writer's judgement, as are all colours, sizes, windows and doors: no photograph could be viewed. Confidence therefore stays low. no_lidar is read off the looks' typical buildings and weights. Not yet looked at by the owner."
+  "note": "Revised from the country survey (docs/reference/building-styles/CIV.md). The weights of the house looks follow the dwelling types of the 2015 national household survey (civ-1) and the roof and wall materials of that survey and of a 2019 listing round Abidjan (civ-2); the sheet roofs of the blocks of flats are an inference from the same tables. The weights of the blocks of flats, and every shop, office, shed and farm look, are still the writer's judgement, as are all colours, sizes, windows and doors. Confidence therefore stays low. no_lidar is read off the looks' typical buildings and weights. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/CIV.md), which were too thin to change them; the colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
