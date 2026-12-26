@@ -175,9 +175,9 @@ def test_terrain_fingerprint_has_the_widths_only_where_they_are_measured():
 
     from three_dgeo_tiles.terrain.stage import TerrainStage
 
-    def extra(road, dem="linz.elevation.dem_1m"):
+    def extra(road, dem="linz.elevation.dem_1m", res=None):
         style = SimpleNamespace(section=lambda name: road if name == "road" else {})
-        entry = SimpleNamespace(source_id=dem) if dem else None
+        entry = SimpleNamespace(source_id=dem, native_res_m=res) if dem else None
         ctx = SimpleNamespace(style=style, entry_by_role=lambda role, required=True: entry)
         return TerrainStage().extra_fingerprint(ctx)  # type: ignore[arg-type]
 
@@ -186,6 +186,9 @@ def test_terrain_fingerprint_has_the_widths_only_where_they_are_measured():
     assert extra(ROAD, dem="model.tap_a03_dtm") == {}  # a 30 m ground model
     assert extra(ROAD, dem="user.some_dem") == {}  # no native_res_m: not measured
     assert extra(ROAD, dem=None) == {}
+    # the lock entry's own value wins over the descriptor's
+    assert extra(ROAD, dem="model.tap_a03_dtm", res=1.0) != {}
+    assert extra(ROAD, res=30.0) == {}
 
 
 def test_every_shipped_ground_model_source_says_its_native_grid():
@@ -263,3 +266,38 @@ def test_style_schema_checks_measured_width_and_no_shipped_style_sets_it():
         text = path.read_text()
         if path.name != "schema.json":
             assert "measured_width" not in text, path.name
+
+
+def test_native_res_m_in_the_lock_moves_no_dump_and_no_fingerprint():
+    from types import SimpleNamespace
+
+    from three_dgeo_tiles.pipeline.runner import _lock_inputs
+    from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
+
+    def lock(**extra):
+        entry = LockEntry(
+            source_id="linz.elevation.dem_1m",
+            adapter="local_file",
+            role="dem",
+            version={"collection_id": "x"},
+            licence="CC-BY-4.0",
+            attribution="a",
+            retrieved_at="2026-01-01T00:00:00Z",
+            assets=[],
+            **extra,
+        )
+        return SourceLock(
+            aoi_id="a",
+            aoi_sha256="0" * 64,
+            halo_m=50.0,
+            profile="p",
+            generator="t",
+            entries=[entry],
+        )
+
+    old, new = lock(), lock(native_res_m=1.0)
+    assert "native_res_m" not in old.dumps()  # a lock without it dumps as before
+    assert '"native_res_m": 1.0' in new.dumps()
+    assert SourceLock.model_validate_json(new.dumps()).entries[0].native_res_m == 1.0
+    inputs = [_lock_inputs(SimpleNamespace(lock=k), ("dem",)) for k in (old, new)]  # type: ignore[arg-type]
+    assert inputs[0] == inputs[1] and "native_res_m" not in inputs[0][0]

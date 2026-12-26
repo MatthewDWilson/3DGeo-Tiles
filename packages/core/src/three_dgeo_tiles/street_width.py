@@ -223,15 +223,24 @@ def settings_of(road: Mapping[str, Any]) -> dict[str, float] | None:
 
 def measurable(ctx: Any) -> bool:
     """Whether the site's ground model can show a kerb: its source's own grid
-    (``native_res_m`` of the DEM source's descriptor) is ``MEASURE_MAX_PIXEL_M`` or
-    finer. Coarse ground models (30 m) are resampled to the same 1 m grid in prepare, so
-    the grid does not say. A source without the field is not measured."""
+    (``native_res_m``) is ``MEASURE_MAX_PIXEL_M`` or finer. Coarse ground models (30 m)
+    are resampled to the same 1 m grid in prepare, so the grid does not say.
+
+    The value comes from the lock entry. A lock written before the field falls back to
+    the shipped source descriptor with the same id, so existing sites need no re-fetch;
+    where neither has it, nothing is measured."""
     entry = ctx.entry_by_role("dem", required=False)
     if entry is None:
         return False
-    res = native_res_m(str(entry.source_id))
+    res = getattr(entry, "native_res_m", None)
     if res is None:
-        log.info("street widths not measured: no native_res_m", source=str(entry.source_id))
+        res = native_res_m(str(entry.source_id))
+    if res is None:
+        log.info(
+            "street widths not measured: the ground model source has no native_res_m; "
+            "declare it on the source and fetch the sources again",
+            source=str(entry.source_id),
+        )
         return False
     return res <= MEASURE_MAX_PIXEL_M
 
