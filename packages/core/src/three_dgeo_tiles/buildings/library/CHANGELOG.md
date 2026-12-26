@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.13.0 — 2026-12-26
+
+- Israel, Tunisia, Ghana, Tanzania, Uganda, Ethiopia, Senegal, Côte d'Ivoire, Cameroon, Mozambique, Zambia and Zimbabwe (pack version 0.3.0): wall and roof colours of the commoner looks checked against 166 sampled Wikimedia Commons photographs, and the corrections extended to 8 more looks sharing a corrected palette. Examples: greyer weathered stone and walk-up blocks in Israel; southern ochre in Tunisia; much darker, browner mud walls in Ghana and Uganda; rusted and red-painted sheet roofs in Tanzania; grey old thatch in Ghana, Cameroon and Mozambique; sand-coloured render, block and slab roofs in Senegal; mauve-brown rust in Cameroon. Evidence is thin for Tunisia (9 photos), Ethiopia (7, every change at half share), Zambia (10), Zimbabwe (9, grid readings only, half share) and Côte d'Ivoire (12, no change).
+
 ## 0.12.0 — 2026-12-26
 
 - Estonia, Latvia, Lithuania, Slovenia, Bosnia and Herzegovina, Albania, Georgia, Armenia, Azerbaijan, Kazakhstan, North Macedonia and Montenegro (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 198 sampled Wikimedia Commons photographs, and the corrections extended to 11 more looks sharing a corrected palette. Examples: greyer, darker and green-painted Baltic boarded houses and red village roofs; less bright Slovenian farmhouses; paler tan brick and stronger render in Albania (at half share, since Commons favours colourful houses); more orange Yerevan tuff and browner Gyumri black tuff; darker Absheron limestone; bright red metal tile on new Kazakh houses; weathered tile in North Macedonia; brown and red metal roofs on Montenegrin mountain houses. Changes resting on one photo or on grid readings only are at half share; colours judged by eye only are not applied. Bosnia (10 photos) mostly confirms the pack.

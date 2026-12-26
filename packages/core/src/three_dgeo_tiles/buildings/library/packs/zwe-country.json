@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "zwe-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "zwe-country",
  "name": "Zimbabwe",
  "description": "Country-wide second draft, revised from the survey: one-storey brick houses under corrugated asbestos-cement and iron, rural homesteads of brick houses and thatched round huts, semi-detached township houses, the Avenues' and the townships' walk-up flats, towers of 18-28 floors, tobacco farms.",
  "evidence": {
   "survey": "docs/reference/building-styles/ZWE.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the detached houses and the rows now rest on the 2022 census counts of households by dwelling type and the census's wall and roof strength groups (zwe-1), with an Afrobarometer sample for the split of roof materials (zwe-2). Confidence stays low because the apartment weights rest on literature only and the roof-material split on an unweighted sample. Every colour, window, roof form and pitch is still judgement, and no photograph was viewed."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the detached houses and the rows now rest on the 2022 census counts of households by dwelling type and the census's wall and roof strength groups (zwe-1), with an Afrobarometer sample for the split of roof materials (zwe-2). Confidence stays low because the apartment weights rest on literature only and the roof-material split on an unweighted sample. Every window, roof form and pitch is still judgement. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ZWE.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -1335,24 +1335,32 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#a8704f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#b48864",
+       "weight": 0.1
+      },
+      {
        "colour": "#a05e44",
-       "weight": 0.333
+       "weight": 0.27
       },
       {
        "colour": "#b06a4c",
-       "weight": 0.25
+       "weight": 0.12
       },
       {
        "colour": "#8e5038",
-       "weight": 0.167
+       "weight": 0.17
       },
       {
        "colour": "#c08060",
-       "weight": 0.083
+       "weight": 0.04
       },
       {
        "colour": "#c9c2b0",
-       "weight": 0.167
+       "weight": 0.17
       }
      ]
     },
@@ -1520,20 +1528,28 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#a8704f",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b48864",
+       "weight": 0.1
+      },
+      {
        "colour": "#a05e44",
-       "weight": 0.308
+       "weight": 0.25
       },
       {
        "colour": "#b06a4c",
-       "weight": 0.231
+       "weight": 0.11
       },
       {
        "colour": "#8e5038",
-       "weight": 0.154
+       "weight": 0.15
       },
       {
        "colour": "#c08060",
-       "weight": 0.077
+       "weight": 0.04
       },
       {
        "colour": "#c9c2b0",
@@ -1717,12 +1733,20 @@
      "material": "brick",
      "palette": [
       {
+       "colour": "#a8704f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b48864",
+       "weight": 0.13
+      },
+      {
        "colour": "#a05e44",
-       "weight": 0.4
+       "weight": 0.32
       },
       {
        "colour": "#b06a4c",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#8e5038",
@@ -1730,7 +1754,7 @@
       },
       {
        "colour": "#c08060",
-       "weight": 0.1
+       "weight": 0.05
       }
      ]
     },
@@ -2125,7 +2149,11 @@
      "palette": [
       {
        "colour": "#f0ece0",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#c0b4a2",
+       "weight": 0.05
       },
       {
        "colour": "#e4dcc8",
