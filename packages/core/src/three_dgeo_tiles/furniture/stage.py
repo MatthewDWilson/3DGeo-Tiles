@@ -120,7 +120,9 @@ class FurnitureStage:
             # the country map is library data: a change to it must rebuild
             fp["signals"] = {
                 "version": rules.SIGNALS_VERSION,
-                "model": fm.signal_model(crs.region().country, signals.get("model")),
+                "model": fm.signal_model(
+                    crs.region().country, signals.get("model"), crs.region().traffic_side
+                ),
             }
         return fp
 
@@ -158,7 +160,9 @@ class FurnitureStage:
         signal_spec = spec.get("signals")
         if signal_spec:  # ADR 0122
             taken = {it.feature_id for it in items}
-            model = fm.signal_model(crs.region().country, signal_spec.get("model"))
+            model = fm.signal_model(
+                crs.region().country, signal_spec.get("model"), crs.region().traffic_side
+            )
             items += [
                 it
                 for it in rules.signal_items(

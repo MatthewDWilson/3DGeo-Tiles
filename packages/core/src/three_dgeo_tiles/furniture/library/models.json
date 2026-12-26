@@ -45,6 +45,7 @@
     "traffic_signal": {"class": "traffic_signals", "variant": "default", "triangle_budget": 80},
     "traffic_signal_fr": {"class": "traffic_signals", "variant": "fr", "triangle_budget": 140},
     "traffic_signal_us": {"class": "traffic_signals", "variant": "us", "triangle_budget": 140},
+    "traffic_signal_us_left": {"class": "traffic_signals", "variant": "us_left", "triangle_budget": 140},
     "waste_basket": {"class": "waste_basket", "variant": "default", "triangle_budget": 60}
   }
 }

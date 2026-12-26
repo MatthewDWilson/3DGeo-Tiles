@@ -185,3 +185,16 @@ Without (left) and with (right): a stop sign and a give-way sign at Kaiapoi, a g
 
 - **Seen:** each sign stands on the left of its approach and faces the driver. A sign for the opposite direction shows its grey back.
 - **Cost:** at most +0.7% of product size; frame time within the run-to-run spread. Numbers are in ADR 0121.
+
+## Traffic signals (ADR 0122; `furniture.signals`; 26 December 2026)
+
+Without (left) and with (right): central Christchurch, Kaiapoi and Porirua. Eye height 1.7 m; the camera stands on the road 11 m before a signal pole.
+
+![Traffic signals, without and with](signals/pairs.jpg)
+
+The three models at the same two Christchurch junctions, from 21 m: the default, the French one and the US one (`furniture.signals.model`; in a build the model follows the region's country). New Zealand keeps left, so the US mast arm is the mirror image.
+
+![The default, French and US signal models](signals/models.jpg)
+
+- **Seen:** each pole stands at the kerb on the left of its approach and faces the driver. Signals for other approaches show their dark backs. The mast arm reaches over the lane.
+- **Cost:** at most +0.6% of product size; frame time within the run-to-run spread. Numbers are in ADR 0122.

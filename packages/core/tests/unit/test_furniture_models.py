@@ -48,7 +48,7 @@ def test_model(name: str) -> None:
     lo, hi = m.bounds
     assert lo[1] == pytest.approx(0.0, abs=1e-6)  # it stands on the ground
     # near the origin; the US signal's mast arm reaches 7 m to one side of its pole
-    assert abs(lo[0] + hi[0]) < 0.6 or name == "traffic_signal_us"
+    assert abs(lo[0] + hi[0]) < 0.6 or name.startswith("traffic_signal_us")
     assert lo[2] <= 0.0 <= hi[2]
     assert cat["triangles"] == m.triangles
     assert cat["height_m"] == pytest.approx(float(hi[1]), abs=0.006)
@@ -123,5 +123,12 @@ def test_signal_model_follows_the_country() -> None:
     assert fm.signal_model("US") == fm.signal_model("us") == "traffic_signal_us"
     assert fm.signal_model("FR") == "traffic_signal_fr"
     assert fm.signal_model("NZ", "traffic_signal_fr") == "traffic_signal_fr"
+    # a mast arm reaches over the road: mirrored where the region keeps left
+    assert fm.signal_model("US", None, "left") == "traffic_signal_us_left"
+    assert fm.signal_model("NZ", "traffic_signal_us", "left") == "traffic_signal_us_left"
+    assert fm.signal_model("FR", None, "left") == "traffic_signal_fr"
+    us, mirror = (fm.GENERATED_MODELS[n]() for n in ("traffic_signal_us", "traffic_signal_us_left"))
+    assert min(p.positions[:, 0].min() for p in us.parts) == pytest.approx(-7.0)
+    assert max(p.positions[:, 0].max() for p in mirror.parts) == pytest.approx(7.0)
     with pytest.raises(ValueError, match="unknown signal model"):
         fm.signal_model("NZ", "traffic_signal_xx")

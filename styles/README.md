@@ -156,7 +156,25 @@ Both are style options inside `furniture`; without them there are none.
 - **Signs:** each mapped give-way or stop point becomes a sign beside the road, `setback_m` beyond its edge, facing the drivers it is for.
 - **Which side:** the side drivers keep to in the build's region (its `traffic_side`), not a style key.
 - **Bicycle stands:** placed like other mapped furniture. `single` is used where the map gives a capacity of 1 or 2; everything else gets `default`.
-- **Not drawn:** traffic signals.
+- **Traffic signals:** a separate option, below.
+
+## Traffic signals (workstream H, ADR 0122)
+
+A style option inside `furniture`; without it there are none.
+
+```json
+"furniture": {
+  "signals": {"setback_m": 0.5}
+}
+```
+
+- **Where:** one pole beside the road for each approach, `setback_m` beyond the road's edge, on the side drivers keep to, facing them.
+  - A mapped signal with a direction gets its pole at that point.
+  - A signal mapped as one point at a junction gets one pole on each street that ends there, `stop_back_m` (default 2 m) before the crossing street.
+- **Which model:** it follows the country of the build's region, from `furniture/library/signals.json` (`default`, `US`, `FR`). It is not a style key, because a style can be used in any region.
+- **Override:** `"model": "traffic_signal_fr"` forces one library model. An unknown name fails the build.
+- **Keeping left:** a model whose shape depends on the side of the road (the US mast arm) is mirrored where the region keeps left.
+- **Not drawn:** pedestrian signals, a second head on the far side, and a lit phase.
 
 ## Pedestrian crossings (workstream H, ADR 0119)
 

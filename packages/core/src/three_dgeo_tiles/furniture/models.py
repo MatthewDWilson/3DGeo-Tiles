@@ -284,16 +284,28 @@ def traffic_signal() -> Model:
     return _model("traffic_signal", m)
 
 
+def _mast_arm_signal(name: str, side: float) -> Model:
+    """A 6 m steel pole with a mast arm reaching 7 m to ``side`` (-1: towards -x, the
+    driver's left; 1: the driver's right) and two yellow heads hanging from it."""
+    m = _Mesh()
+    m.post("steel", 0.0, 6.0, 0.13, 0.1)
+    m.box("steel", (min(0.0, 7.0 * side), 5.6, -0.06), (max(0.0, 7.0 * side), 5.72, 0.06))
+    for x in (3.2, 6.4):
+        _signal_head(m, "signal_yellow", x * side, 4.6, -0.09, size=0.3)
+    return _model(name, m)
+
+
 def traffic_signal_us() -> Model:
     """A signal as in the USA: a 6 m steel pole with a mast arm reaching 7 m over the
     road (towards -x, the driver's left where traffic keeps right) and two yellow
     heads hanging from it, facing +z."""
-    m = _Mesh()
-    m.post("steel", 0.0, 6.0, 0.13, 0.1)
-    m.box("steel", (-7.0, 5.6, -0.06), (0.0, 5.72, 0.06))
-    for x in (-3.2, -6.4):
-        _signal_head(m, "signal_yellow", x, 4.6, -0.09, size=0.3)
-    return _model("traffic_signal_us", m)
+    return _mast_arm_signal("traffic_signal_us", -1.0)
+
+
+def traffic_signal_us_left() -> Model:
+    """``traffic_signal_us`` mirrored, for a region that keeps left: the arm reaches
+    towards +x, the driver's right, which is over the road there."""
+    return _mast_arm_signal("traffic_signal_us_left", 1.0)
 
 
 def traffic_signal_fr() -> Model:
@@ -462,6 +474,7 @@ GENERATED_MODELS: dict[str, Callable[[], Model]] = {
     "traffic_signal": traffic_signal,
     "traffic_signal_fr": traffic_signal_fr,
     "traffic_signal_us": traffic_signal_us,
+    "traffic_signal_us_left": traffic_signal_us_left,
     "waste_basket": waste_basket,
 }
 
@@ -475,13 +488,17 @@ def signal_models() -> Mapping[str, Any]:
     return doc
 
 
-def signal_model(country: str, override: str | None = None) -> str:
+def signal_model(country: str, override: str | None = None, traffic_side: str = "right") -> str:
     """The signal model for a region's ``country`` (ISO 3166-1 alpha-2): the style's
-    ``override``, or the country's entry of ``signals.json``, or its default."""
+    ``override``, or the country's entry of ``signals.json``, or its default. Where the
+    region keeps left, a model with a ``keep_left`` entry gives way to its mirror image,
+    so that a mast arm reaches over the road."""
     doc = signal_models()
     name = override or doc["by_country"].get(country.upper(), doc["default"])
     if name not in GENERATED_MODELS:
         raise ValueError(f"furniture: unknown signal model {name!r}")
+    if traffic_side == "left":
+        name = doc["keep_left"].get(name, name)
     return str(name)
 
 

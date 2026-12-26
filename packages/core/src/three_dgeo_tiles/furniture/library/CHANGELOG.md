@@ -2,7 +2,7 @@
 
 ## [0.4.0] — 2026-12-25
 
-- Traffic signals (ADR 0122): `traffic_signal` (generic), `traffic_signal_us` (mast arm, yellow heads) and `traffic_signal_fr` (backboard and repeater head), generated here, untextured, and `signals.json`, which names the model for each country. The 42 earlier models are byte-identical.
+- Traffic signals (ADR 0122): `traffic_signal` (generic), `traffic_signal_us` (mast arm, yellow heads), its mirror image `traffic_signal_us_left` for regions that keep left, and `traffic_signal_fr` (backboard and repeater head), generated here, untextured, and `signals.json`, which names the model for each country. The 42 earlier models are byte-identical.
 
 ## [0.3.0] — 2026-12-25
 

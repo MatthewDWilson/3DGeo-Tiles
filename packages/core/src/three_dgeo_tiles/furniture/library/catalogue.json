@@ -715,6 +715,25 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.4.0"
   },
+  "traffic_signal_us_left": {
+   "description": "The US signal mirrored, for regions that keep left: the mast arm reaches to the driver's right.",
+   "class": "traffic_signals",
+   "variant": "us_left",
+   "height_m": 6.0,
+   "width_m": 7.13,
+   "depth_m": 0.26,
+   "triangles": 94,
+   "materials": [
+    "lens_amber",
+    "lens_green",
+    "lens_red",
+    "signal_yellow",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
   "waste_basket": {
    "description": "A round litter bin, 0.9 m tall.",
    "class": "waste_basket",

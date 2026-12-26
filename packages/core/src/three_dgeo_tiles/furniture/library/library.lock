@@ -47,6 +47,7 @@
     "traffic_signal.bin": "d5abfbc8158f6eaa386a8081b66131f8904d6da6f97497923c419a38c3baddd6",
     "traffic_signal_fr.bin": "7f141656c12718865bf44bc710a2a0afd397a45f88fa67cb78bf1ff621094293",
     "traffic_signal_us.bin": "e35f75524a34a6616df64ad017f7841b6e397d3f8a4f73d24d37da22ef25473f",
+    "traffic_signal_us_left.bin": "5b7277567406fd8d04b5fe59911415a49cb96450f0302bb704c8a88d6f45fa77",
     "waste_basket.bin": "5015f1dae4416dcaea229dc8939b5be80280838e2eb47f09236882aeb8a48c57"
   }
 }
