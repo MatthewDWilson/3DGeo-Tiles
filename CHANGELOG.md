@@ -6,6 +6,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Building style library 0.26.0: optional `balcony.form` (`open`, the default, or `enclosed`) and `balcony.palette` in the look schemas, for the balcony renderer to come (ADR 0115 amendment). No look uses them and nothing draws balconies yet, so products are unchanged.
 
+## [0.165.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.25.0): two new looks, a white-rendered Merina house for Madagascar and a Minsk brick tower for Belarus, and a dry-stone shepherds' winter station for Kyrgyzstan. Products unchanged unless a style names one of these packs.
+
 ## [0.164.0] — 2026-12-27
 
 - Building styles (workstream I, library 0.24.0): the second photo pass for the Pacific and Sahel packs and four thin New Zealand areas, with half-share colour corrections. Products unchanged unless a style names one of these packs.
