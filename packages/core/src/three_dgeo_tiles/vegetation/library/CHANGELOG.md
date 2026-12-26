@@ -2,6 +2,17 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.25.0]
+
+- **Malaysian rainforest batch** (owner, hub #47, 25 Dec 2026: "Yes add a Malaysian rainforest batch"): five generated forms (impl's `malaysia_models`) from the M12 agent's sourced form report (Tree Flora of Sabah and Sarawak, PROSEA, ICRAF). All evergreen, species-only:
+  - `meranti_red_lowland`: the red merantis *Shorea leprosula* and *S. parvifolia*, also standing in for yellow and white meranti and *Parashorea*: a cauliflower dome on a long clear bole, about 50 m. The bare genus *Shorea* draws it; *S. robusta* (sal) keeps its own model.
+  - `seraya_hill`: *S. curtisii*, the same form with its sea-green, grey-green crown (a `crown_palette` from the report's colours).
+  - `kapur`: *Dryobalanops aromatica* and *D. lanceolata*: the longest clear bole and a broken crown of separate sub-crowns.
+  - `chengal`: *Neobalanocarpus heimii*, with *Hopea odorata* and *Cotylelobium* standing in: an even, dense dome of many radiating branches. The crown shape is inferred from the related *Hopea*.
+  - `hopea_subcanopy`: *Hopea nervosa*, giam, and *Vatica*: a narrow tiered crown with flying buttresses and stilt roots, about 24 m.
+  - *Anisoptera* is added to `keruing`.
+- Taxa 1.19.0: genus rules for *Dryobalanops*, *Neobalanocarpus*, *Hopea*, *Parashorea*, *Anisoptera*, *Vatica* and *Cotylelobium*. The genus-family table gains these seven (GBIF Backbone, exact matches).
+
 ## [1.24.0]
 
 - **Seventeen generated iconic forms registered** (impl's iconic forms 2 and 3, from the M12 agent's sourced form reports; owner's second iconic list, hub #47). Every one is species-only (`by_shape: false`), chosen by its taxon:
