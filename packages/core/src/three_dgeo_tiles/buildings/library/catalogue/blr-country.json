@@ -22,6 +22,12 @@
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/BLR.md"
   },
+  "blr-brick-tower": {
+   "description": "The brick residential tower of the Minsk estates of the 1960s to 1980s: a point block of nine to sixteen storeys in red-brown or salmon facing brick, with rows of square windows, concrete balconies (many since glazed) and a flat bitumen roof.",
+   "evidence": "Survey: after 1960 Minsk, Gomel and Brest estates were built of 9 to 20 storeys in standard large-panel, brick, monolithic and block designs (blr-10), and brick walls are as common as concrete among households (34.0% against 38%; blr-1), but brick against concrete among blocks can only be inferred, so the weight of 0.15 is judgement, taken proportionally from the other tower looks. Colours: cell-grid readings only, from 2 photographs (December 2026; docs/reference/building-styles/photos/BLR.md): Anharskaja (Minsk) red-brown #a38b80 #9b7f76 #a5897b in haze, panoramio 116 (Minsk) salmon #b49c8c #b69b88 and peach #c7b19f; painted towers (#c79b85 #be8d79) are left out as render, and white silicate brick is left out because the survey does not record it for towers. Windows, storeys (12), size and balconies follow blr-monolith-tower and blr-brick-walk-up by judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
   "blr-brick-walk-up": {
    "description": "Four- or five-storey walk-up block of white sand-lime brick with a low hipped roof of fibre-cement sheet or a flat felt roof, small balconies and several stair entrances; in every town.",
    "evidence": "Revised from the survey. Weight .20 to .26: brick is the wall of 34.0% of households against 37.7% for concrete (blr-1), and brick blocks are smaller, so more numerous. Roof changed from flat felt to a low hipped roof, half of them in fibre-cement sheet: pitched roofs cover 46% of households (blr-2), more than can live in houses, and the first brick mass series had pitched roofs (blr-16). The exact split, the hip form and the colours are judgement.",
@@ -84,7 +90,7 @@
   },
   "blr-monolith-tower": {
    "description": "The tower of Minsk's newest quarters: nineteen to twenty-five storeys with a cast concrete frame, rendered or panel-faced walls in white, grey and a strong accent colour, glazed loggias and a flat roof.",
-   "evidence": "Judgement for the look and its 20 storeys; a monolithic-frame tower is planned in Minsk (blr-12). Weight .30 to .26, since the sources describe panel towers as the common kind (blr-13).",
+   "evidence": "Judgement for the look and its 20 storeys; a monolithic-frame tower is planned in Minsk (blr-12). Weight .30 to .26, since the sources describe panel towers as the common kind (blr-13). Version 0.3.1: .26 to 0.221, scaled with the other tower looks to make room for blr-brick-tower.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/BLR.md"
   },

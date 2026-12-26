@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.165.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.25.0): two new looks, a white-rendered Merina house for Madagascar and a Minsk brick tower for Belarus, and a dry-stone shepherds' winter station for Kyrgyzstan. Products unchanged unless a style names one of these packs.
+
 ## [0.164.0] — 2026-12-27
 
 - Building styles (workstream I, library 0.24.0): the second photo pass for the Pacific and Sahel packs and four thin New Zealand areas, with half-share colour corrections. Products unchanged unless a style names one of these packs.
