@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.172.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.29.0): eight regional packs for India (Himalaya, north, Ganges plain, east, north-east, west, centre, south), from a new regional survey (`docs/reference/building-styles/IND-REGIONAL.md`). It rests on the census 2011 state shares already recorded, because no new state table could be read. Opt-in; `ind-country` stays. Products unchanged unless a style names one of these packs.
+
 ## [0.171.0] — 2026-12-27
 
 - Building styles (workstream I, library 0.28.0): seven regional packs for China (north-east, north, north-west, Yangtze, south coast, south-west, Tibet), from a new regional survey (`docs/reference/building-styles/CHN-REGIONAL.md`, the 2010 census by province). The owner approved regional packs for China and India only. Opt-in; `chn-country` stays. Products unchanged unless a style names one of these packs.
