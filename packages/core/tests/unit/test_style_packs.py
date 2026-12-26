@@ -1,0 +1,552 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Building style packs in a style (ADR 0115 step 2): ``building.pack``, the look list,
+the hook in ``appearance()``, the measured-first roof order, the fingerprint, and the
+pinned byte-identity of styles without a pack."""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
+
+import pytest
+
+from three_dgeo_tiles import style as style_mod
+from three_dgeo_tiles.buildings import packs
+from three_dgeo_tiles.buildings.stage import ROOF_NORMAL_PX, BuildingsStage, appearance
+from three_dgeo_tiles.style import (
+    PACK_MIN_CONFIDENCE,
+    Style,
+    StyleError,
+    default_style_path,
+    jitter_colour,
+    load_style,
+    pick_colour,
+    tone_rgba,
+)
+from three_dgeo_tiles.surfaces import hex_rgba
+
+STYLES = default_style_path().parent
+
+# ------------------------------------------------------------ the pinned style (no pack)
+
+#: A fixed building section, so the pins below move only when appearance() does.
+PIN_BUILDING: dict[str, Any] = {
+    "facade_palette": {
+        "residential": [
+            {"colour": "#e8e2d4", "weight": 0.5},
+            {"colour": "#c9b79c", "weight": 0.3},
+            {"colour": "#8a9a8c", "weight": 0.2},
+        ],
+        "commercial": [{"colour": "#d8d8d4", "weight": 0.6}, {"colour": "#9aa3ab", "weight": 0.4}],
+        "industrial": [{"colour": "#b8bcbf", "weight": 1.0}],
+        "other": [{"colour": "#d6d0c4", "weight": 0.7}, {"colour": "#a49b8c", "weight": 0.3}],
+    },
+    "facade_group_from_archetype": {
+        "map": {"detached_house": "residential", "shop_office_lowrise": "commercial"},
+        "min_confidence": 0.5,
+    },
+    "roof_fallback_palette": [
+        {"colour": "#5a5f61", "weight": 0.6},
+        {"colour": "#7a3b2e", "weight": 0.4},
+    ],
+    "facade_jitter": {"lightness": 0.08, "saturation": 0.06, "hue_deg": 10},
+    "door": {
+        "width_m": 1.0,
+        "height_m": 2.1,
+        "offset_m": 0.05,
+        "street_reach_m": 40.0,
+        "palette": [{"colour": "#2f3133", "weight": 0.5}, {"colour": "#6b4a32", "weight": 0.5}],
+    },
+    "roof_tone": {"lightness": 0.6, "saturation": 1.2},
+    "roof_roughness": 0.8,
+    "facade_roughness": 0.85,
+    "facade_texture": {
+        "seed": 0,
+        "bay_m": 3.0,
+        "storey_m": 3.0,
+        "window": 0.57,
+        "contrast": 0.5,
+        "variants": [
+            {"weight": 0.5},
+            {"weight": 0.3, "bay_m": 3.6},
+            {"weight": 0.2, "window": 0.42},
+        ],
+    },
+}
+PIN_RULES = [
+    {
+        "id": "sheds",
+        "when": {"archetype": ["industrial_shed"]},
+        "building": {"facade_palette": {"other": [{"colour": "#7d8285", "weight": 1}]}},
+    }
+]
+HOUSE = ("detached_house", 0.9, "land_use")
+SHED = ("industrial_shed", 0.8, "class")
+#: (feature id, group, roof rgba, roof observed, context, archetype): the branches of
+#: appearance(): observed and fallback roofs, context, a context rule, ADR 0077 groups.
+PIN_CASES: list[tuple[str, str, tuple[int, ...], bool, str | None, Any]] = [
+    ("bldg:pin:1", "residential", (120, 60, 50, 255), True, None, None),
+    ("bldg:pin:2", "residential", (120, 60, 50, 255), False, "open_lowrise", HOUSE),
+    ("bldg:pin:3", "other", (90, 90, 90, 255), False, "compact_lowrise", HOUSE),
+    ("bldg:pin:4", "other", (90, 90, 90, 255), True, None, ("shop_office_lowrise", 0.4, "size")),
+    ("bldg:pin:5", "industrial", (200, 200, 200, 255), False, "large_lowrise", SHED),
+    ("bldg:pin:6", "other", (40, 40, 40, 255), False, None, SHED),
+    ("bldg:pin:7", "commercial", (60, 70, 80, 255), True, "compact_midrise",
+     ("commercial_midrise", 0.95, "register")),
+    ("bldg:pin:8", "other", (60, 70, 80, 255), False, None, ("unknown", 0.2, "none")),
+]  # fmt: skip
+#: sha256 of ``[[facade rgba], [roof rgba], style_choices JSON]`` for PIN_CASES (compact
+#: JSON), computed with the code before ADR 0115 step 2 (0.152.0).
+PINNED_SHA256 = "92cfb6c246555fa2a792bf64837cb92da1aa84e11df04909cd348def0d8ad17c"
+#: The first two in full, so that a failure is readable.
+PINNED_FIRST = [
+    (
+        (240, 236, 226, 255),
+        (76, 33, 26, 255),
+        {
+            "door_colour": "#6b4a32",
+            "facade_colour": "#f0ece2",
+            "facade_group": "residential",
+            "facade_palette_colour": "#e8e2d4",
+            "facade_variant": 1,
+        },
+    ),
+    (
+        (226, 221, 197, 255),
+        (122, 59, 46, 255),
+        {
+            "archetype": "detached_house",
+            "archetype_confidence": 0.9,
+            "archetype_evidence": "land_use",
+            "context": "open_lowrise",
+            "door_colour": "#2f3133",
+            "facade_colour": "#e2ddc5",
+            "facade_group": "residential",
+            "facade_palette_colour": "#e8e2d4",
+            "facade_variant": 1,
+            "roof_fallback_colour": "#7a3b2e",
+        },
+    ),
+]
+
+
+def _pin_doc(**building: Any) -> dict[str, Any]:
+    doc: dict[str, Any] = json.loads((STYLES / "default.json").read_text(encoding="utf-8"))
+    doc.update(id="pin", version="1.0.0", global_seed=7, context_rules=copy.deepcopy(PIN_RULES))
+    doc["building"] = {**copy.deepcopy(PIN_BUILDING), **building}
+    return doc
+
+
+def _write(tmp_path: Path, doc: dict[str, Any], name: str = "style.json") -> Path:
+    (tmp_path / "schema.json").write_text((STYLES / "schema.json").read_text(encoding="utf-8"))
+    p = tmp_path / name
+    p.write_text(json.dumps(doc))
+    return p
+
+
+def _run(style: Style, case: tuple[Any, ...]) -> tuple[Any, ...]:
+    fid, group, roof, observed, context, arch = case
+    return appearance(style, fid, group, roof, observed, context, arch)
+
+
+def test_style_without_a_pack_is_byte_identical(tmp_path: Path) -> None:
+    """ADR 0115 section 6: without ``building.pack`` appearance() gives exactly what it
+    gave before step 2 (pinned values from 0.152.0)."""
+    style = load_style(_write(tmp_path, _pin_doc()))
+    assert style.pack_id is None
+    assert style.pack_looks(HOUSE, "other", None) == []
+    got = []
+    for case in PIN_CASES:
+        f, r, ch = _run(style, case)
+        got.append([list(f), list(r), json.dumps(ch, sort_keys=True)])
+    for (f, r, ch), (pf, pr, pch) in zip(got, PINNED_FIRST, strict=False):
+        assert (tuple(f), tuple(r), json.loads(ch)) == (pf, pr, pch)
+    blob = json.dumps(got, separators=(",", ":")).encode()
+    assert hashlib.sha256(blob).hexdigest() == PINNED_SHA256
+
+
+def test_fingerprint_without_a_pack_is_unchanged() -> None:
+    """Every shipped style (none names a pack): the buildings stage's extra fingerprint is
+    what it was before step 2, None, or the roof-relief entry alone (ADR 0118)."""
+    stage = BuildingsStage()
+    for path in sorted(STYLES.glob("*.json")):
+        if path.name == "schema.json":
+            continue
+        style = load_style(path)
+        assert style.pack_id is None, path.name
+        extra = stage.extra_fingerprint(SimpleNamespace(style=style))  # type: ignore[arg-type]
+        if (style.section("building").get("roof_texture") or {}).get("relief"):
+            assert extra is not None and set(extra) == {"roof_normal", "roof_normal_px"}
+            assert extra["roof_normal_px"] == dict(ROOF_NORMAL_PX)
+        else:
+            assert extra is None, path.name
+
+
+def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None:
+    style = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-canterbury"})))
+    extra = BuildingsStage().extra_fingerprint(SimpleNamespace(style=style))  # type: ignore[arg-type]
+    assert extra == {
+        "building_pack": {"id": "nzl-canterbury", "sha256": packs.pack_sha256("nzl-canterbury")}
+    }
+    other = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-otago-southland"}), "b.json"))
+    assert other.pack_sha256 != style.pack_sha256
+    # the content hash, not the id alone: it is the lock entries of the files a build reads
+    entries = packs.lock_entries()
+    assert entries["packs/nzl-canterbury.json"] != entries["packs/nzl-otago-southland.json"]
+
+
+# ------------------------------------------------------------------- a synthetic pack
+
+PACK_ID = "tst-synthetic"
+
+
+def _look(lid: str, weight: float, wall: list[str], roof: str, **extra: Any) -> dict[str, Any]:
+    n = len(wall)
+    return {
+        "id": lid,
+        "weight": weight,
+        "wall": {
+            "material": f"{lid}-wall",
+            "palette": [{"colour": c, "weight": 1 / n} for c in wall],
+        },
+        "roof": {"materials": {"corrugated_metal": 1.0},
+                 "fallback_palette": [{"colour": roof, "weight": 1.0}]},
+        **extra,
+    }  # fmt: skip
+
+
+SYNTH_PACK: dict[str, Any] = {
+    "id": PACK_ID,
+    "looks": {
+        "detached_house": [
+            _look("villa", 0.6, ["#101010", "#202020"], "#a01010",
+                  door={"palette": [{"colour": "#0000aa", "weight": 1.0}]}),
+            _look("cottage", 0.4, ["#303030"], "#a02020",
+                  when={"context": ["open_lowrise"]}),
+        ],
+        "residential": [_look("plain-house", 1.0, ["#404040"], "#a03030")],
+        "industrial_shed": [
+            _look("shed-a", 0.25, ["#505050"], "#a04040", when={"context": ["water"]}),
+            _look("shed-b", 0.75, ["#606060"], "#a05050", when={"context": ["woodland"]}),
+        ],
+    },
+}  # fmt: skip
+
+
+SYNTH_SHA = "0" * 64
+
+
+@pytest.fixture
+def synth(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> SimpleNamespace:
+    """The pinned style with and without the synthetic pack (inserted in the pack cache,
+    so it needs no library file)."""
+    from three_dgeo_tiles.buildings import packs
+
+    real_ids, real_sha = packs.pack_ids, packs.pack_sha256
+    monkeypatch.setattr(packs, "pack_ids", lambda *a: [*real_ids(*a), PACK_ID])
+    monkeypatch.setattr(
+        packs, "pack_sha256", lambda pid: SYNTH_SHA if pid == PACK_ID else real_sha(pid)
+    )
+    monkeypatch.setitem(style_mod._PACKS, (PACK_ID, SYNTH_SHA), SYNTH_PACK)
+    return SimpleNamespace(
+        plain=load_style(_write(tmp_path, _pin_doc(), "plain.json")),
+        pack=load_style(_write(tmp_path, _pin_doc(pack={"id": PACK_ID}), "pack.json")),
+        tmp=tmp_path,
+    )
+
+
+def _ids(looks: list[tuple[Any, float]]) -> list[tuple[str, float]]:
+    return [(lk["id"], round(w, 9)) for lk, w in looks]
+
+
+def test_look_list_by_archetype_then_group(synth: SimpleNamespace) -> None:
+    """ADR 0115 section 3: the archetype's list when its confidence reaches the style's
+    min_confidence (ADR 0077's, here 0.5); else the facade group's; else nothing."""
+    s = synth.pack
+    assert s.pack_min_confidence == 0.5
+    house = ("detached_house", 0.9, "land_use")
+    assert _ids(s.pack_looks(house, "residential", "open_lowrise")) == [
+        ("villa", 0.6), ("cottage", 0.4)
+    ]  # fmt: skip
+    # below min_confidence: the facade group's list
+    weak = ("detached_house", 0.4, "size")
+    assert _ids(s.pack_looks(weak, "residential", "open_lowrise")) == [("plain-house", 1.0)]
+    # exactly at min_confidence reaches it
+    assert (
+        _ids(s.pack_looks(("detached_house", 0.5, "x"), "residential", "open_lowrise"))[0][0]
+        == "villa"
+    )
+    # an archetype the pack has no list for: the group's
+    assert _ids(s.pack_looks(("tower", 0.95, "r"), "residential", None)) == [("plain-house", 1.0)]
+    # no archetype list and no group list: nothing, the style's section applies
+    assert s.pack_looks(("tower", 0.95, "r"), "commercial", None) == []
+    assert s.pack_looks(None, "commercial", None) == []
+    assert s.pack_looks(None, "residential", None)[0][0]["id"] == "plain-house"
+
+
+def test_pack_min_confidence_without_the_adr_0077_option(
+    synth: SimpleNamespace, tmp_path: Path
+) -> None:
+    doc = _pin_doc(pack={"id": PACK_ID})
+    del doc["building"]["facade_group_from_archetype"]
+    s = load_style(_write(tmp_path, doc, "nofga.json"))
+    assert s.pack_min_confidence == PACK_MIN_CONFIDENCE == 0.5
+    doc["building"]["facade_group_from_archetype"] = {"map": {"tower": "commercial"}}
+    s0 = load_style(_write(tmp_path, doc, "fga0.json"))
+    assert s0.pack_min_confidence == 0.0  # ADR 0077's default
+    assert (
+        _ids(s0.pack_looks(("detached_house", 0.1, "x"), "other", "open_lowrise"))[0][0] == "villa"
+    )
+
+
+def test_pack_min_confidence_of_the_pack_wins(synth: SimpleNamespace, tmp_path: Path) -> None:
+    """ADR 0115 section 6: ``building.pack.min_confidence`` first, over ADR 0077's."""
+    s = load_style(
+        _write(tmp_path, _pin_doc(pack={"id": PACK_ID, "min_confidence": 0.8}), "m.json")
+    )
+    assert s.pack_min_confidence == 0.8
+    house = ("detached_house", 0.7, "land_use")  # reaches ADR 0077's 0.5, not the pack's 0.8
+    assert _ids(s.pack_looks(house, "residential", None)) == [("plain-house", 1.0)]
+    assert synth.pack.pack_looks(house, "residential", None)[0][0]["id"] == "villa"
+    s0 = load_style(_write(tmp_path, _pin_doc(pack={"id": PACK_ID, "min_confidence": 0}), "z.json"))
+    assert s0.pack_min_confidence == 0.0
+    assert s0.pack_looks(("detached_house", 0.0, "x"), "other", None)[0][0]["id"] == "villa"
+
+
+def test_when_filter_renormalises_and_falls_back_to_the_whole_list(
+    synth: SimpleNamespace,
+) -> None:
+    s = synth.pack
+    house = ("detached_house", 0.9, "land_use")
+    # 'cottage' is only for open_lowrise: the rest renormalised to 1
+    assert _ids(s.pack_looks(house, "residential", "compact_lowrise")) == [("villa", 1.0)]
+    assert _ids(s.pack_looks(house, "residential", None)) == [("villa", 1.0)]
+    shed = ("industrial_shed", 0.8, "class")
+    assert _ids(s.pack_looks(shed, "industrial", "water")) == [("shed-a", 1.0)]
+    # nothing matches: the whole list, its weights normalised
+    assert _ids(s.pack_looks(shed, "industrial", "agricultural")) == [
+        ("shed-a", 0.25), ("shed-b", 0.75)
+    ]  # fmt: skip
+
+
+def test_unknown_or_malformed_pack_fails_style_loading(tmp_path: Path) -> None:
+    with pytest.raises(StyleError, match="unknown building style pack 'zzz-nowhere'"):
+        load_style(_write(tmp_path, _pin_doc(pack={"id": "zzz-nowhere"})))
+    with pytest.raises(StyleError, match="building/pack"):
+        load_style(_write(tmp_path, _pin_doc(pack={"id": "Canterbury"})))
+    with pytest.raises(StyleError, match="building/pack"):
+        load_style(_write(tmp_path, _pin_doc(pack="nzl-canterbury")))  # the object form only
+    with pytest.raises(StyleError, match="building/pack"):
+        load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-canterbury", "weight": 1})))
+    with pytest.raises(StyleError, match="building/pack"):
+        load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-canterbury", "min_confidence": 2})))
+    with pytest.raises(StyleError, match="building/pack"):
+        load_style(_write(tmp_path, _pin_doc(pack={"min_confidence": 0.5})))
+
+
+def test_a_context_rule_cannot_name_a_pack(tmp_path: Path) -> None:
+    doc = _pin_doc()
+    doc["context_rules"][0]["building"]["pack"] = {"id": "nzl-canterbury"}
+    with pytest.raises(StyleError):
+        load_style(_write(tmp_path, doc))
+
+
+def test_real_pack_loads_with_the_style(tmp_path: Path) -> None:
+    style = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-canterbury"})))
+    ids = {lk["id"] for lk in packs.load_pack("nzl-canterbury")["looks"]["detached_house"]}
+    _, _, ch = appearance(style, "bldg:x:1", "other", (90, 90, 90, 255), False, None,
+                          ("detached_house", 0.9, "land_use"))  # fmt: skip
+    assert ch["pack"] == "nzl-canterbury" and ch["look"] in ids
+
+
+# --------------------------------------------------------------- appearance() hook
+
+
+def test_pack_look_choices_and_own_streams(synth: SimpleNamespace) -> None:
+    """A covered building: the look and its colours come from the named streams; the
+    section's draws (the facade variant) stay as without the pack."""
+    fid, house = "bldg:t:1", ("detached_house", 0.9, "land_use")
+    _, _, ch0 = appearance(
+        synth.plain, fid, "other", (90, 90, 90, 255), False, "compact_lowrise", house
+    )
+    f1, r1, ch1 = appearance(
+        synth.pack, fid, "other", (90, 90, 90, 255), False, "compact_lowrise", house
+    )
+    assert ch1["pack"] == PACK_ID and ch1["look"] == "villa"
+    assert ch1["wall_material"] == "villa-wall"
+    assert set(ch1) - set(ch0) == {"pack", "look", "wall_material"}
+    assert ch1["facade_variant"] == ch0["facade_variant"]
+    s = synth.pack
+    wrng = s.rng(f"{fid}/pack-wall")
+    palette = SYNTH_PACK["looks"]["detached_house"][0]["wall"]["palette"]
+    colour = pick_colour(wrng, palette)
+    assert ch1["facade_palette_colour"] == colour
+    assert ch1["facade_colour"] == jitter_colour(wrng, colour, PIN_BUILDING["facade_jitter"])
+    assert f1 == hex_rgba(ch1["facade_colour"])
+    assert ch1["door_colour"] == "#0000aa"  # the look's door palette
+    assert ch1["roof_fallback_colour"] == "#a01010" and r1 == hex_rgba("#a01010")
+    # same feature, same look and colours; the order of draws is fixed
+    assert appearance(s, fid, "other", (90, 90, 90, 255), False, "compact_lowrise", house) == (
+        f1, r1, ch1
+    )  # fmt: skip
+
+
+def test_look_draw_follows_the_weights(synth: SimpleNamespace) -> None:
+    house = ("detached_house", 0.9, "land_use")
+    n = 2000
+    counts = Counter(
+        appearance(synth.pack, f"bldg:w:{i}", "other", (9, 9, 9, 255), True, "open_lowrise",
+                   house)[2]["look"]
+        for i in range(n)
+    )  # fmt: skip
+    assert abs(counts["villa"] / n - 0.6) < 0.04 and abs(counts["cottage"] / n - 0.4) < 0.04
+
+
+def test_uncovered_buildings_keep_every_draw(synth: SimpleNamespace) -> None:
+    """ADR 0115 section 3, seeding: a building the pack has no list for draws exactly as
+    without the pack, whatever the pack holds."""
+    for i in range(50):
+        for group, arch in (("commercial", None), ("commercial", ("tower", 0.9, "r")),
+                            ("industrial", ("civic", 0.9, "c"))):  # fmt: skip
+            args = (f"bldg:u:{i}", group, (90, 80, 70, 255), i % 2 == 0, "compact_midrise", arch)
+            assert appearance(synth.pack, *args) == appearance(synth.plain, *args)
+
+
+def test_look_without_door_palette_keeps_the_style_door(synth: SimpleNamespace) -> None:
+    args = ("bldg:d:1", "residential", (90, 90, 90, 255), True, None, None)
+    _, _, plain = appearance(synth.plain, *args)
+    _, _, pack = appearance(synth.pack, *args)
+    assert pack["look"] == "plain-house" and pack["door_colour"] == plain["door_colour"]
+
+
+def test_no_door_in_the_style_means_no_door_colour(synth: SimpleNamespace, tmp_path: Path) -> None:
+    doc = _pin_doc(pack={"id": PACK_ID})
+    del doc["building"]["door"]
+    s = load_style(_write(tmp_path, doc, "nodoor.json"))
+    _, _, ch = appearance(
+        s, "bldg:d:2", "other", (9, 9, 9, 255), True, None, ("detached_house", 0.9, "x")
+    )
+    assert ch["look"] == "villa" and "door_colour" not in ch
+
+
+def test_without_jitter_the_look_colour_is_used_as_drawn(
+    synth: SimpleNamespace, tmp_path: Path
+) -> None:
+    doc = _pin_doc(pack={"id": PACK_ID})
+    del doc["building"]["facade_jitter"]
+    s = load_style(_write(tmp_path, doc, "nojitter.json"))
+    _, _, ch = appearance(s, "bldg:j:1", "residential", (9, 9, 9, 255), True, None, None)
+    assert ch["facade_colour"] == "#404040" and "facade_palette_colour" not in ch
+
+
+# ---------------------------------------------------- ADR 0115 section 4: measured first
+
+
+def test_roof_observed_colour_wins(synth: SimpleNamespace) -> None:
+    """1. The orthophoto colour, toned as before; no fallback is drawn."""
+    args = ("bldg:r:1", "other", (150, 60, 40, 255), True, None, ("detached_house", 0.9, "x"))
+    _, roof, ch = appearance(synth.pack, *args)
+    assert ch["look"] == "villa" and "roof_fallback_colour" not in ch
+    assert roof == tone_rgba((150, 60, 40, 255), PIN_BUILDING["roof_tone"])
+    assert roof == appearance(synth.plain, *args)[1]
+
+
+def _calibrated(tmp_path: Path, **building: Any) -> Style:
+    doc = _pin_doc(pack={"id": PACK_ID}, **building)
+    doc["evidence"] = json.loads((STYLES / "canterbury.json").read_text(encoding="utf-8"))[
+        "evidence"
+    ]
+    assert style_mod.MEASURED_ROOF_PALETTE in doc["evidence"]["measured"]
+    return load_style(_write(tmp_path, doc, "calibrated.json"))
+
+
+def test_roof_calibrated_palette_beats_the_pack_fallback(
+    synth: SimpleNamespace, tmp_path: Path
+) -> None:
+    """2. A calibrated profile's measured palette (ADR 0083) beats the look's prior."""
+    s = _calibrated(tmp_path)
+    args = ("bldg:r:2", "other", (90, 90, 90, 255), False, None, ("detached_house", 0.9, "x"))
+    _, roof, ch = appearance(s, *args)
+    _, roof0, ch0 = appearance(synth.plain, *args)  # the same palette, the same draw
+    assert ch["look"] == "villa"
+    assert ch["roof_fallback_colour"] == ch0["roof_fallback_colour"] and roof == roof0
+    assert ch["roof_fallback_colour"] in {
+        p["colour"] for p in PIN_BUILDING["roof_fallback_palette"]
+    }
+
+
+def test_roof_palette_replaced_by_a_context_rule_is_not_measured(
+    synth: SimpleNamespace, tmp_path: Path
+) -> None:
+    s = _calibrated(tmp_path)
+    doc = dict(s.doc)
+    red = {"roof_fallback_palette": [{"colour": "#ff0000", "weight": 1}]}
+    doc["context_rules"] = [{"id": "red", "when": {"context": ["open_lowrise"]}, "building": red}]
+    s2 = load_style(_write(tmp_path, doc, "rule.json"))
+    b, _ = s2.building_section("open_lowrise", "residential")
+    assert not s2.roof_palette_measured(b)
+    assert s2.roof_palette_measured(s2.building_section(None, "residential")[0])
+    _, _, ch = appearance(
+        s2, "bldg:r:5", "residential", (9, 9, 9, 255), False, "open_lowrise", None
+    )
+    assert ch["roof_fallback_colour"] == "#a03030"  # the look's prior beats the rule's palette
+
+
+def test_roof_pack_fallback_beats_the_style_palette(synth: SimpleNamespace) -> None:
+    """3. Not calibrated: the look's fallback_palette, from the pack-roof stream."""
+    args = ("bldg:r:3", "residential", (90, 90, 90, 255), False, None, None)
+    _, roof, ch = appearance(synth.pack, *args)
+    assert ch["look"] == "plain-house"
+    assert ch["roof_fallback_colour"] == "#a03030" and roof == hex_rgba("#a03030")
+    assert not synth.pack.roof_palette_measured(synth.pack.section("building"))
+
+
+def test_roof_without_a_look_takes_the_style_palette(synth: SimpleNamespace) -> None:
+    """4. No look (no list for the building) or no pack: the style's base palette."""
+    args = ("bldg:r:4", "commercial", (90, 90, 90, 255), False, None, None)
+    _, roof, ch = appearance(synth.pack, *args)
+    assert "pack" not in ch
+    assert ch["roof_fallback_colour"] in {
+        p["colour"] for p in PIN_BUILDING["roof_fallback_palette"]
+    }
+    assert (roof, ch) == appearance(synth.plain, *args)[1:]
+
+
+def test_pack_edit_in_a_live_process_reloads(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Review on #202: the pack cache is keyed by content hash, so a pack edited while a
+    process lives (the API, the EDDIE worker) gives a new style its new looks, under the
+    new hash, never stale looks under a new fingerprint."""
+    from three_dgeo_tiles.buildings import packs
+
+    edited = json.loads(json.dumps(SYNTH_PACK))
+    edited["looks"]["residential"][0]["id"] = "edited-house"
+    loads: list[str] = []
+    state = {"sha": "1" * 64, "pack": SYNTH_PACK}
+
+    def fake_load(pid: str) -> Any:
+        loads.append(pid)
+        return state["pack"]
+
+    monkeypatch.setattr(packs, "pack_ids", lambda *a: [PACK_ID])
+    monkeypatch.setattr(packs, "pack_sha256", lambda pid: state["sha"])
+    monkeypatch.setattr(packs, "load_pack", fake_load)
+    monkeypatch.setattr(style_mod, "_PACKS", {})
+    doc = _pin_doc(pack={"id": PACK_ID})
+    first = load_style(_write(tmp_path, doc, "a.json"))
+    looks = first.pack_looks(None, "residential", None)
+    assert [lk["id"] for lk, _ in looks] == ["plain-house"]
+    assert first.pack_sha256 == "1" * 64
+    state["sha"], state["pack"] = "2" * 64, edited  # the pack file is edited
+    second = load_style(_write(tmp_path, doc, "b.json"))
+    assert second.pack_sha256 == "2" * 64
+    assert [lk["id"] for lk, _ in second.pack_looks(None, "residential", None)] == ["edited-house"]
+    # the first style keeps the looks that match its own (old) fingerprint
+    assert [lk["id"] for lk, _ in first.pack_looks(None, "residential", None)] == ["plain-house"]
+    assert loads == [PACK_ID, PACK_ID]

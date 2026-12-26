@@ -575,6 +575,7 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
 - **New Zealand regional packs, survey revision (library 0.20.0):** the five drafts revised from NZL.md (weights only); all six NZ regional packs are 0.3.0.
 - **Plinth palettes (library 0.22.0):** measured two-colour `base.palette` on GTM, DOM and SLV town and colonial looks; single-colour countries keep `lightness`. CHN.md: the chn-4 re-read claim corrected (could not be re-confirmed).
 - **Findings and limitations (0.159.0):** `docs/reference/building-styles/FINDINGS.md`, at the owner's request (hub #41, 26 Dec 12:50Z): what was built, main findings, limits of the survey and photo evidence, what does not render yet, and 19 open items for the end-of-work review with who acts.
+- **ADR 0115 step 2 (0.160.0; P2-46 approved by the owner, hub #41, 26 Dec 13:49Z):** `building.pack` in the style schema, pack resolution in `style.py`, the hook in `appearance()`, `style_choices` keys `pack`, `look`, `wall_material`, and the pack hash in the buildings fingerprint only when a pack is named. Byte identity without a pack pinned. kaiapoi_small with `nzl-canterbury`: 39 of 51 buildings get a look, 6 looks; texture bytes unchanged. Opt-in only; no shipped style names a pack.
 - **Next:** contact sheets of the 71 packs; national looks proposed in the pack notes; the US shares from the owner's copy of RECS (P2-36); step 2 of ADR 0115 (the `building.pack` wiring, as a P2 item on #23 first).
 - **Blocked:** nothing.
 

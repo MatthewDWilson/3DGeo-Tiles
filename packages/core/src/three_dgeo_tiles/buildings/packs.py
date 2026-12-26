@@ -3,9 +3,9 @@
 
 ``buildings/library/`` holds ``materials.json`` (wall and roof materials, shared), one
 ``packs/<region_id>.json`` per survey region, their JSON Schemas, ``catalogue.json`` and
-``library.lock``. This module loads and checks them. **No build reads the library yet:** a
-style will name a pack with ``building.pack`` in a later step (ADR 0115 section 9), so
-products are unchanged by anything here.
+``library.lock``. This module loads and checks them. A build reads a pack only when its
+style names one with ``building.pack`` (ADR 0115 step 2; see ``style.building_pack``),
+so products built with any other style are unchanged by anything here.
 """
 
 from __future__ import annotations

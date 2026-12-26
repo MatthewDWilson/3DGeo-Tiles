@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.160.0] — 2026-12-27
+
+- Building style packs reach the buildings stage (ADR 0115 step 2): a style may name a pack (`building.pack: {"id": ..., "min_confidence": ...}`); a building whose archetype or facade group the pack covers gets a look, which sets its facade, door and unobserved roof fallback colours (after the orthophoto and a calibrated profile's palette), and `style_choices` records `pack`, `look` and `wall_material`. The pack's content hash enters the buildings fingerprint only when a pack is named. Styles that name no pack give unchanged output (pinned by tests). Opt-in: no shipped style names a pack.
+
 ## [0.159.0] — 2026-12-27
 
 - Building styles (workstream I): `docs/reference/building-styles/FINDINGS.md`, the workstream's findings, the limits of its evidence and of what renders today, and the open items for the end-of-work review. Docs only.

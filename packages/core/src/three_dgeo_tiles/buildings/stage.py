@@ -93,7 +93,14 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     style_of,
 )
-from three_dgeo_tiles.style import Style, jitter_colour, pick_colour, pick_variant, tone_rgba
+from three_dgeo_tiles.style import (
+    Style,
+    jitter_colour,
+    pick_colour,
+    pick_look,
+    pick_variant,
+    tone_rgba,
+)
 from three_dgeo_tiles.surfaces import hex_rgba
 from three_dgeo_tiles.terrain.mesh import MeshSampler
 from three_dgeo_tiles.terrain.stage import anchor_for, load_cell_mesh, mesh_npz_path
@@ -185,7 +192,60 @@ def appearance(
         fallback = pick_colour(rng, b["roof_fallback_palette"])
         roof = hex_rgba(fallback)
         choices["roof_fallback_colour"] = fallback
+    if style.pack_id is not None:  # ADR 0115: a look from the style's pack (opt-in)
+        facade, roof = _pack_look(style, feature_id, b, group, context, archetype, roof_observed,
+                                  facade, roof, choices)  # fmt: skip
     return hex_rgba(facade), roof, choices  # type: ignore[return-value]
+
+
+def _pack_look(
+    style: Style,
+    feature_id: str,
+    b: Mapping[str, Any],
+    group: str,
+    context: str | None,
+    archetype: tuple[str, float, str] | None,
+    roof_observed: bool,
+    facade: str,
+    roof: tuple[int, ...],
+    choices: dict[str, Any],
+) -> tuple[str, tuple[int, ...]]:
+    """The facade colour and roof colour with a look from the style's pack (ADR 0115),
+    updating ``choices``; unchanged when the pack has no list for the building.
+
+    Every pack draw comes from its own named stream of the building's seed
+    (``<feature_id>/pack-look``, ``/pack-wall``, ``/pack-door``, ``/pack-roof``, as the
+    tree species stream does), never from the section's generator, whose draws
+    :func:`appearance` has already made: so the facade variant and every draw of a
+    building the pack does not cover stay as without the pack. ``facade_jitter`` is
+    applied to the look's colour from the ``pack-wall`` stream, after its palette draw.
+    The roof follows ADR 0115 section 4: an observed colour stays; else a calibrated
+    profile's measured palette (the section's draw, already made); else the look's
+    ``fallback_palette``. The door colour comes from the look only where the section
+    draws a door and the look gives a palette."""
+    looks = style.pack_looks(archetype, group, context)
+    if not looks:
+        return facade, roof
+    look = pick_look(style.rng(f"{feature_id}/pack-look"), looks)
+    wall_rng = style.rng(f"{feature_id}/pack-wall")
+    facade = pick_colour(wall_rng, look["wall"]["palette"])
+    if b.get("facade_jitter"):
+        choices["facade_palette_colour"] = facade
+        facade = jitter_colour(wall_rng, facade, b["facade_jitter"])
+    choices["facade_colour"] = facade
+    if "door_colour" in choices and look.get("door"):
+        door_rng = style.rng(f"{feature_id}/pack-door")
+        choices["door_colour"] = pick_colour(door_rng, look["door"]["palette"])
+    if not roof_observed and not style.roof_palette_measured(b):
+        fallback = pick_colour(
+            style.rng(f"{feature_id}/pack-roof"), look["roof"]["fallback_palette"]
+        )
+        roof = hex_rgba(fallback)
+        choices["roof_fallback_colour"] = fallback
+    choices["pack"] = style.pack_id
+    choices["look"] = str(look["id"])
+    choices["wall_material"] = str(look["wall"]["material"])
+    return facade, roof
 
 
 #: roofer's floor ring is flat (at rf_h_ground, mm-rounded): its lowest vertices.
@@ -1351,12 +1411,20 @@ class BuildingsStage:
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
         """The roof normal maps' version and size, only when the style sets roof
-        relief (ADR 0118); the relief values are in the style section itself."""
-        rt = style_of(ctx).section("building").get("roof_texture") or {}
-        if not rt.get("relief"):
-            return None
-        # the default sizes are code, not style, so a change to them must change the fingerprint
-        return {"roof_normal": detail.ROOF_NORMAL_VERSION, "roof_normal_px": dict(ROOF_NORMAL_PX)}
+        relief (ADR 0118); the relief values are in the style section itself. The
+        building style pack's id and content hash, only when the style names one (ADR
+        0115 section 6): the pack is library data, not style, so without this a pack
+        edit would not rebuild. Without either, None: the fingerprint is unchanged."""
+        style = style_of(ctx)
+        extra: dict[str, Any] = {}
+        rt = style.section("building").get("roof_texture") or {}
+        if rt.get("relief"):
+            # the default sizes are code, not style: a change to them must change the fingerprint
+            extra["roof_normal"] = detail.ROOF_NORMAL_VERSION
+            extra["roof_normal_px"] = dict(ROOF_NORMAL_PX)
+        if style.pack_id is not None:
+            extra["building_pack"] = {"id": style.pack_id, "sha256": style.pack_sha256}
+        return extra or None
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
