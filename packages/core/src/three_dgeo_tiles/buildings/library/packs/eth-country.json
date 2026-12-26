@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "eth-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "eth-country",
  "name": "Ethiopia",
  "description": "Ethiopia as a whole: single-storey houses of eucalyptus poles plastered with mud (chika) under corrugated iron, about three quarters of all houses, a fifth of them still round under conical thatch; stone houses of the north, some with flat earth roofs; a smaller share of plastered hollow-block houses; rows of kebele rooms; five-storey concrete-frame condominium blocks; glass-and-panel commercial buildings and a few towers in Addis Ababa; industrial-park sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/ETH.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the houses now follow the wall and roof materials of the 2007 census (eth-1) and of two later household samples (eth-3 to eth-6): mud-and-pole houses were raised from 0.58 to 0.76 of houses, thatched round houses from 0.12 to 0.20 and block houses cut from 0.28 to 0.12; rows follow the urban census shares; farm buildings carry more thatch. Confidence stays low: the census is from 2007, the samples are unweighted case counts, no source separates houses from rows or counts flats, storeys or building age, and nothing describes shops, offices or sheds. Most colours, every window, roof form and pitch, and most sizes are still the writer's judgement; nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights; for houses, rows and farm buildings the storeys are no longer spread, because the stock is almost all single storey. Wall and roof colours of the commoner looks were then checked against 7 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ETH.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the houses now follow the wall and roof materials of the 2007 census (eth-1) and of two later household samples (eth-3 to eth-6): mud-and-pole houses were raised from 0.58 to 0.76 of houses, thatched round houses from 0.12 to 0.20 and block houses cut from 0.28 to 0.12; rows follow the urban census shares; farm buildings carry more thatch. Confidence stays low: the census is from 2007, the samples are unweighted case counts, no source separates houses from rows or counts flats, storeys or building age, and nothing describes shops, offices or sheds. Most colours, every window, roof form and pitch, and most sizes are still the writer's judgement; nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights; for houses, rows and farm buildings the storeys are no longer spread, because the stock is almost all single storey. Wall and roof colours of the commoner looks were then checked against 7 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ETH.md); the other colours are still judgement. A second pass sampled 15 more Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ETH-2.md)."
  },
  "no_lidar": {
   "detached_house": {
@@ -162,15 +162,15 @@
      "palette": [
       {
        "colour": "#b08a62",
-       "weight": 0.31
+       "weight": 0.28
       },
       {
        "colour": "#c9a57a",
-       "weight": 0.16
+       "weight": 0.13
       },
       {
        "colour": "#a47050",
-       "weight": 0.07
+       "weight": 0.13
       },
       {
        "colour": "#9a7652",
@@ -272,18 +272,22 @@
      "palette": [
       {
        "colour": "#b08a62",
-       "weight": 0.4
+       "weight": 0.37
       },
       {
        "colour": "#c9a57a",
-       "weight": 0.3
+       "weight": 0.22
       },
       {
        "colour": "#9a7652",
-       "weight": 0.2
+       "weight": 0.21
       },
       {
        "colour": "#a89070",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a47050",
        "weight": 0.1
       }
      ]
@@ -326,11 +330,19 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.5
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.4
+       "weight": 0.35
+      },
+      {
+       "colour": "#a8988a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#857f6e",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.5
@@ -871,15 +883,15 @@
      "palette": [
       {
        "colour": "#b08a62",
-       "weight": 0.31
+       "weight": 0.28
       },
       {
        "colour": "#c9a57a",
-       "weight": 0.16
+       "weight": 0.13
       },
       {
        "colour": "#a47050",
-       "weight": 0.07
+       "weight": 0.13
       },
       {
        "colour": "#9a7652",
@@ -3168,19 +3180,19 @@
      "palette": [
       {
        "colour": "#b08a62",
-       "weight": 0.4
+       "weight": 0.36
       },
       {
        "colour": "#c9a57a",
-       "weight": 0.23
+       "weight": 0.19
       },
       {
        "colour": "#a47050",
-       "weight": 0.07
+       "weight": 0.14
       },
       {
        "colour": "#9a7652",
-       "weight": 0.2
+       "weight": 0.21
       },
       {
        "colour": "#a89070",
@@ -3226,11 +3238,19 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.5
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.4
+       "weight": 0.35
+      },
+      {
+       "colour": "#a8988a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#857f6e",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.4
@@ -3253,19 +3273,19 @@
      "palette": [
       {
        "colour": "#b08a62",
-       "weight": 0.4
+       "weight": 0.36
       },
       {
        "colour": "#c9a57a",
-       "weight": 0.23
+       "weight": 0.19
       },
       {
        "colour": "#a47050",
-       "weight": 0.07
+       "weight": 0.14
       },
       {
        "colour": "#9a7652",
-       "weight": 0.2
+       "weight": 0.21
       },
       {
        "colour": "#a89070",
