@@ -155,11 +155,31 @@ FRUIT_KINDS: dict[str, str] = {
     "fig": "#B8783F",
     "jackfruit": "#A8A040",
 }
+#: A part whose name starts with this is flowers (``flower_<kind>``; §5.4 amendment, the
+#: owner's approval on hub #47, 25 Dec 2026): flowers that hang or stand clear of the
+#: leaves (the racemes of *Cassia fistula*), never drawn with their tree, only as the
+#: flower node of seasonal near tiles, in the profile's blossom window.
+FLOWER_PREFIX = "flower_"
+#: The flower kinds of the M12 agent's flower exports (25 Dec 2026): a photo
+#: ``flower_<kind>.png`` in ``textures.json`` is accepted for these before any model in
+#: ``models.json`` names them. The generated fallback takes the profile's blossom colour.
+FLOWER_KINDS: frozenset[str] = frozenset({"cassia"})
+#: The emissive term of a flower material, as a share of its own texture
+#: (``emissiveFactor``, with the base-colour texture as ``emissiveTexture``, as the glTF
+#: writer's self-lit materials). Under the scene's lighting the brightest photo texture
+#: (mean 243, 212, 20) still read golden-ochre; the owner asked for "very bright yellow"
+#: (hub #47, 25 Dec 2026), and chose 0.6 from renders at 0, 0.35 and 0.6 (23:04 UTC). Flowers
+#: only: no other material has an emissive term.
+FLOWER_EMISSIVE = 0.6
+#: Parts never drawn with their tree: fruit and flowers, each its own seasonal node.
+SEASONAL_PREFIXES = (FRUIT_PREFIX, FLOWER_PREFIX)
 
 
 @dataclass(frozen=True)
 class Part:
-    name: str  # material key: "bark" (broadleaf), "bark_<kind>", "leaves_<kind>", "fruit_<kind>"
+    #: material key: "bark" (broadleaf), "bark_<kind>", "leaves_<kind>", "fruit_<kind>",
+    #: "flower_<kind>"
+    name: str
     positions: npt.NDArray[np.float32]
     normals: npt.NDArray[np.float32]
     uvs: npt.NDArray[np.float32]
@@ -197,11 +217,12 @@ def _normalised(parts: Sequence[Part], base: str = "lowest") -> tuple[Part, ...]
     curtain that hangs too low lies on the ground instead of lifting the whole tree
     (m12, batch 9).
 
-    Fruit parts (``fruit_<kind>``) take the same scale and shift, but the base and the
-    height come from the other parts only, so fruit never moves or scales the tree."""
+    Fruit and flower parts (``fruit_<kind>``, ``flower_<kind>``) take the same scale and
+    shift, but the base and the height come from branches and leaves only, so they never
+    move or scale the tree."""
     if base not in ("lowest", "trunk"):
         raise ValueError(f"model base {base!r}: expected 'lowest' or 'trunk'")
-    tree = [q for q in parts if not q.name.startswith(FRUIT_PREFIX)] or list(parts)
+    tree = [q for q in parts if not q.name.startswith(SEASONAL_PREFIXES)] or list(parts)
     p = np.concatenate([q.positions for q in tree])
     y0 = 0.0 if base == "trunk" else float(p[:, 1].min())
     y1 = float(p[:, 1].max())
@@ -225,6 +246,7 @@ def load_exported(
     bark_kind: str = "broadleaf",
     base: str = "lowest",
     fruit_part: str | None = None,
+    flower_part: str | None = None,
 ) -> Model:
     """A model in the spike layout (``<name>.json`` and its ``.bin`` files), written by
     ``eztree_export.mjs`` or ``convert_gltf_tree.py``. ``base`` is the ``models.json``
@@ -233,12 +255,29 @@ def load_exported(
     Every ``fruit_<kind>`` part of the export (the M12 agent's fruit exporter: every
     fruit of the tree, in the same coordinates as branches and leaves) is loaded as a
     part of that name, after the leaves; a model without one loads as before.
-    ``fruit_part`` (the ``models.json`` ``fruit.part``) must be one of them."""
+    ``fruit_part`` (the ``models.json`` ``fruit.part``) must be one of them. Every
+    ``flower_<kind>`` part (§5.4 amendment, hub #47, 25 Dec 2026) loads the same way,
+    after the fruit; ``flower_part`` (the ``models.json`` ``flower.part``) must be one."""
     meta = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
     parts = []
     bark = "bark" if bark_kind == "broadleaf" else f"bark_{bark_kind}"
     fruit = sorted(k for k in meta["parts"] if k.startswith(FRUIT_PREFIX))
-    wanted = [("branches", bark), ("leaves", f"leaves_{leaf_kind}"), *((k, k) for k in fruit)]
+    flower = sorted(k for k in meta["parts"] if k.startswith(FLOWER_PREFIX))
+    wanted = [
+        ("branches", bark),
+        ("leaves", f"leaves_{leaf_kind}"),
+        *((k, k) for k in fruit),
+        *((k, k) for k in flower),
+    ]
+    if flower_part is not None:
+        if not flower_part.startswith(FLOWER_PREFIX) or flower_part == FLOWER_PREFIX:
+            raise ValueError(
+                f"{name}: flower part {flower_part!r} must start with {FLOWER_PREFIX!r}"
+            )
+        if flower_part not in flower:
+            raise ValueError(
+                f"{directory / name}.json: models.json names {flower_part}, no such part"
+            )
     if fruit_part is not None:
         if not fruit_part.startswith(FRUIT_PREFIX):
             raise ValueError(f"{name}: fruit part {fruit_part!r} must start with {FRUIT_PREFIX!r}")
@@ -693,8 +732,8 @@ def mid_model(m: Model) -> Model:
     from three_dgeo_tiles.vegetation.desert_models import Builder
 
     leaves = [q for q in m.parts if q.name.startswith("leaves")]
-    if not leaves:  # a twin never carries fruit (near tiles only)
-        kept = tuple(q for q in m.parts if not q.name.startswith(FRUIT_PREFIX))
+    if not leaves:  # a twin never carries fruit or flowers (near tiles only)
+        kept = tuple(q for q in m.parts if not q.name.startswith(SEASONAL_PREFIXES))
         return Model(m.name + MID_SUFFIX, kept, licence=m.licence,
                      source=f"mid-range twin of {m.name}")  # fmt: skip
     bark = next((q.name for q in m.parts if q.name.startswith("bark")), "bark")
@@ -850,15 +889,25 @@ def data_kinds(models: list[dict[str, Any]] | None = None) -> dict[str, dict[str
     tinted) and texture ``fruit_<kind>.png``, generated in the kind's colour in
     :data:`FRUIT_KINDS`, else the profile's fruit ``colour``, else :data:`FRUIT_COLOUR`;
     the profile must have a fruit window.
+    An entry's optional ``flower`` (``{"part": "flower_<kind>", "profile": <id>}``; §5.4
+    amendment, hub #47, 25 Dec 2026) names its flower part, material ``flower_<kind>``
+    (alpha-cut, double-sided, not tinted) and texture ``flower_<kind>.png``, generated in
+    the profile's blossom colour; the profile must have a blossom window.
     Returns ``{"leaf": {kind: card}, "bark": {kind: ""}, "blossom": {kind: colour},
-    "fruit": {kind: colour}}``, sorted."""
+    "fruit": {kind: colour}}``, sorted, plus ``"flower": {kind: colour}`` once a model
+    has flowers."""
     if models is None:
         models = json.loads(MODELS_PATH.read_text(encoding="utf-8"))["models"]
     leaf: dict[str, str] = {}
     bark: dict[str, str] = {}
     blossom: dict[str, str] = {}
     fruit: dict[str, str] = {}
+    flower: dict[str, str] = {}
     for m in models:
+        if m.get("flower"):
+            kind, colour = _flower_kind(m)
+            if flower.setdefault(kind, colour) != colour:
+                raise ValueError(f"models.json: flower part {m['flower']['part']!r}: two colours")
         if m.get("fruit"):
             kind, colour = _fruit_kind(m)
             if fruit.setdefault(kind, colour) != colour:
@@ -881,6 +930,7 @@ def data_kinds(models: list[dict[str, Any]] | None = None) -> dict[str, dict[str
         "bark": dict(sorted(bark.items())),
         "blossom": dict(sorted(blossom.items())),
         "fruit": dict(sorted(fruit.items())),
+        **({"flower": dict(sorted(flower.items()))} if flower else {}),
     }
 
 
@@ -900,6 +950,37 @@ def _fruit_kind(m: Mapping[str, Any]) -> tuple[str, str]:
     kind = part.removeprefix(FRUIT_PREFIX)
     colour = FRUIT_KINDS.get(kind) or str(window.get("colour", FRUIT_COLOUR))
     return kind, colour.upper()
+
+
+def _flower_kind(m: Mapping[str, Any]) -> tuple[str, str]:
+    """(kind, generated texture colour: the profile's blossom colour) of a
+    ``models.json`` entry's ``flower``, checked."""
+    from three_dgeo_tiles.vegetation import phenology
+
+    f = m["flower"]
+    part, pid = str(f.get("part") or ""), str(f.get("profile") or "")
+    if not part.startswith(FLOWER_PREFIX) or part == FLOWER_PREFIX:
+        raise ValueError(f"models.json {m.get('name')!r}: flower part must be flower_<kind>")
+    if pid not in phenology.profile_ids():
+        raise ValueError(f"models.json {m.get('name')!r}: unknown flower profile {pid!r}")
+    b = phenology.profile(pid).get("blossom")
+    if not b:
+        raise ValueError(f"models.json {m.get('name')!r}: profile {pid!r} has no blossom window")
+    return part.removeprefix(FLOWER_PREFIX), str(b["colour"]).upper()
+
+
+def flower_part_of(entry: Mapping[str, Any]) -> str | None:
+    """A ``models.json`` entry's flower part (``flower_<kind>``), or None."""
+    f = entry.get("flower")
+    return str(f["part"]) if f else None
+
+
+def flower_profiles(models: list[dict[str, Any]] | None = None) -> dict[str, str]:
+    """Model name to flower profile id, for the models in ``models.json`` with a
+    ``flower`` (§5.4 amendment, hub #47, 25 Dec 2026; :func:`instanced_glb` ``flowers``)."""
+    if models is None:
+        models = json.loads(MODELS_PATH.read_text(encoding="utf-8"))["models"]
+    return {m["name"]: str(m["flower"]["profile"]) for m in models if m.get("flower")}
 
 
 def fruit_part_of(entry: Mapping[str, Any]) -> str | None:
@@ -956,6 +1037,15 @@ for _k in _DATA_KINDS.get("fruit", {}):
         "texture": f"{FRUIT_PREFIX}{_k}.png",
         "alpha": False,
         "color": [1, 1, 1, 1],
+    }
+# flowers (§5.4 amendment, hub #47, 25 Dec 2026): alpha-cut and double-sided like leaves,
+# untinted; registered only once a model in models.json has that flower kind
+for _k in _DATA_KINDS.get("flower", {}):
+    MATERIALS[f"{FLOWER_PREFIX}{_k}"] = {
+        "texture": f"{FLOWER_PREFIX}{_k}.png",
+        "alpha": True,
+        "color": [1, 1, 1, 1],
+        "emissive": FLOWER_EMISSIVE,
     }
 
 
@@ -1055,13 +1145,21 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         files[f"leaf_{kind}_blossom.png"] = flower_texture(colour, seed=_kind_seed(kind))
     for kind, colour in _DATA_KINDS.get("fruit", {}).items():
         files[f"{FRUIT_PREFIX}{kind}.png"] = fruit_texture(colour, seed=_kind_seed(kind))
+    for kind, colour in _DATA_KINDS.get("flower", {}).items():
+        name = f"{FLOWER_PREFIX}{kind}"
+        files[f"{name}.png"] = flower_texture(colour, seed=_kind_seed(name))
     records: dict[str, Mapping[str, Any]] = {n: {"licence": GENERATED_TEXTURES} for n in files}
     if textures_dir is not None:
         doc = json.loads((textures_dir / "textures.json").read_text(encoding="utf-8"))
         for name, rec in sorted(doc["textures"].items()):
             # a photo for a known fruit kind is welcome before any model has that fruit
             known_fruit = name.removeprefix(FRUIT_PREFIX).removesuffix(".png") in FRUIT_KINDS
-            if name not in files and not (name.startswith(FRUIT_PREFIX) and known_fruit):
+            # and for a known flower kind
+            known_flower = name.removeprefix(FLOWER_PREFIX).removesuffix(".png") in FLOWER_KINDS
+            known = (name.startswith(FRUIT_PREFIX) and known_fruit) or (
+                name.startswith(FLOWER_PREFIX) and known_flower
+            )
+            if name not in files and not known:
                 raise ValueError(f"{textures_dir}: unknown texture {name!r}")
             data = (textures_dir / name).read_bytes()
             if hashlib.sha256(data).hexdigest() != rec["sha256"]:
@@ -1323,18 +1421,19 @@ class Placement:
 
 
 def _parts(lm: LibraryModel, leaf_off: bool) -> list[tuple[str, Any]]:
-    """The parts drawn with the tree: no leaves when leaf-off, and never fruit (only the
-    fruit node of seasonal near tiles draws it; §5.4 amendment, 0.118.0)."""
+    """The parts drawn with the tree: no leaves when leaf-off, and never fruit or flowers
+    (only the fruit and flower nodes of seasonal near tiles draw them; §5.4 amendments,
+    0.118.0 and hub #47, 25 Dec 2026)."""
     return [
         (part, e)
         for part, e in lm.views
-        if not (leaf_off and part.startswith("leaves")) and not part.startswith(FRUIT_PREFIX)
+        if not (leaf_off and part.startswith("leaves")) and not part.startswith(SEASONAL_PREFIXES)
     ]
 
 
 def tile_triangles(placements: Sequence[Placement], library: Mapping[str, LibraryModel]) -> int:
-    """Triangles drawn for these instances (leaf-off trees: bark only; fruit, drawn only
-    in seasonal tiles and in season, is not counted)."""
+    """Triangles drawn for these instances (leaf-off trees: bark only; fruit and flowers,
+    drawn only in seasonal tiles and in season, are not counted)."""
     per: dict[tuple[str, bool], int] = {}
     total = 0
     for p in placements:
@@ -1396,6 +1495,7 @@ def instanced_glb(
     materials: Mapping[str, Mapping[str, Any]] | None = None,
     blossom_cards: Mapping[str, str] | None = None,
     fruits: Mapping[str, str] | None = None,
+    flowers: Mapping[str, str] | None = None,
 ) -> tuple[Box, int]:
     """One node per model used, instanced; models and textures by ``uri`` under
     ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
@@ -1421,11 +1521,20 @@ def instanced_glb(
     tree; in a seasonal tile such a model gets one more node holding only them (opaque
     material ``fruit_<kind>``, texture ``fruit_<kind>.png``), with codes
     ``phenology.code(profile, the tree's jitter) + phenology.FRUIT_FLAG``, or the flag
-    alone for a tree with no seasons (code 0: never shown)."""
+    alone for a tree with no seasons (code 0: never shown).
+
+    ``flowers`` (§5.4 amendment, the owner's approval on hub #47, 25 Dec 2026; seasonal
+    only): model name to flower profile id (:func:`flower_profiles`). A model's
+    ``flower_<kind>`` parts are never drawn with the tree; in a seasonal tile such a
+    model's trees in leaf get one more node holding only them (material ``flower_<kind>``,
+    alpha-cut, double-sided, untinted; texture ``flower_<kind>.png``), with codes
+    ``phenology.code(profile, the tree's jitter) + phenology.FLOWER_FLAG``, or the flag
+    alone for a tree with no seasons (never shown). Leaf-off trees draw no flowers."""
     from three_dgeo_tiles.vegetation import phenology
 
     cards = dict(blossom_cards or {}) if seasonal else {}
     fruit_of = dict(fruits or {}) if seasonal else {}
+    flower_of = dict(flowers or {}) if seasonal else {}
     base_table = MATERIALS if materials is None else materials
     used_names = {p.model for p in placements}
     table_of = {
@@ -1435,6 +1544,18 @@ def instanced_glb(
             for n in sorted(used_names)
             for part, _ in library[n].views
             if part.startswith(FRUIT_PREFIX) and part not in base_table
+        },
+        # flower parts a table does not list: alpha-cut, double-sided, untinted
+        **{
+            part: {
+                "texture": f"{part}.png",
+                "alpha": True,
+                "color": [1, 1, 1, 1],
+                "emissive": FLOWER_EMISSIVE,
+            }
+            for n in sorted(used_names)
+            for part, _ in library[n].views
+            if part.startswith(FLOWER_PREFIX) and part not in base_table
         },
         **base_table,
         **{
@@ -1512,6 +1633,9 @@ def instanced_glb(
             },
             "doubleSided": bool(spec["alpha"]),
         }
+        if spec.get("emissive") and spec["texture"] is not None:
+            mat["emissiveFactor"] = [float(spec["emissive"])] * 3
+            mat["emissiveTexture"] = {"index": tex_index[spec["texture"]]}
         if spec["alpha"]:
             mat["alphaMode"] = "MASK"
             mat["alphaCutoff"] = 0.5
@@ -1619,6 +1743,20 @@ def instanced_glb(
                     dtype=np.float64,
                 )
                 node_sets.append(("fruit", fruit_prims, fcodes + phenology.FRUIT_FLAG))
+            wpid = flower_of.get(n) if not leaf_off else None
+            flower_prims = [prim(n, part, "") for part, _ in lm.views
+                            if wpid and part.startswith(FLOWER_PREFIX)]  # fmt: skip
+            if wpid and flower_prims:
+                wcodes = np.array(
+                    [
+                        phenology.code(wpid, phenology.decode(p.phenology)[1])
+                        if p.phenology > 0
+                        else 0
+                        for p in ps
+                    ],
+                    dtype=np.float64,
+                )
+                node_sets.append(("flower", flower_prims, wcodes + phenology.FLOWER_FLAG))
             for kind, sel, pc64 in node_sets:
                 if not sel:
                     continue

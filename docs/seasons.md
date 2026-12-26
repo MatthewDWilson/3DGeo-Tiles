@@ -147,6 +147,17 @@ Near trees can show their fruit in season, for example jackfruit and durian hang
 
 ![Flowering profiles through the year, Christchurch and Auckland](evidence/vegetation-blossom-year.jpg)
 
+## Flowers clear of the leaves
+
+Some trees carry their flowers clear of the leaves, for example the long hanging yellow racemes of the golden shower tree (*Cassia fistula*). Flower cards on the leaves make such a crown read as yellow leaves, so these trees can show their flowers as geometry of their own: a flower node (plan §5.4 amendment, ADR 0092 amendment; approved by the owner on hub #47, 25 December 2026).
+
+- **Which trees:** only models whose `models.json` entry names `"flower": {"part": "flower_<kind>", "profile": "<id>"}`. Their library model has a part `flower_<kind>` with the flowers of one tree, from the m12 agent's exports (first kind: `cassia`, 45 racemes of crossed cards). The m12 agent adds these in a library batch. No model has flowers yet.
+- **When:** the profile's `blossom` window, exactly as flower cards: the flowers fade in and out over the window's ramp, each tree shifted by its jitter, and a window from the solstice works in the tropics too.
+- **Where:** only in the near detail tiles of a product built with the time slider, on trees in leaf. Mid-range twins, the far form, leaf-off trees and products without the slider never show the flower node.
+- **The URL:** `bloom=-1` also turns off flowers whose window counts from the blossom base. `season=off` removes the seasonal shader, so the flowers then show all year, as fruit and flower cards do.
+
+![Stand-in test flowers on a test tree before, inside and after the window, and a test render of the m12 agent's Cassia fistula export at 13.7° N: not species data](evidence/vegetation-flower-node.jpg)
+
 ## Driving the season from live weather
 
 The tiles hold no weather. A seasonal product carries the site's **climate-normal** dates

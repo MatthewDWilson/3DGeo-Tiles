@@ -41,6 +41,9 @@ MATERIALS: dict[str, dict[str, Any]] = {
     "lamp": {"texture": None, "alpha": False, "color": [0.92, 0.91, 0.84, 1.0]},
     "panel": {"texture": None, "alpha": False, "color": [0.66, 0.74, 0.78, 1.0]},
     "sign": {"texture": None, "alpha": False, "color": [0.95, 0.76, 0.12, 1.0]},
+    # Road signs (ADR 0121): the red and the white of a give-way or stop sign.
+    "sign_red": {"texture": None, "alpha": False, "color": [0.72, 0.08, 0.08, 1.0]},
+    "sign_white": {"texture": None, "alpha": False, "color": [0.93, 0.93, 0.91, 1.0]},
     # Parked cars (ADR 0116): one body material per paint colour, and one dark
     # material for the glass and the tyres (a third material costs 0.6 KB per model per tile).
     "glass": {"texture": None, "alpha": False, "color": [0.10, 0.13, 0.16, 1.0]},
@@ -203,6 +206,67 @@ def bus_stop() -> Model:
     return _model("bus_stop", m)
 
 
+def _plate(
+    m: _Mesh, outline: Sequence[tuple[float, float]], inner: float, rim: str, face: str
+) -> None:
+    """A flat sign plate on a post, facing +z: ``outline`` (x, y), counter-clockwise seen
+    from the front, in the ``rim`` colour; the same shape shrunk to ``inner`` about its
+    centre in the ``face`` colour, just in front; a steel back."""
+    z = 0.04
+    cx = sum(x for x, _ in outline) / len(outline)
+    cy = sum(y for _, y in outline) / len(outline)
+    m.face(rim, [(x, y, z) for x, y in outline])
+    m.face(face, [(cx + (x - cx) * inner, cy + (y - cy) * inner, z + 0.004) for x, y in outline])
+    m.face("steel", [(x, y, z - 0.004) for x, y in reversed(outline)])
+
+
+def give_way_sign() -> Model:
+    """A give-way sign: a 0.9 m triangle, point down, red with a white centre, on a
+    2.6 m post. It faces +z."""
+    m = _Mesh()
+    m.post("steel", 0.0, 2.6, 0.03)
+    _plate(m, [(-0.45, 2.6), (0.0, 1.82), (0.45, 2.6)], 0.6, "sign_red", "sign_white")
+    return _model("give_way_sign", m)
+
+
+def stop_sign() -> Model:
+    """A stop sign: a red octagon 0.75 m across with a white rim, on a 2.7 m post. It
+    faces +z. No lettering."""
+    m = _Mesh()
+    m.post("steel", 0.0, 2.7, 0.03)
+    r = 0.375 / math.cos(math.pi / 8)
+    ring = [
+        (
+            r * math.cos(math.pi / 8 + k * math.pi / 4),
+            2.3 + r * math.sin(math.pi / 8 + k * math.pi / 4),
+        )
+        for k in range(8)
+    ]
+    _plate(m, ring, 0.9, "sign_white", "sign_red")
+    return _model("stop_sign", m)
+
+
+def _hoop(m: _Mesh, z: float) -> None:
+    for x in (-0.35, 0.35):
+        m.post("steel", 0.0, 0.78, 0.025, x=x, z=z)
+    m.box("steel", (-0.375, 0.75, z - 0.025), (0.375, 0.8, z + 0.025))
+
+
+def bike_stand() -> Model:
+    """One bicycle stand: a steel hoop 0.75 m wide and 0.8 m tall, for two bicycles."""
+    m = _Mesh()
+    _hoop(m, 0.0)
+    return _model("bike_stand", m)
+
+
+def bike_rack() -> Model:
+    """Three bicycle stands in a row, 0.9 m apart, for six bicycles."""
+    m = _Mesh()
+    for z in (-0.9, 0.0, 0.9):
+        _hoop(m, z)
+    return _model("bike_rack", m)
+
+
 def bus_shelter() -> Model:
     """A three-sided shelter, 3.2 m by 1.5 m, open towards +z, with a bench inside."""
     m = _Mesh()
@@ -322,11 +386,15 @@ def _car_maker(shape: str, colour: str) -> Callable[[], Model]:
 GENERATED_MODELS: dict[str, Callable[[], Model]] = {
     **{f"car_{sh}_{c}": _car_maker(sh, c) for sh in CAR_SHAPES for c in CAR_COLOURS},
     "bench": bench,
+    "bike_rack": bike_rack,
+    "bike_stand": bike_stand,
     "bollard": bollard,
     "bus_shelter": bus_shelter,
     "bus_stop": bus_stop,
+    "give_way_sign": give_way_sign,
     "path_lamp": path_lamp,
     "power_pole": power_pole,
+    "stop_sign": stop_sign,
     "street_lamp": street_lamp,
     "waste_basket": waste_basket,
 }
