@@ -1,6 +1,6 @@
 {
  "files": {
-  "VERSION": "02d38e98e88f4a8dc2ea40dbb769338601066fc94920b52882a14f21ad97f7ee",
+  "VERSION": "f5e9382967c9833066a55808829f3750fc8e1181b170cafd222c37048bb49a77",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
   "national/bra.json": "e9763836d1ad611232c905a9f433efb7dc234cf9b51519777531c135dec1540c",
@@ -211,8 +211,8 @@
   "packs/zaf-country.json": "36c963518d0675f5e2cf8dc26eb661ddf1085c5ff1d77bce058df4daea701d8a",
   "packs/zmb-country.json": "614c8c8e9a7de1734290257fe4a5fd6762227e3fcf2589cf311d5fb709212717",
   "packs/zwe-country.json": "4a0ea8ce348d9463fcae623e1e4b2281bb59084338ad03a6a2ec6944980d5422",
-  "shared.json": "1cbb5dbdbe97995d2f4a4cf96f517ae1b71eb7f6af2dec6f139818ea8f080562"
+  "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.17.0"
+ "version": "0.18.0"
 }
