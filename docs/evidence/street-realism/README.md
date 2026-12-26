@@ -191,3 +191,9 @@ Without (left) and with (right): a stop sign and a give-way sign at Kaiapoi, a g
 Ground textures seen from above, without and with the photo's fine pattern. It arrives as scraps on cleared lots and as speckle on open ground, and hardly shows from the street.
 
 ![Orthophoto detail, without and with](ortho-detail/pairs.jpg)
+
+## Street cross-sections from ground LiDAR points (research note; 26 December 2026)
+
+The median cross-section of all street sections in a 300 m window at each site (sections every 5 m, ground-class points, cross slope removed). On the two flat sites the gutter lies about twice as far from the centreline as the modelled road edge.
+
+![Median street cross-sections against the modelled road edge](kerbs/sections.jpg)

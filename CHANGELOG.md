@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.158.0] — 2026-12-26
+
+- Documentation (workstream H): a research note with a figure. Street cross-sections from ground LiDAR points show that the modelled streets, drawn at their class width, are about half as wide as the real ones kerb to kerb in central Christchurch (6 m against about 13.4 m) and Kaiapoi (6 m against about 11.4 m). Products unchanged.
+
 ## [0.157.0] — 2026-12-26
 
 - Documentation (workstream H, ADR 0127): a spike of orthophoto detail on paved and bare ground is recorded as tried and not adopted, with its numbers and pictures. Products unchanged.
