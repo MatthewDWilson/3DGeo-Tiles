@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.157.0] — 2026-12-26
+
+- Documentation (workstream H, ADR 0127): a spike of orthophoto detail on paved and bare ground is recorded as tried and not adopted, with its numbers and pictures. Products unchanged.
+
 ## [0.156.0] — 2026-12-27
 
 - Building styles (workstream I, library 0.22.0): measured plinth-band colours as base palettes for Guatemala, the Dominican Republic and El Salvador; the China survey's note on a re-read census table corrected (the re-read returned garbled text, so the figures were not re-confirmed). Products unchanged.

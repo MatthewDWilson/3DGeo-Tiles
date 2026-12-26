@@ -185,3 +185,9 @@ Without (left) and with (right): a stop sign and a give-way sign at Kaiapoi, a g
 
 - **Seen:** each sign stands on the left of its approach and faces the driver. A sign for the opposite direction shows its grey back.
 - **Cost:** at most +0.7% of product size; frame time within the run-to-run spread. Numbers are in ADR 0121.
+
+## Orthophoto detail on paved and bare ground: not adopted (ADR 0127; 26 December 2026)
+
+Ground textures seen from above, without and with the photo's fine pattern. It arrives as scraps on cleared lots and as speckle on open ground, and hardly shows from the street.
+
+![Orthophoto detail, without and with](ortho-detail/pairs.jpg)
