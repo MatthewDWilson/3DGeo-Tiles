@@ -10259,7 +10259,8 @@
    "genus": "Dipterocarpus",
    "species": [
     "Dipterocarpus",
-    "Dipterocarpus grandiflorus"
+    "Dipterocarpus grandiflorus",
+    "Anisoptera"
    ],
    "family": "Dipterocarpaceae",
    "form": "tall_emergent",
@@ -10536,6 +10537,192 @@
    "status": "own",
    "seed": 465,
    "height_m": 8
+  },
+  "meranti_red_lowland": {
+   "genus": "Shorea",
+   "species": [
+    "Shorea",
+    "Shorea leprosula",
+    "Shorea parvifolia",
+    "Shorea faguetiana",
+    "Shorea multiflora",
+    "Shorea resinosa",
+    "Shorea bracteolata",
+    "Parashorea",
+    "Parashorea malaanonan",
+    "Parashorea tomentella"
+   ],
+   "family": "Dipterocarpaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.malaysia_models.meranti_red_lowland(seed=472)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://myflora.frim.gov.my/PDF/TFSS/Dipterocarpaceae.pdf",
+    "https://plantuse.plantnet.org/en/Shorea_(red_meranti_(PROSEA))",
+    "https://plantuse.plantnet.org/en/Shorea_leprosula_(PROSEA)",
+    "https://doi.org/10.3389/ffgc.2019.00032"
+   ],
+   "added_in": "1.25.0",
+   "status": "own",
+   "seed": 472,
+   "height_m": 50
+  },
+  "seraya_hill": {
+   "genus": "Shorea",
+   "species": [
+    "Shorea curtisii"
+   ],
+   "family": "Dipterocarpaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.malaysia_models.seraya_hill(seed=485)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://myflora.frim.gov.my/PDF/TFSS/Dipterocarpaceae.pdf",
+    "https://plantuse.plantnet.org/en/Shorea_(red_meranti_(PROSEA))",
+    "https://rimbundahan.org/?p=3300"
+   ],
+   "added_in": "1.25.0",
+   "status": "own",
+   "seed": 485,
+   "height_m": 52
+  },
+  "kapur": {
+   "genus": "Dryobalanops",
+   "species": [
+    "Dryobalanops",
+    "Dryobalanops aromatica",
+    "Dryobalanops lanceolata"
+   ],
+   "family": "Dipterocarpaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.malaysia_models.kapur(seed=492)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://myflora.frim.gov.my/PDF/TFSS/Dipterocarpaceae.pdf",
+    "https://plantuse.plantnet.org/en/Dryobalanops_(PROSEA)",
+    "https://plantuse.plantnet.org/en/Dryobalanops_aromatica_(PROSEA)",
+    "https://www.frim.gov.my/trees-maintaining-social-distancing-too/"
+   ],
+   "added_in": "1.25.0",
+   "status": "own",
+   "seed": 492,
+   "height_m": 52
+  },
+  "chengal": {
+   "genus": "Neobalanocarpus",
+   "species": [
+    "Neobalanocarpus",
+    "Neobalanocarpus heimii",
+    "Hopea odorata",
+    "Cotylelobium",
+    "Cotylelobium melanoxylon"
+   ],
+   "family": "Dipterocarpaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.malaysia_models.chengal(seed=509)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://plantuse.plantnet.org/en/Neobalanocarpus_heimii_(PROSEA)",
+    "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Neobalanocarpus_heimii.PDF",
+    "https://plantuse.plantnet.org/en/Hopea_odorata_(PROSEA)"
+   ],
+   "added_in": "1.25.0",
+   "status": "own",
+   "seed": 509,
+   "height_m": 48
+  },
+  "hopea_subcanopy": {
+   "genus": "Hopea",
+   "species": [
+    "Hopea",
+    "Hopea nervosa",
+    "Hopea ferrea",
+    "Hopea nutans",
+    "Vatica"
+   ],
+   "family": "Dipterocarpaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.malaysia_models.hopea_subcanopy(seed=526)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://myflora.frim.gov.my/PDF/TFSS/Dipterocarpaceae.pdf",
+    "https://plantuse.plantnet.org/en/Hopea_(merawan_(PROSEA))",
+    "https://plantuse.plantnet.org/en/Hopea_(giam_(PROSEA))"
+   ],
+   "added_in": "1.25.0",
+   "status": "own",
+   "seed": 526,
+   "height_m": 24
   }
  }
 }

@@ -42,6 +42,7 @@ Anacardium,Anacardiaceae,5421367,EXACT
 Anadenanthera,Fabaceae,2952807,EXACT
 Angohpora,Myrtaceae,8255456,FUZZY
 Angophora,Myrtaceae,8255456,EXACT
+Anisoptera,Dipterocarpaceae,3233915,EXACT
 Annona,Annonaceae,3155252,EXACT
 Antidesma,Phyllanthaceae,2874170,EXACT
 Aphananthe,Cannabaceae,3234546,EXACT
@@ -229,6 +230,7 @@ Corynocarpus,Corynocarpaceae,3169082,EXACT
 Cotinifolia,,,NONE
 Cotinus,Anacardiaceae,3190519,EXACT
 Cotoneaster,Rosaceae,3025563,EXACT
+Cotylelobium,Dipterocarpaceae,7299049,EXACT
 Couroupita,Lecythidaceae,3082553,EXACT
 Crassula,Crassulaceae,2985823,EXACT
 Crataegomespilus,Rosaceae,3026356,EXACT
@@ -280,6 +282,7 @@ Dracaena,Asparagaceae,2752062,EXACT
 Dracena,Asparagaceae,2752062,FUZZY
 Drimis,,,NONE
 Drimys,Winteraceae,3153974,EXACT
+Dryobalanops,Dipterocarpaceae,3189689,EXACT
 Drypetes,Putranjivaceae,3075615,EXACT
 Duranta,Verbenaceae,2925654,EXACT
 Durio,Malvaceae,3152229,EXACT
@@ -405,6 +408,7 @@ Hexachlamys,Myrtaceae,7330489,EXACT
 Hibiscus,Malvaceae,3152542,EXACT
 Hippophae,Elaeagnaceae,3039284,EXACT
 Hoheria,Malvaceae,7115594,EXACT
+Hopea,Dipterocarpaceae,3189685,EXACT
 Hovenia,Rhamnaceae,3039409,EXACT
 Howea,Arecaceae,7714485,EXACT
 Hura,Euphorbiaceae,3071143,EXACT_ALTERNATIVE
@@ -533,6 +537,7 @@ Myrtus,Myrtaceae,3032317,EXACT
 Nandina,Berberidaceae,3033891,EXACT
 Nannorrhops,Arecaceae,2737006,EXACT
 Nectandra,Lauraceae,3034018,EXACT
+Neobalanocarpus,Dipterocarpaceae,7299030,EXACT
 Neopanax,Araliaceae,8136165,EXACT
 Nephelium,Sapindaceae,3189978,EXACT
 Nerium,Apocynaceae,3169755,EXACT
@@ -566,6 +571,7 @@ Parapiptadenia,Fabaceae,2941626,EXACT
 Pararchidendron,Fabaceae,2943627,EXACT
 Parasenegalia,Fabaceae,9681911,EXACT
 Paraserianthes,Fabaceae,2943718,EXACT
+Parashorea,Dipterocarpaceae,7299074,EXACT
 Parkinsonia,Fabaceae,2964820,EXACT
 Parrotia,Hamamelidaceae,3230680,EXACT
 Parrotiopsis,Hamamelidaceae,7329108,EXACT
@@ -776,6 +782,7 @@ Umbellularia,Lauraceae,3033996,EXACT
 Ungnadia,Sapindaceae,3190005,EXACT
 Vachellia,Fabaceae,8142432,EXACT
 Vallesia,Apocynaceae,3169758,EXACT
+Vatica,Dipterocarpaceae,3233905,EXACT
 Vauquelinia,Rosaceae,3001742,EXACT
 Vepris,Rutaceae,7269144,EXACT
 Vibernum,Viburnaceae,2888580,FUZZY
