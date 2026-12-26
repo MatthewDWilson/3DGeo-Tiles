@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-wellington",
- "version": "0.1.1",
+ "version": "0.3.0",
  "region": "nzl-wellington",
  "name": "Wellington, New Zealand",
  "description": "Wellington, the Hutt Valley, Porirua, Kapiti and the Wairarapa: timber houses, many of two storeys on steep narrow sections, steel roofs, many joined dwellings and flats, and a centre of concrete and glass offices.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
   "confidence": "low",
-  "note": "Mostly the nzl-canterbury looks with other weights. The survey's wall and roof shares for Wellington are judgement (the national shares moved towards timber and steel, after the 1916 census remark on wooden houses); storeys rest on BRANZ returns for ten new houses per council and on census dwelling types. Most colours and every non-residential weight are judgement. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-WELLINGTON.md); the other colours are still judgement.",
+  "note": "Mostly the nzl-canterbury looks with other weights. The survey's wall and roof shares for Wellington are judgement (the national shares moved towards timber and steel, after the 1916 census remark on wooden houses); storeys rest on BRANZ returns for ten new houses per council and on census dwelling types. Most colours and every non-residential weight are judgement. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-WELLINGTON.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the plaster house cut to the survey's judged render share (0.12) and the two-storey hillside timber house raised to 0.24; confidence low as in the survey's region table, because the region's material shares are judgement.",
   "measured": [
    "Roof colours from the Porirua product, all 2,091 buildings together (docs/reference/building-styles/measured.md): Porirua is one post-war suburb and not the whole region."
   ]
@@ -144,7 +144,7 @@
    {
     "use": "weatherboard",
     "weight": 0.3,
-    "note": "The bungalow and its successors: a lower gable than the villa, casement windows in groups and a porch under the main roof. The villa is its own look from this version.",
+    "note": "The bungalow and its successors: a lower gable than the villa, casement windows in groups and a porch under the main roof. The villa is its own look from this version. Weatherboard and fibre-cement weatherboard together are 0.70 of Wellington houses in the survey's judged shares (0.52 and 0.18), after the 1916 census remark on Wellington's wooden houses (nzl-18).",
     "wall_palette": [
      {
       "colour": "#f2efe6",
@@ -223,7 +223,7 @@
    {
     "id": "hillside-timber-house",
     "label": "Two-storey weatherboard house on a steep site",
-    "weight": 0.2,
+    "weight": 0.24,
     "eras": "1900-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -459,18 +459,20 @@
    },
    {
     "use": "brick-and-tile",
-    "weight": 0.13,
+    "weight": 0.14,
     "roof": {
      "materials": {
       "concrete_tile": 0.4,
       "pressed_metal_tile": 0.3,
       "corrugated_metal": 0.3
      }
-    }
+    },
+    "note": "Version 0.3.0: weight 0.13 to 0.14, the survey's judged brick share (0.14)."
    },
    {
     "use": "plaster",
-    "weight": 0.17
+    "weight": 0.12,
+    "note": "Version 0.3.0: weight 0.17 to 0.12, the survey's judged render share for Wellington houses (0.12)."
    },
    {
     "use": "black-vertical-cladding",

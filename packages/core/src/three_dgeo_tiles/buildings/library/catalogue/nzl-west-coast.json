@@ -6,13 +6,13 @@
  "looks": {
   "corrugated-iron-house": {
    "description": "Houses clad as well as roofed in corrugated iron or profiled steel: old cottages and huts, and newer houses in dark coated steel.",
-   "evidence": "New regional look. Weight: the survey's judged metal cladding share for West Coast houses (0.08). Colours and size: judgement. A 0.25 share is charcoal or black (the newer houses). No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "evidence": "New regional look. Weight: the survey's judged metal cladding share for West Coast houses (0.08). Colours and size: judgement. A 0.25 share is charcoal or black (the newer houses). No web request was made: this rests on the survey in the repository and the compiler's own knowledge. Version 0.3.0: weight 0.08 kept, the survey's judged metal-cladding share (0.08).",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/NZL.md"
   },
   "fibre-cement-house": {
    "description": "The small post-war house or bach in flat fibre-cement sheet with cover battens, painted cream, pale green or pale blue, under a low corrugated-iron gable.",
-   "evidence": "New regional look. Weight: the survey's judged fibre-cement share for this region (0.22). The survey says its West Coast materials are judgement and that no description was found. Colours and size: judgement. A 0.10 share of the walls is charcoal (repainted houses). No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "evidence": "New regional look. Weight: the survey's judged fibre-cement share for this region (0.22). The survey says its West Coast materials are judgement and that no description was found. Colours and size: judgement. A 0.10 share of the walls is charcoal (repainted houses). No web request was made: this rests on the survey in the repository and the compiler's own knowledge. Version 0.3.0: weight 0.19 to 0.22, the survey's judged fibre-cement share for West Coast houses (0.22); still judgement.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/NZL.md"
   },
@@ -24,7 +24,7 @@
   },
   "miners-cottage": {
    "description": "The miner's or worker's cottage of the gold and coal towns: a small weatherboard house of two to four rooms, the door between two sash windows under a veranda, a steep corrugated-iron gable and often a lean-to behind.",
-   "evidence": "New regional look. Statistics for the age only (34.5% of West Coast homes date from before 1950, the highest share in the country). The cottage type, its weight (0.16, within the weatherboard share) and colours: judgement; the survey found no description of West Coast materials. Roof colours are judgement (unpainted and red iron), not measured. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "evidence": "New regional look. Statistics for the age only (34.5% of West Coast homes date from before 1950, the highest share in the country). The cottage type, its weight (0.16, within the weatherboard share) and colours: judgement; the survey found no description of West Coast materials. Roof colours are judgement (unpainted and red iron), not measured. No web request was made: this rests on the survey in the repository and the compiler's own knowledge. Version 0.3.0: weight 0.16 kept; with the villa it carries the older stock (34.5% of homes from before 1950, the highest share in the country; census, nzl-3).",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/NZL.md"
   },
