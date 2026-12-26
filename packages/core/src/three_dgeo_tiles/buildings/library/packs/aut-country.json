@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "aut-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "aut-country",
  "name": "Austria",
  "description": "Austria: white and pastel rendered masonry houses under clay, concrete and fibre-cement tiles; in the Alpine west shallow wide-eaved roofs with timber balconies and boarded upper floors; in the east steep roofs and single-storey village street houses; Vienna's ornamented tenements and municipal blocks.",
  "evidence": {
   "survey": "docs/reference/building-styles/AUT.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/AUT.md). Resting on statistics: the share of houses against blocks (aut-2), and the building periods that set the weights of the house and apartment looks by era (register counts of 2014 in aut-4, aut-5). Resting on literature: rendered masonry as the wall of every period (aut-5), roof-covering trends (aut-7), the look of recent houses (aut-10), farm types (aut-11, aut-14 to aut-17). Still judgement: the national weight of the Alpine looks, every window and size figure, and all non-residential weights. Nothing is measured from a built site and no person has checked it. Alpine and eastern looks are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 33 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/AUT.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/AUT.md). Resting on statistics: the share of houses against blocks (aut-2), and the building periods that set the weights of the house and apartment looks by era (register counts of 2014 in aut-4, aut-5). Resting on literature: rendered masonry as the wall of every period (aut-5), roof-covering trends (aut-7), the look of recent houses (aut-10), farm types (aut-11, aut-14 to aut-17). Still judgement: the national weight of the Alpine looks, every window and size figure, and all non-residential weights. Nothing is measured from a built site and no person has checked it. Alpine and eastern looks are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 33 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/AUT.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -126,6 +126,21 @@
    "roof_forms": {
     "gable": 0.8,
     "hip": 0.14,
+    "shed": 0.06
+   },
+   "pitch_deg": [
+    18,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.94,
     "shed": 0.06
    },
    "pitch_deg": [

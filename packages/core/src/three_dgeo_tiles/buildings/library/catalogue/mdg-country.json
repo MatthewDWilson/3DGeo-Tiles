@@ -108,7 +108,7 @@
   },
   "mdg-highland-house-l": {
    "description": "The highland brick house plastered and colour-washed in ochre, pink or cream, with a kitchen wing behind.",
-   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Raised from 0.08 to 0.10 and from half clay tile to 15%. With the trano gasy it carries the 22% of fired-brick walls. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Raised from 0.08 to 0.10 and from half clay tile to 15%. With the trano gasy it carries the 22% of fired-brick walls. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed. Version 0.3.1: weight 0.1 to 0.16, taking in mdg-villa (0.06), the rarest house look and the nearest in appearance (plastered, two storeys, L plan, balcony, same roof covering), removed so that the rendered trano gasy fits within the schema's seven looks per class.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/MDG.md"
   },
@@ -168,13 +168,13 @@
   },
   "mdg-trano-gasy": {
    "description": "The house of the central highlands (Antananarivo, Antsirabe, Fianarantsoa and the villages between): tall and narrow, of red brick, two storeys and an attic under a steep two-pitch roof of small tiles or sheets, with a veranda and upper balcony on brick pillars along the west front and painted shutters.",
-   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Cut from 0.20 to 0.14 and from half clay tile to 15%: tile is 3.1% of roofs nationally, 12% in Haute Matsiatra (mdg-1). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Cut from 0.20 to 0.14 and from half clay tile to 15%: tile is 3.1% of roofs nationally, 12% in Haute Matsiatra (mdg-1). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed. Version 0.3.1: weight 0.14 to 0.091, the rest going to the new rendered variant mdg-trano-gasy-rendered.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/MDG.md"
   },
-  "mdg-villa": {
-   "description": "A plastered two-storey house of the suburbs of Antananarivo and the larger towns, with a steep tiled or sheet roof, balcony and walled garden.",
-   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Cut from 0.10 to 0.06. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
+  "mdg-trano-gasy-rendered": {
+   "description": "The Merina house of the central highlands in its rendered form: the same tall two-storey brick house with a steep two-pitch roof, its walls finished in white lime render, a dark brown timber veranda and upper balcony along the front, and a dark grey, slate-like roof.",
+   "evidence": "Photo check of December 2026 (refs mdg colours.md; docs/reference/building-styles/photos/MDG.md): 2 of 3 trano gasy photographs show white lime render, not bare brick; two overcast boxes measured #c7ced2 and #afb8c6, which read blue-grey but are white by eye, so the palette is set by eye judgement around off-white with the measured #c7ced2 at 0.15. Dark brown timber balconies and dark grey slate-like roofs are by eye. Weight 0.049: 0.35 of the trano gasy's 0.14 (judgement; the photos are too few for a share), the brick look keeps 0.091. Windows, door, porch, size and pitch are copied from mdg-trano-gasy (judgement).",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/MDG.md"
   },

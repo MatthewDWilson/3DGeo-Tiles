@@ -40,7 +40,7 @@ from three_dgeo_tiles.gltf.writer import (
     TextureSpec,
     write_glb,
 )
-from three_dgeo_tiles.layout import street_surfaces
+from three_dgeo_tiles.layout import apply_street_widths, street_surfaces, street_widths
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
 from three_dgeo_tiles.style import pick_colour
@@ -217,7 +217,12 @@ class BarriersStage:
         )
 
         road = style.section("road")
-        transport = _rows(feats.dir / feats.outputs["transport"]["file"])
+        transport = list(
+            apply_street_widths(
+                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]),
+                street_widths(upstream["terrain"]),
+            ).to_dict("records")
+        )
         # Living streets front houses too (they are left out of the layout's streets).
         as_street = [
             {**t, "class": "residential"} if t.get("class") == "living_street" else t

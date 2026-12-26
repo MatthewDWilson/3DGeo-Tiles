@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "aus-arid-interior",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "aus-arid-interior",
  "name": "Arid interior",
  "description": "Broken Hill, Alice Springs, Kalgoorlie, Mount Isa and Coober Pedy: small, far-apart mining and pastoral towns of light framed houses clad and roofed in corrugated iron or fibro, later brick veneer and block, with verandas on every house and iron verandas over every footpath; stone only in the oldest South Australian and Broken Hill streets; station homesteads and shearing sheds in corrugated steel.",
  "evidence": {
   "survey": "docs/reference/building-styles/AUS.md",
   "confidence": "low",
-  "note": "No built site in Australia, so nothing is measured; no web request was made for this pack, which rests on the repository survey and the compiler's own knowledge. The survey's evidence for this region is very thin (three town articles and a general account of corrugated iron) and most of its cells are empty: it gives only house, shop, shed and farm roof materials (corrugated metal 0.90 to 1.00), house and farm roof forms and one storey. Every wall share, every weight, all colours, sizes and windows, and the whole of the attached-house, apartment, office and tower classes are judgement, not yet checked by a person. Coober Pedy dugouts have nothing above ground and are not in the pack."
+  "note": "No built site in Australia, so nothing is measured; no web request was made for this pack, which rests on the repository survey and the compiler's own knowledge. The survey's evidence for this region is very thin (three town articles and a general account of corrugated iron) and most of its cells are empty: it gives only house, shop, shed and farm roof materials (corrugated metal 0.90 to 1.00), house and farm roof forms and one storey. Every wall share, every weight, all colours, sizes and windows, and the whole of the attached-house, apartment, office and tower classes are judgement, not yet checked by a person. Coober Pedy dugouts have nothing above ground and are not in the pack. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -2055,6 +2055,21 @@
    "roof_forms": {
     "gable": 0.6,
     "hip": 0.25,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.85,
     "shed": 0.15
    },
    "pitch_deg": [

@@ -1,6 +1,6 @@
 # ADR 0122: Traffic signals, with the model chosen by country (H3)
 
-- **Status:** proposed. New models, so the owner looks before the merge.
+- **Status:** accepted (the owner on hub #41, 26 December 2026, answering P2-42: "all look good and are approved").
 - **Date:** 2026-12-26
 - **Related:** ADR 0121 (signs, whose placement rule this reuses), ADR 0119 (crossings), ADR 0112 (street furniture), ADR 0120 (opt-in budget)
 

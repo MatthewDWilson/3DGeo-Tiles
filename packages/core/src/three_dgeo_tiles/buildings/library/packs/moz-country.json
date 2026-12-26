@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "moz-country",
- "version": "0.2.0",
+ "version": "0.3.1",
  "region": "moz-country",
  "name": "Mozambique",
  "description": "Country-wide second draft, revised from the survey: one-storey houses of sun-dried adobe, pau-a-pique, cement block, burnt brick and reed, about half under grass thatch and half under zinc; Portuguese modernist blocks of flats in the cement cities; shop rows with verandas, cantinas, warehouses and smallholding buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/MOZ.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on the weighted wall and roof shares of the household budget surveys IOF 2022 and 2019/20 (moz-1, moz-2), with IOF 2014/15 and the 2007 dwelling types as reported by UN-Habitat (moz-3). Confidence stays low because the apartment weights rest only on a 2007 statement that flats are about 10% of Maputo's dwellings, and dwelling type itself is not tabulated. Every colour, window, roof form and pitch, the split of block into bare and plastered, and all row, shop, office, industrial and farm weights are still the writer's judgement. No photograph could be viewed and nothing is measured. no_lidar is read off the looks' typical buildings and weights."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on the weighted wall and roof shares of the household budget surveys IOF 2022 and 2019/20 (moz-1, moz-2), with IOF 2014/15 and the 2007 dwelling types as reported by UN-Habitat (moz-3). Confidence stays low because the apartment weights rest only on a 2007 statement that flats are about 10% of Maputo's dwellings, and dwelling type itself is not tabulated. Every window, roof form and pitch, the split of block into bare and plastered, and all row, shop, office, industrial and farm weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MOZ.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -145,6 +145,20 @@
     12.0,
     40.0
    ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 1.0
+   },
+   "pitch_deg": [
+    12.0,
+    40.0
+   ]
   }
  },
  "looks": {
@@ -214,11 +228,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.5
+       "weight": 0.34
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.25
+       "weight": 0.22
+      },
+      {
+       "colour": "#858078",
+       "weight": 0.19
       },
       {
        "colour": "#b9bdc1",
@@ -309,11 +327,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.55
+       "weight": 0.38
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.3
+       "weight": 0.26
+      },
+      {
+       "colour": "#858078",
+       "weight": 0.21
       },
       {
        "colour": "#b9bdc1",
@@ -1256,7 +1278,11 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.4
+       "weight": 0.38
+      },
+      {
+       "colour": "#e0b070",
+       "weight": 0.02
       },
       {
        "colour": "#ecd9a0",
@@ -1395,11 +1421,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.45
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.4
+       "weight": 0.3
+      },
+      {
+       "colour": "#858078",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.6
@@ -1822,23 +1852,27 @@
       },
       {
        "colour": "#e6b890",
-       "weight": 0.167
+       "weight": 0.17
       },
       {
        "colour": "#b9d6c0",
-       "weight": 0.167
+       "weight": 0.17
       },
       {
        "colour": "#a9c8dc",
-       "weight": 0.167
+       "weight": 0.17
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.167
+       "weight": 0.14
+      },
+      {
+       "colour": "#e0b070",
+       "weight": 0.02
       },
       {
        "colour": "#d98a6a",
-       "weight": 0.082
+       "weight": 0.08
       }
      ]
     },
@@ -2024,27 +2058,31 @@
      "palette": [
       {
        "colour": "#e8e2d2",
-       "weight": 0.273
+       "weight": 0.25
+      },
+      {
+       "colour": "#e0b070",
+       "weight": 0.03
       },
       {
        "colour": "#d9d0b8",
-       "weight": 0.273
+       "weight": 0.27
       },
       {
        "colour": "#ecd9a0",
-       "weight": 0.091
+       "weight": 0.09
       },
       {
        "colour": "#e6b890",
-       "weight": 0.091
+       "weight": 0.09
       },
       {
        "colour": "#a9c8dc",
-       "weight": 0.091
+       "weight": 0.09
       },
       {
        "colour": "#c9c2b0",
-       "weight": 0.181
+       "weight": 0.18
       }
      ]
     },
@@ -2642,11 +2680,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.45
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.4
+       "weight": 0.3
+      },
+      {
+       "colour": "#858078",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.6
@@ -2834,11 +2876,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.6
+       "weight": 0.45
       },
       {
        "colour": "#7d6c4c",
-       "weight": 0.4
+       "weight": 0.3
+      },
+      {
+       "colour": "#858078",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.5

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-mountain-west",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "usa-mountain-west",
  "name": "Mountain West, United States",
  "description": "Colorado, Idaho, Montana, Utah and Wyoming: sided and brick ranch and two-storey houses with gable roofs on basements, recent stucco-and-stone houses and townhouses, log houses and dark 'mountain modern' houses in the high country, brick and sided walk-ups, brick main streets and false-front stores, resort lodges, and log barns, hay sheds and metal pole sheds on the ranches.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "Every look weight is the compiler's judgement. The survey's residential shares rest on RECS microdata whose provenance is being redone; none of those figures is used or cited here. Shop and shed weights are judgement guided by the survey's types. All colours, windows, doors, porches and sizes are judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks (national/usa.json) and shared looks are taken by reference. Not yet checked by a person."
+  "note": "Every look weight is the compiler's judgement. The survey's residential shares rest on RECS microdata whose provenance is being redone; none of those figures is used or cited here. Shop and shed weights are judgement guided by the survey's types. All colours, windows, doors, porches and sizes are judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks (national/usa.json) and shared looks are taken by reference. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -127,6 +127,21 @@
     "2": 0.28
    },
    "storey_m": 4.0,
+   "roof_forms": {
+    "gable": 0.83,
+    "shed": 0.17
+   },
+   "pitch_deg": [
+    12,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.83,
     "shed": 0.17

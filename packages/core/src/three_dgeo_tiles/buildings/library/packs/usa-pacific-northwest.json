@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-pacific-northwest",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "usa-pacific-northwest",
  "name": "Pacific Northwest, United States",
  "description": "Washington and Oregon: timber-framed houses in bevel siding, cedar shingle and fibre cement in greys, greens, blues and earth colours under gable roofs with deep eaves; Craftsman bungalows, split-entry houses and shed-roofed cedar houses; almost no brick or stucco houses; panel-clad townhouses and podium apartment blocks in Seattle and Portland; brick and timber main streets; timber barns west of the Cascades and metal sheds in the dry east.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "Every look weight is the compiler's judgement: no survey share is used or cited, because the provenance of the survey's residential microdata shares is being redone. The types come from the survey's text; colours, windows, doors, porches and sizes are judgement. Shop, office, tower, shed and farm looks follow the survey's text for the region. Written without web requests, from the survey and the compiler's own knowledge; national looks are taken from national/usa.json. Not yet checked by a person."
+  "note": "Every look weight is the compiler's judgement: no survey share is used or cited, because the provenance of the survey's residential microdata shares is being redone. The types come from the survey's text; colours, windows, doors, porches and sizes are judgement. Shop, office, tower, shed and farm looks follow the survey's text for the region. Written without web requests, from the survey and the compiler's own knowledge; national looks are taken from national/usa.json. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -127,6 +127,21 @@
     "2": 0.3
    },
    "storey_m": 4.0,
+   "roof_forms": {
+    "gable": 0.85,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.85,
     "shed": 0.15

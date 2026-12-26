@@ -6,7 +6,7 @@
  "looks": {
   "brick-villa": {
    "description": "The Dunedin villa: a brick house of one or two storeys from the 1870s on, with tall sash windows, a projecting bay, a veranda and a slate or corrugated-iron roof on a bluestone base.",
-   "evidence": "New regional look. Literature for the type (Heritage New Zealand describes Dunedin's historic houses as mostly brick villas of one and two storeys; one listed example is double brick with a slate roof of 1882; nzl-25, nzl-26, nzl-28). Weight 0.07: judgement within the brick share and Otago's 23.2% of homes from before 1950 (statistics). Colours and the slate share: judgement. A 0.10 share is plastered or painted cream. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "evidence": "New regional look. Literature for the type (Heritage New Zealand describes Dunedin's historic houses as mostly brick villas of one and two storeys; one listed example is double brick with a slate roof of 1882; nzl-25, nzl-26, nzl-28). Weight 0.07: judgement within the brick share and Otago's 23.2% of homes from before 1950 (statistics). Colours and the slate share: judgement. A 0.10 share is plastered or painted cream. No web request was made: this rests on the survey in the repository and the compiler's own knowledge. Version 0.3.0: weight 0.07 to 0.09. Otago has 23.2% of homes from before 1950 (census, nzl-3) and Heritage New Zealand describes Dunedin's historic housing as mostly brick villas (nzl-25, nzl-26); the share of the brick villa within the older stock is judgement.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/NZL.md"
   },
@@ -18,13 +18,13 @@
   },
   "roughcast-bungalow": {
    "description": "The roughcast house of the southern suburbs: interwar bungalows and state houses of the 1940s and 1950s with pebble-dashed walls, cream or grey, timber casements and a hipped tile or iron roof.",
-   "evidence": "New regional look. Weight: the survey's judged render share for this region (0.17; 'more brick, roughcast and stone', judgement from descriptions). The render_pebbledash material, colours, roof split and size: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "evidence": "New regional look. Weight: the survey's judged render share for this region (0.17; 'more brick, roughcast and stone', judgement from descriptions). The render_pebbledash material, colours, roof split and size: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge. Version 0.3.0: weight 0.17 kept, the survey's judged render share (0.17).",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/NZL.md"
   },
   "schist-cottage": {
    "description": "The gold-town cottage of Central Otago: a small schist rubble house with thick walls, small windows and a corrugated-iron gable roof, as at Arrowtown; newer houses around the lakes copy it in stone veneer.",
-   "evidence": "New regional look. Weight: the survey's judged stone share (0.03). Literature for the type (schist cottages in Central Otago gold towns, nzl-39). Colours and size: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "evidence": "New regional look. Weight: the survey's judged stone share (0.03). Literature for the type (schist cottages in Central Otago gold towns, nzl-39). Colours and size: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge. Version 0.3.0: weight 0.03 kept, the survey's judged stone share (0.03; nzl-39).",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/NZL.md"
   },
@@ -36,7 +36,7 @@
   },
   "victorian-brick-terrace": {
    "description": "Dunedin's few Victorian terraces: two-storey houses in brick, bare or plastered, with sash windows, a veranda with a balcony over it and a corrugated-iron roof. Drawn as one house of a row.",
-   "evidence": "New regional look. Literature for the type (Heritage New Zealand: the Stuart Street terrace houses are plastered brick with corrugated iron, and terrace housing is rare in New Zealand; nzl-27). Weight 0.05: judgement, kept low because the type is rare. A 0.30 share is plastered cream. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "evidence": "New regional look. Literature for the type (Heritage New Zealand: the Stuart Street terrace houses are plastered brick with corrugated iron, and terrace housing is rare in New Zealand; nzl-27). Weight 0.05: judgement, kept low because the type is rare. A 0.30 share is plastered cream. No web request was made: this rests on the survey in the repository and the compiler's own knowledge. Version 0.3.0: weight 0.05 kept; Heritage New Zealand calls terrace housing rare (nzl-27, nzl-46).",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/NZL.md"
   }

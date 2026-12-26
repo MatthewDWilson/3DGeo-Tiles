@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "fin-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "fin-country",
  "name": "Finland",
  "description": "The whole of Finland: boarded one-and-a-half-storey veteran's houses, low brick houses and row houses of the 1970s and 1980s, factory-built timber houses, precast concrete apartment blocks in every town, rendered city blocks under sheet-metal roofs, red-ochre barns and log outbuildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/FIN.md",
   "confidence": "medium",
-  "note": "Second draft, revised from the country survey (FIN.md, 34 sources, 9 of them statistics). Statistics stand behind the counts of buildings by type and storeys, the timber frame of 85% of residential buildings and the age shares of houses, rows and blocks (Statistics Finland; the age shares are derived from three reviews, not read from one table). Sample counts from condition surveys stand behind the finishes of precast blocks, and a trade study behind stock-wide facade materials. Roof forms, roof material shares and all shop, office, industrial and farm weights are judgement. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/FIN.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country survey (FIN.md, 34 sources, 9 of them statistics). Statistics stand behind the counts of buildings by type and storeys, the timber frame of 85% of residential buildings and the age shares of houses, rows and blocks (Statistics Finland; the age shares are derived from three reviews, not read from one table). Sample counts from condition surveys stand behind the finishes of precast blocks, and a trade study behind stock-wide facade materials. Roof forms, roof material shares and all shop, office, industrial and farm weights are judgement. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/FIN.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -127,6 +127,21 @@
    "roof_forms": {
     "gable": 0.93,
     "hip": 0.02,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    20,
+    38
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

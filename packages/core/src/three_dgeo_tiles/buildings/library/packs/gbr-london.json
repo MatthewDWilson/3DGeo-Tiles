@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "gbr-london",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "gbr-london",
  "name": "London",
  "description": "Greater London: yellow-brown stock-brick and stucco terraces under slate, inter-war hipped semis in brick and pebbledash in the outer boroughs, by far the most flats (mansion blocks, council deck-access blocks, towers), Portland-stone and glass offices.",
  "evidence": {
   "survey": "docs/reference/building-styles/GBR.md",
   "confidence": "low",
-  "note": "No 3DGeo-Tiles site in the UK, so nothing is measured. No web requests were made for this pack: it is written from the survey in the repository and the author's general knowledge. Class shares rest on dwelling-type statistics; the survey's wall, roof and colour shares are its compiler's judgement from literature and photographs, and look weights add up to its wall-material shares. Windows, doors, porches, sizes, every non-residential look and all tower looks are judgement. no_lidar: roof forms and pitch ranges are the survey's (complex split between gable and hip, half-hip and mansard counted as hip, sawtooth as shed); storey shares are judgement within the survey's ranges. Looks with the same id as in gbr-south-east-east are copies of that pack's looks."
+  "note": "No 3DGeo-Tiles site in the UK, so nothing is measured. No web requests were made for this pack: it is written from the survey in the repository and the author's general knowledge. Class shares rest on dwelling-type statistics; the survey's wall, roof and colour shares are its compiler's judgement from literature and photographs, and look weights add up to its wall-material shares. Windows, doors, porches, sizes, every non-residential look and all tower looks are judgement. no_lidar: roof forms and pitch ranges are the survey's (complex split between gable and hip, half-hip and mansard counted as hip, sawtooth as shed); storey shares are judgement within the survey's ranges. Looks with the same id as in gbr-south-east-east are copies of that pack's looks. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1775,6 +1775,21 @@
    "roof_forms": {
     "gable": 0.72,
     "hip": 0.2,
+    "shed": 0.08
+   },
+   "pitch_deg": [
+    12,
+    50
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.92,
     "shed": 0.08
    },
    "pitch_deg": [
