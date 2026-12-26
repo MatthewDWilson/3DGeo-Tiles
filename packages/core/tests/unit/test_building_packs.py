@@ -100,6 +100,48 @@ def test_check_pack_refuses_duplicate_look_ids(pack: dict[str, Any]) -> None:
     bad(pack, "unique")
 
 
+def _base_errors(base: dict[str, Any]) -> list[str]:
+    import jsonschema
+
+    lib = packs.LIBRARY_DIR
+    out = []
+    for name in ("pack.schema.json", "shared.schema.json", "national.schema.json"):
+        schema = json.loads((lib / name).read_text(encoding="utf-8"))
+        (sub,) = [
+            o for o in _walk(schema) if {"height_m", "lightness"} <= set(o.get("properties", {}))
+        ]
+        v = jsonschema.Draft202012Validator(sub)
+        out += [f"{name}: {e.message}" for e in v.iter_errors(base)]
+    return out
+
+
+def _walk(o: Any) -> list[dict[str, Any]]:
+    if isinstance(o, dict):
+        return [o, *(x for v in o.values() for x in _walk(v))]
+    if isinstance(o, list):
+        return [x for v in o for x in _walk(v)]
+    return []
+
+
+def test_base_palette_in_every_look_schema() -> None:
+    """``base.palette`` (painted plinth bands that vary along a street): accepted alone,
+    at most six colours, and refused together with a fixed ``colour``."""
+    two = [{"colour": "#235e2e", "weight": 0.5}, {"colour": "#996f69", "weight": 0.5}]
+    assert _base_errors({"height_m": 0.8, "palette": two}) == []
+    assert _base_errors({"height_m": 0.8, "lightness": -0.2}) == []
+    assert len(_base_errors({"height_m": 0.8, "palette": two, "colour": "#704e4a"})) == 3
+    seven = [{"colour": "#235e2e", "weight": 1 / 7}] * 7
+    assert len(_base_errors({"height_m": 0.8, "palette": seven})) == 3
+
+
+def test_check_pack_refuses_a_base_palette_that_does_not_sum(pack: dict[str, Any]) -> None:
+    look = next(iter(pack["looks"].values()))[0]
+    look["base"] = {"height_m": 0.8, "palette": [{"colour": "#235e2e", "weight": 0.6}]}
+    bad(pack, "base.palette")
+    look["base"]["palette"][0]["weight"] = 1.0
+    packs.check_pack(pack, packs.load_materials())
+
+
 def test_lock_detects_a_changed_pack(tmp_path: Path) -> None:
     lib = tmp_path / "library"
     shutil.copytree(packs.LIBRARY_DIR, lib)

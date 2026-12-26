@@ -1,6 +1,6 @@
 {
  "files": {
-  "VERSION": "8da6a2ee5c36bb2770de645cbcd689209f5935b380d68729e107d0250a633b53",
+  "VERSION": "363c6aacbb689a2ef691b69674629f647f1afafebc9dc353a86e6b09300b24f6",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
   "national/bra.json": "e9763836d1ad611232c905a9f433efb7dc234cf9b51519777531c135dec1540c",
@@ -214,5 +214,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.20.0"
+ "version": "0.21.0"
 }
