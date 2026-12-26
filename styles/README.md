@@ -202,6 +202,28 @@ More mapped classes can be named in `furniture.classes`; no shipped style names 
 - **Forcing one look:** name the specific model (`post_box_us`, `fire_hydrant_plate`); only general names are swapped.
 - **Not drawn yet:** gates, lift gates and blocks, which need a rule that puts them across the way.
 
+## Gates across the way (workstream H, ADR 0125)
+
+A style option inside `furniture`; without it there are none.
+
+```json
+"furniture": {
+  "gates": {
+    "classes": {
+      "gate": {"default": "gate", "wide": "gate_wide"},
+      "swing_gate": "gate_wide",
+      "lift_gate": "lift_gate",
+      "block": "barrier_block",
+      "cycle_barrier": "cycle_barrier"
+    }
+  }
+}
+```
+
+- **Where:** on the centreline of the way the point is mapped on (any class, service roads and footways included), lying across it. A point more than `snap_m` (default 1 m) from every way is left out.
+- **Which model:** `wide` on a way for vehicles, `default` on a way for people on foot or on bicycles. A plain string gives one model everywhere.
+- **Limits:** one width for each model, every gate closed, and a fence is not opened where a gate stands in it.
+
 ## Pedestrian crossings (workstream H, ADR 0119)
 
 Mapped pedestrian crossings are a style option: without `road.markings.crossings` there are none, and the transport layer is what it was.

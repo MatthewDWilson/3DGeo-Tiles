@@ -208,3 +208,13 @@ Without and with ten more mapped classes, camera 5 m from the object: hydrant co
 The 13 new models. A New Zealand build uses the cover plate for a hydrant and the red box on a post; the pillar hydrant and the other three post boxes are for other countries (`furniture/library/countries.json`).
 
 ![The 13 new models](objects/models.jpg)
+
+## Gates across the way (ADR 0125; `furniture.gates`; 26 December 2026)
+
+Without and with gates, barrier arms and cycle barriers, camera on the way 7 m before the object. The last pair shows the main limit: where a fence is drawn through the gate, the gate barely shows.
+
+![Gates, without and with](gates/pairs.jpg)
+
+The five models.
+
+![The five gate models](gates/models.jpg)
