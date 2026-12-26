@@ -5,6 +5,9 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.164.0] — 2026-12-26
 
 - Traffic signals (workstream H, ADR 0122; furniture library 0.4.0): the style key `furniture.signals` places a signal pole for each approach of a mapped signal, beside the road on the side drivers keep to, facing them. The model follows the country of the build's region (`furniture/library/signals.json`): a generic post by default, a mast arm with yellow heads for the United States (mirrored where traffic keeps left), a backboard with a repeater head for France; a style may override it with `furniture.signals.model`. No shipped style sets the key, so products are unchanged without it. With it: 32 to 46 KB a product on the three test sites.
+## [0.177.0] — 2026-12-27
+
+- Building-style survey (workstream I): ADR 0130 answers the survey's eight method questions. The class tables gain three columns, `stock_basis`, `evidence_detail` and `wall_basis`, which the join script checks, filled row by row from each note (1,170, 296 and 171 of 1,498 rows). FINDINGS.md marks the regional packs, step 3 and the method questions done. Documentation and survey tables only.
 ## [0.176.0] — 2026-12-26
 
 - Tree library 1.25.0: a Malaysian rainforest batch of five generated forms (owner, hub #47), from the M12 agent's sourced form report: red meranti and seraya (Shorea), kapur (Dryobalanops), chengal (Neobalanocarpus) and a Hopea subcanopy tree; Anisoptera joins keruing. Taxa 1.19.0.

@@ -10,7 +10,7 @@ Written on 27 December 2026 at the owner's request, so that what the work found,
 - **What the pilot rows rest on:** literature 173, statistics 168, judgement 143, photographs 8, measured 5.
 - **`measured.md`:** counts, heights, footprints, roofer roof forms and orthophoto roof colours per archetype, from 12 of our own products (Kaiapoi, Christchurch, Auckland and others).
 
-### Style library (`packages/core/src/three_dgeo_tiles/buildings/library/`, version 0.27.0)
+### Style library (`packages/core/src/three_dgeo_tiles/buildings/library/`, version 0.30.0)
 - **199 packs:** 71 regional and 128 country-wide. 30 packs are medium confidence (25 country-wide, plus Canterbury, New South Wales, Ontario, provincial North Island and Auckland). The other 169 are low.
 - **9,471 looks** in the packs (counted at 0.22.0). They draw on 27 shared looks (`shared.json`, the same building in many countries) and 321 national looks (`national/<iso3>.json`, for the 10 pilot countries). Each class has 5 to 7 looks, raised from the drafted 3 to 5 after the owner looked at the first pack.
 - **39 materials:** 22 wall, 17 roof. All are generated from parameters, with no image files.
@@ -175,18 +175,20 @@ Who acts: **styles** (packs, survey, materials list), **Phase 2** (style and pac
 9. **New Zealand dark-clad and brick shares:** both kept from the survey because the photos cannot settle them.
    - owner, or a person who knows the stock: check them.
 10. **Looks the pack notes propose but nobody has written** (national looks proposed in the pack notes). styles.
-11. **Regions that country-wide packs would need** (each pack note lists them). China, Russia and India first. The owner has asked for packs at country level only outside New Zealand, so this waits for the owner's decision. styles.
+11. **Regions that country-wide packs would need** (each pack note lists them):
+    - **China and India:** done, at the owner's request (hub #41, 26 December). China has seven regional packs (library 0.28.0, `CHN-REGIONAL.md`) and India eight (0.29.0, `IND-REGIONAL.md`). They were drafted without photographs, and India's survey found no new state tables (52 of 56 rows low confidence).
+    - **Every other country:** stays at country level, as the owner asked. styles.
 12. **Format gaps from section 4** (two wall materials, dormers, bay windows, parapets, piles, barrel roofs, an empty class):
     - Phase 2: schema.
     - procgen: rendering.
-13. **Survey method questions 1 to 8** in this folder's README, then a revision of the tables. styles.
+13. **Survey method questions 1 to 8:** answered in ADR 0130 (three new columns, class rules, vocabulary). The new columns are filled from each row's note: of 1,498 rows, 1,170 have `evidence_detail`, 296 `stock_basis` and 171 `wall_basis`; a silent note leaves the cell empty. styles.
 14. **Survey vocabulary gaps:** an earth roof has no `roof_materials` term (Afghanistan, Tajikistan). There are also the missing terms in method question 5. styles.
 15. **The owner's window rules** from the look at the ten packs: no window above the line where the roof slope begins unless it is whole, and no window against the front door. They are in the gallery preview and were passed to procgen; the cell renderer must keep them. procgen.
 16. **ADR 0115 steps:**
-    - Step 2 (PR #202, owner).
-    - Step 3, sites without LiDAR (styles and Phase 2, then a P2 item for `lod` and `reconstruction_method`).
+    - Step 2: done (#202, 0.160.0).
+    - Step 3, sites without LiDAR: done. The functions are #217 (styles), the wiring #219 (Phase 2, P2-48), and every pack covers outbuildings (#221, library 0.30.0).
     - Step 4, the cell renderer and normal maps (procgen, then a P2 item for plan §5.4).
     - The deferred `roof_material` and `material_by_colour` (Phase 2).
-17. **Contact sheets of the 71 regional packs** in the gallery. They are listed as next in STATUS. styles, under the heavy-job lock.
+17. **Contact sheets of all 214 packs** in the gallery. They are listed as next in STATUS. styles, under the heavy-job lock.
 18. **Landmark policy** (`docs/reference/landmark-policy.md`): a draft with ten open questions at its end. The owner has to accept it before any landmark stage is built.
 19. **A person's check of the survey and packs:** the largest gap in the evidence. Corrections can be opened as `Building styles: <ISO3>` issues. owner.
