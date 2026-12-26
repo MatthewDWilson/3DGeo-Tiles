@@ -10669,7 +10669,7 @@
     "leaf_on"
    ],
    "source": "generator",
-   "recipe": "three_dgeo_tiles.vegetation.malaysia_models.chengal(seed=501)",
+   "recipe": "three_dgeo_tiles.vegetation.malaysia_models.chengal(seed=509)",
    "licence": "CC-BY-4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
@@ -10684,7 +10684,7 @@
    ],
    "added_in": "1.25.0",
    "status": "own",
-   "seed": 501,
+   "seed": 509,
    "height_m": 48
   },
   "hopea_subcanopy": {

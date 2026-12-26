@@ -8,7 +8,7 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
   - `meranti_red_lowland`: the red merantis *Shorea leprosula* and *S. parvifolia*, also standing in for yellow and white meranti and *Parashorea*: a cauliflower dome on a long clear bole, about 50 m. The bare genus *Shorea* draws it; *S. robusta* (sal) keeps its own model.
   - `seraya_hill`: *S. curtisii*, the same form with its sea-green, grey-green crown (a `crown_palette` from the report's colours).
   - `kapur`: *Dryobalanops aromatica* and *D. lanceolata*: the longest clear bole and a broken crown of separate sub-crowns.
-  - `chengal`: *Neobalanocarpus heimii*, with *Hopea odorata* and *Cotylelobium* standing in: an even, dense dome of many radiating branches. The crown shape is inferred from the related *Hopea*.
+  - `chengal`: *Neobalanocarpus heimii*, with *Hopea odorata* and *Cotylelobium* standing in: straight branches radiating at 40–65° inside a dense, rounded crown about as wide as deep (crown base at about 60% of the height, as the report gives). The crown shape is inferred from the related *Hopea*.
   - `hopea_subcanopy`: *Hopea nervosa*, giam, and *Vatica*: a narrow tiered crown with flying buttresses and stilt roots, about 24 m.
   - *Anisoptera* is added to `keruing`.
 - Taxa 1.19.0: genus rules for *Dryobalanops*, *Neobalanocarpus*, *Hopea*, *Parashorea*, *Anisoptera*, *Vatica* and *Cotylelobium*. The genus-family table gains these seven (GBIF Backbone, exact matches).
