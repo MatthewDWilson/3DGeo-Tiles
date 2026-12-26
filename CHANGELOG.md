@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.158.0] — 2026-12-26
 
-- Documentation (workstream H): a research note with a figure. Street cross-sections from ground LiDAR points show that the modelled streets, drawn at their class width, are about half as wide as the real ones kerb to kerb in central Christchurch (6 m against about 13.4 m) and Kaiapoi (6 m against about 11.4 m). Products unchanged.
+- Documentation (workstream H): a research note with a figure. Street cross-sections from ground LiDAR points and from the 1 m ground model show that the modelled streets, drawn at their class width, are too narrow in central Christchurch (about 13 m kerb to kerb against 6 to 8 m) and on unclassified streets (about 10 m against 6 m), and about right on residential streets (8 m against 7 m). Products unchanged.
 
 ## [0.157.0] — 2026-12-26
 

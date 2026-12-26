@@ -194,6 +194,6 @@ Ground textures seen from above, without and with the photo's fine pattern. It a
 
 ## Street cross-sections from ground LiDAR points (research note; 26 December 2026)
 
-The median cross-section of all street sections in a 300 m window at each site (sections every 5 m, ground-class points, cross slope removed). On the two flat sites the gutter lies about twice as far from the centreline as the modelled road edge.
+The median cross-section of all street sections in a 300 m window at each site (sections every 5 m, ground-class points, cross slope removed). In these windows the gutter lies about twice as far from the centreline as the modelled road edge. A whole-site check on the 1 m ground model (in `docs/STATUS.md`) narrows this: residential streets are close to their modelled width, and unclassified and central-city streets are too narrow.
 
 ![Median street cross-sections against the modelled road edge](kerbs/sections.jpg)
