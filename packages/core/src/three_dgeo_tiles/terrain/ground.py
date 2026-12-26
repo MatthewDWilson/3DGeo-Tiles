@@ -387,7 +387,7 @@ SUN_AZIMUTH_DEG, SUN_ALTITUDE_DEG = 0.0, 40.0
 
 #: Version of :func:`ortho_detail`; in the terrain fingerprint only where a style sets
 #: ``ground.ortho_detail``. Bump it when the result changes.
-ORTHO_DETAIL_VERSION = "1"
+ORTHO_DETAIL_VERSION = "2"
 
 
 def detail_weight(
@@ -405,6 +405,8 @@ def detail_weight(
         if not here.any():
             continue
         if name in SPLIT:
+            if not spec["ortho_detail"].get("split", False):
+                continue  # only ground mapped as one of the materials
             green, bare = SPLIT[name]
             w[here] = (g_share[here] if green in wanted else 0.0) + (
                 (1 - g_share[here]) if bare in wanted else 0.0
@@ -509,6 +511,10 @@ def cell_ground(
         clear = ndimage.binary_erosion(clear, iterations=1)
         seen = upsample(clear[..., None].astype(np.float32), outer, bounds, px)[..., 0]
         weight = detail_weight(ev, classes, spec) * np.clip(seen * 2 - 1, 0, 1) * ok
+        # fade out towards the edge of each clear patch, so no patch ends in a hard line
+        soft = max(1.0, float(od.get("feather_m", 1.5)) / ((x1 - x0) / px))
+        weight = np.minimum(weight, ndimage.gaussian_filter(weight, soft, mode="nearest") * 2 - 1)
+        weight = np.clip(weight, 0, 1)
         rgb = ortho_detail(rgb, photo, weight, od, (x1 - x0) / px)
     contact = spec.get("contact_shadow")
     if contact and ndsm is not None:  # contact shadows at walls and under trees (ADR 0110)

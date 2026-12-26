@@ -328,7 +328,9 @@
             "sigma_m": {"type": "number", "minimum": 0.2, "maximum": 10, "description": "The surroundings: the blur the brightness is compared with (m)."},
             "limit": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5, "description": "The most a pixel is brightened or darkened (share of its colour)."},
             "shadow_ratio": {"type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "A pixel darker than this share of its wider surroundings is a shadow and takes no pattern (default 0.7)."},
-            "ndsm_max_m": {"type": "number", "minimum": 0, "maximum": 5, "description": "No pattern where the surface model stands higher than this above the ground (default 0.5)."}
+            "ndsm_max_m": {"type": "number", "minimum": 0, "maximum": 5, "description": "No pattern where the surface model stands higher than this above the ground (default 0.5)."},
+            "split": {"type": "boolean", "description": "Also the bare or paved share of unmapped ground and gardens (default false)."},
+            "feather_m": {"type": "number", "minimum": 0, "maximum": 10, "description": "The pattern fades out over this distance towards the edge of each clear patch (default 1.5)."}
           }
         },
         "contact_shadow": {
