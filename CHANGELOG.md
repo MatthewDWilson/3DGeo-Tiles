@@ -5,6 +5,9 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.169.0] — 2026-12-27
 
 - ADR 0115 step 3, part 1 (workstream I): template functions for unobserved buildings in `buildings/templates.py`. They fit the footprint's rectangle and give its rectangularity and overhang, draw storeys, roof form and pitch from a pack's `no_lidar` entry, set the eaves height (neighbours first), and place a closed flat, shed, gable or hip solid on the footprint. The ADR gains a step-3 amendment. Nothing calls them yet; the Phase 2 agent wires them in next. Products unchanged.
+## [0.168.0] — 2026-12-27
+
+- Building styles (workstream I): `FINDINGS.md` brought up to date. The dry-stone house, the rendered trano gasy and the second photo pass are marked done, and the regional-packs item is marked as waiting for the owner. Documentation only.
 
 ## [0.167.0] — 2026-12-27
 
