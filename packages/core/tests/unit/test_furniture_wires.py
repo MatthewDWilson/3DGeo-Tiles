@@ -150,7 +150,11 @@ def test_a_plain_mesh_is_written_beside_the_instances(tmp_path) -> None:  # type
     prim = doc["meshes"][node["mesh"]]["primitives"][0]
     assert set(prim["attributes"]) == {"POSITION", "NORMAL", "_FEATURE_ID_0"}
     ids = prim["extensions"]["EXT_mesh_features"]["featureIds"][0]
-    assert ids == {"featureCount": 3, "attribute": 0, "propertyTable": 0}
+    # the count is of the distinct ids in the mesh, not of the table's rows
+    assert ids == {"featureCount": 1, "attribute": 0, "propertyTable": 0}
+    outside = inst.PlainMesh("wires", "wire", pos, nrm, idx, np.full(len(pos), 3, np.float32))
+    with pytest.raises(ValueError, match="outside the property table"):
+        read("d.glb", plain=[outside])
     assert doc["materials"][prim["material"]]["name"] == "wire"
     assert doc["accessors"][prim["indices"]]["count"] == len(idx)
     assert len(doc["nodes"]) == len(base["nodes"]) + 1

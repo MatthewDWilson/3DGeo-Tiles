@@ -1816,6 +1816,9 @@ def instanced_glb(
     for pm in plain:
         if not len(pm.indices):
             continue
+        distinct = np.unique(pm.features)
+        if distinct.min() < 0 or distinct.max() >= len(rows):
+            raise ValueError(f"{pm.name}: a feature id is outside the property table")
         attrs = {
             "POSITION": accessor(
                 local(pm.positions.astype("<f4").tobytes(), ARRAY_BUFFER), F32,
@@ -1847,7 +1850,11 @@ def instanced_glb(
                         "extensions": {
                             "EXT_mesh_features": {
                                 "featureIds": [
-                                    {"featureCount": len(rows), "attribute": 0, "propertyTable": 0}
+                                    {
+                                        "featureCount": len(distinct),
+                                        "attribute": 0,
+                                        "propertyTable": 0,
+                                    }
                                 ]
                             }
                         },

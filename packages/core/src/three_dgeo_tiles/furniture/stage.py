@@ -206,7 +206,7 @@ class FurnitureStage:
         pole_of: list[int] = []
         span_list: list[wires.Span] = []
         tangents: dict[int, tuple[float, float]] = {}
-        if wire_spec:
+        if wire_spec is not None:
             pole_of = [
                 i for i, it in enumerate(items)
                 if it.cls == "power_pole" and it.source == rules.MAPPED
@@ -283,7 +283,7 @@ class FurnitureStage:
             rows = [_row(items[i], heights[items[i].model], style.ref) for i in idx]
             plain: list[inst.PlainMesh] = []
             cell_spans = spans_of.get(cell, [])
-            if cell_spans and wire_spec:
+            if cell_spans and wire_spec is not None:
                 parts = []
                 for m, sp in enumerate(cell_spans):
                     cables = [
@@ -398,7 +398,7 @@ class FurnitureStage:
             "mapped": sum(1 for i in tile_of if items[i].source == rules.MAPPED),
             "rule": sum(1 for i in tile_of if items[i].source == rules.RULE),
         }
-        if wire_spec:
+        if wire_spec is not None:
             summary["wire_spans"] = len(span_tile)
         lib_bytes = sum(p.stat().st_size for p in (ws.path / lib_rel).iterdir())
         qa = {
