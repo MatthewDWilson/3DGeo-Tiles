@@ -38,9 +38,11 @@ gives one).
     then forking
     outwards and up two to three times and ending in separate rounded clumps of foliage
     (NZPCN: leaves "mostly towards the ends of the branches"), so the cap is lumpy: the
-    emergent "cauliflower" crown. Two more clumps sit on the upper part of each
-    limb before it forks, so the cap is bushy low down too (the owner: "more vegetation
-    at a lower level, just above where the branches are").
+    emergent "cauliflower" crown. One more clump sits on the upper half of each limb and
+    a column of three rises from its fork to the cap's underside, so the foliage is one
+    continuous bushy mass from the forks up (the owner, from the NZPCN side view: "more
+    vegetation at a lower level, just above where the branches are", "more foliage at
+    the mid level and spread upwards").
 - ``kauri_ricker``: the juvenile ("ricker") form, which persists "for fifty years or
   more" (Earle):
   - 15 ± 5 m tall, DBH 0.35 ± 0.15 m (both the report's estimates: no source gives ricker
@@ -327,21 +329,34 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
     limb_r = limb_ref * rng.uniform(0.35, 0.5)
     segs, deps, forks = cap_crown(
         b, rng, UP * (bole - top_r * 0.3), n_limbs, (38.0, 48.0), crown_r, dome, limb_r,
-        (7, 9), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
+        (6, 8), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
         limb_taper=0.85, taper=0.8, spread=(0.4, 0.6), wander=0.15,
     )  # fmt: skip
-    # bushier low in the cap (the owner, 12:34 UTC: "more vegetation at a lower level, just
-    # above where the branches are"): two clumps on the upper part of each limb,
-    # before it forks, from their own stream so the rest of the tree is drawn as before
+    # one bushy mass from the forks up (the owner, hub #47, 26 Dec 2026: "more vegetation
+    # at a lower level, just above where the branches are", 12:34 UTC; "more foliage at
+    # the mid level and spread upwards ... the one continuous bushy mass", 14:05 UTC):
+    # a clump on the upper half of each limb, then a column of clumps from its fork up to
+    # the cap's underside, so no bare band shows between them; from their own stream, so
+    # the rest of the tree is drawn as before
     lrng = np.random.default_rng([seed, 7])
     for path, _, _ in segs[:n_limbs]:
-        for _ in range(2):
-            t = lrng.uniform(0.6, 0.95) * (len(path) - 1)
-            k = min(int(t), len(path) - 2)
-            pt = path[k] + (path[k + 1] - path[k]) * (t - k)
-            cr = crown_r * lrng.uniform(0.14, 0.19)
-            side = out(lrng.uniform(0, 2 * math.pi)) * cr * lrng.uniform(0.3, 0.7)
-            clump(b, lrng, pt + side + UP * cr * 0.5, cr, 0.65, 3, LEAF)
+        t = lrng.uniform(0.5, 0.8) * (len(path) - 1)
+        k = min(int(t), len(path) - 2)
+        pt = path[k] + (path[k + 1] - path[k]) * (t - k)
+        cr = crown_r * lrng.uniform(0.13, 0.17)
+        side = out(lrng.uniform(0, 2 * math.pi)) * cr * lrng.uniform(0.3, 0.6)
+        clump(b, lrng, pt + side + UP * cr * 0.4, cr, 0.65, 3, LEAF)
+        fork = path[-1]
+        rf = float(np.hypot(fork[0], fork[2]))
+        az = math.atan2(fork[2], fork[0])
+        under = dome(rf) - crown_r * 0.2  # about where the cap's lowest clumps hang
+        n_col = 3
+        for q in range(n_col):
+            y = fork[1] + (under - fork[1]) * (q + lrng.uniform(0.1, 0.6)) / n_col
+            rr = rf * lrng.uniform(0.85, 1.25)
+            a = az + lrng.uniform(-0.35, 0.35)
+            c = np.array([rr * math.cos(a), y, rr * math.sin(a)])
+            clump(b, lrng, c, crown_r * lrng.uniform(0.13, 0.18), 0.65, 3, LEAF)
     dep_meas = [math.degrees(math.atan2(p[1][1] - p[0][1], float(np.hypot(*(p[1] - p[0])[[0, 2]]))))
                 for p, _, _ in segs[:n_limbs]]  # fmt: skip
     m = b.model("kauri_mature", f"three_dgeo_tiles.vegetation.nzforest_models.kauri(seed={seed})")
