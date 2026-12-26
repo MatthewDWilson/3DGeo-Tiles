@@ -8,6 +8,8 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
   - New Zealand: `tussock_red` (*Chionochloa rubra*, with *C. rigida* and *C. flavescens*), `tussock_silver` (*Poa cita*), `toetoe` (*Austroderia*), `harakeke` (*Phormium tenax* and *P. colensoi*), and `grass_rough`, rough verge grass in seed (cocksfoot, tall fescue).
   - Elsewhere: `marram` (*Calamagrostis arenaria*, syn. *Ammophila arenaria*), `triodia_hummock` (*Triodia*), `pampas` (*Cortaderia selloana*), `bluestem_little` (*Schizachyrium scoparium*, with *Andropogon gerardii*) and `alang_alang` (*Imperata cylindrica*).
   - `_flowering` variants of red tussock, toetoe, harakeke, *Triodia* and alang-alang carry the heads; placement sets their share. Seasonal heads are flower parts drawn in their windows (profiles `grass-<id>`).
+  - Toetoe, pampas and harakeke (with their variants) are `size: "tall"`.
+  - Photo head cards (make_textures.py kind `card`, cut from a plain sky, colour kept): `flower_toetoe.png` from Bernard Spragg's toetoe plumes (Commons, CC0); `flower_pampas.png` from Pexego's "Plumeiro da pampa – Alvedro" (Commons, public domain); `heads_grass_harakeke.png`, the kōrari stalk, from Kahuroa's "Phormium tenax Piha01" (Commons, public domain); `flower_harakeke.png` from Pseudopanax's flower spike against a blue sky (Commons, public domain; the orange flower form shifted to the usual dull red). The other cards are the generator's drawn blades, in the reports' photo-sampled colours.
 
 ## [1.25.0]
 
