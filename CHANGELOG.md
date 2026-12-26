@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.151.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.18.0): a measured precast-panel mid-grey added to two shared looks. Products unchanged.
+
 ## [0.150.0] — 2026-12-26
 
 - Building styles (workstream I, library 0.17.0): wall and roof colours of the last 14 country packs (Fiji, Papua New Guinea, Solomon Islands, Vanuatu, Samoa, Tonga, Burkina Faso, DR Congo, Libya, Mali, Sudan, Yemen, the United Arab Emirates, Belarus) checked against Wikimedia Commons photographs and corrected where the evidence allows. All 128 country packs are now photo-checked. Products unchanged.

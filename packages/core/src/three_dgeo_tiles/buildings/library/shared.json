@@ -10,23 +10,27 @@
     "palette": [
      {
       "colour": "#a8a59c",
-      "weight": 0.52
+      "weight": 0.47
      },
      {
       "colour": "#c2bdb2",
-      "weight": 0.2
+      "weight": 0.18
      },
      {
       "colour": "#d5cfc2",
-      "weight": 0.13
+      "weight": 0.12
      },
      {
       "colour": "#f2efe6",
-      "weight": 0.1
+      "weight": 0.09
      },
      {
       "colour": "#ead9a0",
-      "weight": 0.05
+      "weight": 0.04
+     },
+     {
+      "colour": "#878f96",
+      "weight": 0.1
      }
     ]
    },
@@ -1661,15 +1665,19 @@
     "palette": [
      {
       "colour": "#b0aca3",
-      "weight": 0.46
+      "weight": 0.41
      },
      {
       "colour": "#cfcdc6",
-      "weight": 0.45
+      "weight": 0.41
      },
      {
       "colour": "#e6e3d8",
-      "weight": 0.09
+      "weight": 0.08
+     },
+     {
+      "colour": "#878f96",
+      "weight": 0.1
      }
     ]
    },
