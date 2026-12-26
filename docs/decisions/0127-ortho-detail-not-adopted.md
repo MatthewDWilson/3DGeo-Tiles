@@ -1,7 +1,7 @@
 # ADR 0127: Orthophoto detail on paved and bare ground: tried, not adopted
 
 - **Status:** accepted (a record of a spike; no code is merged and no product changes).
-- **Date:** 2026-12-27
+- **Date:** 2026-12-26
 - **Related:** ADR 0033 (generated ground textures), ADR 0110 (ground detail), ADR 0120 (opt-in budget); backlog item "an ortho-detail option on paved or bare ground" (hub #41, 23 December 2026)
 
 ## Context

@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.157.0] — 2026-12-27
+## [0.157.0] — 2026-12-26
 
 - Documentation (workstream H, ADR 0127): a spike of orthophoto detail on paved and bare ground is recorded as tried and not adopted, with its numbers and pictures. Products unchanged.
 
