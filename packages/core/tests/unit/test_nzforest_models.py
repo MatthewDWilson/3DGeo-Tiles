@@ -162,6 +162,10 @@ def test_kauri_massive_limbs_leave_the_bole_low_and_thick() -> None:
         lr = f["limb_ref"]
         near = bark[(r > 1.05 * tr) & (r < 1.05 * tr + 3.0 * lr) & (y > -2.0 * tr) & (y < 3.0 * tr)]
         assert np.ptp(near[:, 1]) > 0.6 * lr
+        # a smooth join (the owner, hub #47): nothing sticks out of the trunk below the
+        # split, where the limbs leave side by side from its top
+        below = bark[(y > 0.0) & (bark[:, 1] < f["split"] - 0.5 * lr)]
+        assert np.hypot(below[:, 0], below[:, 2]).max() <= 1.02 * tr
 
 
 def test_ricker_narrow_cone_of_whorls_from_low_on_the_trunk() -> None:

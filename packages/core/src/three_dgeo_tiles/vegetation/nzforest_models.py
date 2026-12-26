@@ -43,9 +43,9 @@ gives one).
     underside, so the foliage is one continuous bushy mass from the forks up (the owner,
     from the NZPCN side view: "more vegetation at a lower level, just above where the
     branches are", "more foliage at the mid level and spread upwards", "the middle
-    should still be more dense"). Each limb leaves from inside the bole as wide as its
-    share of the bole's top and narrows to its own radius once clear of it, so the join
-    is smooth (the owner: "is there a way to make this join smooth?").
+    should still be more dense"). The trunk divides smoothly (the owner: "is there a way
+    to make this join smooth?"): above the clear bole it narrows to a ring the limbs
+    leave from side by side, touching, its top just as wide as their outer edges.
 - ``kauri_ricker``: the juvenile ("ricker") form, which persists "for fifty years or
   more" (Earle):
   - 15 ± 5 m tall, DBH 0.35 ± 0.15 m (both the report's estimates: no source gives ricker
@@ -184,8 +184,8 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
               limb_taper: float = 0.7, gap: float = 0.0, gnarl: float = 0.0,
               cards: int = 14,
               spread: tuple[float, float] | None = None, layer_share: float = 0.3,
-              outward: bool = False, collar: float = 0.0,
-              collar_len: float = 0.0) -> tuple[list[Segment], list[float], list[int]]:  # fmt: skip
+              outward: bool = False,
+              root_ring: float = 0.0) -> tuple[list[Segment], list[float], list[int]]:  # fmt: skip
     """A crown of ``n_limbs`` limbs from ``base`` (the bole's top), each leaving it at
     ``angles`` (degrees above horizontal) and climbing to a first fork at most ``bare`` of
     the crown's radius out, then forking (:func:`_grow`) to ``per_limb`` foliage clumps set
@@ -200,11 +200,10 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
     instead runs out along its departure line to a first fork ``spread`` of the crown's
     radius out, rising only a little more than the line (a wide, flat limb); with
     ``outward`` too, its clumps lie outside 0.8 x that radius, so the forks spread out and
-    up. With ``collar``, each limb is drawn finer and widens towards its root to that
-    radius over its first ``collar_len`` metres of length, so limbs leaving inside a
-    thick bole flare into it smoothly instead of standing on it as thin tubes. Returns
-    the drawn segments (the limbs first), the limbs' departure angles and each twig's
-    fork depth."""
+    up. With ``root_ring``, each limb's root sits that far out from ``base`` towards its
+    own azimuth, so the limbs leave side by side from a ring (a trunk dividing) rather
+    than from one point. Returns the drawn segments (the limbs first), the limbs'
+    departure angles and each twig's fork depth."""
     limbs: list[Segment] = []
     segs: list[Segment] = []
     deps: list[float] = []
@@ -214,6 +213,7 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
     for i in range(n_limbs):
         az = az0 + sector * (i + rng.uniform(-wander, wander))
         o = out(az)
+        root = base + o * root_ring
         el = rng.uniform(*angles)
         deps.append(el)
         d = o * math.cos(math.radians(el)) + UP * math.sin(math.radians(el))
@@ -234,27 +234,21 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
         # curving up where the line would run out past ``bare`` of the radius
         if spread is not None:
             rise = reach * math.tan(math.radians(el)) * rng.uniform(1.0, 1.3)
-            fork = base + o * reach + UP * rise
-            ctrl = base + d * reach * 0.5 / math.cos(math.radians(el))
+            fork = root + o * reach + UP * rise
+            ctrl = root + d * reach * 0.5 / math.cos(math.radians(el))
         else:
             y_lo = min(float(min(t[1] for t in targets)), dome(crown_r * 0.6))
             rise = max(1.0, (y_lo - base[1]) * rng.uniform(*climb))
             reach = min(rise / max(math.tan(math.radians(el)), 1e-3), crown_r * bare)
             fork = base + o * reach + UP * rise
             ctrl = base + d * min(reach / max(math.cos(math.radians(el)), 1e-3), rise) * 0.45
-        path = curve(base, ctrl, fork, 13 if collar else 7)
+        path = curve(root, ctrl, fork, 7)
         if gnarl:
             ln = _arc(path)
             for j in range(1, 6):
                 path[j] += rng.normal(0.0, gnarl * ln / 2, 3) * math.sin(math.pi * j / 6)
         r1 = limb_r * limb_taper
-        if collar:
-            radii = np.linspace(limb_r, r1, len(path))
-            arc = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-            flare = np.clip(1.0 - arc / max(collar_len, 1e-6), 0.0, 1.0) ** 2
-            b.tube(BARK, path, radii + (max(collar, limb_r) - radii) * flare, 11, v_scale=0.5)
-        else:
-            b.tube(BARK, path, np.linspace(limb_r, r1, 7), 9, v_scale=0.5)
+        b.tube(BARK, path, np.linspace(limb_r, r1, 7), 9, v_scale=0.5)
         limbs.append((path, limb_r, r1))
         _grow(b, rng, fork, _unit(fork - path[-2]), targets, r1, taper, segs, forks, 1)
         for t in targets:
@@ -323,18 +317,30 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
     top_ratio = rng.uniform(0.85, 0.95)
     flare = rng.uniform(1.0, 2.0)
     n_limbs = round(draw(rng, 5.0, 2.0, 3.0, 7.0))
+    # the owner (hub #47, 26 Dec 2026): "more like 40-45 degrees" and "maybe 30% less"
+    # robust than 0.5-0.7 x the bole; sized from the bole as it was then (DBH 0.095 x H),
+    # not the thicker one, so the limbs keep their diameter (the owner, 12:34 UTC)
+    limb_ref = h * 0.095 / 2 * top_ratio
+    limb_r = limb_ref * rng.uniform(0.35, 0.5)
     ys = np.r_[np.linspace(0.0, 2.0, 4), np.linspace(3.0, bole, 6)]
     radii = r * (1.0 + (top_ratio - 1.0) * ys / bole) * (1.0 + 0.2 * np.exp(-ys / (flare / 2.3)))
     top_r = float(radii[-1])
     # a smooth join (the owner, hub #47, 15:49 UTC: "is there a way to make this join
-    # smooth?"): above the clear bole the trunk narrows over 1.4 x its radius into the
-    # crotch the limbs leave from, instead of ending in a flat rim
-    neck = np.array([0.35, 0.7, 1.05, 1.4])
-    ys = np.r_[ys, bole + top_r * neck]
-    radii = np.r_[radii, top_r * np.array([0.96, 0.86, 0.7, 0.52])]
+    # smooth?"): the trunk divides. Above the clear bole it narrows over 1.2 x its radius
+    # to a ring the limbs leave from side by side, each touching its neighbours (ring
+    # radius n x the limb radius / pi), and the trunk's top radius there is the ring's
+    # plus a limb's, so its silhouette runs on into the outer limbs with no rim or step;
+    # the limbs' roots are sunk half a limb radius into it and a low cap closes the
+    # middle among them
+    ring = min(max(n_limbs * limb_r / math.pi * 1.05, 0.3 * top_r), 0.7 * top_r)
+    neck_r = min(0.95 * top_r, ring + limb_r)
+    neck_h = 1.2 * top_r
+    q = np.array([0.25, 0.5, 0.75, 1.0])
+    ys = np.r_[ys, bole + neck_h * q]
+    radii = np.r_[radii, neck_r + (top_r - neck_r) * 0.5 * (1.0 + np.cos(np.pi * q))]
     b.tube(BARK, np.array([UP * y for y in ys]), radii, 14, v_scale=0.4)
-    tip = 0.52 * top_r
-    lobe(b, UP * (bole + 1.4 * top_r), (tip, tip * 0.6, tip), 10, 3, BARK)  # the closed top
+    split = bole + neck_h - 0.5 * limb_r
+    lobe(b, UP * split, (ring, 0.3 * limb_r, ring), 10, 3, BARK)  # the cap among the roots
     y_edge = h - depth
     p = rng.uniform(2.0, 4.0)  # higher: flatter on top
 
@@ -342,19 +348,11 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
         q = min(1.0, rr / crown_r)
         return float(y_edge + (h - y_edge) * (1.0 - q**p))
 
-    # the owner (hub #47, 26 Dec 2026): "more like 40-45 degrees" and "maybe 30% less"
-    # robust than 0.5-0.7 x the bole; sized from the bole as it was then (DBH 0.095 x H),
-    # not the thicker one, so the limbs keep their diameter (the owner, 12:34 UTC)
-    limb_ref = h * 0.095 / 2 * top_ratio
-    limb_r = limb_ref * rng.uniform(0.35, 0.5)
-    # and each limb leaves from inside the trunk as wide as its share of the bole's top,
-    # narrowing to its own radius once clear of it
-    collar = top_r * min(0.8, 1.1 * math.sin(math.pi / n_limbs))
     segs, deps, forks = cap_crown(
-        b, rng, UP * (bole - top_r * 0.3), n_limbs, (38.0, 48.0), crown_r, dome, limb_r,
+        b, rng, UP * split, n_limbs, (38.0, 48.0), crown_r, dome, limb_r,
         (5, 7), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
         limb_taper=0.85, taper=0.8, spread=(0.4, 0.6), wander=0.15,
-        collar=collar, collar_len=1.4 * top_r + 3.0 * limb_r,
+        root_ring=ring,
     )  # fmt: skip
     # one bushy mass from the forks up (the owner, hub #47, 26 Dec 2026: "more vegetation
     # at a lower level, just above where the branches are", 12:34 UTC; "more foliage at
@@ -393,7 +391,7 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
              "limb_el_min": min(deps), "limb_el_max": max(deps),
              "limb_dep_max": max(dep_meas), "limb_r_min": min(q[1] for q in segs[:n_limbs]),
              "limb_r1_min": min(q[2] for q in segs[:n_limbs]), "bole_top_r": top_r,
-             "limb_ref": limb_ref,
+             "limb_ref": limb_ref, "split": split, "neck_r": neck_r,
              "forks_min": float(min(forks)), "forks_max": float(max(forks))}  # fmt: skip
     return m, facts
 
