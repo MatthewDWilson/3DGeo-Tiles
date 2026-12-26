@@ -351,7 +351,7 @@ def test_authors_and_plain_names_are_unchanged() -> None:
     ("name", "model"),
     [
         ("Ceiba pentandra", "ceiba_emergent"),
-        ("Ceiba speciosa", None),  # silk floss tree: not the kapok form (own form later)
+        ("Ceiba speciosa", "silk_floss"),  # silk floss tree: its own form (library 1.24.0)
         ("Adansonia za", "baobab_grandidieri"),
         ("Adansonia digitata", "baobab_digitata"),
         ("Swietenia macrophylla", "swietenia_macrophylla"),
