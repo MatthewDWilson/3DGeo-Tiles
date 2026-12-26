@@ -39,10 +39,13 @@ gives one).
     outwards and up two to three times and ending in separate rounded clumps of foliage
     (NZPCN: leaves "mostly towards the ends of the branches"), so the cap is lumpy: the
     emergent "cauliflower" crown. One more clump sits on the upper half of each limb and
-    a column of three rises from its fork to the cap's underside, so the foliage is one
-    continuous bushy mass from the forks up (the owner, from the NZPCN side view: "more
-    vegetation at a lower level, just above where the branches are", "more foliage at
-    the mid level and spread upwards").
+    a column of two to three steps, two clumps a step, rises from its fork to the cap's
+    underside, so the foliage is one continuous bushy mass from the forks up (the owner,
+    from the NZPCN side view: "more vegetation at a lower level, just above where the
+    branches are", "more foliage at the mid level and spread upwards", "the middle
+    should still be more dense"). Each limb leaves from inside the bole as wide as its
+    share of the bole's top and narrows to its own radius once clear of it, so the join
+    is smooth (the owner: "is there a way to make this join smooth?").
 - ``kauri_ricker``: the juvenile ("ricker") form, which persists "for fifty years or
   more" (Earle):
   - 15 ± 5 m tall, DBH 0.35 ± 0.15 m (both the report's estimates: no source gives ricker
@@ -181,7 +184,8 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
               limb_taper: float = 0.7, gap: float = 0.0, gnarl: float = 0.0,
               cards: int = 14,
               spread: tuple[float, float] | None = None, layer_share: float = 0.3,
-              outward: bool = False) -> tuple[list[Segment], list[float], list[int]]:  # fmt: skip
+              outward: bool = False, collar: float = 0.0,
+              collar_len: float = 0.0) -> tuple[list[Segment], list[float], list[int]]:  # fmt: skip
     """A crown of ``n_limbs`` limbs from ``base`` (the bole's top), each leaving it at
     ``angles`` (degrees above horizontal) and climbing to a first fork at most ``bare`` of
     the crown's radius out, then forking (:func:`_grow`) to ``per_limb`` foliage clumps set
@@ -196,8 +200,11 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
     instead runs out along its departure line to a first fork ``spread`` of the crown's
     radius out, rising only a little more than the line (a wide, flat limb); with
     ``outward`` too, its clumps lie outside 0.8 x that radius, so the forks spread out and
-    up. Returns the drawn segments (the limbs first), the limbs' departure angles and each
-    twig's fork depth."""
+    up. With ``collar``, each limb is drawn finer and widens towards its root to that
+    radius over its first ``collar_len`` metres of length, so limbs leaving inside a
+    thick bole flare into it smoothly instead of standing on it as thin tubes. Returns
+    the drawn segments (the limbs first), the limbs' departure angles and each twig's
+    fork depth."""
     limbs: list[Segment] = []
     segs: list[Segment] = []
     deps: list[float] = []
@@ -235,13 +242,19 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
             reach = min(rise / max(math.tan(math.radians(el)), 1e-3), crown_r * bare)
             fork = base + o * reach + UP * rise
             ctrl = base + d * min(reach / max(math.cos(math.radians(el)), 1e-3), rise) * 0.45
-        path = curve(base, ctrl, fork, 7)
+        path = curve(base, ctrl, fork, 13 if collar else 7)
         if gnarl:
             ln = _arc(path)
             for j in range(1, 6):
                 path[j] += rng.normal(0.0, gnarl * ln / 2, 3) * math.sin(math.pi * j / 6)
         r1 = limb_r * limb_taper
-        b.tube(BARK, path, np.linspace(limb_r, r1, 7), 9, v_scale=0.5)
+        if collar:
+            radii = np.linspace(limb_r, r1, len(path))
+            arc = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+            flare = np.clip(1.0 - arc / max(collar_len, 1e-6), 0.0, 1.0) ** 2
+            b.tube(BARK, path, radii + (max(collar, limb_r) - radii) * flare, 11, v_scale=0.5)
+        else:
+            b.tube(BARK, path, np.linspace(limb_r, r1, 7), 9, v_scale=0.5)
         limbs.append((path, limb_r, r1))
         _grow(b, rng, fork, _unit(fork - path[-2]), targets, r1, taper, segs, forks, 1)
         for t in targets:
@@ -312,9 +325,16 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
     n_limbs = round(draw(rng, 5.0, 2.0, 3.0, 7.0))
     ys = np.r_[np.linspace(0.0, 2.0, 4), np.linspace(3.0, bole, 6)]
     radii = r * (1.0 + (top_ratio - 1.0) * ys / bole) * (1.0 + 0.2 * np.exp(-ys / (flare / 2.3)))
-    b.tube(BARK, np.array([UP * y for y in ys]), radii, 14, v_scale=0.4)
     top_r = float(radii[-1])
-    lobe(b, UP * bole, (top_r, top_r * 0.5, top_r), 10, 3, BARK)  # the closed top
+    # a smooth join (the owner, hub #47, 15:49 UTC: "is there a way to make this join
+    # smooth?"): above the clear bole the trunk narrows over 1.4 x its radius into the
+    # crotch the limbs leave from, instead of ending in a flat rim
+    neck = np.array([0.35, 0.7, 1.05, 1.4])
+    ys = np.r_[ys, bole + top_r * neck]
+    radii = np.r_[radii, top_r * np.array([0.96, 0.86, 0.7, 0.52])]
+    b.tube(BARK, np.array([UP * y for y in ys]), radii, 14, v_scale=0.4)
+    tip = 0.52 * top_r
+    lobe(b, UP * (bole + 1.4 * top_r), (tip, tip * 0.6, tip), 10, 3, BARK)  # the closed top
     y_edge = h - depth
     p = rng.uniform(2.0, 4.0)  # higher: flatter on top
 
@@ -327,10 +347,14 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
     # not the thicker one, so the limbs keep their diameter (the owner, 12:34 UTC)
     limb_ref = h * 0.095 / 2 * top_ratio
     limb_r = limb_ref * rng.uniform(0.35, 0.5)
+    # and each limb leaves from inside the trunk as wide as its share of the bole's top,
+    # narrowing to its own radius once clear of it
+    collar = top_r * min(0.8, 1.1 * math.sin(math.pi / n_limbs))
     segs, deps, forks = cap_crown(
         b, rng, UP * (bole - top_r * 0.3), n_limbs, (38.0, 48.0), crown_r, dome, limb_r,
-        (6, 8), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
+        (5, 7), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
         limb_taper=0.85, taper=0.8, spread=(0.4, 0.6), wander=0.15,
+        collar=collar, collar_len=1.4 * top_r + 3.0 * limb_r,
     )  # fmt: skip
     # one bushy mass from the forks up (the owner, hub #47, 26 Dec 2026: "more vegetation
     # at a lower level, just above where the branches are", 12:34 UTC; "more foliage at
@@ -350,13 +374,17 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
         rf = float(np.hypot(fork[0], fork[2]))
         az = math.atan2(fork[2], fork[0])
         under = dome(rf) - crown_r * 0.2  # about where the cap's lowest clumps hang
-        n_col = 3
+        # denser (the owner, 15:49 UTC: "the middle should still be more dense"): steps
+        # about 0.75 x a clump's radius apart, two clumps a step either side of the limb
+        cr_col = crown_r * 0.17
+        n_col = min(3, max(2, math.ceil((under - fork[1]) / (0.75 * cr_col))))
         for q in range(n_col):
-            y = fork[1] + (under - fork[1]) * (q + lrng.uniform(0.1, 0.6)) / n_col
-            rr = rf * lrng.uniform(0.85, 1.25)
-            a = az + lrng.uniform(-0.35, 0.35)
-            c = np.array([rr * math.cos(a), y, rr * math.sin(a)])
-            clump(b, lrng, c, crown_r * lrng.uniform(0.13, 0.18), 0.65, 3, LEAF)
+            y = fork[1] + (under - fork[1]) * (q + lrng.uniform(0.2, 0.5)) / n_col
+            for sgn in (-1.0, 1.0):
+                rr = rf * lrng.uniform(0.85, 1.25)
+                a = az + sgn * lrng.uniform(0.1, 0.4)
+                c = np.array([rr * math.cos(a), y, rr * math.sin(a)])
+                clump(b, lrng, c, crown_r * lrng.uniform(0.15, 0.19), 0.65, 2, LEAF)
     dep_meas = [math.degrees(math.atan2(p[1][1] - p[0][1], float(np.hypot(*(p[1] - p[0])[[0, 2]]))))
                 for p, _, _ in segs[:n_limbs]]  # fmt: skip
     m = b.model("kauri_mature", f"three_dgeo_tiles.vegetation.nzforest_models.kauri(seed={seed})")
