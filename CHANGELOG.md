@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.159.0] — 2026-12-27
+
+- Building styles (workstream I): `docs/reference/building-styles/FINDINGS.md`, the workstream's findings, the limits of its evidence and of what renders today, and the open items for the end-of-work review. Docs only.
+
 ## [0.158.0] — 2026-12-26
 
 - Documentation (workstream H): a research note with a figure. Street cross-sections from ground LiDAR points and from the 1 m ground model show that the modelled streets, drawn at their class width, are too narrow in central Christchurch (about 13 m kerb to kerb against 6 to 8 m) and on unclassified streets (about 10 m against 6 m), and about right on residential streets (8 m against 7 m). Products unchanged.
