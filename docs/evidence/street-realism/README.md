@@ -108,6 +108,7 @@ Before: the same code and style without the key. After: `relief_m` 0.12, `roughn
 - **Seen:** wave relief that follows the ripple colour, and small glints towards the light, on the Porirua stream and the Kaiapoi River. The change on the narrow Avon is slight.
 - **Limits:** see ADR 0117.
 - `water/report.json` holds the poses and frame times, before and after.
+
 ## Parked cars (ADR 0116; style key `furniture.parked_cars`)
 
 Before: the same code and style without the key. After: `occupancy` 0.55, mapped and generated bays.
@@ -123,6 +124,7 @@ Before: the same code and style without the key. After: `occupancy` 0.55, mapped
 - **Seen:** cars stand between the painted lines of mapped bays (Porirua) and of generated rows (Kaiapoi), in five shapes and six colours. From 20 m a car park reads as in use. Up close the cars are plainly simple blocks.
 - **Limits:** see ADR 0116.
 - `cars/report.json` holds the poses and frame times.
+
 ## Raised footpaths (H2, ADR 0112)
 
 Before is the kerbs set above. After adds `road.footpath` (`footway` and `pedestrian`, 0.12 m) to the same style.
@@ -140,6 +142,7 @@ Before is the kerbs set above. After adds `road.footpath` (`footway` and `pedest
 
 - **Seen at 1.7 m:** footpaths stand as slabs level with the kerb top. The grass strip beside them stays lower. Limits: see ADR 0112.
 - `footpaths/report.json` holds the poses and frame times.
+
 ## Roof relief by normal maps: tried, not adopted (ADR 0118)
 
 ![roofs from 16 m up, before and with roof relief](roofs/close-up.jpg)
@@ -218,6 +221,7 @@ Without and with gates, barrier arms and cycle barriers, camera on the way 7 m b
 The five models.
 
 ![The five gate models](gates/models.jpg)
+
 ## Orthophoto detail on paved and bare ground: not adopted (ADR 0127; 26 December 2026)
 
 Ground textures seen from above, without and with the photo's fine pattern. It arrives as scraps on cleared lots and as speckle on open ground, and hardly shows from the street.
