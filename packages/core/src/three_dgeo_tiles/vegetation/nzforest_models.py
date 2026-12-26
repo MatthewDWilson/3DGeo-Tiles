@@ -14,8 +14,10 @@ gives one).
     30 m. or rarely up to 60 m.", Earle 30-50 m);
   - a remarkably cylindrical bole "with almost no visible taper, often 15 m or more to the
     first branch" (Earle), self-pruned ("basal branches are progressively abscissed",
-    NZPCN): DBH 0.08-0.11 x the height (3.6-5.0 m at 45 m; the giants' proportions,
-    NZTR Tāne Mahuta 4.92 m on 45.2 m and Te Matua Ngahere 5.34 m on 37.4 m), its
+    NZPCN): DBH 0.13-0.155 x the height (5.9-7.0 m at 45 m: the owner's direction on hub
+    #47, 26 Dec 2026, from the NZPCN side view of an emergent, "perhaps to 6 or 7 m";
+    thicker than the measured giants, NZTR Tāne Mahuta 4.92 m on 45.2 m and Te Matua
+    Ngahere 5.34 m on 37.4 m), its
     diameter at the first limb 0.85-0.95 x the DBH and a short flare to about 1.2 x over
     the bottom 1-2 m (both the report's estimates). The clear bole is 0.34-0.42 x the
     height (Tāne Mahuta 17.7 of 45.2 m; the report: 15 ± 5 m, giants 10-30 m), and the
@@ -26,7 +28,9 @@ gives one).
     35 m wide"), 1/3-2/5 of the height deep (estimate), wider than
     deep;
   - 5 ± 2 massive primary limbs (3-7; the report's estimate) from the top of the bole,
-    0.35-0.5 x the bole's diameter where they leave it and still 0.85 x that at the first
+    0.35-0.5 x the diameter a bole of DBH 0.095 x the height would have (so they did
+    not thicken with the trunk: the owner, "without increasing the branch diametres")
+    and still 0.85 x that at the first
     fork, rising at 38-48 degrees above horizontal out to 0.4-0.6 of the cap's radius
     (the owner on hub #47, 26 Dec 2026, from photographs: "more like 40-45 degrees" and
     about 30% less robust than first drawn; within the report's estimates of 30-60
@@ -34,7 +38,9 @@ gives one).
     then forking
     outwards and up two to three times and ending in separate rounded clumps of foliage
     (NZPCN: leaves "mostly towards the ends of the branches"), so the cap is lumpy: the
-    emergent "cauliflower" crown.
+    emergent "cauliflower" crown. Two more clumps sit on the upper part of each
+    limb before it forks, so the cap is bushy low down too (the owner: "more vegetation
+    at a lower level, just above where the branches are").
 - ``kauri_ricker``: the juvenile ("ricker") form, which persists "for fifty years or
   more" (Earle):
   - 15 ± 5 m tall, DBH 0.35 ± 0.15 m (both the report's estimates: no source gives ricker
@@ -290,8 +296,12 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
     # by height): DBH 0.08-0.11 x H (Tane Mahuta 4.92 m on 45.2 m, Te Matua Ngahere
     # 5.34 m on 37.4 m), crown 0.72-0.85 x H (38.4 m and 30.0 m), clear bole 0.34-0.42 x H
     # (Tane Mahuta 17.7 m)
+    # the trunk thicker still, at the owner's direction from the NZPCN side view of an
+    # emergent (hub #47, 26 Dec 2026, 12:34 UTC: "perhaps to 6 or 7 m, without increasing
+    # the branch diametres"): DBH 0.13-0.155 x H, 5.9-7.0 m at 45 m, beyond the measured
+    # giants' 4.9-5.3 m
     h = draw(rng, 45.0, 4.0, 35.0, 52.0)
-    r = h * rng.uniform(0.08, 0.11) / 2
+    r = h * rng.uniform(0.13, 0.155) / 2
     crown_r = h * rng.uniform(0.72, 0.85) / 2
     depth = h * rng.uniform(1 / 3, 0.4)
     bole = h * rng.uniform(0.34, 0.42)
@@ -311,13 +321,27 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
         return float(y_edge + (h - y_edge) * (1.0 - q**p))
 
     # the owner (hub #47, 26 Dec 2026): "more like 40-45 degrees" and "maybe 30% less"
-    # robust than 0.5-0.7 x the bole
-    limb_r = top_r * rng.uniform(0.35, 0.5)
+    # robust than 0.5-0.7 x the bole; sized from the bole as it was then (DBH 0.095 x H),
+    # not the thicker one, so the limbs keep their diameter (the owner, 12:34 UTC)
+    limb_ref = h * 0.095 / 2 * top_ratio
+    limb_r = limb_ref * rng.uniform(0.35, 0.5)
     segs, deps, forks = cap_crown(
         b, rng, UP * (bole - top_r * 0.3), n_limbs, (38.0, 48.0), crown_r, dome, limb_r,
-        (8, 11), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
+        (7, 9), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
         limb_taper=0.85, taper=0.8, spread=(0.4, 0.6), wander=0.15,
     )  # fmt: skip
+    # bushier low in the cap (the owner, 12:34 UTC: "more vegetation at a lower level, just
+    # above where the branches are"): two clumps on the upper part of each limb,
+    # before it forks, from their own stream so the rest of the tree is drawn as before
+    lrng = np.random.default_rng([seed, 7])
+    for path, _, _ in segs[:n_limbs]:
+        for _ in range(2):
+            t = lrng.uniform(0.6, 0.95) * (len(path) - 1)
+            k = min(int(t), len(path) - 2)
+            pt = path[k] + (path[k + 1] - path[k]) * (t - k)
+            cr = crown_r * lrng.uniform(0.14, 0.19)
+            side = out(lrng.uniform(0, 2 * math.pi)) * cr * lrng.uniform(0.3, 0.7)
+            clump(b, lrng, pt + side + UP * cr * 0.5, cr, 0.65, 3, LEAF)
     dep_meas = [math.degrees(math.atan2(p[1][1] - p[0][1], float(np.hypot(*(p[1] - p[0])[[0, 2]]))))
                 for p, _, _ in segs[:n_limbs]]  # fmt: skip
     m = b.model("kauri_mature", f"three_dgeo_tiles.vegetation.nzforest_models.kauri(seed={seed})")
@@ -326,6 +350,7 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
              "limb_el_min": min(deps), "limb_el_max": max(deps),
              "limb_dep_max": max(dep_meas), "limb_r_min": min(q[1] for q in segs[:n_limbs]),
              "limb_r1_min": min(q[2] for q in segs[:n_limbs]), "bole_top_r": top_r,
+             "limb_ref": limb_ref,
              "forks_min": float(min(forks)), "forks_max": float(max(forks))}  # fmt: skip
     return m, facts
 

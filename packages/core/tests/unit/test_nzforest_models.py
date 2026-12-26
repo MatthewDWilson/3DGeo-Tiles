@@ -86,7 +86,7 @@ def test_kauri_clear_untapered_bole_and_no_low_branches() -> None:
     m, the first limb at 0.85-0.95 x the DBH."""
     facts = [nz._kauri(s)[1] for s in range(30)]
     assert all(35.0 <= f["height"] <= 52.0 for f in facts)
-    assert all(0.08 <= f["dbh"] / f["height"] <= 0.11 for f in facts)
+    assert all(0.13 <= f["dbh"] / f["height"] <= 0.155 for f in facts)  # the owner
     assert all(0.34 <= f["bole"] / f["height"] <= 0.42 for f in facts)
     assert all(0.85 <= f["top_ratio"] <= 0.95 for f in facts)
     for sd in (312, 1, 2):
@@ -127,7 +127,9 @@ def test_kauri_broad_flat_cap_of_few_forking_limbs() -> None:
         assert 20.0 <= width <= 40.0, (sd, width)
         # a cap: wider than deep, in the upper part of the tree
         assert width > 1.2 * np.ptp(leaves[:, 1])
-        assert leaves[:, 1].min() > 0.45 * f["top"]
+        # low clumps on the limbs (the owner: bushy just above the branches), still above
+        # the bole
+        assert leaves[:, 1].min() > 0.38 * f["top"]
         # flat to domed: the outer foliage nearly as high as the middle
         r = np.hypot(leaves[:, 0], leaves[:, 2])
         mid = leaves[r < 0.3 * width / 2, 1].max()
@@ -142,8 +144,9 @@ def test_kauri_massive_limbs_leave_the_bole_low_and_thick() -> None:
     for f in facts:
         assert f["limb_el_min"] >= 38.0 and f["limb_el_max"] <= 48.0
         assert f["limb_dep_max"] <= 53.0  # the drawn limb's first stretch
-        assert f["limb_r_min"] >= 0.35 * f["bole_top_r"] - 1e-9
-        assert f["limb_r1_min"] >= 0.85 * 0.35 * f["bole_top_r"] - 1e-9  # thick to the fork
+        assert f["limb_r_min"] >= 0.35 * f["limb_ref"] - 1e-9
+        assert f["limb_r_min"] <= 0.5 * f["limb_ref"] + 1e-9  # not thickened with the bole
+        assert f["limb_r1_min"] >= 0.85 * 0.35 * f["limb_ref"] - 1e-9  # thick to the fork
     for sd in (312, 1, 2, 3):
         m, f = nz._kauri(sd)
         bark = _metres(m, f, "bark")
@@ -156,8 +159,9 @@ def test_kauri_massive_limbs_leave_the_bole_low_and_thick() -> None:
         # (the window scales with the bole: a giant's limbs are metres thick)
         tr = f["bole_top_r"]
         y = bark[:, 1] - f["bole"]
-        near = bark[(r > 1.2 * tr) & (r < 2.0 * tr) & (y > -2.0 * tr) & (y < 3.0 * tr)]
-        assert np.ptp(near[:, 1]) > 0.8 * f["bole_top_r"]
+        lr = f["limb_ref"]
+        near = bark[(r > 1.05 * tr) & (r < 1.05 * tr + 3.0 * lr) & (y > -2.0 * tr) & (y < 3.0 * tr)]
+        assert np.ptp(near[:, 1]) > 0.6 * lr
 
 
 def test_ricker_narrow_cone_of_whorls_from_low_on_the_trunk() -> None:
