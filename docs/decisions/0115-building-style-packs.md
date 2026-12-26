@@ -180,3 +180,12 @@ How step 2 implements sections 3, 4 and 6:
 - **Cache:** a loaded pack is kept by its id and content hash, and a style computes that hash once. A pack edited while a process lives (the API, the EDDIE worker) is therefore loaded again under its new hash, so the looks a build uses always match the hash in its fingerprint.
 - **Recorded:** `style_choices` gains `pack`, `look` and `wall_material`. `roof_material` is not recorded, because `appearance()` chooses no roof material yet.
 - **`material_by_colour` is deferred,** so `REDDISH_TILE_BOOST` still runs when a pack is named. Both `roof_material` and `material_by_colour` move to the step that chooses the roof material from the look.
+
+## Amendment, 27 December 2026: balcony fields
+
+Agreed between `styles` (proposal, at `procgen`'s request) and the Phase 2 agent (schema owner), so that `procgen`'s balcony renderer (workstream H step 4) can build to them.
+
+- **Why:** the renderer will draw a balcony as box geometry in one flat colour: a slab with a railing front, or a closed box. Malta's closed timber balconies (gallarija) are seen in green, maroon, blue and brown in photographs (eye counts, not yet measured colours; docs/reference/building-styles/photos/, MLT). `kind` is free descriptive text in many packs, so it can't become an enum.
+- **`balcony.form`:** optional, `open` (a slab and railing) or `enclosed` (a closed box). Absent means `open`, written as the schema default, so a renderer change can't silently move every look.
+- **`balcony.palette`:** optional, the shape of `wall.palette` (1 to 6 colours whose weights sum to 1, checked by `check_pack`). It is drawn per building from the look's own named `balcony` seed sub-stream, so existing draws don't shift. Absent means the renderer's documented fallback colour, which the renderer's ADR defines.
+- **Products:** unchanged. No look uses the fields yet, and nothing draws balconies yet.

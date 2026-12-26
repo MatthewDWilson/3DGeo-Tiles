@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.26.0 — 2026-12-27
+
+- `balcony.form` (`open` or `enclosed`, default `open`) and `balcony.palette` (1 to 6 colours, weights summing to 1) in the look schemas (packs, shared and national looks), for the balcony renderer to come (workstream H step 4). Evidence: Malta's closed timber balconies, seen in green, maroon, blue and brown (eye counts from photographs, not yet measured colours). `kind` stays free text. No look uses them yet and nothing draws balconies yet, so products are unchanged.
+
 ## 0.25.0 — 2026-12-27
 
 - Two new looks the photo notes asked for (owner's option (a), hub #41, 26 December): `mdg-trano-gasy-rendered`, the Merina highland house in white lime render with a dark timber veranda, beside the brick `mdg-trano-gasy` (white render seen on 2 of 3 trano gasy photos; it takes about a third of that look's weight); and `blr-brick-tower`, the Minsk brick residential point block, from the measured brick colours (0.15 of the tower class, judgement: the survey gives no brick share for tower blocks). Madagascar's detached class was at its 7-look cap, so `mdg-villa` (0.06) was folded into the closest look, `mdg-highland-house-l` (plastered, two storeys, L plan). And `kgz-dry-stone-winter-station`, the Kyrgyz shepherds' winter station in dry stone (option (b)): the existing `stone_rubble` wall material carries it, so no new material or schema change was needed; #6f685a measured on one Alai photograph, half of the winter station's weight. The three packs become 0.3.1.
