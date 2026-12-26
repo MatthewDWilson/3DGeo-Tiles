@@ -195,6 +195,18 @@
           ],
           "default": null
         },
+        "native_res_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Native Res M"
+        },
         "params": {
           "additionalProperties": true,
           "title": "Params",
