@@ -31,6 +31,7 @@ Allophylus,Sapindaceae,3189992,EXACT
 Alloxylon,Proteaceae,7287212,EXACT
 Alnus,Betulaceae,2876099,EXACT
 Aloe,Asphodelaceae,2770879,EXACT
+Aloidendron,Asphodelaceae,9547395,EXACT
 Aloysia,Verbenaceae,2925634,EXACT
 Alphitonia,Rhamnaceae,3039493,EXACT
 Alstonia,Apocynaceae,8412045,EXACT
@@ -171,6 +172,7 @@ Ceratozamia,Zamiaceae,2683624,EXACT
 Cercidiphyllum,Cercidiphyllaceae,3152838,EXACT
 Cercis,Fabaceae,2955919,EXACT
 Cercocarpus,Rosaceae,3001885,EXACT
+Ceroxylon,Arecaceae,2731821,EXACT
 Cersis,Fabaceae,2955919,FUZZY
 Cestrum,Solanaceae,2928784,EXACT
 Chaenomeles,Rosaceae,3000607,EXACT
@@ -266,6 +268,7 @@ Dicksonia,Dicksoniaceae,9507928,EXACT
 Dioon,Zamiaceae,2683494,EXACT
 Diospyros,Ebenaceae,3030169,EXACT
 Diploglottis,Sapindaceae,7264951,EXACT
+Dipterocarpus,Dipterocarpaceae,7299001,EXACT
 Dipteronia,Sapindaceae,7263105,EXACT
 Dodonaea,Sapindaceae,3190017,EXACT
 Dodonea,Sapindaceae,4924468,EXACT
@@ -437,6 +440,7 @@ Knightia,Proteaceae,3232559,EXACT
 Koelreutaria,Sapindaceae,3190053,FUZZY
 Koelreuteria,Sapindaceae,3190053,EXACT
 Koelruteria,Sapindaceae,3190053,FUZZY
+Koompassia,Fabaceae,7650240,EXACT
 Kunzea,Myrtaceae,3186579,EXACT
 Laburnocytissus,Fabaceae,11373245,FUZZY
 Laburnocytisus,Fabaceae,11373245,EXACT
@@ -556,6 +560,7 @@ Oxydendrum,Ericaceae,2882707,EXACT
 Ozothamnus,Asteraceae,3111875,EXACT
 Pachira,Malvaceae,3152234,EXACT
 Paliurus,Rhamnaceae,3039502,EXACT
+Pandanus,Pandanaceae,8404076,EXACT
 Parajubaea,Arecaceae,2732152,EXACT
 Parapiptadenia,Fabaceae,2941626,EXACT
 Pararchidendron,Fabaceae,2943627,EXACT
