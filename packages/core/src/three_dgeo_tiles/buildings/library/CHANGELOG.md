@@ -1,8 +1,12 @@
 # Building style library: changelog
 
-## 0.20.0 — 2026-12-26
+## 0.21.0 — 2026-12-26
 
 - `base.palette` in the look schemas (packs, shared and national looks): colours that vary from building to building, as painted plinth bands do along a street (photo notes for eight Latin American packs). Same shape as `wall.palette`, at most six colours, weights summing to 1. Precedence `colour` > `palette` > `lightness`; `colour` and `palette` together are refused. No look uses it yet, and nothing draws `base` yet, so products are unchanged.
+
+## 0.20.0 — 2026-12-26
+
+- New Zealand regional packs Auckland, Wellington, Otago-Southland, West Coast and provincial North Island revised from the New Zealand survey (docs/reference/building-styles/NZL.md); all six regional packs are now 0.3.0 (surveyed and photo-checked). Only weights between looks changed: no colour, look or id. Examples: Auckland more brick-veneer two-storey houses and dark townhouses, fewer villas, the 1988–2004 plaster-clad house kept; Wellington more two-storey timber on steep sites, less plaster; Dunedin more brick villas; West Coast more fibre-cement. No dark share went down. Outside the national pattern, material shares are the survey's judgement, as each pack's catalogue says. Auckland's confidence rises to medium, as the survey's region table gives.
 
 ## 0.19.0 — 2026-12-26
 

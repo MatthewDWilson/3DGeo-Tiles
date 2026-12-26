@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-otago-southland",
- "version": "0.1.1",
+ "version": "0.3.0",
  "region": "nzl-otago-southland",
  "name": "Otago and Southland, New Zealand",
  "description": "Dunedin, Oamaru, Invercargill, Central Otago and the lakes: more brick, roughcast and stone than elsewhere, with brick villas and a few terraces in Dunedin, Oamaru limestone and bluestone town centres, schist in Central Otago, steeper roofs and some slate.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
   "confidence": "low",
-  "note": "Mostly the nzl-canterbury looks with other weights. No site is built in this region and the survey has no material statistics for it: its shares (brick 0.40, weatherboard 0.30, render 0.17, stone 0.03) are judgement from Heritage New Zealand list entries and a building-stones guide. Only dwelling types and Otago's 23.2% of homes from before 1950 are statistics. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-OTAGO-SOUTHLAND.md); the other colours are still judgement."
+  "note": "Mostly the nzl-canterbury looks with other weights. No site is built in this region and the survey has no material statistics for it: its shares (brick 0.40, weatherboard 0.30, render 0.17, stone 0.03) are judgement from Heritage New Zealand list entries and a building-stones guide. Only dwelling types and Otago's 23.2% of homes from before 1950 are statistics. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-OTAGO-SOUTHLAND.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the Dunedin brick villa raised within an unchanged brick share, and rendered townhouses raised towards the survey's judged render share; confidence low as in the survey's region table, because no material statistics exist for the region."
  },
  "no_lidar": {
   "detached_house": {
@@ -137,7 +137,7 @@
   "detached_house": [
    {
     "use": "brick-and-tile",
-    "weight": 0.24,
+    "weight": 0.22,
     "typical": {
      "pitch_deg": 28
     },
@@ -164,7 +164,8 @@
        "weight": 0.2
       }
      ]
-    }
+    },
+    "note": "Version 0.3.0: weight 0.24 to 0.22, given to the Dunedin brick villa; brick stays 0.43 of houses (survey's judged 0.40)."
    },
    {
     "use": "brick-and-longrun",
@@ -340,7 +341,7 @@
    {
     "id": "brick-villa",
     "label": "Brick villa with a slate or iron roof",
-    "weight": 0.07,
+    "weight": 0.09,
     "eras": "1875-1915",
     "wall": {
      "material": "brick",
@@ -581,7 +582,8 @@
   "attached_house": [
    {
     "use": "brick-units",
-    "weight": 0.37
+    "weight": 0.33,
+    "note": "Version 0.3.0: weight 0.37 to 0.33, towards the survey's judged wall shares for joined houses (brick 0.45, render 0.20)."
    },
    {
     "use": "townhouse-dark",
@@ -589,7 +591,8 @@
    },
    {
     "use": "rendered-townhouse",
-    "weight": 0.12
+    "weight": 0.16,
+    "note": "Version 0.3.0: weight 0.12 to 0.16 (survey's judged render share 0.20)."
    },
    {
     "use": "block-flats",
