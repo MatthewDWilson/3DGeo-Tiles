@@ -1,5 +1,22 @@
 # Building style library: changelog
 
+## 0.29.0 — 2026-12-27
+
+- Eight regional packs for India (the owner approved regional packs for China and India only, hub #41, 26 December): `ind-himalaya`, `ind-north`, `ind-gangetic`, `ind-east`, `ind-north-east`, `ind-west`, `ind-central` and `ind-south`, from the regional survey `docs/reference/building-styles/IND-REGIONAL.md`.
+- Each is derived from `ind-country` 0.3.0.
+  - Weights move only on the census 2011 state shares of roof and wall materials and the 2008-09 dwelling shares (for example stone walls in Rajasthan, tiled roofs in Chhattisgarh and Madhya Pradesh, light walls in the north-east, 'other' dwellings in Maharashtra and Uttar Pradesh). Everything else keeps the country's weights.
+  - The `no_lidar` storeys are the country's. The roof-form shares of the house and farm classes are summed from each pack's own looks (judgement).
+  - Every pack's confidence is low.
+- Regional looks added:
+  - Himalaya: slate-roofed house, hill sheet-roof house and stone farmhouse.
+  - North: Rajasthan sandstone house.
+  - Ganges plain: brick house under country tile.
+  - East: Bengal mud house and Kolkata townhouse.
+  - North-east: Assam-type house and farmhouse.
+  - West: Mumbai residential tower.
+  - Centre: mud house under country tile.
+  - South: laterite tile house and painted concrete house.
+- Not expressible yet: earth roofs, bamboo walls, laterite (tinted stone stands in), curved chala roofs, stilts.
 ## 0.28.0 — 2026-12-27
 
 - Seven regional packs for China (the owner approved regional packs for China and India only, hub #41, 26 December): `chn-north-east`, `chn-north`, `chn-north-west`, `chn-yangtze`, `chn-south-coast`, `chn-south-west` and `chn-tibet`, from the regional survey `docs/reference/building-styles/CHN-REGIONAL.md`.

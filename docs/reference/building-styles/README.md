@@ -288,3 +288,6 @@ The owner approved regional packs for **China and India only** (hub #41, 26 Dece
   - Tibet was split from the south-west because its flat-roofed stone and earth houses differ from the street.
   - The regions rest on the 2010 census by province (storeys, structure, period built) and the 2016 agricultural census by macro-region. Roofs, colours and windows are judgement.
   - Taiwan keeps `twn-country`.
+- **India:** [IND-REGIONAL.md](IND-REGIONAL.md), eight regions: Himalaya, north, Ganges plain, east, north-east, west, centre and south.
+  - The hill states were split from the north. Goa joins the south, because its tiled roofs and laterite walls follow the Kerala pattern.
+  - No new state table could be read: the census sites did not answer. So the regions rest on the census 2011 state shares and the 2008-09 dwelling shares the country survey had recorded. 52 of the 56 rows are low confidence.
