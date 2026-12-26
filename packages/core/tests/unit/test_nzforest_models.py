@@ -17,9 +17,9 @@ from three_dgeo_tiles.vegetation import nzforest_models as nz
 
 SIZES = {"kauri_mature": "large", "kauri_ricker": "medium", "nikau_palm": "palm"}
 MATERIALS = {
-    "kauri_mature": {"bark", "leaves_broadleaf"},
-    "kauri_ricker": {"bark", "leaves_broadleaf"},
-    "nikau_palm": {"bark_crownshaft", "bark_palm", "leaves_strap"},
+    "kauri_mature": {"bark_agathis", "leaves_broadleaf"},
+    "kauri_ricker": {"bark_agathis", "leaves_broadleaf"},
+    "nikau_palm": {"bark_rhopalostylis", "bark_crownshaft", "leaves_strap"},
 }
 MAKERS = {"kauri_mature": nz._kauri, "kauri_ricker": nz._ricker, "nikau_palm": nz._nikau}
 
@@ -208,21 +208,18 @@ def test_nikau_green_ringed_stem_and_short_bulging_crownshaft() -> None:
     for sd in (321, 1, 2):
         m, f = nz._nikau(sd)
         assert 2.0 <= f["top_h"] <= 15.0 and 0.1 <= f["stem_r"] <= 0.15
-        # rings 3-8 cm apart, every scar drawn up to 150 rings (then every k-th)
-        assert 0.03 <= f["spacing"] <= 0.08 and 20 <= f["rings"] <= 150
-        n_scars = (f["top_h"] - f["shaft_len"]) / f["spacing"]
-        assert f["rings"] == pytest.approx(n_scars / f["stride"], abs=3)
-        # each ring a thin band (6 sides, 2 rows of 7 points) hugging the stem
-        rings = _metres(m, f, "bark_palm").reshape(-1, 14, 3)
-        assert len(rings) == f["rings"]
-        c = rings.mean(axis=1, keepdims=True)
-        assert np.hypot(*(rings - c)[:, :, [0, 2]].transpose(2, 0, 1)).max() < 1.6 * f["stem_r"]
-        assert np.ptp(rings[:, :, 1], axis=1).max() < 0.02
+        # rings 3-8 cm apart, in the photo bark: two rings a texture tile along the stem
+        assert 0.03 <= f["spacing"] <= 0.08
+        q = [p for p in m.parts if p.name == "bark_rhopalostylis"]
+        assert len(q) == 1
+        stem = f["top_h"] - f["shaft_len"]
+        tiles = float(np.ptp(q[0].uvs[:, 1]))
+        assert tiles == pytest.approx(stem / (2 * f["spacing"]), rel=0.05)
         # the crownshaft: short, and wider than the stem in its middle
         y_mid = f["top_h"] - f["shaft_len"] / 2
         p = _section(m, f, y_mid, "bark_crownshaft")
         r_mid = float(np.hypot(p[:, 0] - p[:, 0].mean(), p[:, 2] - p[:, 2].mean()).max())
-        q = _section(m, f, 0.5 * (f["top_h"] - f["shaft_len"]), "bark_crownshaft")
+        q = _section(m, f, 0.5 * (f["top_h"] - f["shaft_len"]), "bark_rhopalostylis")
         r_stem = float(np.hypot(q[:, 0] - q[:, 0].mean(), q[:, 2] - q[:, 2].mean()).max())
         assert 1.25 <= r_mid / r_stem <= 1.7, (sd, r_mid / r_stem)
         assert 0.4 <= f["shaft_len"] <= 1.0

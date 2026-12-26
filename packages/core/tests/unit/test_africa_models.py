@@ -19,7 +19,7 @@ from three_dgeo_tiles.vegetation import instancing as inst
 
 SIZES = {"quiver_tree": "small", "kigelia_sausage": "medium"}
 MATERIALS = {
-    "quiver_tree": {"bark", "leaves_succulent"},
+    "quiver_tree": {"bark_aloidendron", "leaves_succulent"},
     "kigelia_sausage": {"bark", "leaves_broadleaf", "pods_kigelia"},
 }
 MAKERS = {"quiver_tree": af._quiver, "kigelia_sausage": af._kigelia}

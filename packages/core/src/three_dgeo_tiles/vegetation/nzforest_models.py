@@ -48,9 +48,10 @@ gives one).
     nearly cylindrical with a slight swelling at the base (estimate);
   - green between grey leaf-scar rings (NZPCN "covered in grey-green leaf scars,
     otherwise green"; M&E "green between rather closely spaced lf-scars"), the rings
-    3-8 cm apart (the report's calculation; drawn as slightly proud grey bands, at most
-    150 of them: on a taller stem every second or third scar is drawn, a budget
-    judgement);
+    3-8 cm apart (the report's calculation), in the stem's photo bark (green between
+    paler green-grey rings, two a tile), repeated so its rings are that far apart; too
+    fine to draw as geometry (26 Dec 2026: drawn bands at a budget's spacing read as
+    wide pale stripes a metre apart);
   - a short, smooth, bulging crownshaft (M&E "to 60 cm. long, smooth and green,
     slightly bulging"; NZPCN "0.6-(1) m"), 0.7 ± 0.15 m long and 1.4-1.6 x the stem at
     mid-length (the bulge an estimate), narrowing to a short neck into the leaf bases;
@@ -69,9 +70,10 @@ gives one).
 
 Each model is an :class:`instancing.Model` in metres, trunk base at the origin, y up; the
 library normalises it to ``REF_HEIGHT_M``. Materials (``instancing.MATERIALS``): ``bark``
-for the kauri's wood, ``leaves_broadleaf`` for its foliage (low-poly lobes); for the
-nīkau, ``bark_crownshaft`` (the green stem and the crownshaft), ``bark_palm`` (the grey
-scar rings) and ``leaves_strap`` (rachis and leaflets). No new texture kinds. Bark is
+for the kauri's wood (``bark_agathis``, its photo bark, since 26 Dec 2026),
+``leaves_broadleaf`` for its foliage (low-poly lobes); for the nīkau, ``bark_rhopalostylis``
+(the ringed stem), ``bark_crownshaft`` (the crownshaft) and ``leaves_strap`` (rachis and
+leaflets). No new texture kinds. Bark is
 built with ``Builder.tube``.
 
 :func:`cap_crown` (a crown grown from its bole top to foliage clumps set on a dome) and
@@ -83,14 +85,23 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import numpy.typing as npt
 
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
-from three_dgeo_tiles.vegetation.emergent_models import clump, curve, draw, out, raw_top, spray
+from three_dgeo_tiles.vegetation.emergent_models import (
+    bark_fallback,
+    clump,
+    curve,
+    draw,
+    out,
+    raw_top,
+    renamed,
+    spray,
+)
 from three_dgeo_tiles.vegetation.rosette_models import _unit, arch, ribbon
 from three_dgeo_tiles.vegetation.tiered_models import card
 
@@ -102,7 +113,8 @@ BARK = "bark"
 LEAF = "leaves_broadleaf"
 STRAP = "leaves_strap"
 GREEN = "bark_crownshaft"
-SCAR = "bark_palm"
+#: The nīkau stem below the crownshaft: its own photo bark (green-grey, ringed).
+STEM = "bark_rhopalostylis"
 
 #: A branch segment as drawn: its path and its radius at the start and the end.
 Segment = tuple[F, float, float]
@@ -311,7 +323,7 @@ def kauri(seed: int = 312) -> Model:
     """Kauri (*Agathis australis*), mature emergent: a huge, almost untapered clear bole
     under a broad, flat to domed cap of a few massive forking limbs, the foliage in
     rounded clumps at their tips."""
-    return _kauri(seed)[0]
+    return renamed(_kauri(seed)[0], {BARK: "bark_agathis"})
 
 
 def _ricker(seed: int) -> tuple[Model, dict[str, float]]:
@@ -365,7 +377,7 @@ def _ricker(seed: int) -> tuple[Model, dict[str, float]]:
 def ricker(seed: int = 311) -> Model:
     """Kauri ricker (juvenile *Agathis australis*): a tall thin trunk with a narrow cone of
     short, near-horizontal whorled branches from low on the trunk."""
-    return _ricker(seed)[0]
+    return renamed(_ricker(seed)[0], {BARK: "bark_agathis"})
 
 
 # --- nīkau -------------------------------------------------------------------------------
@@ -387,20 +399,9 @@ def _nikau(seed: int) -> tuple[Model, dict[str, float]]:
     ts = np.linspace(0.0, 1.0, 12)
     path = np.array([lean * stem_h * t * t + UP * stem_h * t for t in ts])
     radii = r_s * (1.0 + 0.25 * np.exp(-ts * stem_h / 0.4))  # a slight swelling at the foot
-    b.tube(GREEN, path, radii, 10, v_scale=0.5)
-    # the leaf-scar rings, slightly proud grey bands; at most 150 (every k-th scar)
-    n_scars = int(stem_h / spacing)
-    stride = max(1, math.ceil(n_scars / 150))
-    rings = 0
-    for i in range(1, n_scars, stride):
-        y = i * spacing
-        if y > stem_h - 0.05:
-            break
-        t = y / stem_h
-        c = lean * stem_h * t * t + UP * y
-        rr = r_s * (1.0 + 0.25 * math.exp(-y / 0.4)) * 1.04
-        b.tube(SCAR, np.array([c - UP * 0.007, c + UP * 0.007]), rr, 6, v_scale=0.5)
-        rings += 1
+    # the stem's photo bark (two leaf-scar rings a tile, the M12 agent's texture) repeated
+    # so its rings are ``spacing`` apart: 3-8 cm, too fine to draw as geometry
+    b.tube(STEM, path, radii, 10, v_scale=1.0 / (2.0 * spacing))
     top = path[-1]
     # the crownshaft: short and bulging, then a short neck into the leaf bases
     us = np.linspace(0.0, 1.0, 7)
@@ -452,8 +453,7 @@ def _nikau(seed: int) -> tuple[Model, dict[str, float]]:
     facts = {"top": raw_top(b), "top_h": top_h, "stem_r": r_s, "shaft_len": shaft_len,
              "bulge": bulge, "fronds": float(n_fronds), "pinnae": float(n_pinnae),
              "frond_min": min(drawn), "frond_max": max(drawn), "tip_rise_min": min(tips),
-             "hub_y": float(hub[1]), "rings": float(rings), "spacing": spacing,
-             "stride": float(stride), "old": float(n_old),
+             "hub_y": float(hub[1]), "spacing": spacing, "old": float(n_old),
              "tip_el_median": float(np.median(tip_els)),
              "steep_share": float(np.mean(np.array(tip_els) > 25.0))}  # fmt: skip
     return m, facts
@@ -465,6 +465,19 @@ def nikau(seed: int = 321) -> Model:
     sharply ascending leaflets."""
     return _nikau(seed)[0]
 
+
+#: Species barks (the M12 agent's photo textures, 26 Dec 2026; sources and licences in
+#: texture_sources.json): kauri's smooth grey bark with hammer-mark scars, for the mature
+#: tree and the ricker, and the nīkau's green-grey stem ringed with pale leaf scars. The
+#: generated fallbacks stand in where the photos are not built.
+MATERIALS: dict[str, dict[str, Any]] = {
+    "bark_agathis": {"texture": "bark_agathis.png", "alpha": False, "color": [1, 1, 1, 1]},
+    STEM: {"texture": "bark_rhopalostylis.png", "alpha": False, "color": [1, 1, 1, 1]},
+}
+TEXTURES: dict[str, Callable[[], bytes]] = {
+    "bark_agathis.png": bark_fallback((140, 138, 132), 31),  # smooth grey
+    "bark_rhopalostylis.png": bark_fallback((118, 132, 108), 32),  # green-grey
+}
 
 #: Model name to a zero-argument maker, for the library's registration.
 MODELS: dict[str, Callable[[], Model]] = {
