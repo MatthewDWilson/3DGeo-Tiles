@@ -247,3 +247,47 @@ def test_kill_during_terrain_then_resume(tmp_path: Path) -> None:
     assert "cell/1/1535_5075" in resumed
     assert "cell/3/6141_20300" in set(meta["steps"]) - resumed
     assert meta["resumed_from_partial"] is True
+
+
+def test_street_widths_are_measured_by_default_and_the_style_can_switch_them_off(
+    built: dict[str, Any], tmp_path: Path
+) -> None:
+    """ADR 0128: terrain writes the measured street widths on a site whose ground model
+    is fine enough (the fixture's is 1 m); ``road.measured_width: false`` leaves them
+    out, with the same terrain tiles."""
+    import dataclasses
+
+    import pandas as pd
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+
+    terr = built["res"]["terrain"]
+    assert terr.outputs["street_widths"] == "street_widths.parquet"
+    widths = pd.read_parquet(terr.dir / "street_widths.parquet")
+    assert list(widths.columns) == ["feature_id", "width_m", "class_width_m", "parts", "sections"]
+    assert widths["feature_id"].is_monotonic_increasing
+    assert (widths["width_m"] >= widths["class_width_m"]).all()
+    summary = _qa(terr)["street_widths"]
+    assert summary["measured"] == len(widths) and summary["streets"] >= len(widths)
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["road"]["measured_width"] = False
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "off.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "off.json"))
+    off = default_pipeline().run(ctx, until="terrain")["terrain"]
+    assert off.fp != terr.fp
+    assert "street_widths" not in off.outputs and "street_widths" not in _qa(off)
+    assert not (off.dir / "street_widths.parquet").exists()
+
+    def tiles(r: StageResult) -> dict[str, str]:
+        return {
+            str(p.relative_to(r.dir)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(r.dir.rglob("*"))
+            if p.is_file() and (p.suffix == ".glb" or p.name == "tileset.json")
+        }
+
+    if summary["wider_than_corridor_m2"] == 0:  # no fixture street is wider than 16 m
+        assert tiles(off) == tiles(terr)
