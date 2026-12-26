@@ -439,7 +439,10 @@ def ortho_detail(
     rel = lum / np.maximum(local, 0.05) - 1.0
     lim = float(spec["limit"])
     gain = 1.0 + np.clip(float(spec["strength"]) * rel, -lim, lim) * weight * keep
-    return np.clip(np.rint(rgb.astype(np.float32) * gain[..., None]), 0, 255).astype(np.uint8)
+    out: npt.NDArray[np.uint8] = np.clip(
+        np.rint(rgb.astype(np.float32) * gain[..., None]), 0, 255
+    ).astype(np.uint8)
+    return out
 
 
 def hillshade(z: FloatArray, res_m: float) -> FloatArray:
