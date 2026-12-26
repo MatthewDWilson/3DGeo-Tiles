@@ -337,7 +337,7 @@ def test_chengal_even_dome_of_many_radiating_branches() -> None:
     assert all(f["buttress_h"] <= 4.0 and 4 <= f["buttresses"] <= 7 for f in facts)
     low = [my._shorea(s)[1] for s in range(30)]
     assert min(f["limbs"] for f in facts) > max(f["limbs"] for f in low)  # many, not few
-    for sd in (501, 1, 2):
+    for sd in (509, 1, 2):
         m, f = my._chengal(sd)
         leaves = _metres(m, f, "leaves")
         wx, wz = np.ptp(leaves[:, 0]), np.ptp(leaves[:, 2])
@@ -352,7 +352,7 @@ def test_chengal_dome_is_filled_so_the_limbs_show_only_from_below() -> None:
     seen from either side, the foliage covers most of its own outline, and almost no bark
     shows through it or above it (bark with foliage under it in the same column of the
     view); the radiating limbs show only under the dome."""
-    for sd in (501, *range(20)):
+    for sd in (509, *range(20)):
         m, f = my._chengal(sd)
         for ax in (0, 2):
             leaf, bark, hull = _side_masks(m, f, ax)
@@ -371,7 +371,7 @@ def test_chengal_straight_limbs_hidden_under_a_deep_crown() -> None:
     showing (not behind foliage) above the crown base and within the crown's width is at
     most 5% of the foliage's area, and each limb is straight (its path at most 5% of its
     length off its chord)."""
-    for sd in (501, *range(20)):
+    for sd in (509, *range(20)):
         m, f = my._chengal(sd)
         assert 0.52 - 1e-9 <= f["bole"] / f["height"] <= 0.68 + 1e-9
         assert f["crown_base"] == f["bole"]  # the crown starts at the bole's top
@@ -393,7 +393,7 @@ def test_chengal_straight_limbs_hidden_under_a_deep_crown() -> None:
             seen = bark & ~leaf & inside & (rows > f["crown_base"])
             assert seen.sum() <= 0.05 * leaf.sum(), (sd, ax, seen.sum() / leaf.sum())
     # straightness, on the drawn bark: every limb tube's centre line is its chord
-    m, f = my._chengal(501)
+    m, f = my._chengal(509)
     bark = _metres(m, f, "bark")
     for path in f["limb_paths"]:
         p0, p1 = path[0], path[-1]

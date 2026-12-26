@@ -479,7 +479,7 @@ def _chengal(seed: int) -> tuple[Model, dict[str, Any]]:
     return m, facts
 
 
-def chengal(seed: int = 501) -> Model:
+def chengal(seed: int = 509) -> Model:
     """Chengal (*Neobalanocarpus heimii*): a long, straight bole on tall, stout buttresses
     under an even, dense, rounded crown of many straight radiating branches (the crown
     inferred from the genus's affinity with *Hopea*)."""
