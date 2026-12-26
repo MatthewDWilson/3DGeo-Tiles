@@ -1,6 +1,6 @@
 {
  "files": {
-  "VERSION": "8cbb8cbe0eca7be97a239a2dd808c0b06f9f7b9bf40b38291bdd78eced81164b",
+  "VERSION": "8056838d30429d7dff5aab40c0cbae02afaa75c7016b6cc9cd586563d31bea17",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
   "national/bra.json": "e9763836d1ad611232c905a9f433efb7dc234cf9b51519777531c135dec1540c",
@@ -138,7 +138,7 @@
   "packs/mex-country.json": "1cdfe6d5c62f60d88c4e511eee8c2b280d39d51591f0c0560a396d935b2fea17",
   "packs/mkd-country.json": "62e1e26dada5fcb6b8ea6bfad16a8205215c3845073ca85c096394e950da1589",
   "packs/mli-country.json": "e54a1ee1cb95ddf8d34b2d01122a426d362c5fa2192156d4412b975ffac3aa8e",
-  "packs/mlt-country.json": "a3c1864baa730e3ecf49085094dd4421214a575ffab93c88fb8043aeb9a98ae6",
+  "packs/mlt-country.json": "6b540d1eb24cfb46700b41e840bfd7648c3b910074c46ce00e22d2f12d9120e9",
   "packs/mmr-country.json": "82d0a27a05b6ea7c03bf104ce14c7fd55af8ba817b9db037ec7fd5b319d345a4",
   "packs/mne-country.json": "b35834c1bb7cfc3266df964fa309c07b856ccfd7420fead06cb8bee603b17a16",
   "packs/mng-country.json": "dcea6f8344897accfadfff30a36903a1c0c301b5758f63518ac5ab331b1fab45",
@@ -207,12 +207,12 @@
   "packs/vnm-country.json": "22467e49338a950cb9e9e76823ac2350d07e8f379edf5edc041e5e6546a6664e",
   "packs/vut-country.json": "9d202ba5ab1b022e041c1aa9579292887d3c745394d3b2fabc841b993c00dc93",
   "packs/wsm-country.json": "9f7480c5531d19d1098afe945352660092abaf4ebd24b41360c1fd17675a22ad",
-  "packs/yem-country.json": "c4f778eed050f99793d62f70208a48632feffb3eecd0580947bd6ee9a4abaee4",
+  "packs/yem-country.json": "f87796beb818d08ae8eb7e91199f84e0d0d1184800a8627f7c9945c42718f42f",
   "packs/zaf-country.json": "36c963518d0675f5e2cf8dc26eb661ddf1085c5ff1d77bce058df4daea701d8a",
   "packs/zmb-country.json": "614c8c8e9a7de1734290257fe4a5fd6762227e3fcf2589cf311d5fb709212717",
   "packs/zwe-country.json": "7c411bf012737d9f918e9dae10195ab7bdbffe2b3f7c9df6826d9827704ad183",
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.26.0"
+ "version": "0.27.0"
 }

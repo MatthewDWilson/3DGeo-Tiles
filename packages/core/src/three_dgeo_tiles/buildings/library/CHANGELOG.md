@@ -1,5 +1,11 @@
 # Building style library: changelog
 
+## 0.27.0 — 2026-12-27
+
+- First use of the balcony fields (0.26.0), owner's option (c): Malta's closed timber balconies (gallariji) on `mlt-old-town-house`, `mlt-valletta-tenement` and `mlt-old-shopfront` are `form: enclosed` with a measured `balcony.palette` (26 samples on 10 of the photographs already taken: dark bottle green #3a3c30 .27, blue #546987 .24, cream #baa78a .23, off-white #c0b3a7 .17, maroon #753e3e .09; mostly overcast, so darker than the painted timber; `photos/MLT-balconies.md`). Other Maltese balconies stay open (14 of 26 photos with balconies show only open stone or iron ones).
+- Yemen: the facade mean of Sana'a tower houses with their white gypsum tracery, #b09a86, added at 0.10 (half share, cell-grid readings on 3 photos) to `yem-sanaani-tower-house` and `yem-brick-apartment-building`, because the facade renderer will not draw the tracery (procgen, 26 December).
+- Products unchanged: nothing draws balconies yet, and the Yemen change reaches a product only through a style that names the pack.
+
 ## 0.26.0 — 2026-12-27
 
 - `balcony.form` (`open` or `enclosed`, default `open`) and `balcony.palette` (1 to 6 colours, weights summing to 1) in the look schemas (packs, shared and national looks), for the balcony renderer to come (workstream H step 4). Evidence: Malta's closed timber balconies, seen in green, maroon, blue and brown (eye counts from photographs, not yet measured colours). `kind` stays free text. No look uses them yet and nothing draws balconies yet, so products are unchanged.

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "yem-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "yem-country",
  "name": "Yemen",
  "description": "Country-wide second draft, revised from the survey: stone-faced highland houses and apartment buildings, rubble-stone village towers, concrete block, Sana'a brick tower houses, rendered coastal houses, mud-brick in the east and reed huts on the northern Red Sea plain.",
  "evidence": {
   "survey": "docs/reference/building-styles/YEM.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (YEM.md, 16 sources, 1 of them statistics and 4 survey catalogue entries that name the wall and roof materials recorded but show no shares). Nothing rests on statistics: regional forms and materials come from literature (mostly encyclopaedia articles) and every weight is judgement weighted to the highlands. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/YEM.md); the other colours are still judgement."
+  "note": "Second draft of a country-wide pack, revised from the country survey (YEM.md, 16 sources, 1 of them statistics and 4 survey catalogue entries that name the wall and roof materials recorded but show no shares). Nothing rests on statistics: regional forms and materials come from literature (mostly encyclopaedia articles) and every weight is judgement weighted to the highlands. Not yet looked at by the owner. Wall and roof colours of the commoner looks were then checked against 9 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/YEM.md); the other colours are still judgement. The facade mean of Sana'a tower houses with their white gypsum tracery, #b09a86, is added at 0.10 (half share, cell-grid readings on 3 photos) to the tower house and the brick apartment building, because the facade renderer will not draw the tracery (workstream H, 26 December 2026)."
  },
  "no_lidar": {
   "detached_house": {
@@ -990,23 +990,27 @@
      "palette": [
       {
        "colour": "#a87050",
-       "weight": 0.37
+       "weight": 0.33
       },
       {
        "colour": "#96624a",
-       "weight": 0.28
+       "weight": 0.25
       },
       {
        "colour": "#b88460",
-       "weight": 0.18
+       "weight": 0.16
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.09
+       "weight": 0.08
       },
       {
        "colour": "#94785e",
        "weight": 0.08
+      },
+      {
+       "colour": "#b09a86",
+       "weight": 0.1
       }
      ]
     },
@@ -1746,23 +1750,27 @@
      "palette": [
       {
        "colour": "#a87050",
-       "weight": 0.37
+       "weight": 0.33
       },
       {
        "colour": "#96624a",
-       "weight": 0.28
+       "weight": 0.25
       },
       {
        "colour": "#b88460",
-       "weight": 0.18
+       "weight": 0.16
       },
       {
        "colour": "#8a5a44",
-       "weight": 0.09
+       "weight": 0.08
       },
       {
        "colour": "#94785e",
        "weight": 0.08
+      },
+      {
+       "colour": "#b09a86",
+       "weight": 0.1
       }
      ]
     },
