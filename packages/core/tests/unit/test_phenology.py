@@ -511,7 +511,10 @@ def test_a_flower_model_codes_a_tree_without_an_autumn(monkeypatch: pytest.Monke
     from three_dgeo_tiles.vegetation import stage
 
     # the shipped library (library 1.23.0): the golden shower tree's racemes
-    assert stage.FLOWER_PROFILES == {"cassia_fistula": "cassia-fistula"}
+    assert stage.FLOWER_PROFILES["cassia_fistula"] == "cassia-fistula"
+    # the rest are grass tufts (heads on a flower node, grass-<id> profiles)
+    rest = {k: v for k, v in stage.FLOWER_PROFILES.items() if k != "cassia_fistula"}
+    assert all(v.startswith("grass-") for v in rest.values())
     monkeypatch.setattr(stage, "FLOWER_PROFILES", {"a": "ulmus", "b": "cassia-fistula"})
     assert stage._evergreen_flower_profile(["x", "a", "b"]) == "cassia-fistula"
     assert stage._evergreen_flower_profile(["a", "x"]) is None

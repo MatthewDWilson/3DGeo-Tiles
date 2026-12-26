@@ -471,7 +471,11 @@ def test_detail_models_are_data() -> None:
         # their taxa moved to the Quercus and Magnolia models)
         by_shape = m.get("by_shape", True) and m.get("source") == "exported"
         assert m["shapes"] and (
-            m.get("species") or m.get("state") in ("dying", "dead", "cut") or grouped or by_shape
+            m.get("species")
+            or m.get("state") in ("dying", "dead", "cut")
+            or grouped
+            or by_shape
+            or m.get("variant_of")
         ), m["name"]
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
@@ -1311,7 +1315,7 @@ def test_flower_needs_its_part_and_a_blossom_window(tmp_path: Path) -> None:
         inst.load_exported(tmp_path, "m", "broadleaf", flower_part="racemes")
     models = [{"name": "a", "source": "exported", "leaf": "x",
                "flower": {"part": "flower_cassia", "profile": "cassia-fistula"}}]  # fmt: skip
-    assert inst.data_kinds(models)["flower"] == {"cassia": "#F2C200"}  # the blossom colour
+    assert inst.data_kinds(models)["flower"]["cassia"] == "#F2C200"  # the blossom colour
     with pytest.raises(ValueError, match="no blossom window"):
         inst.data_kinds([{**models[0], "flower": {"part": "flower_x", "profile": "ulmus"}}])
     with pytest.raises(ValueError, match="unknown flower profile"):
@@ -1325,12 +1329,19 @@ def test_flower_needs_its_part_and_a_blossom_window(tmp_path: Path) -> None:
     both = [{**models[0], "fruit": {"part": "fruit_cassia_pod", "profile": "cassia-fistula"}}]
     kinds = inst.data_kinds(both)
     assert kinds["flower"] == {"cassia": "#F2C200"} and "cassia_pod" in kinds["fruit"]
-    # the shipped library (M12, library 1.23.0): the golden shower tree's racemes
-    assert inst.data_kinds()["flower"] == {"cassia": "#F2C200"}
-    assert inst.flower_profiles() == {"cassia_fistula": "cassia-fistula"}
-    assert [k for k in inst.MATERIALS if k.startswith(inst.FLOWER_PREFIX)] == ["flower_cassia"]
+    # the shipped library: the golden shower tree's racemes (M12, library 1.23.0) and
+    # the grass heads (ADR 0132, library 1.26.0), each kind with its own profile
+    shipped = set(inst.data_kinds()["flower"])
+    grass = {k for k in shipped if k != "cassia"}
+    assert inst.data_kinds()["flower"]["cassia"] == "#F2C200" and grass
+    assert grass <= inst.FLOWER_KINDS
+    profiles = inst.flower_profiles()
+    assert profiles["cassia_fistula"] == "cassia-fistula"
+    assert all(v.startswith("grass-") for k, v in profiles.items() if k != "cassia_fistula")
+    flower_mats = {k for k in inst.MATERIALS if k.startswith(inst.FLOWER_PREFIX)}
+    assert flower_mats == {inst.FLOWER_PREFIX + k for k in shipped}
     flower_tex = [k for k in inst.texture_files().files if k.startswith(inst.FLOWER_PREFIX)]
-    assert flower_tex == ["flower_cassia.png"]
+    assert set(flower_tex) == {f"{inst.FLOWER_PREFIX}{k}.png" for k in shipped}
 
 
 def test_flower_texture_fallback_and_known_photo(tmp_path: Path) -> None:

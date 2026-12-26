@@ -13,6 +13,7 @@ from three_dgeo_tiles.vegetation.stage import MODEL_HEIGHTS, TREE_MODELS
 TABLE = taxa.load_table()
 INDEX = taxa.model_index(TREE_MODELS)
 SHAPES = {m["name"]: tuple(m["shapes"]) for m in TREE_MODELS}
+BY_NAME = {m["name"]: m for m in TREE_MODELS}
 
 
 def res(name: str | None = None, **kw: str) -> taxa.Resolution:
@@ -136,8 +137,14 @@ def test_tables_are_consistent() -> None:
     reach = set(INDEX.values()) | {m for f in TABLE.forms.values() for m in f["models"]}
     groups = taxa.size_groups(TREE_MODELS)  # a size listing no species: via its partners
     reach |= {m for r in list(reach) for m in groups.get(r, ())}
+    # a variant (``variant_of``, the grass tufts with heads all year) through its base
+    reach |= {m["name"] for m in TREE_MODELS if m.get("variant_of") in reach}
     states = {m["name"] for m in TREE_MODELS if m.get("state")}
     assert reach | states == names and not reach & states
+    for m in TREE_MODELS:  # a variant names a model, never another variant
+        v = m.get("variant_of")
+        assert v is None or (v in names and not BY_NAME[v].get("variant_of")), m["name"]
+    assert {m.get("size") for m in TREE_MODELS} <= {None, "tall"}
 
 
 def test_a_name_listed_by_two_models_is_an_error() -> None:
