@@ -39,12 +39,19 @@ A carriageway is crowned. The ground falls from the centreline to a gutter on ea
 
 - **Sites whose ground model can show a kerb.** Every ground model source now states the grid of its own data (`native_res_m` in `config/sources/defaults.yml`). Streets are measured where that is 1 m or finer. The pipeline resamples every ground model to a 1 m grid, so the grid of the working file does not say this.
 - **Not on coarse ground models.** The two sites modelled from the 30 m Copernicus model get no measurement, no file and no change.
+- **The value travels in the source lock.** Fetching the sources copies `native_res_m` into the ground model's lock entry, so a build stays a function of its lock and configuration. It is left out of the lock file where a source does not declare it, and it is kept out of the stage fingerprints, so no existing lock or fingerprint moves.
+- **Locks written before this change** have no value. For those the build looks the source up by its id in the shipped source list, so the existing sites are measured without fetching again. This fallback is the one place where the installation matters: a copy of the software installed without the source list measures nothing from an old lock. Fetching the sources again removes the difference.
 - **A source without the field is not measured,** and the log says so.
 - **A style can switch it off** with `"measured_width": false` in its `road` section. An object in its place overrides the measuring settings.
 
 ### How the width reaches every layer
 
-- The terrain stage writes `street_widths.parquet` (one row a measured street, sorted, widths to 0.01 m) and a summary in `terrain_qa.json`.
+- The terrain stage writes `street_widths.parquet` and a summary in `terrain_qa.json`. The file is there only where streets are measured. It has one row for each measured street, sorted by `feature_id`, with these columns:
+  - `feature_id`: the road feature;
+  - `width_m`: the measured width, to 0.01 m;
+  - `class_width_m`: the class width it replaces;
+  - `parts`: how many parts of the street were measured;
+  - `sections`: how many cross-sections they used.
 - One helper, `layout.apply_street_widths`, fills the `width_m` of roads that have none. Every stage that reads the road features calls it at the one place it reads them.
 
 | Reader | How it gets the width |

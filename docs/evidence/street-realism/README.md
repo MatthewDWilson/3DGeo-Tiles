@@ -197,3 +197,25 @@ Ground textures seen from above, without and with the photo's fine pattern. It a
 The median cross-section of all street sections in a 300 m window at each site (sections every 5 m, ground-class points, cross slope removed). In these windows the gutter lies about twice as far from the centreline as the modelled road edge. A whole-site check on the 1 m ground model (in `docs/STATUS.md`) narrows this: residential streets are close to their modelled width, and unclassified and central-city streets are too narrow.
 
 ![Median street cross-sections against the modelled road edge](kerbs/sections.jpg)
+
+## Street widths measured from the ground model (ADR 0128; 26 December 2026)
+
+Each site was built twice from the same code: with the measurement switched off, and with the default. All six builds are validator clean.
+
+| | Streets measured | Share of street length | Median widening |
+|---|---|---|---|
+| Christchurch 500 m | 5 of 49 | 15% | 5.0 m |
+| Kaiapoi | 103 of 399 | 31% | 3.0 m |
+| Porirua | 53 of 350 | 24% | 1.0 m |
+
+Views from 14 m above four measured streets. In each pair the class width is on the left and the measured width on the right. The wider carriageway now reaches the mapped footpaths, and it carries the same single centre line.
+
+![Class width against measured width](widths/pairs.jpg)
+
+The check against the orthophoto. Red is the class width and yellow the measured width, on crops 56 m across.
+
+![Kaiapoi](widths/ortho-kaiapoi.jpg)
+
+![Christchurch](widths/ortho-christchurch.jpg)
+
+![Porirua](widths/ortho-porirua.jpg)
