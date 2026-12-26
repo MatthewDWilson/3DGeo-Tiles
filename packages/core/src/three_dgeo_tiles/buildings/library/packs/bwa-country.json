@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "bwa-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "bwa-country",
  "name": "Botswana",
  "description": "Country-wide second draft, revised from the survey: one-storey plastered block houses under corrugated iron, a sixth under concrete tiles, rows of rented rooms (a fifth of households), housing-corporation semis, walk-ups and apartments, a few rondavels and mixed homesteads, Gaborone's offices, lands and cattle-post buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/BWA.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the detached houses, the rows and the farm dwellings now rest on the 2022 census tables of households by type of housing unit, wall and roof, nationally and by locality (bwa-1), with the 1991-2022 trends (bwa-2, bwa-3) and Afrobarometer samples (bwa-4, bwa-5). Confidence stays low because the apartment weights rest on literature only: flats are 1.9% of households and no source describes the blocks' materials. Every window, roof form and pitch is still judgement. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BWA.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the detached houses, the rows and the farm dwellings now rest on the 2022 census tables of households by type of housing unit, wall and roof, nationally and by locality (bwa-1), with the 1991-2022 trends (bwa-2, bwa-3) and Afrobarometer samples (bwa-4, bwa-5). Confidence stays low because the apartment weights rest on literature only: flats are 1.9% of households and no source describes the blocks' materials. Every window, roof form and pitch is still judgement. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/BWA.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -134,6 +134,21 @@
     "shed": 0.4,
     "hip": 0.34,
     "gable": 0.26
+   },
+   "pitch_deg": [
+    8.0,
+    40.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "shed": 0.4,
+    "gable": 0.6
    },
    "pitch_deg": [
     8.0,

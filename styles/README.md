@@ -39,6 +39,15 @@ Three keys make the ground look better from eye height. **No profile in this fol
   - `speckle`: the depth of the speckle; 0.06 darkens grains by up to 12%. The road keeps its average colour.
 - **Cost, measured with all three on:** see `docs/evidence/street-realism/README.md`.
 
+## Measured street widths (workstream H, ADR 0128)
+
+A street without a mapped width is drawn at its class width (`road.width_by_class`). On a site whose ground model comes from LiDAR, the build first tries to measure each street's width from the ground model, kerb to kerb, and uses that where both gutters show. This is on by default and needs no key.
+
+- **Switch it off:** `"measured_width": false` in the `road` section.
+- **Tune it:** an object in its place overrides the measuring settings, for example `"measured_width": {"agree_m": 0.5}`. The settings and their defaults are in `street_width.py` and ADR 0128.
+- **What stays:** a mapped width wins, a street is never drawn narrower than its class width, and service roads, footpaths and cycleways keep their class widths.
+- **Where it does nothing:** sites on a coarse ground model, and streets whose gutters do not show (about 70% to 85% of street length at the three evidence sites).
+
 ## Water waves (workstream H, ADR 0117)
 
 A `waves` key in the `water` section gives the water a normal map of its ripple pattern, so that light glints on the crests and the shading moves with the view. **No profile in this folder sets it.** It needs `water.ripple`.
@@ -156,7 +165,87 @@ Both are style options inside `furniture`; without them there are none.
 - **Signs:** each mapped give-way or stop point becomes a sign beside the road, `setback_m` beyond its edge, facing the drivers it is for.
 - **Which side:** the side drivers keep to in the build's region (its `traffic_side`), not a style key.
 - **Bicycle stands:** placed like other mapped furniture. `single` is used where the map gives a capacity of 1 or 2; everything else gets `default`.
-- **Not drawn:** traffic signals.
+- **Traffic signals:** a separate option, below.
+
+## Traffic signals (workstream H, ADR 0122)
+
+A style option inside `furniture`; without it there are none.
+
+```json
+"furniture": {
+  "signals": {"setback_m": 0.5}
+}
+```
+
+- **Where:** one pole beside the road for each approach, `setback_m` beyond the road's edge, on the side drivers keep to, facing them.
+  - A mapped signal with a direction gets its pole at that point.
+  - A signal mapped as one point at a junction gets one pole on each street that ends there, `stop_back_m` (default 2 m) before the crossing street.
+- **Which model:** it follows the country of the build's region, from `furniture/library/signals.json` (`default`, `US`, `FR`). It is not a style key, because a style can be used in any region.
+- **Override:** `"model": "traffic_signal_fr"` forces one library model. An unknown name fails the build.
+- **Keeping left:** a model whose shape depends on the side of the road (the US mast arm) is mirrored where the region keeps left.
+- **Not drawn:** pedestrian signals, a second head on the far side, and a lit phase.
+
+## Small street objects (workstream H, ADR 0124)
+
+More mapped classes can be named in `furniture.classes`; no shipped style names them.
+
+```json
+"furniture": {
+  "classes": {
+    "fire_hydrant": "fire_hydrant",
+    "post_box": "post_box",
+    "drinking_water": "drinking_fountain",
+    "vending_machine": "vending_machine",
+    "information": "information_board",
+    "recycling": "recycling_bin",
+    "waste_disposal": "waste_container",
+    "charging_station": "charging_station",
+    "street_cabinet": "street_cabinet",
+    "utility_pole": "power_pole"
+  }
+}
+```
+
+- **Placed like other mapped furniture:** moved off the carriageway, facing the nearest street.
+- **Country models:** a general model gives way to the one for the country of the build's region, from `furniture/library/countries.json`. `fire_hydrant` becomes the yellow cover plate of an underground hydrant in NZ, GB, IE and AU. `post_box` becomes a blue box on legs in US, a red pillar in GB and a yellow box in 12 countries.
+- **Forcing one look:** name the specific model (`post_box_us`, `fire_hydrant_plate`); only general names are swapped.
+- **Not drawn yet:** gates, lift gates and blocks, which need a rule that puts them across the way.
+
+## Gates across the way (workstream H, ADR 0125)
+
+A style option inside `furniture`; without it there are none.
+
+```json
+"furniture": {
+  "gates": {
+    "classes": {
+      "gate": {"default": "gate", "wide": "gate_wide"},
+      "swing_gate": "gate_wide",
+      "lift_gate": "lift_gate",
+      "block": "barrier_block",
+      "cycle_barrier": "cycle_barrier"
+    }
+  }
+}
+```
+
+- **Where:** on the centreline of the way the point is mapped on (any class, service roads and footways included), lying across it. A point more than `snap_m` (default 1 m) from every way is left out.
+- **Which model:** `wide` on a way for vehicles, `default` on a way for people on foot or on bicycles. A plain string gives one model everywhere.
+- **Limits:** one width for each model, every gate closed, and a fence is not opened where a gate stands in it.
+
+## Openings at mapped gates (ADR 0126)
+
+A style option inside `barrier`; without it a mapped fence runs through its gates.
+
+```json
+"barrier": {
+  "gate_gap_m": {"gate": 3.8, "swing_gate": 3.8, "lift_gate": 4.0, "foot": 1.2}
+}
+```
+
+- **What:** a mapped barrier is cut for this width at each mapped gate within 1 m of it. One number serves every gate; a map gives a width by class, and `foot` is the width for a gate on a footway, path or cycleway.
+- **Not opened:** generated (parcel-inferred) barriers, and anything at a block, bollard or cycle barrier.
+- **With `furniture.gates`:** keep the widths in step with the gate models (3.8 m and 1.2 m).
 
 ## Overhead wires (workstream H, ADR 0123)
 

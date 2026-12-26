@@ -33,7 +33,7 @@ from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.furniture import cars, rules, wires
 from three_dgeo_tiles.furniture import models as fm
-from three_dgeo_tiles.layout import street_surfaces
+from three_dgeo_tiles.layout import apply_street_widths, street_surfaces, street_widths
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
 from three_dgeo_tiles.surfaces import DemSampler, TerrainSampler
@@ -137,6 +137,17 @@ class FurnitureStage:
             fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
         if style_of(ctx).section(SECTION).get("signs") is not None:
             fp["signs"] = rules.SIGNS_VERSION  # only with the key (ADR 0121)
+        if style_of(ctx).section(SECTION).get("gates") is not None:
+            fp["gates"] = rules.GATES_VERSION  # only with the key (ADR 0125)
+        signals = style_of(ctx).section(SECTION).get("signals")
+        if signals is not None:  # only with the key (ADR 0122)
+            # the country map is library data: a change to it must rebuild
+            fp["signals"] = {
+                "version": rules.SIGNALS_VERSION,
+                "model": fm.signal_model(
+                    crs.region().country, signals.get("model"), crs.region().traffic_side
+                ),
+            }
         if style_of(ctx).section(SECTION).get("wires") is not None:
             fp["wires"] = wires.WIRES_VERSION  # only with the key (ADR 0123)
         return fp
@@ -153,7 +164,12 @@ class FurnitureStage:
         grid, aoi = ctx.grid, ctx.aoi.nztm
         halo = aoi.buffer(float(spec.get("margin_m", 30.0)))
 
-        transport = _rows(feats.dir / feats.outputs["transport"]["file"])
+        transport = list(
+            apply_street_widths(
+                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]),
+                street_widths(terr),
+            ).to_dict("records")
+        )
         widths, default_w = road["width_by_class"], float(road["default_width_m"])
         lines = rules.street_lines(transport, widths, default_w, clip=halo)
         streets = street_surfaces(transport, widths, default_w, clip=halo)
@@ -161,6 +177,9 @@ class FurnitureStage:
         entry = ctx.entry_by_role("infrastructure", required=False)
         records = ov.read_records(ctx.asset_file(entry)) if entry is not None else []
         items = rules.mapped_items(records, spec, aoi, streets, [g for *_, g in lines])
+        # A general model gives way to the one its country uses (ADR 0124).
+        country = crs.region().country
+        items = [replace(it, model=fm.country_model(it.model, country)) for it in items]
 
         sign_spec = spec.get("signs")
         if sign_spec:  # ADR 0121
@@ -170,6 +189,28 @@ class FurnitureStage:
                 for it in rules.sign_items(
                     records, sign_spec, aoi, lines, crs.region().traffic_side
                 )
+                if it.feature_id not in taken
+            ]
+        signal_spec = spec.get("signals")
+        if signal_spec:  # ADR 0122
+            taken = {it.feature_id for it in items}
+            model = fm.signal_model(
+                crs.region().country, signal_spec.get("model"), crs.region().traffic_side
+            )
+            items += [
+                it
+                for it in rules.signal_items(
+                    records, signal_spec, aoi, lines, model, crs.region().traffic_side
+                )
+                if it.feature_id not in taken
+            ]
+        gate_spec = spec.get("gates")
+        if gate_spec:  # ADR 0125
+            taken = {it.feature_id for it in items}
+            ways = rules.way_lines(transport, clip=halo)
+            items += [
+                it
+                for it in rules.gate_items(records, gate_spec, aoi, ways)
                 if it.feature_id not in taken
             ]
         lamp_spec = spec.get("rule_lamps")

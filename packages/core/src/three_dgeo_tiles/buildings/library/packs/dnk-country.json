@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "dnk-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "dnk-country",
  "name": "Denmark",
  "description": "The whole of Denmark: yellow and red brick bungalows and row houses under low fibre cement or tiled roofs, older red brick villas with steep tiled roofs, red brick city blocks, yellow brick park blocks, colour-washed market-town houses, and whitewashed, timber-framed and thatched farms.",
  "evidence": {
   "survey": "docs/reference/building-styles/DNK.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country survey (DNK.md, 24 sources). The weights of the house, row-house and apartment looks follow the building register's counts by type and construction period (2012, through the TABULA typology) and the register count of fibre cement roofs; forms and materials of the house types follow Danish house-type literature. Wall material shares, most brick and other colours and the shop, office, tower, industrial and farm classes are still the writer's judgement: Statistics Denmark's own tables could not be reached. Nothing is measured from a built site and no person has checked it. Confidence set to low when the pack was staged: the weights rest on building periods only; no wall or roof statistic was reached. Wall and roof colours of the commoner looks were then checked against 28 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/DNK.md); the other colours are still judgement."
+  "note": "Version 0.2.0, revised from the country survey (DNK.md, 24 sources). The weights of the house, row-house and apartment looks follow the building register's counts by type and construction period (2012, through the TABULA typology) and the register count of fibre cement roofs; forms and materials of the house types follow Danish house-type literature. Wall material shares, most brick and other colours and the shop, office, tower, industrial and farm classes are still the writer's judgement: Statistics Denmark's own tables could not be reached. Nothing is measured from a built site and no person has checked it. Confidence set to low when the pack was staged: the weights rest on building periods only; no wall or roof statistic was reached. Wall and roof colours of the commoner looks were then checked against 28 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/DNK.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -126,6 +126,21 @@
    "roof_forms": {
     "gable": 0.75,
     "hip": 0.2,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    15,
+    50
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

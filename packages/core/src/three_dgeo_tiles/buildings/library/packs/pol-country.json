@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "pol-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "pol-country",
  "name": "Poland",
  "description": "Poland: rendered block and brick houses, from the flat-roofed 'cube' of the 1960s to 1980s to today's catalogue houses with steep or many-hipped roofs of clay, concrete and pressed-metal tile; red-brick village houses and barns in the west and north, timber in the east; large-panel estates insulated and painted in pastels; many new developer blocks.",
  "evidence": {
   "survey": "docs/reference/building-styles/POL.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (POL.md, 25 sources, 4 of them statistics). What rests on statistics: the split of houses and of blocks of flats between building periods (2011 census, TABULA counts to 2010, first 2021 census results), the number of dwellings in a building, and the storeys of new houses. What is still judgement: how the looks share each period, every roof form, roof covering and wall finish (no Polish statistic records them), the colours other than those checked against photographs (below), all window figures, and the whole of the attached, shop, office, tower, shed and farm classes. Confidence stays low for that reason. Nothing is measured from a built site and no person has checked it. The formerly Prussian west and north, the centre and the east are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 35 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/POL.md); the other colours are still judgement."
+  "note": "Second draft of a country-wide pack, revised from the country survey (POL.md, 25 sources, 4 of them statistics). What rests on statistics: the split of houses and of blocks of flats between building periods (2011 census, TABULA counts to 2010, first 2021 census results), the number of dwellings in a building, and the storeys of new houses. What is still judgement: how the looks share each period, every roof form, roof covering and wall finish (no Polish statistic records them), the colours other than those checked against photographs (below), all window figures, and the whole of the attached, shop, office, tower, shed and farm classes. Confidence stays low for that reason. Nothing is measured from a built site and no person has checked it. The formerly Prussian west and north, the centre and the east are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 35 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/POL.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -127,6 +127,21 @@
     "gable": 0.88,
     "shed": 0.08,
     "hip": 0.04
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.92,
+    "shed": 0.08
    },
    "pitch_deg": [
     15,

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "zaf-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "zaf-country",
  "name": "South Africa",
  "description": "Country-wide draft revised from the survey: the small government subsidy house, face-brick and plastered single-storey suburban houses, older township houses, owner-built village houses and corrugated-iron shacks, most of them under corrugated iron and the rest under concrete tile; walled townhouse complexes, walk-up flats, strip malls and veranda shops, brick factories and steel sheds, and farmhouses with a stoep.",
  "evidence": {
   "survey": "docs/reference/building-styles/ZAF.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/ZAF.md). Resting on statistics: households by dwelling type in the 2022 census and the 2023 household survey (zaf-1, zaf-3), the share in subsidised houses (zaf-4) and roof and wall materials (zaf-2, zaf-5, zaf-6), which set the weights of the subsidy house and the shack and the balance of iron, tile and asbestos roofs among the house looks. Resting on literature: the subsidy house's plan (zaf-19, zaf-20), townhouse complexes (zaf-21, zaf-23, zaf-24), estate styles (zaf-22) and new building in the metros by type (zaf-12). Still judgement: face brick against plaster, roof forms, the colours other than those checked against photographs (below), every window and size, and all shop, office, shed and commercial farm looks. Confidence stays low because the apartment and townhouse weights rest on no statistics: the census counts of flats and townhouses could not be opened. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 28 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ZAF.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/ZAF.md). Resting on statistics: households by dwelling type in the 2022 census and the 2023 household survey (zaf-1, zaf-3), the share in subsidised houses (zaf-4) and roof and wall materials (zaf-2, zaf-5, zaf-6), which set the weights of the subsidy house and the shack and the balance of iron, tile and asbestos roofs among the house looks. Resting on literature: the subsidy house's plan (zaf-19, zaf-20), townhouse complexes (zaf-21, zaf-23, zaf-24), estate styles (zaf-22) and new building in the metros by type (zaf-12). Still judgement: face brick against plaster, roof forms, the colours other than those checked against photographs (below), every window and size, and all shop, office, shed and commercial farm looks. Confidence stays low because the apartment and townhouse weights rest on no statistics: the census counts of flats and townhouses could not be opened. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 28 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ZAF.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3178,6 +3178,21 @@
    "roof_forms": {
     "gable": 0.55,
     "hip": 0.25,
+    "shed": 0.2
+   },
+   "pitch_deg": [
+    7,
+    30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.8,
     "shed": 0.2
    },
    "pitch_deg": [

@@ -1,0 +1,27 @@
+{
+  "_note": "For a model, the model that stands for it in a country (ADR 0124). Keys are ISO 3166-1 alpha-2 codes, as a region's country; a country not listed keeps the model. Only general model names have entries, so a style that names a country's model directly keeps it everywhere.",
+  "models": {
+    "fire_hydrant": {
+      "AU": "fire_hydrant_plate",
+      "GB": "fire_hydrant_plate",
+      "IE": "fire_hydrant_plate",
+      "NZ": "fire_hydrant_plate"
+    },
+    "post_box": {
+      "AT": "post_box_yellow",
+      "BR": "post_box_yellow",
+      "CH": "post_box_yellow",
+      "CY": "post_box_yellow",
+      "DE": "post_box_yellow",
+      "ES": "post_box_yellow",
+      "FR": "post_box_yellow",
+      "GB": "post_box_pillar",
+      "GR": "post_box_yellow",
+      "LU": "post_box_yellow",
+      "SE": "post_box_yellow",
+      "TR": "post_box_yellow",
+      "UA": "post_box_yellow",
+      "US": "post_box_us"
+    }
+  }
+}

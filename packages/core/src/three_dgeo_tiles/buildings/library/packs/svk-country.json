@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "svk-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "svk-country",
  "name": "Slovakia",
  "description": "Slovakia: 88% of the 1.23 million houses are family houses and they hold 49% of the dwellings; 46% of dwellings are in apartment buildings, of which 44% are large-panel. The pack is rendered masonry houses, above all the two-storey square house of the 1960s to 1980s (flat-roofed 'kocka' or low pyramid roof), older long single-storey village houses, and bungalows and attic houses since 2000; insulated and repainted panel estates; a few log houses in the north.",
  "evidence": {
   "survey": "docs/reference/building-styles/SVK.md",
   "confidence": "medium",
-  "note": "Revised from the country-level survey (SVK.md, 24 sources, 7 of them statistics). What rests on statistics: the 2021 census as reported by the Statistical Office and by the public broadcaster (houses by type, period of construction and bearing material; dwellings by type of building) sets the weights between house eras (18% of houses from before 1946, 29% from 1961-1980, 17% from 2001-2020) and the 3% share of timber; the count of panel apartment buildings sets the panel share of the apartment class. What is still judgement: the split inside each era (flat against pyramid roof on the square house, bungalow against attic house), the attached class as a whole, every non-residential weight, and most colours, all sizes and window figures. The census tables themselves could not be opened (the data pages returned no data), so the figures are headline values and two period bands (1946-1960, 1981-2000) are not known separately. No person has checked the pack. Regions are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 27 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SVK.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey (SVK.md, 24 sources, 7 of them statistics). What rests on statistics: the 2021 census as reported by the Statistical Office and by the public broadcaster (houses by type, period of construction and bearing material; dwellings by type of building) sets the weights between house eras (18% of houses from before 1946, 29% from 1961-1980, 17% from 2001-2020) and the 3% share of timber; the count of panel apartment buildings sets the panel share of the apartment class. What is still judgement: the split inside each era (flat against pyramid roof on the square house, bungalow against attic house), the attached class as a whole, every non-residential weight, and most colours, all sizes and window figures. The census tables themselves could not be opened (the data pages returned no data), so the figures are headline values and two period bands (1946-1960, 1981-2000) are not known separately. No person has checked the pack. Regions are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 27 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SVK.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -128,6 +128,21 @@
     "gable": 0.88,
     "shed": 0.08,
     "hip": 0.04
+   },
+   "pitch_deg": [
+    15,
+    42
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.92,
+    "shed": 0.08
    },
    "pitch_deg": [
     15,

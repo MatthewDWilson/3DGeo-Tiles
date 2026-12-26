@@ -1,6 +1,6 @@
 # ADR 0123: Overhead wires between mapped poles (H3)
 
-- **Status:** proposed. It changes products when the key is on and adds a writer capability, so the owner looks before the merge.
+- **Status:** accepted (the owner on hub #41, 26 December 2026, answering P2-44: "all look good and are approved"). It changes products when the key is on and adds a writer capability.
 - **Date:** 2026-12-26
 - **Related:** ADR 0112 (street furniture), ADR 0120 (opt-in budget), ADR 0124 (small street objects)
 

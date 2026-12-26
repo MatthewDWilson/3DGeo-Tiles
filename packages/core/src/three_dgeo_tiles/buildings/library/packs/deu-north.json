@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "deu-north",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "deu-north",
  "name": "North German coast and plain, Germany",
  "description": "Schleswig-Holstein, Hamburg, Bremen, Lower Saxony and Mecklenburg-Vorpommern: red and dark clinker-faced houses, rows and blocks under steep red or anthracite tiled roofs, thatch on the coasts and heaths, the Bremen house, clinker estates and offices of the 1920s, brick hall farms and Frisian Gulf houses.",
  "evidence": {
   "survey": "docs/reference/building-styles/DEU.md",
   "confidence": "low",
-  "note": "The region row is medium confidence, but every class row is literature plus judgement and no share is a counted regional statistic, so the pack is low. Brick against render follows the survey rows (which lean on the IWU survey's North part, pooled with North Rhine-Westphalia). Roof materials, forms, all colours, windows, doors and every tower look are judgement. Second pack of the country: looks that also fit here are copied from deu-rhine-ruhr with the same ids. No web request was made for this pack: it rests on the survey page and tables in the repository and on the writer's own knowledge. Nothing is measured from a built site and no person has checked it."
+  "note": "The region row is medium confidence, but every class row is literature plus judgement and no share is a counted regional statistic, so the pack is low. Brick against render follows the survey rows (which lean on the IWU survey's North part, pooled with North Rhine-Westphalia). Roof materials, forms, all colours, windows, doors and every tower look are judgement. Second pack of the country: looks that also fit here are copied from deu-rhine-ruhr with the same ids. No web request was made for this pack: it rests on the survey page and tables in the repository and on the writer's own knowledge. Nothing is measured from a built site and no person has checked it. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -129,6 +129,21 @@
    "roof_forms": {
     "gable": 0.67,
     "hip": 0.28,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    40,
+    55
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

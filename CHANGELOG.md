@@ -2,9 +2,133 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.149.0] — 2026-12-26
+## [0.182.0] — 2026-12-26
 
 - Overhead wires (workstream H, ADR 0123): the style key `furniture.wires` draws three sagging wires between mapped power poles, wherever two consecutive points of a mapped minor line both lie on a drawn pole; those poles turn so that the cross-arm lies across the line. The wires are a plain mesh in the furniture tile (a new `plain=` argument of the instanced tile writer; tiles without wires are byte-identical), and each span is a furniture feature. No shipped style sets the key, so products are unchanged without it. With it: Porirua gains 153 spans and 0.68 MB (+0.5%).
+
+## [0.181.0] — 2026-12-26
+
+- Openings at mapped gates (ADR 0126): the style key `barrier.gate_gap_m` cuts a mapped fence, wall or hedge at each mapped gate within 1 m of it, by one width or by a width for each gate class, with a narrower one for gates on foot ways. No shipped style sets the key, so products are unchanged without it. With it: 59, 2 and 7 openings on the three test sites.
+
+## [0.180.0] — 2026-12-26
+
+- Gates across the way (workstream H, ADR 0125; furniture library 0.6.0): the style key `furniture.gates` puts a mapped gate, barrier arm, block or cycle barrier on the centreline of the way it is mapped on, lying across it. Five new generated models: a pedestrian gate, a vehicle gate (used on ways for vehicles), a lowered barrier arm, a concrete block and a staggered cycle barrier. No shipped style sets the key, so products are unchanged without it. With it: 43 to 97 KB a product on the three test sites. A fence drawn through a gate is not opened yet.
+
+## [0.179.0] — 2026-12-26
+
+- Small street objects (workstream H, ADR 0124; furniture library 0.5.0): 13 new generated models, so that a style can name nine more mapped classes in `furniture.classes`: fire hydrant, post box, drinking water, vending machine, information board, recycling, waste disposal, charging station and street cabinet (and `utility_pole` with the existing power pole). A general model gives way to the model for the country of the build's region (`furniture/library/countries.json`): a hydrant is a yellow cover plate in New Zealand, Britain, Ireland and Australia and a red pillar elsewhere; a post box is a red box on a post by default, a blue box on legs in the United States, a red pillar in Britain and a yellow box in 12 countries. No shipped style names the new classes, so products are unchanged without them. With them: 27 to 154 KB a product on the three test sites.
+
+## [0.178.0] — 2026-12-26
+
+- Traffic signals (workstream H, ADR 0122; furniture library 0.4.0): the style key `furniture.signals` places a signal pole for each approach of a mapped signal, beside the road on the side drivers keep to, facing them. The model follows the country of the build's region (`furniture/library/signals.json`): a generic post by default, a mast arm with yellow heads for the United States (mirrored where traffic keeps left), a backboard with a repeater head for France; a style may override it with `furniture.signals.model`. No shipped style sets the key, so products are unchanged without it. With it: 32 to 46 KB a product on the three test sites.
+
+## [0.177.0] — 2026-12-27
+
+- Building-style survey (workstream I): ADR 0130 answers the survey's eight method questions. The class tables gain three columns, `stock_basis`, `evidence_detail` and `wall_basis`, which the join script checks, filled row by row from each note (1,170, 296 and 171 of 1,498 rows). FINDINGS.md marks the regional packs, step 3 and the method questions done. Documentation and survey tables only.
+## [0.176.0] — 2026-12-26
+
+- Tree library 1.25.0: a Malaysian rainforest batch of five generated forms (owner, hub #47), from the M12 agent's sourced form report: red meranti and seraya (Shorea), kapur (Dryobalanops), chengal (Neobalanocarpus) and a Hopea subcanopy tree; Anisoptera joins keruing. Taxa 1.19.0.
+
+## [0.175.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.30.0): every pack's `no_lidar` gains an `outbuilding` entry, so the ADR 0115 step 3 templates (#219) also cover unobserved sheds, garages and stores when a style names a pack. One storey (a tenth two) of 2.6 m, with the roof forms of the pack's farm buildings and hip counted as gable. This is judgement, and each pack note says so. Products unchanged unless a style names a pack.
+
+## [0.174.0] — 2026-12-27
+
+- Tree library 1.24.0: seventeen generated iconic forms (owner's second iconic list, hub #47), each chosen by its taxon: kauri (mature and ricker), nīkau, quiver tree, sausage tree, umbrella thorns, wax palm, ombú, silk floss tree, tualang, keruing, bristlecone pines, Montezuma cypress, dragon blood tree and pandanus; taxa 1.18.0. The mature kauri was reworked to the owner's review: a stout, clean 6–7 m trunk that divides smoothly into limbs at 40–45°, with a continuous bushy crown from just above the limbs upwards.
+
+## [0.173.0] — 2026-12-27
+
+- ADR 0115 step 3, part 2: template buildings for unobserved footprints. With a pack in the style and `buildings.unobserved.mode: procedural`, a footprint the LiDAR does not confirm becomes its pack's typical building: a pitched LoD2 template (shed, gable or hip) on the footprint's rectangle, scaled to its area. It stays a flat LoD1 block, at the pack's height, when the form drawn is flat, the footprint has holes or more than one part, it fills less than 0.85 of its rectangle, or the rectangle would stand more than 0.08 outside it. Neighbours' median height still wins; the city model writes each template as a closed LoD2 Solid (val3dity-checked on the fixture). Without a pack, products are unchanged.
+
+## [0.172.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.29.0): eight regional packs for India (Himalaya, north, Ganges plain, east, north-east, west, centre, south), from a new regional survey (`docs/reference/building-styles/IND-REGIONAL.md`). It rests on the census 2011 state shares already recorded, because no new state table could be read. Opt-in; `ind-country` stays. Products unchanged unless a style names one of these packs.
+
+## [0.171.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.28.0): seven regional packs for China (north-east, north, north-west, Yangtze, south coast, south-west, Tibet), from a new regional survey (`docs/reference/building-styles/CHN-REGIONAL.md`, the 2010 census by province). The owner approved regional packs for China and India only. Opt-in; `chn-country` stays. Products unchanged unless a style names one of these packs.
+## [0.170.0] — 2026-12-26
+
+- **Street widths measured from the ground model (workstream H, ADR 0128; the owner's direction on hub #41).** On a site whose ground model has a grid of 1 m or finer, each street without a mapped width is measured kerb to kerb, and every layer uses that width in place of the class width where both gutters show. On by default; `road.measured_width: false` in a style switches it off. **This changes the products of LiDAR sites:** 15% to 31% of street length is measured at the three evidence sites, and those streets are drawn a median 1.0 to 5.0 m wider. New: `native_res_m` on ground model sources and lock entries, and `layers/terrain/street_widths.parquet` in the product.
+
+## [0.169.0] — 2026-12-27
+
+- ADR 0115 step 3, part 1 (workstream I): template functions for unobserved buildings in `buildings/templates.py`. They fit the footprint's rectangle and give its rectangularity and overhang, draw storeys, roof form and pitch from a pack's `no_lidar` entry, set the eaves height (neighbours first), and place a closed flat, shed, gable or hip solid on the footprint. The ADR gains a step-3 amendment. Nothing calls them yet; the Phase 2 agent wires them in next. Products unchanged.
+## [0.168.0] — 2026-12-27
+
+- Building styles (workstream I): `FINDINGS.md` brought up to date. The dry-stone house, the rendered trano gasy and the second photo pass are marked done, and the regional-packs item is marked as waiting for the owner. Documentation only.
+
+## [0.167.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.27.0): measured balcony colours for Malta's closed timber balconies (the first use of the balcony fields), and Sana'a's facade colour with its gypsum tracery for Yemen. Products unchanged.
+
+## [0.166.0] — 2026-12-27
+
+- Building style library 0.26.0: optional `balcony.form` (`open`, the default, or `enclosed`) and `balcony.palette` in the look schemas, for the balcony renderer to come (ADR 0115 amendment). No look uses them and nothing draws balconies yet, so products are unchanged.
+
+## [0.165.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.25.0): two new looks, a white-rendered Merina house for Madagascar and a Minsk brick tower for Belarus, and a dry-stone shepherds' winter station for Kyrgyzstan. Products unchanged unless a style names one of these packs.
+
+## [0.164.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.24.0): the second photo pass for the Pacific and Sahel packs and four thin New Zealand areas, with half-share colour corrections. Products unchanged unless a style names one of these packs.
+## [0.163.0] — 2026-12-26
+
+- Documentation (workstream H): `docs/STREET-REALISM-FINDINGS.md`, the findings and limitations of street-level realism in one place, with a checklist for the review at the end. Asked for by the owner. Products unchanged. The OpenStreetMap coverage list now shows `highway=traffic_signals` as optional, and notes that street lamps can also be placed by rule.
+
+## [0.162.0] — 2026-12-26
+
+- OpenStreetMap coverage list and page (`docs/reference/osm-coverage.md` and `.json`, generated by `scripts/catalogue/osm_coverage.py`, the owner's patch from hub #41): which OSM tags the pipeline draws, receives, or leaves out. Docs and a script; products unchanged.
+
+## [0.161.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.23.0): a second photo pass for nine countries whose first pass was too thin (Côte d'Ivoire, Kuwait, Ethiopia, Zimbabwe, Lebanon, Oman, Tajikistan, Afghanistan, Malawi), with half-share colour corrections. Products unchanged unless a style names one of these packs.
+
+## [0.160.0] — 2026-12-27
+
+- Building style packs reach the buildings stage (ADR 0115 step 2): a style may name a pack (`building.pack: {"id": ..., "min_confidence": ...}`); a building whose archetype or facade group the pack covers gets a look, which sets its facade, door and unobserved roof fallback colours (after the orthophoto and a calibrated profile's palette), and `style_choices` records `pack`, `look` and `wall_material`. The pack's content hash enters the buildings fingerprint only when a pack is named. Styles that name no pack give unchanged output (pinned by tests). Opt-in: no shipped style names a pack.
+
+## [0.159.0] — 2026-12-27
+
+- Building styles (workstream I): `docs/reference/building-styles/FINDINGS.md`, the workstream's findings, the limits of its evidence and of what renders today, and the open items for the end-of-work review. Docs only.
+
+## [0.158.0] — 2026-12-26
+
+- Documentation (workstream H): a research note with a figure. Street cross-sections from ground LiDAR points and from the 1 m ground model show that the modelled streets, drawn at their class width, are too narrow in central Christchurch (about 13 m kerb to kerb against 6 to 8 m) and on unclassified streets (about 10 m against 6 m), and about right on residential streets (8 m against 7 m). Products unchanged.
+
+## [0.157.0] — 2026-12-26
+
+- Documentation (workstream H, ADR 0127): a spike of orthophoto detail on paved and bare ground is recorded as tried and not adopted, with its numbers and pictures. Products unchanged.
+
+## [0.156.0] — 2026-12-27
+
+- Building styles (workstream I, library 0.22.0): measured plinth-band colours as base palettes for Guatemala, the Dominican Republic and El Salvador; the China survey's note on a re-read census table corrected (the re-read returned garbled text, so the figures were not re-confirmed). Products unchanged.
+
+## [0.154.0] — 2026-12-26
+
+- Building style library 0.21.0: an optional `base.palette` in the look schemas, for painted plinth bands that vary from house to house along a street (ADR 0115 amendment). Precedence `colour` > `palette` > `lightness`; `colour` and `palette` together are refused. No look uses it and nothing draws `base` yet, so products are unchanged.
+
+## [0.153.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.20.0): five New Zealand regional packs revised from the New Zealand survey; all six regional packs are now surveyed and photo-checked. Products unchanged.
+
+## [0.152.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.19.0): wall and roof colours of the six New Zealand regional packs checked against Wikimedia Commons photographs and corrected where the evidence allows. Products unchanged.
+
+## [0.151.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.18.0): a measured precast-panel mid-grey added to two shared looks. Products unchanged.
+
+## [0.150.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.17.0): wall and roof colours of the last 14 country packs (Fiji, Papua New Guinea, Solomon Islands, Vanuatu, Samoa, Tonga, Burkina Faso, DR Congo, Libya, Mali, Sudan, Yemen, the United Arab Emirates, Belarus) checked against Wikimedia Commons photographs and corrected where the evidence allows. All 128 country packs are now photo-checked. Products unchanged.
+
+## [0.149.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.16.0): wall and roof colours of 12 more country packs (Taiwan, Singapore, Myanmar, Mongolia, Uzbekistan, Kyrgyzstan, Iceland, Cyprus, Malta, Moldova, Tajikistan, Afghanistan) checked against Wikimedia Commons photographs and corrected where the evidence allows. 114 of the 128 country packs are now checked. Products unchanged.
 
 ## [0.148.0] — 2026-12-26
 

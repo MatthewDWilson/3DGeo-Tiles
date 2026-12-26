@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ukr-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "ukr-country",
  "name": "Ukraine",
  "description": "The whole country, weighted by where people live. Households are split evenly between flats and houses. The flats are in about 200,000 blocks, two thirds of them standard series of the 1960s to 1980s: five-storey brick and panel walk-ups, a third of them under low pitched roofs, then nine- to sixteen-storey panel blocks, and tall frame blocks since 2000. The house is single-storey, of white silicate or red brick, rendered block or stone, or whitewashed clay, under a hip or gable roof of grey wavy fibre-cement sheet, with metal tile on re-roofed and newer houses. The west has Central European street blocks and Carpathian timber houses; the centre and south keep whitewashed clay houses.",
  "evidence": {
   "survey": "docs/reference/building-styles/UKR.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/UKR.md). Resting on statistics: the even split of households between flats and houses and the age of dwellings (ukr-3, ukr-4), which set the weights of the house and apartment looks by era; the lead of fibre-cement roofs and brick walls (ukr-1, ukr-2). The material statistics are one unweighted 2012 sample that pools houses with flats, so their use per look is the reviser's apportioning. Resting on literature: the apartment series and their storeys (ukr-4, ukr-5, ukr-7, ukr-8), traditional houses and farmsteads (ukr-9 to ukr-12). Still judgement: brick against panel in the blocks, white against red brick in houses, every window and size, and all shop, office, industrial and tower looks, for which the survey found nothing. The pack describes the stock before 2022 and says nothing of war damage. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 30 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/UKR.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/UKR.md). Resting on statistics: the even split of households between flats and houses and the age of dwellings (ukr-3, ukr-4), which set the weights of the house and apartment looks by era; the lead of fibre-cement roofs and brick walls (ukr-1, ukr-2). The material statistics are one unweighted 2012 sample that pools houses with flats, so their use per look is the reviser's apportioning. Resting on literature: the apartment series and their storeys (ukr-4, ukr-5, ukr-7, ukr-8), traditional houses and farmsteads (ukr-9 to ukr-12). Still judgement: brick against panel in the blocks, white against red brick in houses, every window and size, and all shop, office, industrial and tower looks, for which the survey found nothing. The pack describes the stock before 2022 and says nothing of war damage. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 30 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/UKR.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -130,6 +130,21 @@
    "roof_forms": {
     "gable": 0.65,
     "hip": 0.25,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
     "shed": 0.1
    },
    "pitch_deg": [

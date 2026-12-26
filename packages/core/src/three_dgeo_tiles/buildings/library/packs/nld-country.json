@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nld-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "nld-country",
  "name": "Netherlands",
  "description": "The Netherlands as a whole: brick row houses and semi-detached pairs under steep tiled roofs, interwar brown brick with deep eaves, walk-up and gallery-access blocks of every decade since 1900, recent brick blocks in many shades, black barn-style houses and thatch in the countryside, hall farms, long farms and the head-neck-body farms of the north.",
  "evidence": {
   "survey": "docs/reference/building-styles/NLD.md",
   "confidence": "medium",
-  "note": "Second draft, revised from the country survey (NLD.md). The weights of the house and apartment looks rest on statistics: dwellings by type and period (nld-1, nld-4) and by access type (nld-4). Shop weights use the size classes of shop units (nld-5). Brick is taken as the wall of nine houses in ten from descriptions, not from a count; roof tiles, the colours other than those checked against photographs (below), windows and sizes are judgement, and so are offices, towers, industrial buildings and the split between farm types. Nothing is measured from a built site. Weights follow dwellings, so the Randstad and the row-house estates count most. Greenhouses (10,000 ha under glass, nld-7) and the green timber houses of the Zaan district are left out. Wall and roof colours of the commoner looks were then checked against 27 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NLD.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country survey (NLD.md). The weights of the house and apartment looks rest on statistics: dwellings by type and period (nld-1, nld-4) and by access type (nld-4). Shop weights use the size classes of shop units (nld-5). Brick is taken as the wall of nine houses in ten from descriptions, not from a count; roof tiles, the colours other than those checked against photographs (below), windows and sizes are judgement, and so are offices, towers, industrial buildings and the split between farm types. Nothing is measured from a built site. Weights follow dwellings, so the Randstad and the row-house estates count most. Greenhouses (10,000 ha under glass, nld-7) and the green timber houses of the Zaan district are left out. Wall and roof colours of the commoner looks were then checked against 27 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NLD.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -2960,6 +2960,21 @@
    "roof_forms": {
     "gable": 0.7,
     "hip": 0.25,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    15,
+    50
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

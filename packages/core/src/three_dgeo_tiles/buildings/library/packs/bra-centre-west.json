@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "bra-centre-west",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "bra-centre-west",
  "name": "Centre-West Brazil and Tocantins",
  "description": "Goias, Mato Grosso, Mato Grosso do Sul and Tocantins: young grid towns of single-storey rendered houses on wide lots with a veranda or carport, tiled or sheeted roofs with few slabs, twinned programme houses, almost no dense self-built fabric, towers in Goiania and Cuiaba, and large metal farm sheds and grain stores.",
  "evidence": {
   "survey": "docs/reference/building-styles/BRA.md",
   "confidence": "low",
-  "note": "Wall-finish and roof-structure shares come from PNAD Continua 2025 for all dwellings in the region's states, storeys from the 2010 census favela survey and the GEM model, as compiled in the survey page. Rendered masonry is 0.92 of dwellings, slab-only roofs 0.02; every surveyed favela dwelling was single-storey in 2010. The survey found no regional literature, so this is its least certain region. Roof forms, the clay tile / fibre cement / metal split, every colour, windows, doors, porches and all non-residential looks are judgement. No web request was made for this pack: it rests on the survey in the repository and the writer's own knowledge. Nothing is measured from a product, and no person has checked it."
+  "note": "Wall-finish and roof-structure shares come from PNAD Continua 2025 for all dwellings in the region's states, storeys from the 2010 census favela survey and the GEM model, as compiled in the survey page. Rendered masonry is 0.92 of dwellings, slab-only roofs 0.02; every surveyed favela dwelling was single-storey in 2010. The survey found no regional literature, so this is its least certain region. Roof forms, the clay tile / fibre cement / metal split, every colour, windows, doors, porches and all non-residential looks are judgement. No web request was made for this pack: it rests on the survey in the repository and the writer's own knowledge. Nothing is measured from a product, and no person has checked it. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -1093,6 +1093,21 @@
    "roof_forms": {
     "gable": 0.65,
     "hip": 0.25,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.9,
     "shed": 0.1
    },
    "pitch_deg": [

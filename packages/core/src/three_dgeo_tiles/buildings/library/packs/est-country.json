@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "est-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "est-country",
  "name": "Estonia",
  "description": "Estonia: boarded timber houses old and new, white sand-lime-brick houses and row houses of the Soviet years, large-panel estates in Tallinn, Tartu and the north-east, two-storey wooden apartment houses in the older suburbs, limestone and fieldstone farm buildings; sheet-metal and fibre-cement roofs rather than tile.",
  "evidence": {
   "survey": "docs/reference/building-styles/EST.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country survey (EST.md, 30 sources, 7 of them statistics). The census of 2021 stands behind the counts of houses and blocks and, by derivation from sentences in its releases, behind the age shares of houses and flats; the 30% of pre-war houses and the 61% of timber houses come from a paper and a university news item that report register figures. The census tables by period could not be read, and no statistic of wall or roof material exists apart from those two figures, so confidence stays low. The split between looks of one period, all sizes and windows, and all row-house, shop, office, industrial and farm weights are judgement. Nothing is measured from a built site and no person has checked it. Tallinn and its ring hold about a third of the people and weigh accordingly. Wall and roof colours of the commoner looks were then checked against 20 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/EST.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country survey (EST.md, 30 sources, 7 of them statistics). The census of 2021 stands behind the counts of houses and blocks and, by derivation from sentences in its releases, behind the age shares of houses and flats; the 30% of pre-war houses and the 61% of timber houses come from a paper and a university news item that report register figures. The census tables by period could not be read, and no statistic of wall or roof material exists apart from those two figures, so confidence stays low. The split between looks of one period, all sizes and windows, and all row-house, shop, office, industrial and farm weights are judgement. Nothing is measured from a built site and no person has checked it. Tallinn and its ring hold about a third of the people and weigh accordingly. Wall and roof colours of the commoner looks were then checked against 20 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/EST.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -127,6 +127,21 @@
     "gable": 0.88,
     "shed": 0.08,
     "hip": 0.04
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.92,
+    "shed": 0.08
    },
    "pitch_deg": [
     15,
