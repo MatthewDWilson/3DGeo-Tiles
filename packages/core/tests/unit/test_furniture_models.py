@@ -114,6 +114,7 @@ def test_signal_model_follows_the_country() -> None:
     assert doc["default"] in fm.GENERATED_MODELS
     assert all(len(c) == 2 and c.isupper() for c in doc["by_country"])
     assert set(doc["by_country"].values()) <= set(fm.GENERATED_MODELS)
+    assert {*doc["keep_left"], *doc["keep_left"].values()} <= set(fm.GENERATED_MODELS)
     table = fm.model_table()
     assert all(
         table[m]["class"] == "traffic_signals"

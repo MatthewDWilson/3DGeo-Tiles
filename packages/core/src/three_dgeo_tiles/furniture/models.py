@@ -495,10 +495,10 @@ def signal_model(country: str, override: str | None = None, traffic_side: str = 
     so that a mast arm reaches over the road."""
     doc = signal_models()
     name = override or doc["by_country"].get(country.upper(), doc["default"])
+    if name in GENERATED_MODELS and traffic_side == "left":
+        name = doc["keep_left"].get(name, name)
     if name not in GENERATED_MODELS:
         raise ValueError(f"furniture: unknown signal model {name!r}")
-    if traffic_side == "left":
-        name = doc["keep_left"].get(name, name)
     return str(name)
 
 
