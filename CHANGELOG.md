@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.154.0] — 2026-12-26
+
+- Building style library 0.20.0: an optional `base.palette` in the look schemas, for painted plinth bands that vary from house to house along a street (ADR 0115 amendment). Precedence `colour` > `palette` > `lightness`; `colour` and `palette` together are refused. No look uses it and nothing draws `base` yet, so products are unchanged.
+
 ## [0.152.0] — 2026-12-26
 
 - Building styles (workstream I, library 0.19.0): wall and roof colours of the six New Zealand regional packs checked against Wikimedia Commons photographs and corrected where the evidence allows. Products unchanged.

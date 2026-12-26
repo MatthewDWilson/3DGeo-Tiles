@@ -159,3 +159,13 @@ Facade rendering is the last item on `procgen`'s list. So that packs can be revi
 - Packs are small JSON files, so many regions cost little. The cost is in tiles: looks per archetype are capped so that a tile's texture stays inside the budget.
 - The survey's classes and the pipeline's archetypes are tied together by this format; the survey README gives the mapping.
 - A pack is a prior, not a measurement. Its looks say what is typical of a region, and each building still gets a generated facade (`synthetic_appearance` stays 1).
+
+## Amendment, 26 December 2026: a base palette
+
+Agreed between `styles` (proposal) and the Phase 2 agent (schema owner); `procgen` is told, as the agent that will draw `base`.
+
+- **Why:** the photo notes found painted plinth bands on town and colonial houses in eight Latin American packs (among them Uruguay, Guatemala, the Dominican Republic, El Salvador, Nicaragua, Cuba and Costa Rica; docs/reference/building-styles/photos/). The bands contrast in hue, not only in lightness, and they vary between houses on the same street. One fixed `colour`, or a `lightness`, cannot carry that.
+- **What:** `base.palette`, optional, in the pack, shared and national look schemas. It has the shape of `wall.palette`: 1 to 6 colours whose weights sum to 1 (`check_pack`).
+- **Precedence:** `colour` > `palette` > `lightness`. A look that sets both `colour` and `palette` fails validation rather than silently dropping one.
+- **Determinism, for the renderer:** the colour is drawn per building from the look's own named `base` seed sub-stream, never from the next draw of another stream. So adding a palette to a look does not shift any other draw (door colour and so on), and looks without one keep their draws. The renderer that draws `base` (the `ground` step) carries the test that pins this.
+- **Products:** unchanged. No look uses the key yet, and nothing draws `base` yet.
