@@ -30,7 +30,7 @@ No shipped style sets the key; a test checks it.
 
 - **Which barriers:** mapped ones only, and only where the gate point is within 1 m of the line.
 - **The cut:** half the width each way along the line from the foot of the point.
-- **Slivers:** a piece shorter than 0.3 m left by a cut is dropped. A barrier with nothing left is dropped.
+- **Slivers:** a piece shorter than 0.3 m left by a cut is dropped. A barrier with nothing left is dropped. The stage's existing rule then drops any piece under 1.5 m, as it does for every barrier.
 - **Rule barriers are unchanged.** They keep clear of the whole mapped line, as before, so a gap does not let a generated fence move in.
 - **Independent of the furniture layer:** the gap is cut whether or not `furniture.gates` draws a gate there. A mapped gate is an opening either way.
 
@@ -55,7 +55,7 @@ Three sites built with the gates of ADR 0125, without and with the example above
 
 - **Frame times** are software rendering; the differences are within the run-to-run spread.
 - **Seen** (`docs/evidence/street-realism/gate-gaps/pairs.jpg`): all 9 views that had a fence through the gate now show the gate in an opening, with the way running on behind it. The opening is a little wider than the gate at its posts, as intended.
-- **One oddity, cause not yet checked:** at one Porirua pedestrian gate the opening looks about three times the gate's width. The likely reason is that the barrier stage and the furniture stage each decide by their own rule whether the gate is on a foot way.
+- **One wide opening, checked:** at one Porirua pedestrian gate the opening is about 5.8 m. The 12.4 m fence there has two mapped gates, one on the footway (1.2 m) and one for vehicles (3.8 m), and the 0.8 m piece left between them is dropped by the stage's existing rule for pieces under 1.5 m.
 
 ## Limits
 
