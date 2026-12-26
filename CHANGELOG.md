@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.174.0] — 2026-12-26
+
+- Tree library 1.24.0: seventeen generated iconic forms (owner's second iconic list, hub #47), each chosen by its taxon: kauri (mature and ricker), nīkau, quiver tree, sausage tree, umbrella thorns, wax palm, ombú, silk floss tree, tualang, keruing, bristlecone pines, Montezuma cypress, dragon blood tree and pandanus; taxa 1.18.0. The mature kauri was reworked to the owner's review: a stout, clean 6–7 m trunk that divides smoothly into limbs at 40–45°, with a continuous bushy crown from just above the limbs upwards.
+
 ## [0.171.0] — 2026-12-27
 
 - Building styles (workstream I, library 0.28.0): seven regional packs for China (north-east, north, north-west, Yangtze, south coast, south-west, Tibet), from a new regional survey (`docs/reference/building-styles/CHN-REGIONAL.md`, the 2010 census by province). The owner approved regional packs for China and India only. Opt-in; `chn-country` stays. Products unchanged unless a style names one of these packs.
