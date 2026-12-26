@@ -136,6 +136,12 @@ def test_a_flat_form_and_the_class_lookup(tmp_path: Path) -> None:
     shed = pack_template(style, NO_LIDAR, _row(_box(30, 20), "industrial_shed"), 0.0, None, "x")
     assert shed is not None and shed[1]["lod"] == "LoD1"
     assert shed[1]["height_m"] == pytest.approx(6.0)
+    # a confident archetype the pack does not list keeps the block, even when the pack
+    # lists its facade group
+    assert (
+        pack_template(style, {"residential": HOUSE}, _row(_box(12, 8), "tower"), 0.0, None, "x")
+        is None
+    )
     # below the confidence threshold, the facade group decides; no entry -> None
     low = _row(_box(12, 8), conf=0.01)
     assert pack_template(style, NO_LIDAR, low, 0.0, None, "x") is None

@@ -216,7 +216,8 @@ The owner approved step 3 on hub #41 (26 December 2026, 18:50Z). Split as in §9
 The buildings stage now uses the step-3 functions (`buildings.stage.pack_template`). Nothing changes unless a style names a pack and `buildings.unobserved.mode` is `procedural`.
 
 - **Where:** in the loop that rebuilds unobserved footprints from their neighbours (#54). With a pack, each one first tries its pack's typical building. When the pack has no entry for it, it keeps today's block.
-- **The class:** the building's archetype, when its confidence reaches the style's `pack_min_confidence` and `no_lidar` lists it; otherwise its facade group, when `no_lidar` lists that. The packs list archetypes only, so a building of a class they don't list (an outbuilding, a stadium) keeps today's block.
+- **The class:** the building's archetype, when its confidence reaches the style's `pack_min_confidence` and `no_lidar` lists it; its facade group (when `no_lidar` lists it) only when the archetype is not confidently known, so a confident outbuilding never gets its group's house. The packs list archetypes only, so a building of a class they don't list (an outbuilding, a stadium) keeps today's block.
+- **The height:** the median of observed buildings within `procedural_radius_m` wins. When none is that close, the pack's storeys apply, not the site-wide median that today's block falls back to.
 - **The result:**
   - **A template (LoD2):** the drawn form on the footprint's rectangle, scaled to its area. `reconstruction_method` starts `procedural template:`, and `reconstruction_params` is `{"template": {form, pitch_deg, eaves_m}}`.
   - **A flat block (LoD1):** on the mapped footprint, at the pack's height, when any of these holds:

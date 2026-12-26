@@ -396,13 +396,15 @@ def pack_template(
     when the pack's ``no_lidar`` has no entry for it (the caller keeps today's block).
 
     - **Class:** the building's archetype when its confidence reaches the style's
-      ``pack_min_confidence`` and ``no_lidar`` has it, else its facade group.
+      ``pack_min_confidence`` and ``no_lidar`` has it; its facade group only when the
+      archetype is not confidently known.
     - **Draws:** storeys from ``<feature_id>/pack-storeys``, roof form and pitch from
       ``<feature_id>/pack-roof-form`` (:func:`templates.draw_no_lidar`), so no existing
       draw moves.
-    - **Height:** the neighbours' median (``neighbour_m``) wins as for every unobserved
-      footprint, with the eaves half the roof's rise below it; without neighbours the
-      pack's storeys x storey height (:func:`templates.template_eaves`).
+    - **Height:** the median of observed neighbours within the radius (``neighbour_m``)
+      wins as for every unobserved footprint, with the eaves half the roof's rise below
+      it; with none that close, the pack's storeys x storey height
+      (:func:`templates.template_eaves`).
     - **Solid:** a pitched template on the footprint's rectangle scaled to its area
       (LoD2), or a flat block on the footprint (LoD1) when the form is flat, the
       footprint is not one polygon without holes, it fills less than
@@ -414,9 +416,13 @@ def pack_template(
     pitch_deg, eaves_m}}``, which the city model rebuilds the solid from."""
     sc = json.loads(row["style_choices"]) if row.get("style_choices") else {}
     name, conf = sc.get("archetype"), sc.get("archetype_confidence")
-    if name in no_lidar and conf is not None and float(conf) >= style.pack_min_confidence:
+    threshold = style.pack_min_confidence
+    confident = name is not None and conf is not None and float(conf) >= threshold
+    if confident and name in no_lidar:
         key = str(name)
-    elif sc.get("facade_group") in no_lidar:
+    elif not confident and sc.get("facade_group") in no_lidar:
+        # only when the archetype is not known: a confident outbuilding the pack does
+        # not list must not get its group's house
         key = str(sc["facade_group"])
     else:
         return None
@@ -1883,8 +1889,12 @@ class BuildingsStage:
                 height, n_used = procedural_height(fp, observed, radius)
                 base = float(row["base_elev_m"])
                 why = unobserved_why[row["feature_id"]]
+                # neighbours within the radius only: the site-wide median fallback is
+                # weaker evidence than the pack's storeys
+                c = fp.centroid
+                near = any(math.hypot(x - c.x, y - c.y) <= radius for x, y, _ in observed)
                 made = (
-                    pack_template(style, no_lidar, row, base, height if n_used else None, why)
+                    pack_template(style, no_lidar, row, base, height if near else None, why)
                     if no_lidar
                     else None
                 )
