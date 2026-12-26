@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.26.0 — 2026-12-27
+
+- `balcony.form` (`open` or `enclosed`, default `open`) and `balcony.palette` (1 to 6 colours, weights summing to 1) in the look schemas (packs, shared and national looks), for the balcony renderer to come (workstream H step 4). Evidence: Malta's closed timber balconies, seen in green, maroon, blue and brown (eye counts from photographs, not yet measured colours). `kind` stays free text. No look uses them yet and nothing draws balconies yet, so products are unchanged.
+
 ## 0.24.0 — 2026-12-27
 
 - Second photo pass, batch 2: Fiji, Papua New Guinea, Solomon Islands, Vanuatu, Samoa, Tonga, Burkina Faso, Mali, Sudan, and Northland, Gisborne, Hawke's Bay and Southland for the New Zealand packs. 446 more Wikimedia Commons photographs, 88 sampled, no refusal. Changed packs become 0.3.1 (Tonga is unchanged: its one reading was overcast; Gisborne gave nothing to change). Single-photo and cell-grid changes went in at half share; eye-only rows were not applied. Examples: more silver, blue and turquoise roofs in Fiji; weathered grey-brown bush-material walls in Papua New Guinea, Solomon Islands and Vanuatu; pink-brown rust on Burkina Faso's sheet roofs; darker jalous walls in Sudan; lighter red and blue-grey roofs in Northland; Napier's art-deco shops in warmer cream with mint; blue steel roofs and orange-brown brick units in Southland. Dark-clad New Zealand houses are still not settled after both passes, so no dark share was reduced.
