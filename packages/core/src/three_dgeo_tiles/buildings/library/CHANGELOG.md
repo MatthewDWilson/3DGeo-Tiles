@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.15.0 — 2026-12-26
+
+- Costa Rica, Panama, Honduras, El Salvador, Nicaragua, Cuba, Paraguay, Jamaica, Haiti, Nepal, Cambodia and Laos (pack version 0.3.0): wall and roof colours of the commoner looks checked against 184 sampled Wikimedia Commons photographs, and the corrections extended to 17 more looks sharing a corrected palette. Examples: old clay tile much browner and greyer across Central America and Paraguay; faded, pinker red sheet roofs in Costa Rica; strong turquoise and blue on Panamanian timber houses; darker, weathered Havana fronts and stronger blues on Cuban placa houses; a wider zinc-roof mix in Jamaica; rust-heavy sheet roofs and a softer pink in Haiti; red-ochre hill houses with slate roofs in Nepal; silver-grey weathered timber on Cambodian stilt houses; darker timber houses in Laos. Painted plinth bands (Central America) are left to the facade renderer, not the palettes.
+
 ## 0.14.0 — 2026-12-26
 
 - Angola, Namibia, Botswana, Rwanda, Malawi, Madagascar, Jordan, Lebanon, Iraq, Kuwait, Qatar and Oman (pack version 0.3.0): wall and roof colours of the commoner looks checked against 136 sampled Wikimedia Commons photographs, and the corrections extended to 2 more looks sharing a corrected palette. Examples: weathered brown and grey colonial tile in Angola; yellow German-era shops and grey zinc shacks in Namibia; earth-brown rondavels and grey thatch in Botswana; browner adobe in Rwanda; lighter, more orange red-earth walls and grey thatch in Madagascar; warmer, pinker limestone in Jordan; grey village stone in Lebanon; weathered yellow brick in Iraq; warm render shares in Qatar and Oman. Evidence is thin for Lebanon (7 photos), Kuwait (4, no change) and Oman (4); every change in Lebanon and Oman is at half share. A white-rendered Madagascan trano gasy would need a new look and is deferred.
