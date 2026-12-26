@@ -279,3 +279,10 @@ The owner asked for country-wide style packs for as many countries as possible, 
 - **Statistics read at second hand:** where a statistics office refused the request, figures were taken from a report of them (press or a secondary paper), and the row says so. Some tables are unweighted sample counts from survey catalogues, marked in the notes.
 - **Sources read by script:** for ten countries (China, Taiwan, India, Bangladesh, Indonesia, Malaysia, Singapore, Nepal, Japan, South Korea) the compiler read some sources with its own script while the web tools were at their usage limit. That was outside the method; the rule was then tightened. The owner chose to keep those sources (hub #41, 2026-12-25), and each of those pages ends with a note saying which they are.
 - **Confidence set by the styles agent:** the packs of Denmark, Chile, the Philippines, Türkiye, Algeria and Moldova were lowered from medium to low when staged; each note says why.
+
+## Regional surveys for China and India (27 December 2026)
+
+The owner approved regional packs for **China and India only** (hub #41, 26 December 2026). Every other country stays at country level. Each regional survey keeps the country survey's sources and ids and adds its own, and its region rows join the country's tables beside the `<iso3>-country` row, which stays.
+- **India:** [IND-REGIONAL.md](IND-REGIONAL.md), eight regions: Himalaya, north, Ganges plain, east, north-east, west, centre and south.
+  - The hill states were split from the north. Goa joins the south, because its tiled roofs and laterite walls follow the Kerala pattern.
+  - No new state table could be read: the census sites did not answer. So the regions rest on the census 2011 state shares and the 2008-09 dwelling shares the country survey had recorded. 52 of the 56 rows are low confidence.
