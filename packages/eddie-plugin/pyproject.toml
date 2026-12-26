@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "eddie-3dgeo-tiles"
-version = "0.147.0"
+version = "0.148.0"
 description = "EDDIE v5 plugin: build and serve 3DGeo-Tiles 3D Tiles products from an EDDIE instance"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
