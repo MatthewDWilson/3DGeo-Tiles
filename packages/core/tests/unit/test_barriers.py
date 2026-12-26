@@ -405,6 +405,16 @@ def test_gates_open_mapped_barriers() -> None:
     cut, n = rules.open_at_gates(short, [(X0 + 0.9, Y0, 1.6)])
     assert n == 1 and cut == []
     assert rules.open_at_gates(mapped, []) == (mapped, 0)
+    # a closed ring: an opening at its start wraps round the seam, and the rest is one piece
+    ring = shapely.LineString(shapely.box(X0, Y0, X0 + 10, Y0 + 10).exterior.coords)
+    start = ring.coords[0]
+    yard = [rules.Boundary("barrier:r", "paling_fence", "mapped", ring)]
+    cut, n = rules.open_at_gates(yard, [(start[0], start[1], 3.0)])
+    assert n == 1 and cut[0].line.geom_type == "LineString"
+    assert cut[0].line.length == pytest.approx(37.0)
+    assert cut[0].line.distance(shapely.Point(start)) == pytest.approx(1.5)
+    cut, n = rules.open_at_gates(yard, [(X0 + 5, Y0, 3.0)])  # away from the seam
+    assert n == 1 and cut[0].line.length == pytest.approx(37.0)
 
 
 def test_gate_gap_is_a_style_option_no_style_sets() -> None:

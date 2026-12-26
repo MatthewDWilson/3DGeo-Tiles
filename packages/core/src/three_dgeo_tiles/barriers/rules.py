@@ -454,11 +454,20 @@ def open_at_gates(
                 int(i) for i in tree.query(part, predicate="dwithin", distance=GATE_NEAR_M)
             )
             cuts = []
+            ring, length = bool(part.is_ring), float(part.length)
             for i in near:
                 s, half = float(part.project(pts[i])), gates[i][2] / 2
-                cuts.append((max(0.0, s - half), min(part.length, s + half)))
-            cut_here += len(cuts)
-            kept += _open_line(part, cuts) if cuts else [part]
+                cuts.append((max(0.0, s - half), min(length, s + half)))
+                if ring and s - half < 0:  # the opening wraps round the ring's seam
+                    cuts.append((max(0.0, length + s - half), length))
+                if ring and s + half > length:
+                    cuts.append((0.0, min(length, s + half - length)))
+            cut_here += len(near)
+            pieces = _open_line(part, cuts) if cuts else [part]
+            if ring and len(pieces) > 1:  # rejoin the two pieces that meet at the seam
+                merged = shapely.line_merge(shapely.MultiLineString(pieces))
+                pieces = list(getattr(merged, "geoms", [merged]))
+            kept += pieces
         if not cut_here:
             out.append(b)
             continue
