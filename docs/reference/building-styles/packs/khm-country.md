@@ -1,0 +1,11 @@
+# Cambodia (khm-country) 0.2.0: revised from the survey (KHM.md)
+- Looks: 48 (11 shared `intl-`, 37 own): houses 7, attached 5, apartments 6, shops 7, mid-rise 6, towers 4, sheds 6, farm 7.
+- Metal-sheet walls: 17.0% of dwellings (20.8% rural) in 2021, and the draft had none. Added `khm-sheet-clad-stilt-house` (12) and `khm-farm-sheet-clad-house` (12).
+- Palm-leaf houses: bamboo and leaf walls fell to 4.1% and thatch roofs to 0.8%. `khm-palm-thatch-house` is dropped from the houses and the farm hut cut from 10 to 6.
+- Stilt-house roofs: tile is 38% of rural roofs, so clay tile goes from 0.3 to 0.4 and fibre cement from 0.2 to 0.1. Houses are smaller: 55 m2 per dwelling, and stilt houses 4 x 6 to 6 x 10 m.
+- Other weights: villas 18 to 14, single-storey brick 16 to 18; flats over shops up to 34 (now five or six storeys); 1960s flats down to 6.
+- Strongest sources: CSES 2021 housing tables (khm-1), Rural Khmer house (khm-4), Santoro on shophouses (khm-6 to khm-8), realestate.com.kh on types and sizes (khm-10).
+- Still judgement: every colour, size and window; roof forms; how many stilt houses are walled below; the sheet-clad houses' form; apartments, offices, sheds and farm outbuildings.
+- Regions that need their own pack: Phnom Penh (79.7% masonry walls, concrete roofs, flat-houses, boreys, towers); Sihanoukville (towers); the Tonle Sap stilt and floating villages; the north-east highlands.
+- Materials missing: palm-leaf and woven bamboo walls; glazed coloured roof tile (`concrete_tile`); a folding metal gate (a `roller` door).
+- Not expressible: a house raised on open stilts (drawn as two storeys), the outside stair, a mezzanine, rooftop additions, floating houses, upswept gable finials, two wall materials, boundary walls.

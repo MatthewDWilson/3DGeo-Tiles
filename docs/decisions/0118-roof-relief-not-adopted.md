@@ -1,6 +1,6 @@
 # ADR 0118: Roof relief by normal maps: tried, not adopted (H3)
 
-- **Status:** accepted (a negative result; no product change).
+- **Status:** accepted; amended 2026-12-25: roof relief is kept as an optional style key, off in every shipped style (see "Amendment").
 - **Date:** 2026-12-23
 - **Related:** ADR 0031 (procedural roof textures), ADR 0110 (normal maps on the ground and roads), ADR 0117 (water waves), ADR 0109 (workstream H), ADR 0115 (building style packs)
 
@@ -46,3 +46,24 @@ Roof relief is **not adopted**. It costs 1.3% to 3.0% of a product and changes n
 - **Tangents are required** (validator), and at 16 bytes a vertex they cost as much as the maps. Before the facade renderer uses normal maps, a compact tangent encoding (normalised bytes, as normals already use) will be proposed to the Phase 2 agent, who owns the core of the glTF writer.
 - **Reusable:** the tangent derivation from texture coordinates (`detail.uv_tangents` on the branch) works for walls as it stands.
 - **Measure first:** the facade renderer gets the same before/after views and size table before any normal map is proposed to the owner.
+
+## Amendment (2026-12-25): kept as an optional, tunable style key
+
+The owner looked at the result and at the views from about 10 m (hub #41, 25 December 2026, 04:48 UTC): not worth the cost for the small gain, but keep it as an optional addition that can be tuned to have more effect, for a view very close to a roof or on it.
+
+- **Key:** `building.roof_texture.relief`, the relief height in metres for each roof pattern listed (above 0, at most 0.2). A pattern left out is unchanged.
+- **Tuning:** the heights set the strength. `building.roof_texture.relief_px` (64, 128, 256 or 512; default 128, gravel at half) sets how sharp the relief is from very close.
+- **Off in every shipped style.** A test checks it. With the key off, the buildings stage's fingerprint and output are as before.
+- **Contract:** plan §5.4 gains one bullet: where the key is set, the listed roof materials carry a tiling `normalTexture` and their primitives `TANGENT`.
+
+Measured at 0.130.0 with the street style: no relief, "default" (corrugated 0.03, tile 0.04, membrane 0.01, gravel 0.012 m; 128 px) and "strong" (0.08, 0.10, 0.03, 0.04 m; 256 px). All nine builds pass the validator with 0 errors and 0 warnings.
+
+| Site | Buildings layer, MB: none → default → strong | Product size: default, strong | Largest buildings tile, KB | Mean frame, ms |
+|---|---|---|---|---|
+| Porirua | 12.50 → 14.06 → 17.08 | +1.3%, +3.8% | 365 → 422 → 469 | 766 → 771 → 737 |
+| Christchurch, 500 m | 1.53 → 1.76 → 2.01 | +3.4%, +7.0% | 389 → 449 → 496 | 335 → 321 → 325 |
+| Kaiapoi | 20.35 → 22.88 → 26.24 | +1.5%, +3.5% | 1,008 → 1,009 → 1,009 | 1,381 → 1,440 → 1,385 |
+
+- **Where the bytes go:** a float tangent on every roof vertex (16 bytes) and one PNG per pattern in each tile that uses it. Byte tangents would cut the first part to a quarter; that writer change is planned with the facade work.
+- **Frame time:** no difference beyond the spread between runs.
+- **Seen from 16 m, looking down at 40 degrees** (`docs/evidence/street-realism/roofs/option-strong.jpg`): at the strong setting the tile courses and the ribs of corrugated iron read clearly as relief. At the default setting the change is faint, as found before.

@@ -1,0 +1,74 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mad-black-slate-barn": {
+   "description": "A small barn or house of the black villages in the north-east corner of the region: walls and roof both of dark slate stone. The region's one dark building type.",
+   "evidence": "Literature (esp-20); slate 0.05 of farm roofs is survey judgement. The dark wall colour is the compiler's. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mad-brick-estate-tower-block": {
+   "description": "A ten- to sixteen-storey open-plan block of the 1960s and 1970s estates on the edge of the city: red brick, inset terraces with green awnings, a flat roof.",
+   "evidence": "Census: storeys to 16 and 42% of large-building units from 1961-1980. Weight and details: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mad-brick-farm-range": {
+   "description": "A long single-storey store, stable or winery range in brick with rubble or rammed-earth panels, on the farms of the Tagus and Jarama plain.",
+   "evidence": "Survey judgement: brick 0.15 of farm walls. The mixed brick-and-panel wall cannot be expressed. Everything else is judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mad-brick-tiled-block": {
+   "description": "A four- to six-storey brick block with a hipped tile roof: the suburban and satellite-town block, often with rendered bands or attic flats under the roof.",
+   "evidence": "Survey judgement: brick 0.65 and pitched roofs 0.45 of apartment buildings. Colours: survey column. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mad-brick-town-house": {
+   "description": "One house of a row in an old suburb or a town of the plain: exposed brick with brick bands and window heads, iron balconies, a tiled roof.",
+   "evidence": "Survey judgement: brick 0.60 of rows; the older share is the compiler's (census: 13% of single-dwelling buildings predate 1961). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mad-granite-farm-building": {
+   "description": "A low byre, hay store or herdsman's house in granite rubble under barrel tile, in the pastures of the Guadarrama foothills.",
+   "evidence": "Survey judgement (esp-20): stone 0.35 of farm walls, clay tile 0.50. Sizes: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mad-granite-village-house": {
+   "description": "One house of a mountain village row: grey granite rubble with large dressed blocks round the openings, small windows, tile or slate above.",
+   "evidence": "Survey judgement: stone 0.10 of rows, slate 0.10 of roofs. Colours: survey column. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mad-poblado-low-house": {
+   "description": "One house of a row in a poblado dirigido or colonia: a narrow, plain two-storey house in brick or whitewashed brick under a low single-pitch or shallow roof, with a small walled yard.",
+   "evidence": "Literature (esp-28) for the poblados dirigidos; weight and all details are judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mad-rendered-slate-chalet": {
+   "description": "A suburban or mountain chalet in white or cream render with a granite plinth under a hipped slate roof.",
+   "evidence": "Judgement: the part of the survey's slate 0.25 that sits on rendered houses. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mad-sierra-granite-chalet": {
+   "description": "A house of the Sierra de Guadarrama towns: grey granite rubble walls, timber shutters, a steep dark slate roof with wide eaves, a porch in the angle of the L.",
+   "evidence": "Survey judgement: stone 0.25 of house walls and slate 0.25 of roofs, both placed in the sierra by judgement. Colours: survey column. L plan and sizes: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "med-brick-block": {
+   "description": "The same block in red-brown facing brick, strongest in Catalonia: white balcony fronts and roller-blind boxes against the brick.",
+   "evidence": "Copied from the esp-mediterranean pack (same id and label); changed here: weight, wall.palette, balcony. Exposed red brick is the mark of Madrid housing (survey 0.65, judgement backed by one photograph). The weight is judgement from this region's survey row. Evidence of the original: Brick 0.35: survey judgement. Brick colour #a8553a: survey column. Storeys: census. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  }
+ }
+}

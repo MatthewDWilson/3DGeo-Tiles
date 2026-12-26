@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "kaz-adobe-house-south": {
+   "description": "A low house of adobe (saman) with a clay or lime finish in the villages and town edges of the Turkistan, Zhambyl, Kyzylorda and Almaty regions; a low roof, the rooms in a row with a wing along the yard.",
+   "evidence": "Weight raised from .10 to .13: adobe is 637,610 houses, 24.6% of all, and Turkistan and Almaty regions have the most houses (kaz-1, kaz-3); mud-brick houses round a courtyard are described for the south (kaz-14). How many adobe houses have this L-shaped southern form, against the plain rendered house, is judgement, as are colours and sizes.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-adobe-outbuilding": {
+   "description": "The household byre, hay store and fuel store: low walls of adobe or cinder block under a nearly flat lean-to roof, hay stacked on top.",
+   "evidence": "Judgement, but adobe is a quarter of all houses and commonest before 1971 (kaz-1), which supports earth-walled outbuildings. Form and sizes are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-brick-duplex-new": {
+   "description": "A two-storey pair of facing-brick houses under one hipped metal-tile roof. Drawn as the pair.",
+   "evidence": "Weight cut from .15 to .10 for the same reason as kaz-townhouse-new: few multi-flat houses are recent (kaz-1). Form and materials are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-brick-workshop": {
+   "description": "A single-storey workshop, vehicle garage or boiler house of sand-lime or red brick with a flat or low roof and metal gates.",
+   "evidence": "Judgement. The survey (KAZ.md) found no source that describes this type: the housing register counts houses by kind, wall material and year only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-dark-brick-cottage": {
+   "description": "A new house of dark brown clinker-like facing brick with dark frames and a dark roof; the dark variant of the new cottage. Dark houses are otherwise uncommon.",
+   "evidence": "Judgement, weight unchanged at .06; see kaz-stone-faced-cottage. No source describes dark facing brick.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-four-flat-row": {
+   "description": "A long single-storey block of four flats of sand-lime brick, each with its own door and fenced plot, in workers' settlements. Drawn as the whole row.",
+   "evidence": "33,103 houses have three to five flats (kaz-1), 14% of houses of two to five flats; weight .13 (was .12). The single-storey row form, walls and roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-grain-store": {
+   "description": "A long windowless grain store with doors in the gable ends, of the grain-growing north (Kostanay, Akmola, North Kazakhstan).",
+   "evidence": "Judgement. The survey (KAZ.md) found no source that describes this type: the housing register counts houses by kind, wall material and year only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-khrushchevka-brick": {
+   "description": "A four or five-storey walk-up block of sand-lime or red brick, often with a low pitched roof of fibre-cement sheet.",
+   "evidence": "Weight raised from .12 to .30. Brick or stone is the largest wall class of multi-flat houses: 39.3% of their floor area and 34.3% of the buildings, against 7.8% and 2.6% for large panel; 80% of multi-flat houses date from before 1991 (kaz-1). Brick five-storey series had pitched roofs (kaz-11) and sand-lime brick is the white brick of the period (kaz-19). The five storeys, the split with lower brick blocks and the colours are judgement: no source gives storeys.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-khrushchevka-panel": {
+   "description": "A five-storey walk-up block of precast panels with four stair entrances, glazed-in balconies of every kind and painted joints; the commonest flat in every town.",
+   "evidence": "Weight cut from .22 to .10: large-panel multi-flat houses are 7,892 buildings, at most 12% of the 68,445 houses of six flats or more, and 7.8% of multi-flat floor area (kaz-1). Five-storey panel blocks of about 35 by 13 m a section, and of 89 by 11.5 m in series 1-464c, with windows 10 to 15% of the wall, are described in kaz-9 and kaz-10. Finish and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-kottedzh-brick": {
+   "description": "The new house of the suburbs: two storeys of yellow, peach or red facing brick, plastic windows, a hipped roof of coated metal tile, an L-shaped plan with a garage in the wing.",
+   "evidence": "Weight cut from .20 to .16. A third of individual houses were commissioned in 2006 to 2025, and 41% of the houses of those years are of brick, the rest mostly of unnamed 'other materials' (kaz-1); this look stands for both. Two storeys, the L plan, facing brick and metal tile (kaz-20) are judgement: no source gives storeys.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-magazin": {
+   "description": "A single-storey food shop, pharmacy or cafe: block walls with a front of composite panel and plastic glazing, a low metal roof behind a signboard.",
+   "evidence": "Judgement. The survey (KAZ.md) found no source that describes this type: the housing register counts houses by kind, wall material and year only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-merchant-brick-house": {
+   "description": "A red-brick merchant's house of before 1917 with patterned brick cornices and arched window heads, standing wall to wall in the old streets of Semey, Oral, Petropavl and Kostanay.",
+   "evidence": "Judgement. No source describes pre-revolutionary town houses outside named monuments (kaz-23); weight cut from .08 to .06.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-new-frame-block": {
+   "description": "A block of a new housing complex: a concrete frame with block infill, insulated and rendered or faced in beige, grey and terracotta, nine to twelve storeys, shops below.",
+   "evidence": "Cast concrete is 22.1% of the floor area of multi-flat houses and 24.4% in towns (kaz-1); weight .20 (was .22) with a further .07 on the shared rainscreen block. Storeys, facade and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-new-residential-tower": {
+   "description": "A tower of a new housing complex in Astana, Almaty or Shymkent: a concrete frame with rendered or tile-faced infill, glazed loggias, sixteen to twenty-five storeys.",
+   "evidence": "Judgement on the weight and look. 31 buildings reach 100 m, 20 of them in Astana, with 21 to 75 floors, and about a quarter are housing (kaz-17); cast concrete is 22% of multi-flat floor area (kaz-1). Blocks of 16 to 25 storeys are not counted anywhere.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-sheep-wintering-shed": {
+   "description": "A wintering station (kystau) out on the steppe: long, low, nearly windowless sheds of adobe, rubble or block around a yard open to the south, beside a small herder's house.",
+   "evidence": "Judgement. The survey (KAZ.md) found no source that describes this type: the housing register counts houses by kind, wall material and year only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-silicate-brick-house": {
+   "description": "A single-storey house of pale grey-white sand-lime brick, often with red-brick patterns at the corners and over the windows, under a hipped roof.",
+   "evidence": "Weight cut from .18 to .13. Brick or stone is 27.1% of individual houses, and 38% of brick houses date from before 1991 (kaz-1), so older brick houses are about a tenth of the stock. That they are of white sand-lime brick (kaz-19) and single-storey with a hipped roof is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-soviet-admin-block": {
+   "description": "An administration, institute or ministry building of the 1960s to 1980s: a long slab faced with pale stone or shell limestone, close-set vertical fins or sun-screens, a canopy over a central entrance.",
+   "evidence": "Judgement. The survey (KAZ.md) found no source that describes this type: the housing register counts houses by kind, wall material and year only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-soviet-department-store": {
+   "description": "A two-storey department store, house of services or canteen of the 1960s to 1980s: a concrete frame, bands of glazing and panel, often refaced with composite panel today.",
+   "evidence": "Judgement. The survey (KAZ.md) found no source that describes this type: the housing register counts houses by kind, wall material and year only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-soviet-panel-hall": {
+   "description": "A standard factory or depot hall of precast columns and wall panels with bands of glazing or glass block and a flat roof with roof-lights; many are part empty or reclad.",
+   "evidence": "Judgement. The survey (KAZ.md) found no source that describes this type: the housing register counts houses by kind, wall material and year only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-stalinka": {
+   "description": "A three to five-storey block with tall storeys, a rendered and painted front with cornices and pilasters, shops at street level; on the main avenues of the older centres.",
+   "evidence": "Judgement; weight .08 (was .07). 37% of multi-flat houses date from before 1971 (kaz-1), but the register does not separate the blocks of 1935 to 1958.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-state-farm-livestock-shed": {
+   "description": "A long, low cattle or sheep shed of precast panel or sand-lime brick under fibre-cement sheet, standing in groups at the edge of a village; many are ruined.",
+   "evidence": "Judgement. The survey (KAZ.md) found no source that describes this type: the housing register counts houses by kind, wall material and year only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-stone-faced-cottage": {
+   "description": "A larger new house faced with shell limestone from Mangystau or with beige stone tile, a projecting entrance with columns; usual in Aktau and Atyrau and among the costlier houses of every city.",
+   "evidence": "Judgement, weight unchanged at .10. It shares the houses of 2006 to 2025 (34% of individual houses, kaz-1) with kaz-kottedzh-brick and kaz-dark-brick-cottage; the three together are .32. No source describes stone facing.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-timber-house-north": {
+   "description": "A log or boarded house with painted window surrounds and shutters, in the towns and villages of the north and east (Petropavl, Kostanay, Pavlodar, Oskemen, Semey).",
+   "evidence": "Weight cut from .08 to .06. The sources disagree: a hazard model built on the 2020 building census puts wood at 28% of residential buildings (kaz-8), but timber walls were 3.3% of sampled households in 2015 (kaz-6) and the register does not count timber (kaz-1). The lower figure is followed. Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-toikhana": {
+   "description": "A hall for weddings and family feasts (toikhana) or a large restaurant: two tall storeys, a rendered or stone-faced front with columns and tall windows, a wide entrance.",
+   "evidence": "Judgement. The survey (KAZ.md) found no source that describes this type: the housing register counts houses by kind, wall material and year only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-townhouse-new": {
+   "description": "One house of a row in a new suburban estate of Astana or Almaty: two storeys, render or facing brick, a garage door beside the entrance.",
+   "evidence": "Weight cut from .25 to .13. Multi-flat houses of every size commissioned in 2006 to 2025 are 33,674, a tenth of the multi-flat stock (kaz-1); the register does not tell townhouses from blocks. Form, materials and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-two-flat-house": {
+   "description": "A single-storey pair of flats under one gabled fibre-cement roof, a door and lobby at each end: the standard house of state-farm settlements and small towns. Drawn as the pair.",
+   "evidence": "Weight raised from .40 to .58. The register counts 198,050 two-flat houses, 7.6% of all residential houses and 86% of houses of two to five flats; 146,598 of them are in villages, and four fifths of multi-flat houses date from before 1991 (kaz-1). Walls, roof and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-two-storey-flats": {
+   "description": "A two-storey rendered block of eight to sixteen flats with one or two stair entrances and a hipped fibre-cement roof, in the older parts of industrial and mining towns (Karaganda, Temirtau, Oskemen, Balkhash).",
+   "evidence": "Weight raised from .10 to .18. 37% of multi-flat houses date from before 1971 and 10,652 houses of six flats or more stand in villages (kaz-1); 29% of multi-flat floor area is of 'other materials', which are not materials of tall blocks. The count of two-storey blocks is not published: the weight, form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-village-farmstead-house": {
+   "description": "A whitewashed village house with the summer kitchen, store and byre continuing as a wing along the yard.",
+   "evidence": "1,349,699 individual houses stand in villages, 72% of them of adobe or 'other materials' (kaz-1); adobe needs render and wide eaves (kaz-12). Weight, the L plan with a byre wing, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  },
+  "kaz-whitewashed-house": {
+   "description": "The ordinary house of the 'private sector' in towns and of the villages: one storey of adobe, cinder block or brick, rendered and limewashed, blue or white window frames, a gabled roof of fibre-cement sheet, an enclosed entrance lobby at the side.",
+   "evidence": "Weight raised from .28 to .36. Of 2,295,016 individual houses 71.1% have walls of 'other materials' (adobe, cinder block, timber, reed panel) and 27.1% of brick or stone; adobe is 24.6% of all houses (housing register, 1 January 2026, kaz-1). Half of individual houses date from before 1991 (kaz-1). Fibre-cement sheet was the roof of 54% of sampled households in 2015 (kaz-5). Render, limewash, colours, the single storey and the roof form are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KAZ.md"
+  }
+ }
+}

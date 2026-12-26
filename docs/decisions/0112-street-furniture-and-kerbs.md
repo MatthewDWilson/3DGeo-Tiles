@@ -200,3 +200,27 @@ Kerbs sit inside the existing transport layer and add no field, so they follow t
 - Kerb faces are vertical and render dark under the viewer's fixed sun.
 - A driveway that is not mapped gets no opening.
 - Kerbs follow the road's mapped class and surface; a paved rural road of a listed class gets one too.
+
+### Raised footpaths (the owner's answer to P2-34: "Merge #111 + footpaths")
+
+- **Code:** `transport/kerbs.py` (`raised_edges`, `edge_faces`), called from the transport stage where the style sets `road.footpath`.
+- **What:** mapped, paved, at-grade surfaces of the classes in `road.footpath.classes` are lifted `raise_m` (0.12 m in the evidence, the kerb height). A face runs around the outer edge of the raised surfaces taken together, down to 0.1 m below the old surface. There is no wall where two raised footpaths join or where the area boundary cuts one.
+- **A raised footpath is the same feature as before:** no new feature, tile or field. Markings and the clearance check use the raised surface.
+- **Off by default:** on the fixture against the base (0.77.0) every stage fingerprint is equal and only roofer's buildings files differ.
+- **Measured** against the kerbs products (classes `footway` and `pedestrian`):
+
+| Site | Raised footpaths | Face triangles | Transport layer | Share of the product | Frame time (software) | Validator |
+|---|---|---|---|---|---|---|
+| Porirua | 558 | 32,952 | 8.13 → 8.54 MB | +0.3% | −2.2% | 0 errors, 0 warnings |
+| Christchurch, 500 m | 193 | 7,022 | 0.81 → 0.89 MB | +1.2% | +2.0% | 0 errors, 0 warnings |
+| Kaiapoi | 367 | 59,186 | 8.47 → 9.18 MB | +0.4% | −0.3% | 0 errors, 0 warnings |
+
+- **All of H2 together (furniture, kerbs, raised footpaths) on the H1 "after" set:** size +2.3% at Porirua, **+5.2% at Christchurch** and +1.8% at Kaiapoi; frame time +3.6%, +5.5% and +4.2%.
+- **Christchurch is over the +5% size budget by 0.2 points.** It is the smallest and densest product (6.6 MB), where the three options add 345 KB. One attempt to cut the cost (side faces follow the edge to 3 cm, with fewer and longer faces) took the footpath share there from 101 KB to 81 KB. The overrun is put to the owner with the merge question; the budget is not changed here.
+
+**Limits of the raised footpaths**
+
+- Only mapped footpaths are raised. A street with no mapped footpath gets none, and the grass strip between kerb and footpath stays at ground level, so a raised footpath reads as a slab, not as ground level with the kerb top.
+- Side faces are vertical and render dark, like the kerb faces.
+- Where a footpath crosses a road it ends in a full-height face; there is no dropped kerb.
+- Furniture stands on the ground, so an object on a raised footpath has its foot 0.12 m inside the slab.

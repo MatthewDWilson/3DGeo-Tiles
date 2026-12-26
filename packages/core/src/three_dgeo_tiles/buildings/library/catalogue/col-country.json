@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "col-bloque-vis": {
+   "description": "A five- or six-storey walk-up block of small subsidised flats in structural masonry or cast concrete, bare brick or painted, repeated across large estates on the city edge.",
+   "evidence": "Literature: five-storey bearing-wall masonry blocks, 2.6 m storeys, about half of four- to six-storey housing (col-9). The weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class apartment; sources col-9"
+  },
+  "col-bodega-ladrillo": {
+   "description": "A warehouse or workshop (bodega) with walls of brick or block and a roof of fibre-cement or metal sheet on steel trusses, with a large roller door on the street.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class industrial; no source for this look"
+  },
+  "col-casa-autoconstruida-bloque": {
+   "description": "Two or three storeys of bare orange block and concrete on a narrow lot, each floor a separate home, the front sometimes rendered and painted while the sides stay bare.",
+   "evidence": "Literature: storeys as above, each floor one or two flats (col-10), so the typical height is lowered from three storeys to two; block brick on low-cost housing (col-15). The weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class terrace_row; sources col-10;col-15"
+  },
+  "col-casa-barrio-ladrillo": {
+   "description": "One house of a continuous street in a working- or middle-class barrio: two or three storeys of facing brick on a 6 m lot, a garage or shop door below, the upper floors stepping out slightly.",
+   "evidence": "Literature: self-built houses of one (22%), two (50%) and three storeys (24%), a shop in 31.6% (col-10); lots about 6 by 15 m (col-8); brick in Bogota (col-15). The weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class terrace_row; sources col-8;col-10;col-15"
+  },
+  "col-casa-barrio-panete": {
+   "description": "A two-storey street-front house with a painted rendered front, sometimes tiled at the base, and a balcony; the usual finish outside the brick cities.",
+   "evidence": "Roof and wall statistics as for the rendered detached house (col-3). The look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class terrace_row; sources col-3"
+  },
+  "col-casa-bloque-sin-panete": {
+   "description": "A house built in stages of orange hollow clay block between concrete columns, unrendered, with a slab left ready for the next floor or a sheet roof held down with stones. Hillside districts of every city.",
+   "evidence": "Literature: block brick on formal and informal low-cost housing (col-15); houses built in stages, 71% unfinished in the districts studied (col-10); a slab or a sheet roof (col-8). The weight and the L plan are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class detached_house; sources col-8;col-10;col-15"
+  },
+  "col-casa-campesina-bloque": {
+   "description": "The small farmer's house of today: one storey of block or brick, painted or bare, under zinc or fibre cement, with a covered corridor at the front.",
+   "evidence": "Statistics, unweighted: brick or block is 56% of 1,860 rural dwellings (col-5); zinc leads rural roofs (col-3). Weight raised from 0.33 to 0.37. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class rural_farm; sources col-3;col-5"
+  },
+  "col-casa-colonial-continua": {
+   "description": "The continuous whitewashed front of an old town street: thick earth walls, tall grilled windows, a wide door to a patio, tile eaves over the pavement.",
+   "evidence": "Literature: one-storey patio houses of the colonial towns (col-11); earth walls, limewashed (col-13). The weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class terrace_row; sources col-11;col-13"
+  },
+  "col-casa-conjunto-cerrado": {
+   "description": "One of a row of identical narrow brick houses of two or three storeys in a gated estate (conjunto cerrado), with white window frames and a pitched roof.",
+   "evidence": "Clay tile covers 10.5% of Andean dwellings (col-3), so its share on this roof is cut from 0.45 to 0.25. The type and its weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class terrace_row; sources col-3"
+  },
+  "col-casa-costena": {
+   "description": "The house of Barranquilla, Cartagena's suburbs and the coastal towns: one airy storey of rendered block in bright colours, a covered terrace with rocking chairs at the front, a low fibre-cement roof.",
+   "evidence": "Statistics, unweighted: Caribbean roofs are asbestos cement 48%, zinc 36%, slab 9% (col-3), which this roof already matched. The house type, the terrace and the colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class detached_house; sources col-3"
+  },
+  "col-casa-de-tabla": {
+   "description": "A house of sawn planks, bare or painted, under a zinc roof, often on posts above wet ground or water: the ordinary house of the Pacific coast, the Amazon and the river lowlands, and of the poorest edges of towns.",
+   "evidence": "Added by the survey: the draft had no plank house in this class. Statistics: 6.7% of households live behind rough timber, cane or waste walls (census, col-2); rough timber is 18% of walls on the Pacific side, 43% in the Amazon and 24% of rural dwellings; zinc is 42 to 82% of roofs there (col-3, col-5). Colours and size are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class detached_house; sources col-2;col-3;col-5"
+  },
+  "col-casa-ladrillo-a-la-vista": {
+   "description": "A two-storey house of orange facing brick, the usual finish in Bogota, Medellin and the highland towns.",
+   "evidence": "Literature: reddish brick left bare in Bogota (col-15, col-16); the two-storey owner-built brick house of the Andean departments, 6 m wide (col-8). Statistics: clay tile covers 10.5% of Andean dwellings (col-3), so its share on this roof is cut from 0.40 to 0.15. The weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class detached_house; sources col-3;col-8;col-15;col-16"
+  },
+  "col-casa-moderna": {
+   "description": "A recent flat-roofed house of plain white or grey volumes with dark frames; a share are charcoal. This is the pack's dark house.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class detached_house; no source for this look"
+  },
+  "col-casa-panete": {
+   "description": "The ordinary house of small and middle-sized towns: one or two storeys of rendered masonry painted in a strong or pastel colour with a contrasting base band, iron grilles at the windows, a low roof of corrugated fibre-cement or zinc.",
+   "evidence": "Statistics, unweighted survey counts: block, brick or stone walls about 80% of dwellings (col-3, col-4); roofs of zinc 34 to 42%, asbestos cement 20 to 48% and slab 9 to 28% by region (col-3), which moved this roof from fibre cement first to zinc first. That the wall is rendered and painted, the weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class detached_house; sources col-3;col-4"
+  },
+  "col-casa-rural-madera": {
+   "description": "A house of sawn planks, bare or painted, under zinc, raised on posts above wet ground: the Pacific coast, the river lowlands and Amazonia.",
+   "evidence": "Statistics, unweighted: rough timber is 24.2% of rural dwellings (col-5), 43% in the Amazon (col-3); on posts over water on the Pacific coast (col-3). Weight raised from 0.10 to 0.16.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class rural_farm; sources col-3;col-5"
+  },
+  "col-casa-teja-de-barro": {
+   "description": "The traditional house of the coffee region, Boyaca, Santander and old towns everywhere: rammed earth or bahareque walls limewashed white, doors, shutters and a skirting band in strong colours, a clay-tile roof with deep eaves, rooms around a yard.",
+   "evidence": "Statistics, unweighted: bahareque about 5.5% and rammed earth or adobe 2% of dwellings; clay tile on 8% of roofs (col-3, col-4). Weight cut from 0.10 to 0.07 and a third of the roof given to sheet. Literature: limewashed bahareque, tile then zinc or fibre cement (col-13). Coloured woodwork is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class detached_house; sources col-3;col-4;col-13"
+  },
+  "col-comercio-centro-republicano": {
+   "description": "A two-storey building of the old town centre with shops in tall doorways below and a timber or iron balcony along the upper floor, under tile.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class shop_commercial; no source for this look"
+  },
+  "col-edificio-autoconstruido": {
+   "description": "A house grown to four or five storeys of flats and rented rooms, in bare block with a painted front.",
+   "evidence": "Literature: self-built houses are divided into one or two flats a floor and counted as apartments; 24% have three storeys and a few more (col-10). Weight raised from 0.12 to 0.18; the shared precast block, which no source supports here, falls to 0.04.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class apartment; sources col-10"
+  },
+  "col-edificio-ladrillo": {
+   "description": "A five- to eight-storey apartment building wholly faced in orange brick, with white or dark window frames and small balconies: the characteristic building of Bogota's and Medellin's residential districts.",
+   "evidence": "Statistics: apartments are 32.75% of dwellings, 60% in Bogota (col-1, col-7). Literature: masonry blocks of about five storeys, 17 by 17 m (col-9); brick as the capital's material (col-15). The weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class apartment; sources col-1;col-7;col-9;col-15"
+  },
+  "col-edificio-panete": {
+   "description": "A four- to six-storey concrete-frame block with a painted rendered front and balconies, usual on the coast and in Cali.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class apartment; no source for this look"
+  },
+  "col-establo-ladrillo": {
+   "description": "A store, stable or dairy of bare brick under sheet or tile, on the highland dairy and flower farms.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class rural_farm; no source for this look"
+  },
+  "col-finca-cafetera": {
+   "description": "The farmhouse of the coffee region: white bahareque walls, a clay-tile hip roof, and a veranda all round with posts, railings, doors and shutters painted red, green or blue.",
+   "evidence": "Statistics, unweighted: bahareque 9.6% and earth 6.5% of rural dwellings (col-5), so the weight is cut from 0.22 to 0.12. Literature: bahareque farmhouses of the coffee region (col-13, col-14, col-17); roofs later of zinc or fibre cement (col-13). The veranda and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class rural_farm; sources col-5;col-13;col-14;col-17"
+  },
+  "col-galpon-zinc": {
+   "description": "A long low shed on posts with a zinc roof and mesh or half-height walls: poultry houses, milking sheds, coffee drying and stores.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class rural_farm; no source for this look"
+  },
+  "col-local-barrio": {
+   "description": "A shop, bakery or workshop in the ground floor of a barrio lot: a rendered and painted front, one or two steel roller shutters, a painted or printed sign.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class shop_commercial; no source for this look"
+  },
+  "col-local-con-vivienda-ladrillo": {
+   "description": "Three storeys of facing brick on a barrio's commercial street, roller shutters at the pavement and two floors of homes above.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class shop_commercial; no source for this look"
+  },
+  "col-oficinas-ladrillo": {
+   "description": "A five- to ten-storey office, clinic or university building faced in orange brick with bands of dark glazing.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class office; no source for this look"
+  },
+  "col-torre-residencial-concreto": {
+   "description": "A tower of small flats cast in concrete with thin walls, painted white with colour bands; the newer mass housing of the city edges and the usual tower on the coast.",
+   "evidence": "As for the brick tower (col-6, col-18); weight raised from 0.25 to 0.29. The look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class office; sources col-6;col-18"
+  },
+  "col-torre-residencial-ladrillo": {
+   "description": "A 15- to 30-storey apartment tower faced in orange brick from ground to roof, standing in groups on the hillsides of Medellin and across northern and western Bogota.",
+   "evidence": "Statistics: apartments are 65.5% of floor area started in 2025 (col-6). Literature: of 28 buildings over 150 m, 12 are in Bogota and 11 in Cartagena and Barranquilla (col-18), so the brick tower's weight is cut from 0.40 to 0.34 in favour of the painted concrete one. The list gives no facing; that is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class office; sources col-6;col-18"
+  },
+  "col-vis-una-planta": {
+   "description": "One house of a row of very small state-subsidised houses in block or structural masonry, one storey to begin with.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/COL.md, region col-country, class terrace_row; no source for this look"
+  }
+ }
+}

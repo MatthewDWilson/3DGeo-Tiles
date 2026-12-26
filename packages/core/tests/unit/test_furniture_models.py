@@ -47,7 +47,9 @@ def test_model(name: str) -> None:
     assert 0 < m.triangles <= row["triangle_budget"]
     lo, hi = m.bounds
     assert lo[1] == pytest.approx(0.0, abs=1e-6)  # it stands on the ground
-    assert abs(lo[0] + hi[0]) < 0.6 and lo[2] <= 0.0 <= hi[2]  # near the origin
+    # near the origin; the US signal's mast arm reaches 7 m to one side of its pole
+    assert abs(lo[0] + hi[0]) < 0.6 or name.startswith("traffic_signal_us")
+    assert lo[2] <= 0.0 <= hi[2]
     assert cat["triangles"] == m.triangles
     assert cat["height_m"] == pytest.approx(float(hi[1]), abs=0.006)
     assert cat["class"] == row["class"] and cat["variant"] == row["variant"]
@@ -69,12 +71,23 @@ def test_models_rebuild_to_the_locked_bytes() -> None:
         assert files[lm.bin_name] == hashlib.sha256(lm.blob).hexdigest(), name
 
 
+def test_country_tables_are_locked() -> None:
+    """A change to a country table is a library change: new VERSION, new hash (ADR 0124)."""
+    tables = _json("library.lock")["tables"]
+    assert set(tables) == {"countries.json", "signals.json"}
+    for name, digest in tables.items():
+        assert digest == hashlib.sha256((fm.LIBRARY_DIR / name).read_bytes()).hexdigest(), name
+
+
 def test_every_class_has_a_default_model() -> None:
     by_class: dict[str, set[str]] = {}
     for row in fm.model_table().values():
         by_class.setdefault(row["class"], set()).add(row["variant"])
     assert set(by_class) == {
-        "bench", "bollard", "bus_stop", "power_pole", "street_lamp", "waste_basket"
+        "bench", "bicycle_parking", "bollard", "bus_stop", "charging_station",
+        "drinking_water", "fire_hydrant", "give_way", "information", "parked_car",
+        "post_box", "power_pole", "recycling", "stop", "street_cabinet", "street_lamp",
+        "traffic_signals", "vending_machine", "waste_basket", "waste_disposal",
     }  # fmt: skip
     assert all("default" in v for v in by_class.values())
 
@@ -100,6 +113,53 @@ def test_library_and_tile_are_written_through_the_tree_code(tmp_path: Path) -> N
     box, size = inst.instanced_glb(
         tmp_path / "t.glb", pl, rows, lib, library_uri="../lib/", materials=fm.MATERIALS
     )
-    # all eight models in one tile: the cost is the JSON (about 22 KB), not the geometry
-    assert size < 30000
+    # every model in one tile: the cost is the JSON (about 3 KB a model), not the geometry
+    assert size < 3200 * len(pl)
     assert box.max[2] == pytest.approx(9.0, abs=0.01)  # the power pole
+
+
+def test_signal_model_follows_the_country() -> None:
+    """ADR 0122: signals.json names the model per country; a style may override it."""
+    doc = fm.signal_models()
+    assert doc["default"] in fm.GENERATED_MODELS
+    assert all(len(c) == 2 and c.isupper() for c in doc["by_country"])
+    assert set(doc["by_country"].values()) <= set(fm.GENERATED_MODELS)
+    assert {*doc["keep_left"], *doc["keep_left"].values()} <= set(fm.GENERATED_MODELS)
+    table = fm.model_table()
+    assert all(
+        table[m]["class"] == "traffic_signals"
+        for m in {doc["default"], *doc["by_country"].values()}
+    )
+    assert fm.signal_model("NZ") == "traffic_signal" == fm.signal_model("zz")
+    assert fm.signal_model("US") == fm.signal_model("us") == "traffic_signal_us"
+    assert fm.signal_model("FR") == "traffic_signal_fr"
+    assert fm.signal_model("NZ", "traffic_signal_fr") == "traffic_signal_fr"
+    # a mast arm reaches over the road: mirrored where the region keeps left
+    assert fm.signal_model("US", None, "left") == "traffic_signal_us_left"
+    assert fm.signal_model("NZ", "traffic_signal_us", "left") == "traffic_signal_us_left"
+    assert fm.signal_model("FR", None, "left") == "traffic_signal_fr"
+    us, mirror = (fm.GENERATED_MODELS[n]() for n in ("traffic_signal_us", "traffic_signal_us_left"))
+    assert min(p.positions[:, 0].min() for p in us.parts) == pytest.approx(-7.0)
+    assert max(p.positions[:, 0].max() for p in mirror.parts) == pytest.approx(7.0)
+    with pytest.raises(ValueError, match="unknown signal model"):
+        fm.signal_model("NZ", "traffic_signal_xx")
+
+
+def test_a_general_model_gives_way_to_its_country_model() -> None:
+    """ADR 0124: countries.json names the model that stands for a general one."""
+    table = fm.model_table()
+    for model, by_country in fm.country_models().items():
+        assert table[model]["variant"] == "default", model
+        assert all(len(c) == 2 and c.isupper() for c in by_country)
+        for other in by_country.values():
+            assert other in fm.GENERATED_MODELS, other  # a typo must fail here
+            assert table[other]["class"] == table[model]["class"]
+            assert other not in fm.country_models()  # a country's model is final
+    assert fm.country_model("fire_hydrant", "NZ") == "fire_hydrant_plate"
+    assert fm.country_model("fire_hydrant", "us") == "fire_hydrant"
+    assert fm.country_model("post_box", "US") == "post_box_us"
+    assert fm.country_model("post_box", "fr") == "post_box_yellow"
+    assert fm.country_model("post_box", "GB") == "post_box_pillar"
+    assert fm.country_model("post_box", "NZ") == "post_box"
+    assert fm.country_model("post_box_us", "FR") == "post_box_us"
+    assert fm.country_model("bench", "FR") == "bench"

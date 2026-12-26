@@ -1,0 +1,72 @@
+{
+  "_note": "Cathedral mopane (Colophospermum mopane), a mature tree of 16 m +- 3 (12-24) in tall mopane woodland (form.md): EZ-Tree 'Ash Medium' (deciduous growth mode) with one straight bole (radius 0.68: DBH about 42 cm at 16 m, form 45 +- 15) clear to about 45% of the height, then 4 main limbs at 30 degrees from the trunk with no upward or downward force (PROTA: 'few main branches diverging at a narrow angle'), 8 short level-2 branches each (45 degrees), so the crown is a narrow, high, lumpy, see-through ellipsoid (H:W 2.5, form 2.2-2.9; widest at 58% of height). Modest leaf cards (6 per twig, size 1.1) for the hanging butterfly leaf pairs. Not a botanical likeness. Facultatively deciduous: leaf habit from taxa/phenology, not from the EZ-Tree type.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 30,
+      "2": 45,
+      "3": 45
+    },
+    "children": {
+      "0": 4,
+      "1": 8,
+      "2": 6
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.12,
+      "2": 0.2,
+      "3": 0.12
+    },
+    "length": {
+      "0": 27,
+      "1": 17,
+      "2": 6,
+      "3": 2
+    },
+    "radius": {
+      "0": 0.68,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "sections": {
+      "0": 10,
+      "1": 7,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.42,
+      "2": 0.35,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.02,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 1.1,
+    "angle": 40,
+    "start": 0.0
+  }
+}

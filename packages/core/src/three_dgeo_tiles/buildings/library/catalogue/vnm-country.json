@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "vnm-brick-walled-workshop": {
+   "description": "The small factory or craft-village workshop: rendered brick walls to the eaves with high windows, steel trusses and a metal sheet roof.",
+   "evidence": "Judgement. The survey (VNM.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-collective-housing-walkup": {
+   "description": "The state-built collective housing of the 1960s to 1980s, most of it in Hanoi and the northern cities: long four- or five-storey slabs, weathered yellow render or panels, every balcony enclosed in a projecting steel cage.",
+   "evidence": "State blocks of 1954-1985, three to five storeys, since extended by residents (vnm-7); older social housing of the 1960s to mid 1980s (vnm-5). Weight .20 to .17 as the stock stopped growing in 1985. Colours and the weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-delta-timber-sheet-house": {
+   "description": "The light house along the canals and roads of the Mekong delta: timber boards, sometimes painted blue or green, or metal sheets on a timber frame, gable to the water or road, under corrugated metal.",
+   "evidence": "Weight doubled from .05 to .10: 19.2% of Mekong delta households live in less permanent or simple houses (vnm-2) and wood and plant walls are about 14% of the national sample (vnm-4). Timber or bamboo frame, walls of boards, plywood, corrugated sheet or nipa leaf, roofs of sheet, tile or leaf are from vnm-9 (ten houses surveyed). Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-farm-flat-roof-house": {
+   "description": "The newer farmhouse: the same two-storey rendered box with a front balcony that is built in the villages.",
+   "evidence": "Judgement. The survey (VNM.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-farm-outbuilding": {
+   "description": "The low outbuilding at right angles to the farmhouse: kitchen, store and pig sty in rough rendered or bare brick under a single-pitch sheet roof.",
+   "evidence": "Judgement. The survey (VNM.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-farm-stilt-house": {
+   "description": "The upland farmhouse: the timber stilt house of the mountain provinces, animals and tools kept beneath.",
+   "evidence": "Weight .05 to .10: 9.7% of rural households live in less permanent or simple houses (vnm-1), 15.6% in the northern midlands and mountains and 19.2% in the Mekong delta (vnm-2); stilt houses beside delta rivers are described in vnm-9. The weight is still an estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-farm-tile-roof-house": {
+   "description": "The farmhouse of the rice villages: the three-bay single-storey rendered house with a front veranda, facing a paved yard.",
+   "evidence": "Weight cut from .30 to .22 and fibre-cement raised in the roof, as for the house look (tile is 14% of sampled roofs, vnm-3). Three-bay form, veranda and colours from vnm-10; dwelling and animal building round a yard from vnm-23 (page text only). Sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-level-four-metal-roof-house": {
+   "description": "The plain single-storey house of the south and of the edges of every town (\"level four house\"): rendered brick, long and narrow with the gable to the road, under blue, red or bare corrugated metal sheets.",
+   "evidence": "Weight raised from .20 to .34 and fibre-cement added to the roof: sheet metal is 46% and fibre-cement 14% of sampled roofs, tile only 14% (vnm-3). The type is the grade-four house of vnm-6: one storey, load-bearing brick walls, a roof of corrugated sheet or tile. Brick walls are 67% of the sample (vnm-4). The sample is unweighted and covers all households, so the weight is an estimate; colours, size and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-livestock-shed": {
+   "description": "The long low shed of a pig or poultry farm: a dwarf wall, open or netted sides and a sheet roof.",
+   "evidence": "Judgement. The survey (VNM.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-market-hall": {
+   "description": "The town market: a broad hall with low rendered walls, high vents and a wide metal roof, open stalls round its edge.",
+   "evidence": "Judgement. The survey (VNM.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-mini-apartment-block": {
+   "description": "The privately built small apartment block on one or two house plots in a city lane (\"mini apartments\") and the rented-room blocks like it: six to eight storeys, plain render, small balconies.",
+   "evidence": "Weight raised from .25 to .38: about 2,000 such blocks in Hanoi and, under a wider definition, over 60,000 with 600,000 flats in Ho Chi Minh City; five to ten floors (vnm-13); one had ten storeys and 45 flats on under 200 m2 (vnm-14). The counts are loose and the weight is an estimate; colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-narrow-office-hotel": {
+   "description": "The tall thin office building or small hotel on one or two tube-house plots: seven to nine storeys, a glazed or tiled street front, blank side walls standing above the neighbours.",
+   "evidence": "Judgement. The survey (VNM.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-new-estate-row-house": {
+   "description": "One house of a row. The developer-built row of the planned new urban areas: identical four-storey houses 5 m wide in white render with French-looking mouldings and a dark mansard top floor.",
+   "evidence": "Judgement. The survey found no source for this variant; its weight is trimmed with the other taller street houses (vnm-5). The plot size of the tiled-front house follows vnm-5 and vnm-7.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-old-tile-roof-shophouse": {
+   "description": "One house of a row. The old town house of Hanoi's old quarter, Hoi An and the older market towns: narrow, deep, two low storeys, ochre limewash, timber shutters, a clay tile roof with the ridge along the street.",
+   "evidence": "Old street house: 2-4 m front, 20-60 m deep, two storeys, tile roof (vnm-7); ground plus one with a tile roof (vnm-5); examples in Nam Dinh (vnm-22, vnm-24, page text only). Weight unchanged and judgement; ochre limewash is the writer's knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-painted-apartment-tower": {
+   "description": "The commercial apartment tower that fills the new districts of Hanoi and Ho Chi Minh City: 25 to 35 storeys of painted concrete with loggias and bands of colour, on a podium of shops.",
+   "evidence": "Developers' apartment blocks average nineteen floors (vnm-5); about 115 buildings of 150 m or more with 32 to 81 floors, all since 2010, 86 of them in Hanoi and Ho Chi Minh City (vnm-20). 28 storeys is kept as a middle value. Weight, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-rendered-midrise-block": {
+   "description": "The resettlement and social housing block of the 2000s onward: a painted concrete slab or stubby tower of nine to twelve storeys with loggias, shops at the foot.",
+   "evidence": "Resettlement and new social housing of six to thirteen floors (vnm-5). Weight unchanged and judgement, as are colours and windows.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-roadside-single-storey-shop": {
+   "description": "A single-storey rendered shop, cafe or repair shop on a main road, open-fronted under a deep metal awning.",
+   "evidence": "Judgement. The survey (VNM.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-shophouse-open-front": {
+   "description": "One shop of a row. The ordinary shop of every Vietnamese street: a tube house whose whole ground floor opens to the pavement behind a roller shutter, with the family's floors and signboards above.",
+   "evidence": "The shop house is the archetypal urban dwelling and even houses on minor streets trade from their frontage (vnm-5, vnm-18); plot reset to 4 m by 18 m (vnm-5, vnm-7). Weight, colours and the roller front are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-single-storey-row-house": {
+   "description": "One house of a row. A row of single-storey rendered houses or rented rooms sharing one low metal roof, common in the south and around industrial zones.",
+   "evidence": "Weights raised (.16 to .22 and .10 to .20): the small semi-permanent house of the urban fringe, one storey or ground plus one, about 3 m by 15 m, red brick walls and a sheet metal roof, with rows of single rooms for rent, was 53% of the urban stock in 2009 (vnm-5). The single-storey row is resized to 3.5 m by 15 m from that. The share today, the split between one and two storeys and the colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-thai-roof-house": {
+   "description": "The house people build today in suburbs and villages across the country: one or two storeys, white or cream render, a steep many-hipped roof of glazed red, blue-grey or dark tiles, and a projecting front wing with a porch beside it.",
+   "evidence": "Weight cut from .18 to .10 with the other tiled houses (tile is 14% of sampled roofs, vnm-3; 29% of households live in dwellings of the last ten years, vnm-1). No source read describes the type; it is the writer's knowledge, and its colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-three-bay-tile-roof-house": {
+   "description": "The older countryside house of the north and centre: a long single-storey block of three bays in rendered brick, limewashed yellow or cream, under a clay tile gable roof with a veranda along the front.",
+   "evidence": "Weight cut from .22 to .15 and its roof moved toward fibre-cement and sheet: ceramic tile is only 14% of sampled roofs (vnm-3). Three bays, single storey, veranda, tile roof, yellow or off-white limewash and blue or green doors and shutters are from vnm-10, which dates its later form to about 1970-1995; the door palette and the end of the era follow it. A Red River delta farm of this kind: vnm-23 (page text only). Hex colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-timber-stilt-house": {
+   "description": "The stilt house of the northern mountains and the Central Highlands: dark unpainted timber boards on tall posts, under a broad hipped roof now mostly of fibre-cement or metal sheets. The darkest house in the pack; dark houses are otherwise rare.",
+   "evidence": "Weight .05 to .07: wood plank, reused wood, plywood and cane walls are about 14% of sampled households (vnm-4), and 15.6% of households in the northern midlands and mountains live in less permanent or simple houses (vnm-2). Stilt houses are confirmed only in general terms (vnm-17, vnm-19). The split of timber houses between this look and the delta house, the roof mix and the colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-tube-house-new-tall": {
+   "description": "One house of a row. The tube house as built in the last fifteen years: five storeys, white and grey render with a dark panel or timber-look strip, wide aluminium windows and glass balustrades.",
+   "evidence": "Weight cut from .16 to .10: four floors is the average and five the legal limit (vnm-7), and the low rows were under-weighted. Glazing, colours and the dark share are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-tube-house-rendered": {
+   "description": "One house of a row. The house most Vietnamese townspeople live in: a plot 4 to 5 m wide and 15 to 20 m deep, three or four storeys of rendered brick on a concrete frame, a balcony at each floor, blank side walls, a flat roof with a stair head and a metal shelter.",
+   "evidence": "Plot of about 4 m by 20-25 m fully built over, concrete frame, brick walls 110-200 mm, concrete roof, four floors on average (vnm-5, vnm-7); the size is reset to 4 m by 18 m from these. Named the archetypal urban dwelling (vnm-5, vnm-8, vnm-16). Weight .34 to .30 to make room for the low rows. No statistic separates street houses from other single houses or gives storeys: the weight, the colours (described only as bright, vnm-16) and the window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-tube-house-tiled-front": {
+   "description": "One house of a row. A tube house whose street front is faced in small glazed tiles, a habit of the 1990s and 2000s, strongest in the south.",
+   "evidence": "Judgement. The survey found no source for this variant; its weight is trimmed with the other taller street houses (vnm-5). The plot size of the tiled-front house follows vnm-5 and vnm-7.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-tube-house-two-storey": {
+   "description": "One house of a row. The earlier and poorer tube house: two storeys of rendered brick, a balcony, and a low pitched roof of metal, fibre-cement or tile running back from the street.",
+   "evidence": "Weights raised (.16 to .22 and .10 to .20): the small semi-permanent house of the urban fringe, one storey or ground plus one, about 3 m by 15 m, red brick walls and a sheet metal roof, with rows of single rooms for rent, was 53% of the urban stock in 2009 (vnm-5). The single-storey row is resized to 3.5 m by 15 m from that. The share today, the split between one and two storeys and the colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-two-storey-flat-roof-house": {
+   "description": "The house that replaced the tile-roofed one in villages and small towns: two storeys of rendered brick on a concrete frame, a balcony over the door, a flat concrete roof that often carries a light metal roof against the heat.",
+   "evidence": "Weight .22 to .20; slab share of the roof raised. Concrete slab roofs are 25% of sampled roofs (vnm-3), shared with the street houses. No source read describes or counts this house: the type, its weight, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  },
+  "vnm-urban-villa": {
+   "description": "The detached villa of the new urban areas and of better-off suburbs: three storeys of rendered brick with balconies and a hipped tile roof, behind a wall and gate.",
+   "evidence": "Weight cut from .08 to .04: villas and detached houses are described as not very numerous in the urban stock (vnm-5). Form, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VNM.md"
+  }
+ }
+}

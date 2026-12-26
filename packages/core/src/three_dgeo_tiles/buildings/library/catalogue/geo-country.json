@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "geo-bare-block-house": {
+   "description": "The same two-storey house left as bare grey block, often with the upper floor or one end unfinished; very common in villages and on town edges.",
+   "evidence": "Cement blocks are the wall material of 21% of households in an unweighted sample, against 53% 'cement' (geo-3); whether a block wall is left bare is not recorded. Weight .19 (was .17). Roof: in a 2018 sample of 12,270 households, unweighted and not split by dwelling type, 49% had metal or tin, 37% fibre-cement sheet, 9% concrete and 4% ceramic tile (geo-2); fibre-cement sheet is raised from about a tenth to 38% of this look's roofs. Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-block-byre": {
+   "description": "The byre behind the house: bare block or stone below, an open or boarded hay loft above under a tin roof.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-collective-livestock-shed": {
+   "description": "A long, low cattle, pig or poultry shed, or a tea or tobacco store, of block or panel; many are derelict.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-courtyard-gallery-house": {
+   "description": "A Tbilisi 'Italian courtyard': a two or three-storey house round a shared yard, the flats reached from timber galleries and stairs on the yard side.",
+   "evidence": "Old Tbilisi houses with wooden balconies and galleries are described (geo-9, geo-15); the courtyard plan and the weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-farmhouse-cellar-below": {
+   "description": "A farm household's house: the wine cellar (marani), store and kitchen on the ground floor, the living rooms above behind a long balcony with an outside stair.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-kakhetian-brick-house": {
+   "description": "The house of Kakheti and Kartli: walls of flat brick, often banded with river cobbles, a deep wooden balcony across the upper floor, the wine cellar below, a tiled roof.",
+   "evidence": "Weight cut from .10 to .06 and tile from six tenths to four tenths of its roofs: bricks are the wall of 4.3% of sampled households (geo-3) and ceramic tile the roof of 4.2% (geo-2). Hall houses with carved timber pillars are described for Kartli and Kakheti (geo-11, geo-12); the brick and cobble house drawn here has no source and is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-khrushchovka": {
+   "description": "A four or five-storey walk-up block of panel, brick or block, its fronts changed by glazed-in balconies and by self-built extensions on steel frames.",
+   "evidence": "Weight raised from .20 to .24: 75% of town dwellings with a known year date from 1951 to 1990 (geo-1). Five-storey panel blocks of the 1960s with the panels showing are described for Tbilisi (geo-9, geo-21), and brick blocks of four to five storeys held 12% of townspeople in a 2009 estimate (geo-8). Residents' added loggias are reported (geo-14) but cannot be drawn. Roof and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-late-soviet-brick-block": {
+   "description": "An eight to twelve-storey block of the 1970s and 1980s: a concrete frame with block or brick infill and deep loggias across the whole front, open access galleries behind.",
+   "evidence": "Large-block buildings of two to nine storeys held 14% of townspeople and nine-storey brick blocks 3% in a 2009 expert estimate (geo-8); nine-storey blocks with lifts and later ones of up to twenty storeys are described (geo-9). Weight .12 (unchanged); loggias and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-mountain-stone-farmstead": {
+   "description": "A house of slate or rubble stone with the byre below, in Svaneti, Racha, Khevi, Tusheti and Khevsureti, or of dark basalt on the Javakheti plateau; tin has replaced most slate and turf roofs.",
+   "evidence": "Old stone and semi-underground houses of the southern plateau now serve as stores and cattle shelters (geo-10); tower houses stand in Svaneti (geo-20). The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-new-frame-block": {
+   "description": "A new block of eight to fourteen storeys squeezed into an older street: a concrete frame with lightweight block infill, rendered, a balcony to every flat.",
+   "evidence": "Weight cut from .22 to .14: of town households with a known year, 9% live in a dwelling completed after 1990 and 4% in one completed after 2005 (geo-1). The survey counts lived-in dwellings only, and Tbilisi grew by 20% between 2014 and 2024 (geo-5), with largely unregulated building since 1991 (geo-14), so the weight is kept above the count. Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-new-residential-tower": {
+   "description": "A new residential tower of Tbilisi or Batumi: a concrete frame with block infill, rendered, a balcony to every flat, fifteen to thirty storeys.",
+   "evidence": "New towers in Tbilisi since 1991 and hotel and apartment towers in Batumi since 2010 are named (geo-14, geo-16). Height, render, colours and the weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-new-suburban-house": {
+   "description": "A new house on the edge of Tbilisi, Batumi or Kutaisi: white or beige render, some stone or brick facing, a terrace, a hipped metal-tile roof, an L-shaped plan.",
+   "evidence": "Weight cut from .17 to .08: 5.3% of village dwellings and 3.0% of town dwellings were completed in 2006 or later (geo-1). Form, roof and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-oda-house": {
+   "description": "The oda house of Imereti, Samegrelo, Guria and Adjara: one storey of chestnut boards raised on stone or block piers, a carved veranda along the front, a hipped tin roof; many now have a block ground floor built in beneath.",
+   "evidence": "Weight cut from .10 to .06: wood is the wall material of 2.0% of households, 3.9% in villages, and mixed materials of 5.5% in villages (geo-1); 4.3% wood in the 2018 sample (geo-3). The oda of the west is of timber, raised on stone or timber supports or over a stone ground floor, with wide carved balconies (geo-11, geo-12). Roof shares and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-old-brick-factory": {
+   "description": "A brick or stone works, depot, tea factory or wine factory of before 1950 with arched windows and a tin roof.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-old-commercial-building": {
+   "description": "A bank, hotel or trading house of before 1917 with a stuccoed or stone front, shops below and iron balconies, on the central avenues of Tbilisi, Batumi and Kutaisi.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-old-shop-house": {
+   "description": "A two-storey brick building in an old trading street: arched shop openings below, rooms with a timber or iron balcony above.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-old-stucco-tenement": {
+   "description": "A three or four-storey apartment house of before 1917 with a stuccoed classical or Art Nouveau front and iron balconies, in central Tbilisi, Batumi and Kutaisi.",
+   "evidence": "Most of central Tbilisi dates from 1801 to 1917, with Art Nouveau from the 1890s (geo-14); 13% of town households live in a dwelling of before 1951, houses included (geo-1). Weight .09 (was .10); stucco, colours and balconies are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-old-tbilisi-balcony-house": {
+   "description": "One house of an old street in Tbilisi, Telavi, Sighnaghi or Kutaisi: two storeys of flat brick, bare or stuccoed, with a carved or glazed timber balcony hung across the upper floor and a tin roof.",
+   "evidence": "Old Tbilisi is mostly 19th-century; its houses of stone, brick and wood have open carved wooden balconies, from about the 1840s (geo-9, geo-11, geo-15). No count: the weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-shop": {
+   "description": "A single-storey grocery, bakery, pharmacy or workshop of block with a glazed front and a metal canopy, on a roadside or the ground floor line of a village street.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-single-storey-house": {
+   "description": "A single-storey rendered house with a glazed or open veranda across the front and a hipped tin roof, in the small towns and the villages of the eastern lowlands.",
+   "evidence": "Weight raised from .14 to .21: 11% of village dwellings predate 1951 and 73% date from 1951 to 1990 (geo-1), and 37% of village dwellings are of 100 m2 or less. Roof: in a 2018 sample of 12,270 households, unweighted and not split by dwelling type, 49% had metal or tin, 37% fibre-cement sheet, 9% concrete and 4% ceramic tile (geo-2); fibre-cement sheet is raised from about a tenth to 38% of this look's roofs. One storey against two is not counted anywhere; veranda and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-single-storey-street-house": {
+   "description": "One house of a row in the older districts of Kutaisi, Batumi, Poti, Gori and Tbilisi: a tall single storey of stuccoed brick on the street line, a gateway to the yard behind.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-soviet-admin-block": {
+   "description": "An administration, institute or ministry building of the 1950s to 1980s faced with pale tuff or limestone, with close-set piers or an arcade at the base.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-soviet-department-store": {
+   "description": "A two-storey department store, house of services or canteen of the 1960s to 1980s; many are subdivided, reclad or part empty.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-soviet-panel-hall": {
+   "description": "A standard factory or depot hall of precast columns and wall panels with bands of glazing; a large share stand empty or stripped.",
+   "evidence": "Rustavi had about 90 large and medium plants, most shut after 1991 (geo-17). The building itself, its weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-stalin-era-block": {
+   "description": "A four to six-storey block with tall storeys, faced with pale tuff or stone or stuccoed, with arches, loggias and cornices, on the main avenues.",
+   "evidence": "Blocks of brick and cinder block with three storeys, or five to six, decorated fronts and balconies are described for Tbilisi (geo-9); Old Rustavi is of the same period (geo-17). Weight .09 (was .08); stone facing and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-stone-village-house": {
+   "description": "A one or two-storey house of rubble stone in lime or cement mortar, bare or partly plastered, with a low pitched roof of tin or fibre-cement sheet; in the highland villages, Racha and the southern plateau, and as the oldest houses of lowland villages.",
+   "evidence": "Added after the survey: stone in lime or cement is the wall of 9.0% of sampled households and stone in mud of 2.0% (geo-3), and an expert estimate of 2009 put 20% of villagers in rubble-stone houses of one to two storeys (geo-8); the draft had no stone house. Stone houses are described for the southern plateau (geo-10). Roof: in a 2018 sample of 12,270 households, unweighted and not split by dwelling type, 49% had metal or tin, 37% fibre-cement sheet, 9% concrete and 4% ceramic tile (geo-2); fibre-cement sheet is raised from about a tenth to 38% of this look's roofs. Form, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-timber-maize-store": {
+   "description": "A small boarded or wattled store, kitchen house or maize crib on posts in the yard of a western Georgian household.",
+   "evidence": "Timber building on supports is described for the west (geo-11, geo-12); wood is the wall of 3.9% of village households (geo-1). The store itself and its weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-townhouse-new": {
+   "description": "One house of a row in a new estate on the edge of Tbilisi or Batumi.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-two-family-house": {
+   "description": "A single-storey pair of flats under one hipped roof in factory, railway and collective-farm settlements. Drawn as the pair.",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-two-storey-balcony-house": {
+   "description": "The village and small-town house of most of the country: two tall storeys of concrete block, rendered, the family rooms upstairs behind a full-width balcony reached by an outside stair, stores below, a hipped roof of seamed tin.",
+   "evidence": "94% of village households live in a house; 85% of village households have walls of brick, block or stone; 73% of village dwellings with a known year date from 1951 to 1990, and 63% exceed 100 m2 (geo-1). Near-identical houses have been built in villages since the 1950s (geo-10). Weight .30 (was .27). Roof: in a 2018 sample of 12,270 households, unweighted and not split by dwelling type, 49% had metal or tin, 37% fibre-cement sheet, 9% concrete and 4% ceramic tile (geo-2); fibre-cement sheet is raised from about a tenth to 38% of this look's roofs. The balcony, outside stair, render and colours have no source: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  },
+  "geo-two-storey-flats": {
+   "description": "A two-storey block of eight to sixteen flats with a hipped roof in the industrial and mining towns (Rustavi, Zestaponi, Chiatura, Tkibuli).",
+   "evidence": "Judgement. The survey (GEO.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GEO.md"
+  }
+ }
+}

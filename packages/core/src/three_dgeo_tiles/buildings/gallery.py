@@ -662,7 +662,7 @@ def build_gallery(
     if not ids:
         raise GalleryError("the library has no packs")
     materials = packs_mod.load_materials(library)
-    catalogue = json.loads((library / "catalogue.json").read_text(encoding="utf-8"))
+    catalogue = packs_mod.load_catalogue(library)
     out.mkdir(parents=True, exist_ok=True)
     (out / "models").mkdir(exist_ok=True)
     doc: dict[str, Any] = {

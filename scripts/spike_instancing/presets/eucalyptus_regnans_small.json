@@ -1,0 +1,79 @@
+{
+ "_note": "Mountain ash (Eucalyptus regnans), even-aged regrowth pole/spar tree (about 80-year stands): EZ-Tree 'Ash Medium' switched to evergreen growth mode (no terminal fork: a single straight stem tapering to the tip, and branch length falling with height), trunk length 56, radius 0.5 (DBH about 1.0 m); 16 short limbs from 58% of the stem at 45 deg, 3 branches and 3 twigs each, slight downward force: a narrow, conical-to-rounded, open crown. Leaf cards 7 per twig, size 0.9. About 58 m tall and 11 m wide (H:W 5.2), crown base 64% of H. Seed 12345 (batch 13, ADR 0111).",
+ "type": "evergreen",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 56,
+   "1": 22,
+   "2": 5,
+   "3": 2
+  },
+  "start": {
+   "1": 0.58,
+   "2": 0.2,
+   "3": 0.3
+  },
+  "angle": {
+   "1": 45,
+   "2": 40,
+   "3": 35
+  },
+  "children": {
+   "0": 16,
+   "1": 3,
+   "2": 3
+  },
+  "radius": {
+   "0": 0.5,
+   "1": 0.5,
+   "2": 0.55,
+   "3": 0.6
+  },
+  "sections": {
+   "0": 12,
+   "1": 6,
+   "2": 4,
+   "3": 3
+  },
+  "segments": {
+   "0": 10,
+   "1": 5,
+   "2": 3,
+   "3": 3
+  },
+  "gnarliness": {
+   "0": 0.01,
+   "1": 0.12,
+   "2": 0.15,
+   "3": 0.1
+  },
+  "taper": {
+   "0": 0.55,
+   "1": 0.7,
+   "2": 0.7,
+   "3": 0.7
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": -0.002
+  }
+ },
+ "leaves": {
+  "count": 7,
+  "start": 0.1,
+  "size": 0.9,
+  "sizeVariance": 0.35,
+  "angle": 20
+ }
+}

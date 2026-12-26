@@ -1,0 +1,12 @@
+# blr-country (Belarus): version 0.2.0, revised from the survey (BLR.md); draft, not checked by a person
+- Looks: 49 (18 shared `intl-`, 31 own). Own: 7 detached (2 L-plan, 1 gambrel dacha), 5 attached, 5 apartment, 3 shop, 2 mid-rise, 1 tower, 4 industrial, 4 farm. No look added or dropped. Confidence stays low.
+- Change 1, roofs are asbestos-cement sheet: of the pitched roofs of households surveyed in 2019, 77% were sheet, 21% metal, 1.6% tile (blr-2). Fibre cement goes to .72 to .85 on the three older houses (from .5 to .75); tile on the recent house .15 to .05.
+- Change 2, more timber and less siding: timber walls 12.9% of households, plastic panels 1.4% (blr-1). Boarded house .20 to .26, log house .10 to .14, siding house .12 to .07, dacha .08 to .05.
+- Change 3, brick blocks lead and have pitched roofs: 53.9% of households are under flat felt roofs, fewer than live in blocks, and brick walls (34.0%) rival concrete (37.7%) (blr-1, blr-2). `blr-brick-walk-up` .20 to .26, now with a low hipped roof half in sheet; panel slab .28 to .24; two-storey block .08 to .10.
+- Smaller changes: the panel tower is drawn at 19 storeys, not 16, and weighs .46 (the M111-90 tower, blr-13); flat-roofed townhouse .10 to .12 (blr-14).
+- Strongest sources: the MICS 2019 household file (blr-1, blr-2) and report (blr-3); the World Bank project paper (blr-4: half of 254 million m² is in blocks of 1950 to 1995).
+- Still judgement: the share of households in houses (taken as a third), on which change 2 rests; brick against boarded against log; every colour, window and size; the whole shop, office, industrial and farm classes; tower heights other than the panel tower. The statistics office could not be reached and no photograph could be viewed.
+- Regions that would need their own pack: Minsk and its ring; the west (Grodno, Brest); Polesia in the south. The survey found no evidence on any of them beyond Minsk.
+- Left out, as in the draft: the agro-town house (about 8,000 built, blr-8, too few for a look of its own); arched steel hangars (no curved roof). Five Soviet-era looks match the Russia and Baltic drafts: candidates for shared looks.
+- Materials missing: sand-lime brick (white `brick`); vinyl and metal siding (`weatherboard_painted`); profiled steel roof sheet (`corrugated_metal`).
+- The format cannot express: carved and painted window surrounds; painted colour fields on panel blocks; brick-faced and rendered variants of one look; glazed loggias as a wall surface; a row of garage doors; dormers.

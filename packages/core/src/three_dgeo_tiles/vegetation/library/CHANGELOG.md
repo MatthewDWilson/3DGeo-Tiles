@@ -2,10 +2,136 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
-## [1.16.0]
+## [1.26.0]
 
 - `pohutukawa_dome` (impl's generator `nz_models.pohutukawa`, CC BY 4.0): pōhutukawa (*Metrosideros excelsa*) and northern rātā (*M. robusta*) as a broad dome about 1.6 times as wide as tall, on three to five outward-leaning trunks, with low sweeping limbs, tufts of hanging aerial roots and a lumpy shell of leaf clusters Its form was checked claim by claim against sources by the M12 agent (Bergin & Hosking 2006, Allan 1961, NZPCN, the NZ Myrtaceae key, NZ Tree Register trees): the crown's edge falls to about 1.5 m, the low limbs sag towards the ground and one rests on it, and the generator draws the sources' mix of single-, few- and many-trunked trees. The exported `pohutukawa` (an oak preset, which the owner found did not read as the species, hub #47, 24 Dec 2026) is retired.
-- `taxa.json` 1.13.0: the umbrella_spreading form draws `pohutukawa_dome`.
+- `taxa.json` 1.20.0: the umbrella_spreading form draws `pohutukawa_dome`.
+- The exported `pohutukawa` (EZ-Tree) is retired; the dome keeps its pōhutukawa blossom cards (`blossom_card`).
+
+## [1.25.0]
+
+- **Malaysian rainforest batch** (owner, hub #47, 25 Dec 2026: "Yes add a Malaysian rainforest batch"): five generated forms (impl's `malaysia_models`) from the M12 agent's sourced form report (Tree Flora of Sabah and Sarawak, PROSEA, ICRAF). All evergreen, species-only:
+  - `meranti_red_lowland`: the red merantis *Shorea leprosula* and *S. parvifolia*, also standing in for yellow and white meranti and *Parashorea*: a cauliflower dome on a long clear bole, about 50 m. The bare genus *Shorea* draws it; *S. robusta* (sal) keeps its own model.
+  - `seraya_hill`: *S. curtisii*, the same form with its sea-green, grey-green crown (a `crown_palette` from the report's colours).
+  - `kapur`: *Dryobalanops aromatica* and *D. lanceolata*: the longest clear bole and a broken crown of separate sub-crowns.
+  - `chengal`: *Neobalanocarpus heimii*, with *Hopea odorata* and *Cotylelobium* standing in: straight branches radiating at 40–65° inside a dense, rounded crown about as wide as deep (crown base at about 60% of the height, as the report gives). The crown shape is inferred from the related *Hopea*.
+  - `hopea_subcanopy`: *Hopea nervosa*, giam, and *Vatica*: a narrow tiered crown with flying buttresses and stilt roots, about 24 m.
+  - *Anisoptera* is added to `keruing`.
+- Taxa 1.19.0: genus rules for *Dryobalanops*, *Neobalanocarpus*, *Hopea*, *Parashorea*, *Anisoptera*, *Vatica* and *Cotylelobium*. The genus-family table gains these seven (GBIF Backbone, exact matches).
+
+## [1.24.0]
+
+- **Seventeen generated iconic forms registered** (impl's iconic forms 2 and 3, from the M12 agent's sourced form reports; owner's second iconic list, hub #47). Every one is species-only (`by_shape: false`), chosen by its taxon:
+  - New Zealand: `kauri_mature` and `kauri_ricker` (*Agathis australis*, one size group: the ricker up to 25 m, the mature emergent from 20 m), `nikau_palm` (*Rhopalostylis sapida*).
+  - Africa: `quiver_tree` (*Aloidendron dichotomum*), `kigelia_sausage` (*Kigelia africana*, with its hanging fruit as a fixed `pods_kigelia` part), `umbrella_thorn_flat` and `umbrella_thorn_round` (*Vachellia tortilis*, one size group).
+  - South America: `wax_palm` (*Ceroxylon quindiuense*), `ombu` (*Phytolacca dioica*), `silk_floss` (*Ceiba speciosa*).
+  - Southeast Asia: `tualang` (*Koompassia excelsa*), `keruing` (the genus *Dipterocarpus*).
+  - North America: `bristlecone_strip` and `bristlecone_young` (*Pinus longaeva*, *P. aristata*, one size group), `montezuma_cypress` (*Taxodium mucronatum*).
+  - Socotra and the Pacific: `dragon_blood` (*Dracaena cinnabari*), `pandanus` (*Pandanus tectorius*, with a fixed `pods_pandanus` part).
+- Taxa 1.18.0: genus rules for *Aloidendron*, *Kigelia*, *Ceroxylon*, *Phytolacca*, *Dracaena* and *Pandanus*, and the synonyms *Aloe dichotoma*, *Chorisia speciosa* and *Acacia tortilis*. The genus-family table gains five genera (GBIF Backbone, exact matches).
+- The catalogue gives each model's sourced references and its form report.
+
+## [1.23.0]
+
+- **The golden shower tree's hanging racemes** (owner, hub #47, 25 Dec 2026: "the long hanging clusters of bright yellow blooms ... are very distinctive"; "build the flower nodes as suggested"; after the first renders: "very bright yellow and dense ... increasing the brightness and doubling the density"). `cassia_fistula` gains a `flower_cassia` part, which the near tiles draw only in its blossom window (profile `cassia-fistula`, about 7 Apr–11 Jun in India):
+  - 380 racemes of about 45 cm (1.9 times the first 200: exactly double would pass the budget) (Cassia notes: 35 ± 10 cm, range 20–60 cm; 50–300 per tree, unsourced), hanging straight down, singly or up to four together, from the outer twig tips 4–10.5 m up on the 11 m tree. Each is two crossed see-through cards (4 triangles).
+  - Texture `flower_cassia.png`: one hanging raceme (iNaturalist 10643975, Marco Mussita, CC BY 4.0, Luang Prabang), cut out from the foliage by a yellow key and brought to a golden yellow (target mean 250, 212, 20, measured 243, 212, 20, with half the red channel at full; the photo's was a greenish 194, 186, 50).
+  - To fit the racemes in the 20,000-triangle budget, the tree has 9 leaf cards per twig, not 10 (the sources say the crown is often thinned in flower). EZ-Tree's random stream is shared, so the whole tree regenerates from the same recipe: its branch layout differs from 1.22.0 and the pods sit in new places. Triangles: branches 5,848, leaves 11,880, pods 720, racemes 1,520, so 19,968 in all. Raising the raceme count changes only the racemes (their own random stream).
+- `eztree_export.mjs`: an optional `_flower` spec alongside `_fruit` (part `flower_<kind>`, `flower: true`), and a `cross` shape. The other five fruiting models export byte-identical.
+- `make_textures.py`: kind `flower` with `"background": "foliage"` (a yellow key) and `mean_colour`; flower textures keep their colour. Every other texture is unchanged.
+
+## [1.22.0]
+
+- **Fruit at the twig tips and hanging pods** (owner, hub #47, 24 Dec 2026: "Yes to fruit - these are a key feature of those species"). Each model draws its fruit only inside its profile's fruit window:
+  - `artocarpus_altilis` (breadfruit): 40 fruit of about 20 × 16 cm, singly or in twos and threes, hanging on short stalks at the twig tips just inside the leaf tufts, 3–13 m up in the outer crown (Ragone 2006: "Male flowers and fruits develop at the tips of branches"). The count is derived from 150–200 fruits a year; the stalk length is unsourced. Profile `artocarpus-altilis`: the main crop, solstice −30..+120.
+  - `cassia_fistula` (golden shower tree): 60 ripe pods, 45 cm long and 2 cm thick (ICRAF, PROSEA, Flora of China), hanging straight down in loose bunches of 2–6 below the outer foliage, 4.7–8.1 m up on the 11 m tree. Count and bunching are unsourced. Profile `cassia-fistula`: the dark pods from about December to September (Troup: they start to fall in April–May, and old pods often hang on into September), so they hang among the yellow racemes in the bloom. The green-pod months (August–November) are not drawn, because one fruit node has one texture.
+- **Photo textures for every fruit:** `fruit_breadfruit.png` (iNaturalist 32673741, Samuel Brown, CC BY 4.0, Samoa) and `fruit_cassia_pod.png` (iNaturalist 661403245, Aparna Shyam, CC BY 4.0, India). The jackfruit, durian and fig photo textures, which 0.129.0 shipped as their generated stand-ins because the textures index missed them, are now in the index too. 0.129.0 added the jackfruit, durian and fig fruit parts without bumping this library's version; 1.22.0 records them.
+- `cassia_fistula` no longer has a flower card (owner, hub #47, 25 Dec 2026). The card turned the leaf cards yellow; it didn't draw the long hanging racemes. Cassia keeps its gold crown tint from afar in its flowering window (profile `cassia-fistula`, about 7 Apr–11 Jun in India). Hanging raceme geometry follows with the flower node. `leaf_cassia_blossom.png` (iNaturalist 662101032, Suhas Saya, CC BY 4.0) is removed from the library and from `texture_sources.json`.
+- `eztree_export.mjs`: a `tips` placement (fruit hanging below the ends of branches of the given levels, on a short stalk, optionally in the outer crown only) and a `pod` shape (an open tube of `sides` × `sections`, bowed by `curve`). The four existing fruiting models export byte-identical (56 of 56 files).
+- Triangles with fruit: breadfruit 14,636 + 1,440 = 16,076; golden shower tree 19,048 + 720 = 19,768 (3-sided pods keep it under 20,000).
+
+## [1.21.0]
+
+- **Iconic species, second list, completed** (owner, hub #47, 24 Dec 2026): ten models of seven species, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked), with drawn leaf sizes checked against the real leaf length:
+  - `garcinia_mangostana` (mangosteen): a dense, dark-green broad pyramid on a single straight trunk (crown palette an estimate). It also takes the other *Garcinia* species, which share its form; *G. madruno* outnumbers mangosteen in the inventories. "Rheedia" now maps to *Garcinia*.
+  - `artocarpus_heterophyllus` (jackfruit): a rounded dome branching low from a stout trunk.
+  - `artocarpus_altilis` (breadfruit): a rounded dome with one large lobed leaf per card, at its true size of about 45 cm (an 1899 Rarotonga herbarium sheet). "Artocarpus communis" and "A. incisus" map to it.
+  - `pinus_thunbergii` (Japanese black pine, wild coastal tree, 9–40 m) and `pinus_thunbergii_small` (the garden and street tree the inventories mostly hold): a leaning trunk with heavy wind-shaped limbs and flat tufted needle clouds, on dark plated bark. `pinus_thunbergii_upright` and `pinus_thunbergii_small_upright` are the same trees standing nearly upright (3–6°), as sheltered and street pines grow; coastal stems lean with the wind (Shirahata et al. 2016). All four share one group and similar crown ratios, so about half the pines of a size are drawn upright (owner, hub #47: "as long as they don't all look the same").
+  - `ficus_sycomorus` (sycamore fig): a broad, dense, low dome about one and a half times as wide as tall, on a massive trunk with smooth yellowish-grey bark (form `umbrella_spreading`).
+  - `khaya_senegalensis` (African mahogany): a straight clean bole under heavy limbs and a dense rounded crown, on grey bark flaking in round scales. *K. ivorensis*, *K. anthotheca* and *K. nyasica*, forest emergents, take `tall_emergent`. "Swietenia senegalensis" now maps here, not to the Swietenia model.
+  - `shorea_robusta` (sal): a tall clean bole with no buttresses under a dome crown. Only the species maps to it; the South-East Asian *Shorea* keep their genus form.
+- `macadamia_integrifolia`: a leafy-shoot spray card (iNaturalist 324965868, CC BY 4.0) in place of the single whorl, so the crown reads dense, as the sources describe it (owner, hub #47); leaves draw at about 14 cm (real 7–15 cm). The African mahogany has a spray card for the same reason.
+- Before this release, the Japanese black pine was drawn as the generic pine and the sycamore fig as the street fig. The other five matched no model.
+- Leaf and bark textures from iNaturalist research-grade observations, Wikimedia Commons, Naturalis and old botanical plates (CC BY 3.0–4.0, CC0 or public domain; credited in `library.json`).
+- The sycamore fig, African mahogany and sal thin or lose their leaves in the dry season. They are evergreen in `taxa.json` and `models.json`, and their dry spells come from their dry-season profiles.
+- taxa 1.17.0: genus rules for `Garcinia`, `Artocarpus` and `Khaya`; species rules; and name fixes.
+- `vegetation-genus-family.csv`: rows for Khaya and Shorea.
+- `make_textures.py`: opt-in keys for the macadamia card: `rotate` (degrees), and in green-key mode `hole_max` (fill only small enclosed holes, e.g. flash highlights) and `min_area` (drop stray pieces). Every other texture is unchanged.
+
+## [1.20.0]
+
+- **Iconic species, second list, continued** (owner, hub #47, 24 Dec 2026): seven species models, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked). Drawn leaf sizes are checked against the real leaf length. Before this release none of the seven matched a model except the golden shower tree, which was drawn as a generic multi-stemmed shrub:
+  - `combretum_imberbe` (leadwood): a single, slightly crooked trunk with heavy spreading limbs under an open, irregular, grey-green crown (crown palette an estimate), on the "snakeskin" bark of small rectangular plates.
+  - `embothrium_coccineum` (notro, Chilean firebush): a small multi-stemmed evergreen tree with a flower card of its scarlet spring flowers.
+  - `cassia_fistula` (golden shower tree): an open spreading crown with a flower card of the long hanging yellow racemes. Only *Cassia fistula* maps to it. Other *Cassia* species, such as the pink-flowered ones, keep their own form, and the old *Cassia* names of *Senna* species now map to *Senna*.
+  - `paubrasilia_echinata` (pau-brasil, brazilwood): an open rounded crown of small leaflets on dark flaking bark with orange-red patches, with a flower card. "Caesalpinia echinata" now maps to it.
+  - `macadamia_integrifolia` (macadamia; also *M. tetraphylla*): the open-grown park tree that the inventories hold, with a flower card of the cream racemes.
+  - `pterocarpus_indicus` (narra, angsana): a broad dome about as wide as tall, with drooping outer shoots and a flower card of its golden bursts. Only the species maps to it; other *Pterocarpus* species keep the genus form.
+  - `cyrtophyllum_fragrans` (tembusu): near-horizontal tiers of limbs on a straight trunk (form `tiered_broadleaf`). "Fagraea fragrans" and its synonyms map to it; the genus *Fagraea* stays separate.
+- Leaf, bark and flower textures from iNaturalist research-grade observations and Wikimedia Commons (CC BY 2.0–4.0, CC0 or public domain; credited in `library.json`).
+- The leadwood, golden shower tree and narra lose some or all of their leaves in the dry season. They are evergreen in `taxa.json` and `models.json`, and their dry spells come from their dry-season profiles.
+- taxa 1.16.0: genus rules for `Combretum`, `Embothrium`, `Paubrasilia`, `Macadamia`, `Pterocarpus`, `Cyrtophyllum` and `Senna`; species rules; `Cassia` as `broad_round`; and name fixes.
+- `vegetation-genus-family.csv`: rows for Embothrium, Paubrasilia and Cyrtophyllum.
+
+## [1.19.0]
+
+- **Iconic species, second list, continued** (owner, hub #47, 24 Dec 2026; "keep all those you have suggested … ensure the forms are appropriate (from an ecologist's perspective)"): ten models of six species, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked):
+  - `sequoiadendron_giganteum` (giant sequoia, old grove tree, 55–100 m) and `sequoiadendron_giganteum_small` (young spire, up to 60 m), one group: a massive column, flared at the base, with cinnamon bark under a rounded crown high up, and the narrow young cone. It was drawn as the coast redwood.
+  - `quercus_suber` (cork oak): a short trunk in thick grey furrowed cork under a broad, irregular dome, on its own cork bark, with the holm oak's leaf spray (the two leaves are alike; the single-leaf cork oak card read 5–10× too large) and a grey-green crown palette (an estimate). It was drawn as the holm oak.
+  - `tectona_grandis` (teak, natural tree, 26–60 m) and `tectona_grandis_small` (plantation and street tree): a straight clear bole under an open crown of very large leaves, the leaf card at true size.
+  - `sclerocarya_birrea` (marula): a single grey trunk under a broad round crown of pinnate leaves.
+  - `colophospermum_mopane` (cathedral mopane) and `colophospermum_mopane_small` (woodland mopane): an upright, narrow crown of butterfly-shaped leaves on dark, deeply fissured bark.
+  - `durio_zibethinus` (durian, village tree, 16–45 m) and `durio_zibethinus_small` (orchard tree): a single straight trunk to the top, with near-horizontal limbs.
+- Before this release teak, marula, mopane and durian matched no model and were drawn by crown shape alone.
+- Leaf and bark textures from Wikimedia Commons, the Wellcome Collection and iNaturalist research-grade observations (CC BY 4.0, CC0 or public domain; credited in `library.json`).
+- Teak, marula and mopane lose their leaves in the dry season. As agreed with the Phase 2 agent, they are evergreen in `taxa.json` and `models.json`, and their bare spell comes only from their dry-season profiles (#156).
+- taxa 1.15.0: genus rules for `Sclerocarya`, `Colophospermum`, `Tectona` and `Durio`, and name fixes, including the synonyms *Sclerocarya caffra*, *Hardwickia mopane*, *Copaifera mopane* and *Wellingtonia gigantea*. "Sequoiadendron giganteum" leaves `sequoia_medium`, and "Quercus suber" leaves `quercus_ilex`.
+
+## [1.18.0]
+
+- **Iconic species, second list** (owner, hub #47, 24 Dec 2026): six species models, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked):
+  - `dacrydium_cupressinum` (rimu): an adult podocarp, 30 m, with a long bare bole, a few spreading limbs and hanging needle tassels. It was drawn as a generic pine.
+  - `fitzroya_cupressoides` (alerce): a straight columnar trunk, about 2 m thick, under a narrow crown of several leaders (form `columnar_conifer`). It was drawn as a generic pine.
+  - `eucalyptus_regnans` (mountain ash, old growth, 62–110 m) and `eucalyptus_regnans_small` (regrowth, a narrow cone, up to 68 m), one group: a long pole bole under a small, high crown, on the smooth pale upper bark. It was drawn as the river red gum.
+  - `eucalyptus_deglupta` (rainbow eucalyptus): the park tree, an open spreading crown on a long bole, with the multicoloured bark kept in its real colours.
+  - `ficus_religiosa` (sacred fig, peepal, bodhi tree): a broad, irregular, spreading dome on a short stout trunk, with its own heart-shaped, drip-tipped leaf and pale grey bark. It was drawn as the street fig.
+  - `vachellia_xanthophloea` (fever tree): a low fork into ascending limbs under a flat, open top, with the yellow bark. "Acacia xanthophloea" now maps to it; it was drawn as the Australian wattle.
+- Leaf and bark textures of each species from Wikimedia Commons, Auckland Museum herbarium sheets and iNaturalist research-grade observations (CC BY or CC0; credited in `library.json`).
+- The fever tree is drawn evergreen until its dry-season profile (#156) lands.
+- `make_textures.py`, three opt-in entry keys (existing textures unchanged): `"tile": "separable"` (tiling one axis at a time, no cross seam; on the rainbow eucalyptus and fever tree barks), `"mean_colour"` (a bark photo taken in shade scaled to its sourced colour; the fever tree's lemon-yellow, an estimate) and `"background": "green"` (a green key for leaves on a mixed background).
+- taxa 1.14.0: species rules for the six species, `Fitzroya` as `columnar_conifer`, and name fixes.
+
+## [1.17.0]
+
+- **Flower cards** (blossom level 2; owner's §5.4 approval on hub #47, 24 Dec 2026; impl's #153): 21 models name a `blossom_card`, so in their flowering window real flower photos replace part of the leaves up close. Kinds and models:
+  - `prunus_serrulata` (double pink 'Kanzan', with its bronze young leaves kept as leaf through `leaf_hue`), `prunus_cerasifera`, `magnolia_small`, `jacaranda` and `pohutukawa`, one model each;
+  - `pyrus`, `malus`, `cornus` (*C. florida* bracts), `aesculus` (horse chestnut candles), `sorbus`, `robinia`, `crataegus` and `sophora` (kōwhai), on each genus's `_medium` and `_small` models.
+  - The 13 card photos are of the species itself, from Wikimedia Commons and iNaturalist research-grade observations (CC0, CC BY or public domain; each credited in `library.json`). The library scales each card's flower pixels to the species' sourced blossom colour; leaves, buds and twigs keep the photo's colour.
+- `scripts/spike_instancing/blossom_cards.py`: the colour-preserving cutout for texture entries of kind `<kind>_blossom` (`make_textures.py`); an entry's `leaf_hue` is carried into `textures.json`.
+
+## [1.16.0]
+
+- Batch 11 (hub #47): the owner's iconic species. Every form was checked against published sources before modelling (the M12 agent's form reports: floras, monographs and measured trees; values without a source are marked as judgements in the generators' docstrings).
+  - **Generated forms** (impl's generators, `emergent_models`, `stiltpalm_models`, `baobab_models`), CC BY 4.0:
+    - `ceiba_emergent` (kapok, *Ceiba pentandra*: a tall clear bole on plank buttresses, a flat crown of whorled limbs above the canopy);
+    - `dinizia_emergent` (angelim vermelho, *Dinizia excelsa*: fluted buttresses, fine bipinnate foliage);
+    - `dipteryx_emergent` (cumaru, *Dipteryx micrantha*);
+    - `socratea_palm` (walking palm, *Socratea exorrhiza*: an open cone of stilt roots) and `iriartea_palm` (*Iriartea deltoidea*: a dense cone of spiny stilt roots, a swollen stem on some trees);
+    - `baobab_digitata` (African baobab; also *A. kilima*), `baobab_grandidieri` (a tall column with a flat crown; also *A. za*, *A. perrieri* and *A. suarezensis*) and `baobab_gregorii` (the bottle-shaped boab; also *A. rubrostipa* and *A. madagascariensis*).
+    - *Ceiba pentandra* and *Dinizia excelsa* leave the generic `umbrella_emergent`, which keeps *Parkia*.
+  - **Species models** (EZ-Tree, no group, every height): `swietenia_macrophylla` (big-leaf mahogany: a long clear bole, an umbrella crown on heavy rising limbs), `hevea_brasiliensis` (rubber tree, the wild form: a slender bole under an open, conical crown; also *H. guianensis* and *H. pauciflora*) and `carapa_guianensis` (andiroba: a long cylindrical bole under a dense, rounded crown; also *C. surinamensis*). Leaf and bark textures are of the species itself, from Wikimedia Commons, iNaturalist research-grade observations, the Auckland Museum herbarium and a public-domain 1828 plate (each credited in `library.json`).
+- `taxa.json` 1.13.0: a `baobab` form; genera Adansonia, Dinizia, Dipteryx, Socratea, Iriartea, Swietenia, Hevea and Carapa; *Swietenia mahagoni* and *S. humilis* (small, rounded crowns) go to the broad round form; four `species_fixes`. Kapok, the baobabs and mahogany are drawn evergreen until a dry-season leaf-off phase exists (impl's branch `dry-season`); a temperate deciduous profile would give them autumn colour and a winter leaf-off, which is wrong for them.
+- `scripts/spike_instancing/make_textures.py`: an opt-in `fill_holes` key for leaf cutouts (pale highlights on botanical plates); no existing texture changes.
 
 ## [1.15.0]
 

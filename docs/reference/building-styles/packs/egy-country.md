@@ -1,0 +1,13 @@
+# Egypt (egy-country) 0.2.0: draft revised from the survey of 25 December 2026; confidence low
+- Looks: 50 (30 own, 20 shared `intl-`), ids unchanged; none added or dropped. Houses 7, rows 6, apartments 6, shops 7, mid-rise 6, towers 5, sheds 7, farm 6.
+- Change 1, more bare red brick: frame house 0.30 to 0.33, row building 0.35 to 0.44, informal block 0.32 to 0.40. Why: frame and fired brick dominate even in villages (egy-10, egy-11), 54% of new units are informal (egy-12), and bare brick was common enough for a national order to paint it (egy-24, egy-25).
+- Change 2, less mud brick: village house 0.10 to 0.05, row house 0.05 to 0.03, farm store 0.30 to 0.20; brick farmhouse 0.30 to 0.38. Why: mud brick was the norm into the 1970s and has largely been replaced (egy-10, egy-11).
+- Change 3, lower blocks: informal and rendered blocks typically 6 floors (were 8 and 7), and the no-LiDAR storeys moved down. Why: 43.2 million units in 16.18 million buildings, about 2.7 a building (egy-4).
+- Change 4, rendered palettes of the ordinary house, row and block set to the colours ordered in 2019: dark beige, light beige, white (egy-24). Hex values are judgement.
+- Smaller: public and new-town blocks 0.14 to 0.12 each, Belle Époque block 0.06 to 0.05, compound row and tile-roof villas slightly down.
+- Strongest sources: the 2017 and 2006 census samples for type of dwelling (egy-1, egy-3), census totals as reported (egy-4), Mahgoub on the village house (egy-11), Mohamed and Mahmoud (egy-10).
+- Still judgement: the split between bare brick and render, how much mud brick remains, all storeys, sizes and colours, and every non-residential weight. No table of wall material, floors or age could be opened, so confidence stays low.
+- Regions needing their own pack later: greater Cairo, Alexandria and the north coast, the Delta, Upper Egypt and Nubia, the desert new towns, Sinai and the Red Sea resorts, the oases.
+- Left out as unsure or not expressible: Nubian vaulted houses, pigeon towers, greenhouses.
+- Materials missing: none essential. Fired red brick uses `brick`; a mud-plastered reed roof is drawn as `concrete_slab` in an earth colour (no earth-roof material).
+- Format cannot express: the concrete frame showing between brick infill (two wall materials), bare columns and rebar on the roof, projecting timber lattice bays, shops under flats as a different ground floor, rooftop clutter (dishes, tanks).

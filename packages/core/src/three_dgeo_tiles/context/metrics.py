@@ -259,29 +259,23 @@ def landcover_metrics(
     return class_shares(units, tiles, crs, WORLDCOVER, "wc", nodata=0, res_m=res_m)
 
 
-def class_shares(
-    units: gpd.GeoSeries,
+def categorical_grid(
     tiles: list[Any],
     crs: Any,
-    classes: Mapping[int, str],
-    prefix: str,
+    bounds: tuple[float, float, float, float],
     *,
     nodata: int,
     res_m: float = 10.0,
-) -> pd.DataFrame:
-    """Share of each unit in each class of a categorical CRS84 raster
-    (``<prefix>_<name>_share``), plus ``<prefix>_nodata_share``: pixels that are
-    ``nodata`` or not in ``classes``. Nearest resampling onto a ``res_m`` grid in ``crs``."""
+) -> tuple[npt.NDArray[np.uint8], Any]:
+    """A categorical CRS84 raster (one or more tiles) resampled by nearest neighbour onto a
+    ``res_m`` grid in ``crs`` that covers ``bounds``, snapped outwards to ``res_m``:
+    (grid, its affine transform). Cells no tile covers are ``nodata``."""
     import rasterio
-    from rasterio.features import rasterize
     from rasterio.merge import merge
     from rasterio.transform import from_origin
     from rasterio.warp import Resampling, reproject, transform_bounds
 
-    cols = [f"{prefix}_{v}_share" for v in classes.values()] + [f"{prefix}_nodata_share"]
-    if len(units) == 0 or not tiles:
-        return pd.DataFrame(np.nan, index=units.index, columns=cols)
-    x0, y0, x1, y1 = units.total_bounds
+    x0, y0, x1, y1 = bounds
     x0, y0 = np.floor(x0 / res_m) * res_m, np.floor(y0 / res_m) * res_m
     x1, y1 = np.ceil(x1 / res_m) * res_m, np.ceil(y1 / res_m) * res_m
     width, height = round((x1 - x0) / res_m), round((y1 - y0) / res_m)
@@ -302,6 +296,30 @@ def class_shares(
         dst_transform=dst_transform, dst_crs=crs, dst_nodata=nodata,
         resampling=Resampling.nearest,
     )  # fmt: skip
+    return grid, dst_transform
+
+
+def class_shares(
+    units: gpd.GeoSeries,
+    tiles: list[Any],
+    crs: Any,
+    classes: Mapping[int, str],
+    prefix: str,
+    *,
+    nodata: int,
+    res_m: float = 10.0,
+) -> pd.DataFrame:
+    """Share of each unit in each class of a categorical CRS84 raster
+    (``<prefix>_<name>_share``), plus ``<prefix>_nodata_share``: pixels that are
+    ``nodata`` or not in ``classes``. Nearest resampling onto a ``res_m`` grid in ``crs``."""
+    from rasterio.features import rasterize
+
+    cols = [f"{prefix}_{v}_share" for v in classes.values()] + [f"{prefix}_nodata_share"]
+    if len(units) == 0 or not tiles:
+        return pd.DataFrame(np.nan, index=units.index, columns=cols)
+    grid, dst_transform = categorical_grid(
+        tiles, crs, tuple(units.total_bounds), nodata=nodata, res_m=res_m
+    )
     ids = rasterize(
         ((g, i + 1) for i, g in enumerate(units.values)),
         out_shape=grid.shape, transform=dst_transform, fill=0, dtype="int32",

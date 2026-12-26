@@ -1,0 +1,11 @@
+# mlt-country (Malta): version 0.2.0, revised from the survey (MLT.md); draft, not checked by a person
+- Looks: 44 (27 own, 17 shared `intl-`): detached 6, attached 6, apartment 6 (one added), shop 7 (5 shared), mid-rise 5 (4 shared), tower 3 (all shared), shed 6 (4 shared), farm 5 (1 shared). Confidence stays low.
+- Change 1, concrete block: new look `mlt-rendered-block-flats` (.18), because hollow concrete block has replaced limestone as the commonest walling (mlt-8) and flats lead new building (mlt-2); `mlt-infill-block` .42 to .34.
+- Change 2, attached houses: `mlt-terraced-house` .30 to .34, semi-detached villa .12 to .10, old town house .20 to .18 (mlt-1: 35.8% semi-detached or terraced; mlt-3: terraced 443, detached 62 in Kalkara).
+- Change 3, blocks: `mlt-government-housing` five storeys (mlt-5); `no_lidar` apartments gain two-storey maisonette pairs (.08) and lose some eight-storey share; older flats .22 to .18, seafront .16 to .12. Towers: condo .40 (6 residential, 4 hotel, 3 office of 14, mlt-12).
+- Strongest sources: EU-SILC 2021 via Business Today (mlt-1); census 2021 for Kalkara (mlt-3); Gatt, Caruana and Yousif 2020 (mlt-5); Micallef 2014 (mlt-8).
+- Still judgement: the house weights, bare limestone against render, all colours, windows and storeys; the shop, office, industrial and farm classes. The national census tables could not be read (403).
+- Non-rectangular houses: `mlt-villa` (L), `mlt-modern-villa` (L), `mlt-razzett` (U).
+- Regions that would need their own pack: Valletta, the Three Cities and Sliema (gallarija town houses); the Sliema-St Julian's coast (all but three towers); Gozo (lower, more farmhouses; no figures found).
+- Materials missing (from the draft): globigerina limestone ashlar with its own block size and weathering (drawn as `stone_ashlar`, honey palette); the stone-slab roof under lime screed (`concrete_slab`, `stone_slab`).
+- The format cannot express (from the draft): the gallarija; garage doors beside front doors; set-back penthouses; blank party walls above lower neighbours; parapets and waterspouts; roof washrooms and tanks; a second door on one front (maisonettes).

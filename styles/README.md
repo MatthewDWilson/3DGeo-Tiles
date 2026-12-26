@@ -39,6 +39,30 @@ Three keys make the ground look better from eye height. **No profile in this fol
   - `speckle`: the depth of the speckle; 0.06 darkens grains by up to 12%. The road keeps its average colour.
 - **Cost, measured with all three on:** see `docs/evidence/street-realism/README.md`.
 
+## Measured street widths (workstream H, ADR 0128)
+
+A street without a mapped width is drawn at its class width (`road.width_by_class`). On a site whose ground model comes from LiDAR, the build first tries to measure each street's width from the ground model, kerb to kerb, and uses that where both gutters show. This is on by default and needs no key.
+
+- **Switch it off:** `"measured_width": false` in the `road` section.
+- **Tune it:** an object in its place overrides the measuring settings, for example `"measured_width": {"agree_m": 0.5}`. The settings and their defaults are in `street_width.py` and ADR 0128.
+- **What stays:** a mapped width wins, a street is never drawn narrower than its class width, and service roads, footpaths and cycleways keep their class widths.
+- **Where it does nothing:** sites on a coarse ground model, and streets whose gutters do not show (about 70% to 85% of street length at the three evidence sites).
+
+## Water waves (workstream H, ADR 0117)
+
+A `waves` key in the `water` section gives the water a normal map of its ripple pattern, so that light glints on the crests and the shading moves with the view. **No profile in this folder sets it.** It needs `water.ripple`.
+
+```json
+"water": {
+  "ripple": {"seed": 0, "tile_m": 24.0, "contrast": 0.25},
+  "waves": {"relief_m": 0.12, "roughness": 0.1}
+}
+```
+
+- **`relief_m`:** the height of the ripples from trough to crest. Larger gives stronger glints and shading; above about 0.2 calm water looks choppy.
+- **`roughness`:** the water's roughness when it has waves (default: the section's `roughness`). Lower is glossier, with smaller and brighter glints.
+- **Cost:** about 20 KB for each water tile. See `docs/evidence/street-realism/README.md`.
+
 ## Kerbs (workstream H, ADR 0112)
 
 Kerbs are a style option too: without `road.kerb` there are none, and the transport layer is byte-for-byte what it was.
@@ -60,6 +84,37 @@ Kerbs are a style option too: without `road.kerb` there are none, and the transp
   - Bridges, unpaved roads and railways get none.
 - **Keys:** `classes`, `height_m`, `width_m` and `gap_m` are required. `min_length_m` (default 1) drops shorter pieces. `colour` (default `#b9b6ae`) is the kerb's colour.
 - **Features:** a kerb is part of its road. Clicking it selects the road.
+
+## Raised footpaths (workstream H, ADR 0112)
+
+Also a style option: without `road.footpath`, footpaths lie at road level as before.
+
+```json
+"road": {
+  "footpath": {"classes": ["footway", "pedestrian"], "raise_m": 0.12}
+}
+```
+
+- **What you get:** every mapped, paved footpath of the listed classes is lifted `raise_m` and gains a face around its outer edge. Use the kerb's `height_m` so the two tops meet.
+- **Not raised:** unpaved paths, bridges, and anything that is not mapped as a footpath. The grass strip between a kerb and a footpath stays at ground level.
+
+## Roof relief (workstream H, ADR 0118)
+
+Roof relief is a style option: without `building.roof_texture.relief` roofs are what they were.
+
+```json
+"building": {
+  "roof_texture": {
+    "relief": {"corrugated": 0.03, "tile": 0.04, "membrane": 0.01, "gravel": 0.012}
+  }
+}
+```
+
+- **What you get:** each listed roof pattern is lit as if it had its shape: the ribs of corrugated iron, the courses of tiles, the seams of a membrane, the stones of gravel. The roof stays flat geometry; only the lighting changes.
+- **Values:** the height of the pattern in metres, above 0 and at most 0.2. A pattern left out is unchanged.
+- **Needs:** the style's `roof_texture` (the relief follows its patterns and `tile_m`).
+- **Tuning:** raise the heights for a stronger effect. `relief_px` (64, 128, 256 or 512; default 128, gravel uses half) sets how sharp the relief is from very close, for example a view from just above a roof or standing on it. Larger maps make every tile with roofs larger.
+- **Cost:** it counts against the opt-in budget (ADR 0120). At the defaults it is hardly visible from street level or from 10 m up (ADR 0118), which is why no shipped style sets it.
 
 ## Street furniture (workstream H, ADR 0112)
 
@@ -94,4 +149,107 @@ A `furniture` section adds a furniture layer to the product: lamps, power poles,
 - **`face_road_within_m`:** an object with no `direction` tag faces the nearest street within this distance, and otherwise a direction fixed by its ID.
 - **`rule_lamps`:** lamps placed by rule along streets of the listed classes, one side, every `spacing_m`, `setback_m` behind the road edge. None is placed within `mapped_clear_m` of a mapped lamp, within `min_gap_m` of another, or on a building, water or road surface. Leave the key out to place mapped objects only.
 - **Told apart in the data:** each object's `reconstruction_method` starts with `mapped` or `rule`.
+
+
+## Road signs and bicycle stands (workstream H, ADR 0121)
+
+Both are style options inside `furniture`; without them there are none.
+
+```json
+"furniture": {
+  "classes": {"bicycle_parking": {"default": "bike_rack", "single": "bike_stand"}},
+  "signs": {"classes": {"give_way": "give_way_sign", "stop": "stop_sign"}, "setback_m": 0.6}
+}
+```
+
+- **Signs:** each mapped give-way or stop point becomes a sign beside the road, `setback_m` beyond its edge, facing the drivers it is for.
+- **Which side:** the side drivers keep to in the build's region (its `traffic_side`), not a style key.
+- **Bicycle stands:** placed like other mapped furniture. `single` is used where the map gives a capacity of 1 or 2; everything else gets `default`.
+- **Traffic signals:** a separate option, below.
+
+## Traffic signals (workstream H, ADR 0122)
+
+A style option inside `furniture`; without it there are none.
+
+```json
+"furniture": {
+  "signals": {"setback_m": 0.5}
+}
+```
+
+- **Where:** one pole beside the road for each approach, `setback_m` beyond the road's edge, on the side drivers keep to, facing them.
+  - A mapped signal with a direction gets its pole at that point.
+  - A signal mapped as one point at a junction gets one pole on each street that ends there, `stop_back_m` (default 2 m) before the crossing street.
+- **Which model:** it follows the country of the build's region, from `furniture/library/signals.json` (`default`, `US`, `FR`). It is not a style key, because a style can be used in any region.
+- **Override:** `"model": "traffic_signal_fr"` forces one library model. An unknown name fails the build.
+- **Keeping left:** a model whose shape depends on the side of the road (the US mast arm) is mirrored where the region keeps left.
+- **Not drawn:** pedestrian signals, a second head on the far side, and a lit phase.
+
+## Small street objects (workstream H, ADR 0124)
+
+More mapped classes can be named in `furniture.classes`; no shipped style names them.
+
+```json
+"furniture": {
+  "classes": {
+    "fire_hydrant": "fire_hydrant",
+    "post_box": "post_box",
+    "drinking_water": "drinking_fountain",
+    "vending_machine": "vending_machine",
+    "information": "information_board",
+    "recycling": "recycling_bin",
+    "waste_disposal": "waste_container",
+    "charging_station": "charging_station",
+    "street_cabinet": "street_cabinet",
+    "utility_pole": "power_pole"
+  }
+}
+```
+
+- **Placed like other mapped furniture:** moved off the carriageway, facing the nearest street.
+- **Country models:** a general model gives way to the one for the country of the build's region, from `furniture/library/countries.json`. `fire_hydrant` becomes the yellow cover plate of an underground hydrant in NZ, GB, IE and AU. `post_box` becomes a blue box on legs in US, a red pillar in GB and a yellow box in 12 countries.
+- **Forcing one look:** name the specific model (`post_box_us`, `fire_hydrant_plate`); only general names are swapped.
+- **Not drawn yet:** gates, lift gates and blocks, which need a rule that puts them across the way.
+
+## Pedestrian crossings (workstream H, ADR 0119)
+
+Mapped pedestrian crossings are a style option: without `road.markings.crossings` there are none, and the transport layer is what it was.
+
+```json
+"road": {
+  "markings": {
+    "crossings": {
+      "kinds": ["zebra", "lines"],
+      "depth_m": 3.0,
+      "bar_m": 0.5,
+      "gap_m": 0.6
+    }
+  }
+}
+```
+
+- **What you get:** paint on the road at each crossing the map marks as a zebra (bars along the road) or as two lines (signalised crossings), on roads that have markings. The road's other lines stop at the crossing.
+- **What is left out:** crossings the map calls unmarked, or marked without saying how. Nothing is drawn by rule.
+- **Source:** OpenStreetMap crossing nodes, from the profile's `infrastructure` source (Overture `base/infrastructure`). A profile without one gets no crossings.
+- **Keys:** `kinds`, `depth_m`, `bar_m` and `gap_m` are required. Optional: `line_m` (0.3), `edge_m` (0.3, the margin at each side), `snap_m` (2.5, how far a node may lie from the centreline) and `min_gap_m` (`depth_m`, the least spacing between two crossings on one road).
+- **Features:** a crossing is part of its road's markings. Clicking it selects the road.
+
+### Parked cars (ADR 0116)
+
+A `parked_cars` key inside the `furniture` section puts generated cars in car-park bays. **No profile in this folder has it.**
+
+```json
+"parked_cars": {
+  "occupancy": 0.55,
+  "bays": "mapped_and_generated",
+  "shapes": {"hatch": 0.30, "sedan": 0.15, "suv": 0.30, "ute": 0.17, "van": 0.08},
+  "colours": {"white": 0.27, "silver": 0.17, "grey": 0.20, "black": 0.15, "blue": 0.12, "red": 0.09}
+}
+```
+
+- **`occupancy`:** the share of bays with a car, from 0 to 1. Which bays are filled depends only on the bay, so a rebuild gives the same cars.
+- **`bays`:** `mapped` (the default) uses only mapped parking spaces. `mapped_and_generated` also fills the rows that the ground texture draws in paved car parks with no mapped space.
+- **`shapes` and `colours`:** weights. Leave either out for an even mix. A shape too long for its bay is swapped for the hatchback.
+- **Not placed:** cars along streets, in unpaved car parks, or in bays for buses and lorries.
+- **In the data:** `class` is `parked_car`, the ID is `furniture:rule:car:...`, and `synthetic_appearance` is true. A car is never evidence of a real vehicle.
 

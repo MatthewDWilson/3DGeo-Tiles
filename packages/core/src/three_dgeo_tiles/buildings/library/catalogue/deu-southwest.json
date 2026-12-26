@@ -1,0 +1,116 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "alemannic-fachwerk-house": {
+   "description": "A half-timbered house of an old village core in the Kraichgau, the Ortenau, the Neckar country or on Lake Constance: Alemannic or Franconian frame in dark or ox-blood timber with white infill.",
+   "evidence": "Share: the survey row's half-timber share (0.03, from the IWU South figure), a little raised. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "alemannic-fachwerk-row-house": {
+   "description": "One house of a row: a half-timbered town house of Tübingen, Esslingen, Schwäbisch Hall or Gengenbach, three or four storeys with the gable to the street.",
+   "evidence": "Share: the survey row's half-timber share (0.04), raised by judgement for its visibility. The region row names Alemannic half-timber in the old cores. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "alemannic-fachwerk-shop-house": {
+   "description": "A half-timbered town-core house with a shop on the ground floor: masonry ground floor with shop windows, two timber-framed upper floors, steep plain-tiled gable to the street.",
+   "evidence": "The region row names Alemannic half-timber in the old cores; the survey gives no share for shop buildings. Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "black-forest-farmhouse": {
+   "description": "The Black Forest farmhouse: dwelling, byre and hay loft under one huge half-hipped roof drawn far down, dark timber upper floors with bands of small windows on a stone base.",
+   "evidence": "Described in the survey (deu-21): hip or half-hip roof of about 45-50 degrees with a wide overhang, timber upper floors on a stone base, now mostly tiled. Share: part of the row's timber share, set by judgement (the survey calls it a small part of the stock). Dimensions and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "black-forest-shingle-clad-house": {
+   "description": "A house of the Black Forest heights and the Allgäu edge with walls clad in small timber shingles weathered dark brown or grey, on a rendered ground floor, under a half-hipped roof with wide eaves.",
+   "evidence": "Share: the survey row's timber cladding share (0.05). Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "black-forest-shingled-farmhouse": {
+   "description": "A small farmhouse of the Black Forest heights clad from eaves to base in timber shingles, under a shingled or tiled half-hipped roof.",
+   "evidence": "Share: the survey row's shingle wall share (0.05); the roof's timber shingle share follows the row's wood_shingle (0.04). Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "putz-discounter-market": {
+   "description": "A single-storey discount food market of the kind built at the edge of every town since about 1990: rendered white walls, a glazed entrance corner and a shallow tiled gable roof with a deep overhang.",
+   "evidence": "Share: judgement, inside the survey row's render share for trade buildings (national dataNWG pattern). The national look of this type is brick-faced, which the overrides cannot change, so this is a rendered look with its own id; it is identical in deu-central-west and deu-southwest. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "putz-hip-roof-office": {
+   "description": "A rendered office, bank, town hall or administration building with punched upright windows and a tiled or slated hip roof: the usual office building of towns outside the big centres.",
+   "evidence": "Share: judgement, from the national finding that 55% of service buildings have pitched roofs (deu-8) and the survey row's hip share (0.14). Bavaria's pack has the same building under a Bavarian id; this one is identical in deu-central-west and deu-southwest apart from the roof covering. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "southwest-boarded-barn": {
+   "description": "A boarded barn or byre: dark weathered vertical boards on a timber frame over a masonry base, great doors, a steep tiled or fibre-cement roof.",
+   "evidence": "Share: inside the survey row's timber boarding share (0.25), the rest of which is the Black Forest house. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "southwest-recent-cross-gable-house": {
+   "description": "A house of the last thirty years in a new estate: white render, a main block with a cross wing and gable roofs, dark window frames, anthracite or red tiles.",
+   "evidence": "Share: judgement, guided by the national era shares (about 9% of houses date from after 2009). The L plan is judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "southwest-sandstone-block": {
+   "description": "A pre-1918 tenement of Stuttgart, Karlsruhe, Heilbronn or Freiburg with a front of yellow or red sandstone, tall upright windows and a tiled or slated roof.",
+   "evidence": "Share: the survey row's stone (0.03) and brick (0.03) shares by judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "southwest-small-apartment-house": {
+   "description": "The small apartment house of Baden-Württemberg's towns and villages: three storeys with six to nine flats, white render, balconies on the garden side and a tiled gable roof like its neighbours.",
+   "evidence": "The survey gives 16% of buildings with dwellings owned by owners' associations, the highest of any Land (deu-1), as pointing to many small apartment houses; typical storeys 3 and the row's gable share (0.62). The weight itself, and colours, are judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "southwest-timber-clad-row-house": {
+   "description": "One house of a row: a recent row house clad in vertical boards, greyed larch or dark-stained, as built in the new quarters of Freiburg, Tübingen and the Stuttgart region.",
+   "evidence": "Share: the survey row's timber boarding share (0.03), a little raised. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "swabian-gasthaus": {
+   "description": "A village or small-town inn (Gasthaus): a broad two-storey rendered building with shuttered windows, an inn sign and a big half-hipped tiled roof.",
+   "evidence": "Not named in the survey for this Land; nationally 270,000 hotel and restaurant buildings, 75% built before 1979 (deu-9). Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "swabian-old-town-gable-house": {
+   "description": "One house of a row in a Swabian or Baden old town: a tall rendered house with its steep gable to the street, plain-tiled, often a timber frame under the render.",
+   "evidence": "No source specific to rows in this Land (survey). Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "swabian-rendered-sawtooth-works": {
+   "description": "An old rendered or painted-brick works hall with a north-light (sawtooth) roof, of the textile, clock and machine works of Württemberg and Baden.",
+   "evidence": "Share: the survey row's sawtooth share (0.04), raised by judgement. Bavaria's pack has the same building under a Bavarian id. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "swabian-single-roof-farmhouse": {
+   "description": "The rendered farmhouse of the Neckar country, Upper Swabia and the Baar with dwelling, byre and barn in a row under one steep tiled gable roof; the barn part is boarded.",
+   "evidence": "Share: the survey row's render share (0.30). The survey says farms outside the Black Forest are rendered or half-timbered with gable roofs. Dimensions and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "swabian-steep-gable-house": {
+   "description": "An older Württemberg or Baden house, one and a half or two storeys with the gable to the street: rough render, small upright windows with shutters, a steep plain-tiled roof.",
+   "evidence": "Share: judgement, guided by the national era shares (about 22% of detached houses predate 1949). Pitch at the top of the survey row's 30-50 degrees. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  }
+ }
+}

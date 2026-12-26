@@ -1,0 +1,11 @@
+# bwa-country: Botswana (second draft, revised from the survey; version 0.2.0)
+- Looks: 45 (27 own, 18 shared). Houses: plastered block house .38, self-help house .18, tiled house .16 (L), corporation house .10, rondavel .07, two-storey villa .06 (L), face-brick house .05.
+- Survey changes, houses: the 2022 census has iron on 76.8% and tiles on 16.7% of roofs, thatch 4%, conventional walls 87%, traditional dwellings 5.7%; the iron-roofed block house rises from .30 to .38, the tiled house falls from .20 to .16 (with a fifth of its roofs iron) and the rondavel from .09 to .07.
+- Survey changes, rows: rooms sublet to tenants hold 20.9% of households against 4.0% semi-detached and 1.3% town houses, so the rented-room row rises from .38 to .50 and the town-house complex falls from .22 to .12.
+- Survey changes, other: the corporation walk-up rises to .40 of flats (the corporation is the named builder); on the lands the block house rises to .32 and the rondavel falls to .22 (rural thatch 10.4%).
+- Strongest sources: Statistics Botswana census 2022 analytical report vol. 2 (bwa-1), the housing trend papers (bwa-2, bwa-3), Afrobarometer 2022 (bwa-4, bwa-5).
+- Still judgement: plastered against bare block; the tile type; all colours, windows, roof forms and pitches; every shop, office, tower, industrial and farm-shed weight. No photograph could be viewed.
+- Confidence: low. House, row and rural weights rest on census tables; apartment weights do not.
+- Regions that need their own pack: Gaborone and the towns (tiles 29-38%, rooms 27%, flats) against the rural districts and the Okavango Delta (huts, mixed homesteads, mud brick 31%).
+- Materials missing: none essential; earth plaster is drawn as adobe.
+- Cannot be expressed: round rondavels, conical roofs and the low lolwapa courtyard wall; painted earth patterns; brick-below, sheet-above factory walls; several buildings on one plot.

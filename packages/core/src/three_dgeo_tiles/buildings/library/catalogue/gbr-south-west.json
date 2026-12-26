@@ -1,0 +1,98 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bath-stone-converted-terrace": {
+   "description": "Three houses of a Georgian or Regency terrace, converted to flats: ashlar or stucco front, tall sashes, slate mansard (Bath, Clifton, Cheltenham, the resorts).",
+   "evidence": "Survey text (converted stone and stucco terraces). Weight is judgement, taken out of the survey's brick share for flats. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "bath-stone-terrace": {
+   "description": "One house of a row. Georgian terrace house in pale golden Bath stone ashlar, tall sash windows, slate mansard behind a parapet (Bath, Bradford-on-Avon, Clifton, Cheltenham by analogy).",
+   "evidence": "Literature (gbr-19, gbr-57). Weight is part of the survey's stone share for terraces (0.28) and carries its mansard share. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "cob-and-thatch-cottage": {
+   "description": "Long low Devon cottage with thick limewashed cob walls on a stone plinth, small deep-set windows and a steep thatched roof.",
+   "evidence": "Literature (gbr-38, gbr-39; photo gbr-63). Weight is the survey's adobe share for houses (0.02). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "cob-and-thatch-farmhouse": {
+   "description": "Devon farmhouse of limewashed or bare red-brown cob on a stone plinth, thatched, slated or re-roofed in sheet, with a cob linhay or barn at right angles.",
+   "evidence": "Literature (gbr-39, gbr-52: Devon and Dorset have the most listed thatched buildings). Weight is the survey's adobe share (0.04) plus its render share (0.06) for farm buildings. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "colourwashed-cottage-row": {
+   "description": "One house of a row. Small rendered cottages in white, cream and pastel washes under slate, as in the fishing and market towns of Devon and Cornwall.",
+   "evidence": "Survey text (rendered and colour-washed terraces in Devon and Cornish towns). Weight is judgement within the survey's render share for terraces (0.42). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "painted-render-house": {
+   "description": "Detached two-storey house with white or cream painted render, a gabled front wing, concrete tiles or slate: the usual newer house of the wet western side of the UK.",
+   "evidence": "Survey text (painted render; white and cream). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pebbledash-council-terrace": {
+   "description": "One house of a row. Council or housing-authority terrace of the inter-war and post-war estates, pebbledashed, plain gabled roof. The national look 'rendered-council-terrace' with the wall material render_pebbledash.",
+   "evidence": "Survey text (post-war public-housing terraces in brick and render; pebbledash from the 1920s, gbr-27). Weight is judgement within the survey's render share for terraces. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pebbledash-semi": {
+   "description": "Inter-war and post-war semi-detached pair, private or council, pebbledashed all over or above a brick ground floor, hipped roof. The national look 'pebbledash-interwar-semi' with the wall material render_pebbledash.",
+   "evidence": "Literature (gbr-21, gbr-27: pebbledash common from the 1920s). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pennant-stone-terrace": {
+   "description": "One house of a row. Two-storey terrace of roughly dressed grey-brown Pennant sandstone with yellow or red brick round the windows and door, Welsh slate roof: the stepped valley terraces of the south Wales coalfield, and the stone terraces of Bristol.",
+   "evidence": "Literature (gbr-53, gbr-54 for Wales; Bristol by the survey's analogy). Weight is part of the survey's stone share for terraces. The brick dressings are given as the trim colour. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "slate-hung-house": {
+   "description": "House of the Cornish and south Devon coast with its weather walls hung in grey slate, white window frames, slate roof. The dark house of the region.",
+   "evidence": "Judgement; the survey gives a tile_hung share of 0.02 for houses, read here as slate-hanging (gbr-48 lists local slate among Cornwall's materials). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stroud-valley-stone-mill": {
+   "description": "Four-storey stone cloth mill of the Stroud valleys and west Wiltshire, regular rows of windows, slate roof; stands also for the granite mine and quay buildings of Cornwall.",
+   "evidence": "Weight is the survey's stone share for industrial buildings (0.03), judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "west-country-stone-barn": {
+   "description": "Threshing barn of rubble stone with a projecting cart porch: granite on the moors, sandstone on Exmoor, coursed limestone in the Cotswolds. Slate, limestone slates or later sheet.",
+   "evidence": "Literature (gbr-52). Weight is part of the survey's stone share for farm buildings (0.38). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "west-country-stone-farmhouse": {
+   "description": "Two-storey farmhouse in local rubble stone with a rear wing, slate or stone-slate roof.",
+   "evidence": "Literature (gbr-52). Weight is part of the survey's stone share for farm buildings (0.38). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "west-country-stone-house": {
+   "description": "Village or small-town house in the stone of its district: honey oolitic limestone in the Cotswolds and around Bath, grey-brown lias and sandstone in Somerset and Devon, granite and slate-stone in Cornwall. Steep roof of slate or, in the Cotswolds, limestone slates.",
+   "evidence": "Literature (gbr-19, gbr-57, gbr-48; photo gbr-69). Weight is the survey's stone share for houses (0.20); the colour split between limestone, sandstone and granite follows its colour shares. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "west-country-stone-shop": {
+   "description": "Three-storey shop with rooms over in dressed local stone: Bath and Cotswold limestone, grey granite in Cornish towns, with a timber shopfront.",
+   "evidence": "Weight is the survey's stone share for shops (0.22), judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "eislek-stone-barn": {
+   "description": "A barn or byre left unrendered: schist and quartzite rubble in the Eislek, sandstone in the Gutland, with few openings, under slate or sheet metal.",
+   "evidence": "Weight: judgement from the survey's stone share (0.15, judgement). Stone by area: literature (lux-23, lux-25). Colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "eislek-stone-row-house": {
+   "description": "A village or small-town row house left unrendered or stripped of its render: schist rubble in the Eislek, sandstone in the Gutland, with dressed surrounds and a slate roof. Drawn as one house of a row.",
+   "evidence": "Weight: the survey's stone share for rows (0.08), judgement. Stone by area: literature (lux-23, lux-25). Colours and windows: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "gutland-half-hip-village-house": {
+   "description": "The old two-storey village house with a half-hipped slate roof: white or cream render, stone or beige-painted surrounds, four or five axes.",
+   "evidence": "Weight: the survey's half-hip share for houses (0.08), judgement. Half-hip on old houses: one photograph (lux-31) and literature on farmhouses (lux-17). Colours, windows, door: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "gutland-residence-hip-u": {
+   "description": "A larger residence of the 1990s and 2000s with two short wings around an entrance court, three storeys under a hipped slate-coloured roof.",
+   "evidence": "Weight: the survey's hip share (0.10), judgement. The U plan and everything visual: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "gutland-row-farmhouse": {
+   "description": "A former farmhouse standing wall to wall in the village street: a wide two-storey dwelling of four or five axes with the old barn part and its arched gate beside it under the same slate roof. Drawn as one house of a row.",
+   "evidence": "Weight: judgement. Form: literature (lux-14) and one photograph (lux-30). Colours: the survey's palette, judgement. Shutter share: photographs of three farmhouses.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "gutland-village-cafe-shop": {
+   "description": "The village cafe, bakery or small office in a two-storey rendered house with a wide ground-floor window and a slate roof.",
+   "evidence": "Weight and everything visual: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "moselle-town-house": {
+   "description": "Three-storey town houses of Remich, Grevenmacher and the other small towns: render in cream, yellow, pale blue or red, a sandstone ground floor and surrounds, wrought-iron balconies, slate roofs. Drawn as one house of a row.",
+   "evidence": "Weight: judgement. Colours, storeys, sandstone and balconies: one photograph of the main street of Remich (lux-40). Roof tile allowance: literature (lux-12).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  }
+ }
+}

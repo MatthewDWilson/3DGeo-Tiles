@@ -1,0 +1,140 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "estate-red-brick-house": {
+   "description": "Two-storey house in brown, buff or red facing brick under concrete tiles, on private estates since the 1970s; facing brick is the minority finish in Scotland.",
+   "evidence": "Copied from gbr-south-east-east with the same id and label; changed here: weight, wall.palette, roof.materials, roof.material_by_colour, roof.fallback_palette. Weight is the survey's brick share for Scottish houses (0.12). Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "four-in-a-block": {
+   "description": "Two-storey council block of four flats, two up and two down, each with its own door, roughcast with a hipped slate or tiled roof; it looks like a large semi-detached pair.",
+   "evidence": "Survey note (two-storey four-in-a-block flats look like this class). Weight is judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "granite-tenement": {
+   "description": "One close of a tenement row in silver-grey granite ashlar, plainer than the sandstone ones, under a slate roof with a mansard on some (Aberdeen and the north-east).",
+   "evidence": "Weight follows the survey's granite colour share for flats (#9a9a98, 0.05), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "harled-bungalow": {
+   "description": "Single-storey roughcast house, hipped or with rooms in the roof, from the inter-war suburbs to today's rural house; the commonest detached house outside the towns.",
+   "evidence": "48% of rural dwellings are detached (SHCS 2023, statistics). The weight within the render share is judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "harled-burgh-shop": {
+   "description": "Two-storey harled or painted building of a small burgh high street, white or cream with painted margins round the windows, a shopfront below and a steep slate roof.",
+   "evidence": "Weight is the survey's render share for shops (0.22), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "harled-cottage-row": {
+   "description": "One house of a row. Single-storey village, fishing or mining cottage row, harled and limewashed white, under slate, or orange pantiles on the east coast (Fife, East Lothian, Angus).",
+   "evidence": "Survey note (single-storey cottage rows in villages; pantiles on the east coast). Weight is judgement, within the render share. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "harled-farmhouse": {
+   "description": "Symmetrical two-storey farmhouse, three windows wide with a central door, harled and limewashed white, slate roof with gable chimneys and a rear wing.",
+   "evidence": "Weight is the survey's render share for farm buildings (0.15), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "monopitch-new-town-terrace": {
+   "description": "One house of a row. New-town and housing-association terrace of the 1960s to 1980s (Cumbernauld, Irvine) in white or grey render with a monopitch roof.",
+   "evidence": "Judgement; weight taken out of the survey's render share. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pantiled-east-coast-steading": {
+   "description": "East-coast steading range (Fife, the Lothians, Angus) in buff sandstone rubble with orange pantile roofs, often with a slate easing course at the eaves.",
+   "evidence": "Survey note (pantiles on the east coast). Weight is judgement, within the stone share; pantile colours are the survey's #b5653a and #8a5a44. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "rendered-modern-flats": {
+   "description": "Three- and four-storey private or housing-association flats since the 1980s, white or cream render with brick or cast-stone base, tiled gabled roof, a few Juliet balconies.",
+   "evidence": "Weight is the rest of the survey's render share for flats, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "roughcast-council-terrace": {
+   "description": "One house of a row. The Scottish terrace: a post-war council or new-town row (East Kilbride, Glenrothes, Livingston, the big city schemes) in grey or cream roughcast with concrete tiles.",
+   "evidence": "Statistics: 365,000 of about 534,000 terraced houses date from 1945-1982 (SHCS 2023), which sets the weight with the survey's render share (0.70, judgement). Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "roughcast-estate-house": {
+   "description": "Two-storey detached or semi-detached house of 1945 to today with block or brick cavity walls finished in roughcast or dry-dash render, grey, cream or white, under concrete tiles; the Scottish counterpart of the English brick estate house.",
+   "evidence": "Statistics for the class share and for cavity walls (74% of dwellings, SHCS) being rendered. Weight follows the survey's render share (0.62) and post-1945 era shares (0.72), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "roughcast-tenement-block": {
+   "description": "Three- and four-storey inter-war and post-war council tenement in grey or cream roughcast, flats off common stairs, with a tiled or slate roof (the Glasgow, Edinburgh and Dundee schemes).",
+   "evidence": "Survey note. Weight is the larger part of the survey's render share for flats (0.33), in line with its 1919-1982 era shares (0.41), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "sandstone-tenement": {
+   "description": "One close of a tenement row: four storeys of ashlar or squared sandstone, blonde or buff in Edinburgh and the east, red and blonde in Glasgow and the west, tall sashes and often canted bays, two or three flats to a landing off a common stair, slate roof with broad chimney stacks.",
+   "evidence": "Statistics: tenement flats are about 28% of urban dwellings and 186,000 are pre-1919 (SHCS 2023); photo gbr-64. Weight is the survey's stone share for flats (0.33) less granite; colour split and the soot-dark share are judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "sandstone-town-terrace": {
+   "description": "One house of a row. Ashlar-fronted town terrace (Edinburgh New Town, Glasgow's West End, Aberdeen's granite terraces): three storeys over a basement, tall twelve-pane sashes, slate roof behind a blocking course.",
+   "evidence": "Weight is the larger part of the survey's stone share for terraces (0.15), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stone-burgh-shop": {
+   "description": "Two-storey building of squared rubble sandstone, whinstone or granite with dressed margins and a shopfront, on small-town high streets.",
+   "evidence": "Weight is the rest of the survey's stone share for shops, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stone-cottage-row": {
+   "description": "One house of a row. The same cottage row in bare rubble sandstone, whinstone or granite with dressed margins round the openings.",
+   "evidence": "Weight is the rest of the survey's stone share for terraces, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stone-steading": {
+   "description": "The improvement-era farm steading: single-storey rubble-stone ranges of byres, stables and cart sheds round three sides of a court, slate-roofed.",
+   "evidence": "Survey note (stone steadings under slate; no Scottish farm-building survey was opened, shares are judgement). Weight is the survey's stone share (0.38) less the pantiled look. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "stone-villa": {
+   "description": "Victorian villa or cottage of squared sandstone (blonde in the east, red and blonde in the west) or grey granite (Aberdeen and the north-east), with sash windows, a bay and a slate roof.",
+   "evidence": "Weight is the survey's stone share for houses (0.20); the split of blonde, red and granite follows its colour shares. Both judgement from literature. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "tenement-with-shops": {
+   "description": "The Scottish high street: a sandstone or granite tenement with shopfronts across the ground floor and three floors of flats above.",
+   "evidence": "Survey note (high streets are the ground floors of tenements). Weight is the larger part of the survey's stone share for shops (0.35), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "timber-clad-house": {
+   "description": "Timber-framed house clad in larch or spruce boards, black- or brown-stained or weathered silver, with a metal or slate-grey roof; mostly in the Highlands and islands and on rural plots.",
+   "evidence": "Weight is the survey's timber_weatherboard share for houses (0.06). The black share (0.40, so about 2% of houses) is judgement: the survey gives no dark wall colour. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "white-render-rural-house": {
+   "description": "Recent rural or village-edge house, white wet-dash or smooth render, narrow gabled blocks at right angles with a steep slate-grey roof and rooms in the roof.",
+   "evidence": "Weight is the rest of the survey's render share, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  }
+ }
+}

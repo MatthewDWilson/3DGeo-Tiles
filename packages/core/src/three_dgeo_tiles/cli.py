@@ -548,6 +548,7 @@ def style_calibrate(
 
     import geopandas as gpd
 
+    from three_dgeo_tiles.layout import apply_street_widths, street_widths
     from three_dgeo_tiles.pipeline.build import build_context, default_pipeline
     from three_dgeo_tiles.style import load_style
     from three_dgeo_tiles.stylecal import Rasters, calibrate, collect, lock_sources
@@ -565,7 +566,9 @@ def style_calibrate(
         samples = collect(
             rasters,
             buildings=gpd.read_parquet(feat / "buildings.parquet"),
-            roads=gpd.read_parquet(feat / "transport.parquet"),
+            roads=apply_street_widths(
+                gpd.read_parquet(feat / "transport.parquet"), street_widths(res["terrain"])
+            ),
             road_widths=road["width_by_class"],
             default_width=float(road["default_width_m"]),
             trees=gpd.read_parquet(veg / "_companion.parquet"),

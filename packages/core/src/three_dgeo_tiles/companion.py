@@ -78,7 +78,12 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     "roof_dsm_median_abs_m": ("float64", "building", "Median |roof − DSM| inside footprint."),
     "base_gap_max_m": ("float64", "building", "Largest gap between wall base and terrain."),
     # roads
-    "width_m": ("float64", "road", "Carriageway width used for the buffer (style)."),
+    "width_m": (
+        "float64",
+        "road",
+        "Carriageway width used for the buffer: mapped (OSM/Overture), else measured from "
+        "the ground model (ADR 0128), else the style's class width.",
+    ),
     "road_surface": ("string", "road", "Source surface tag (paved, unpaved, ...)."),
     "structure": (
         "string",

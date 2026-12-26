@@ -18,6 +18,16 @@ source or region profile) and its latitude:
   Only blossoms with ``"tint": "distant"`` (large trees whose flowers read from afar)
   colour the crown, and only beyond ``BLOOM_NEAR_M`` from the eye; near trees, and every
   other flowering species, show their flowers as cards (level 2).
+* **Fruit** (§5.4 amendment, 0.118.0): a profile's optional ``fruit`` window (days,
+  anchored like ``blossom``: from the blossom base, or with ``"anchor": "solstice"`` from
+  the summer solstice) is when a tree whose library model has a fruit part shows it, in
+  the near detail tiles only (:func:`fruit_on`). No window in the tropics for the base
+  anchor (no blossom base there).
+* **Flowers** (§5.4 amendment, the owner's approval on hub #47, 25 Dec 2026): a tree
+  whose library model has a flower part (flowers clear of the leaves, such as the hanging
+  racemes of *Cassia fistula*) shows it in the near detail tiles through its profile's
+  ``blossom`` window, exactly as a flower card does (:func:`blossom_weight`, the ramp
+  and the shader's hash dither).
 * **Regime**, by the coldest month: ``continental`` (full colour), ``maritime``
   (weaker), ``mild`` (weak, drawn out) or ``tropical`` (no autumn colour).
 
@@ -266,6 +276,19 @@ def blossom_profile_of(taxon: str | None) -> str | None:
     return pid if p.get("habit") == "evergreen" and p.get("blossom") else None
 
 
+def fruit_profile_of(taxon: str | None) -> str | None:
+    """The profile for a non-deciduous tree that fruits (a ``fruit`` window and no
+    autumn, ``peak`` None: evergreen or a dry-season semi-evergreen), else None: such a
+    tree needs a phenology code for its fruit node, though it never colours (as
+    :func:`blossom_profile_of`). A profile with an autumn never codes one, which would
+    give it an autumn."""
+    pid = profile_of(taxon)
+    if pid == GENERIC:
+        return None
+    p = profile(pid)
+    return pid if p.get("fruit") and p.get("peak") is None else None
+
+
 def profile_of(taxon: str | None) -> str:
     """The profile id for a taxon name (``Genus`` or ``Genus species``): the species
     group where named, else the genus, else GENERIC."""
@@ -291,14 +314,17 @@ def _hex(c: str) -> np.ndarray:
 def blossom_weight(day: int, s: Site, pid: str | None, jitter: int = 0) -> float:
     """How far into flower a tree of profile ``pid`` is on ``day`` (0-1): the profile's
     ``strength`` through its window, ramping up and down over the first and last
-    BLOOM_RAMP of it; 0 outside it, without a blossom, or without a blossom base (the
-    tropics). Whatever the tint: flower cards follow this too."""
+    BLOOM_RAMP of it; 0 outside it, without a blossom, or, for a window counted from the
+    blossom base, without one (the tropics; a window from the solstice works there).
+    Whatever the tint: flower cards follow this too."""
     if pid is None:
         return 0.0
     b = profile(pid).get("blossom")
-    if not b or s.bloom is None:
+    if not b:
         return 0.0
     base = solstice_day(s.lat) if b.get("anchor") == "solstice" else s.bloom
+    if base is None:
+        return 0.0
     start = base + jitter + int(b["start"])
     span = max(1, (int(b["end"]) - int(b["start"])) % YEAR)
     t = (day - start) % YEAR
@@ -306,6 +332,41 @@ def blossom_weight(day: int, s: Site, pid: str | None, jitter: int = 0) -> float
         return 0.0
     ramp = max(1.0, BLOOM_RAMP * span)
     return max(0.0, float(b["strength"]) * min(1.0, t / ramp, (span - t) / ramp))
+
+
+def fruit_window(pid: str) -> Mapping[str, Any] | None:
+    """The ``fruit`` window of profile ``pid`` (``start``, ``end``: days, within a year
+    either way; ``anchor``: ``"base"``, the default, or ``"solstice"``), checked; None
+    without one."""
+    f = profile(pid).get("fruit")
+    if not f:
+        return None
+    for key in ("start", "end"):
+        if not -YEAR < int(f[key]) < YEAR:
+            raise ValueError(f"phenology profile {pid!r}: fruit {key} {f[key]} out of range")
+    if f.get("anchor", "base") not in ("base", "solstice"):
+        raise ValueError(f"phenology profile {pid!r}: fruit anchor {f.get('anchor')!r}")
+    return dict(f)
+
+
+def fruit_on(day: int, s: Site, pid: str | None, jitter: int = 0) -> bool:
+    """Whether a tree of profile ``pid`` shows its fruit on ``day`` (0-based): inside the
+    profile's ``fruit`` window, counted from the blossom base or the summer solstice
+    (``anchor``) and shifted by the tree's ``jitter``, ends included; the window may run
+    over the year's end. False without a window, or for the base anchor without a
+    blossom base (the tropics). No ramp: fruit is on or off; the trees' jitter staggers
+    it. The viewer's shader does the same sum on the fruit node."""
+    if pid is None:
+        return False
+    f = fruit_window(pid)
+    if f is None:
+        return False
+    base = solstice_day(s.lat) if f.get("anchor", "base") == "solstice" else s.bloom
+    if base is None:
+        return False
+    start = base + jitter + int(f["start"])
+    span = max(1, (int(f["end"]) - int(f["start"])) % YEAR)
+    return (day - start) % YEAR <= span
 
 
 def distance_fade(distance_m: float) -> float:
@@ -333,10 +394,11 @@ def tree_state(
     eye's distance; the default, infinity, is the far view); on a bare crown the flowers
     show at that share of the leaf cover. Other blossoms (``"tint": "none"``) never tint
     the leaves: they show as flower cards."""
-    if pid is None or s.peak is None:
-        return None, 1.0  # evergreen, or no autumn (the tropics): never changes
+    if pid is None:
+        return None, 1.0  # evergreen: never changes
     p = profile(pid)
-    colour, cover = _leaf_state(day, s, p, jitter)
+    # no site peak (the tropics): no autumn, but a blossom from the solstice still shows
+    colour, cover = (None, 1.0) if s.peak is None else _leaf_state(day, s, p, jitter)
     b = p.get("blossom")
     if not b or b.get("tint", "none") != "distant":
         return colour, cover  # flowers as cards only (level 2)
@@ -390,6 +452,17 @@ JITTER_OFFSET = 32
 #: plain code ((profiles + 1) * CODE_BASE) and exact as float feature IDs.
 BLOSSOM_FLAG = 1 << 20
 CARD_FLAG = 1 << 21
+#: Fruit (§5.4 amendment, 0.118.0): the fruit node's code is the code of the model's
+#: fruit profile with the tree's jitter, plus FRUIT_FLAG (FRUIT_FLAG alone: a tree with
+#: no seasons, no fruit). Never added to another flag: at most 2^22 + a plain code, below
+#: 2^24. The shader strips it after FLOWER_FLAG.
+FRUIT_FLAG = 1 << 22
+#: Flowers (§5.4 amendment, the owner's approval on hub #47, 25 Dec 2026): the flower
+#: node's code is the code of the model's flower profile with the tree's jitter, plus
+#: FLOWER_FLAG (FLOWER_FLAG alone: a tree with no seasons, no flowers). Never added to
+#: another flag: at most 2^23 + a plain code, below 2^24. The largest flag, so the shader
+#: strips it first.
+FLOWER_FLAG = 1 << 23
 #: A tree's own shift of its dates (days), drawn uniformly in ±JITTER_DAYS.
 JITTER_DAYS = 6
 
@@ -470,13 +543,17 @@ def latitude_site(lat: float) -> dict[str, Any]:
     }
 
 
-def viewer_table(s: Site) -> dict[str, Any]:
+def viewer_table(s: Site, flowers: bool = False) -> dict[str, Any]:
     """What the viewer's shader needs (``extras.phenology`` of the vegetation layer
-    tileset): the site's dates, the code layout, and every profile in code order."""
+    tileset): the site's dates, the code layout, and every profile in code order.
+    ``flowers``: some tree of the product has a flower node, so the code layout lists
+    ``flower_flag`` (absent otherwise, so other products stay as they were). The flower
+    node reads the profiles' blossom windows, which every row already carries."""
     rows = []
     for pid in profile_ids():
         p = profile(pid)
         b = p.get("blossom")
+        f = fruit_window(pid)
         rows.append(
             {
                 "id": pid,
@@ -495,6 +572,18 @@ def viewer_table(s: Site) -> dict[str, Any]:
                     "anchor": str(b.get("anchor", "base")),
                     "tint": str(b.get("tint", "none")),
                 },
+                # only where a profile has one, so the other rows stay as they were
+                **(
+                    {}
+                    if not f
+                    else {
+                        "fruit": {
+                            "start": int(f["start"]),
+                            "end": int(f["end"]),
+                            "anchor": str(f.get("anchor", "base")),
+                        }
+                    }
+                ),
             }
         )
     return {
@@ -510,6 +599,10 @@ def viewer_table(s: Site) -> dict[str, Any]:
             "jitter_offset": JITTER_OFFSET,
             "blossom_flag": BLOSSOM_FLAG,
             "card_flag": CARD_FLAG,
+            # only where a profile has a fruit window, so other products stay as they were
+            **({"fruit_flag": FRUIT_FLAG} if any("fruit" in r for r in rows) else {}),
+            # only where a tree has a flower node (§5.4 amendment, hub #47, 25 Dec 2026)
+            **({"flower_flag": FLOWER_FLAG} if flowers else {}),
         },
         "profiles": rows,
     }

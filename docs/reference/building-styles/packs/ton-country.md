@@ -1,0 +1,11 @@
+# ton-country (Tonga): second draft 0.2.0, revised from the country-level survey of 25 and 26 December 2026
+- Looks: 42 (24 own, 18 shared), none added or dropped. Houses 7, attached 5, apartments 5 (2 shared), shops 7 (4 shared), mid-rise 5 (4 shared), tower 3 (all shared), sheds 5 (4 shared), farm 5 (1 shared).
+- Change 1, block against timber: the 2021 census gives walls of wood 49% and concrete 47% (ton-1). The concrete looks went from 0.40 to 0.51.
+- Change 2, plywood over boards: the 2019 survey sample has plywood walls three times as often as boards (ton-3), and the plywood cyclone house on a slab has been the reconstruction house for 40 years (ton-9). The small sheet house went from 0.14 to 0.22, the board house on piles from 0.30 to 0.13.
+- Change 3, shops and farms: the fale koloa is a one-room shop or container (ton-12), so the village store shrank to 6 x 5 m; the old timber veranda shop fell to 0.05 because the centre was rebuilt in concrete after 2006 (ton-10); shop-attached dwellings, the only attached dwellings the census counts, rose to 0.25; rural timber and block farm houses now weigh the same (0.22 each).
+- Strongest sources: the 2021 census household tables of building structure, wall and roof by division (ton-1); the 2019 survey sample of walls (ton-3).
+- Confidence stays low: flats (0.8% of households) are counted but not described; nothing counts shops, offices or sheds.
+- Still judgement: every colour, window, roof form and pitch (no photograph was viewed); the two-storey house; piles; all attached, apartment, office and shed weights.
+- Regions that would need their own pack: none urgently; Ha'apai and the Niuas have wood on 70% to 75% of walls against about half on Tongatapu and Vava'u.
+- Materials missing: plywood (drawn as fibre_cement_sheet).
+- Not expressible: louvres, cyclone strapping, open sheds, parapets hiding iron roofs, awning posts, container shops, the oval plan of the traditional fale (left out: 61 households have traditional walls).

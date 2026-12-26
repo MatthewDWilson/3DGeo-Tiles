@@ -1,0 +1,62 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "brick-house-metal-roof": {
+   "description": "Single-storey brick veneer house under a corrugated steel roof, 1960 to now. Red and brown brick with a gabled roof, often painted red or green; drawn with an L plan.",
+   "evidence": "New regional look with the same id and label in aus-tasmania, aus-tropical-north and aus-arid-interior (windows, door and base start from the national look 'brick-veneer-tile-house', whose label and windows fit but whose roof is tile). Brick is 0.55 of Tasmanian house walls and metal 0.65 of roofs in the survey; the split of brick between tile and metal roofs is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, detached_house)"
+  },
+  "fibre-cement-clad-apartment-block": {
+   "description": "Three-storey apartment block of the last twenty years on a light frame, clad in painted fibre-cement panels with a low metal skillion roof and balconies.",
+   "evidence": "New regional look. The survey says fibre cement is the commonest wall of new Tasmanian apartments (NatHERS label, aus-14) and gives it 0.15 of the class; form and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, apartment_block)"
+  },
+  "georgian-brick-cottage": {
+   "description": "Small symmetrical single-storey cottage of the 1820s to 1850s in painted or bare brick, or sandstone, with twelve-pane sashes, a central door and a steep hipped roof now in red-painted iron.",
+   "evidence": "New regional look. The survey names Georgian brick and sandstone cottages (aus-17, aus-40) and a Battery Point photograph (aus-50); stone is 0.02 of house walls. Weight, size and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, detached_house)"
+  },
+  "georgian-conjoined-brick-cottages": {
+   "description": "Early attached brick cottage of a Battery Point row (one house of a row): painted or red brick straight onto the footpath, small-paned sashes and a steep red-painted iron roof.",
+   "evidence": "New regional look, after the survey's photograph of a conjoined painted brick cottage in Battery Point with a red iron roof (aus-50). Weight and sizes are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, attached_house)"
+  },
+  "georgian-sandstone-shop": {
+   "description": "Two-storey main-street shop of the 1830s to 1890s in dressed sandstone (one shop of a row), with small-paned sashes above a shopfront and a hipped iron or slate roof.",
+   "evidence": "New regional look. The survey says Tasmanian main streets are Georgian and Victorian brick and sandstone (judgement); weight, sizes and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, shop_office_lowrise)"
+  },
+  "postwar-weatherboard-house": {
+   "description": "Single-storey weatherboard house of the 1950s to 1980s on a brick base, with a projecting front room, landscape windows and a painted gabled iron roof.",
+   "evidence": "New regional look. Timber was 27% of Tasmanian dwellings in 2008 and still 14% of new dwellings in 1993-94 (survey, statistics); the split of timber between this look and the older cottage, the plan and the colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, detached_house)"
+  },
+  "sandstone-warehouse-building": {
+   "description": "Three- to four-storey sandstone warehouse or public building of the 1830s to 1890s with regular small-paned windows and a gabled iron or slate roof, as on the Hobart waterfront.",
+   "evidence": "New regional look (window and door settings start from the regional look 'sydney-sandstone-building' of aus-new-south-wales). The survey gives stone 0.05 of office walls and names Georgian sandstone; the weight is raised by judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, commercial_midrise)"
+  },
+  "vertical-board-timber-barn": {
+   "description": "Barn, hop kiln, apple packing shed or shearing shed in weathered or red-painted vertical timber boards under a steep iron roof.",
+   "evidence": "New regional look. The survey says only 'timber, sandstone and brick farm buildings' and gives timber 0.30 of farm walls (judgement); the type, sizes and colours are the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, farm_building)"
+  },
+  "weatherboard-conjoined-cottages": {
+   "description": "Two small weatherboard cottages under one hipped iron roof, drawn as the pair, each with a door and a sash window behind a shared front veranda.",
+   "evidence": "New regional look. The survey gives timber 0.15 of attached-house walls (judgement); form and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, attached_house)"
+  }
+ }
+}

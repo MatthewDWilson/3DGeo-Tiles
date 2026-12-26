@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-south-central",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "usa-south-central",
  "name": "Texas and the South Central states, United States",
  "description": "Texas, Oklahoma, Arkansas and Louisiana: one-storey brick-veneer ranch houses on slabs under hip roofs (the highest brick share in the country), limestone veneer in central Texas, raised timber shotgun houses and Creole buildings in New Orleans, brick garden apartments and wrapped mid-rise blocks, brick courthouse-square main streets, glass and granite towers, and metal sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "Every look weight in the three residential classes is the compiler's judgement: the survey's residential shares rest on RECS 2020 microdata and are neither used nor cited here. Shop and shed weights are judgement guided by the survey's rows, which scale the published CBECS 2018 tables by census division. Offices, towers and farm buildings, and all colours, windows, doors, porches and sizes, are judgement. Written without web requests, from the survey and the compiler's own knowledge; consistent with usa-midwest, whose looks are reused with the same ids where they fit. Not yet checked by a person."
+  "note": "Every look weight in the three residential classes is the compiler's judgement: the survey's residential shares rest on RECS 2020 microdata and are neither used nor cited here. Shop and shed weights are judgement guided by the survey's rows, which scale the published CBECS 2018 tables by census division. Offices, towers and farm buildings, and all colours, windows, doors, porches and sizes, are judgement. Written without web requests, from the survey and the compiler's own knowledge; consistent with usa-midwest, whose looks are reused with the same ids where they fit. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -123,6 +123,21 @@
     "2": 0.14
    },
    "storey_m": 4.0,
+   "roof_forms": {
+    "gable": 0.83,
+    "shed": 0.17
+   },
+   "pitch_deg": [
+    10,
+    40
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "gable": 0.83,
     "shed": 0.17

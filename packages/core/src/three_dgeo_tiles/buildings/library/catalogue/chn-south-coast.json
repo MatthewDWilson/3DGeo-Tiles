@@ -1,0 +1,212 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "chn-arcade-shophouse": {
+   "description": "One house of a row. The shop-house of Guangdong, Guangxi, Fujian and Hainan towns: a narrow deep house over a covered pavement arcade, rendered and painted, three or four storeys.",
+   "evidence": "Regional pack chn-south-coast: weight 0.12 (country 0.12); country weight kept (judgement). Country entry: Survey CHN.md: arcaded shop-houses of two to four storeys date from the 1920s and 1930s and are confined to Guangdong, Fujian, Guangxi and Hainan (chn-25); the weight was cut from 0.15 to 0.12 and is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-brick-factory-old": {
+   "description": "A tall single-storey red-brick workshop of a state factory from the 1950s to the 1980s, with high windows between brick piers.",
+   "evidence": "Regional pack chn-south-coast: weight 0.07 (country 0.07); country weight kept: the survey has only judgement for this class. Country entry: Survey CHN.md: coated-steel roofs on factories and warehouses are mapped country-wide, blue the commonest colour and red the next (chn-16); no source gives a share of industrial buildings. The weight is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-brick-livestock-shed": {
+   "description": "A long low brick pig or poultry house with small windows.",
+   "evidence": "Regional pack chn-south-coast: weight 0.168 (country 0.15); outbuilding, rescaled to fill the class (country ratios kept). Country entry: Survey CHN.md: farm housing by structure in 2016 (chn-9) and village households by storeys in 2010 (chn-4) support the split between single-storey northern and two-storey southern farmhouses; coated-steel sheet is used on farm sheds and greenhouses (chn-16). Outbuildings are not counted; their weight is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-brick-old-shop": {
+   "description": "A one- or two-storey brick shop, canteen or supply-and-marketing store of the 1960s to 1980s.",
+   "evidence": "Regional pack chn-south-coast: weight 0.1 (country 0.1); country weight kept: the survey has only judgement for this class. Country entry: Survey CHN.md: shops are mostly the ground floors of housing (chn-15) and nothing is counted. The weight and sizes are the draft's judgement, unchanged. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-brick-walkup-old": {
+   "description": "A bare red-brick work-unit block of three to five storeys, from the 1950s to the 1980s.",
+   "evidence": "Regional pack chn-south-coast: weight 0.056 (country 0.07); four- to six-storey band, scaled by the region's share of such households among those at four storeys or more (chn-1). Country entry: Survey CHN.md: 8% of city housing in 2010 predated 1980 (chn-6), so the weight was cut from 0.10 to 0.07. Plan 48 m by 12 m from chn-15. Bare brick as the finish is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-colour-steel-farm-shed": {
+   "description": "A blue-roofed steel store or machinery shed on a newer farm.",
+   "evidence": "Regional pack chn-south-coast: weight 0.134 (country 0.12); outbuilding, rescaled to fill the class (country ratios kept). Country entry: Survey CHN.md: farm housing by structure in 2016 (chn-9) and village households by storeys in 2010 (chn-4) support the split between single-storey northern and two-storey southern farmhouses; coated-steel sheet is used on farm sheds and greenhouses (chn-16). Outbuildings are not counted; their weight is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-colour-steel-shed": {
+   "description": "The factory or warehouse of the last thirty years: a steel portal frame in white or grey coated sheet with a bright blue roof, by the hundred in every development zone.",
+   "evidence": "Regional pack chn-south-coast: weight 0.4 (country 0.4); country weight kept: the survey has only judgement for this class. Country entry: Survey CHN.md: coated-steel sandwich roofs on factories, warehouses and logistics parks are mapped country-wide; blue is the commonest colour and red the next, red commoner in the north (chn-16). The weight was raised from 0.35 to 0.40 and red given a quarter of the roof palette; both shares are judgement, since the source gives areas by province only. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-courtyard-house-l": {
+   "description": "A main house with a kitchen or store wing at right angles, closing two sides of the yard.",
+   "evidence": "Regional pack chn-south-coast: weight 0.122 (country 0.1); taller house look, scaled with the region's share of taller houses (0.61 against 0.45; chn-1). Country entry: Survey CHN.md: 70.1% of village households lived in single-storey buildings and 28.4% in two or three storeys in 2010 (chn-4), single-storey in the north and taller in the south (chn-1); farm housing in 2016 was 57% brick-concrete, 26% brick or stone with timber, 12.5% reinforced concrete and 2.8% bamboo, grass or adobe (chn-9). The weight follows these shares; the census does not separate detached from attached houses, and the split between looks of the same height is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-earth-farm-store": {
+   "description": "An old mud-brick or rammed-earth store, animal shed or kitchen under grey tile.",
+   "evidence": "Regional pack chn-south-coast: weight 0.013 (country 0.05); scaled with the region's adobe share (chn-9). Country entry: Survey CHN.md: bamboo, grass and adobe housing was 2.8% of farm households in 2016 (chn-9), so the weight was halved to 0.05. Farm stores themselves are not counted. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-earth-house": {
+   "description": "A rammed-earth or mud-brick house with a grey tile roof and deep eaves, surviving in the south-west, the loess country and the hills; many now stand empty.",
+   "evidence": "Regional pack chn-south-coast: weight 0.007 (country 0.03); scaled with the region's adobe share of farm housing (0.01 against 0.04; chn-9). Country entry: Survey CHN.md: bamboo, grass and adobe housing was 2.8% of farm households in 2016, 5.9% in the west (chn-9), so the weight was cut from 0.05 to 0.03 and the house made single-storey. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-estate-townhouse": {
+   "description": "One house of a row. A three-storey developer-built town house in a gated suburban estate, painted or brick-tiled in ochres and browns under a tiled roof.",
+   "evidence": "Regional pack chn-south-coast: weight 0.22 (country 0.22); country weight kept (judgement). Country entry: Survey CHN.md: no statistic separates row houses. Town households were 42% in single-storey and 32% in two- or three-storey buildings in 2010 (chn-3); city households 15% and 17% (chn-2); 1.0% of city housing predates 1949 (chn-6). The weight is judgement steered by these. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-farmhouse-north-l": {
+   "description": "The northern farmstead: a south-facing single-storey brick house with a side wing for stores and animals, round a walled yard.",
+   "evidence": "Regional pack chn-south-coast: weight 0.234 (country 0.33); single-storey farmhouse, scaled with the region's one-storey share (chn-1). Country entry: Survey CHN.md: farm housing by structure in 2016 (chn-9) and village households by storeys in 2010 (chn-4) support the split between single-storey northern and two-storey southern farmhouses; coated-steel sheet is used on farm sheds and greenhouses (chn-16). Outbuildings are not counted; their weight is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-farmhouse-south-two-storey": {
+   "description": "A plain two-storey brick or block farmhouse of the rice-growing south, bare or cement-rendered, with an open loggia or balcony on the upper floor.",
+   "evidence": "Regional pack chn-south-coast: weight 0.339 (country 0.25); two-storey farmhouse, scaled with the region's share of taller houses (chn-1). Country entry: Survey CHN.md: farm housing by structure in 2016 (chn-9) and village households by storeys in 2010 (chn-4) support the split between single-storey northern and two-storey southern farmhouses; coated-steel sheet is used on farm sheds and greenhouses (chn-16). Outbuildings are not counted; their weight is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-hk-public-housing-tower": {
+   "description": "A Hong Kong public rental or subsidised-sale housing block of thirty to forty storeys, painted concrete with coloured bands, small windows and no balconies; whole estates of them.",
+   "evidence": "New regional look. Survey CHN-REGIONAL.md: in 2016, 29.1% of Hong Kong's people lived in public rental housing and 15.8% in subsidised ownership, about half of them in public or subsidised tower blocks (chn-39); about 868,700 public rental and 456,700 subsidised sale units (chn-40). Hong Kong is outside the national census, so its share of the region's towers cannot be computed on the same basis: the weight 0.15 is judgement. Plan (cruciform blocks drawn as a rectangle), height and colours are judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-lane-house-brick": {
+   "description": "One house of a row. A two- or three-storey grey- and red-brick terraced house of the treaty-port lanes (Shanghai, Tianjin, Wuhan).",
+   "evidence": "Regional pack chn-south-coast: weight 0.06 (country 0.06); country weight kept (judgement). Country entry: Survey CHN.md: 1.0% of city households live in housing from before 1949 (chn-6), and Shanghai lane houses, once 65% of that city's housing area, are a small remnant (chn-22); the weight was halved to 0.06. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-lingnan-brick-house": {
+   "description": "The traditional house of Guangdong and the Lingnan coast: blue-grey ('green') brick ranges round a small yard under grey tile, with small windows; on the street it replaces the northern grey-brick courtyard house.",
+   "evidence": "New regional look. Survey CHN-REGIONAL.md: Lingnan houses use green (blue-grey) brick and pale colours, with curved 'wok-ear' fire gables on traditional houses (chn-34). It takes the place of the northern grey-brick courtyard house and its rule: the country pack's 0.03 times the region's pre-1949 share of households (1.7%, chn-5) over the country's 1.4%. The wok-ear gables cannot be expressed. Colours and windows are judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-midrise-slab-painted": {
+   "description": "A lift-served slab of eleven to eighteen storeys in an estate since about 2000: painted render in beige with a brown base, projecting bay windows and glazed balconies.",
+   "evidence": "Regional pack chn-south-coast: weight 0.326 (country 0.25); ten-storey-and-over band, scaled likewise (chn-1). Country entry: Survey CHN.md: city households in 2010 lived 42.8% in four to six storeys, 16.8% in seven to nine and 8.4% in ten or more (chn-2); 39% of city housing dated from 2000 or later and 8% from before 1980 (chn-6); 36.7% of urban households had a lift in 2020 (chn-12). The brick walk-up is typically six storeys and 48 m by 12 m (chn-15). The weight follows these; the split between paint, tile and bare brick is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-multistorey-factory": {
+   "description": "A four- to six-storey concrete-framed factory with bands of windows, painted or tiled; the workshop building of the coastal manufacturing towns.",
+   "evidence": "Regional pack chn-south-coast: weight 0.18 (country 0.18); country weight kept: the survey has only judgement for this class. Country entry: Survey CHN.md: coated-steel roofs on factories and warehouses are mapped country-wide, blue the commonest colour and red the next (chn-16); no source gives a share of industrial buildings. The weight is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-north-brick-house": {
+   "description": "The village house of the north and north-east: a long single-storey red-brick house of three to five rooms in a line, big windows and the door on the south side, a blank north wall, a tiled or sheet gable roof, set at the back of a walled yard.",
+   "evidence": "Regional pack chn-south-coast: weight 0.348 (country 0.31); one-storey house look, scaled with the region's one-storey share (0.39 against the country pack's 0.55; chn-1). Country entry: Survey CHN.md: 70.1% of village households lived in single-storey buildings and 28.4% in two or three storeys in 2010 (chn-4), single-storey in the north and taller in the south (chn-1); farm housing in 2016 was 57% brick-concrete, 26% brick or stone with timber, 12.5% reinforced concrete and 2.8% bamboo, grass or adobe (chn-9). The weight follows these shares; the census does not separate detached from attached houses, and the split between looks of the same height is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-north-single-storey-row": {
+   "description": "One house of a row. A single-storey grey- or red-brick house in the lanes of an old northern city or a work-unit housing row.",
+   "evidence": "Regional pack chn-south-coast: weight 0.24 (country 0.24); country weight kept (judgement). Country entry: Survey CHN.md: no statistic separates row houses. Town households were 42% in single-storey and 32% in two- or three-storey buildings in 2010 (chn-3); city households 15% and 17% (chn-2); 1.0% of city housing predates 1949 (chn-6). The weight is judgement steered by these. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-nt-village-house": {
+   "description": "The Hong Kong New Territories small house: three storeys and a flat roof, at most 8.23 m high and 65.03 m2 roofed over, tiled or painted, with front balconies.",
+   "evidence": "New regional look. Survey CHN-REGIONAL.md: village houses are at most three storeys, 8.23 m high and 65.03 m2 roofed over (chn-41); about 43,000 had been built under the Small House Policy by October 2020 (chn-42); village housing holds about 7% of Hong Kong's people (chn-39). Against the mainland units' tens of millions of houses (chn-1) that is about a thousandth, so the weight is the smallest step, 0.01. Footprint 8.06 m square and storey 2.74 m follow the limits; finish and colours are judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-podium-shops": {
+   "description": "The two- or three-storey band of shops and restaurants along the street edge of a housing estate, faced in stone, tile or panel with large signs.",
+   "evidence": "Regional pack chn-south-coast: weight 0.2 (country 0.2); country weight kept: the survey has only judgement for this class. Country entry: Survey CHN.md: shops are mostly the ground floors of housing (chn-15) and nothing is counted. The weight and sizes are the draft's judgement, unchanged. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-residential-tower-painted": {
+   "description": "The home of most new urban households: a twenty-six- to thirty-three-storey concrete tower, one of a dozen alike in a gated estate, painted beige and ochre with brown or grey bands, bay windows and glazed balconies in tall stacks.",
+   "evidence": "Regional pack chn-south-coast: weight 0.43 (country 0.5); country weight times 0.85, to make room for the Hong Kong public-housing tower (judgement). Country entry: Survey CHN.md: 8.4% of city households lived at ten storeys or more in 2010 (chn-2) and 36.7% of urban households had a lift in 2020 (chn-12); nothing separates residential from office towers or paint from tile. The weight is the draft's judgement, unchanged. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-residential-tower-tile": {
+   "description": "An earlier residential tower of the 1990s and 2000s faced in small tile, commonest in the southern cities.",
+   "evidence": "Regional pack chn-south-coast: weight 0.1 (country 0.12); country weight times 0.85, to make room for the Hong Kong public-housing tower (judgement). Country entry: Survey CHN.md: 8.4% of city households lived at ten storeys or more in 2010 (chn-2) and 36.7% of urban households had a lift in 2020 (chn-12); nothing separates residential from office towers or paint from tile. The weight is the draft's judgement, unchanged. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-stone-clad-office": {
+   "description": "A government, bank or company building faced in dry-hung granite with regular upright windows and a grand door.",
+   "evidence": "Regional pack chn-south-coast: weight 0.2 (country 0.2); country weight kept: the survey has only judgement for this class. Country entry: Survey CHN.md found no source on ordinary office buildings. The weight and sizes are the draft's judgement, unchanged. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-street-shop-row": {
+   "description": "The street-front shops of every town: a two-storey row of identical bays, each a roller door under a signboard, with a store room or flat above.",
+   "evidence": "Regional pack chn-south-coast: weight 0.35 (country 0.35); country weight kept: the survey has only judgement for this class. Country entry: Survey CHN.md: shops are mostly the ground floors of housing (chn-15) and nothing is counted. The weight and sizes are the draft's judgement, unchanged. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-tile-office-block": {
+   "description": "The county-town office, bank, hotel or hospital block of the 1990s: white tile walls and bands of blue or green tinted glass.",
+   "evidence": "Regional pack chn-south-coast: weight 0.25 (country 0.25); country weight kept: the survey has only judgement for this class. Country entry: Survey CHN.md found no source on ordinary office buildings. The weight and sizes are the draft's judgement, unchanged. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-town-row-house-tile": {
+   "description": "One house of a row. The self-built row house lining the street of every small town and urban village: three or four storeys, a roller-door shop or garage at the bottom, white-tiled front and aluminium windows above.",
+   "evidence": "Regional pack chn-south-coast: weight 0.36 (country 0.36); country weight kept (judgement). Country entry: Survey CHN.md: no statistic separates row houses. Town households were 42% in single-storey and 32% in two- or three-storey buildings in 2010 (chn-3); city households 15% and 17% (chn-2); 1.0% of city housing predates 1949 (chn-6). The weight is judgement steered by these. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-urban-village-block": {
+   "description": "A six- to nine-storey rental block built by villagers on a house plot in a city-edge village, tiled, a shop at the bottom, an arm's length from the next one.",
+   "evidence": "Regional pack chn-south-coast: weight 0.156 (country 0.1); seven- to nine-storey band, scaled likewise (chn-1). Country entry: Survey CHN.md: villagers' rental blocks of three to five or more storeys on house plots, with building cover above 70%, concentrated in Guangzhou, Shenzhen and Xiamen (chn-19). The weight is judgement, unchanged. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-village-tile-house": {
+   "description": "The house villagers have built since the 1990s across the east, centre and south: two to four storeys of brick and concrete, the front faced in white or cream ceramic tile (the sides often left bare brick or cement), a balcony over the door and a flat roof or a low tiled one.",
+   "evidence": "Regional pack chn-south-coast: weight 0.245 (country 0.2); taller house look, scaled with the region's share of taller houses (0.61 against 0.45; chn-1). Country entry: Survey CHN.md: 70.1% of village households lived in single-storey buildings and 28.4% in two or three storeys in 2010 (chn-4), single-storey in the north and taller in the south (chn-1); farm housing in 2016 was 57% brick-concrete, 26% brick or stone with timber, 12.5% reinforced concrete and 2.8% bamboo, grass or adobe (chn-9). The weight follows these shares; the census does not separate detached from attached houses, and the split between looks of the same height is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-village-villa-pitched": {
+   "description": "The newer and richer village house: three storeys, painted render or facing tile in cream and ochre with columns at the door, under a hipped roof of glazed red, blue or grey tile.",
+   "evidence": "Regional pack chn-south-coast: weight 0.232 (country 0.19); taller house look, scaled with the region's share of taller houses (0.61 against 0.45; chn-1). Country entry: Survey CHN.md: 70.1% of village households lived in single-storey buildings and 28.4% in two or three storeys in 2010 (chn-4), single-storey in the north and taller in the south (chn-1); farm housing in 2016 was 57% brick-concrete, 26% brick or stone with timber, 12.5% reinforced concrete and 2.8% bamboo, grass or adobe (chn-9). The weight follows these shares; the census does not separate detached from attached houses, and the split between looks of the same height is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-walkup-pitched-roof": {
+   "description": "A walk-up slab repainted and given a tiled or metal-tile pitched roof in a city renovation programme, or built so around 2000.",
+   "evidence": "Regional pack chn-south-coast: weight 0.04 (country 0.05); four- to six-storey band, scaled by the region's share of such households among those at four storeys or more (chn-1). Country entry: Survey CHN.md: city households in 2010 lived 42.8% in four to six storeys, 16.8% in seven to nine and 8.4% in ten or more (chn-2); 39% of city housing dated from 2000 or later and 8% from before 1980 (chn-6); 36.7% of urban households had a lift in 2020 (chn-12). The brick walk-up is typically six storeys and 48 m by 12 m (chn-15). The weight follows these; the split between paint, tile and bare brick is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-walkup-slab-painted": {
+   "description": "The ordinary urban home of the 1980s to 2000s: a six-storey walk-up slab of three or four stair units in a row, rendered and painted cream, ochre or pink-beige, the south balconies glazed in and every window with its cage and air conditioner.",
+   "evidence": "Regional pack chn-south-coast: weight 0.263 (country 0.33); four- to six-storey band, scaled by the region's share of such households among those at four storeys or more (chn-1). Country entry: Survey CHN.md: city households in 2010 lived 42.8% in four to six storeys, 16.8% in seven to nine and 8.4% in ten or more (chn-2); 39% of city housing dated from 2000 or later and 8% from before 1980 (chn-6); 36.7% of urban households had a lift in 2020 (chn-12). The brick walk-up is typically six storeys and 48 m by 12 m (chn-15). The weight follows these; the split between paint, tile and bare brick is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  },
+  "chn-walkup-slab-tile": {
+   "description": "The same walk-up slab faced in small white, cream or pink ceramic tiles, with blue-tinted glass; the look of the 1990s, especially in the south and east.",
+   "evidence": "Regional pack chn-south-coast: weight 0.159 (country 0.2); four- to six-storey band, scaled by the region's share of such households among those at four storeys or more (chn-1). Country entry: Survey CHN.md: city households in 2010 lived 42.8% in four to six storeys, 16.8% in seven to nine and 8.4% in ten or more (chn-2); 39% of city housing dated from 2000 or later and 8% from before 1980 (chn-6); 36.7% of urban households had a lift in 2020 (chn-12). The brick walk-up is typically six storeys and 48 m by 12 m (chn-15). The weight follows these; the split between paint, tile and bare brick is judgement. Colours, windows and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHN-REGIONAL.md"
+  }
+ }
+}

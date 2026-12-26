@@ -1,0 +1,12 @@
+# isl-country (Iceland): revised from the survey, version 0.2.0
+- Looks: 47 (25 own, 22 shared uses). Detached 7, attached 6, apartment 5 (2 shared), shop 7 (5 shared), midrise 6 (5 shared), tower 4 (all shared), shed 7 (5 shared), farm 5 (1 shared). Confidence: medium.
+- Survey: `ISL.md`, 31 sources, 8 statistics. Strongest: Statistics Iceland's 2021 census tables of dwellings by wall material, type of building and period (isl-1 to isl-4), and property-register shares for the capital area (isl-9).
+- Change 1, old iron-clad town looks halved: `isl-corrugated-timber-house` 0.12 to 0.06, `isl-corrugated-town-row` 0.10 to 0.06, `isl-corrugated-shop` 0.12 to 0.08. Only 1.9% of dwellings predate 1919 and the type ended about 1935.
+- Change 2, houses re-based on the census: timber looks 0.29 to 0.24 in all (wood is about a fifth of house dwellings), moved towards the later board-clad house (0.10 to 0.13); concrete looks 0.71 to 0.76.
+- Change 3, apartments: `intl-precast-slab-block` dropped (blocks are cast-in-place concrete with structural walls; no source describes a large-panel type); `isl-blokk-concrete` 0.35 to 0.40, rainscreen 0.20 to 0.25 (26% of dwellings are from after 2000, mostly flats), overclad block 0.10 to 0.15, precast block 0.10 to 0.08.
+- Also: `no_lidar` detached storeys to 55% one storey (68-74% in the southern lowland, fewer in the capital); description and evidence rewritten with the census figures.
+- Unchanged for lack of evidence: midrise, tower, shed and farm weights; every palette, roof form, pitch and size.
+- Still judgement: the split between painted render, stone-dashed render and overcladding; all colours; roofs; the attached class as a whole; all non-residential classes. No photograph was viewed.
+- Regions: one pack is enough for now. A later split would separate the capital region (91% concrete, two thirds flats) from the south and east (a quarter to a third timber, few blocks).
+- Materials missing: corrugated iron as a WALL cladding (stood in by `metal_ribbed`); turf (left out as too rare).
+- Not expressible: half-sunk ground floors, corner windows, two wall materials on one building, garages.

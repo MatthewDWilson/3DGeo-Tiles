@@ -1,0 +1,12 @@
+# bel-country (Belgium) 0.2.0: revised from the country-level survey (BEL.md); draft, not yet looked at by the owner
+- Looks: 47 (26 own `bel-`, 21 shared `intl-`; the draft report miscounted). Check: OK. Confidence: medium (house and apartment weights rest on the 2026 land-register tables).
+- Houses now: brick villa, red-brown or buff .38, fermette .13, white flat-roofed house .12, bungalow .11, old brick house .10 (new), dark brick house .09, Ardennes stone house .07. The buff brick villa was folded into the brick villa.
+- Change 1, detached houses by period: 17% of open houses predate 1945, 19% are of 1945-1969, 25% of 1970-1990 (bel-1, bel-9); an old brick house was added, and fermette plus bungalow (.24) now match the audited single-storey type of 1970-1990.
+- Change 2, attached houses by type: half-open houses are 46% of the class by building, so the semi-detached pair went from .18 to .30; workers' houses .12 to .15 and enlarged to 50 m2, bourgeois houses .14 to .09 (footprint classes, bel-2); only 11% of closed houses postdate 1981, which the recent row (.08) already matched.
+- Change 3, apartments: buildings hold 6.7 dwellings on average (bel-1), so slabs and precast blocks fell from .22 to .14, the old town building rose .12 to .18, the 1960s block shrank to five floors, and no-LiDAR heights were lowered.
+- Also: house footprints raised to 120 m2 (88% of open houses exceed 104 m2) and villa windows made smaller (glazing 10-12% of the envelope, bel-9).
+- Strongest sources: Statbel land-register tables for 2026 (bel-1, bel-2), the Liège audit of post-war detached houses (bel-9), Census 2021 periods as reproduced by Embuild (bel-7).
+- Still judgement: brick against render and stone, red against buff brick, roof materials, every colour, all looks since 1990, and all shop, office, industrial and farm weights. No photograph was viewed.
+- Regions needing their own pack: Brussels, Flanders, the coast, the Walloon industrial belt, the Ardennes and Condroz (stone and slate), the German-speaking east.
+- Materials missing: none essential; Belgian blue limestone plinths and bands (used `stone_ashlar`), painted brick (used `render_smooth`).
+- Not expressible: brick with stone bands, bay windows and oriels, each house in a row differing in height, shutter colour, roller blinds against hinged shutters, set-back top floors, garages in the ground floor (the bel-etage house).

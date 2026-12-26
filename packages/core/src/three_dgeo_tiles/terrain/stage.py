@@ -17,6 +17,8 @@ from typing import Any
 
 import geopandas as gpd
 import numpy as np
+import numpy.typing as npt
+import pandas as pd
 import pdal
 import rasterio
 import shapely
@@ -24,6 +26,7 @@ from rasterio.features import geometry_mask
 from rasterio.windows import Window, from_bounds
 from shapely.geometry.base import BaseGeometry
 
+from three_dgeo_tiles import street_width
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, make_anchor, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.detail import (
     DETAIL_VERSION,
@@ -129,6 +132,29 @@ def load_cell_mesh(path: Path) -> Mesh:
     return Mesh(xyz, d["tris"].astype(np.int64))
 
 
+def street_corridors(
+    feats: StageResult, widths: Mapping[str, float], cfg: Mapping[str, Any], aoi: BaseGeometry
+) -> BaseGeometry:
+    """The extra corridor of the measured streets that are wider than the fixed road
+    corridor (ADR 0128): half the measured width plus a margin each side."""
+    road_m = float(cfg.get("road_buffer_m", 8.0))
+    wide = {
+        fid: w / 2 + street_width.CORRIDOR_MARGIN_M
+        for fid, w in widths.items()
+        if w / 2 + street_width.CORRIDOR_MARGIN_M > road_m
+    }
+    if not wide or not cfg.get("enabled", True):
+        return shapely.Polygon()
+    gdf = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"])
+    gdf = gdf[gdf["feature_id"].astype(str).isin(wide)]
+    halo = aoi.buffer(max(wide.values()))
+    parts = [
+        shapely.buffer(shapely.intersection(g, halo), wide[str(fid)])
+        for fid, g in zip(gdf["feature_id"], gdf.geometry.values, strict=True)
+    ]
+    return shapely.union_all(parts) if parts else shapely.Polygon()
+
+
 def corridors(feats: StageResult, cfg: Mapping[str, Any], aoi: BaseGeometry) -> BaseGeometry:
     """Where surfaces are draped on the leaf terrain: every transport line buffered by
     ``road_buffer_m`` and every water polygon or line buffered by ``water_buffer_m``
@@ -147,6 +173,104 @@ def corridors(feats: StageResult, cfg: Mapping[str, Any], aoi: BaseGeometry) -> 
         if len(geoms):
             parts.append(shapely.union_all(shapely.buffer(geoms, width)))
     return shapely.union_all(parts) if parts else shapely.Polygon()
+
+
+def measured_street_widths(
+    feats: StageResult, dem_path: Path, road: Mapping[str, Any], out_dir: Path
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Measures the streets' widths from the ground model (ADR 0128), writes them to
+    ``street_widths.parquet`` in ``out_dir`` and returns the rows and the summary."""
+    settings = street_width.settings_of(road)
+    assert settings is not None
+    reach = settings["reach_m"] + 2.0
+    records = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records")
+    with rasterio.open(dem_path) as ds:
+
+        def sampler_for(part: Any) -> street_width.Sampler:
+            x0, y0, x1, y1 = part.bounds
+            win = (
+                from_bounds(x0 - reach, y0 - reach, x1 + reach, y1 + reach, ds.transform)
+                .round_offsets()
+                .round_lengths()
+            )
+            z = ds.read(1, window=win, boundless=True, fill_value=NODATA).astype(np.float64)
+            z[z == NODATA] = np.nan
+            if ds.nodata is not None:
+                z[z == ds.nodata] = np.nan
+            return street_width.grid_sampler(z, ds.window_transform(win))
+
+        rows, summary = street_width.measure_streets(records, sampler_for, road)
+    cols = {
+        "feature_id": "string",
+        "width_m": "float64",
+        "class_width_m": "float64",
+        "parts": "int32",
+        "sections": "int32",
+    }
+    frame = pd.DataFrame({c: [r[c] for r in rows] for c in cols}).astype(cols)
+    frame.to_parquet(out_dir / street_width.FILE, index=False)
+    return rows, summary
+
+
+def water_burns(
+    feats: StageResult, dem_path: Path, aoi: BaseGeometry
+) -> list[tuple[BaseGeometry, float]]:
+    """(area, height) pairs where the terrain is lowered under water that the features
+    stage extended from WorldCover (ADR 0097 amendment): each body's added area, lowered
+    to the median DEM under the body's mapped part (its bed). Without this the land that
+    the DEM has there (GLO-30 at Mamirauá) would hide the extended river. Empty for
+    products without extensions."""
+    if "water_extensions" not in feats.outputs:
+        return []
+    from rasterio.mask import mask as raster_mask
+
+    ext = gpd.read_parquet(feats.dir / feats.outputs["water_extensions"]["file"])
+    water = gpd.read_parquet(feats.dir / feats.outputs["water"]["file"])
+    bodies = dict(zip(water["feature_id"], water.geometry, strict=True))
+    out = []
+    with rasterio.open(dem_path) as ds:
+        box = shapely.box(*ds.bounds)
+        for fid, piece in sorted(zip(ext["feature_id"], ext.geometry, strict=True)):
+            mapped = shapely.intersection(shapely.difference(bodies[fid], piece), box)
+            if mapped.is_empty or not piece.intersects(aoi.buffer(100.0)):
+                continue
+            vals, _ = raster_mask(ds, [mapped], crop=True, filled=False)
+            v = vals.compressed()
+            v = v[np.isfinite(v) & (v != NODATA)]
+            if len(v):
+                out.append((piece, float(np.median(v))))
+    return out
+
+
+#: Cells outside a lowered extension that ramp down to it, so the bank is not a cliff.
+BURN_RAMP_CELLS = 2
+
+
+def burn_dem(
+    dem: npt.NDArray[np.float32], valid: npt.NDArray[np.bool_], transform: Any,
+    area: BaseGeometry, z: float,
+) -> npt.NDArray[np.float32]:  # fmt: skip
+    """``dem`` lowered to ``z`` inside ``area``, and ramped linearly back to the DEM over
+    the ``BURN_RAMP_CELLS`` cells outside it; only ever lowered."""
+    from scipy.ndimage import distance_transform_edt
+
+    inside = ~geometry_mask([area], out_shape=dem.shape, transform=transform)
+    if not inside.any():
+        return dem
+    d = np.asarray(distance_transform_edt(~inside), dtype=np.float32)
+    t = np.clip(d / (BURN_RAMP_CELLS + 1), 0.0, 1.0)
+    target = np.float32(z) + t * (dem - np.float32(z))
+    out = np.where(valid & (t < 1.0), np.minimum(dem, target), dem)
+    return out.astype(np.float32)
+
+
+def _burn_job(
+    burns: list[tuple[BaseGeometry, float]], bounds: tuple[float, float, float, float]
+) -> dict[str, Any]:
+    """The cell job's ``burn`` entry, only where an extension reaches the cell, so other
+    jobs are unchanged."""
+    out = [(w, z) for g, z in burns if (w := _clip_hex(g, bounds))]
+    return {"burn": out} if out else {}
 
 
 def _clip_hex(
@@ -238,6 +362,8 @@ def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
         dem = ds.read(1, window=win, boundless=True, fill_value=NODATA).astype(np.float32)
         wt = ds.window_transform(win)
     valid = (dem != NODATA) & np.isfinite(dem)
+    for wkb, z in job.get("burn", ()):  # under water extended from WorldCover (ADR 0097)
+        dem = burn_dem(dem, valid, wt, shapely.from_wkb(bytes.fromhex(wkb)), float(z))
     grid = sample_nodes(fill_nodata(dem, valid), wt.c, wt.f, res, bounds, job["n"])
 
     # 2. RTIN mesh. A coarse (non-leaf) mesh is lowered to the DEM inside road and
@@ -525,6 +651,13 @@ class TerrainStage:
             out["contact_shadow"] = CONTACT_SHADOW_VERSION
         if section.get("detail"):
             out["ground_detail"] = DETAIL_VERSION
+        widths = (
+            street_width.fingerprint(style_of(ctx).section("road"))
+            if street_width.measurable(ctx)
+            else None
+        )
+        if widths is not None:  # ADR 0128
+            out["street_widths"] = widths
         return out
 
     @staticmethod
@@ -590,6 +723,25 @@ class TerrainStage:
         prep, feats = upstream["prepare"], upstream["features"]
         dem = prep.dir / prep.outputs["dem"]["file"]
         under = corridors(feats, cfg.get("under_surfaces", {}), ctx.aoi.nztm)
+        road = style_of(ctx).section("road")
+        measured = (
+            street_width.measurable(ctx)
+            and street_width.settings_of(road) is not None
+            and "transport" in feats.outputs
+        )
+        widths_summary: dict[str, Any] = {}
+        if measured:  # ADR 0128: for the stages that read the road features
+            widths_rows, widths_summary = measured_street_widths(feats, dem, road, ws.path)
+            wide = street_corridors(
+                feats,
+                {r["feature_id"]: r["width_m"] for r in widths_rows},
+                cfg.get("under_surfaces", {}),
+                ctx.aoi.nztm,
+            )
+            if not wide.is_empty:
+                under = shapely.union_all([under, wide])
+            widths_summary["wider_than_corridor_m2"] = round(float(wide.area), 1)
+        burns = water_burns(feats, dem, ctx.aoi.nztm)
         ortho = prep.dir / prep.outputs["ortho"]["file"] if "ortho" in prep.outputs else None
         ground = self._ground(ctx, cfg, feats, prep)
         if ground is not None:
@@ -618,6 +770,7 @@ class TerrainStage:
                     "gltf": dict(ctx.config.get("gltf") or {}),
                     "skirt_min_m": float(cfg["skirt_min_m"]),
                     "dem": str(dem),
+                    **_burn_job(burns, ctx.grid.bounds(cell)),
                     "ortho": str(ortho) if ortho else "",
                     "ground": self._cell_ground(
                         ground,
@@ -669,13 +822,26 @@ class TerrainStage:
         qa: dict[str, Any] = {"thresholds": dict(cfg["qa"])}
         outlier_m = float(cfg["qa"].get("outlier_m", 1.0))
         qa["anchor_check"] = anchor_check(ws.path, dem, anchor, ctx)
+        if burns:  # ADR 0097 amendment: left out of the LiDAR comparison
+            qa["lowered_under_water"] = [
+                {"area_m2": round(g.area, 1), "height_m": round(z, 3)} for g, z in burns
+            ]
         if lidar:
             leaf = ctx.grid.max_level
             meshes = {c.path: str(mesh_npz_path(ws.path, c)) for c in tiles if c.level == leaf}
+            # ground points under lowered water are not the terrain any more
+            # (and on the ramp beside it)
+            with rasterio.open(dem) as ds:
+                ramp_m = (BURN_RAMP_CELLS + 1) * float(ds.res[0])
+            qa_wkt = (
+                ctx.aoi.nztm.difference(shapely.union_all([g for g, _ in burns]).buffer(ramp_m)).wkt
+                if burns
+                else aoi_wkt
+            )
             qjobs = {
                 f"qa/{name}": {
                     "laz": str(prep.dir / lidar["dir"] / name),
-                    "aoi_wkt": aoi_wkt,
+                    "aoi_wkt": qa_wkt,
                     "level": leaf,
                     "cell_size": ctx.grid.cell_size(leaf),
                     "meshes": meshes,
@@ -715,6 +881,8 @@ class TerrainStage:
             ),
         }
         qa["anchor"] = {"projected": [anchor.x, anchor.y], "h_ellipsoidal_at_H0": anchor.h}
+        if measured:
+            qa["street_widths"] = widths_summary
         write_json(ws.path / "terrain_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
         log.info("terrain done", tiles=len(tiles), **qa.get("lidar_ground", {}))
@@ -727,4 +895,5 @@ class TerrainStage:
             "lidar_rmse_m": qa.get("lidar_ground", {}).get("rmse_m"),
             "lidar_p95_m": qa.get("lidar_ground", {}).get("p95_abs_m"),
             "qa_pass": qa.get("pass"),
+            **({street_width.OUTPUT: street_width.FILE} if measured else {}),
         }

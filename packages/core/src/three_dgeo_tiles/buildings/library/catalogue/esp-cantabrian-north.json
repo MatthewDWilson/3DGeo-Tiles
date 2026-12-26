@@ -1,0 +1,116 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "can-balcony-row-house": {
+   "description": "One house of an old-town or village row: three floors, white or cream render over a stone ground floor, a timber balcony across each upper floor, deep eaves on carved rafter ends.",
+   "evidence": "Survey judgement: render 0.60, three storeys, eaves 0.4-0.8 m, balconies 0.60, clay tile 0.90 (esp-15, esp-22). Sizes: survey front of 5-7 m. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "can-brick-tiled-block": {
+   "description": "A six-storey brick block with a hipped tile roof whose eaves overhang, and columns of enclosed glazed bays (miradores) instead of open balconies.",
+   "evidence": "Survey judgement: brick 0.40, hip 0.35, clay tile 0.45, 'enclosed glazed bays common'. Colours: survey column. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "can-ensanche-mirador-block": {
+   "description": "The block of the Bilbao, San Sebastián, Santander and Oviedo extensions: a sandstone front, columns of white glazed bays, iron balconies, and a slate or zinc mansard with attic flats.",
+   "evidence": "Census: 11% of large-building units predate 1941. Survey judgement: stone 0.10, mansard 0.10. Details are the compiler's knowledge. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "can-half-timbered-house": {
+   "description": "A Basque or north-Navarrese house whose upper floors are a timber frame, painted dark red or green, with white plastered infill, over a stone ground floor.",
+   "evidence": "Survey judgement: timber_frame_infill 0.05 of house walls (esp-13). The timber colour comes from the material's own setting and may not be the dark red. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "can-indiano-villa": {
+   "description": "The villa built by returned emigrants in Asturias and Cantabria: a tall square house in cream, ochre or pale blue render with glazed galleries, a hipped roof and a garden with a palm.",
+   "evidence": "The compiler's knowledge; the survey does not name the type. Weight and colours are judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "can-mirador-town-house": {
+   "description": "One house of a late 19th-century street: four floors, a stack of white-painted timber and glass bay windows up the middle of the front, iron balconies beside them.",
+   "evidence": "Survey: 'old-town and village rows with timber balconies or glazed bay windows'; the split between the two is judgement. The bays are stood in for by wide many-paned windows with white frames. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "can-rendered-tiled-block": {
+   "description": "A five- to seven-storey rendered block in cream or grey with white glazed bays and a tiled roof.",
+   "evidence": "Survey judgement: render 0.35, gable 0.25. Colours: survey column. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "can-slate-roof-house": {
+   "description": "A house of western Asturias, where the roofs turn to slate as in Galicia: grey stone walls, a hipped dark slate roof.",
+   "evidence": "Survey: slate 0.10 of house roofs, placed in western Asturias by the region note. Rest: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "can-stone-balcony-house": {
+   "description": "The casa montañesa and the Asturian casa de corredor as a dwelling: sandstone or limestone walls, a long timber balcony (solana, corredor) on the sunny side sheltered by projecting side walls and the eaves, a lower wing making an L.",
+   "evidence": "Literature (esp-15, esp-22); stone 0.35 of house walls is survey judgement. L plan: judgement. The projecting side walls cannot be drawn. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "can-stone-row-house": {
+   "description": "One house of a row in dressed sandstone or limestone, with an arched or lintelled double door, iron or timber balconies and often a carved coat of arms.",
+   "evidence": "Survey judgement: stone 0.35 of rows. Colours: survey column. The coat of arms and arched door cannot be expressed. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "can-timber-front-caserio": {
+   "description": "An early caserío whose gable front is dark boarded timber above a stone ground floor. Rare today. The region's one dark type.",
+   "evidence": "One photograph of a museum farmhouse (esp-39), which the survey calls rare today; timber 0.05 + 0.05 of farm walls is survey judgement. The stone side walls cannot be expressed (one wall material). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "casa-de-corredor": {
+   "description": "The Asturian casa de corredor: a stone or limewashed house with a timber gallery along the upper floor, and a byre wing at right angles making an L round the yard where the granary stands.",
+   "evidence": "Literature (esp-22); shares are survey judgement. L plan: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "casa-montanesa": {
+   "description": "The Cantabrian farmhouse: two floors of stone, an open arcade (soportal) at ground level and a long timber balcony (solana) above it, both between projecting side walls, the ridge parallel to the front.",
+   "evidence": "Literature (esp-15); stone 0.50 of farm walls is survey judgement. The projecting side walls cannot be drawn. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "caserio": {
+   "description": "The farmhouse of the Basque Country and north Navarre: dwelling, byre and hay loft on three floors under one low, very broad tiled gable; whitewashed front with dark red woodwork, a recessed porch in the middle.",
+   "evidence": "Literature (esp-13); render 0.35, gable 0.70, clay tile 0.80, three storeys and eaves 0.5-1.0 m are survey judgement. Sizes within the survey's 150-400 m2. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "horreo-asturian": {
+   "description": "The Asturian granary: a square box of chestnut boards raised on four stone pillars, with a gallery round it and a four-sided (pyramid) tiled roof. About 30,000 stand in Asturias.",
+   "evidence": "Literature (esp-17) for the type and the count; pyramid 0.05 of farm roofs is survey judgement. The pillars cannot be expressed: it is drawn standing on the ground, with a hip roof for the pyramid. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "med-brick-block": {
+   "description": "The same block in red-brown facing brick, strongest in Catalonia: white balcony fronts and roller-blind boxes against the brick.",
+   "evidence": "Copied from the esp-mediterranean pack (same id and label); changed here: wall.palette, typical.storeys, balcony. Brick is 0.40 of apartment walls; seven storeys in the valley towns (22% of buildings of 3+ storeys have 6-9, census). The weight is judgement from this region's survey row. Evidence of the original: Brick 0.35: survey judgement. Brick colour #a8553a: survey column. Storeys: census. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "med-rendered-balcony-block": {
+   "description": "The boom-years block: concrete frame, render in cream, ochre or white, a continuous balcony or terrace per floor with awnings, roller blinds, a flat terrace roof, shops at street level.",
+   "evidence": "Copied from the esp-mediterranean pack (same id and label); changed here: weight, wall.palette, balcony. Cream and grey palette; fewer open balconies. The weight is judgement from this region's survey row. Evidence of the original: Class share 0.19 of residential buildings, storeys (median 5) and 41% of 5+ unit buildings from 1961-1980: census statistics. Render 0.50, flat 0.70, balconies 0.80, shutters 0.90: survey judgement. Colours: survey columns, which have no photograph behind them for this class. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "neo-basque-villa": {
+   "description": "The 20th-century villa that copies the farmhouse (neo-Basque, neo-montañés): white walls on a stone base, dark red or green woodwork and shutters, a broad low gable facing the road with eaves of nearly a metre, a timber balcony under the gable.",
+   "evidence": "Literature (esp-13, esp-15) and survey judgement: render 0.55, white 0.45, gable 0.60, clay tile 0.80, eaves 0.5-1.0 m, shutters 0.60. The dark red is the survey's #8a2f2a. Sizes: survey front of 10-14 m. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  }
+ }
+}

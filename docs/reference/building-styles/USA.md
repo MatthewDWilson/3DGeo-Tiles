@@ -652,7 +652,7 @@ Accessed 23 December 2026. Ids are those of [`tables/USA-sources.csv`](tables/US
 
 ## Gaps
 
-**How the RECS microdata was obtained.** The public RECS 2020 microdata file was refused to a plain automated request and was then fetched with browser-style request headers. That was not intended by the method. Only shares derived from the file are recorded here. Whether to keep these rows, or to recompute them from a copy downloaded by a person, is decision P2-36 (issue #23).
+**How the RECS microdata was obtained.** The first compilation used a copy fetched with browser-style request headers after a plain automated request was refused, which the method does not allow (decision P2-36, issue #23). The owner then downloaded the public file himself from the EIA site (2026-12-23; `recs2020_public_v7.csv`, sha256 beginning `8d5f6d31`), and the shares were recomputed from that copy on 2026-12-25: homes by type and region, wall material and roof covering all come out identical to the tables here, so no row changed. The storey and year-built shares were not recomputed. That copy is now the source; the file itself is not in the repository.
 
 
 **Not known**

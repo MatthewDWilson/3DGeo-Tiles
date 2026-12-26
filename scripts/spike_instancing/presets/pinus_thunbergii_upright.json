@@ -1,0 +1,73 @@
+{
+  "_note": "Japanese black pine (Pinus thunbergii), upright variant of pinus_thunbergii (same group, 9-40 m): an inland, sheltered park or shrine-grove tree with no wind lean. Starts from pinus_thunbergii.json (EZ-Tree 'Pine Medium', type 'deciduous' as geometry rule only; season evergreen leaf_on) and changes only: growth force straight up with the preset's slight droop (direction 0/1/0, strength -0.003) in place of the downwind pull, so the trunk stands near-vertical and the twigs are not flagged; trunk gnarliness 0.06 -> 0.02 (a slightly sinuous trunk, about 6 deg off vertical at the top); trunk length 10 -> 9; limbs 7 -> 8.5 long at 80 deg (in place of 85), so the crown radius/height ratio (0.642) stays within 0.05 log of the leaning model's (0.672): a broad dome-to-umbrella crown of separate tufted needle clouds on heavy near-horizontal limbs. H 14.4, W 19.3, H/W 0.75, crown base 25% of H, DBH 0.44 m. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 9,
+      "1": 8.5,
+      "2": 2.5,
+      "3": 1.0
+    },
+    "radius": {
+      "0": 0.25,
+      "1": 0.55,
+      "2": 0.5,
+      "3": 0.5
+    },
+    "angle": {
+      "1": 80,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 6,
+      "1": 5,
+      "2": 4
+    },
+    "start": {
+      "1": 0.6,
+      "2": 0.3,
+      "3": 0.2
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.15,
+      "2": 0.12,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.003
+    },
+    "sections": {
+      "0": 12,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 9,
+    "size": 0.7,
+    "angle": 60,
+    "start": 0.5,
+    "sizeVariance": 0.25
+  }
+}

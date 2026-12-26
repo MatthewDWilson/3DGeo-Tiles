@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "zaf-backyard-rooms": {
+   "description": "The whole row: a line of single rooms let out behind a township house, each with its own door, block walls under a mono-pitch sheet roof.",
+   "evidence": "Literature: backyard units are let behind township houses, about six families to a plot (zaf-14); the census counts formal backyard rooms as formal dwellings (zaf-1). Weight raised from 0.10 to 0.13 by judgement; form and colours are the writer's knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-1, zaf-14"
+  },
+  "zaf-cape-farmhouse": {
+   "description": "The old farmhouse of the Western Cape winelands: thick whitewashed walls, small-paned sashes with green shutters, a steep thatched roof on a T plan.",
+   "evidence": "Literature: whitewashed walls, thatch, gables, sashes and green shutters in the Western Cape winelands (zaf-15, zaf-22). Thatch is 0.7% of sampled roofs (zaf-6), so the weight falls from 0.07 to 0.04. The T plan stands for the H and T plans of the type.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-6, zaf-15, zaf-22"
+  },
+  "zaf-estate-double-storey": {
+   "description": "The two-storey house of the walled estates from the 1990s on, in the so-called Tuscan manner: ochre and sand plaster, concrete tiles, a double garage and a balcony.",
+   "evidence": "Literature: Tuscan-style houses with terracotta tile roofs are common in estates (zaf-22); 53% of homes completed in the five largest metros in 2014-2023 were detached (zaf-12). Weight (0.08 to 0.07), size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-12, zaf-22"
+  },
+  "zaf-face-brick-factory": {
+   "description": "The brick-walled factory or warehouse of the older industrial townships, with high-level steel windows and a low-pitched sheet roof.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-face-brick-house": {
+   "description": "The single-storey face-brick family house of the suburbs from the 1960s on: an L plan, steel or aluminium windows behind burglar bars, a hipped concrete-tile roof with wide eaves.",
+   "evidence": "Literature: the suburban house is one storey of double-skin clay brick under a pitched roof (zaf-12); brick is the wall of about 61% of sampled households (zaf-5). No source says how much is face brick, so the weight (0.20 to 0.15) and the L plan are judgement. Tile share cut from 0.75 to 0.55 because tile is 29% of all roofs and iron 56% (zaf-2). No photograph could be viewed, so colours, windows and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-2, zaf-5, zaf-12"
+  },
+  "zaf-face-brick-office": {
+   "description": "Four- to seven-storey offices and government buildings of the 1970s to 1990s in face brick with continuous bands of bronze-tinted glass.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-face-brick-walkup": {
+   "description": "Three- and four-storey face-brick blocks of flats with open stairs and access balconies, found in every town.",
+   "evidence": "Literature: low-rise blocks of flats are the older ones, in the suburbs (zaf-12). Face brick, weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-12"
+  },
+  "zaf-farm-shed-brick": {
+   "description": "The older farm store, packing shed or dairy in brick or block under a corrugated-iron gable roof.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-farm-worker-cottage": {
+   "description": "A small block or brick cottage for farm workers, usually one of a short line, under a low sheet roof.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-farmhouse-stoep": {
+   "description": "The farmhouse of the interior: one storey, plastered and whitewashed, a hipped corrugated-iron roof painted red or green and a deep stoep along the front.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-flat-tower": {
+   "description": "The fifteen- to twenty-five-storey blocks of flats of inner Johannesburg and the Durban and Cape Town seafronts: a concrete frame with painted infill and stacked balconies.",
+   "evidence": "Literature: post-war tower blocks of flats in Hillbrow, the tallest of 54 storeys (zaf-17). Weight, size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-17"
+  },
+  "zaf-homestead-house": {
+   "description": "The rectangular house of homesteads in the Eastern Cape, KwaZulu-Natal and Limpopo: block or mud brick, plastered and painted in turquoise, pink or cream, under a nearly flat sheet roof.",
+   "evidence": "Statistics: traditional dwellings are 3.1 to 3.9% of households, 11.7 to 17.1% in the Eastern Cape and 8.0 to 10.3% in KwaZulu-Natal (zaf-1, zaf-3). Newer homestead buildings have block walls and sheet roofs (zaf-16), which this rectangular house stands for; the round thatched rondavel cannot be expressed. Weight raised from 0.10 to 0.14; colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-1, zaf-3, zaf-16, zaf-30"
+  },
+  "zaf-main-street-shop": {
+   "description": "The older shop of town main streets: one or two storeys, a parapet front, and a canopy or veranda on posts over the pavement.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-modernist-flats": {
+   "description": "The six- to twelve-storey concrete-framed flats of the 1940s to 1970s in the inner cities and on the seafronts, with brick infill plastered and painted and a recessed balcony to each flat.",
+   "evidence": "Literature: inner Johannesburg was rebuilt as high blocks of flats after 1945 (zaf-17); high-rise flats stand in the centres (zaf-12). Weight (0.15 to 0.12) and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-12, zaf-17"
+  },
+  "zaf-office-park-face-brick": {
+   "description": "The two-storey suburban office park block: face brick, bands of tinted windows, a hipped tile roof.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-plastered-house": {
+   "description": "The same suburban house plastered and painted in cream, white or sand, with a covered stoep at the front.",
+   "evidence": "As the face-brick house: brick and block walls from zaf-5 and zaf-12, with the plastered share by judgement (weight 0.20 to 0.16). Tile share cut from 0.70 to 0.50 to fit the roof statistics (zaf-2). No photograph could be viewed, so colours, windows and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-2, zaf-5, zaf-12"
+  },
+  "zaf-plastered-walkup": {
+   "description": "The newer plastered three- and four-storey blocks of gated flat developments, with a balcony to each flat.",
+   "evidence": "Statistics at second hand: 25% of homes completed in the five largest metros in 2014-2023 were sectional-title flats (zaf-12), so the weight rises from 0.22 to 0.27. Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-12"
+  },
+  "zaf-shack-corrugated": {
+   "description": "The informal dwelling of the settlements and backyards: corrugated sheet on a timber frame under a nearly flat sheet roof held down with weights.",
+   "evidence": "Statistics: informal dwellings are 8.1% of households in the 2022 census and 12.2% in the 2023 survey (zaf-1, zaf-3); corrugated-iron walls 9.6% of sampled households (zaf-5). The weight stays at 0.11, between the two. Size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-1, zaf-3, zaf-5, zaf-14"
+  },
+  "zaf-social-housing-block": {
+   "description": "Three- and four-storey social-housing blocks with open access galleries and stairs, plaster in strong colours, a mono-pitch sheet roof.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-spaza-shop": {
+   "description": "A small block shop, spaza or tavern in a township or village, often painted with a brand's colours.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-strip-mall": {
+   "description": "A single-storey row of shops behind a plastered parapet with a covered walkway along the car park.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-subsidy-duplex-row": {
+   "description": "One house of a row: the narrow two-storey units of the newer state housing projects, painted in bright or pastel colours.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-subsidy-house": {
+   "description": "The government subsidy (RDP) house built in rows since 1994: one storey of about 40 square metres, 7.2 m by 6 m, in plastered concrete block or brick with steel windows, under a two-slope roof at 23 degrees of corrugated sheet or, less often, concrete tile.",
+   "evidence": "Statistics: 29.9% of households said in the 2022 census that their dwelling was an RDP or subsidised one (zaf-4), so the weight rises from 0.22 to 0.28 (some are rows and flats). Size, 140 mm walls, 23 degree roof and 0.35 m overhang from a provincial standard plan (zaf-19) and a survey of such houses (zaf-20). Roof now mostly sheet, to fit the national roof statistics (zaf-2, zaf-6); the split within this type is judgement, and so are the colours.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-2, zaf-4, zaf-6, zaf-13, zaf-19, zaf-20"
+  },
+  "zaf-townhouse-face-brick": {
+   "description": "One house of a row: single-storey face-brick simplexes of the 1970s to 1990s complexes.",
+   "evidence": "Literature for the complex as a type (zaf-21, zaf-23); that many are single-storey face brick is the writer's knowledge, with no source. Weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-21, zaf-23"
+  },
+  "zaf-townhouse-plastered": {
+   "description": "One house of a row: the two-storey duplex of the security complexes, plastered and painted in one colour for the whole complex, concrete-tile roof.",
+   "evidence": "Literature: complexes of 20 to 30 units on one or two floors (zaf-23); about 18% of Gauteng's people in such complexes (zaf-21); 21% of new metro homes are townhouses (zaf-12); a documented complex has two-storey white plastered rows under iron roofs (zaf-24), so sheet roofs rise to 0.25. Weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-12, zaf-21, zaf-23, zaf-24"
+  },
+  "zaf-township-four-room": {
+   "description": "The standard four-room township house of the 1950s to 1970s: a brick or block box, often plastered later, under a low asbestos-cement or iron roof.",
+   "evidence": "Literature: older brick houses stand among shacks and backyard shacks in the townships (zaf-14). Asbestos sheet is 9.9% of roofs, down from 16.9% in 2002 (zaf-2), which is why this type's asbestos share falls from 0.55 to 0.45. Weight, size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-2, zaf-14"
+  },
+  "zaf-township-semi": {
+   "description": "The pair: older council and township semi-detached houses under one low roof.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-victorian-terrace": {
+   "description": "One house of a row: the late-Victorian terraces of the older inner suburbs of Cape Town, Johannesburg, Durban and Gqeberha, plastered brick, sash windows, a corrugated-iron roof and a veranda with cast-iron trim.",
+   "evidence": "Judgement: no source on these terraces was found, and they stand only in the oldest inner suburbs, so the weight falls from 0.10 to 0.07.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: no source for this type"
+  },
+  "zaf-village-house": {
+   "description": "The house a family builds for itself in the villages and small towns of Limpopo, Mpumalanga, the North West, KwaZulu-Natal and the Eastern Cape: one storey of block or brick, plastered and painted or left bare, steel windows, a hipped or two-slope corrugated-iron roof and a small veranda.",
+   "evidence": "New in 0.2.0. Inferred from statistics: Limpopo and Mpumalanga are 92 to 95% formal dwellings yet have the fewest subsidy houses (18.3% in Limpopo; zaf-1, zaf-4), and iron is the roof of 56 to 66% of households (zaf-2, zaf-6), more than the draft's types could account for. No source describes the house itself: form, size and colours are the writer's knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ZAF.md: zaf-1, zaf-2, zaf-4, zaf-6"
+  }
+ }
+}

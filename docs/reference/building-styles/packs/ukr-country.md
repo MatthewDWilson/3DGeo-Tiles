@@ -1,0 +1,13 @@
+# ukr-country (Ukraine) 0.2.0: revised from the survey (docs/reference/building-styles/UKR.md); confidence low
+- Looks: 49 (31 own, 18 shared uses). Detached 7, attached 5, apartment 7 (1 shared), shop 7 (4 shared), midrise 6 (4 shared), tower 5 (4 shared), shed 7 (4 shared), farm 5 (1 shared).
+- Change 1, houses: new `ukr-block-house` (rendered cinder block or shell limestone, L plan, 0.16) because block and stone are 16% and 11% of walls in the 2012 MICS sample and the draft had only brick, clay and timber; `ukr-kotedzh` cut 0.25 to 0.15 and `ukr-dark-modern-house` dropped because only 13% of households live in dwellings built since 1991 and 3% in ones since 2001.
+- Change 2, roofs: fibre-cement raised on house roofs (58% of all dwellings' roofs; over 70% of roofs by UNEP); `ukr-khrushchovka-brick` now has a low fibre-cement hip roof, and `no_lidar` apartment roofs go from 0.82 to 0.60 flat, because concrete roofs cover 31% of households while 47% live in flats, and the brick series 1-447 had pitched roofs.
+- Change 3, farms and old blocks: `ukr-klunia` cut 0.15 to 0.08 and `ukr-kolhosp-ferma` raised to 0.30 (collectivisation removed family barns); two-storey post-war flats up to 0.08, pre-war tenements down to 0.06.
+- Confirmed, not changed: apartment weights by era (12% since 1991, two thirds from the 1960s to 1980s) already matched the survey.
+- Strongest sources: MICS 2012 wall and roof material (ukr-1, ukr-2); the 2021 household survey on dwelling type and age (ukr-3, ukr-4); UN-Habitat and IEA on the apartment series (ukr-4, ukr-5).
+- Still judgement: brick against panel in blocks; white against red brick; how the pooled, unweighted MICS shares divide between houses and flats; every colour, window and size (no photograph could be viewed); all attached, shop, office, tower and industrial looks, for which the survey found nothing.
+- Dark variants: none now (the one dark modern house was dropped; the stock it stood for is under 3%).
+- Non-rectangular houses: `ukr-kotedzh` (L), `ukr-block-house` (L); farm `ukr-farmstead-house` (L); `ukr-dacha` has a gambrel roof.
+- Regions that would need their own pack: the west (Galicia, Bukovina, Transcarpathia); Kyiv; the south and Crimea (shell limestone, clay); the Donbas; the forest north (timber). The pack describes the stock before 2022 and ignores war damage.
+- Materials missing: silicate (calcium-silicate) brick is `brick` in a white palette; shell-limestone block is `render_rough` or `stone_ashlar`; wavy fibre-cement sheet is `fibre_cement`.
+- Not expressible: two-colour brick patterns, patchwork insulation and balcony glazing on blocks, visible panel joints, two wall materials on one building, a share of unrendered walls within one look.

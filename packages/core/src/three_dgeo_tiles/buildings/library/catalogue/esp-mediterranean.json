@@ -1,0 +1,32 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "barraca": {
+   "description": "The small house of the Valencia lagoon and the Ebro delta: whitewashed earth and reed walls, a very steep thatched gable, the door in the gable end. Few remain.",
+   "evidence": "Literature (esp-12), which says few remain; the weight is a token, by judgement. Sizes, pitch and colours: judgement. Thatch is drawn with a stand-in texture for now (materials.json).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "ibiza-farmhouse": {
+   "description": "The Ibiza farmhouse (casa payesa): thick whitewashed walls, flat roofs, cubic rooms added over time, a deep porch on the south side, very small windows.",
+   "evidence": "Literature (esp-26). Flat 0.15 of farm roofs: survey judgement. L plan and sizes: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "masia-stone": {
+   "description": "The Catalan farmhouse: two or three floors of rubble stone facing south under one broad tiled gable, three bays, an arched double door in the middle.",
+   "evidence": "Literature (esp-14) for the type; stone 0.35, gable 0.65 and clay tile 0.65 are survey judgement. Colours: survey column. No count of farm buildings exists.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "med-stone-town-house": {
+   "description": "One house of a row. Honey-coloured rubble stone with dressed surrounds, green or dark louvred shutters and tile eaves: Mallorca and Menorca towns, and old inland Catalan villages.",
+   "evidence": "Stone 0.15: survey judgement. The look itself rests on one photograph of a Mallorca street (esp-45).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  }
+ }
+}

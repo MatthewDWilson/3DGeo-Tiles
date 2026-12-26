@@ -41,6 +41,10 @@ SHARE_LISTS = (
 )
 EVIDENCE = {"measured", "statistics", "literature", "photos", "judgement"}
 CONFIDENCE = {"high", "medium", "low"}
+#: ADR 0130: the basis of stock_share, the groups of evidence_detail, the basis of wall_materials.
+STOCK_BASIS = {"", "dwellings", "buildings", "households", "floor_area"}
+DETAIL_GROUPS = {"storeys", "eras", "walls", "roofs", "colours", "windows", "sizes"}
+WALL_BASIS = {"", "finish", "structure"}
 SHARE_TOL = 0.011
 HEX = re.compile(r"^#[0-9a-f]{6}$")
 
@@ -98,6 +102,14 @@ def problems(data: Path = DATA) -> list[str]:
                 bad.append(f"{where}: unknown region")
             if c["evidence"] not in EVIDENCE or c["confidence"] not in CONFIDENCE:
                 bad.append(f"{where}: evidence or confidence outside the vocabulary")
+            if c["stock_basis"] not in STOCK_BASIS or c["wall_basis"] not in WALL_BASIS:
+                bad.append(f"{where}: stock_basis or wall_basis outside the vocabulary")
+            if c["stock_basis"] and not c["stock_share"]:
+                bad.append(f"{where}: stock_basis without a stock_share")
+            for part in filter(None, c["evidence_detail"].split(";")):
+                group, _, term = part.partition("=")
+                if group not in DETAIL_GROUPS or term not in EVIDENCE:
+                    bad.append(f"{where}: evidence_detail {part!r} is not 'group=evidence'")
             for col in SHARE_LISTS:
                 if not c[col]:
                     continue

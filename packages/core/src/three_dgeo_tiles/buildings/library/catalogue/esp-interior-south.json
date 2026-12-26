@@ -1,0 +1,56 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "man-brick-tiled-low-block": {
+   "description": "The small block of the region's towns: three storeys of red or buff facing brick with roller blinds and small balconies, under a low tiled roof.",
+   "evidence": "Census: 72% of buildings of three or more storeys have exactly three, and a quarter of large buildings date from 2002-2011. Brick 0.45 and pitched 0.60 are survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "man-hill-stone-row-house": {
+   "description": "One house of a row in the exceptions to the white plain: the dark slate villages of north Guadalajara and the granite and slate villages of north Cáceres. The region's dark look.",
+   "evidence": "Literature (esp-20); stone 0.05 of row houses is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "man-stone-farm-building": {
+   "description": "A granite, quartzite or slate rubble barn, byre or pig shed of Extremadura and the hill country.",
+   "evidence": "Stone 0.15 of farm walls is survey judgement. The round stone field shelters and the windmills of La Mancha (esp-11, esp-12) cannot be drawn and have no look. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "man-white-farm-range": {
+   "description": "A single long white range for grain, implements, wine or sheep, with a cart door in the end or the long side.",
+   "evidence": "Judgement (part of render 0.60 and fibre cement 0.20 in the survey's farm row). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "man-whitewashed-farmstead": {
+   "description": "Low limewashed ranges of house, stables and stores round a large yard, standing alone on the plain or the dehesa (casa de labor, quintería; cortijo in Extremadura).",
+   "evidence": "Literature (esp-16, esp-12); render 0.60 of farm walls is survey judgement. Same building as the Andalusian 'cortijo' look, which is regional to that pack. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "man-whitewashed-low-house": {
+   "description": "The house on a plot at the edge of a La Mancha or Extremadura town: one storey, limewashed, a few barred windows, a yard wing behind, curved tile.",
+   "evidence": "Census: 36% of the region's residential buildings have one storey. Render 0.80 and white 0.65 are survey judgement; no photograph stands behind this region's colours. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "man-whitewashed-low-row-house": {
+   "description": "One house of a row. The low house of La Mancha and the Extremadura plain: one storey with a loft, a door and one or two barred windows, the ridge along the street.",
+   "evidence": "Census: 36% of residential buildings have one storey, the highest share on the mainland. The look is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "man-whitewashed-row-house": {
+   "description": "One house of a row on a wide village street: limewashed over earth, brick or stone, one or two barred windows per floor, an iron balcony, and a large door for carts into the yard.",
+   "evidence": "Literature (esp-12, the whitewashed village of Albacete); render 0.85 and white 0.72 are survey judgement. The painted dado (grey, indigo blue or ochre) is the compiler's knowledge. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  }
+ }
+}

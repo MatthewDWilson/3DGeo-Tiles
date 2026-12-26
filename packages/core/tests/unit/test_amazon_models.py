@@ -73,8 +73,10 @@ def test_states_differ_in_foliage() -> None:
 
 
 def test_buttress_fins_face_like_the_trunk() -> None:
-    """Bark is one-sided: the fins' normals must oppose the builder-frame winding as
-    ``Builder.tube``'s do, or the lit face is culled and the fins render black."""
+    """Bark is one-sided: every triangle must wind counter-clockwise seen from the side its
+    normals face (glTF's front face), as the exported models do, or the lit outside is
+    culled and the bark renders near black. (This test once pinned the opposite winding,
+    which is what made the generated bark dark.)"""
 
     def agreement(b: Builder) -> float:
         p = b.parts["bark"]
@@ -87,7 +89,7 @@ def test_buttress_fins_face_like_the_trunk() -> None:
     tube.tube("bark", np.array([[0.0, 0, 0], [0, 1, 0], [0, 2, 0]]), 0.5, 8)
     fins = Builder()
     am._buttress(fins, np.zeros(3), 4.0, 4.0, 5, np.random.default_rng(0))
-    assert agreement(tube) == agreement(fins) == 0.0
+    assert agreement(tube) == agreement(fins) == 1.0
 
 
 def test_unknown_variants_are_rejected() -> None:
