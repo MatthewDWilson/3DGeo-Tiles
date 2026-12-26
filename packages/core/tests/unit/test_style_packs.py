@@ -238,11 +238,21 @@ SYNTH_PACK: dict[str, Any] = {
 }  # fmt: skip
 
 
+SYNTH_SHA = "0" * 64
+
+
 @pytest.fixture
 def synth(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> SimpleNamespace:
     """The pinned style with and without the synthetic pack (inserted in the pack cache,
     so it needs no library file)."""
-    monkeypatch.setitem(style_mod._PACKS, PACK_ID, SYNTH_PACK)
+    from three_dgeo_tiles.buildings import packs
+
+    real_ids, real_sha = packs.pack_ids, packs.pack_sha256
+    monkeypatch.setattr(packs, "pack_ids", lambda *a: [*real_ids(*a), PACK_ID])
+    monkeypatch.setattr(
+        packs, "pack_sha256", lambda pid: SYNTH_SHA if pid == PACK_ID else real_sha(pid)
+    )
+    monkeypatch.setitem(style_mod._PACKS, (PACK_ID, SYNTH_SHA), SYNTH_PACK)
     return SimpleNamespace(
         plain=load_style(_write(tmp_path, _pin_doc(), "plain.json")),
         pack=load_style(_write(tmp_path, _pin_doc(pack={"id": PACK_ID}), "pack.json")),
@@ -505,3 +515,38 @@ def test_roof_without_a_look_takes_the_style_palette(synth: SimpleNamespace) -> 
         p["colour"] for p in PIN_BUILDING["roof_fallback_palette"]
     }
     assert (roof, ch) == appearance(synth.plain, *args)[1:]
+
+
+def test_pack_edit_in_a_live_process_reloads(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Review on #202: the pack cache is keyed by content hash, so a pack edited while a
+    process lives (the API, the EDDIE worker) gives a new style its new looks, under the
+    new hash, never stale looks under a new fingerprint."""
+    from three_dgeo_tiles.buildings import packs
+
+    edited = json.loads(json.dumps(SYNTH_PACK))
+    edited["looks"]["residential"][0]["id"] = "edited-house"
+    loads: list[str] = []
+    state = {"sha": "1" * 64, "pack": SYNTH_PACK}
+
+    def fake_load(pid: str) -> Any:
+        loads.append(pid)
+        return state["pack"]
+
+    monkeypatch.setattr(packs, "pack_ids", lambda *a: [PACK_ID])
+    monkeypatch.setattr(packs, "pack_sha256", lambda pid: state["sha"])
+    monkeypatch.setattr(packs, "load_pack", fake_load)
+    monkeypatch.setattr(style_mod, "_PACKS", {})
+    doc = _pin_doc(pack={"id": PACK_ID})
+    first = load_style(_write(tmp_path, doc, "a.json"))
+    looks = first.pack_looks(None, "residential", None)
+    assert [lk["id"] for lk, _ in looks] == ["plain-house"]
+    assert first.pack_sha256 == "1" * 64
+    state["sha"], state["pack"] = "2" * 64, edited  # the pack file is edited
+    second = load_style(_write(tmp_path, doc, "b.json"))
+    assert second.pack_sha256 == "2" * 64
+    assert [lk["id"] for lk, _ in second.pack_looks(None, "residential", None)] == ["edited-house"]
+    # the first style keeps the looks that match its own (old) fingerprint
+    assert [lk["id"] for lk, _ in first.pack_looks(None, "residential", None)] == ["plain-house"]
+    assert loads == [PACK_ID, PACK_ID]

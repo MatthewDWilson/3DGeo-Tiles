@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 from collections.abc import Mapping, Sequence
@@ -46,17 +47,21 @@ class StyleError(ValueError):
     pass
 
 
-#: Loaded building style packs by id (loaded once per process; tests may insert one).
-_PACKS: dict[str, Mapping[str, Any]] = {}
+#: Loaded building style packs by (id, content hash): a pack edited while a process lives
+#: (the API, the EDDIE worker) is loaded again under its new hash, so a build's looks
+#: always match the hash in its fingerprint. Tests may insert one.
+_PACKS: dict[tuple[str, str], Mapping[str, Any]] = {}
 
 
-def building_pack(pack_id: str) -> Mapping[str, Any]:
+def building_pack(pack_id: str, sha256: str | None = None) -> Mapping[str, Any]:
     """The building style pack ``pack_id`` from the library, validated against its schema
-    and the materials, with its shared looks filled in (ADR 0115). Raises StyleError."""
-    if pack_id not in _PACKS:
-        from three_dgeo_tiles.buildings.packs import PackError, load_pack, pack_ids
+    and the materials, with its shared looks filled in (ADR 0115). ``sha256`` is the
+    pack's content hash (:func:`~three_dgeo_tiles.buildings.packs.pack_sha256`); it is
+    computed when not given. Raises StyleError."""
+    from three_dgeo_tiles.buildings import packs
 
-        known = pack_ids()
+    if sha256 is None:
+        known = packs.pack_ids()
         if pack_id not in known:
             near = [p for p in known if p[:3] == pack_id[:3]]
             hint = f"packs for {pack_id[:3]}: {', '.join(near)}" if near else f"{len(known)} packs"
@@ -64,11 +69,14 @@ def building_pack(pack_id: str) -> Mapping[str, Any]:
                 f"building.pack: unknown building style pack {pack_id!r} ({hint}; see "
                 "buildings/library/packs/)"
             )
+        sha256 = packs.pack_sha256(pack_id)
+    key = (pack_id, sha256)
+    if key not in _PACKS:
         try:
-            _PACKS[pack_id] = load_pack(pack_id)
-        except PackError as e:
+            _PACKS[key] = packs.load_pack(pack_id)
+        except packs.PackError as e:
             raise StyleError(f"building.pack: {e}") from None
-    return _PACKS[pack_id]
+    return _PACKS[key]
 
 
 def when_matches(
@@ -200,7 +208,7 @@ class Style:
         pid = self.pack_id
         if pid is None:
             return []
-        looks_by_key = building_pack(pid)["looks"]
+        looks_by_key = building_pack(pid, self.pack_sha256)["looks"]
         looks: Sequence[Mapping[str, Any]] = ()
         name = archetype[0] if archetype is not None else None
         if archetype is not None and archetype[1] >= self.pack_min_confidence:
@@ -214,16 +222,18 @@ class Style:
         weights = _normalise([float(lk["weight"]) for lk in kept], f"{pid}: looks")
         return list(zip(kept, weights, strict=True))
 
-    @property
+    @functools.cached_property
     def pack_sha256(self) -> str | None:
         """The pack's content hash for the buildings fingerprint (its file, the materials
-        and the shared looks it draws on; ADR 0115 section 6), or None without a pack."""
+        and the shared looks it draws on; ADR 0115 section 6), or None without a pack.
+        Computed once per style object, and the looks are loaded under the same hash
+        (:func:`building_pack`), so the looks a build uses match its fingerprint."""
         pid = self.pack_id
         if pid is None:
             return None
-        from three_dgeo_tiles.buildings.packs import pack_sha256
+        from three_dgeo_tiles.buildings import packs
 
-        return pack_sha256(pid)
+        return packs.pack_sha256(pid)
 
     def roof_palette_measured(self, section: Mapping[str, Any]) -> bool:
         """Whether ``section``'s roof fallback palette is a calibrated profile's measured
