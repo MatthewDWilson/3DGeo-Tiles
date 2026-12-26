@@ -85,15 +85,18 @@ def test_kauri_clear_untapered_bole_and_no_low_branches() -> None:
     branches for majority of its height"; the report: DBH 1.8 ± 0.8 m, clear bole 15 ± 5
     m, the first limb at 0.85-0.95 x the DBH."""
     facts = [nz._kauri(s)[1] for s in range(30)]
-    assert all(30.0 <= f["height"] <= 53.0 and 1.0 <= f["dbh"] <= 4.0 for f in facts)
-    assert all(10.0 - 1e-9 <= f["bole"] <= 30.0 for f in facts)
+    assert all(35.0 <= f["height"] <= 52.0 for f in facts)
+    assert all(0.08 <= f["dbh"] / f["height"] <= 0.11 for f in facts)
+    assert all(0.34 <= f["bole"] / f["height"] <= 0.42 for f in facts)
     assert all(0.85 <= f["top_ratio"] <= 0.95 for f in facts)
     for sd in (312, 1, 2):
         m, f = nz._kauri(sd)
         bark = _metres(m, f, "bark")
         leaves = _metres(m, f, "leaves")
         # nothing but the bole below its top: no low branches, no foliage
-        low = bark[bark[:, 1] < f["bole"] - 0.5]
+        # below the limbs' roots: a massive limb (up to 0.7 x the bole) leaves the bole a
+        # little under its top, so its surface reaches down about a bole radius
+        low = bark[bark[:, 1] < f["bole"] - 2.0 * f["bole_top_r"]]
         assert np.hypot(low[:, 0], low[:, 2]).max() < 1.3 * f["dbh"] / 2 + 0.05
         assert leaves[:, 1].min() > f["bole"] + 1.0
 
@@ -115,7 +118,7 @@ def test_kauri_broad_flat_cap_of_few_forking_limbs() -> None:
     height deep, 5 ± 2 limbs forking 2-3 times, foliage in clumps at the tips."""
     facts = [nz._kauri(s)[1] for s in range(30)]
     assert all(3 <= f["limbs"] <= 7 for f in facts)
-    assert all(12.0 <= f["crown_r"] <= 15.0 for f in facts)
+    assert all(0.72 <= 2 * f["crown_r"] / f["height"] <= 0.85 for f in facts)
     assert all(f["forks_min"] >= 2 for f in facts)
     for sd in (312, 1, 2, 3):
         m, f = nz._kauri(sd)
@@ -150,8 +153,10 @@ def test_kauri_massive_limbs_leave_the_bole_low_and_thick() -> None:
         ring = bark[(r > 0.3 * f["crown_r"]) & (r < 0.4 * f["crown_r"])]
         assert ring[:, 1].min() < f["bole"] + 0.4 * f["crown_r"] * np.tan(np.radians(40.0))
         # and thick: the limbs' wood just outside the bole is deep, top to bottom
-        near = bark[(r > 1.2 * f["bole_top_r"]) & (r < 1.2 * f["bole_top_r"] + 0.5)
-                    & (bark[:, 1] > f["bole"] - 2.0) & (bark[:, 1] < f["bole"] + 3.0)]  # fmt: skip
+        # (the window scales with the bole: a giant's limbs are metres thick)
+        tr = f["bole_top_r"]
+        y = bark[:, 1] - f["bole"]
+        near = bark[(r > 1.2 * tr) & (r < 2.0 * tr) & (y > -2.0 * tr) & (y < 3.0 * tr)]
         assert np.ptp(near[:, 1]) > 0.8 * f["bole_top_r"]
 
 

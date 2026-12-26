@@ -8,18 +8,22 @@ seed, uniformly within the report's proposed value ± range (clipped to its rang
 gives one).
 
 - ``kauri_mature``: *Agathis australis*, the mature emergent:
-  - 40 ± 8 m tall (30-53 m; Allan "up to 30 m. or rarely up to 60 m.", Earle 30-50 m);
+  - drawn as an old emergent, robust (the owner on hub #47, 26 Dec 2026: "the width of the
+    trunk can be up to 16 m, and height 50 m ... needs to be much more robust"; DOC "growing
+    to over 50 m tall", "trunk girths up to 16 m"): 45 ± 4 m tall (35-52 m; Allan "up to
+    30 m. or rarely up to 60 m.", Earle 30-50 m);
   - a remarkably cylindrical bole "with almost no visible taper, often 15 m or more to the
     first branch" (Earle), self-pruned ("basal branches are progressively abscissed",
-    NZPCN): DBH 1.8 ± 0.8 m (1.0-4.0 m), its diameter at the first limb 0.85-0.95 x the
-    DBH and a short flare to about 1.2 x over the bottom 1-2 m (both the report's
-    estimates). The clear bole (report: 15 ± 5 m, giants 10-30 m) is derived: it reaches
-    to 3-5 m under the cap, so the flat limbs end in it (a judgement), and comes out at
-    14-30 m, the upper part of the report's range;
+    NZPCN): DBH 0.08-0.11 x the height (3.6-5.0 m at 45 m; the giants' proportions,
+    NZTR Tāne Mahuta 4.92 m on 45.2 m and Te Matua Ngahere 5.34 m on 37.4 m), its
+    diameter at the first limb 0.85-0.95 x the DBH and a short flare to about 1.2 x over
+    the bottom 1-2 m (both the report's estimates). The clear bole is 0.34-0.42 x the
+    height (Tāne Mahuta 17.7 of 45.2 m; the report: 15 ± 5 m, giants 10-30 m), and the
+    massive limbs spread from it under the cap;
   - no branches below the crown;
-  - a broad, flat to domed cap (Earle "globular or flat-topped"), 24-30 m across (the
-    upper part of the report's 22 ± 8 m estimate, at the coordinator's request; the
-    measured giants are 30-38 m), 1/3-2/5 of the height deep (estimate), wider than
+  - a broad, flat to domed cap (Earle "globular or flat-topped"), 0.72-0.85 x the height across
+    (the measured giants: NZTR Tāne Mahuta 38.4 m, Te Matua Ngahere 30.0 m; Earle "nearly
+    35 m wide"), 1/3-2/5 of the height deep (estimate), wider than
     deep;
   - 5 ± 2 massive primary limbs (3-7; the report's estimate) from the top of the bole,
     0.5-0.7 x the bole's diameter where they leave it and still 0.85 x that at the first
@@ -279,13 +283,17 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
     """The mature kauri and the numbers the tests check (metres, before normalisation)."""
     rng = np.random.default_rng(seed)
     b = Builder()
-    h = draw(rng, 40.0, 8.0, 30.0, 53.0)
-    r = draw(rng, 1.8, 0.8, 1.0, 4.0) / 2
-    crown_r = rng.uniform(24.0, 30.0) / 2  # the upper part of 22 ± 8 m (a judgement)
+    # an old emergent, robust (the owner, hub #47, 26 Dec 2026): DOC "over 50 m tall",
+    # "trunk girths up to 16 m"; NZTR Tane Mahuta DBH 4.92 m, crown 38.4 m
+    # proportions of the giants, so they hold at any display height (the library scales
+    # by height): DBH 0.08-0.11 x H (Tane Mahuta 4.92 m on 45.2 m, Te Matua Ngahere
+    # 5.34 m on 37.4 m), crown 0.72-0.85 x H (38.4 m and 30.0 m), clear bole 0.34-0.42 x H
+    # (Tane Mahuta 17.7 m)
+    h = draw(rng, 45.0, 4.0, 35.0, 52.0)
+    r = h * rng.uniform(0.08, 0.11) / 2
+    crown_r = h * rng.uniform(0.72, 0.85) / 2
     depth = h * rng.uniform(1 / 3, 0.4)
-    # the bole reaches to 3-5 m under the cap, so the flat limbs end in the cap (a
-    # judgement): it comes out 14-30 m, the upper part of the report's 15 ± 5 m
-    bole = min(30.0, max(10.0, h - depth - rng.uniform(3.0, 5.0)))
+    bole = h * rng.uniform(0.34, 0.42)
     top_ratio = rng.uniform(0.85, 0.95)
     flare = rng.uniform(1.0, 2.0)
     n_limbs = round(draw(rng, 5.0, 2.0, 3.0, 7.0))
