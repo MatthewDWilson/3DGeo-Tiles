@@ -6,6 +6,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Pōhutukawa as a generated form (hub #47: the owner found the old model did not read as the species): `nz_models.pohutukawa_dome`, a broad dome about 1.6 times as wide as tall on three to five outward-leaning trunks, with low sweeping limbs and hanging aerial roots (about 10k triangles; form checked against sources by the M12 agent: Bergin & Hosking 2006, Allan 1961, NZPCN). Tree library 1.16.0: *Metrosideros excelsa* and *M. robusta* draw it (taxa 1.13.0); the exported `pohutukawa` (an oak preset) is retired. Products with trees get new fingerprints.
 
+## [0.180.0] — 2026-12-26
+
+- Gates across the way (workstream H, ADR 0125; furniture library 0.6.0): the style key `furniture.gates` puts a mapped gate, barrier arm, block or cycle barrier on the centreline of the way it is mapped on, lying across it. Five new generated models: a pedestrian gate, a vehicle gate (used on ways for vehicles), a lowered barrier arm, a concrete block and a staggered cycle barrier. No shipped style sets the key, so products are unchanged without it. With it: 43 to 97 KB a product on the three test sites. A fence drawn through a gate is not opened yet.
+
 ## [0.179.0] — 2026-12-26
 
 - Small street objects (workstream H, ADR 0124; furniture library 0.5.0): 13 new generated models, so that a style can name nine more mapped classes in `furniture.classes`: fire hydrant, post box, drinking water, vending machine, information board, recycling, waste disposal, charging station and street cabinet (and `utility_pole` with the existing power pole). A general model gives way to the model for the country of the build's region (`furniture/library/countries.json`): a hydrant is a yellow cover plate in New Zealand, Britain, Ireland and Australia and a red pillar elsewhere; a post box is a red box on a post by default, a blue box on legs in the United States, a red pillar in Britain and a yellow box in 12 countries. No shipped style names the new classes, so products are unchanged without them. With them: 27 to 154 KB a product on the three test sites.

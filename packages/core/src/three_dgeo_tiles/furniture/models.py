@@ -51,6 +51,8 @@ MATERIALS: dict[str, dict[str, Any]] = {
     "signal_yellow": {"texture": None, "alpha": False, "color": [0.88, 0.70, 0.10, 1.0]},
     # Small street objects (ADR 0124): the green of a bin.
     "bin_green": {"texture": None, "alpha": False, "color": [0.16, 0.36, 0.22, 1.0]},
+    # Gates and blocks across a way (ADR 0125): the grey of a concrete block.
+    "concrete": {"texture": None, "alpha": False, "color": [0.66, 0.65, 0.62, 1.0]},
     # Parked cars (ADR 0116): one body material per paint colour, and one dark
     # material for the glass and the tyres (a third material costs 0.6 KB per model per tile).
     "glass": {"texture": None, "alpha": False, "color": [0.10, 0.13, 0.16, 1.0]},
@@ -453,6 +455,68 @@ def street_cabinet() -> Model:
     return _model("street_cabinet", m)
 
 
+def gate() -> Model:
+    """A closed pedestrian gate across a path (along x): two timber posts 1.1 m apart
+    and a steel leaf of two rails and four bars, 1.2 m tall."""
+    m = _Mesh()
+    for x in (-0.6, 0.5):
+        m.box("timber", (x, 0.0, -0.05), (x + 0.1, 1.25, 0.05))
+    for y in (0.15, 1.1):
+        m.box("steel", (-0.5, y, -0.02), (0.5, y + 0.05, 0.02))
+    for x in (-0.3, -0.1, 0.1, 0.3):
+        m.box("steel", (x - 0.012, 0.2, -0.012), (x + 0.012, 1.1, 0.012))
+    return _model("gate", m)
+
+
+def gate_wide() -> Model:
+    """A closed vehicle gate across a way (along x): two timber posts 3.6 m apart and a
+    steel leaf of five rails and three stiles, 1.2 m tall."""
+    m = _Mesh()
+    for x in (-1.9, 1.78):
+        m.box("timber", (x, 0.0, -0.06), (x + 0.12, 1.3, 0.06))
+    for y in (0.15, 0.38, 0.61, 0.84, 1.1):
+        m.box("steel", (-1.78, y, -0.02), (1.78, y + 0.05, 0.02))
+    for x in (-1.76, -0.02, 1.72):
+        m.box("steel", (x, 0.15, -0.022), (x + 0.04, 1.15, 0.022))
+    return _model("gate_wide", m)
+
+
+def lift_gate() -> Model:
+    """A lowered barrier arm across a way (along x): a grey cabinet, a white arm 3.6 m
+    long at 1 m with three red bands, and a rest post at its tip."""
+    m = _Mesh()
+    m.box("steel", (-2.05, 0.0, -0.17), (-1.7, 1.1, 0.17))
+    m.box("paint_white", (-1.7, 0.95, -0.04), (1.9, 1.05, 0.04))
+    for x in (-1.0, 0.1, 1.2):
+        m.box("sign_red", (x, 0.945, -0.045), (x + 0.45, 1.055, 0.045))
+    m.box("steel", (1.82, 0.0, -0.04), (1.9, 0.95, 0.04))
+    return _model("lift_gate", m)
+
+
+def barrier_block() -> Model:
+    """A concrete block that closes a way to vehicles: 1 m wide (along x), 0.6 m tall,
+    its top narrower than its foot."""
+    m = _Mesh()
+    lo = ((-0.5, 0.0, 0.3), (0.5, 0.0, 0.3), (0.5, 0.0, -0.3), (-0.5, 0.0, -0.3))
+    hi = ((-0.42, 0.6, 0.22), (0.42, 0.6, 0.22), (0.42, 0.6, -0.22), (-0.42, 0.6, -0.22))
+    for k in range(4):
+        j = (k + 1) % 4
+        m.face("concrete", (lo[k], lo[j], hi[j], hi[k]))
+    m.face("concrete", hi)
+    return _model("barrier_block", m)
+
+
+def cycle_barrier() -> Model:
+    """A staggered cycle barrier across a path (along x): two steel hoops 0.95 m wide
+    and 1 m tall, one from each side, 1 m apart along the path."""
+    m = _Mesh()
+    for x0, z in ((-0.9, -0.5), (-0.05, 0.5)):
+        for x in (x0, x0 + 0.95):
+            m.post("steel", 0.0, 1.0, 0.03, x=x, z=z)
+        m.box("steel", (x0 - 0.03, 0.97, z - 0.03), (x0 + 0.98, 1.03, z + 0.03))
+    return _model("cycle_barrier", m)
+
+
 def _hoop(m: _Mesh, z: float) -> None:
     for x in (-0.35, 0.35):
         m.post("steel", 0.0, 0.78, 0.025, x=x, z=z)
@@ -595,6 +659,11 @@ GENERATED_MODELS: dict[str, Callable[[], Model]] = {
     "bench": bench,
     "bike_rack": bike_rack,
     "bike_stand": bike_stand,
+    "gate": gate,
+    "gate_wide": gate_wide,
+    "lift_gate": lift_gate,
+    "barrier_block": barrier_block,
+    "cycle_barrier": cycle_barrier,
     "bollard": bollard,
     "bus_shelter": bus_shelter,
     "bus_stop": bus_stop,
