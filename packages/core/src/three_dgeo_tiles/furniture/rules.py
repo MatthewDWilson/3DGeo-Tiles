@@ -315,9 +315,13 @@ def gate_items(
             continue
         if not within.contains(geom):
             continue
-        rid, way_cls, line = ways[int(tree.nearest(geom))]
-        if line.distance(geom) > snap:
+        near = tree.query(geom, predicate="dwithin", distance=snap)
+        if not len(near):
             continue
+        # the nearest way; at a junction, where several are as near, the first by id
+        rid, way_cls, line = min(
+            (ways[int(i)] for i in near), key=lambda w: (round(w[2].distance(geom), 3), w[0])
+        )
         d = float(line.project(geom))
         q = line.interpolate(d)
         a = line.interpolate(max(d - 0.5, 0.0))

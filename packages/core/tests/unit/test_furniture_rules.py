@@ -419,6 +419,11 @@ def test_gates_lie_across_the_way_they_close() -> None:
     tight = rules.gate_items(recs, {**GATES, "snap_m": 0.1}, tall, ways)
     assert "g1" not in {it.source_record_id for it in tight}
     assert rules.gate_items(recs, GATES, tall, []) == []
+    # at a junction both ways are as near: the first by id is taken, whatever the order
+    at_node = [_rec("j1", "gate", 0, 0)]
+    for order in (ways, ways[::-1]):
+        (it,) = rules.gate_items(at_node, GATES, tall, order)
+        assert (it.road_id, it.model) == ("road:foot", "gate")
 
 
 def test_way_lines_keep_the_minor_classes() -> None:
