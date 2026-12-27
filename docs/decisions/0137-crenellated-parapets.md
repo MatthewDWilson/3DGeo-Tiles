@@ -61,4 +61,25 @@ Draw the parapet as extra wall triangles when the near building tile is written.
 
 ## Results
 
-To be added from the evidence builds.
+**How it was tried.** No site with a castle is built yet, so the renderer was tried on real roof meshes at Christchurch 500 m. A temporary landmark entry, never committed, gave the castle look of `gbr-northern-england` (with its parapet: 1.2 m high, 0.6 m thick, merlons 1.5 m, gaps 0.8 m) to mapped offices, hotels, civic buildings and churches. The lock had the OpenStreetMap tags source. "Before" is the same style and pack without the entry. Validator: 0 errors, 0 warnings on both.
+
+| | |
+|---|---|
+| Buildings that matched | 39 of 142 |
+| With a parapet drawn | 37 (2 have no flat roof part with a level outer edge) |
+| Wall top with a parapet | 3,627 m |
+| Merlons | 1,600 |
+| Plain upstands (short runs) | 172 |
+| Buildings over the cap | 0 (the largest drew 2,032 triangles on 302 m of wall top) |
+| Extra triangles | 22,654 |
+| Buildings layer | 1,527 KB to 1,908 KB (+381 KB, which also holds the change of look) |
+| Buildings stage time | 77.5 s to 78.2 s |
+
+- **Cost:** about 17 KB per 1,000 triangles in the compressed tiles, so a building at the cap costs under 70 KB.
+- **Close views inspected** (5 buildings, from the street and from 34 m; `docs/evidence/street-realism/parapets/pairs.jpg`):
+  - Merlons are whole and evenly spaced along each wall top, flush with the wall face and in the wall colour. None carries a window.
+  - Corners close, and a building whose roof parts stand at many heights gets a parapet at each level on its outer walls only.
+  - Small roof parts give short runs, which read as plain blocks. On the most broken roof this looks busy.
+  - From the street the battlements change the skyline of a four-storey building clearly.
+- **Not seen:** a real castle, a building over the cap (covered by a unit test), and an untextured style.
+- **Tests:** 11 unit tests (`test_parapet.py`); 335 related unit tests pass.
