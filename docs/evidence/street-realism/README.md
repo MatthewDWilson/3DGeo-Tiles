@@ -125,6 +125,12 @@ Before: the same code and style without the key. After: `occupancy` 0.55, mapped
 - **Limits:** see ADR 0116.
 - `cars/report.json` holds the poses and frame times.
 
+### Reshaped cars (ADR 0140; furniture library 0.7.0; 28 December 2026)
+
+- `cars-reshaped/pairs.jpg`: three views of the same parked cars at Christchurch 500 m, with furniture library 0.6.0 and with 0.7.0. Built on the development workstation from `main` (0.203.0) and the branch `h13-smooth-cars`, and rendered through the real viewer.
+
+![Parked cars, before and after](cars-reshaped/pairs.jpg)
+
 ## Raised footpaths (H2, ADR 0112)
 
 Before is the kerbs set above. After adds `road.footpath` (`footway` and `pedestrian`, 0.12 m) to the same style.

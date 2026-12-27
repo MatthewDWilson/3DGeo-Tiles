@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.209.0] — 2026-12-28
+
+- Parked cars reshaped (workstream H, ADR 0140, furniture library 0.7.0; the owner asked for less boxy, still generic cars on hub #41 on 27 December 2026): the 30 car models gain a sloped bonnet, a chamfered nose, tail and roof edge, windows between painted pillars, and eight-sided wheels in dark arches. Sizes, colours and the two materials are unchanged; 182 or 186 triangles a car, from 70. Products with furniture rebuild the furniture stage.
+
 ## [0.203.0] — 2026-12-27
 
 - Docs: the grass tuft evidence redone with the even card lighting of library 1.29.0 (0.198.0). The three sites were rebuilt and the views re-rendered; ADR 0135, the street-realism findings and STATUS now say the dark tufts are fixed. No code or product change.

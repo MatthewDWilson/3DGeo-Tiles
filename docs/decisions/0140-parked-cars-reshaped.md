@@ -30,10 +30,26 @@ The 30 `car_*` models (five shapes in six colours) are rebuilt in code, with the
 
 ## Limitations
 
+- The tyre and its arch share the dark material and read as one large wheel.
 - Still angular up close: eight-sided wheels, flat panels, no mirrors, lamps or door lines.
 - One profile per shape, so every hatchback is the same hatchback.
 - The body's sides are vertical; real cars curve in below the windows.
 
 ## Results
 
-To be added from the evidence builds.
+Christchurch, the 500 m central square, with `furniture.parked_cars` (28 cars), built from `main` and from this branch. Pictures: `docs/evidence/street-realism/cars-reshaped/pairs.jpg`, from the real viewer.
+
+| | Before (library 0.6.0) | After (library 0.7.0) |
+|---|---|---|
+| Triangles a car | 70 | 182 or 186 |
+| Furniture layer, bytes | 445,135 | 556,269 |
+| Validator | 0 errors, 0 warnings | 0 errors, 0 warnings |
+
+**What the pictures show:**
+
+- The bonnet, the leaning windows with pillars and the round wheels make each shape read as a car from 5 to 20 m.
+- The tyre and its arch are the same dark material, so together they read as one large wheel.
+- Panels are still flat and edges sharp at very close range.
+
+**Not measured:** frame time. The largest site so far has 3,346 cars (Porirua), which would be about 390,000 more triangles across the whole site.
+
