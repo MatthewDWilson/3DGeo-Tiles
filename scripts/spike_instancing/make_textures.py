@@ -15,6 +15,9 @@ writes into ``<out-dir>``:
   generated leaf textures do;
 - kind ``skin`` (saguaro skin, prickly pear pads; A3, ADR 0089): opaque and tileable like
   bark, then made neutral, since these are tinted ``leaves_*`` materials;
+- kind ``card`` (grass heads and stalks, close-view tufts): the subject cut from a plain
+  sky (``background`` ``border`` or ``dark``), its colour kept, fitted into a ``size``
+  card anchored at its ``top`` or ``bottom`` edge, with a hard alpha cut;
 - ``bark*.png``: the crop with its lighting gradient removed, made tileable (half-offset
   and cross-faded seams), 512 px;
 - ``textures.json``: every file's sha256 with its source, author and licence. The library
@@ -220,6 +223,64 @@ def needle(
     return inst._png(canvas if yellow is not None else inst._neutral(canvas))
 
 
+def card(
+    im: Image.Image,
+    size: list[int],
+    anchor: str = "top",
+    key: str = "border",
+    threshold: float = 0.18,
+    min_area: int = 0,
+    mean_colour: list[int] | None = None,
+) -> bytes:
+    """A grass head or stalk card (kind ``card``): the subject cut from a plain sky by
+    ``key`` (``border``: texels differing from the crop's edge colour by more than
+    ``threshold``; ``dark``: a silhouette, texels darker than ``threshold`` luminance),
+    specks smaller than ``min_area`` texels dropped, its colour kept (optionally scaled
+    to ``mean_colour``), and fitted into a ``size`` = [w, h] card with the subject at its
+    ``anchor`` edge (``top``: a head with its stem below; ``bottom``: a clump or stalk
+    standing on the card's base). Heads are untinted, so the photo's colour is drawn."""
+    from scipy.ndimage import label
+
+    w, h = size
+    im = im.copy()
+    im.thumbnail((2 * w, 2 * h), Image.Resampling.LANCZOS)
+    rgb = np.asarray(im, dtype=np.float64) / 255
+    if key == "dark":
+        mask = rgb @ np.array([0.2126, 0.7152, 0.0722]) < threshold
+    else:
+        edge = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+        mask = np.linalg.norm(rgb - np.median(edge, axis=0), axis=-1) > threshold
+    mask = (
+        np.asarray(Image.fromarray(mask.astype(np.uint8) * 255).filter(ImageFilter.MedianFilter(3)))
+        > 127
+    )
+    if min_area:
+        lab, _ = label(mask)
+        sizes = np.bincount(lab.ravel())
+        sizes[0] = 0
+        mask = sizes[lab] >= min_area
+    if not mask.any() or mask.all():
+        raise SystemExit("card cutout found no subject (or no background): set key or crop")
+    if mean_colour is not None:
+        mean = rgb[mask].mean(axis=0)
+        rgb = np.clip(rgb * (np.asarray(mean_colour) / 255) / np.maximum(mean, 1e-6), 0, 1)
+    ys, xs = np.nonzero(mask)
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    rgba = np.dstack([np.round(rgb * 255), mask * 255.0]).astype(np.uint8)[y0:y1, x0:x1]
+    sub = Image.fromarray(rgba, "RGBA")
+    scale = min(w / sub.width, h / sub.height)
+    sub = sub.resize(
+        (max(1, round(sub.width * scale)), max(1, round(sub.height * scale))),
+        Image.Resampling.LANCZOS,
+    )
+    canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    canvas.alpha_composite(sub, ((w - sub.width) // 2, 0 if anchor == "top" else h - sub.height))
+    out = np.asarray(canvas).copy()
+    out[..., 3] = np.where(out[..., 3] >= 128, 255, 0)  # a hard cut for alphaMode MASK
+    out[out[..., 3] == 0, :3] = 0
+    return inst._png(out)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("out", type=Path)
@@ -245,6 +306,16 @@ def main() -> None:
                 yellow=t.get("yellow_key", 0.3) if t.get("background") == "foliage" else None,
                 mean_colour=t.get("mean_colour") if t["kind"] == "flower" else None,
             )
+        elif t["kind"] == "card":  # a grass head or stalk card, colour kept
+            blob = card(
+                src,
+                t["size"],
+                anchor=t.get("anchor", "top"),
+                key=t.get("background", "border"),
+                threshold=t.get("threshold", 0.18),
+                min_area=t.get("min_area", 0),
+                mean_colour=t.get("mean_colour"),
+            )
         elif t["kind"] == "skin":
             separable = t.get("tile") == "separable"
             blob = skin(src, t.get("contrast", 1.0), separable, t.get("mean_colour"))
@@ -267,6 +338,12 @@ def main() -> None:
             + (f", hole_max {t['hole_max']}" if t.get("hole_max") else "")
             + (f", green key {t.get('green_key', 0.04)}" if t.get("background") == "green" else "")
             + (", separable tiling" if t.get("tile") == "separable" else "")
+            + (f", card {t['size']} {t.get('anchor', 'top')}" if t["kind"] == "card" else "")
+            + (
+                f", {t.get('background', 'border')} key {t.get('threshold', 0.18)}"
+                if t["kind"] == "card"
+                else ""
+            )
             + (f", mean colour {t['mean_colour']}" if "mean_colour" in t else "")
             + (f", rotated {t['rotate']}°" if t.get("rotate") else "")
             + ")",

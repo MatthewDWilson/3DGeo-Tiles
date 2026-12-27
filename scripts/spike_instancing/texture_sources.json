@@ -5868,6 +5868,124 @@
    "sha1_note": "computed on download; iNaturalist publishes no checksum",
    "licence": "CC0 1.0",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "file": "flower_toetoe.png",
+   "kind": "card",
+   "description": "Toetoe (Austroderia) plumes against a dark sky, Christchurch, New Zealand",
+   "title": "File:Austroderia.(commonly known as toetoe or toitoi) (35217479544).jpg",
+   "crop": [
+    0.475,
+    0.15,
+    0.615,
+    0.5
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Austroderia.(commonly_known_as_toetoe_or_toitoi)_(35217479544).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Austroderia.%28commonly_known_as_toetoe_or_toitoi%29_%2835217479544%29.jpg",
+   "sha1": "c4cb41157a1d798021947a14428a234ac80baca1",
+   "author": "Bernard Spragg. NZ",
+   "source": "Wikimedia Commons",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "size": [
+    256,
+    512
+   ],
+   "anchor": "top",
+   "background": "border",
+   "threshold": 0.25,
+   "min_area": 40,
+   "mean_colour": [
+    218,
+    187,
+    134
+   ]
+  },
+  {
+   "file": "heads_grass_harakeke.png",
+   "kind": "card",
+   "description": "Harakeke (Phormium tenax) flowering stalk (kōrari) in silhouette against the sea, Piha, New Zealand",
+   "title": "File:Phormium tenax Piha01.jpg",
+   "crop": [
+    0.4,
+    0.15,
+    0.71,
+    0.74
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Phormium_tenax_Piha01.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Phormium_tenax_Piha01.jpg",
+   "sha1": "9d2f8eb14fde00fb56c9a8a3677fbd0ec9f878f1",
+   "author": "Kahuroa",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "licence_url": "https://en.wikipedia.org/wiki/Public_domain",
+   "size": [
+    256,
+    512
+   ],
+   "anchor": "bottom",
+   "background": "dark",
+   "threshold": 0.25,
+   "min_area": 400
+  },
+  {
+   "file": "flower_harakeke.png",
+   "kind": "card",
+   "description": "Harakeke (Phormium tenax) flower cluster against a blue sky, New Zealand",
+   "title": "File:New Zealand flax (Phormium tenax) flower spike against blue sky.jpg",
+   "crop": [
+    0.07,
+    0.09,
+    0.9,
+    0.93
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:New_Zealand_flax_(Phormium_tenax)_flower_spike_against_blue_sky.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/New_Zealand_flax_%28Phormium_tenax%29_flower_spike_against_blue_sky.jpg",
+   "sha1": "7aec8d2a2a91cf7d51bb54d1fc4c61674d7ea3e7",
+   "author": "Pseudopanax at English Wikipedia",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "licence_url": "https://en.wikipedia.org/wiki/Public_domain",
+   "size": [
+    256,
+    512
+   ],
+   "anchor": "top",
+   "background": "border",
+   "threshold": 0.35,
+   "min_area": 3000,
+   "mean_colour": [
+    200,
+    16,
+    46
+   ]
+  },
+  {
+   "file": "flower_pampas.png",
+   "kind": "card",
+   "description": "Pampas grass (Cortaderia selloana) plumes against an overcast sky, Alvedro, Galicia",
+   "title": "File:Plumeiro da pampa - Alvedro (Galicia).JPG",
+   "crop": [
+    0.2,
+    0.0,
+    0.46,
+    0.24
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Plumeiro_da_pampa_-_Alvedro_(Galicia).JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Plumeiro_da_pampa_-_Alvedro_%28Galicia%29.JPG",
+   "sha1": "80c31c8c4d464c84381931ad2b43295b6e7a893e",
+   "author": "Pexego",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "licence_url": "https://en.wikipedia.org/wiki/Public_domain",
+   "size": [
+    256,
+    512
+   ],
+   "anchor": "top",
+   "background": "border",
+   "threshold": 0.12,
+   "min_area": 60
   }
  ]
 }
