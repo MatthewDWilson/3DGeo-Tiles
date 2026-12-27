@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.192.0] — 2026-12-27
+
+- Building gallery (workstream I): `scripts/catalogue/building_palettes.py` draws a palette sheet per style pack. Each look, including landmark looks, gets a row with three bars, wall, roof fallback and door, whose segments are as wide as each colour's share. The contact sheets show only each look's two heaviest wall colours, so changes that keep those on top, such as the half-share photo corrections, show only here. It needs no browser or GPU, takes about a minute for all 214 packs, and `--library` draws an older copy for a before and after. Unit tests added; no product change.
+
 ## [0.191.0] — 2026-12-27
 
 - Building styles (workstream I): the first landmark look (ADR 0133). `gbr-northern-england` gains `fortified-masonry`, the opt-in castle look the owner chose for Carlisle Castle (hub #24): red sandstone with buff and grey stone, few small windows, and a crenellated parapet on flat roof parts. It is given by OSM tag `building=castle` or `historic=castle`, never to ruins, mounds or country houses. It is inert today: nothing matches until the OSM areas table exists, and the parapet stays undrawn until workstream H's renderer lands. The same pack's ordinary stone looks gain red sandstone at 0.12 for Carlisle and the Eden Valley (style library 0.33.0). Packs stay opt-in.
