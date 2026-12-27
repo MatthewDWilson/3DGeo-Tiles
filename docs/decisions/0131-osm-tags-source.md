@@ -26,19 +26,22 @@ Add one optional source, `osm.way_tags` (role `osm_tags`, adapter `overpass`), w
 
 - **Two queries** for the area's bounding box plus the halo:
   - **roads:** ways with a `highway` tag, tags and version only (`out tags meta`);
-  - **areas:** ways and relations with any of `building`, `historic`, `barrier` or `castle_type`, with their outlines (`out geom meta`).
+  - **areas:** ways and relations with a `building`, `historic` or `castle_type` tag, or `barrier=city_wall`, with their outlines (`out geom meta`). Other barriers (fences, hedges) are not fetched.
 - **Only allow-listed keys are kept,** one list per table, in the source's `params`:
   - roads: `highway`, `lanes`, `lanes:forward`, `lanes:backward`, `oneway`, `parking:left`, `parking:right`, `parking:both`, and the same three with `:orientation` and `:restriction`;
   - areas: `building`, `historic`, `barrier`, `castle_type`, `ruins`, `name`.
 - **The date is pinned.** `resolve` takes the current time, rounded down to the minute, as the date and puts it in the query (`[date:"..."]`). That requested date goes in the lock.
   - A dated response still reports the live data time. That value is never written to the lock.
-- **The lock records** the requested date, the query text, and the sha256 and size of each response as cached.
+- **Only cleaned content is cached.** Of each element the cache keeps its type, id, version, the allow-listed tags and, for areas, the outline, sorted by type and id.
+  - **No contributor details reach the disk.** A response also carries each object's last editor (name and id), changeset and edit time. The OpenStreetMap Foundation treats the names and ids as personal data, and nothing here needs them. A test checks that none is cached.
+  - The cleaned file is the same for a given date whenever it is fetched, so its sha256 is the lock's checksum.
+- **The lock records** the requested date, the bounding box, the number of elements per query, and the sha256 and size of each cleaned file. A digest of the allow-lists is part of the source's version, so changing them makes a new version.
+- **The request** goes through the project's HTTP client, with its existing client name. No personal contact details are sent.
 
 ### Replay
 
 - **From the cache:** a build from a lock reuses the cached responses when their sha256 matches. Nothing is fetched.
-- **Without the cache:** `acquire` sends the same dated query again and compares the content with the lock.
-  - The comparison is of the sorted rows, because the response's own header carries the live time and so differs between fetches.
+- **Without the cache:** `acquire` sends the same dated query again, cleans it the same way and compares its sha256 with the lock.
   - A difference, a `remark` in the response (Overpass reports a refused or timed-out query that way), or no elements where the lock recorded some, fails the build with a message naming the date. It never falls back to live data.
 
 ### A failed fetch at resolve
@@ -67,13 +70,17 @@ For each road, from the way named in its Overture record:
 
 A road split from one way inherits that way's tags on each part.
 
+**Where the mapped lane count does not fit the measured width** (four lanes on a 6 m road), the width is kept, the lanes are not drawn too narrow, and the mismatch is counted in QA.
+
+**This part follows in a second pull request,** after the parking strips (ADR 0129, PR #233) are merged, because it changes the code they add. The first pull request adds the source and the two tables.
+
 ### QA
 
-`features_qa` gains `osm_tags`:
+The features stage's record gains, under `osm_tags` (roads) and `osm_areas` (buildings):
 
-- roads and buildings with an OpenStreetMap id, and the share that found tags;
-- records whose Overture version (`@8`) differs from the fetched version, split into older and newer. A newer fetched version means the way was edited after the Overture release.
-- `site` relations left out.
+- the number of records, those with an OpenStreetMap id, and the share of those that found a fetched object;
+- records whose Overture version (`@8`) differs from the fetched version, split into fetched newer and fetched older. A newer fetched version means the object was edited after the Overture release.
+- areas left out, by reason (`site` and other relation types, a multipolygon whose rings do not close).
 
 ### Licence
 
