@@ -217,7 +217,8 @@ class TilesStage:
     upstream: tuple[str, ...] = (*LAYER_SOURCES, "citymodel")
     # ADR 0112: layers that exist only when the style asks for them. Such a stage enters
     # this stage's fingerprint, the product and the manifest only when it wrote a tileset.
-    optional_upstream: tuple[str, ...] = ("furniture",)
+    # Groundcover (ADR 0135) reads land and water, which other layers already credit.
+    optional_upstream: tuple[str, ...] = ("furniture", "groundcover")
     # ADR 0051: the product's lock copy and attribution come from these entries, so a
     # change to their titles, licences or credits re-runs this stage.
     lock_roles: tuple[str, ...] = tuple(sorted(credited_roles()))
@@ -234,7 +235,7 @@ class TilesStage:
         for layer in (*LAYER_SOURCES, *self.optional_upstream):
             res = upstream[layer]
             if "tileset" not in res.outputs:
-                continue  # an optional layer with no content (barriers, furniture)
+                continue  # an optional layer with no content (barriers, furniture, groundcover)
             layers.append(layer)
             _link_tree(res.dir, ws.path / "layers" / layer)
             box = Box(tuple(res.outputs["box"][0]), tuple(res.outputs["box"][1]))

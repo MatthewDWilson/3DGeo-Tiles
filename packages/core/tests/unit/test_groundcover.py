@@ -1,0 +1,206 @@
+"""Grass tufts on open ground (ADR 0135): placement, budgets and the style check."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+import shapely
+
+from three_dgeo_tiles.groundcover import place
+from three_dgeo_tiles.groundcover.stage import (
+    GroundcoverStage,
+    check_models,
+    tuft_entries,
+    variants_of,
+)
+from three_dgeo_tiles.style import StyleError, load_style, validate_style
+from three_dgeo_tiles.tiles.stage import TilesStage
+from three_dgeo_tiles.tiles.tileset import LAYERS
+from three_dgeo_tiles.vegetation import grass_models
+from three_dgeo_tiles.vegetation import instancing as inst
+
+REPO = Path(__file__).resolve().parents[4]
+SQUARE = shapely.box(1000.0, 2000.0, 1040.0, 2040.0)
+
+
+def entry(**kw: Any) -> dict[str, Any]:
+    return {"model": "grass_rough", "spacing_m": 1.0, **kw}
+
+
+def test_scatter_is_the_same_whatever_the_zone_it_is_cut_from() -> None:
+    whole = place.scatter(SQUARE, "grassland", entry(), salt=7)
+    half = place.scatter(shapely.box(1000.0, 2000.0, 1020.0, 2040.0), "grassland", entry(), 7)
+    assert len(whole) > 1000
+    assert shapely.contains_xy(SQUARE, whole.x, whole.y).all()
+    west = whole.x < 1020.0
+    # a tuft does not move or change when its neighbours are cut away
+    assert sorted(zip(whole.x[west], whole.y[west], whole.yaw[west], strict=True)) == sorted(
+        zip(half.x, half.y, half.yaw, strict=True)
+    )
+    again = place.scatter(SQUARE, "grassland", entry(), salt=7)
+    assert np.array_equal(whole.x, again.x) and np.array_equal(whole.order, again.order)
+    other = place.scatter(SQUARE, "grassland", entry(), salt=8)
+    assert not np.array_equal(whole.x[:50], other.x[:50])
+
+
+def test_weight_and_spacing_set_the_density() -> None:
+    full = len(place.scatter(SQUARE, "g", entry(), 3))
+    assert 1500 <= full <= 1600  # one for each 1 m cell of 1,600 m2, less the edge
+    assert 0.2 < len(place.scatter(SQUARE, "g", entry(weight=0.3), 3)) / full < 0.4
+    assert 0.2 < len(place.scatter(SQUARE, "g", entry(spacing_m=2.0), 3)) / full < 0.3
+    assert len(place.scatter(SQUARE, "g", entry(weight=0.0), 3)) == 0
+    assert len(place.scatter(shapely.Polygon(), "g", entry(), 3)) == 0
+
+
+def test_clump_forms() -> None:
+    grid = place.scatter(SQUARE, "g", entry(clump="grid"), 3)
+    # nearly regular: every tuft within a quarter of a spacing of its cell's middle
+    assert np.abs((grid.x % 1.0) - 0.5).max() <= 0.125 + 1e-9
+    drift = place.scatter(SQUARE, "g", entry(clump="drift"), 3)
+    assert 0.25 < len(drift) / len(grid) < 0.75  # patches, with bare ground between
+    group = place.scatter(SQUARE, "g", entry(clump="group", spacing_m=2.0, weight=0.5), 3)
+    assert len(group) > 20
+    # members stand close to others of their group
+    pts = shapely.points(group.x, group.y)
+    tree = shapely.STRtree(pts)
+    near = [len(tree.query(p.buffer(5.0))) for p in pts]
+    assert min(near) >= 2
+    with pytest.raises(ValueError, match="unknown clump"):
+        place.scatter(SQUARE, "g", entry(clump="ring"), 3)
+    with pytest.raises(ValueError, match="spacing_m"):
+        place.scatter(SQUARE, "g", entry(spacing_m=0.0), 3)
+
+
+def test_thinning_keeps_the_same_tufts_and_spreads_the_loss() -> None:
+    t = place.scatter(SQUARE, "g", entry(), 3)
+    groups, dropped = place.thin_site([t], 400)
+    assert sum(len(g) for g in groups) == 400 and dropped == len(t) - 400
+    kept = groups[0]
+    # the loss is spread: each quarter of the square keeps about a quarter
+    for qx in (kept.x < 1020.0, kept.x >= 1020.0):
+        for qy in (kept.y < 2020.0, kept.y >= 2020.0):
+            assert 60 <= int((qx & qy).sum()) <= 140
+    # a larger budget keeps every tuft a smaller one kept
+    more, _ = place.thin_site([t], 800)
+    assert set(zip(kept.x, kept.y, strict=True)) <= set(zip(more[0].x, more[0].y, strict=True))
+    assert place.thin_site([t], len(t))[1] == 0
+
+    order = np.array([0.9, 0.1, 0.5, 0.3])
+    tris = np.array([10, 10, 10, 10])
+    assert place.thin_tile(order, tris, 2, 1000).tolist() == [False, True, False, True]
+    assert place.thin_tile(order, tris, 4, 25).tolist() == [False, True, False, True]
+    assert place.thin_tile(order, tris, 4, 1000).all()
+
+
+def test_tall_models_keep_clear_and_junctions_are_found() -> None:
+    cfg = place.settings(
+        {
+            "tufts": {
+                "by_land": {
+                    "scrub": [
+                        {"model": "toetoe", "spacing_m": 1.0},
+                        {"model": "grass_rough", "spacing_m": 1.0},
+                    ]
+                }
+            }
+        }
+    )
+    keep_out = shapely.box(1000.0, 2000.0, 1040.0, 2010.0)
+    groups = place.place({"scrub": SQUARE}, cfg, lambda name: len(name), {"toetoe"}, keep_out)
+    by = {g.model: g for g in groups}
+    assert by["toetoe"].y.min() >= 2010.0 and by["grass_rough"].y.min() < 2010.0
+    lines = [
+        shapely.LineString([(0, 0), (10, 0)]),
+        shapely.LineString([(10, 0), (20, 0)]),
+        shapely.LineString([(10, 0), (10, 10)]),
+        shapely.LineString([(20, 0), (30, 0)]),
+    ]
+    assert place.junctions(lines) == [(10.0, 0.0)]
+
+
+def test_flowering_share_is_each_tufts_own_choice() -> None:
+    t = place.scatter(SQUARE, "g", entry(), 3)
+    some = place.flowering(t, 0.35)
+    assert 0.3 < some.mean() < 0.4
+    assert (place.flowering(t, 0.65) | ~some).all()  # a larger share keeps those chosen
+    assert not place.flowering(t, 0.0).any()
+
+
+def test_the_style_check_names_the_bad_model() -> None:
+    known = tuft_entries()
+    assert {"marram", "toetoe", "harakeke", "grass_rough", "tussock_silver"} <= set(known)
+    assert variants_of(known)["toetoe"] == "toetoe_flowering"
+    ok = {"tufts": {"by_land": {"scrub": [entry()]}, "flowering_share": {"toetoe": 0.6}}}
+    check_models(ok)
+    for bad, msg in (
+        ({"tufts": {"by_land": {"scrub": [entry(model="quercus_medium")]}}}, "not a tuft model"),
+        ({"tufts": {"by_land": {"scrub": [entry(model="toetoe_flowering")]}}}, "is a variant"),
+        ({"tufts": {"by_land": {}, "flowering_share": {"marram": 0.5}}}, "no flowering variant"),
+    ):
+        with pytest.raises(ValueError, match=msg):
+            check_models(bad)
+    schema = json.loads((REPO / "styles" / "schema.json").read_text(encoding="utf-8"))
+    doc = {**load_style().doc, "groundcover": ok}
+    validate_style(doc, schema)
+    with pytest.raises(StyleError, match="not a tuft model"):
+        validate_style(
+            {
+                **doc,
+                "groundcover": {"tufts": {"by_land": {"scrub": [entry(model="oak")]}}},
+            },
+            schema,
+        )
+    with pytest.raises(StyleError):
+        validate_style({**doc, "groundcover": {"tufts": {"by_land": {"scrub": []}}}}, schema)
+
+
+def test_the_layer_is_opt_in_and_in_no_shipped_style() -> None:
+    assert "groundcover" in TilesStage.optional_upstream
+    assert "groundcover" in LAYERS and LAYERS["groundcover"].refine == "ADD"
+    assert "groundcover" not in load_style().doc
+    for p in sorted((REPO / "styles").glob("*.json")):
+        if p.name != "schema.json":
+            assert "groundcover" not in json.loads(p.read_text(encoding="utf-8")), p.name
+    stage = GroundcoverStage()
+    assert stage.upstream == ("prepare", "features", "terrain")
+
+
+def test_the_bundle_carries_each_models_licence_and_each_cards_source(tmp_path: Path) -> None:
+    made = [inst.GENERATED_MODELS[n]() for n in ("harakeke", "tussock_silver")]
+    all_tex = inst.texture_files()
+    names = sorted(
+        {
+            str(inst.MATERIALS[p.name]["texture"])
+            for m in made
+            for p in m.parts
+            if inst.MATERIALS.get(p.name, {}).get("texture")
+        }
+    )
+    assert names and all(n in all_tex.files for n in names)
+    textures = inst.TextureSet(
+        {n: all_tex.files[n] for n in names}, {n: all_tex.records[n] for n in names}
+    )
+    inst.write_library(made, tmp_path, inst.LIBRARY_VERSION, textures, library_id="groundcover")
+    doc = json.loads((tmp_path / "library.json").read_text(encoding="utf-8"))
+    assert doc["library"] == "groundcover"
+    assert set(doc["models"]) == {"harakeke", "tussock_silver"}
+    for m in doc["models"].values():
+        assert m["licence"] and m["source"]
+    assert set(doc["textures"]) == set(names)
+    for rec in doc["textures"].values():
+        assert rec.get("licence")
+    # only the bins and the cards the two models use, each with its sha256
+    assert set(doc["files"]) == {*names, *(m["file"] for m in doc["models"].values())}
+
+
+def test_a_tuft_is_scaled_back_to_its_own_height() -> None:
+    # the library holds every tuft with its leaf clump REF_HEIGHT_M tall
+    for name in ("tussock_silver", "harakeke", "marram"):
+        top = float(inst.GENERATED_MODELS[name]().bounds[1][1])
+        assert top >= inst.REF_HEIGHT_M - 0.01
+        unit = grass_models.FORMS[name].height_m / inst.REF_HEIGHT_M
+        assert 0.3 < top * unit < 4.0

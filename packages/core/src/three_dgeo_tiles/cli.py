@@ -291,7 +291,8 @@ def build(
             "--until",
             help=(
                 "Stop after this stage (prepare, features, terrain, transport, water, "
-                "context, buildings, vegetation, barriers, furniture, citymodel, tiles); "
+                "context, buildings, vegetation, barriers, furniture, groundcover, citymodel, "
+                "tiles); "
                 "nothing is published."
             ),
         ),

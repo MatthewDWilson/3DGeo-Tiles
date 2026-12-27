@@ -430,8 +430,20 @@ def validate_style(doc: Mapping[str, Any], schema: Mapping[str, Any]) -> None:
     tids = [r["id"] for r in doc["tree"].get("context_rules") or ()]
     if len(tids) != len(set(tids)):
         raise StyleError("tree.context_rules: rule IDs must be unique")
+    if doc.get("groundcover") is not None:  # ADR 0135: an unknown tuft model fails here
+        _validate_groundcover(doc["groundcover"])
     if doc["building"].get("pack") is not None:  # ADR 0115: an unknown or bad pack fails here
         building_pack(str(doc["building"]["pack"]["id"]))
+
+
+def _validate_groundcover(spec: Mapping[str, Any]) -> None:
+    """``groundcover`` names only the tree library's tuft models (ADR 0135)."""
+    from three_dgeo_tiles.groundcover.stage import check_models
+
+    try:
+        check_models(spec)
+    except ValueError as e:
+        raise StyleError(str(e)) from None
 
 
 def _validate_tree(t: Mapping[str, Any], where: str) -> None:
