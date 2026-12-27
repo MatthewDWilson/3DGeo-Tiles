@@ -195,6 +195,30 @@ def _cross(a: F, b: F) -> F:
 _CARD_UV_UP = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]])
 
 
+#: How far a leaf card's normals lean towards up (glTF +y), and how far behind the front
+#: its back card sits: 2 cm, in the tuft's own metres before the library's normalisation.
+UP_LEAN = 0.6
+BACK_OFFSET = 0.02
+
+
+def _up_lit(n: F) -> F:
+    return _unit(n * (1.0 - UP_LEAN) + UP * UP_LEAN)
+
+
+def _add_quad(b: Builder, mat: str, pos: F, n: F, uv: F, tris: npt.NDArray[np.int64]) -> None:
+    """A quad; a leaf quad gets a back card too (the owner's lighting choice (b), hub #47,
+    27 Dec 2026). The viewer lights the back of a double-sided card with its normal
+    turned away, so half of a tuft's vertical cards read nearly black. The leaf
+    materials are single-sided instead (``instancing``: ``double_sided`` false for the
+    grass leaf kinds), and each card has a back twin a hair behind it, with the same
+    texture and alpha cut, both lit as leaning up."""
+    if not mat.startswith("leaves_"):
+        b.add(mat, pos, np.tile(n, (4, 1)), uv, tris)
+        return
+    b.add(mat, pos, np.tile(_up_lit(n), (4, 1)), uv, tris)
+    b.add(mat, pos - n * BACK_OFFSET, np.tile(_up_lit(-n), (4, 1)), uv, tris[:, ::-1].copy())
+
+
 def card(b: Builder, mat: str, base: F, along: F, across: F, length: float,
          width: float) -> None:  # fmt: skip
     """A leaf card (two triangles), as ``tiered_models.card`` but bit-stable across CPUs
@@ -204,7 +228,7 @@ def card(b: Builder, mat: str, base: F, along: F, across: F, length: float,
     h = s * width / 2
     tip = base + a * length
     pos = np.array([base - h, base + h, tip + h, tip - h])
-    b.add(mat, pos, np.tile(n, (4, 1)), _CARD_UV_UP.copy(), _CARD_TRIS.copy())
+    _add_quad(b, mat, pos, n, _CARD_UV_UP.copy(), _CARD_TRIS.copy())
 
 
 def _strip(b: Builder, mat: str, path: F, width: float, side: F) -> None:
@@ -218,7 +242,7 @@ def _strip(b: Builder, mat: str, path: F, width: float, side: F) -> None:
         pos = np.array([p0 - h, p0 + h, p1 + h, p1 - h])
         v0, v1 = 1.0 - i / n_seg, 1.0 - (i + 1) / n_seg
         uv = np.array([[0.0, v0], [1.0, v0], [1.0, v1], [0.0, v1]])
-        b.add(mat, pos, np.tile(n, (4, 1)), uv, _QUAD.copy())
+        _add_quad(b, mat, pos, n, uv, _QUAD.copy())
 
 
 def _leaves(b: Builder, rng: np.random.Generator, f: TuftForm, mat: str, az0: float) -> None:
@@ -342,7 +366,13 @@ def _head_fallback(sp: str) -> Callable[[], bytes]:
 
 
 MATERIALS: dict[str, dict[str, Any]] = {
-    f"leaves_grass_{sp}": {"texture": f"leaf_grass_{sp}.png", "alpha": True, "color": [1, 1, 1, 1]}
+    # single-sided: each leaf card draws its own back (:func:`_add_quad`)
+    f"leaves_grass_{sp}": {
+        "texture": f"leaf_grass_{sp}.png",
+        "alpha": True,
+        "color": [1, 1, 1, 1],
+        "double_sided": False,
+    }
     for sp in sorted(set(SPECIES.values()))
 }
 MATERIALS |= {
