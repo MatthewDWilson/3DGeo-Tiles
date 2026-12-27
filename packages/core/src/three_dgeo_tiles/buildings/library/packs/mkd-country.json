@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "mkd-country",
- "version": "0.3.1",
+ "version": "0.4.0",
  "region": "mkd-country",
  "name": "North Macedonia",
  "description": "North Macedonia: self-built family houses in masonry tied with concrete under low tiled hip roofs, many unrendered; old single-storey village houses of earth and timber, and stone houses in the western mountains; large family houses in the north-west; concrete apartment estates built in Skopje and the larger towns after the 1963 earthquake, and recent developer blocks.",
@@ -3087,5 +3087,111 @@
     }
    }
   ]
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "mosque-ottoman",
+   "match": {
+    "building": [
+     "mosque"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "mosque-ottoman",
+    "label": "Ottoman mosque",
+    "weight": 1.0,
+    "eras": "1400-now",
+    "note": "Cut buff stone and white render under lead-grey domes and roofs: Türkiye and the Balkans. Domes come from the LiDAR shape, not the look. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours from the Commons photo check of the generic look (refs lm-mosque), the readings for this region, with judgement.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9c2a3",
+       "weight": 0.35
+      },
+      {
+       "colour": "#cdb58f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c6ac86",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f1ede2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#957b56",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.5,
+     "storey_m": 5.0,
+     "width": 0.25,
+     "height": 0.5,
+     "sill_m": 1.5,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3628",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#787e85",
+       "weight": 0.55
+      },
+      {
+       "colour": "#8b8883",
+       "weight": 0.25
+      },
+      {
+       "colour": "#736d62",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 24.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   }
+  }
+ ]
 }

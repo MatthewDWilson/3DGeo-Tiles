@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "grc-country",
- "version": "0.3.1",
+ "version": "0.4.0",
  "region": "grc-country",
  "name": "Greece",
  "description": "Greece as a whole: single- and two-storey rendered houses under low tiled roofs or flat slab roofs, small concrete-frame apartment buildings of three to five flats, the city polykatoikia with continuous balconies (often on pilotis), neoclassical town houses, stone village houses and whitewashed island houses.",
@@ -3451,5 +3451,104 @@
     }
    }
   ]
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "church-greek",
+   "match": {
+    "building": [
+     "church",
+     "chapel",
+     "cathedral"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "church-greek",
+    "label": "Greek Orthodox church",
+    "weight": 1.0,
+    "eras": "1000-now",
+    "note": "Cycladic whitewash under bright blue domes and roofs, with the stone, brick and red tile of mainland Byzantine churches as the smaller share. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours are judgement.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8a88c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a0523c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 5.0,
+     "width": 0.2,
+     "height": 0.45,
+     "sill_m": 1.5,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f5fa8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3628",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.4,
+      "standing_seam": 0.4,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f5fa8",
+       "weight": 0.55
+      },
+      {
+       "colour": "#9a5a44",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a8c8e",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 16.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    }
+   }
+  }
+ ]
 }
