@@ -2,9 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.192.0] — 2026-12-27
+## [0.193.0] — 2026-12-27
 
 - ʻōhiʻa (*Metrosideros polymorpha*) for the Hilo test site (owner, hub #24, 03:45 UTC 27 December 2026): a generated tree form after the M12 agent's sourced form report (`nz_models.ohia`), with a narrow, open, tufted crown on stiff, ascending, much-forked limbs, mostly one upright trunk, and light aerial roots on about a quarter of trees. A new lehua phenology profile (`metrosideros-polymorpha`, phenology 1.6.0), orange-red, at half the pōhutukawa's strength, mid-March to June, counted from the summer solstice so it works in the tropics. Taxa 1.21.0 sends *M. polymorpha* to `ohia` instead of the pōhutukawa dome. Tree library 1.28.0 (the M12 agent: models, catalogue, relock).
+
+## [0.192.0] — 2026-12-27
+
+- Building gallery (workstream I): `scripts/catalogue/building_palettes.py` draws a palette sheet per style pack. Each look, including landmark looks, gets a row with three bars, wall, roof fallback and door, whose segments are as wide as each colour's share. The contact sheets show only each look's two heaviest wall colours, so changes that keep those on top, such as the half-share photo corrections, show only here. It needs no browser or GPU, takes about a minute for all 214 packs, and `--library` draws an older copy for a before and after. Unit tests added; no product change.
 
 ## [0.191.0] — 2026-12-27
 
