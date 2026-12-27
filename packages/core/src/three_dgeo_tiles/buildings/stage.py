@@ -287,7 +287,7 @@ def _pack_look(
             )
             choices["balcony"] = {"form": str(balcony.get("form", "open")), "colour": colour}
     porch = look.get("porch")
-    if porch and porch.get("kind") in porch_mod.KINDS:  # ADR 0141; no draw, so no stream
+    if porch and porch.get("kind") in porch_mod.KINDS:  # ADR 0143; no draw, so no stream
         choices["porch"] = porch_choice(porch, look.get("trim"), facade, roof)
     choices["pack"] = style.pack_id
     choices["look"] = str(look["id"])
@@ -298,7 +298,7 @@ def _pack_look(
 def porch_choice(
     porch: Mapping[str, Any], trim: Mapping[str, Any] | None, facade: str, roof: tuple[int, ...]
 ) -> dict[str, Any]:
-    """What a building records of its look's porch (ADR 0141): the kind, the look's
+    """What a building records of its look's porch (ADR 0143): the kind, the look's
     numbers where it gives them, and the two colours. The slab of a porch or veranda is
     the roof colour, and of a canopy or arcade the trim; posts are the trim, and an
     arcade's piers the wall colour. Trim is the gallery's (ADR 0115): a fixed colour, or
@@ -1168,7 +1168,7 @@ def balcony_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
 
 
 def porch_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
-    """The porch recorded in a building's ``style_choices`` (ADR 0141), or None."""
+    """The porch recorded in a building's ``style_choices`` (ADR 0143), or None."""
     sc = row.get("style_choices")
     if not sc:
         return None
@@ -1187,7 +1187,7 @@ def _porch_parts(
     transformer: Any,
     stats: list[dict[str, Any]] | None,
 ) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
-    """ENU positions, normals and colours of the building's porch (ADR 0141), or None;
+    """ENU positions, normals and colours of the building's porch (ADR 0143), or None;
     as :func:`_balcony_parts`, with the slab and the posts each in its recorded colour."""
     spec = porch_spec(row)
     if stats is None or spec is None or row.get("_official"):
@@ -1272,7 +1272,7 @@ def _tile_glb(
     look has a parapet get it drawn in the wall colour (ADR 0137). With ``balconies``
     (likewise) and ``texturing``, buildings that drew balconies get them on the street
     front (ADR 0139); they need the facade fit, so an untextured tile has none. ``porches``
-    likewise, for the porch at the door (ADR 0141).
+    likewise, for the porch at the door (ADR 0143).
 
     With ``texturing``, walls carry the facade texture of their group over the facade
     colour, and roofs the procedural texture of their pattern over the roof colour
@@ -1831,7 +1831,7 @@ class BuildingsStage:
                 "max_overhang": TEMPLATE_MAX_OVERHANG,
                 "min_rectangularity": tpl_mod.MIN_RECTANGULARITY,
             }
-            if style.pack_has_porch:  # ADR 0141: only where a look of the pack has one
+            if style.pack_has_porch:  # ADR 0143: only where a look of the pack has one
                 extra["porch"] = {
                     "version": porch_mod.PORCH_VERSION,
                     "reach_m": PORCH_REACH_M,
@@ -2300,7 +2300,7 @@ class BuildingsStage:
                     )
                     if not blocked.is_empty:
                         records[i]["_balcony_clear"] = blocked
-        # ADR 0141: porches likewise, with a longer reach.
+        # ADR 0143: porches likewise, with a longer reach.
         porch_qa: list[dict[str, Any]] | None = None
         wanting = [i for i, r in enumerate(records) if porch_spec(r)]
         if wanting and textured:
@@ -2367,6 +2367,7 @@ class BuildingsStage:
                 "buildings": len(porch_qa),
                 "drawn": sum(e["triangles"] > 0 for e in porch_qa),
                 "by_kind": dict(sorted(kinds.items())),
+                "fitted": sum(bool(e.get("fitted")) for e in porch_qa),
                 "posts": sum(e["posts"] for e in porch_qa),
                 "none_because": dict(sorted(no_porch.items())),
                 "triangles": sum(e["triangles"] for e in porch_qa),

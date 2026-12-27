@@ -1,4 +1,4 @@
-"""Porches, verandas, canopies and arcades at the door (ADR 0141).
+"""Porches, verandas, canopies and arcades at the door (ADR 0143).
 
 A look's ``porch`` is drawn on the wall face the door sits on, at the ground storey:
 a roof slab that stands out from the wall, on posts or piers unless it is a canopy.
@@ -20,8 +20,8 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 
-#: Bump when the drawing changes, so the buildings fingerprint moves (ADR 0141).
-PORCH_VERSION = "1"
+#: Bump when the drawing changes, so the buildings fingerprint moves (ADR 0143).
+PORCH_VERSION = "2"
 
 #: The kinds that are drawn. ``recessed`` needs a cut into the wall and ``stoop`` a
 #: raised door; neither is drawn.
@@ -34,6 +34,11 @@ WIDTH_SHARE = {"canopy": 0.0, "porch": 0.0, "veranda": 1.0, "arcade": 1.0}
 MAX_DEPTH_M = {"canopy": 6.0, "porch": 4.0, "veranda": 4.0, "arcade": 6.0}
 #: The least width: a door and 0.6 m to each side (m).
 MIN_WIDTH_M = 2.2
+#: Where a neighbour is in the way: the shares of the asked width and depth tried in
+#: turn (each width at full depth first), and the least depth drawn (m).
+FIT_WIDTHS = (1.0, 0.5, 0.0)
+FIT_DEPTHS = (1.0, 0.6, 0.35)
+MIN_DEPTH_M = 0.8
 SLAB_M = 0.14
 #: How far the slab sits below the first floor (m), and the least clear height under it.
 HEAD_GAP_M = 0.15
@@ -70,7 +75,8 @@ def porch_triangles(
 
     ``base``, ``bay_m`` and ``storey_m`` are those of the facade fit. ``door_edge``
     gives the face and the place along it; without one nothing is drawn. ``keep_clear``
-    (other footprints, say) removes a porch whose outline would touch it.
+    (other footprints, say) makes a porch whose outline would touch it narrower, then
+    shallower, and removes it only if the smallest still touches.
     """
     kind = str(spec.get("kind"))
     stats: dict[str, Any] = {
@@ -109,14 +115,22 @@ def porch_triangles(
     ds = (door_edge[0] + door_edge[2]) / 2 * face.along[0] + (
         door_edge[1] + door_edge[3]
     ) / 2 * face.along[1]
-    s0 = min(max(ds - width / 2, face.lo), face.hi - width)
-    s1 = s0 + width
-    if (
-        keep_clear is not None
-        and not keep_clear.is_empty
-        and balcony_mod._plan(face, s0, s1, depth).intersects(keep_clear)
-    ):
+    # The asked size first; where a neighbour is in the way, a narrower porch over the
+    # door, then a shallower one. The first that is clear is drawn.
+    blocked = keep_clear is not None and not keep_clear.is_empty
+    sizes = [
+        (w, d)
+        for d in dict.fromkeys(max(depth * f, min(depth, MIN_DEPTH_M)) for f in FIT_DEPTHS)
+        for w in dict.fromkeys(max(width * f, MIN_WIDTH_M) for f in FIT_WIDTHS)
+    ]
+    for width, depth in sizes:
+        s0 = min(max(ds - width / 2, face.lo), face.hi - width)
+        s1 = s0 + width
+        if not blocked or not balcony_mod._plan(face, s0, s1, depth).intersects(keep_clear):
+            break
+    else:
         return none("not clear")
+    stats["fitted"] = (width, depth) != sizes[0]
 
     tris = balcony_mod._prism(face, s0, s1, 0.0, depth, top - SLAB_M, top, "olrtb")
     parts = [SLAB] * len(tris)

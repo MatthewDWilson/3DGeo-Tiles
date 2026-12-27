@@ -210,9 +210,9 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
     }
     assert ("parapet" in extra) == style.pack_has_parapet
     extra.pop("parapet", None)
-    assert style.pack_has_porch  # ADR 0141: likewise for porches
+    assert style.pack_has_porch  # ADR 0143: likewise for porches
     assert extra.pop("porch") == {
-        "version": "1",
+        "version": "2",
         "reach_m": 6.5,
         "overlap_m": 0.3,
         "trim_default": 0.25,
@@ -745,7 +745,7 @@ def test_balcony_fingerprint_flag(synth: SimpleNamespace, monkeypatch: pytest.Mo
 def test_porch_is_recorded_without_a_draw(
     synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """ADR 0141: every building of a look with a drawn kind of ``porch`` records it, with
+    """ADR 0143: every building of a look with a drawn kind of ``porch`` records it, with
     no draw, so every other choice is as it was; ``stoop`` and ``recessed`` are not
     recorded, and the fingerprint flag follows."""
     house = ("detached_house", 0.9, "land_use")

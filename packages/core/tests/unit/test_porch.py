@@ -1,4 +1,4 @@
-"""Porches at the door (ADR 0141): the geometry, the look's record and the wiring."""
+"""Porches at the door (ADR 0143): the geometry, the look's record and the wiring."""
 
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def test_canopy_is_a_slab_over_the_door_without_posts() -> None:
     tris, part, st = _make({"kind": "canopy", "depth_m": 2.0, "width_share": 0.5})
     assert st == {
         "kind": "canopy", "width_m": 6.0, "depth_m": 2.0, "posts": 0, "triangles": 10,
-        "why_none": None,
+        "why_none": None, "fitted": False,
     }  # fmt: skip
     assert (part == porch.SLAB).all() and _outward(tris)
     assert tris[..., 0].min() == pytest.approx(3.0) and tris[..., 0].max() == pytest.approx(9.0)
@@ -91,6 +91,17 @@ def test_arcade_has_piers_and_depth_is_capped_by_kind() -> None:
     assert _make({"kind": "veranda", "depth_m": 9.0})[2]["depth_m"] == 4.0
 
 
+def test_a_neighbour_in_the_way_makes_the_porch_narrower_then_shallower() -> None:
+    # a neighbour off one end of a 12 m face: the veranda keeps to the door's side
+    _, _, st = _make({"kind": "veranda"}, keep_clear=box(9.5, -3.0, 12.0, -0.5))
+    assert st["fitted"] and st["width_m"] == 6.0 and st["depth_m"] == porch.DEPTH_M["veranda"]
+    # a neighbour across a narrow lane: full width, less depth
+    full = porch.DEPTH_M["veranda"]
+    _, _, st = _make({"kind": "veranda"}, keep_clear=box(-5.0, -9.0, 50.0, -(full * 0.7)))
+    assert st["fitted"] and st["width_m"] == 12.0 and st["depth_m"] == pytest.approx(full * 0.6)
+    assert porch.PORCH_VERSION == "2"
+
+
 @pytest.mark.parametrize(
     ("spec", "kw", "why"),
     [
@@ -98,7 +109,7 @@ def test_arcade_has_piers_and_depth_is_capped_by_kind() -> None:
         ({"kind": "recessed"}, {}, "kind not drawn"),
         ({"kind": "canopy"}, {"height": 2.2}, "too low"),
         ({"kind": "canopy"}, {"length": 1.8, "at": 0.9}, "too narrow"),
-        ({"kind": "veranda"}, {"keep_clear": box(2.0, -1.5, 4.0, -0.5)}, "not clear"),
+        ({"kind": "veranda"}, {"keep_clear": box(-5.0, -0.5, 50.0, -0.1)}, "not clear"),
     ],
 )
 def test_nothing_is_drawn_and_the_reason_is_given(spec: dict, kw: dict, why: str) -> None:
@@ -166,7 +177,7 @@ def test_the_stage_draws_it_in_the_two_recorded_colours(monkeypatch) -> None:
     assert (col[30:] == [0xC0, 0xC0, 0xC0, 255]).all()  # the posts
     assert pos[:, 0].min() == pytest.approx(1000.0) and pos[:, 1].max() == pytest.approx(2000.0)
     assert np.allclose(np.linalg.norm(nrm, axis=1), 1.0)
-    blocked = {**row, "_porch_clear": box(1002.0, 1998.5, 1004.0, 1999.5)}
+    blocked = {**row, "_porch_clear": box(900.0, 1900.0, 1100.0, 2100.0)}
     assert stage._porch_parts(blocked, *args, stats) is None
     assert stats[-1]["why_none"] == "not clear"
     assert stage._porch_parts({**row, "_official": True}, *args, stats) is None
