@@ -1,6 +1,6 @@
 # ADR 0131: OpenStreetMap tags read directly, joined to Overture records by id
 
-- **Status:** proposed (the owner asked for it on hub #41, 26 December 2026: "lanes and parking tags from OpenStreetMap directly would be good"; the shape is agreed with the Phase 2 agent; the merge waits for the owner, because it adds a source).
+- **Status:** accepted (the owner asked for it on hub #41, 26 December 2026: "lanes and parking tags from OpenStreetMap directly would be good"; the shape is agreed with the Phase 2 agent). Accepted: the owner approved the merge on hub #41, 27 December 2026 (decision P2-50), with the source opt-in as recommended.
 - **Date:** 27 December 2026
 - **Workstream:** H, street-level realism
 - **Follows:** ADR 0129 (kerbside parking strips), ADR 0133 (landmark looks)

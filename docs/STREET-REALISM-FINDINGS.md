@@ -41,10 +41,11 @@ The companion document for building styles is `reference/building-styles/FINDING
 | Kerbs from ground LiDAR points | research, no code in the repository | none |
 | Street widths measured from the ground model | merged (0.170.0); on by default at the owner's direction | ADR 0128 |
 | Facade detail | not started (it is step 4 of the building style packs) | ADR 0115, ADR 0118 |
-| Kerbside parking strips | open pull request, waiting for the owner; step 1 of four he approved | ADR 0129 (proposed) |
+| Kerbside parking strips | merged (0.196.0); step 1 of four the owner approved | ADR 0129 |
 | Driveways | not started: waits for the owner's key for the land parcels source | none |
 | Small ground relief and kerbs from LiDAR breaklines | research, see the two sections on kerbs and street widths | none |
 | Opt-in budget of 25% | owner's decision, in force | ADR 0120 |
+| Grass tufts on open ground | merged (0.195.0) | ADR 0135 |
 
 ## Evidence views and the "before" set
 
@@ -598,7 +599,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **The widest measured street (19.0 m, Kaiapoi) lies outside the orthophoto** and could not be checked.
 - **Existing sites keep their old source locks.** For those the build reads the ground model's grid from the shipped source list. A copy of the software installed without that list measures nothing from an old lock until the sources are fetched again.
 
-## Kerbside parking strips (open pull request)
+## Kerbside parking strips
 
 ### What it does
 
@@ -623,6 +624,31 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Two traffic lanes are assumed** until the mapped lane count is read.
 - **One strip width.** Angle parking is drawn as a parallel strip.
 - **The marking follows New Zealand practice** as seen at the three sites.
+
+## Grass tufts on open ground
+
+### What it does
+
+- With a `groundcover` section in the style, a new layer places grass, tussock and flax tufts from the tree library in the land classes the style lists, and beside water. The style chooses the species.
+- Evidence: `evidence/street-realism/groundcover/pairs.jpg`.
+
+### Findings
+
+- **Wet edges gain the most.** Flax and toetoe above low tussock turn a bare painted bank into a planted one.
+- **A leaf tile is too large a unit for small plants.** Level-3 tiles are 256 m wide. A budget of 400 tufts there cut 823 of 2,011 at the smallest site. Tiles two levels finer (64 m) hold the full density and load only within about 120 m.
+- **Budgets still bind on large natural areas:** 10,096 of 28,234 tufts were cut at Kaiapoi and 27,657 of 78,730 at Porirua, where four in five are rough grass in scrub.
+- **The cost is small:** 0.45 MB, 3.6 MB and 5.6 MB at the three sites, and 3 to 15 seconds.
+- **A lattice tied to the map keeps placement stable.** A tuft's place depends on its lattice cell, land class and model only, so it does not move when the AOI, the tiles or other entries change.
+- **A model preview is not a viewer check.** The first real views showed the library's tufts upside down, because the preview that had been used reads textures the other way up. They also showed that the library stores each tuft 10 m tall.
+
+### Limitations and open questions
+
+- **The tufts are dark** against pale ground, and are not tinted to the ground beneath them.
+- **From 8 m the low tussocks read as dots.** They are meant for eye height.
+- **Verges are not planted:** there is no mapped verge polygon. Dunes need a mapped `dune` or `sand` class, and none of the three sites has one.
+- **Gardens are planted as the style says,** whatever really grows in them.
+- **Not seen in a product yet:** seasonal heads, the photo cards, and any site outside New Zealand.
+- **Rings** of hummock grass are not a clump form yet.
 
 ## Facade detail (not started)
 

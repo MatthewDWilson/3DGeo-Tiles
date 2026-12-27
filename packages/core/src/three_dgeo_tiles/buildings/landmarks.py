@@ -12,8 +12,9 @@ ways and multipolygons with building, historic, barrier or castle_type tags, fro
 OSM source, ADR 0131): columns ``osm_type`` (``w`` or ``r``), ``osm_id``, ``tags``
 (a JSON object) and the outline ``geometry``. A footprint takes the tags of the area
 whose OSM id its sources name (an Overture footprint drawn from OSM names its way or
-relation as ``w<id>@<version>``); failing that, those of the smallest area containing
-its representative point. Pure functions; the buildings stage calls them.
+relation as ``w<id>@<version>``; of several, the first that is in the table);
+failing that, those of the smallest area containing its representative point. Pure
+functions; the buildings stage calls them.
 """
 
 from __future__ import annotations
@@ -30,13 +31,18 @@ from shapely.geometry.base import BaseGeometry
 OSM_REF = re.compile(r'"record_id":\s*"([wr])(\d+)(?:@\d+)?"')
 
 
-def osm_ref(source_properties: str | None) -> tuple[str, int] | None:
-    """The OSM way or relation a footprint was drawn from, from its
-    ``source_properties`` (the Overture sources); None when it names none."""
+def osm_refs(source_properties: str | None) -> list[tuple[str, int]]:
+    """The OSM ways and relations a footprint's ``source_properties`` (the Overture
+    sources) name, in order; empty when it names none. A record can name several."""
     if not source_properties:
-        return None
-    m = OSM_REF.search(source_properties)
-    return (m.group(1), int(m.group(2))) if m else None
+        return []
+    return [(t, int(i)) for t, i in OSM_REF.findall(source_properties)]
+
+
+def osm_ref(source_properties: str | None) -> tuple[str, int] | None:
+    """The first OSM way or relation a footprint's sources name; None when none."""
+    refs = osm_refs(source_properties)
+    return refs[0] if refs else None
 
 
 def _tags(value: Any) -> dict[str, str]:
@@ -60,8 +66,8 @@ def tags_for(
     tree = shapely.STRtree([g for _, _, g in polys]) if polys else None
     out: dict[str, dict[str, str]] = {}
     for fid, geom, props in footprints:
-        ref = osm_ref(props)
-        if ref is not None and ref in by_ref:
+        ref = next((r for r in osm_refs(props) if r in by_ref), None)
+        if ref is not None:  # the first named record that is in the table
             out[fid] = by_ref[ref]
             continue
         if tree is None:
