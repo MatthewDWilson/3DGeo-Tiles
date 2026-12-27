@@ -2,6 +2,37 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.185.0] — 2026-12-27
+
+- Pōhutukawa as a generated form (hub #47: the owner found the old model did not read as the species): `nz_models.pohutukawa_dome`, a broad dome about 1.6 times as wide as tall on three to five outward-leaning trunks, with low sweeping limbs and hanging aerial roots (about 10k triangles; form checked against sources by the M12 agent: Bergin & Hosking 2006, Allan 1961, NZPCN). Tree library 1.16.0: *Metrosideros excelsa* and *M. robusta* draw it (taxa 1.13.0); the exported `pohutukawa` (an oak preset) is retired. Products with trees get new fingerprints.
+
+## [0.184.0] — 2026-12-27
+
+- Building styles (workstream I): the seven China regional packs are photo-checked against 280 Wikimedia Commons photographs (owner-approved, hub #41). Cell-grid readings go in at half share, and six packs change (style library 0.31.0). Packs stay opt-in, so default products are unchanged.
+## [0.183.0] — 2026-12-26
+
+- Overhead wires (workstream H, ADR 0123): the style key `furniture.wires` draws three sagging wires between mapped power poles, wherever two consecutive points of a mapped minor line both lie on a drawn pole; those poles turn so that the cross-arm lies across the line. The wires are a plain mesh in the furniture tile (a new `plain=` argument of the instanced tile writer; tiles without wires are byte-identical), and each span is a furniture feature. No shipped style sets the key, so products are unchanged without it. With it: Porirua gains 153 spans and 0.68 MB (+0.5%).
+## [0.182.0] — 2026-12-27
+
+- Dry-season leaf-off (hub #47 iconic species; ADR 0092 amendment; phenology profiles 1.3.0): a profile may carry a `dry` window, in days from the summer solstice, during which leaf cover ramps down to its `cover` and back. It also applies at tropical sites with no autumn peak. Profiles: the baobabs (A. digitata, with the Sahel window inferred; grandidieri and its fallbacks; perrieri; gregorii) leafless; Ceiba to 0.15; Dinizia thinned to 0.7 (weak source); Swietenia macrophylla to 0.3 for 3–6 weeks (length is judgement). Sources come from the m12 agent's form reports. A tree drawn non-deciduous gets a phenology code if its profile has a dry window. The viewer's profile texture gains two rows. At sites with no peak, blossom cards now follow the blossom weight; before, they showed all year. Adding profiles shifts the profile indices, so seasonal products' codes change, as with every profile addition.
+- Blossom `card_strength`: the card share of a crown in full flower, 0.8 for horse chestnut and black locust (judgement, after the m12 agent's card render); the distant tint keeps `strength`. African dry windows for marula, mopane, leadwood, fever tree (unsourced) and sausage tree.
+
+## [0.181.0] — 2026-12-26
+
+- Openings at mapped gates (ADR 0126): the style key `barrier.gate_gap_m` cuts a mapped fence, wall or hedge at each mapped gate within 1 m of it, by one width or by a width for each gate class, with a narrower one for gates on foot ways. No shipped style sets the key, so products are unchanged without it. With it: 59, 2 and 7 openings on the three test sites.
+
+## [0.180.0] — 2026-12-26
+
+- Gates across the way (workstream H, ADR 0125; furniture library 0.6.0): the style key `furniture.gates` puts a mapped gate, barrier arm, block or cycle barrier on the centreline of the way it is mapped on, lying across it. Five new generated models: a pedestrian gate, a vehicle gate (used on ways for vehicles), a lowered barrier arm, a concrete block and a staggered cycle barrier. No shipped style sets the key, so products are unchanged without it. With it: 43 to 97 KB a product on the three test sites. A fence drawn through a gate is not opened yet.
+
+## [0.179.0] — 2026-12-26
+
+- Small street objects (workstream H, ADR 0124; furniture library 0.5.0): 13 new generated models, so that a style can name nine more mapped classes in `furniture.classes`: fire hydrant, post box, drinking water, vending machine, information board, recycling, waste disposal, charging station and street cabinet (and `utility_pole` with the existing power pole). A general model gives way to the model for the country of the build's region (`furniture/library/countries.json`): a hydrant is a yellow cover plate in New Zealand, Britain, Ireland and Australia and a red pillar elsewhere; a post box is a red box on a post by default, a blue box on legs in the United States, a red pillar in Britain and a yellow box in 12 countries. No shipped style names the new classes, so products are unchanged without them. With them: 27 to 154 KB a product on the three test sites.
+
+## [0.178.0] — 2026-12-26
+
+- Traffic signals (workstream H, ADR 0122; furniture library 0.4.0): the style key `furniture.signals` places a signal pole for each approach of a mapped signal, beside the road on the side drivers keep to, facing them. The model follows the country of the build's region (`furniture/library/signals.json`): a generic post by default, a mast arm with yellow heads for the United States (mirrored where traffic keeps left), a backboard with a repeater head for France; a style may override it with `furniture.signals.model`. No shipped style sets the key, so products are unchanged without it. With it: 32 to 46 KB a product on the three test sites.
+
 ## [0.177.0] — 2026-12-27
 
 - Building-style survey (workstream I): ADR 0130 answers the survey's eight method questions. The class tables gain three columns, `stock_basis`, `evidence_detail` and `wall_basis`, which the join script checks, filled row by row from each note (1,170, 296 and 171 of 1,498 rows). FINDINGS.md marks the regional packs, step 3 and the method questions done. Documentation and survey tables only.
@@ -56,7 +87,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 - Building styles (workstream I, library 0.24.0): the second photo pass for the Pacific and Sahel packs and four thin New Zealand areas, with half-share colour corrections. Products unchanged unless a style names one of these packs.
 ## [0.163.0] — 2026-12-26
 
-- Documentation (workstream H): `docs/STREET-REALISM-FINDINGS.md`, the findings and limitations of street-level realism in one place, with a checklist for the review at the end. Asked for by the owner. Products unchanged.
+- Documentation (workstream H): `docs/STREET-REALISM-FINDINGS.md`, the findings and limitations of street-level realism in one place, with a checklist for the review at the end. Asked for by the owner. Products unchanged. The OpenStreetMap coverage list now shows `highway=traffic_signals` as optional, and notes that street lamps can also be placed by rule.
 
 ## [0.162.0] — 2026-12-26
 

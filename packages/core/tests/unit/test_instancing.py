@@ -403,6 +403,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "root_models.py",
         "tiered_models.py",
         "tropical_models.py",
+        "nz_models.py",
         "emergent_models.py",
         "stiltpalm_models.py",
         "baobab_models.py",

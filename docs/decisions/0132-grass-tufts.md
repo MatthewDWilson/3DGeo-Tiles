@@ -19,6 +19,6 @@ Close views of verges, dunes, tussock land and gardens show bare ground where re
 - **Tree inventories:** genera and species listed on the tuft models (such as *Phormium* and *Cortaderia*) did not resolve before, so a tree-inventory record of one was drawn by its archetype from the canopy model. Now it resolves to its tuft. This is intended: a flax in an inventory is drawn as flax.
 
 ## Consequences
-- The library gains 15 models and their cards (library 1.26.0). Seasonal products gain eight phenology profiles. Adding profiles shifts the profile code order, as every profile addition does.
+- The library gains 15 models and their cards (library 1.27.0). Seasonal products gain eight phenology profiles. Adding profiles shifts the profile code order, as every profile addition does.
 - The M12 agent's photo cards replace the generated fallback cards: drawn leaf cards stay (no photo gives a clean whole-clump cut-out), and photo heads are cut out where they stand against sky.
 - Generic lawn grass for urban use (tropical and temperate) is planned separately. The owner asked that it be left out of any vegetation-model release (hub #47, 22:58 UTC 26 December 2026).

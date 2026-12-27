@@ -1,5 +1,17 @@
 # Furniture library changelog
 
+## [0.6.0] — 2026-12-26
+
+- Gates and blocks across a way (ADR 0125): `gate` (pedestrian), `gate_wide` (vehicle), `lift_gate` (a lowered barrier arm), `barrier_block` (concrete) and `cycle_barrier` (two staggered hoops), generated here, untextured. The 59 earlier models are byte-identical.
+
+## [0.5.0] — 2026-12-26
+
+- Small street objects (ADR 0124): `fire_hydrant` and `fire_hydrant_plate` (the cover of an underground hydrant), `post_box`, `post_box_us`, `post_box_yellow` and `post_box_pillar`, `drinking_fountain`, `vending_machine`, `information_board`, `recycling_bin`, `waste_container`, `charging_station` and `street_cabinet`, generated here, untextured, and `countries.json`, which names the model that stands for a general one in a country. The 46 earlier models are byte-identical.
+
+## [0.4.0] — 2026-12-25
+
+- Traffic signals (ADR 0122): `traffic_signal` (generic), `traffic_signal_us` (mast arm, yellow heads), its mirror image `traffic_signal_us_left` for regions that keep left, and `traffic_signal_fr` (backboard and repeater head), generated here, untextured, and `signals.json`, which names the model for each country. The 42 earlier models are byte-identical.
+
 ## [0.3.0] — 2026-12-25
 
 - Road signs and bicycle stands (ADR 0121): `give_way_sign`, `stop_sign`, `bike_stand` (one hoop) and `bike_rack` (three hoops), generated here, untextured. The 38 earlier models are byte-identical.

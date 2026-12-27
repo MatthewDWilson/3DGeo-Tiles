@@ -2,7 +2,7 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
-## [1.26.0]
+## [1.27.0]
 
 - **Grass and tussock tufts for close views** (owner, hub #47, 26 Dec 2026: "Can we generate some grasses for use in very close views?"; species approved 21:46Z): impl's 15 generated tuft models (`grass_models`), registered species-only, with forms from the M12 agent's sourced reports.
   - New Zealand: `tussock_red` (*Chionochloa rubra*, with *C. rigida* and *C. flavescens*), `tussock_silver` (*Poa cita*), `toetoe` (*Austroderia*), `harakeke` (*Phormium tenax* and *P. colensoi*), and `grass_rough`, rough verge grass in seed (cocksfoot, tall fescue).
@@ -10,6 +10,12 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
   - `_flowering` variants of red tussock, toetoe, harakeke, *Triodia* and alang-alang carry the heads; placement sets their share. Seasonal heads are flower parts drawn in their windows (profiles `grass-<id>`).
   - Toetoe, pampas and harakeke (with their variants) are `size: "tall"`.
   - Photo head cards (make_textures.py kind `card`, cut from a plain sky, colour kept): `flower_toetoe.png` from Bernard Spragg's toetoe plumes (Commons, CC0); `flower_pampas.png` from Pexego's "Plumeiro da pampa – Alvedro" (Commons, public domain); `heads_grass_harakeke.png`, the kōrari stalk, from Kahuroa's "Phormium tenax Piha01" (Commons, public domain); `flower_harakeke.png` from Pseudopanax's flower spike against a blue sky (Commons, public domain; the orange flower form shifted to the usual dull red). The other cards are the generator's drawn blades, in the reports' photo-sampled colours.
+
+## [1.26.0]
+
+- `pohutukawa_dome` (impl's generator `nz_models.pohutukawa`, CC BY 4.0): pōhutukawa (*Metrosideros excelsa*) and northern rātā (*M. robusta*) as a broad dome about 1.6 times as wide as tall, on three to five outward-leaning trunks, with low sweeping limbs, tufts of hanging aerial roots and a lumpy shell of leaf clusters Its form was checked claim by claim against sources by the M12 agent (Bergin & Hosking 2006, Allan 1961, NZPCN, the NZ Myrtaceae key, NZ Tree Register trees): the crown's edge falls to about 1.5 m, the low limbs sag towards the ground and one rests on it, and the generator draws the sources' mix of single-, few- and many-trunked trees. The exported `pohutukawa` (an oak preset, which the owner found did not read as the species, hub #47, 24 Dec 2026) is retired.
+- `taxa.json` 1.20.0: the umbrella_spreading form draws `pohutukawa_dome`.
+- The exported `pohutukawa` (EZ-Tree) is retired; the dome keeps its pōhutukawa blossom cards (`blossom_card`).
 
 ## [1.25.0]
 
