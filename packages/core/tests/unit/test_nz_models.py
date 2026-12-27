@@ -147,12 +147,15 @@ def _plan_cover(m: inst.Model, top: float, cell: float = 0.5) -> float:
 
 
 def test_ohia_crown_is_more_open_than_the_pohutukawa() -> None:
-    """Foliage in tufts on the forked tips with gaps between, not a closed shell."""
+    """Clumpy but filled (the M12 agent's review of the first preview, 27 Dec 2026): many
+    small tufts through the crown, over its centre too, with sky gaps between them, so
+    the crown covers less of its disc than the pōhutukawa's closed shell, but more than
+    a ring of a few separate pads (the first draft's 0.5)."""
     m, f = nz._pohutukawa(105)
     shell = _plan_cover(m, f["top"])
     open_ = np.mean([_plan_cover(*(lambda mf: (mf[0], mf[1]["top"]))(nz._ohia(sd)))
                      for sd in range(20)])  # fmt: skip
-    assert open_ < 0.85 * shell, (open_, shell)
+    assert 0.65 < open_ < 0.92 * shell, (open_, shell)
 
 
 def test_ohia_habits_follow_the_form_table() -> None:

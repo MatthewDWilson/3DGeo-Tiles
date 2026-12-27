@@ -266,7 +266,9 @@ def _ohia(seed: int) -> tuple[Model, dict[str, float]]:
     rng = np.random.default_rng(seed)
     b = Builder()
     top = 18.0
-    crown_r = top * rng.uniform(0.55, 0.85) / 2
+    # one upright stem (80%), or two or three parting low down, with a wider top
+    n_trunks = 1 if rng.uniform() < 0.8 else int(rng.integers(2, 4))
+    crown_r = top * (rng.uniform(0.55, 0.85) if n_trunks == 1 else rng.uniform(0.6, 0.85)) / 2
     crown_base = top * rng.uniform(0.15, 0.4)
     centre_y = crown_base + 0.55 * (top - crown_base)
 
@@ -287,9 +289,7 @@ def _ohia(seed: int) -> tuple[Model, dict[str, float]]:
             q[0], q[2] = q[0] * lim / r, q[2] * lim / r
         return q
 
-    # the trunk: one upright stem (80%), or two or three parting low down; straight to
-    # twisted, so each gently wanders
-    n_trunks = 1 if rng.uniform() < 0.8 else int(rng.integers(2, 4))
+    # the stems: straight to twisted, so each gently wanders
     fork_y = crown_base + rng.uniform(0.5, 2.0)
     r0 = 0.27 if n_trunks == 1 else 0.2
     az0 = rng.uniform(0, 2 * math.pi)
@@ -348,7 +348,7 @@ def _ohia(seed: int) -> tuple[Model, dict[str, float]]:
                 az = (az_head + sector * ((j + 0.5) / n_sub - 0.5)
                       + rng.uniform(-0.3, 0.3) * sector / n_sub)  # fmt: skip
                 y = crown_base + span * rng.uniform(0.25, 0.55)
-                target = UP * y + _out(az) * envelope(y) * rng.uniform(0.45, 0.7)
+                target = UP * y + _out(az) * envelope(y) * rng.uniform(0.55, 0.8)
                 q = target
                 nd = _unit(q - p)
             else:
@@ -367,20 +367,32 @@ def _ohia(seed: int) -> tuple[Model, dict[str, float]]:
             rr = r * 0.62
             b.tube(BARK, np.array([p, mid, q]), np.array([r, (r + rr) / 2, rr]),
                    max(3, 9 - 2 * level), v_scale=0.5)  # fmt: skip
-            if level >= 2:  # leaf tufts along the outer forks, not only at the tips
+            # leaf tufts along the outer half of each limb and at every fork, not only at
+            # the tips, so the crown is leafy from its base up
+            if level == 0:
+                inner.extend(p + (q - p) * t for t in (0.6, 0.85))
+            if level < len(lengths) - 1:  # the last forks' ends get the tip tufts
                 inner.append(q)
             grow(q, nd, rr, level + 1)
 
     for (p, d, r, az), n_first in zip(heads, per_stem, strict=True):
         grow(p, d, r, 0, n_first, az)
+    # a leader up the middle from the first stem, so the centre is not left empty
+    p, _d, r, _az = heads[0]
+    q = inside(
+        UP * (crown_base + span * rng.uniform(0.5, 0.65)) + _out(rng.uniform(0, 6.3)) * 0.6, 1.0
+    )
+    b.tube(BARK, np.array([p, (p + q) / 2, q]), np.array([r * 0.7, r * 0.55, r * 0.4]), 6)
+    inner.append((p + q) / 2)
+    grow(q, _unit(q - p), r * 0.4, 1)
     # foliage: a tuft at each forked tip, tilted out from the crown's centre; the gaps
     # between tufts are left open (an open crown)
     for t in tips:
         normal = _unit(t - UP * centre_y + UP * 0.6)
-        _cluster(b, rng, t + normal * 0.3, normal, rng.uniform(1.0, 1.4))
+        _cluster(b, rng, t + normal * 0.3, normal, rng.uniform(0.85, 1.15))
     for t in inner:
         normal = _unit(t - UP * centre_y + UP * 0.3)
-        _cluster(b, rng, t, normal, rng.uniform(0.8, 1.1))
+        _cluster(b, rng, t, normal, rng.uniform(0.75, 1.05))
     # aerial roots on about a quarter of trees, a few light tufts under the limb forks
     roots = rng.uniform() < 0.25
     if roots:
