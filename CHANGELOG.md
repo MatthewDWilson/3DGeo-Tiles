@@ -6,6 +6,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Tree species: a tree tagged with a bare genus, or with an unmodelled species of a modelled genus, now takes that genus's modelled species when its crown archetype matches (ADR 0091 amendment; asked for by the owner on hub #41 after the OSM tree-tag survey). Where the genus form's own model list names some of those models, only they are used, so a bare *Metrosideros* stays pōhutukawa. 29 genera take the new step, 21 of them with different models: for example, *Fraxinus* now draws the ash rather than oak, ash or jacaranda (about 118,000 OSM trees), and *Populus* draws the broad black poplar. Products that draw tree models rebuild once (`taxa_resolve: 2` in the vegetation fingerprint).
 
+## [0.207.0] — 2026-12-27
+
+- Roads read mapped lanes and kerbside parking (workstream H, ADR 0131, second part; asked for by the owner): where the style has parking strips on and the lock has the OpenStreetMap tags source, a road takes its mapped `lanes` count in place of the two-lane assumption, and `parking:left`, `parking:right` and `parking:both` decide each side's strip. A lane count that would need lanes narrower than 2.5 m is set aside and counted. A road that read a tag credits `osm.way_tags`. Products without strips, or from a lock without the source, are unchanged.
+
 ## [0.206.0] — 2026-12-27
 
 - Refactor: `buildings.walls.fitted_wall_spans` returns the wall faces, bays and storeys that the facade fitting of ADR 0078 uses, so that balconies can be placed on the window bays (workstream H, facade detail). `fitted_wall_uv` is built on it and gives the same texture coordinates as before (tested bit for bit). No product change.
