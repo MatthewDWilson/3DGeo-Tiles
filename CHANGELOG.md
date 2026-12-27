@@ -2,9 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.205.0] — 2026-12-28
+## [0.204.0] — 2026-12-28
 
 - Generic landmark looks (workstream I, ADR 0136; asked for by the owner on hub #41): the building style library 0.34.0 adds `landmarks.json`, one look per type of building, the same in every country, chosen by OpenStreetMap tag after a pack's own landmark looks: castle (castles and fortified gates, not ruins, mottes or country houses; with the crenellated parapet), church, mosque, temple, stadium, glasshouse, silo and hangar. `gbr-northern-england` 0.2.1 also matches `historic=city_gate`, for Carlisle Castle's gatehouses. Only with a style pack, and nothing matches without the OSM tags source in the lock; only the look changes, never the LiDAR geometry. Colours: seven of the eight looks photo-checked against 299 Commons photos and applied at half share; the castle is judgement. Every pack's hash in `library.lock` changes; no product without a pack changes.
+## [0.203.0] — 2026-12-27
+
+- Docs: the grass tuft evidence redone with the even card lighting of library 1.29.0 (0.198.0). The three sites were rebuilt and the views re-rendered; ADR 0135, the street-realism findings and STATUS now say the dark tufts are fixed. No code or product change.
+
 ## [0.202.0] — 2026-12-28
 
 - Landmark looks reach the buildings inside a castle (ADR 0133 amendment): a building way tagged only `building=yes` takes `historic`, `castle_type` and `ruins` from the smallest area around it that has them. At Carlisle the castle is the curtain-wall ring, and its keep and gatehouses are separate building ways, so before this none took the castle look. Its own tags win, `building` is never inherited, and buildings of a named kind keep their own tags. Only builds with a style pack (`--style`).

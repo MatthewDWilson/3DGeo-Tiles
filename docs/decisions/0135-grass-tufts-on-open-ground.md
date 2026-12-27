@@ -133,7 +133,8 @@ Three sites, each with the species the M12 agent listed for it (harakeke and toe
 - River banks carry flax fans and toetoe clumps standing above low tussock, where there was bare painted ground. The clumps stop at the water and at paths.
 - Grassland and scrub carry rough grass in patches with gaps between, and silver tussock in loose rows.
 - Tufts stand on the ground and follow the slope of the bank.
-- **Still visible:** the tufts are dark, close to black on the shaded side, against pale ground. The Phase 2 agent has a change to the card normals for this. They are not tinted to the ground beneath them.
-- **Still visible:** from 8 m the low tussocks read as dark dots more than as plants.
+- **Dark tufts, fixed in 0.198.0:** in the first views the tufts were dark, close to black on the shaded side. The owner chose an even lighting for the cards (hub #47, 27 December 2026; library 1.29.0, the Phase 2 agent's change). The three sites were rebuilt with it (validator 0 errors, 0 warnings) and the views redone: rough grass now reads green and the tussocks straw-coloured, and no tuft is black. The picture shows this set.
+- **Still visible:** the tufts are not tinted to the ground beneath them, so green grass stands out on pale, dry ground.
+- **Still visible:** from 8 m the low tussocks read as dots more than as plants.
 - **Not shown:** seasonal heads (these products are not seasonal), dunes (none at these sites), and the photo cards (these builds use the generated cards).
 - **Found by the first views:** the library's tufts drew upside down. That was a fault in the models' texture coordinates, fixed in 0.194.0.
