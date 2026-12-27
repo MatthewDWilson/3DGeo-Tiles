@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.203.0] — 2026-12-27
+
+- Docs: the grass tuft evidence redone with the even card lighting of library 1.29.0 (0.198.0). The three sites were rebuilt and the views re-rendered; ADR 0135, the street-realism findings and STATUS now say the dark tufts are fixed. No code or product change.
+
 ## [0.202.0] — 2026-12-28
 
 - Landmark looks reach the buildings inside a castle (ADR 0133 amendment): a building way tagged only `building=yes` takes `historic`, `castle_type` and `ruins` from the smallest area around it that has them. At Carlisle the castle is the curtain-wall ring, and its keep and gatehouses are separate building ways, so before this none took the castle look. Its own tags win, `building` is never inherited, and buildings of a named kind keep their own tags. Only builds with a style pack (`--style`).

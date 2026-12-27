@@ -640,10 +640,11 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **The cost is small:** 0.45 MB, 3.6 MB and 5.6 MB at the three sites, and 3 to 15 seconds.
 - **A lattice tied to the map keeps placement stable.** A tuft's place depends on its lattice cell, land class and model only, so it does not move when the AOI, the tiles or other entries change.
 - **A model preview is not a viewer check.** The first real views showed the library's tufts upside down, because the preview that had been used reads textures the other way up. They also showed that the library stores each tuft 10 m tall.
+- **Flat cards need even lighting.** Lit by their own face directions, the tufts went close to black on the side away from the viewer's fixed sun. Lighting every card the same (library 1.29.0) fixed it.
 
 ### Limitations and open questions
 
-- **The tufts are dark** against pale ground, and are not tinted to the ground beneath them.
+- **The tufts are not tinted to the ground beneath them,** so green grass stands out on pale, dry ground. (They rendered dark at first; the even card lighting of library 1.29.0 fixed that, and the evidence views were redone with it.)
 - **From 8 m the low tussocks read as dots.** They are meant for eye height.
 - **Verges are not planted:** there is no mapped verge polygon. Dunes need a mapped `dune` or `sand` class, and none of the three sites has one.
 - **Gardens are planted as the style says,** whatever really grows in them.
