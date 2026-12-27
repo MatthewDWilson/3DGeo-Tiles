@@ -250,6 +250,24 @@ Rule: date the **part the model shows**, not the building's foundation.
 
 ## 4. Freedom of panorama by country
 
+**The owner's direction (27 December 2026, hub #24):** freedom-of-panorama questions are decided
+by the Wikimedia Commons table, *Freedom of panorama by country (must allow commercial use)* [77].
+A building still in copyright may be represented in a product when the table's **Buildings**
+column shows ✓ for the country it stands in. The table already counts only exceptions that allow
+commercial use. Where it shows ✗ or ?, the working rule below stays: permission is needed. Our own
+reading of each statute (4.2) is kept as background and as a cross-check. Where the two differ,
+the Commons table decides, and the difference is noted in the landmark's record.
+
+On the Commons table as read on 27 December 2026 (page last edited 8 October 2026), **Buildings**
+shows ✓ for, among others, the United Kingdom, New Zealand, Australia, the United States, Canada,
+Ireland, Germany, Spain, the Netherlands, Belgium, Switzerland, Japan, China, India, Brazil,
+Mexico and Malaysia. It shows ✗ for France, Italy and South Africa. Check the live table, not this
+list, before each decision.
+
+This changes only the design-copyright check (section 1, check 3). It changes nothing about the
+model's own licence and provenance (checks 1 and 2), heritage laws (section 5.3), trademarks,
+or sacred and security-sensitive sites.
+
 ### 4.1 What it is and where it stops
 
 Freedom of panorama (FoP) is an exception in copyright law that lets people depict protected
@@ -338,8 +356,11 @@ How to read it:
 - **Japan** is the one country where the text plainly allows it. Belgium, Portugal, Poland and
   Austria are open-worded but untested, and the Atomium's owner still asserts rights despite the
   Belgian exception ([section 8](#8-worked-examples)).
-- So the working rule stays: **a landmark still in copyright needs permission**. FoP is a reason
-  to ask a lawyer about one building in one country, not a general pass.
+- That was the working rule of the first draft: **a landmark still in copyright needs permission**.
+  The owner's direction at the top of this section replaces it: the Commons table's Buildings
+  column decides. The statute readings above stay as background, and they show where the table
+  is generous (for example New Zealand, the United Kingdom and Switzerland, whose statutes list
+  pictures or exclude 3D copies).
 
 ## 5. Other rights
 
@@ -487,6 +508,11 @@ replacement is for public landmarks, not private houses in use.
   prohibited" without approval [73]. The Atomium's operator says its image needs permission "for
   commercial purposes or for non-profit use" [72]. Whether such a policy is enforceable is a legal
   question. Whether to pick that fight is the owner's decision. Default: **do not use**.
+- **Venue terms bind people on site, not open data.** The owner's ruling (27 December 2026, on
+  Carlisle Castle): where the project takes no photographs and flies no drones at the site, and
+  works only from open LiDAR, map data and its own generic looks, a venue's photography or drone
+  terms do not apply. They matter only for a third-party model whose capture may have broken them
+  (section 6).
 
 ## 6. Provenance check for each model
 
@@ -657,6 +683,8 @@ decision. "Models" refers to the rows in the [landmark table](3d-buildings-landm
 | **Atomium** (BEL, 1958) | In copyright. André Waterkeyn died 2005; the architects André and Jean Polak also count (death years not verified). Belgium's 2016 exception is open-worded [15]. | The operator states that every use of the image needs its permission [72], which sits badly with the 2016 exception. Past worldwide claims by the collecting society are reported. | Two (CC BY). | **Do not use** by default. A hard case: possible **use with conditions** after legal advice or with permission. |
 | **Burj Khalifa** (ARE) | In copyright (SOM; lead designer Adrian Smith, born 1944). No usable exception in UAE law (not verified against the statute). | Emaar prohibits use of its buildings' visuals in advertising, media or branding, including CGI [73]. | Three (CC0, CC BY). | **Do not use** without Emaar's permission. |
 
+| **Carlisle Castle** (GBR, 12th to 16th centuries; English Heritage guardianship) | Expired for the medieval fabric. The 19th- and 20th-century barracks may be in Crown copyright (not verified); the Commons table shows ✓ for buildings in the United Kingdom in any case [77]. | No English heritage-reproduction law found. English Heritage's photography and drone terms bind visitors; the project takes no photographs and flies no drones there, so they do not apply (owner, 27 December 2026). | One whole-castle model on Sketchfab, CC BY 4.0, with no description or capture method: provenance unknown, **do not use**. | **Owner's choice (hub #24):** plain LoD2 from Environment Agency LiDAR (OGL), plus an opt-in generic "fortified masonry" look with battlements in the GBR pack, applied by OSM tag (ADR 0133, proposed; schema PR to follow). No third-party model, for generality. |
+
 What the examples show:
 
 - The **clear yes** cases are old buildings, outside the heritage-law countries, with a clean
@@ -811,3 +839,4 @@ latest consolidation. Where a page could not be opened, the text above says "not
 74. Legal Tribune Online, report on BGH I ZR 67/23 (secondary): <https://www.lto.de/recht/nachrichten/n/izr6723-bgh-drohnen-urheberrecht-bilder-vg-bild-kunst>
 75. heise online, "Bundesgerichtshof: Freedom of panorama does not apply to all drone footage" (secondary): <https://heise.de/-9993735>
 76. Wikipedia, for life dates and construction dates (tertiary; re-check before a decision), for example: <https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)>
+77. Wikimedia Commons, "Commons:Freedom of panorama/table", read 27 December 2026 (page last edited 8 October 2026; permanent link oldid=1284646654): <https://commons.wikimedia.org/wiki/Commons:Freedom_of_panorama/table>
