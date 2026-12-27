@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "chn-tibet",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "chn-tibet",
  "name": "Tibet, China",
  "description": "Tibet: flat-roofed houses of whitewashed stone and earth with small black-framed windows, one to three storeys round courtyards (54% of households lived on one floor and 41% on two or three in 2010), sloping slate and shingle roofs in the wetter east, concrete village and town houses, very few blocks, and a stock nearly all built since 2000.",
  "evidence": {
   "survey": "docs/reference/building-styles/CHN-REGIONAL.md",
   "confidence": "low",
-  "note": "Regional pack drawn from chn-country 0.3.0 and the regional survey (CHN-REGIONAL.md, confidence low). Statistics (2010 census, households, chn-1 and chn-5; 2016 agricultural census, chn-9): the one-storey share of houses (one storey for 56.6% of the households in one- to three-storey buildings here, against 65.1% nationally) moves the country pack's 0.55 by the odds ratio to 0.46; it sets no_lidar storeys and the split between one-storey and taller house looks. Apartment heights move by the region's shares of households at four to six, seven to nine and ten or more storeys (4.4%, 0.2%, 0.1% against 18.4%, 6.1%, 2.8%). The house looks follow Tibet's 2010 structure shares (chn-1): brick-or-stone-and-timber 40.8% read as stone, other 24.5% read as earth, reinforced concrete 20.2% given to the concrete village house and mixed 14.5% to the brick house; the readings are the survey's, the split of the stone share between flat and sloping roofs is judgement. Taken over from the country pack: every retained look's colours (those of the commoner looks checked against 21 Wikimedia Commons photographs, docs/reference/building-styles/photos/CHN.md; the others judgement), windows, roofs and sizes, and the weights of shops, offices, towers, industry and the ratios between outbuildings. Judgement: the new regional looks (chn-tibetan-stone-house, chn-tibetan-earth-house, chn-tibetan-sloping-roof-house, chn-tibetan-row-house, chn-tibetan-trader-house, chn-tibetan-stone-farmhouse) and their weights unless their catalogue entry gives a statistic, the looks dropped as not occurring, and every roof-form share (no source counts roof forms). No photograph was viewed and no web request was made in drafting it. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Regional pack drawn from chn-country 0.3.0 and the regional survey (CHN-REGIONAL.md, confidence low). Statistics (2010 census, households, chn-1 and chn-5; 2016 agricultural census, chn-9): the one-storey share of houses (one storey for 56.6% of the households in one- to three-storey buildings here, against 65.1% nationally) moves the country pack's 0.55 by the odds ratio to 0.46; it sets no_lidar storeys and the split between one-storey and taller house looks. Apartment heights move by the region's shares of households at four to six, seven to nine and ten or more storeys (4.4%, 0.2%, 0.1% against 18.4%, 6.1%, 2.8%). The house looks follow Tibet's 2010 structure shares (chn-1): brick-or-stone-and-timber 40.8% read as stone, other 24.5% read as earth, reinforced concrete 20.2% given to the concrete village house and mixed 14.5% to the brick house; the readings are the survey's, the split of the stone share between flat and sloping roofs is judgement. Taken over from the country pack: every retained look's colours (those of the commoner looks checked against 21 Wikimedia Commons photographs, docs/reference/building-styles/photos/CHN.md; the others judgement), windows, roofs and sizes, and the weights of shops, offices, towers, industry and the ratios between outbuildings. Judgement: the new regional looks (chn-tibetan-stone-house, chn-tibetan-earth-house, chn-tibetan-sloping-roof-house, chn-tibetan-row-house, chn-tibetan-trader-house, chn-tibetan-stone-farmhouse) and their weights unless their catalogue entry gives a statistic, the looks dropped as not occurring, and every roof-form share (no source counts roof forms). No web request was made in drafting it. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of some looks were then checked against Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/CHN-TIBET.md), applied at half share as cell-grid readings; the other colours are still judgement or the country pack's."
  },
  "looks": {
   "detached_house": [
@@ -21,15 +21,27 @@
      "palette": [
       {
        "colour": "#f0ece4",
-       "weight": 0.5
+       "weight": 0.43
       },
       {
        "colour": "#e8e2d6",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#e4e2da",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d2d0c6",
+       "weight": 0.12
       },
       {
        "colour": "#ddd6c8",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#c0bcb0",
+       "weight": 0.05
       }
      ]
     },
@@ -109,15 +121,27 @@
      "palette": [
       {
        "colour": "#e8e2d6",
-       "weight": 0.4
+       "weight": 0.28
       },
       {
        "colour": "#c8b090",
-       "weight": 0.35
+       "weight": 0.18
+      },
+      {
+       "colour": "#d0bea4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b8a68f",
+       "weight": 0.15
       },
       {
        "colour": "#b89a6a",
-       "weight": 0.25
+       "weight": 0.12
+      },
+      {
+       "colour": "#9c8c70",
+       "weight": 0.12
       }
      ]
     },
@@ -574,15 +598,27 @@
      "palette": [
       {
        "colour": "#f0ece4",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#e8e2d6",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a8a86",
+       "weight": 0.13
       },
       {
        "colour": "#ddd6c8",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#e4e2da",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a08a70",
+       "weight": 0.07
       }
      ]
     },
@@ -2406,15 +2442,27 @@
      "palette": [
       {
        "colour": "#f0ece4",
-       "weight": 0.5
+       "weight": 0.43
       },
       {
        "colour": "#e8e2d6",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#e4e2da",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d2d0c6",
+       "weight": 0.12
       },
       {
        "colour": "#ddd6c8",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#c0bcb0",
+       "weight": 0.05
       }
      ]
     },

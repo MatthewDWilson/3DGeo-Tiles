@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "chn-yangtze",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "chn-yangtze",
  "name": "Yangtze basin and delta, China",
  "description": "The Yangtze basin and delta (Shanghai, Jiangsu, Zhejiang, Anhui, Jiangxi, Hubei, Hunan): two- and three-storey brick-and-concrete village houses with tiled fronts or hip roofs (42% of households in 2010; only 31% on one floor), white-walled houses under dark grey tile in the old towns, Shanghai's brick lane houses, walk-up slabs and towers, and steel sheds under blue roofs.",
  "evidence": {
   "survey": "docs/reference/building-styles/CHN-REGIONAL.md",
   "confidence": "medium",
-  "note": "Regional pack drawn from chn-country 0.3.0 and the regional survey (CHN-REGIONAL.md, confidence medium). Statistics (2010 census, households, chn-1 and chn-5; 2016 agricultural census, chn-9): the one-storey share of houses (one storey for 42.6% of the households in one- to three-storey buildings here, against 65.1% nationally) moves the country pack's 0.55 by the odds ratio to 0.33; it sets no_lidar storeys and the split between one-storey and taller house looks. Apartment heights move by the region's shares of households at four to six, seven to nine and ten or more storeys (20.4%, 4.1%, 2.7% against 18.4%, 6.1%, 2.8%). The earth looks scale with the adobe share of farm housing (0.02 against 0.04, chn-9) and the old courtyard look with the pre-1949 share of households (1.5% against 1.4%, chn-5); the farmhouses follow the one-storey share. Taken over from the country pack: every retained look's colours (those of the commoner looks checked against 21 Wikimedia Commons photographs, docs/reference/building-styles/photos/CHN.md; the others judgement), windows, roofs and sizes, and the weights of shops, offices, towers, industry and the ratios between outbuildings. Judgement: the new regional looks (chn-white-wall-house, chn-white-wall-terrace) and their weights unless their catalogue entry gives a statistic, the looks dropped as not occurring, and every roof-form share (no source counts roof forms). No photograph was viewed and no web request was made in drafting it. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Regional pack drawn from chn-country 0.3.0 and the regional survey (CHN-REGIONAL.md, confidence medium). Statistics (2010 census, households, chn-1 and chn-5; 2016 agricultural census, chn-9): the one-storey share of houses (one storey for 42.6% of the households in one- to three-storey buildings here, against 65.1% nationally) moves the country pack's 0.55 by the odds ratio to 0.33; it sets no_lidar storeys and the split between one-storey and taller house looks. Apartment heights move by the region's shares of households at four to six, seven to nine and ten or more storeys (20.4%, 4.1%, 2.7% against 18.4%, 6.1%, 2.8%). The earth looks scale with the adobe share of farm housing (0.02 against 0.04, chn-9) and the old courtyard look with the pre-1949 share of households (1.5% against 1.4%, chn-5); the farmhouses follow the one-storey share. Taken over from the country pack: every retained look's colours (those of the commoner looks checked against 21 Wikimedia Commons photographs, docs/reference/building-styles/photos/CHN.md; the others judgement), windows, roofs and sizes, and the weights of shops, offices, towers, industry and the ratios between outbuildings. Judgement: the new regional looks (chn-white-wall-house, chn-white-wall-terrace) and their weights unless their catalogue entry gives a statistic, the looks dropped as not occurring, and every roof-form share (no source counts roof forms). No web request was made in drafting it. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of some looks were then checked against Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/CHN-YANGTZE.md), applied at half share as cell-grid readings; the other colours are still judgement or the country pack's."
  },
  "looks": {
   "detached_house": [
@@ -431,15 +431,27 @@
      "palette": [
       {
        "colour": "#f0eeea",
-       "weight": 0.5
+       "weight": 0.4
       },
       {
        "colour": "#e8e6e0",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#e2e0da",
+       "weight": 0.13
+      },
+      {
+       "colour": "#d0c8b8",
+       "weight": 0.12
       },
       {
        "colour": "#d8d6d0",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#b0a490",
+       "weight": 0.1
       }
      ]
     },
@@ -481,15 +493,19 @@
      "fallback_palette": [
       {
        "colour": "#4a4a4c",
-       "weight": 0.5
+       "weight": 0.38
       },
       {
        "colour": "#5a5a58",
-       "weight": 0.3
+       "weight": 0.35
+      },
+      {
+       "colour": "#6a6866",
+       "weight": 0.17
       },
       {
        "colour": "#3a3a3c",
-       "weight": 0.2
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.3
@@ -952,15 +968,27 @@
      "palette": [
       {
        "colour": "#f0eeea",
-       "weight": 0.5
+       "weight": 0.4
       },
       {
        "colour": "#e8e6e0",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#e2e0da",
+       "weight": 0.13
+      },
+      {
+       "colour": "#d0c8b8",
+       "weight": 0.12
       },
       {
        "colour": "#d8d6d0",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#b0a490",
+       "weight": 0.1
       }
      ]
     },
@@ -1002,15 +1030,19 @@
      "fallback_palette": [
       {
        "colour": "#4a4a4c",
-       "weight": 0.5
+       "weight": 0.38
       },
       {
        "colour": "#5a5a58",
-       "weight": 0.3
+       "weight": 0.35
+      },
+      {
+       "colour": "#6a6866",
+       "weight": 0.17
       },
       {
        "colour": "#3a3a3c",
-       "weight": 0.2
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.3
