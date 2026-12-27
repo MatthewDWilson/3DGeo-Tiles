@@ -42,8 +42,9 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
-from three_dgeo_tiles.buildings import colour, landmarks
+from three_dgeo_tiles.buildings import colour, landmarks, looks_colour
 from three_dgeo_tiles.buildings import parapet as parapet_mod
+from three_dgeo_tiles.buildings import porch as porch_mod
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings import templates as tpl_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
@@ -285,14 +286,42 @@ def _pack_look(
                 else balcony_fallback_colour(facade)
             )
             choices["balcony"] = {"form": str(balcony.get("form", "open")), "colour": colour}
+    porch = look.get("porch")
+    if porch and porch.get("kind") in porch_mod.KINDS:  # ADR 0141; no draw, so no stream
+        choices["porch"] = porch_choice(porch, look.get("trim"), facade, roof)
     choices["pack"] = style.pack_id
     choices["look"] = str(look["id"])
     choices["wall_material"] = str(look["wall"]["material"])
     return facade, roof
 
 
+def porch_choice(
+    porch: Mapping[str, Any], trim: Mapping[str, Any] | None, facade: str, roof: tuple[int, ...]
+) -> dict[str, Any]:
+    """What a building records of its look's porch (ADR 0141): the kind, the look's
+    numbers where it gives them, and the two colours. The slab of a porch or veranda is
+    the roof colour, and of a canopy or arcade the trim; posts are the trim, and an
+    arcade's piers the wall colour. Trim is the gallery's (ADR 0115): a fixed colour, or
+    the wall colour with its lightness shifted."""
+    kind = str(porch["kind"])
+    wall_rgb = looks_colour.rgb_of(facade)
+    trim_hex = looks_colour.hex_of(looks_colour.tone(trim, wall_rgb, looks_colour.TRIM_DEFAULT))
+    roof_hex = "#{:02x}{:02x}{:02x}".format(*(int(v) for v in roof[:3]))
+    out: dict[str, Any] = {
+        "kind": kind,
+        "slab": roof_hex if kind in ("porch", "veranda") else trim_hex,
+        "post": facade[:7] if kind == "arcade" else trim_hex,
+    }
+    for key in ("depth_m", "width_share"):
+        if key in porch:
+            out[key] = float(porch[key])
+    return out
+
+
 #: Footprints within this distance of a building may be in the way of its balconies (m).
 BALCONY_REACH_M = 2.0
+#: The same for porches, whose canopies and arcades reach further (m).
+PORCH_REACH_M = 6.5
 #: Neighbouring footprints are shrunk by this before the test (m).
 BALCONY_OVERLAP_M = 0.3
 #: A balcony without a palette is the wall colour times this (ADR 0139).
@@ -1138,6 +1167,52 @@ def balcony_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
     return v if isinstance(v, Mapping) and v.get("form") in balcony_mod.FORMS else None
 
 
+def porch_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    """The porch recorded in a building's ``style_choices`` (ADR 0141), or None."""
+    sc = row.get("style_choices")
+    if not sc:
+        return None
+    v = (json.loads(sc) if isinstance(sc, str) else sc).get("porch")
+    return v if isinstance(v, Mapping) and v.get("kind") in porch_mod.KINDS else None
+
+
+def _porch_parts(
+    row: Mapping[str, Any],
+    walls: FloatArray,
+    origin: FloatArray,
+    base: float,
+    wall: WallTexture,
+    cfg: Mapping[str, Any] | None,
+    anchor: Anchor,
+    transformer: Any,
+    stats: list[dict[str, Any]] | None,
+) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
+    """ENU positions, normals and colours of the building's porch (ADR 0141), or None;
+    as :func:`_balcony_parts`, with the slab and the posts each in its recorded colour."""
+    spec = porch_spec(row)
+    if stats is None or spec is None or row.get("_official"):
+        return None
+    edge = row.get("door_edge")
+    if edge is not None:
+        edge = (edge[0] - origin[0], edge[1] - origin[1], edge[2] - origin[0], edge[3] - origin[1])
+    clear = row.get("_porch_clear")
+    if clear is not None:
+        clear = shapely.affinity.translate(clear, -origin[0], -origin[1])
+    tris, part, st = porch_mod.porch_triangles(
+        walls, base, wall.bay_m, wall.storey_m, edge, spec,
+        keep_clear=clear, cfg=cfg or walls_mod.DEFAULTS,
+    )  # fmt: skip
+    stats.append({"feature_id": row["feature_id"], **st})
+    if not len(tris):
+        return None
+    world = tris.reshape(-1, 3) + np.array([origin[0], origin[1], 0.0])
+    p = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n = n / np.linalg.norm(n, axis=1, keepdims=True)
+    palette = np.asarray([hex_rgba(str(spec["slab"])), hex_rgba(str(spec["post"]))], dtype=np.uint8)
+    return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.repeat(palette[part], 3, axis=0)
+
+
 def _balcony_parts(
     row: Mapping[str, Any],
     walls: FloatArray,
@@ -1189,13 +1264,15 @@ def _tile_glb(
     door: Mapping[str, Any] | None = None,
     parapets: list[dict[str, Any]] | None = None,
     balconies: list[dict[str, Any]] | None = None,
+    porches: list[dict[str, Any]] | None = None,
 ) -> tuple[Box, int]:
     """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id.
 
     With ``parapets`` (a list that gains one QA entry per building), buildings whose
     look has a parapet get it drawn in the wall colour (ADR 0137). With ``balconies``
     (likewise) and ``texturing``, buildings that drew balconies get them on the street
-    front (ADR 0139); they need the facade fit, so an untextured tile has none.
+    front (ADR 0139); they need the facade fit, so an untextured tile has none. ``porches``
+    likewise, for the porch at the door (ADR 0141).
 
     With ``texturing``, walls carry the facade texture of their group over the facade
     colour, and roofs the procedural texture of their pattern over the roof colour
@@ -1205,7 +1282,16 @@ def _tile_glb(
     items = sorted(items, key=lambda t: t[0]["feature_id"])
     if texturing is not None:
         return _textured_tile_glb(
-            path, items, anchor, transformer, texturing, encoding, door, parapets, balconies
+            path,
+            items,
+            anchor,
+            transformer,
+            texturing,
+            encoding,
+            door,
+            parapets,
+            balconies,
+            porches,
         )
     pos, nrm, col, fids = [], [], [], []
     for i, (row, mesh, roof) in enumerate(items):
@@ -1269,6 +1355,7 @@ def _textured_tile_glb(
     door: Mapping[str, Any] | None = None,
     parapets: list[dict[str, Any]] | None = None,
     balconies: list[dict[str, Any]] | None = None,
+    porches: list[dict[str, Any]] | None = None,
 ) -> tuple[Box, int]:
     keys = [
         "walls", *(f"walls-{g}" for g in sorted(tx.groups)),
@@ -1348,6 +1435,17 @@ def _textured_tile_glb(
             d["fid"].append(np.full(len(ba[0]), i, dtype=np.int64))
             d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(ba[0]), 1)))
             d["col"].append(ba[2])
+        po = _porch_parts(
+            row, q[~is_roof], origin, float(mesh.xyz[:, 2].min()), wall, tx.walls_cfg,
+            anchor, transformer, porches,
+        )  # fmt: skip
+        if po is not None:
+            d = parts[wall_key]
+            d["pos"].append(po[0])
+            d["nrm"].append(po[1])
+            d["fid"].append(np.full(len(po[0]), i, dtype=np.int64))
+            d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(po[0]), 1)))
+            d["col"].append(po[2])
         dp = _door_parts(row, door, anchor, transformer)
         if dp is not None:
             d = parts["doors"]
@@ -1733,6 +1831,13 @@ class BuildingsStage:
                 "max_overhang": TEMPLATE_MAX_OVERHANG,
                 "min_rectangularity": tpl_mod.MIN_RECTANGULARITY,
             }
+            if style.pack_has_porch:  # ADR 0141: only where a look of the pack has one
+                extra["porch"] = {
+                    "version": porch_mod.PORCH_VERSION,
+                    "reach_m": PORCH_REACH_M,
+                    "overlap_m": BALCONY_OVERLAP_M,
+                    "trim_default": looks_colour.TRIM_DEFAULT,
+                }
             if style.pack_has_balcony:  # ADR 0139: only where a look of the pack has them
                 extra["balcony"] = {
                     "version": balcony_mod.BALCONY_VERSION,
@@ -2195,6 +2300,25 @@ class BuildingsStage:
                     )
                     if not blocked.is_empty:
                         records[i]["_balcony_clear"] = blocked
+        # ADR 0141: porches likewise, with a longer reach.
+        porch_qa: list[dict[str, Any]] | None = None
+        wanting = [i for i, r in enumerate(records) if porch_spec(r)]
+        if wanting and textured:
+            porch_qa = []
+            pgeoms = np.asarray([r["geometry"] for r in records], dtype=object)
+            ptree = shapely.STRtree(pgeoms)
+            for i in wanting:
+                around = [
+                    int(j)
+                    for j in ptree.query(pgeoms[i], predicate="dwithin", distance=PORCH_REACH_M)
+                    if int(j) != i
+                ]
+                if around:
+                    in_the_way = shapely.buffer(
+                        shapely.union_all(pgeoms[sorted(around)]), -BALCONY_OVERLAP_M
+                    )
+                    if not in_the_way.is_empty:
+                        records[i]["_porch_clear"] = in_the_way
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):
                 uri = content_uri(cell)
@@ -2204,6 +2328,7 @@ class BuildingsStage:
                     door=bstyle.get("door") if cell.level == leaf else None,
                     parapets=parapet_qa if cell.level == leaf else None,
                     balconies=balcony_qa if cell.level == leaf else None,
+                    porches=porch_qa if cell.level == leaf else None,
                 )  # fmt: skip
                 contents[cell] = TileContent(uri, box)
                 sizes[uri] = size
@@ -2229,6 +2354,23 @@ class BuildingsStage:
                 "capped": sum(bool(e["capped"]) for e in parapet_qa),
                 "triangles": sum(e["triangles"] for e in parapet_qa),
                 "by_building": sorted(parapet_qa, key=lambda e: e["feature_id"]),
+            }
+        if porch_qa is not None:
+            no_porch: dict[str, int] = {}
+            kinds: dict[str, int] = {}
+            for e in porch_qa:
+                if e["why_none"]:
+                    no_porch[e["why_none"]] = no_porch.get(e["why_none"], 0) + 1
+                else:
+                    kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
+            qa["porches"] = {
+                "buildings": len(porch_qa),
+                "drawn": sum(e["triangles"] > 0 for e in porch_qa),
+                "by_kind": dict(sorted(kinds.items())),
+                "posts": sum(e["posts"] for e in porch_qa),
+                "none_because": dict(sorted(no_porch.items())),
+                "triangles": sum(e["triangles"] for e in porch_qa),
+                "triangles_max": max((e["triangles"] for e in porch_qa), default=0),
             }
         if balcony_qa is not None:
             no_balcony: dict[str, int] = {}

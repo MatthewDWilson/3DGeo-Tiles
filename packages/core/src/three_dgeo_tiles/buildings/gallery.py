@@ -19,7 +19,6 @@ Shapes come from :mod:`three_dgeo_tiles.buildings.templates`. ``gallery.json`` r
 
 from __future__ import annotations
 
-import colorsys
 import io
 import json
 import shutil
@@ -36,6 +35,7 @@ from three_dgeo_tiles.buildings import packs as packs_mod
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings import templates as tp
 from three_dgeo_tiles.buildings import walls as walls_mod
+from three_dgeo_tiles.buildings.looks_colour import hex_of, rgb_of, shifted, tone
 from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, TextureSpec, build_glb
 
 FloatArray = npt.NDArray[np.float64]
@@ -103,32 +103,6 @@ class GalleryError(ValueError):
 
 
 # -- colour ----------------------------------------------------------------------------------
-
-
-def rgb_of(colour: str) -> tuple[float, float, float]:
-    return int(colour[1:3], 16) / 255, int(colour[3:5], 16) / 255, int(colour[5:7], 16) / 255
-
-
-def hex_of(rgb: Sequence[float]) -> str:
-    r, g, b = (round(255 * min(max(float(v), 0.0), 1.0)) for v in rgb)
-    return f"#{r:02x}{g:02x}{b:02x}"
-
-
-def shifted(rgb: Sequence[float], lightness: float) -> tuple[float, float, float]:
-    """``rgb`` with its HLS lightness moved by ``lightness`` (ADR 0115: trim, frames and
-    joints are given relative to the wall colour)."""
-    h, li, s = colorsys.rgb_to_hls(*rgb)
-    return colorsys.hls_to_rgb(h, min(max(li + lightness, 0.0), 1.0), s)
-
-
-def tone(
-    spec: Mapping[str, Any] | None, wall: Sequence[float], default: float
-) -> tuple[float, float, float]:
-    """A trim or frame colour: a fixed ``colour``, else the wall colour shifted by
-    ``lightness`` (``default`` without a spec)."""
-    if spec and "colour" in spec:
-        return rgb_of(spec["colour"])
-    return shifted(wall, float((spec or {}).get("lightness", default)))
 
 
 # -- the preview cell --------------------------------------------------------------------------
