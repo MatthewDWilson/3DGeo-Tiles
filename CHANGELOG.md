@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.198.0] — 2026-12-28
+
+- Flowering grass tufts show their heads in the viewer (ADR 0135): the vegetation layer's phenology table carries `flower_flag` when the style gives grass tufts a flowering share above 0 (`groundcover.tufts.flowering_share`), as it already does when a near tree has flowers. No shipped style sets that key, so no product changes.
+
 ## [0.195.0] — 2026-12-27
 
 - Grass tufts on open ground (workstream H, ADR 0135): a new opt-in `groundcover` stage and layer place the tree library's grass, tussock and flax tufts in the land classes a style lists (`groundcover.tufts.by_land`) and beside water, clear of buildings, roads, paths and water. Each model's share of flowering tufts is set in the style. Hard budgets (400 tufts and 12,000 triangles in a tile, 60,000 tufts in a site) thin evenly. A level-3 tile holds the tall clumps and a tenth of the rest, and tiles two levels finer hold the others, so the full density loads only from near. No shipped style has the section, and products without it are unchanged.
