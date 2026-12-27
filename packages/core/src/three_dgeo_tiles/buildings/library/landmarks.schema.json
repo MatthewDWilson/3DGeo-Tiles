@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "3DGeo-Tiles generic landmark looks (ADR 0136)",
+ "description": "Library-wide looks by OpenStreetMap tag, tried after a style pack's own landmark_looks. Each entry has the form of a pack's landmark_looks entry; the definitions are pack.schema.json's, by reference.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "version",
+  "looks"
+ ],
+ "properties": {
+  "format": {
+   "const": 1
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+  },
+  "description": {
+   "type": "string"
+  },
+  "looks": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 32,
+   "items": {
+    "$ref": "pack.schema.json#/properties/landmark_looks/items"
+   }
+  }
+ }
+}

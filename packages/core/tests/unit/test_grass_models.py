@@ -14,10 +14,11 @@ NAMES = sorted(gm.FORMS)
 
 @pytest.mark.parametrize("name", NAMES)
 def test_tufts_are_a_few_cards(name: str) -> None:
-    """Tens of triangles a tuft (hub #47): cards, not blades."""
+    """Tens of triangles a tuft (hub #47): cards, not blades; each leaf card has a back
+    twin (lighting (b)), so up to twice the first draft's 60."""
     m = gm.tuft(name)
     tris = sum(len(p.indices) // 3 for p in m.parts)
-    assert 4 <= tris <= 60, (name, tris)
+    assert 8 <= tris <= 120, (name, tris)
     for p in m.parts:
         assert p.name in MATERIALS or p.name.startswith(FLOWER_PREFIX), p.name
         assert np.isfinite(p.positions).all()
@@ -108,3 +109,24 @@ def test_fallback_blades_rise_from_the_bottom_of_the_image() -> None:
     alpha = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"))[:, :, 3] > 127
     top, *_, bottom = np.array_split(alpha, 4, axis=0)
     assert bottom.mean() > top.mean()
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_leaf_cards_have_up_lit_back_twins(name: str) -> None:
+    """The owner's lighting choice (b), hub #47, 27 Dec 2026: single-sided leaf
+    materials, each card with a back twin facing the other way, both leaning up."""
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    m = gm.tuft(name)
+    for p in m.parts:
+        if not p.name.startswith("leaves_"):
+            continue
+        assert inst.MATERIALS[p.name].get("double_sided") is False
+        quads = p.positions.reshape(-1, 2, 4, 3)  # (front, back) pairs
+        normals = p.normals.reshape(-1, 2, 4, 3)
+        assert (normals[..., 1] > 0.5).all()  # both lean up
+        front, back = normals[:, 0, 0], normals[:, 1, 0]
+        horiz = front[:, [0, 2]] * back[:, [0, 2]]
+        assert (horiz.sum(axis=1) <= 1e-6).all()  # facing opposite ways across the card
+        gap = np.linalg.norm(quads[:, 0] - quads[:, 1], axis=2)
+        assert gap.min() > 0 and np.ptp(gap) < 1e-3 * gap.max()  # one small, even offset

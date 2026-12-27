@@ -354,6 +354,7 @@
     {"name": "triodia_hummock_flowering", "source": "generated", "leaf": "grass_triodia_hummock", "bark": "broadleaf", "shapes": ["desert_shrub"], "species": [], "variant_of": "triodia_hummock", "evergreen": true, "by_shape": false},
     {"name": "tussock_red", "source": "generated", "leaf": "grass_tussock_red", "bark": "broadleaf", "shapes": ["desert_shrub"], "species": ["Chionochloa", "Chionochloa rubra", "Chionochloa rigida", "Chionochloa flavescens"], "evergreen": true, "by_shape": false},
     {"name": "tussock_red_flowering", "source": "generated", "leaf": "grass_tussock_red", "bark": "broadleaf", "shapes": ["desert_shrub"], "species": [], "variant_of": "tussock_red", "evergreen": true, "by_shape": false, "flower": {"part": "flower_tussock_red", "profile": "grass-tussock-red"}},
-    {"name": "tussock_silver", "source": "generated", "leaf": "grass_tussock_silver", "bark": "broadleaf", "shapes": ["desert_shrub"], "species": ["Poa cita"], "evergreen": true, "by_shape": false, "flower": {"part": "flower_tussock_silver", "profile": "grass-tussock-silver"}}
+    {"name": "tussock_silver", "source": "generated", "leaf": "grass_tussock_silver", "bark": "broadleaf", "shapes": ["desert_shrub"], "species": ["Poa cita"], "evergreen": true, "by_shape": false, "flower": {"part": "flower_tussock_silver", "profile": "grass-tussock-silver"}},
+    {"name": "ohia", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Metrosideros polymorpha"], "height_m": [0, 30], "evergreen": true, "by_shape": false, "blossom_card": "ohia", "crown_palette": [{"colour": "#536130", "weight": 2}, {"colour": "#465036", "weight": 1}, {"colour": "#6E7856", "weight": 1}]}
   ]
 }

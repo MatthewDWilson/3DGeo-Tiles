@@ -2,6 +2,18 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.30.0]
+
+- **ʻŌhiʻa lehua (*Metrosideros polymorpha*) for the Hilo test site** (owner, hub #24, 27 Dec 2026: "Can we add the ʻōhiʻa species to our inventory?"): impl's generated form `ohia` (`nz_models.ohia`, seed 7), species-only (`by_shape: false`), built to the M12 agent's sourced form report (USDA Silvics of North America; Little & Skolmen, *Common Forest Trees of Hawaii*; NPS Hawaiʻi Volcanoes; Cole et al. 2025 and others).
+  - About 18 m tall on one upright trunk (2-3 stems in about one tree in five), with an open, irregular crown of leaf tufts on stiff, ascending, much-forked limbs, a few dead lower stubs and occasional aerial roots. Narrower and less dense than the pōhutukawa dome, with no limbs on the ground.
+  - Lehua blossom card `ohia` (profile `metrosideros-polymorpha`): scarlet-red, #C83C3A (median of Commons photos of lehua: a CC0 close-up from Kauaʻi and Forest and Kim Starr's Hawaiʻi Volcanoes photos, CC BY 3.0), redder and less blue than the pōhutukawa's crimson, mid-March to June in Hawaiʻi.
+  - Crown colours (`crown_palette`) photo-sampled from the same sources: glabrous leaf #536130 (weight 2), crown at distance #465036 (1), and a lighter grey-leaved crown #6E7856 (1), standing in for the pubescent form (photo median #828A71, darkened because the tint multiplies the card). Not drawn yet: the red liko flush on new shoots (#C8564F in photos), which needs a per-tree seasonal flush.
+  - *M. polymorpha* now draws `ohia`, not `pohutukawa_dome`, through the model's species list; taxa 1.21.0 adds a species rule (`broad_round`, evergreen) in place of the genus's `umbrella_spreading`.
+
+## [1.29.0]
+
+- **Grass tufts lit from above** (owner, hub #47, 27 Dec 2026: lighting option (b)): every grass leaf card gets a back twin 2 cm behind it, and both cards' normals lean 60% upwards. The `leaves_grass_*` materials are single-sided, so CesiumJS no longer negates the normal on the back face of a double-sided card. Before this, the vertical cards caught little light under a high sun and drew dark olive. Heads and flowers are unchanged. Only the 15 grass models' geometry changes; their textures are unchanged.
+
 ## [1.28.0]
 
 - **Grass tufts stand upright in glTF viewers:** the tuft cards and strips (`grass_models`) now run texture v from 1 at the base to 0 at the tip, matching glTF's convention (v = 0 is the image's top row) and the grass cards, whose bases are at the bottom of the image. Before this they drew upside down in CesiumJS, with the tips at the ground and the heads at the base (found by the procgen agent). Only the 15 grass models' geometry changes; their textures are unchanged.

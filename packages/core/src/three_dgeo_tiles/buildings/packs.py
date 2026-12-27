@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -22,7 +22,16 @@ import jsonschema
 LIBRARY_DIR = Path(__file__).resolve().parent / "library"
 LIBRARY_NAME = "building-styles"
 #: Files a build would read, listed in ``library.lock``.
-LOCKED_GLOBS = ("VERSION", "materials.json", "shared.json", "national/*.json", "packs/*.json")
+LOCKED_GLOBS = (
+    "VERSION",
+    "materials.json",
+    "shared.json",
+    "landmarks.json",
+    "national/*.json",
+    "packs/*.json",
+)
+#: ADR 0136: the generic landmark looks, tried after a pack's own (optional file).
+LANDMARKS_FILE = "landmarks.json"
 WEIGHT_TOL = 0.011
 #: ADR 0115 section 3: few looks per archetype, because each costs texture bytes in a tile.
 MAX_LOOKS = 7
@@ -36,12 +45,23 @@ def library_version(library: Path = LIBRARY_DIR) -> str:
     return (library / "VERSION").read_text(encoding="utf-8").strip()
 
 
+def _validator(schema: Path) -> jsonschema.Draft202012Validator:
+    """A validator for ``schema`` that resolves references to its sibling schemas by file
+    name (``landmarks.schema.json`` reuses ``pack.schema.json``'s definitions; ADR 0136)."""
+    from referencing import Registry, Resource
+
+    registry: Registry[Any] = Registry().with_resources(
+        (p.name, Resource.from_contents(json.loads(p.read_text(encoding="utf-8"))))
+        for p in sorted(schema.parent.glob("*.schema.json"))
+    )
+    doc = json.loads(schema.read_text(encoding="utf-8"))
+    return jsonschema.Draft202012Validator(doc, registry=registry)
+
+
 def _load(path: Path, schema: Path) -> dict[str, Any]:
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
-        jsonschema.Draft202012Validator(json.loads(schema.read_text(encoding="utf-8"))).validate(
-            doc
-        )
+        _validator(schema).validate(doc)
     except json.JSONDecodeError as e:
         raise PackError(f"{path.name}: not JSON: {e}") from e
     except jsonschema.ValidationError as e:
@@ -144,6 +164,36 @@ def _check_look(look: Mapping[str, Any], lw: str, need: Callable[[str, str, str]
         raise PackError(f"{lw}.typical: a pitched roof form needs 'pitch_deg'")
 
 
+def _need(materials: Mapping[str, Mapping[str, Any]]) -> Callable[[str, str, str], None]:
+    def need(name: str, kind: str, where: str) -> None:
+        mat = materials.get(name)
+        if mat is None or mat["kind"] != kind:
+            raise PackError(f"{where}: {name!r} is not a {kind} material in materials.json")
+
+    return need
+
+
+def _check_landmarks(
+    entries: Sequence[Mapping[str, Any]], where: str, need: Callable[[str, str, str], None]
+) -> None:
+    ids = [e["id"] for e in entries]
+    if len(set(ids)) != len(ids):
+        raise PackError(f"{where} ids must be unique")
+    for e in entries:
+        _check_look(e["look"], f"{where}.{e['id']}", need)
+
+
+def load_landmarks(library: Path = LIBRARY_DIR) -> list[dict[str, Any]]:
+    """The generic landmark looks (ADR 0136), checked against their schema and the
+    materials like a pack's own; an empty list when the library has none."""
+    path = library / LANDMARKS_FILE
+    if not path.is_file():
+        return []
+    entries = list(_load(path, library / "landmarks.schema.json")["looks"])
+    _check_landmarks(entries, LANDMARKS_FILE, _need(load_materials(library)))
+    return entries
+
+
 def check_pack(pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any]]) -> None:
     """Cross-checks the schema cannot express: the id matches the region, look ids are
     unique in their list, weights and shares sum to 1, and every material exists and is
@@ -151,11 +201,7 @@ def check_pack(pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any
     pid = str(pack["id"])
     if pack["region"] != pid:
         raise PackError(f"{pid}: 'region' must equal 'id' (one pack per survey region)")
-
-    def need(name: str, kind: str, where: str) -> None:
-        mat = materials.get(name)
-        if mat is None or mat["kind"] != kind:
-            raise PackError(f"{where}: {name!r} is not a {kind} material in materials.json")
+    need = _need(materials)
 
     for key, looks in pack["looks"].items():
         where = f"{pid}: looks.{key}"
@@ -165,12 +211,7 @@ def check_pack(pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any
         _shares(where, [float(look["weight"]) for look in looks])
         for look in looks:
             _check_look(look, f"{where}.{look['id']}", need)
-    landmarks = pack.get("landmark_looks") or []
-    ids = [e["id"] for e in landmarks]
-    if len(set(ids)) != len(ids):
-        raise PackError(f"{pid}: landmark_looks ids must be unique")
-    for e in landmarks:  # ADR 0133
-        _check_look(e["look"], f"{pid}: landmark_looks.{e['id']}", need)
+    _check_landmarks(pack.get("landmark_looks") or [], f"{pid}: landmark_looks", need)  # ADR 0133
     for key, nl in (pack.get("no_lidar") or {}).items():
         where = f"{pid}: no_lidar.{key}"
         _shares(f"{where}.storeys", [float(v) for v in nl["storeys"].values()])
@@ -193,6 +234,8 @@ def load_pack(pack_id: str, library: Path = LIBRARY_DIR) -> dict[str, Any]:
         raise PackError(f"{path.name}: its 'id' is {pack['id']!r}")
     pack["looks"] = resolve_looks(pack, load_shared(library, pack_id[:3]))
     check_pack(pack, load_materials(library))
+    # ADR 0136: tried after the pack's own landmark_looks; in the pack's hash below
+    pack["generic_landmarks"] = load_landmarks(library)
     return pack
 
 
@@ -214,15 +257,22 @@ def lock_text(library: Path = LIBRARY_DIR) -> str:
 
 
 @cache
-def pack_sha256(pack_id: str) -> str:
-    """The pack's hash for a fingerprint: its own file, the materials and the shared
-    looks it draws on."""
-    entries = lock_entries()
+def pack_sha256(pack_id: str, library: Path = LIBRARY_DIR) -> str:
+    """The pack's hash for a fingerprint: its own file, the materials, the shared looks
+    it draws on and the generic landmark looks (ADR 0136; nothing while the library has
+    none, so hashes from before that file are unchanged)."""
+    entries = lock_entries(library)
     key = f"packs/{pack_id}.json"
     if key not in entries:
         raise PackError(f"unknown building style pack {pack_id!r}")
     national = entries.get(f"national/{pack_id[:3]}.json", "")
-    parts = entries[key] + entries["materials.json"] + entries.get("shared.json", "") + national
+    parts = (
+        entries[key]
+        + entries["materials.json"]
+        + entries.get("shared.json", "")
+        + national
+        + entries.get(LANDMARKS_FILE, "")
+    )
     return hashlib.sha256(parts.encode()).hexdigest()
 
 

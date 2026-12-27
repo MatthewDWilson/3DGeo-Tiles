@@ -295,6 +295,30 @@
             "lane_gap_m": {"type": "number", "exclusiveMinimum": 0},
             "collector_edges_min_m": {"type": "number", "minimum": 0},
             "local_edges_min_m": {"type": "number", "minimum": 0, "description": "Local roads at least this wide get edge lines (issue #31)."},
+            "parking": {
+              "description": "Optional kerbside parking strips (workstream H, ADR 0129): on a street measured kerb to kerb (ADR 0128) with room beside its traffic lanes, a line strip_m in from each edge, and marks across the strip every bay_m on the bay_classes. A rule, not an observation; mapped parking on the road record wins. true takes the defaults; an object overrides them. In no shipped style.",
+              "oneOf": [
+                {"type": "boolean"},
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "lanes": {"type": "integer", "minimum": 1, "maximum": 6, "description": "Traffic lanes assumed on a street (default 2)."},
+                    "lane_m": {"type": "number", "minimum": 2.5, "maximum": 4.5, "description": "Width kept for each traffic lane (default 3.25)."},
+                    "strip_m": {"type": "number", "minimum": 1.5, "maximum": 3.5, "description": "Width of a parking strip (default 2.2)."},
+                    "min_strip_m": {"type": "number", "minimum": 1.5, "maximum": 3.5, "description": "Room needed on each side beside the lanes (default 2.0)."},
+                    "max_side_diff_m": {"type": "number", "minimum": 0, "maximum": 5, "description": "A street whose two measured gutters differ by more than this about the mapped centreline gets no strip (default 1.0)."},
+                    "end_clear_m": {"type": "number", "minimum": 0, "maximum": 30, "description": "No strip this close to a junction (default 6)."},
+                    "line": {"enum": ["dashed", "solid"], "description": "The line between the traffic lane and the strip (default dashed)."},
+                    "dash_m": {"type": "number", "exclusiveMinimum": 0},
+                    "gap_m": {"type": "number", "exclusiveMinimum": 0},
+                    "bay_m": {"type": "number", "minimum": 4, "maximum": 10, "description": "Length of a bay (default 6)."},
+                    "bay_classes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}, "description": "Road classes whose strips are divided into bays (default tertiary, secondary, primary, trunk)."},
+                    "classes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}, "description": "Road classes that get strips (default: every marked class but the divided ones)."}
+                  }
+                }
+              ]
+            },
             "crossings": {
               "description": "Optional mapped pedestrian crossings (workstream H, ADR 0119): each crossing point of the infrastructure source whose tags say how it is marked is painted on the marked road it lies on. zebra: bars along the road, bar_m wide with gap_m between, depth_m long. lines: two lines line_m wide across the road, depth_m apart at their outer edges. In no shipped style.",
               "type": "object",
