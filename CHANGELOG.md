@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.198.0] — 2026-12-27
+
+- Roads read mapped lanes and kerbside parking (workstream H, ADR 0131, second part; asked for by the owner): where the style has parking strips on and the lock has the OpenStreetMap tags source, a road takes its mapped `lanes` count in place of the two-lane assumption, and `parking:left`, `parking:right` and `parking:both` decide each side's strip. A lane count that would need lanes narrower than 2.5 m is set aside and counted. A road that read a tag credits `osm.way_tags`. Products without strips, or from a lock without the source, are unchanged.
+
 ## [0.197.0] — 2026-12-27
 
 - OpenStreetMap tags source (workstream H, ADR 0131; asked for by the owner): the optional source `osm.way_tags` (adapter `overpass`, role `osm_tags`) fetches the allow-listed tags of roads and of buildings and landmark areas from the Overpass API at a date pinned in the lock. The features stage writes them as `osm_tags.parquet` and `osm_areas.parquet`, joined to Overture records by the OpenStreetMap id each record names. Only cleaned content is cached, without contributor details. In no shipped profile; a lock without the source builds as before, with the same features fingerprint.
