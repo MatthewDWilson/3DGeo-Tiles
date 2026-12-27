@@ -99,3 +99,133 @@ def test_blank_uv_is_plain_wall(pattern: str, window: float, tmp_path: object) -
     row = int((-v % 1.0) * size)  # v_texture from the bottom
     px = img[size - 1 - row, int(u * size)].mean()
     assert px > 0.85 * 255, f"{pattern}: {px:.0f}"
+
+
+def _uv_before_refactor(
+    tri: np.ndarray,
+    base: float,
+    bay_m: float,
+    storey_m: float,
+    *,
+    party: shapely.Geometry | None = None,
+    blank: tuple[float, float] | None = None,
+    cfg: dict = w.DEFAULTS,
+) -> tuple[np.ndarray, dict[str, int]]:
+    """``fitted_wall_uv`` as it was before ``fitted_wall_spans`` was split out (0.200.0),
+    kept to check that the refactor changed no texture coordinate."""
+    k = len(tri)
+    out = np.zeros((k, 3, 2))
+    counts = {"faces": 0, "plain_narrow": 0, "plain_party": 0}
+    if not k:
+        return out, counts
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    norm = np.linalg.norm(n, axis=1)
+    nz = np.abs(n[:, 2]) / np.where(norm > 1e-12, norm, 1.0)
+    t = np.column_stack([-n[:, 1], n[:, 0]])
+    tl = np.linalg.norm(t, axis=1, keepdims=True)
+    t = np.where(tl > 1e-9, t / np.where(tl > 1e-9, tl, 1.0), [1.0, 0.0])
+    s = np.einsum("kvi,ki->kv", tri[:, :, :2], t)
+    z = tri[:, :, 2]
+    vertical = (nz <= float(cfg["vertical_max_nz"])) & (norm > 1e-12)
+    # Fallback (non-vertical): metres, as before ADR 0078.
+    out[..., 0] = s / bay_m
+    out[..., 1] = -(z - base) / storey_m
+    if not vertical.any():
+        return out, counts
+    idx = np.flatnonzero(vertical)
+    label = w._faces(tri[idx], t[idx], float(cfg["face_angle_deg"]), float(cfg["face_offset_m"]))
+    counts["faces"] = int(label.max()) + 1
+    tops, lengths = [], []
+    span: dict[int, tuple[float, float]] = {}
+    for f in range(counts["faces"]):
+        sel = idx[label == f]
+        lo, hi = float(s[sel].min()), float(s[sel].max())
+        span[f] = (lo, hi)
+        lengths.append(hi - lo)
+        tops.append(float(z[sel].max()))
+    long_tops = [tp for tp, ln in zip(tops, lengths, strict=True) if ln >= bay_m] or tops
+    eaves = max(min(long_tops) - base, 1e-6)
+    storeys = max(1, round(eaves / storey_m))
+    v_scale = storeys / eaves
+    min_len = float(cfg["min_bay_share"]) * bay_m
+    plain = np.zeros(k, dtype=bool)
+    for f in range(counts["faces"]):
+        sel = idx[label == f]
+        lo, hi = span[f]
+        length = hi - lo
+        if length < min_len:
+            plain[sel] = True
+            counts["plain_narrow"] += len(sel)
+            continue
+        bays = max(1, round(length / bay_m))
+        out[sel, :, 0] = (s[sel] - lo) / length * bays
+        out[sel, :, 1] = -(z[sel] - base) * v_scale
+    if party is not None and not party.is_empty:
+        centres = tri[idx, :, :2].mean(axis=1)
+        d = shapely.distance(party, shapely.points(centres))
+        near = idx[d <= float(cfg["party_reach_m"])]
+        counts["plain_party"] = int((~plain[near]).sum())
+        plain[near] = True
+    if blank is not None and plain.any():
+        out[plain] = blank
+    return out, counts
+
+
+def _cases() -> list[tuple[str, np.ndarray, dict]]:
+    rng = np.random.default_rng(7)
+    out: list[tuple[str, np.ndarray, dict]] = [
+        ("box", _box(10.3, 7.4, 6.4), {}),
+        (
+            "party",
+            _box(12.0, 8.0, 9.1),
+            {"party": shapely.LineString([(12, 0), (12, 8)]), "blank": (0.1, -0.12)},
+        ),
+        (
+            "narrow",
+            np.concatenate([_box(10.0, 1.2, 5.0), _wall(0, 0, 0.4, 0, 0, 5)]),
+            {"blank": (0.25, -0.2)},
+        ),
+        ("floor only", np.array([[[0.0, 0, 0], [3, 0, 0], [0, 3, 0.2]]]), {}),
+    ]
+    for i in range(6):
+        a = rng.uniform(0, np.pi)
+        c, s = np.cos(a), np.sin(a)
+        t = _box(*rng.uniform([6, 4, 3], [40, 25, 30]))
+        top, far = t[..., 2].max(), t[..., 0].max()
+        gable = np.array([[[0, 0, top], [far, 0, top], [far / 2, 0, top + 2.5]]])
+        t = np.concatenate([t, gable, [[[0, 0, 0], [3, 0, 0], [0, 3, 0.2]]]])
+        r = t.copy()
+        r[..., 0] = c * t[..., 0] - s * t[..., 1] + 100.0 * i
+        r[..., 1] = s * t[..., 0] + c * t[..., 1] - 50.0
+        out.append((f"turned {i}", r, {"blank": (0.02, -0.12)} if i % 2 else {}))
+    return out
+
+
+@pytest.mark.parametrize(("name", "tri", "kw"), _cases(), ids=[c[0] for c in _cases()])
+def test_spans_refactor_left_every_coordinate_as_it_was(name: str, tri, kw: dict) -> None:
+    base = float(tri[..., 2].min())
+    uv, counts = w.fitted_wall_uv(tri, base, 3.2, 2.9, **kw)
+    uv0, counts0 = _uv_before_refactor(tri, base, 3.2, 2.9, **kw)
+    assert np.array_equal(uv, uv0) and counts == counts0
+
+
+def test_spans_describe_the_faces_the_uv_fits() -> None:
+    tri = _box(10.3, 7.4, 6.4)
+    fit = w.fitted_wall_spans(tri, 0.0, 3.0, 3.0)
+    assert fit is not None and fit.storeys == 2 and fit.eaves_m == pytest.approx(6.4)
+    assert [f.bays for f in fit.faces] == [3, 2, 3, 2]
+    assert [round(f.length, 6) for f in fit.faces] == [10.3, 7.4, 10.3, 7.4]
+    for f in fit.faces:  # a point of the face from its span, and an outward normal
+        mid = (f.lo + f.hi) / 2
+        x = mid * f.along[0] + f.offset * f.normal[0]
+        y = mid * f.along[1] + f.offset * f.normal[1]
+        pts = tri[f.triangles][..., :2].reshape(-1, 2)
+        assert np.abs((pts - [x, y]) @ np.array(f.normal)).max() < 1e-9
+        out = np.array([x, y]) + 0.5 * np.array(f.normal)
+        assert not (0 < out[0] < 10.3 and 0 < out[1] < 7.4)
+        assert f.top == pytest.approx(6.4)
+    # a face too short for a window has no bay; no vertical triangle, no fit
+    narrow = w.fitted_wall_spans(_wall(0, 0, 0.4, 0, 0, 5), 0.0, 3.0, 3.0)
+    assert narrow is not None and [f.bays for f in narrow.faces] == [0]
+    assert w.fitted_wall_spans(np.array([[[0.0, 0, 0], [3, 0, 0], [0, 3, 0.2]]]), 0, 3, 3) is None
+    assert w.fitted_wall_spans(np.zeros((0, 3, 3)), 0, 3, 3) is None
