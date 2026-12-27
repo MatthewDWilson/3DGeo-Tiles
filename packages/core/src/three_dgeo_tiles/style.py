@@ -222,16 +222,32 @@ class Style:
         weights = _normalise([float(lk["weight"]) for lk in kept], f"{pid}: looks")
         return list(zip(kept, weights, strict=True))
 
-    def pack_landmark(self, tags: Mapping[str, str] | None) -> tuple[int, Mapping[str, Any]] | None:
-        """The style pack's landmark look for a footprint with OSM ``tags`` (ADR 0133),
-        as ``(entry index, entry)``; None without a pack, an entry or a match."""
+    def pack_landmark(
+        self, tags: Mapping[str, str] | None
+    ) -> tuple[str, int, Mapping[str, Any]] | None:
+        """The landmark look for a footprint with OSM ``tags``, as ``(source, index,
+        entry)``: the style pack's own ``landmark_looks`` first (ADR 0133; source
+        ``"pack"``), then the library's generic ones (ADR 0136; ``"generic"``), the index
+        counted within its source. None without a pack, an entry or a match."""
         pid = self.pack_id
         if pid is None or not tags:
             return None
         from three_dgeo_tiles.buildings import landmarks
 
-        entries = building_pack(pid, self.pack_sha256).get("landmark_looks") or ()
-        return landmarks.match(entries, tags)
+        pack = building_pack(pid, self.pack_sha256)
+        for source, key in (("pack", "landmark_looks"), ("generic", "generic_landmarks")):
+            hit = landmarks.match(pack.get(key) or (), tags)
+            if hit is not None:
+                return source, hit[0], hit[1]
+        return None
+
+    def pack_has_landmarks(self) -> bool:
+        """Whether any landmark look could apply: a pack is chosen and it, or the
+        library's generic list, has entries (ADR 0133, 0136)."""
+        if self.pack_id is None:
+            return False
+        pack = building_pack(self.pack_id, self.pack_sha256)
+        return bool(pack.get("landmark_looks") or pack.get("generic_landmarks"))
 
     @functools.cached_property
     def pack_sha256(self) -> str | None:

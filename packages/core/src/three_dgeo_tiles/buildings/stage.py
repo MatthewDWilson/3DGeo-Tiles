@@ -239,13 +239,17 @@ def _pack_look(
     entry of the pack's ``landmark_looks`` takes that entry's look with no draw (the
     ``pack-look`` stream is not used), whatever its class list; its colours are drawn
     as for any look. Recorded as ``look_by`` ``"landmark"`` with the entry's index, and
-    the look's ``parapet`` is passed on for the facade code."""
+    the look's ``parapet`` is passed on for the facade code. The library's generic
+    landmark looks (ADR 0136) are tried after the pack's own; ``landmark_source`` says
+    which (``"pack"`` or ``"generic"``), and the index counts within it."""
     landmark = style.pack_landmark(tags)
     if landmark is not None:
-        look = landmark[1]["look"]
+        source, index, entry = landmark
+        look = entry["look"]
         choices["look_by"] = "landmark"
-        choices["landmark_index"] = landmark[0]
-        choices["landmark_id"] = str(landmark[1]["id"])
+        choices["landmark_source"] = source
+        choices["landmark_index"] = index
+        choices["landmark_id"] = str(entry["id"])
         if look.get("parapet"):
             choices["parapet"] = dict(look["parapet"])
     else:
@@ -1713,14 +1717,10 @@ class BuildingsStage:
                     "cfg": dict(arch_cfg),
                     "register": regs[n_g + k],
                 }
-        # ADR 0133: OSM tags for the pack's landmark looks, only when it lists any and
-        # the features stage has an OSM areas table
+        # ADR 0133, 0136: OSM tags for landmark looks, only when the pack or the
+        # library's generic list has any and the features stage has an OSM areas table
         tags_of: dict[str, dict[str, str]] = {}
-        if (
-            style.pack_id is not None
-            and building_pack(style.pack_id, style.pack_sha256).get("landmark_looks")
-            and "osm_areas" in feats.outputs
-        ):
+        if style.pack_has_landmarks() and "osm_areas" in feats.outputs:
             areas = gpd.read_parquet(feats.dir / feats.outputs["osm_areas"]["file"])
             props = (
                 gdf["source_properties"]

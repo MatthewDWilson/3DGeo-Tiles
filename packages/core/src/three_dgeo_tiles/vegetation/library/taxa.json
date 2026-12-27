@@ -1,7 +1,7 @@
 {
  "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
- "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon).",
- "version": "1.20.0",
+ "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon). Added in 1.22.0 (OSM tree-tag survey, QLever osm-planet snapshot to 2026-12-26; owner, hub #41): crown forms for 21 tagged genera that resolved to nothing, and genus fixes for synonyms (Cerasus, Aria, Cormus, Camphora) and common names mapped as genus tags (Pear, Apple, Oak, Linde and others).",
+ "version": "1.22.0",
  "forms": {
   "araucaria_tiered": {
    "description": "Symmetric conifer with horizontal whorled tiers",
@@ -404,6 +404,10 @@
   },
   "Metrosideros excelsa": {
    "form": "umbrella_spreading"
+  },
+  "Metrosideros polymorpha": {
+   "form": "broad_round",
+   "leaf": "E"
   },
   "Pinus pinea": {
    "form": "umbrella_pine"
@@ -2103,6 +2107,90 @@
   "Cotylelobium": {
    "form": "tall_emergent",
    "leaf": "E"
+  },
+  "Azadirachta": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Areca": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Toona": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Elaeagnus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Averrhoa": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Chionanthus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Gevuina": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Cedrela": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cotinus": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Litchi": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Mespilus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Tetradium": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Spondias": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Allocasuarina": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Buxus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Phillyrea": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Triadica": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cladrastis": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cananga": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Myrica": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Psidium": {
+   "form": "small_multistem",
+   "leaf": "E"
   }
  },
  "genus_fixes": {
@@ -2124,7 +2212,28 @@
   "Colophosperum": "Colophospermum",
   "Embotrium": "Embothrium",
   "Embothryum": "Embothrium",
-  "Rheedia": "Garcinia"
+  "Rheedia": "Garcinia",
+  "Cerasus": "Prunus",
+  "Aria": "Sorbus",
+  "Cormus": "Sorbus",
+  "Camphora": "Cinnamomum",
+  "Pear": "Pyrus",
+  "Apple": "Malus",
+  "Crabapple": "Malus",
+  "Cherry": "Prunus",
+  "Olive": "Olea",
+  "Oak": "Quercus",
+  "Willow": "Salix",
+  "Maple": "Acer",
+  "Pine": "Pinus",
+  "Spruce": "Picea",
+  "Hackberry": "Celtis",
+  "Platane": "Platanus",
+  "Linde": "Tilia",
+  "Tilla": "Tilia",
+  "Mangueira": "Mangifera",
+  "Abacateiro": "Persea",
+  "Coconut": "Cocos"
  },
  "species_fixes": {
   "Abies banksiana": "Pinus banksiana",

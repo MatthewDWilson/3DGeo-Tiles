@@ -588,6 +588,7 @@ def test_landmark_look_by_tags_before_the_class_draw(
     f, r, ch = appearance(s, *args, {"historic": "castle"})
     assert ch["look"] == "keep" and ch["look_by"] == "landmark" and ch["landmark_index"] == 0
     assert ch["landmark_id"] == "fortified-masonry" and ch["wall_material"] == "keep-wall"
+    assert ch["landmark_source"] == "pack"
     assert ch["parapet"] == {"form": "crenellated", "height_m": 1.2, "thickness_m": 0.6}
     assert f == (0x8A, 0x3B, 0x2E, 255) or "facade_palette_colour" in ch  # jitter allowed
     assert r == (0x5A, 0x5A, 0x5A, 255)
@@ -600,3 +601,45 @@ def test_landmark_look_by_tags_before_the_class_draw(
     assert house["look"] == "keep"
     # without a pack the tags change nothing
     assert appearance(synth.plain, *args, {"historic": "castle"}) == appearance(synth.plain, *args)
+
+
+def test_generic_landmark_looks_after_the_packs_own(
+    synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR 0136: the library's generic list is tried after the pack's own entries; the
+    first match wins, recorded with its source and its index within that source."""
+    church = {"id": "church", "match": {"building": ["church", "chapel"]},
+              "look": _look("nave", 1.0, ["#8c8a84"], "#4a4f55")}  # fmt: skip
+    generic_castle = {**CASTLE, "id": "castle",
+                      "look": _look("grey-keep", 1.0, ["#8e8e86"], "#55585c")}  # fmt: skip
+    monkeypatch.setitem(
+        style_mod._PACKS,
+        (PACK_ID, SYNTH_SHA),
+        {**SYNTH_PACK, "landmark_looks": [CASTLE], "generic_landmarks": [church, generic_castle]},
+    )
+    s = synth.pack
+    assert s.pack_has_landmarks()
+    args = ("bldg:g:1", "industrial", (9, 9, 9, 255), False, None, None)
+    _, _, ch = appearance(s, *args, {"historic": "castle"})  # the pack's own wins
+    assert (ch["landmark_source"], ch["landmark_index"], ch["look"]) == ("pack", 0, "keep")
+    _, _, ch = appearance(s, *args, {"building": "chapel"})  # only the generic list has it
+    assert (ch["landmark_source"], ch["landmark_index"], ch["landmark_id"]) == (
+        "generic",
+        0,
+        "church",
+    )
+    assert ch["look"] == "nave" and ch["look_by"] == "landmark"
+    for tags in ({"building": "house"}, None):  # no match: the class draw, as before
+        assert appearance(s, *args, tags) == appearance(s, *args)
+
+
+def test_no_landmark_lookup_without_entries_or_a_pack(
+    synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setitem(style_mod._PACKS, (PACK_ID, SYNTH_SHA), dict(SYNTH_PACK))
+    assert not synth.pack.pack_has_landmarks()
+    assert synth.pack.pack_landmark({"historic": "castle"}) is None
+    monkeypatch.setitem(
+        style_mod._PACKS, (PACK_ID, SYNTH_SHA), {**SYNTH_PACK, "generic_landmarks": [CASTLE]}
+    )
+    assert synth.pack.pack_has_landmarks()
