@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "ind-himalaya",
- "version": "0.1.2",
+ "version": "0.2.0",
  "region": "ind-himalaya",
  "name": "Western Himalaya, India",
  "description": "Jammu and Kashmir, Ladakh, Himachal Pradesh and Uttarakhand: two-storey hill houses of rubble stone or timber-laced stone under slate and stone-slab gables, newer plastered houses under painted corrugated-sheet gables, flat-roofed concrete and bare-brick houses in the valleys and towns, stepped bazaar rows and concrete blocks along hill roads.",
@@ -3431,5 +3431,110 @@
     }
    }
   ]
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "temple-himalayan",
+   "match": {
+    "building": [
+     "temple",
+     "shrine",
+     "monastery"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "temple-himalayan",
+    "label": "Himalayan Buddhist temple or monastery",
+    "weight": 1.0,
+    "eras": "1000-now",
+    "note": "Whitewash and maroon walls with ochre bands and flat roofs with gold trim: Tibetan, Ladakhi and Sikkimese gompas. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours are judgement.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#ece8e0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6e2a24",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9a35a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a8378",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.3
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 3.5,
+     "width": 0.25,
+     "height": 0.35,
+     "sill_m": 1.0,
+     "frame_m": 0.08,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6e2a24",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c08a2e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6e6a62",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5c4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8913c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   }
+  }
+ ]
 }

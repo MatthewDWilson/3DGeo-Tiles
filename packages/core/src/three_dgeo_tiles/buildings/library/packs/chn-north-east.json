@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "chn-north-east",
- "version": "0.1.2",
+ "version": "0.2.0",
  "region": "chn-north-east",
  "name": "North-east China",
  "description": "North-east China (Liaoning, Jilin, Heilongjiang): single-storey, south-facing red-brick village houses under tile or coated-steel roofs (56% of households lived on one floor in 2010 and almost none in two or three storeys), the most seven- to nine-storey brick and concrete slabs in the country among six-storey walk-ups and newer towers, and steel sheds under red and blue roofs.",
@@ -3270,5 +3270,112 @@
     27
    ]
   }
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "temple-east-asia",
+   "match": {
+    "building": [
+     "temple",
+     "shrine",
+     "pagoda"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "temple-east-asia",
+    "label": "East Asian temple or shrine",
+    "weight": 1.0,
+    "eras": "600-now",
+    "note": "Vermilion and dark timber walls with white plaster, grey tile roofs and deep eaves: Chinese, Japanese, Korean and Vietnamese temples and shrines. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours from the Commons photo check of the generic look (refs lm-temple), the readings for this region, with judgement.",
+    "wall": {
+     "material": "timber_frame_infill",
+     "palette": [
+      {
+       "colour": "#9e4637",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b645a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8e4dc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#946952",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6e3c3b",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 4.5,
+     "width": 0.3,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c2a1e",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a3628",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.7,
+      "timber_shingle": 0.15,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#77787e",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4b4e52",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a1a0aa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 1.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 18.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    }
+   }
+  }
+ ]
 }

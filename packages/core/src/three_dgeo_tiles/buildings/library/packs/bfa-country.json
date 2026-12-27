@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "bfa-country",
- "version": "0.3.2",
+ "version": "0.4.0",
  "region": "bfa-country",
  "name": "Burkina Faso",
  "description": "Country-wide draft, revised from the survey. One-storey houses of banco or cement block under low sheet roofs (four households in five under sheet; banco walls for half the country but a fifth in Ouagadougou), with plastered block houses and villas in the towns, rows of rented rooms, and earth compounds, round huts and flat earth roofs in the villages.",
@@ -3445,5 +3445,104 @@
     "weight": 0.06
    }
   ]
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "mosque-sahel",
+   "match": {
+    "building": [
+     "mosque"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "mosque-sahel",
+    "label": "Sahel earth mosque",
+    "weight": 1.0,
+    "eras": "1300-now",
+    "note": "Mud brick and earth render, flat earth roofs, no dome: Mali and Burkina Faso. Towers and timber spikes (toron) are not drawn. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours from the Commons photo check of the generic look (refs lm-mosque), the readings for this region, with judgement.",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a7906f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b9a27e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f7458",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c4ad87",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 4.0,
+     "width": 0.12,
+     "height": 0.2,
+     "sill_m": 1.5,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      1
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3628",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "gravel": 0.7,
+      "concrete_slab": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a7906f",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8f7458",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 24.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   }
+  }
+ ]
 }
