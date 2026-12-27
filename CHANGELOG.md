@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.204.0] — 2026-12-28
+
+- Tree library 1.31.0 (taxa 1.22.0): crown forms for 21 more genera and genus fixes for synonyms and common names, from a survey of OpenStreetMap tree tags (owner, hub #41). Tags that resolve to nothing fall from 2.9% to 1.5% of species tags and from 2.5% to 0.9% of genus tags. No model changes.
+
 ## [0.203.0] — 2026-12-27
 
 - Docs: the grass tuft evidence redone with the even card lighting of library 1.29.0 (0.198.0). The three sites were rebuilt and the views re-rendered; ADR 0135, the street-realism findings and STATUS now say the dark tufts are fixed. No code or product change.
