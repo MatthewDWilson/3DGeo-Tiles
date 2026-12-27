@@ -115,7 +115,6 @@ def test_schema_accepts_a_landmark_look_and_checks_it() -> None:
         _validate(_pack_with([wrong_mat]))
 
 
-<<<<<<< HEAD
 SHIPPED_LANDMARKS = {"gbr-northern-england": ["fortified-masonry"]}
 
 
@@ -137,8 +136,3 @@ def test_gbr_castle_look_skips_ruins_mounds_and_country_houses() -> None:
         "palace",
     }
     assert entry["look"]["parapet"]["form"] == "crenellated"
-=======
-def test_no_shipped_pack_lists_landmark_looks_yet() -> None:
-    for pid in packs.pack_ids():
-        assert "landmark_looks" not in packs.load_pack(pid), pid
->>>>>>> origin/main
