@@ -11,12 +11,8 @@ import pytest
 import shapely
 
 from three_dgeo_tiles.groundcover import place
-from three_dgeo_tiles.groundcover.stage import (
-    GroundcoverStage,
-    check_models,
-    tuft_entries,
-    variants_of,
-)
+from three_dgeo_tiles.groundcover.models import check_models, tuft_entries, variants_of
+from three_dgeo_tiles.groundcover.stage import GroundcoverStage
 from three_dgeo_tiles.style import StyleError, load_style, validate_style
 from three_dgeo_tiles.tiles.stage import TilesStage
 from three_dgeo_tiles.tiles.tileset import LAYERS

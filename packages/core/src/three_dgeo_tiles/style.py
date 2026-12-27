@@ -438,7 +438,7 @@ def validate_style(doc: Mapping[str, Any], schema: Mapping[str, Any]) -> None:
 
 def _validate_groundcover(spec: Mapping[str, Any]) -> None:
     """``groundcover`` names only the tree library's tuft models (ADR 0135)."""
-    from three_dgeo_tiles.groundcover.stage import check_models
+    from three_dgeo_tiles.groundcover.models import check_models
 
     try:
         check_models(spec)
