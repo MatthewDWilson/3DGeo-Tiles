@@ -2,9 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.201.0] — 2026-12-27
+## [0.203.0] — 2026-12-27
 
 - Docs: the grass tuft evidence redone with the even card lighting of library 1.29.0 (0.198.0). The three sites were rebuilt and the views re-rendered; ADR 0135, the street-realism findings and STATUS now say the dark tufts are fixed. No code or product change.
+
+## [0.201.0] — 2026-12-28
+
+- Flowering grass tufts show their heads in the viewer (ADR 0135): the vegetation layer's phenology table carries `flower_flag` when the style gives grass tufts a flowering share above 0 (`groundcover.tufts.flowering_share`), as it already does when a near tree has flowers. No shipped style sets that key, so no product changes.
 
 ## [0.200.0] — 2026-12-28
 
