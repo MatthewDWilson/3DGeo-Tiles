@@ -19,7 +19,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Grass tufts stand upright (library 1.28.0): the grass cards' texture coordinates ran the wrong way for glTF, which reads v = 0 from the image's top row, so the tufts drew upside down in the viewer (found by the workstream H agent's first placed tufts). The cards and strap leaves now run v from 1 at the base to 0 at the tip. No product places grass yet, so no product changes. Library relock by the M12 agent: only the 15 grass models' buffers change.
 
-## [0.196.0] — 2026-12-27
+## [0.193.0] — 2026-12-27
 
 - Landmark looks (ADR 0133) follow-ups for the OpenStreetMap tags source (ADR 0131): of several OSM records a footprint's sources name, the first that is in the `osm_areas` table supplies its tags (a record can name a relation before its way), and a building whose look the tags chose lists the `osm_tags` source in its `licence_refs`. No product changes: no build has the table yet.
 
