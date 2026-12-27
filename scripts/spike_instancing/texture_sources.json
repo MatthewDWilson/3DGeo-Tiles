@@ -6191,23 +6191,35 @@
   {
    "file": "bark_zelkova.png",
    "kind": "bark",
-   "description": "Japanese zelkova (Zelkova serrata) trunk, University of Ljubljana Botanical Garden: smooth grey bark flaking in patches to show buff and orange-tan under-bark",
-   "title": "Zelkova serrata in Ljubljana BG (1).jpg",
+   "description": "Japanese zelkova (Zelkova serrata) trunk, Hirai, Edogawa, Tokyo (iNaturalist research grade, 2 Dec 2021): smooth grey bark flaking in small patches to show orange under-bark; crop of the lit centre of the trunk; photographed in low, golden winter sun, so the mean colour is set to a neutral steel-grey (UConn: orange inner bark over a steel-gray base; the RGB target is an ESTIMATE)",
+   "title": "iNaturalist photo 171156091",
    "crop": [
     0.3,
-    0.58,
-    0.74,
-    0.87
+    0.25,
+    0.8,
+    0.63
    ],
    "tile": "separable",
-   "page": "https://commons.wikimedia.org/wiki/File:Zelkova_serrata_in_Ljubljana_BG_(1).jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Zelkova_serrata_in_Ljubljana_BG_%281%29.jpg",
-   "sha1": "0dac4fdf0be3b9bfa9492caab23bcd6c392a648d",
-   "width": 2640,
-   "height": 3960,
+   "page": "https://www.inaturalist.org/observations/102395939",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171156091/original.jpeg",
+   "sha1": "e552c5f8c45033d7d8cc001d144943b20f8bf11a",
+   "width": 1536,
+   "height": 2048,
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
-   "author": "Tournasol7"
+   "author": "Marco Mussita",
+   "source": "iNaturalist",
+   "observation": "https://www.inaturalist.org/observations/102395939",
+   "observer": "belvedere04",
+   "photo_id": 171156091,
+   "quality_grade": "research",
+   "attribution": "(c) Marco Mussita, some rights reserved (CC BY)",
+   "sha1_note": "computed on download (28 Dec 2026); iNaturalist publishes no checksum; licence read from the photo record (license_code cc-by) via /v1/observations/102395939",
+   "mean_colour": [
+    138,
+    132,
+    122
+   ]
   },
   {
    "file": "leaf_chamaecyparis.png",
@@ -6232,23 +6244,35 @@
   {
    "file": "bark_chamaecyparis.png",
    "kind": "bark",
-   "description": "Lawson cypress (Chamaecyparis lawsoniana) trunk, Eastwoodhill Arboretum, Gisborne (Auckland Museum AK298969): reddish-brown bark in long, stringy, vertical ridges",
-   "title": "Chamaecyparis lawsoniana (A.Murray bis) Parl. (AM AK298969-2).jpg",
+   "description": "Lawson cypress (Chamaecyparis lawsoniana, Port Orford cedar) trunk, Josephine County, Oregon (iNaturalist research grade, 28 Sep 2017): reddish-brown bark in long, stringy, shredding vertical ridges; crop of the left half of the trunk, without the lichen and the resin streak; the grey weathered plates are toned toward the reddish-brown of the fresh inner ridges (mean colour an ESTIMATE)",
+   "title": "iNaturalist photo 10985511",
    "crop": [
-    0.42,
-    0.3,
-    0.8,
-    0.58
+    0.12,
+    0.4,
+    0.55,
+    0.72
    ],
    "tile": "separable",
-   "page": "https://commons.wikimedia.org/wiki/File:Chamaecyparis_lawsoniana_(A.Murray_bis)_Parl._(AM_AK298969-2).jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Chamaecyparis_lawsoniana_%28A.Murray_bis%29_Parl._%28AM_AK298969-2%29.jpg",
-   "sha1": "b5d3d72de7fa05958a32bf96f6b6f2d5daedf33a",
+   "page": "https://www.inaturalist.org/observations/8281936",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/10985511/original.jpg",
+   "sha1": "3f7722a54d812145788732c917ffbabe416887ba",
    "width": 1536,
    "height": 2048,
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
-   "author": "Ewen Cameron"
+   "author": "John Brew",
+   "source": "iNaturalist",
+   "observation": "https://www.inaturalist.org/observations/8281936",
+   "observer": "brewbooks",
+   "photo_id": 10985511,
+   "quality_grade": "research",
+   "attribution": "(c) John Brew, some rights reserved (CC BY)",
+   "sha1_note": "computed on download (28 Dec 2026); iNaturalist publishes no checksum; licence read from the photo record (license_code cc-by) via /v1/observations/8281936",
+   "mean_colour": [
+    128,
+    100,
+    88
+   ]
   }
  ]
 }
