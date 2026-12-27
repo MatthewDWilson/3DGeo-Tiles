@@ -79,7 +79,7 @@ A mapped lane count that would need lanes narrower than 2.5 m is the mismatch: i
 
 **On a road with a strip,** `reconstruction_method` says "kerbside parking strip where OpenStreetMap maps parking, width by rule" where a side with a strip has mapped parking, and "by rule" otherwise. A road that read a lane count or a parking tag lists `osm.way_tags` in its `licence_refs`.
 
-**This part is a second pull request,** after the parking strips (ADR 0129, PR #233) and the source (PR #234), because it changes the code they add.
+**This part is a second pull request,** after the parking strips (ADR 0129, PR #233) and the source (PR #234), because it changes the code they add. It waits for the owner's look, because it changes the markings of products that have strips on and a lock with the source.
 
 ### QA
 
