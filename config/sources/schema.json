@@ -241,6 +241,7 @@
             "building_register",
             "canopy_height_grid",
             "osm_tags",
+            "osm_boundaries",
             "admin_boundaries"
           ],
           "title": "Role",

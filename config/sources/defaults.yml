@@ -938,6 +938,19 @@ sources:
     required: false
     params: {}
 
+  # Country, subdivision and region codes of the area, for choosing a regional style
+  # where none is named (ADR 0142). Optional, and listed in no shipped profile.
+  - id: osm.boundaries
+    adapter: overpass
+    role: osm_boundaries
+    title: "OpenStreetMap administrative boundaries in the area (Overpass API, pinned date)"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors (ODbL)"
+    required: false
+    params:
+      levels: [2, 4, 5, 6]
+
   - id: proj.nzgeoid2016
     adapter: local_file
     role: geoid
