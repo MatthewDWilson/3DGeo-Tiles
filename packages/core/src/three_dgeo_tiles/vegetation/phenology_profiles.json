@@ -687,14 +687,14 @@
     "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
    ],
    "blossom": {
-    "colour": "#870A0C",
+    "colour": "#C8102E",
     "start": -80,
     "end": 11,
     "strength": 1.0,
     "tint": "none",
     "anchor": "solstice",
-    "words": "dull red tubular flowers along the kōrari",
-    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+    "words": "bright red tubular flowers on a black kōrari",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour: bright red on a black stem (owner, hub #47, 01:50 UTC 27 Dec 2026); the hex is an estimate"
    },
    "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
   },
