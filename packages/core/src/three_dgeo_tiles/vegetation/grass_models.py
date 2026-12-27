@@ -191,7 +191,6 @@ def _cross(a: F, b: F) -> F:
 #: A card's texture coordinates, base then tip: glTF puts v = 0 at the image's top row,
 #: and the grass cards (the photo cards and :func:`_blades`) have their base at the
 #: bottom of the image and the tips at the top, so the base is v = 1 and the tip v = 0.
-#: (``tiered_models._CARD_UV`` runs the other way, for leaf textures with no up.)
 _CARD_UV_UP = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]])
 
 

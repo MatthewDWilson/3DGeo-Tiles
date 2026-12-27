@@ -2,9 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.214.0] — 2026-12-28
+## [0.213.0] — 2026-12-28
 
 - How to add or improve a building style pack (workstream I; asked for by the owner on hub #41): `docs/ADD-A-STYLE-PACK.md` covers using a pack through a style, improving one, a new region by ISO 3166-2 codes, a new country, landmark looks, the checks and the lock, the palette sheet and gallery, sources and licence, and sending a pull request. The library README no longer says that nothing reads it, and `docs/ADD-A-LOCATION.md` links the guide. Documentation only.
+## [0.212.0] — 2026-12-28
+
+- Sources: when a new lock is made (`acquire` without `--lock`, and API jobs), an optional source that resolves but then fails to download, such as with an HTTP 504 or a timeout, is left out of the lock with a warning and listed as skipped, as a source that fails to resolve already was. Before, it stopped the whole run and no lock was written (found by the workstream H agent on a new Auckland area, with `demuzere.lcz_v3`). A required source still stops the run, and acquiring an existing lock stays strict, because the lock pins the product.
+
+## [0.211.0] — 2026-12-28
+
+- Tree library 1.32.0: tree leaf cards stand the right way up in CesiumJS and other glTF viewers (texture v = 0 is the image's top row). 35 generated models (the Phase 2 agent's card, spray, frond and fan-blade builders) and all 229 exported models (the EZ-Tree exporter and the jacaranda converter, by the M12 agent) change only their leaf UVs. Grass was fixed in 1.28.0.
 
 ## [0.210.0] — 2026-12-28
 

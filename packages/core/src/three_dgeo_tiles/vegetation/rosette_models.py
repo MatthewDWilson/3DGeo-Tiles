@@ -39,8 +39,9 @@ def ribbon(b: Builder, mat: str, pts: F, width: npt.ArrayLike, keel: float = 0.0
     """A leaf as a ribbon along ``pts`` (n x 3), lying across the horizontal (its normal
     near up), ``width`` per point. With ``keel`` (radians), the two halves rise from the
     midrib in a V, as palm and fern leaflets do, so the leaf shows from the side too
-    (ADR 0090). UV: u across (0..1, midrib at 0.5), v along (0 at the base, 1 at the
-    tip)."""
+    (ADR 0090). UV: u across (0..1, midrib at 0.5), v along (1 at the base, 0 at the
+    tip: glTF's v = 0 is the image's top row, and the leaf images have their stem at the
+    bottom)."""
     n = len(pts)
     w = np.broadcast_to(np.asarray(width, dtype=np.float64), (n,))
     tang = np.gradient(pts, axis=0)
@@ -55,7 +56,7 @@ def ribbon(b: Builder, mat: str, pts: F, width: npt.ArrayLike, keel: float = 0.0
         pos += [pts[k] - side * half * ca + nn * half * sa, pts[k],
                 pts[k] + side * half * ca + nn * half * sa]  # fmt: skip
         nrm += [_unit(nn * ca + side * sa), nn, _unit(nn * ca - side * sa)]
-        v = k / (n - 1)
+        v = 1.0 - k / (n - 1)
         uv += [[0.0, v], [0.5, v], [1.0, v]]
     tris = []
     for k in range(n - 1):
@@ -73,14 +74,15 @@ def arch(base: F, d: F, length: float, sag: float, n: int = 7) -> F:
 
 def fan_blade(b: Builder, c: F, fwd: F, radius: float, rng: np.random.Generator) -> None:
     """A palmate blade: a 160° sector of ``radius`` around ``fwd`` from its centre ``c``,
-    cupped and drooping toward the rim. UV: the centre at (0.5, 0), the rim at v = 1."""
+    cupped and drooping toward the rim. UV: the centre at (0.5, 1), the image's bottom,
+    where the fan image's ribs meet; the rim towards v = 0."""
     side = np.cross(fwd, UP)
     side = _unit(side) if vm.norm(side) > 1e-6 else np.array([1.0, 0.0, 0.0])
     nn = _unit(np.cross(side, fwd))
     na, nr = 9, 3
     half = math.radians(80)
     droop = rng.uniform(0.15, 0.3) * radius
-    pos, nrm, uv = [c.copy()], [nn], [[0.5, 0.0]]
+    pos, nrm, uv = [c.copy()], [nn], [[0.5, 1.0]]
     for i in range(1, nr + 1):
         r = i / nr
         for j in range(na):
@@ -88,7 +90,7 @@ def fan_blade(b: Builder, c: F, fwd: F, radius: float, rng: np.random.Generator)
             p = c + radius * r * (math.cos(a) * fwd + math.sin(a) * side) - nn * droop * r * r
             pos.append(p)
             nrm.append(nn)
-            uv.append([0.5 + 0.5 * r * math.sin(a), r * math.cos(a)])  # planar, as drawn
+            uv.append([0.5 + 0.5 * r * math.sin(a), 1.0 - r * math.cos(a)])  # planar, as drawn
     tris = [[0, 1 + j, 2 + j] for j in range(na - 1)]
     for i in range(nr - 1):
         r0, r1 = 1 + i * na, 1 + (i + 1) * na
