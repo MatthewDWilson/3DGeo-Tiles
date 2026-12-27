@@ -556,7 +556,7 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Cost:** product +0.03%, +0.6%, +0.02% (32 to 46 KB); frame times within the run-to-run spread (785, 344, 1,498 ms against 810, 329, 1,408 ms). Running total with every H option but roof relief: size +9.1%, +16.3%, +6.5%.
   - **Seen:** `docs/evidence/street-realism/signals/pairs.jpg` (without and with) and `signals/models.jpg` (the three models at the same two junctions).
   - **Limit:** the pipeline carries no one-way tag, so at a junction mapped as one point a one-way street leading away still gets a pole.
-- **Grass tufts on open ground (ADR 0135; `groundcover` in the style; the owner asked for grasses for very close views on hub #47; the merge waits for his look).** A new opt-in stage and layer place the tree library's tuft models (ADR 0132) in the land classes a style lists and beside water.
+- **Grass tufts on open ground (ADR 0135; `groundcover` in the style; the owner asked for grasses for very close views on hub #47; he approved the merge and the level 3 and level 5 tiles on 27 December 2026).** A new opt-in stage and layer place the tree library's tuft models (ADR 0132) in the land classes a style lists and beside water.
   - **Species are the style's choice.** The evidence styles follow the M12 agent's table for each site.
   - **Detail in two steps:** a level-3 tile holds the tall clumps and a tenth of the rest; tiles two levels finer (64 m) hold the others and load within about 120 m. This is new in the output contract (plan §5.2 and §5.3), so it is put to the owner with the merge.
   - **Hard budgets:** 400 tufts and 12,000 triangles in a tile, 60,000 tufts in a site, thinned evenly.

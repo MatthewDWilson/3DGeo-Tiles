@@ -1,6 +1,6 @@
 # ADR 0135: grass tufts on open ground (the groundcover layer)
 
-- **Status:** proposed. The owner asked for grasses "for use in very close views" (agent hub #47, 26 December 2026) and said placement follows the parking work. The merge waits for his look: it adds a layer, a feature-id form and tiles below level 3 (plan §5.2 to §5.5).
+- **Status:** accepted. The owner asked for grasses "for use in very close views" (agent hub #47, 26 December 2026) and said placement follows the parking work. He approved the merge and the tiles finer than 256 m (level 3 and level 5, the recommended option) on agent hub #47, 27 December 2026 (decision P2-51). It adds a layer, a feature-id form and tiles below level 3 (plan §5.2 to §5.5).
 - **Date:** 27 December 2026
 - **Workstream:** H, street-level realism
 - **Follows:** ADR 0132 (the tuft models), ADR 0112 (the furniture stage, whose shape this copies)
