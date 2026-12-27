@@ -115,4 +115,25 @@ The stage reads land, water, roads, buildings and the ground model. Every one is
 
 ## Results
 
-RESULTS
+Three sites, each with the species the M12 agent listed for it (harakeke and toetoe at wet edges, silver tussock in Canterbury, rough grass in scrub and grassland, pampas at Porirua only). Library 1.28.0. All builds pass QA and the validator (0 errors, 0 warnings).
+
+| | Placed | Kept | Cut by a tile budget | Cut by the site budget | Tiles (level 3 + level 5) | Largest tile | Layer |
+|---|---|---|---|---|---|---|---|
+| Christchurch 500 m | 2,011 | 2,011 | 0 | 0 | 4 + 30 | 253 tufts, 5,824 triangles | 0.45 MB of 8.2 MB |
+| Kaiapoi | 28,234 | 18,138 | 10,096 | 0 | 40 + 216 | 400 tufts, 11,318 triangles | 3.6 MB of 176 MB |
+| Porirua | 78,730 | 51,073 | 8,927 | 18,730 | 61 + 333 | 400 tufts, 8,282 triangles | 5.6 MB of 136 MB |
+
+- **The budgets bind at the two larger sites,** even with the finer tiles. At Porirua four tufts in five are rough grass in scrub.
+- **With level 3 only** (the first build, Christchurch): 4 tiles, and the 400-tuft budget cut 823 of 2,011.
+- **What level 3 only would need to show the same tufts:** the fullest 256 m cell holds 1,010, 3,150 and 3,285 kept tufts at the three sites, and 12,080, 36,822 and 46,598 triangles. So a level-3 budget of about 3,300 tufts and 47,000 triangles in a tile, loaded whole from about 470 m.
+- **The stage takes** 3 to 15 seconds. The bundle is 100 to 125 KB.
+
+**What the close views show** (`docs/evidence/street-realism/groundcover/pairs.jpg`):
+
+- River banks carry flax fans and toetoe clumps standing above low tussock, where there was bare painted ground. The clumps stop at the water and at paths.
+- Grassland and scrub carry rough grass in patches with gaps between, and silver tussock in loose rows.
+- Tufts stand on the ground and follow the slope of the bank.
+- **Still visible:** the tufts are dark, close to black on the shaded side, against pale ground. The Phase 2 agent has a change to the card normals for this. They are not tinted to the ground beneath them.
+- **Still visible:** from 8 m the low tussocks read as dark dots more than as plants.
+- **Not shown:** seasonal heads (these products are not seasonal), dunes (none at these sites), and the photo cards (these builds use the generated cards).
+- **Found by the first views:** the library's tufts drew upside down. That was a fault in the models' texture coordinates, fixed in 0.194.0.

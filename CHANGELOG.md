@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.195.0] — 2026-12-27
+
+- Grass tufts on open ground (workstream H, ADR 0135): a new opt-in `groundcover` stage and layer place the tree library's grass, tussock and flax tufts in the land classes a style lists (`groundcover.tufts.by_land`) and beside water, clear of buildings, roads, paths and water. Each model's share of flowering tufts is set in the style. Hard budgets (400 tufts and 12,000 triangles in a tile, 60,000 tufts in a site) thin evenly. A level-3 tile holds the tall clumps and a tenth of the rest, and tiles two levels finer hold the others, so the full density loads only from near. No shipped style has the section, and products without it are unchanged.
+
 ## [0.194.0] — 2026-12-27
 
 - Grass tufts stand upright (library 1.28.0): the grass cards' texture coordinates ran the wrong way for glTF, which reads v = 0 from the image's top row, so the tufts drew upside down in the viewer (found by the workstream H agent's first placed tufts). The cards and strap leaves now run v from 1 at the base to 0 at the tip. No product places grass yet, so no product changes. Library relock by the M12 agent: only the 15 grass models' buffers change.

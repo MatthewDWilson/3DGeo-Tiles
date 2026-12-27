@@ -234,6 +234,11 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Overhead wires, without and with](wires/pairs.jpg)
 
+## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
+
+- `groundcover/pairs.jpg`: five views, each without and with tufts. Kaiapoi (a river edge, grassland, and scrub from 8 m), Christchurch 500 m (a river edge) and Porirua (a wetland).
+- Products: built on the development workstation on 27 December 2026 from the branch's code with library 1.28.0, each with a style that lists the species for its site. Validator: 0 errors, 0 warnings.
+
 ## Orthophoto detail on paved and bare ground: not adopted (ADR 0127; 26 December 2026)
 
 Ground textures seen from above, without and with the photo's fine pattern. It arrives as scraps on cleared lots and as speckle on open ground, and hardly shows from the street.
