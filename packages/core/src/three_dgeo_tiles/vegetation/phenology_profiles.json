@@ -1685,13 +1685,13 @@
     "the M12 agent's ʻōhiʻa form report (genera/Metrosideros/ohia_form.md, sections 8 and 9; 27 Dec 2026)"
    ],
    "blossom": {
-    "colour": "#D63A2A",
+    "colour": "#C83C3A",
     "start": -96,
     "end": 10,
     "strength": 0.5,
     "tint": "distant",
     "anchor": "solstice",
-    "words": "orange-red to scarlet lehua pompoms on the outer shoot tips, mid-March to June",
+    "words": "scarlet-red lehua pompoms on the outer shoot tips, mid-March to June (colour photo-sampled)",
     "notes": "the strongest flowering, day 75-181 in Hawaiʻi, of the peak March to July (day 60-212; m12's table), counted from the northern summer solstice (0-based day 171); about 5% of crowns flower all year, not drawn; strength 0.5 for the sparser bloom; colour an ESTIMATE, lighter and more orange than the pōhutukawa (TTI); the rarer yellow, orange and pink forms are not drawn"
    }
   }
