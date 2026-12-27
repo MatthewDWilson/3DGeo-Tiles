@@ -2,9 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.196.0] — 2026-12-28
+## [0.197.0] — 2026-12-28
 
 - Grass tufts lit evenly (library 1.29.0; the owner's lighting choice (b), hub #47, 27 December 2026): each grass leaf card has a back twin 2 cm behind it, both with normals leaning up, and the grass leaf materials are single-sided. Before, the viewer lit the back of each double-sided card as facing away from the light, so about half the cards of a tuft read nearly black. Heads and flowers are unchanged. No product places grass until the groundcover layer (ADR 0135), so nothing else changes. Library relock by the M12 agent: only the 15 grass models' buffers change.
+
+## [0.196.0] — 2026-12-27
+
+- Kerbside parking strips (workstream H, ADR 0129; asked for by the owner): the style key `road.markings.parking` marks a parking strip on each side of a street that was measured kerb to kerb and is 10.5 m or wider, with bay marks on tertiary and busier streets. A rule, not an observation; mapped parking on the road record wins where a source gives it. Opt-in: in no shipped style, and the transport layer is unchanged without the key.
+- **For every site on a LiDAR ground model:** the terrain stage cache is invalidated once (measuring version 2), and `street_widths.parquet` gains `left_m` and `right_m`, the measured gutter offsets either side of the mapped centreline. Widths are unchanged.
 
 ## [0.195.0] — 2026-12-27
 
@@ -14,7 +19,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Grass tufts stand upright (library 1.28.0): the grass cards' texture coordinates ran the wrong way for glTF, which reads v = 0 from the image's top row, so the tufts drew upside down in the viewer (found by the workstream H agent's first placed tufts). The cards and strap leaves now run v from 1 at the base to 0 at the tip. No product places grass yet, so no product changes. Library relock by the M12 agent: only the 15 grass models' buffers change.
 
-## [0.193.0] — 2026-12-27
+## [0.196.0] — 2026-12-27
 
 - Landmark looks (ADR 0133) follow-ups for the OpenStreetMap tags source (ADR 0131): of several OSM records a footprint's sources name, the first that is in the `osm_areas` table supplies its tags (a record can name a relation before its way), and a building whose look the tags chose lists the `osm_tags` source in its `licence_refs`. No product changes: no build has the table yet.
 

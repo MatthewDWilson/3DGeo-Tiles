@@ -96,6 +96,23 @@ def street_widths(terrain: Any) -> dict[str, float]:
     return dict(zip(df["feature_id"].astype(str), df["width_m"].astype(float), strict=True))
 
 
+def street_sides(terrain: Any) -> dict[str, tuple[float, float]]:
+    """The measured gutter offsets (left, right of the mapped centreline, m) of a terrain
+    stage result's measured streets (ADR 0128), by road feature id. Empty where streets
+    are not measured, or were measured before the offsets were kept."""
+    name = terrain.outputs.get("street_widths") if terrain is not None else None
+    if not name:
+        return {}
+    df = pd.read_parquet(terrain.dir / name)
+    if "left_m" not in df.columns or "right_m" not in df.columns:
+        return {}
+    df = df.dropna(subset=["left_m", "right_m"])
+    return {
+        str(f): (float(a), float(b))
+        for f, a, b in zip(df["feature_id"], df["left_m"], df["right_m"], strict=True)
+    }
+
+
 def apply_street_widths(transport: Any, widths: Mapping[str, float]) -> Any:
     """``transport`` (the road features, a data frame) with the measured widths filled
     in as ``width_m`` where a road has none: a mapped width wins. The same object when

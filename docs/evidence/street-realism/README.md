@@ -234,6 +234,11 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Overhead wires, without and with](wires/pairs.jpg)
 
+## Kerbside parking strips (ADR 0129; `road.markings.parking`; 27 December 2026)
+
+- `parking/pairs.jpg`: four views, each without the key and with `"parking": true`. Kaiapoi (a residential street measured 15.0 m, from 14 m and from eye height), Christchurch (13.5 m) and Porirua (a tertiary street measured 12.0 m, with bay marks and a zebra crossing the strips stop at).
+- Products: built on the development workstation on 27 December 2026 from the pull request's code, Christchurch 500 m, Porirua and Kaiapoi. Validator: 0 errors, 0 warnings.
+
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 
 - `groundcover/pairs.jpg`: five views, each without and with tufts. Kaiapoi (a river edge, grassland, and scrub from 8 m), Christchurch 500 m (a river edge) and Porirua (a wetland).

@@ -48,6 +48,21 @@ A street without a mapped width is drawn at its class width (`road.width_by_clas
 - **What stays:** a mapped width wins, a street is never drawn narrower than its class width, and service roads, footpaths and cycleways keep their class widths.
 - **Where it does nothing:** sites on a coarse ground model, and streets whose gutters do not show (about 70% to 85% of street length at the three evidence sites).
 
+## Kerbside parking strips (workstream H, ADR 0129)
+
+A `parking` key inside `road.markings` marks parking strips on streets that were measured kerb to kerb (ADR 0128) and are wide enough. **No profile in this folder has it.**
+
+```json
+"parking": true
+```
+
+- **Where:** a measured street with at least 2.0 m to spare on each side beside two traffic lanes of 3.25 m (so 10.5 m or wider), whose two gutters lie within 1 m of evenly either side of the mapped centreline.
+- **What is drawn:** a dashed line 2.2 m in from each road edge. On tertiary and busier streets, a mark across the strip every 6 m divides it into bays.
+- **Junctions and crossings:** a strip stops 6 m before a junction and 6 m either side of a marked crossing, and is cut where another road joins.
+- **It is a rule, not an observation.** The road's `reconstruction_method` says so. Mapped parking on the road record (`parking_left`, `parking_right`) wins where a source gives it. No source does yet.
+- **Settings:** an object in place of `true` overrides the defaults: `lanes`, `lane_m`, `strip_m`, `min_strip_m`, `max_side_diff_m`, `end_clear_m`, `line` (`dashed` or `solid`), `dash_m`, `gap_m`, `bay_m`, `bay_classes` and `classes`.
+- **QA:** `transport_qa.json` gains `parking_strips`: the roads with strips, the road length by outcome, and the share left out because the gutters are lopsided.
+
 ## Water waves (workstream H, ADR 0117)
 
 A `waves` key in the `water` section gives the water a normal map of its ripple pattern, so that light glints on the crests and the shading moves with the view. **No profile in this folder sets it.** It needs `water.ripple`.
