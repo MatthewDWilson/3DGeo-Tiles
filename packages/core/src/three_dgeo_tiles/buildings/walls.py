@@ -15,6 +15,7 @@ Everything works in the building's local region-CRS frame (metres), on wall tria
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
@@ -107,6 +108,106 @@ def _faces(
     return label
 
 
+@dataclass(frozen=True)
+class WallFace:
+    """One wall face as :func:`fitted_wall_uv` fits it: the triangles in one plane
+    that touch along the wall."""
+
+    #: Indices of the face's triangles in the input.
+    triangles: npt.NDArray[np.int64]
+    #: Unit direction along the wall (x, y) and the outward horizontal normal.
+    along: tuple[float, float]
+    normal: tuple[float, float]
+    #: The face's extent along ``along`` (the projection of x, y on it), in metres.
+    lo: float
+    hi: float
+    #: The plane's offset along ``normal``, so a point of the face at ``s`` is
+    #: ``s * along + offset * normal``.
+    offset: float
+    #: Highest point of the face.
+    top: float
+    #: Whole bays across the face; 0 where the face is too short for a window.
+    bays: int
+
+    @property
+    def length(self) -> float:
+        return self.hi - self.lo
+
+
+@dataclass(frozen=True)
+class WallFit:
+    """The fit of a building's walls (ADR 0078): its faces, and the storeys up to the
+    eaves. ``v_scale`` is storeys per metre of height above the base."""
+
+    faces: tuple[WallFace, ...]
+    eaves_m: float
+    storeys: int
+    v_scale: float
+
+
+def _fit(
+    tri: FloatArray, base: float, bay_m: float, storey_m: float, cfg: Mapping[str, Any]
+) -> tuple[WallFit | None, FloatArray, FloatArray]:
+    """The fit of ``tri``, with each triangle's along-wall coordinates ``s`` (k, 3) and
+    heights ``z`` (k, 3). No fit (None) where no triangle is vertical."""
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    norm = np.linalg.norm(n, axis=1)
+    nz = np.abs(n[:, 2]) / np.where(norm > 1e-12, norm, 1.0)
+    t = np.column_stack([-n[:, 1], n[:, 0]])
+    tl = np.linalg.norm(t, axis=1, keepdims=True)
+    t = np.where(tl > 1e-9, t / np.where(tl > 1e-9, tl, 1.0), [1.0, 0.0])
+    s = np.einsum("kvi,ki->kv", tri[:, :, :2], t)
+    z = tri[:, :, 2]
+    vertical = (nz <= float(cfg["vertical_max_nz"])) & (norm > 1e-12)
+    if not vertical.any():
+        return None, s, z
+    idx = np.flatnonzero(vertical)
+    label = _faces(tri[idx], t[idx], float(cfg["face_angle_deg"]), float(cfg["face_offset_m"]))
+    count = int(label.max()) + 1
+    tops, lengths = [], []
+    span: dict[int, tuple[float, float]] = {}
+    members: list[npt.NDArray[np.int64]] = []
+    for f in range(count):
+        sel = idx[label == f]
+        members.append(sel)
+        lo, hi = float(s[sel].min()), float(s[sel].max())
+        span[f] = (lo, hi)
+        lengths.append(hi - lo)
+        tops.append(float(z[sel].max()))
+    long_tops = [tp for tp, ln in zip(tops, lengths, strict=True) if ln >= bay_m] or tops
+    eaves = max(min(long_tops) - base, 1e-6)
+    storeys = max(1, round(eaves / storey_m))
+    v_scale = storeys / eaves
+    min_len = float(cfg["min_bay_share"]) * bay_m
+    faces = []
+    for f in range(count):
+        sel = members[f]
+        lo, hi = span[f]
+        length = hi - lo
+        ax, ay = float(t[sel[0], 0]), float(t[sel[0], 1])
+        nx, ny = ay, -ax
+        offset = float(tri[sel[0], 0, 0] * nx + tri[sel[0], 0, 1] * ny)
+        bays = 0 if length < min_len else max(1, round(length / bay_m))
+        faces.append(WallFace(sel, (ax, ay), (nx, ny), lo, hi, offset, tops[f], bays))
+    return WallFit(tuple(faces), eaves, storeys, v_scale), s, z
+
+
+def fitted_wall_spans(
+    tri: FloatArray,
+    base: float,
+    bay_m: float,
+    storey_m: float,
+    *,
+    cfg: Mapping[str, Any] = DEFAULTS,
+) -> WallFit | None:
+    """The faces, bays and storeys that :func:`fitted_wall_uv` fits to a building's
+    wall triangles ``tri`` (k, 3, 3), for code that places things on the window bays
+    (balconies). None where the building has no vertical triangle."""
+    if not len(tri):
+        return None
+    return _fit(tri, base, bay_m, storey_m, cfg)[0]
+
+
 def fitted_wall_uv(
     tri: FloatArray,
     base: float,
@@ -134,49 +235,24 @@ def fitted_wall_uv(
     counts = {"faces": 0, "plain_narrow": 0, "plain_party": 0}
     if not k:
         return out, counts
-    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
-    norm = np.linalg.norm(n, axis=1)
-    nz = np.abs(n[:, 2]) / np.where(norm > 1e-12, norm, 1.0)
-    t = np.column_stack([-n[:, 1], n[:, 0]])
-    tl = np.linalg.norm(t, axis=1, keepdims=True)
-    t = np.where(tl > 1e-9, t / np.where(tl > 1e-9, tl, 1.0), [1.0, 0.0])
-    s = np.einsum("kvi,ki->kv", tri[:, :, :2], t)
-    z = tri[:, :, 2]
-    vertical = (nz <= float(cfg["vertical_max_nz"])) & (norm > 1e-12)
+    fit, s, z = _fit(tri, base, bay_m, storey_m, cfg)
     # Fallback (non-vertical): metres, as before ADR 0078.
     out[..., 0] = s / bay_m
     out[..., 1] = -(z - base) / storey_m
-    if not vertical.any():
+    if fit is None:
         return out, counts
-    idx = np.flatnonzero(vertical)
-    label = _faces(tri[idx], t[idx], float(cfg["face_angle_deg"]), float(cfg["face_offset_m"]))
-    counts["faces"] = int(label.max()) + 1
-    tops, lengths = [], []
-    span: dict[int, tuple[float, float]] = {}
-    for f in range(counts["faces"]):
-        sel = idx[label == f]
-        lo, hi = float(s[sel].min()), float(s[sel].max())
-        span[f] = (lo, hi)
-        lengths.append(hi - lo)
-        tops.append(float(z[sel].max()))
-    long_tops = [tp for tp, ln in zip(tops, lengths, strict=True) if ln >= bay_m] or tops
-    eaves = max(min(long_tops) - base, 1e-6)
-    storeys = max(1, round(eaves / storey_m))
-    v_scale = storeys / eaves
-    min_len = float(cfg["min_bay_share"]) * bay_m
+    counts["faces"] = len(fit.faces)
     plain = np.zeros(k, dtype=bool)
-    for f in range(counts["faces"]):
-        sel = idx[label == f]
-        lo, hi = span[f]
-        length = hi - lo
-        if length < min_len:
+    for face in fit.faces:
+        sel = face.triangles
+        if not face.bays:
             plain[sel] = True
             counts["plain_narrow"] += len(sel)
             continue
-        bays = max(1, round(length / bay_m))
-        out[sel, :, 0] = (s[sel] - lo) / length * bays
-        out[sel, :, 1] = -(z[sel] - base) * v_scale
+        out[sel, :, 0] = (s[sel] - face.lo) / face.length * face.bays
+        out[sel, :, 1] = -(z[sel] - base) * fit.v_scale
     if party is not None and not party.is_empty:
+        idx = np.sort(np.concatenate([f.triangles for f in fit.faces]))
         centres = tri[idx, :, :2].mean(axis=1)
         d = shapely.distance(party, shapely.points(centres))
         near = idx[d <= float(cfg["party_reach_m"])]
