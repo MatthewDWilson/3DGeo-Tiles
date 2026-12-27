@@ -2,9 +2,23 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.215.0] — 2026-12-28
+## [0.216.0] — 2026-12-28
 
 - Country, subdivision and county codes of an area from OpenStreetMap, for choosing a regional style where none is named (ADR 0142; asked for by the owner on hub #41, P2-57). A new optional source `osm.boundaries` (role `osm_boundaries`, the `overpass` adapter, in no shipped profile) fetches only the boundary lines inside the area at the lock's pinned date, cuts the area into cells, and asks Overpass which country and subdivision each cell lies in. The features stage writes `osm_boundaries.parquet` (`piece_id`, `iso3166_1`, `iso3166_2`, `iso3166_2_local`, `gss`, geometry). Nothing changes in a build without the source. Checked live on Basel (three countries, four pieces), an Italian enclave in Switzerland, the England and Scotland border and Christchurch.
+
+## [0.215.0] — 2026-12-28
+
+- Where each building style pack applies, for `--style auto` (workstream I; P2-57, the owner's go on hub #41). Building style library 0.36.0 adds `geography.json`, generated from the survey tables by `scripts/catalogue/building_geography.py`:
+  - regional packs list their ISO 3166-2 subdivisions;
+  - England's five packs list the GSS codes of their regions and of every county and district authority in them (ONS lookups, Open Government Licence v3; `ref:gss` in OSM);
+  - country packs list their ISO 3166-1 code;
+  - `aus-arid-interior` is reached only by name.
+
+  The library check rejects a subdivision or country claimed by two packs. Nothing reads the file yet: the selection in the buildings stage is impl's part of P2-57. Products are unchanged, and pack hashes are unchanged.
+
+## [0.214.0] — 2026-12-28
+
+- Docs: ADR 0131 records the look at QLever that the owner asked for (an analysis tool, not a build source, because its public copy has no dated query); `docs/STATUS.md` records the merges of the mapped lanes (0.207.0) and the parked cars at the kerb (0.208.0). No product changes.
 
 ## [0.213.0] — 2026-12-28
 
