@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.188.0] — 2026-12-27
 
-- Landmark policy (workstream I): following the owner's direction (hub #24), freedom-of-panorama questions are decided by the Wikimedia Commons table's Buildings column, which counts only exceptions that allow commercial use. Our statute readings stay as background. Venue photography and drone terms do not apply where the project takes no photographs and flies no drones. Carlisle Castle is added as a worked example: plain LoD2, plus an opt-in fortified-masonry look (ADR 0133). Documentation only.
+- Landmark policy (workstream I): following the owner's direction (hub #24), freedom-of-panorama questions are decided by the Wikimedia Commons table's Buildings column, which counts only exceptions that allow commercial use. Our statute readings stay as background. Venue photography and drone terms do not apply where the project takes no photographs and flies no drones. Carlisle Castle is added as a worked example: plain LoD2, plus an opt-in fortified-masonry look (ADR 0133, proposed). Documentation only.
 
 ## [0.186.0] — 2026-12-27
 
