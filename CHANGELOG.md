@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.208.0] — 2026-12-28
+## [0.209.0] — 2026-12-28
 
 - Tree species: a tree tagged with a bare genus, or with an unmodelled species of a modelled genus, now takes that genus's modelled species when its crown archetype matches (ADR 0091 amendment; asked for by the owner on hub #41 after the OSM tree-tag survey). Where the genus form's own model list names some of those models, only they are used, so a bare *Metrosideros* stays pōhutukawa. 29 genera take the new step, 21 of them with different models: for example, *Fraxinus* now draws the ash rather than oak, ash or jacaranda (about 118,000 OSM trees), and *Populus* draws the broad black poplar. Products that draw tree models rebuild once (`taxa_resolve: 2` in the vegetation fingerprint).
 
