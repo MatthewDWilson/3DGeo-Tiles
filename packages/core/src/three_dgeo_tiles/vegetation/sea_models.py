@@ -60,6 +60,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import buttress, draw, raw_top
@@ -104,7 +105,7 @@ def _comb(b: Builder, top: F, along: F, width: float, depth: float) -> None:
     a = _unit(along * np.array([1.0, 0.0, 1.0]) + np.array([1e-6, 0.0, 0.0]))
     s = np.cross(a, UP)
     rot = np.stack([a, UP, s], axis=1)  # lobe x along the limb, z across
-    b.add(NEST, pos @ rot.T + top, nrm @ rot.T, uv, tris)
+    b.add(NEST, vm.matmul(pos, rot.T) + top, vm.matmul(nrm, rot.T), uv, tris)
 
 
 def _tualang(seed: int) -> tuple[Model, dict[str, Any]]:

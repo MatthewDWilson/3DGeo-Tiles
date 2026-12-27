@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 
 if TYPE_CHECKING:
@@ -30,7 +31,7 @@ PALMS = ("fan", "feather", "crownshaft")
 
 
 def _unit(v: F) -> F:
-    n = float(np.linalg.norm(v))
+    n = float(vm.norm(v))
     return v / n if n > 1e-9 else np.array([1.0, 0.0, 0.0])
 
 
@@ -48,7 +49,7 @@ def ribbon(b: Builder, mat: str, pts: F, width: npt.ArrayLike, keel: float = 0.0
     for k in range(n):
         t = _unit(tang[k])
         side = np.cross(t, UP)
-        side = _unit(side) if np.linalg.norm(side) > 1e-6 else np.array([1.0, 0.0, 0.0])
+        side = _unit(side) if vm.norm(side) > 1e-6 else np.array([1.0, 0.0, 0.0])
         nn = _unit(np.cross(side, t))
         half = w[k] / 2
         pos += [pts[k] - side * half * ca + nn * half * sa, pts[k],
@@ -74,7 +75,7 @@ def fan_blade(b: Builder, c: F, fwd: F, radius: float, rng: np.random.Generator)
     """A palmate blade: a 160° sector of ``radius`` around ``fwd`` from its centre ``c``,
     cupped and drooping toward the rim. UV: the centre at (0.5, 0), the rim at v = 1."""
     side = np.cross(fwd, UP)
-    side = _unit(side) if np.linalg.norm(side) > 1e-6 else np.array([1.0, 0.0, 0.0])
+    side = _unit(side) if vm.norm(side) > 1e-6 else np.array([1.0, 0.0, 0.0])
     nn = _unit(np.cross(side, fwd))
     na, nr = 9, 3
     half = math.radians(80)

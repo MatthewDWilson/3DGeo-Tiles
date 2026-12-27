@@ -57,6 +57,7 @@ from three_dgeo_tiles import __version__
 from three_dgeo_tiles.gltf.metadata import build_property_table, feature_schema
 from three_dgeo_tiles.gltf.writer import _pack_glb
 from three_dgeo_tiles.tiles.bounds import Box
+from three_dgeo_tiles.vegetation import vecmath as vm
 
 REF_HEIGHT_M = 10.0
 LIBRARY_ID = "trees"
@@ -334,10 +335,10 @@ def cabbage_tree(seed: int = 7) -> Model:
     def cylinder(a: npt.NDArray[np.float64], b: npt.NDArray[np.float64], r0: float,
                  r1: float, sides: int = 8) -> None:  # fmt: skip
         axis = b - a
-        length = float(np.linalg.norm(axis))
+        length = float(vm.norm(axis))
         w = axis / length
         u = np.cross(w, [0.0, 0.0, 1.0] if abs(w[2]) < 0.9 else [1.0, 0.0, 0.0])
-        u /= np.linalg.norm(u)
+        u /= vm.norm(u)
         v = np.cross(w, u)
         base = sum(len(x) for x in pos)
         ring = []
@@ -360,9 +361,9 @@ def cabbage_tree(seed: int = 7) -> Model:
         n = len(points)
         d = points[-1] - points[0]
         side = np.cross(d, up)
-        if np.linalg.norm(side) < 1e-6:
+        if vm.norm(side) < 1e-6:
             side = np.array([1.0, 0.0, 0.0])
-        side = side / np.linalg.norm(side)
+        side = side / vm.norm(side)
         base = sum(len(x) for x in out[0])
         verts, uvs = [], []
         for k, p in enumerate(points):
@@ -371,7 +372,7 @@ def cabbage_tree(seed: int = 7) -> Model:
             verts += [p - side * w, p + side * w]
             uvs += [[0.0, t], [1.0, t]]
         nn = np.cross(side, d)
-        nn = nn / (np.linalg.norm(nn) or 1.0)
+        nn = nn / (vm.norm(nn) or 1.0)
         out[0].append(np.array(verts))
         out[1].append(np.tile(nn, (2 * n, 1)))
         out[2].append(np.array(uvs, dtype=np.float64))
@@ -416,7 +417,7 @@ def cabbage_tree(seed: int = 7) -> Model:
                 [math.sin(tilt) * math.cos(az), math.cos(tilt), math.sin(tilt) * math.sin(az)]
             )
             nd = nd + d * 0.15
-            branch(b, nd / np.linalg.norm(nd), length * rng.uniform(0.75, 0.95), r * 0.7, depth - 1)
+            branch(b, nd / vm.norm(nd), length * rng.uniform(0.75, 0.95), r * 0.7, depth - 1)
 
     branch(np.zeros(3), up, 2.6, 0.24, 2)
     parts = [
@@ -683,7 +684,7 @@ def _neutral(rgba: npt.NDArray[np.uint8]) -> npt.NDArray[np.uint8]:
     """Near-white luminance with the same pattern, the opaque texels' mean at
     ``LEAF_TEXTURE_MEAN``, so ``baseColorFactor`` (the crown colour) sets the colour."""
     rgb = rgba[..., :3].astype(np.float64) / 255
-    lum = rgb @ np.array([0.2126, 0.7152, 0.0722])
+    lum = vm.dot(rgb, np.array([0.2126, 0.7152, 0.0722]))
     opaque = rgba[..., 3] > 0
     if not opaque.any():
         return rgba
@@ -787,7 +788,7 @@ def _mid(m: Model, b: Any) -> Model:
         if mat == "leaves_mid":
             n = np.concatenate(q[1]).astype(np.float64)
             n[:, 1] += MID_NORMAL_LIFT
-            norm = np.linalg.norm(n, axis=1, keepdims=True)
+            norm = vm.norm(n, axis=1, keepdims=True)
             n = np.where(norm > 1e-6, n / np.maximum(norm, 1e-9), [0.0, 1.0, 0.0])  # the pole
             q[1][:] = [n]
     parts = tuple(

@@ -75,6 +75,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import (
     bark_fallback,
@@ -101,7 +102,7 @@ def _fan(b: Builder, base: F, d: F, across: F, length: float, width: float,
     """A wedge-shaped leaf segment from ``base`` along ``d``: a fan of triangles to a tip
     edge ``width`` wide across ``across``, cut jaggedly (praemorse) into ``teeth`` teeth
     ``notch`` of the length deep."""
-    d, s = _unit(d), _unit(across - d * float(across @ d))
+    d, s = _unit(d), _unit(across - d * vm.dot(across, d))
     n = _unit(np.cross(s, d))
     k = 2 * teeth + 1
     pos, uv = [base], [[0.5, 0.0]]
@@ -156,7 +157,7 @@ def _frond(b: Builder, rng: np.random.Generator, hub: F, d: F, length: float, sa
     it shorter when it rises and sags). Returns that drawn length."""
 
     def arc(p: F) -> float:
-        return float(np.sum(np.linalg.norm(np.diff(p, axis=0), axis=1)))
+        return float(np.sum(vm.norm(np.diff(p, axis=0), axis=1)))
 
     k = length / arc(arch(np.zeros(3), d, length, sag, 10))
     pts = arch(hub, d, length * k, sag * k, 10)

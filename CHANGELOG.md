@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.189.0] — 2026-12-27
+
+- Generated tree forms are bit-stable across CPUs: `vegetation/vecmath.py` (`norm`, `dot`, `rowdot`, `matmul`) replaces `np.linalg.norm`, `np.dot`, `@` and `np.einsum` in the generators and the fallback-texture code. Those reduce through BLAS or SIMD kernels whose last bit depends on the CPU, and a CI runner had rebuilt the marram tuft to bytes other than the lock's (#223). The new helpers add in a fixed order with elementwise operations only. Every generated model and texture rebuilds to the same bytes as before, so the tree-library lock is unchanged and products are unchanged.
+
 ## [0.187.0] — 2026-12-27
 
 - Grass and tussock tufts for close views (owner, hub #47, 26 Dec 2026; ADR 0132; tree library 1.27.0; phenology profiles 1.5.0): 15 library models, 6–54 triangles each, from `vegetation/grass_models.py`. Ten species: red and silver tussock, toetoe, harakeke, rough verge grass, marram, *Triodia*, pampas, little bluestem and alang-alang. Five `_flowering` variants carry heads on a share of clumps. Leaves are drawn cards that take the instance tint. Seasonal heads sit on flower nodes, with eight solstice-anchored `grass-<id>` windows (up to 300 days). All-year heads are untinted. The m12 agent supplied photo head cards: toetoe and pampas plumes, the black kōrari and bright red harakeke flowers. New optional `models.json` keys: `variant_of` and `size: "tall"`. Tufts use `desert_shrub` as their far stand-in and are never chosen by shape. Taxa listed on the tufts, such as *Phormium* and *Cortaderia*, now resolve to them in tree inventories. Placement is procgen's opt-in follow-up. Adding profiles shifts the profile code order of seasonal products.

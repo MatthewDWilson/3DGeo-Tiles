@@ -30,6 +30,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.rosette_models import _unit
 
@@ -59,7 +60,7 @@ TEXTURES: dict[str, Callable[[], bytes]] = {"bark_bamboo.png": _bamboo_texture}
 def _frame(d: F) -> tuple[F, F]:
     """Two unit vectors perpendicular to ``d`` and to each other."""
     s = np.cross(d, UP)
-    s = _unit(s) if np.linalg.norm(s) > 1e-6 else np.array([1.0, 0.0, 0.0])
+    s = _unit(s) if vm.norm(s) > 1e-6 else np.array([1.0, 0.0, 0.0])
     return s, _unit(np.cross(s, d))
 
 

@@ -148,6 +148,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import (
@@ -343,7 +344,7 @@ def _kapur(seed: int) -> tuple[Model, dict[str, Any]]:
         return float(rng.uniform(1.5, (3.0, 2.0, 1.55)[late]))
 
     def fits(c: F, sr: float, g: float) -> bool:
-        return all(float(np.linalg.norm(c - p)) >= sr + rp + g + gp for p, rp, gp in subs)
+        return all(float(vm.norm(c - p)) >= sr + rp + g + gp for p, rp, gp in subs)
 
     sr = size()
     subs.append((np.array([0.0, h - sr, 0.0]), sr, rng.uniform(0.25, 0.5)))
@@ -431,7 +432,7 @@ def _chengal(seed: int) -> tuple[Model, dict[str, Any]]:
     for _ in range(3000):
         th = math.acos(rng.uniform(-1.0, 1.0))
         p = shell(th, rng.uniform(0, 2 * math.pi), rng.uniform(0.85, 1.0))
-        if all(float(np.linalg.norm(p - q)) >= 1.25 * cr for q in clumps):
+        if all(float(vm.norm(p - q)) >= 1.25 * cr for q in clumps):
             clumps.append(p)
     groups = _by_azimuth(rng, [q for q in clumps if math.hypot(q[0], q[2]) > 0.3 * crown_r],
                          n_limbs)  # fmt: skip
@@ -463,7 +464,7 @@ def _chengal(seed: int) -> tuple[Model, dict[str, Any]]:
         b.tube(BARK, path, np.linspace(limb_r, limb_r * 0.45, 4), 7, v_scale=0.5)
         limbs.append(path)
         for q in grp:
-            t = float(np.clip((q - base) @ d / ln, 0.4, 1.0))
+            t = float(np.clip(vm.dot(q - base, d) / ln, 0.4, 1.0))
             p0 = base + d * ln * t
             r0 = max(0.03, limb_r * (1.0 - 0.55 * t) * 0.5)
             b.tube(BARK, np.array([p0, q]), [r0, 0.03], 5, v_scale=0.5)
