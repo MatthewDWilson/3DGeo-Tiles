@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.216.0] — 2026-12-28
+
+- Tree library 1.33.0 (taxa 1.23.0): *Agathis* now draws kauri rather than pines, *Vachellia* draws the umbrella thorns (the American sweet acacia keeps the desert models), and *Hesperocyparis* gets a genus entry, completing the genus-model step of 0.210.0. No model changes.
 ## [0.215.0] — 2026-12-28
 
 - Where each building style pack applies, for `--style auto` (workstream I; P2-57, the owner's go on hub #41). Building style library 0.36.0 adds `geography.json`, generated from the survey tables by `scripts/catalogue/building_geography.py`:

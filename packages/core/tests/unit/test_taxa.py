@@ -390,10 +390,10 @@ def test_a_genus_takes_its_modelled_species(name: str, models: tuple[str, ...]) 
 
 
 def test_the_genus_model_step_keeps_to_the_genus_form_archetype() -> None:
-    # kauri is the only Agathis model, but not of the conical conifer archetype
+    # taxa 1.23.0: Agathis is a tall emergent (round_broadleaf), so the kauri stands in
     r = res("Agathis robusta")
-    assert (r.via, r.form) == ("form", "conical_conifer")
-    assert "kauri_mature" not in r.models
+    assert (r.via, r.form) == ("genus_model", "tall_emergent")
+    assert "kauri_mature" in r.models
     # a synthetic index: an unmodelled species never reaches another archetype's model
     index = {"Fraxinus excelsior": "fan_palm"}
     r = taxa.resolve(taxa.parse("Fraxinus ornus"), TABLE, index, SHAPES)
