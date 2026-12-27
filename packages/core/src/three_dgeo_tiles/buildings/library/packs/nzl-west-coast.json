@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nzl-west-coast",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "nzl-west-coast",
  "name": "West Coast, New Zealand",
  "description": "Greymouth, Westport, Hokitika, Reefton and the glacier townships: the oldest and smallest houses in the country, almost all detached, in weatherboard, fibre-cement sheet and corrugated iron under corrugated-iron gable roofs, with small one- and two-storey town centres.",
  "evidence": {
   "survey": "docs/reference/building-styles/NZL.md",
   "confidence": "low",
-  "note": "Mostly the nzl-canterbury looks with other weights. Age (34.5% of homes from before 1950), house size and dwelling types are statistics; roof forms and colours are measured at Franz Josef; the survey found no description of materials, so wall and roof shares and the split between looks are judgement. Apartments, offices and towers are practically absent: those looks are here only because every class needs them. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-WEST-COAST.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the fibre-cement house raised to the survey's judged share (0.22) at the expense of the bungalow, brick set to 0.08, and the black-clad house raised slightly so the dark share does not fall; the older stock (34.5% before 1950) was already carried by the miner's cottage and the villa; confidence low as in the survey's region table.",
+  "note": "Mostly the nzl-canterbury looks with other weights. Age (34.5% of homes from before 1950), house size and dwelling types are statistics; roof forms and colours are measured at Franz Josef; the survey found no description of materials, so wall and roof shares and the split between looks are judgement. Apartments, offices and towers are practically absent: those looks are here only because every class needs them. No web request was made in drafting it: this rests on the survey in the repository and the compiler's own knowledge. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-WEST-COAST.md); the other colours are still judgement. Revised from the survey (docs/reference/building-styles/NZL.md) in version 0.3.0: the fibre-cement house raised to the survey's judged share (0.22) at the expense of the bungalow, brick set to 0.08, and the black-clad house raised slightly so the dark share does not fall; the older stock (34.5% before 1950) was already carried by the miner's cottage and the villa; confidence low as in the survey's region table. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable).",
   "measured": [
    "Roof colours and roof forms from the Franz Josef product, 671 buildings, 57 of them detached houses (docs/reference/building-styles/measured.md): one small tourist township."
   ]
@@ -121,6 +121,22 @@
     "gable": 0.5,
     "shed": 0.2,
     "hip": 0.2,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.7,
+    "shed": 0.2,
     "flat": 0.1
    },
    "pitch_deg": [

@@ -48,16 +48,16 @@ Columns of `classes.csv`. Lists use `;` between items and `:` before a share, fo
 |---|---|
 | `region_id`, `class` | As above. |
 | `stock_share` | Rough share of the region's buildings in this class (0–1); empty if unknown. |
-| `roof_forms` | Shares of: `flat`, `shed`, `gable`, `hip`, `half_hip`, `gambrel`, `mansard`, `pyramid`, `sawtooth`, `barrel`, `complex`. |
+| `roof_forms` | Shares of: `flat`, `flat_parapet`, `shed`, `gable`, `hip`, `half_hip`, `gambrel`, `mansard`, `pyramid`, `sawtooth`, `barrel`, `complex`. |
 | `roof_pitch_deg` | Typical pitch of the pitched roofs, `min-max`. |
-| `roof_materials` | Shares of: `corrugated_metal`, `standing_seam_metal`, `pressed_metal_tile`, `concrete_tile`, `clay_tile`, `slate`, `stone_slab`, `asphalt_shingle`, `wood_shingle`, `fibre_cement`, `membrane`, `gravel`, `thatch`, `green`, `concrete_slab`. |
+| `roof_materials` | Shares of: `corrugated_metal`, `standing_seam_metal`, `pressed_metal_tile`, `concrete_tile`, `clay_tile`, `slate`, `stone_slab`, `asphalt_shingle`, `wood_shingle`, `fibre_cement`, `membrane`, `gravel`, `thatch`, `green`, `concrete_slab`, `earth`, `paved_terrace`. |
 | `roof_colours` | Up to 6 typical colours as `#rrggbb:share`. |
-| `wall_materials` | Shares of: `timber_weatherboard`, `vinyl_siding`, `fibre_cement_sheet`, `brick`, `render` (plaster, stucco), `stone`, `concrete`, `concrete_block`, `precast_panel`, `metal_cladding`, `glass_curtain`, `timber_frame_infill`, `timber_log`, `adobe`, `tile_hung`, `shingle`. |
+| `wall_materials` | Shares of: `timber_weatherboard`, `vinyl_siding`, `fibre_cement_sheet`, `brick`, `render` (plaster, stucco), `stone`, `concrete`, `concrete_block`, `precast_panel`, `metal_cladding`, `glass_curtain`, `timber_frame_infill`, `timber_log`, `adobe`, `tile_hung`, `shingle`, `tile_faced`, `slate_hung`, `rammed_earth`, `cob`, `metal_siding`, `brick_veneer` (`brick` is solid brick). |
 | `wall_colours` | Up to 8 typical colours as `#rrggbb:share`. |
 | `window_wall_ratio` | Glazed share of the street facade, `min-max`. |
 | `window_shape` | `portrait`, `square`, `landscape`, `ribbon` or `curtain`. |
 | `window_rhythm` | Windows per bay and bay width, in words: for example `1 per 3.0 m bay, regular`. |
-| `shutters` | Share of buildings with external shutters or roller blinds (0–1). |
+| `shutters` | Share of buildings with external shutters or roller blinds (0–1); the note says `roller` or `hinged`. |
 | `balconies` | Share of buildings with balconies or verandas on the street side (0–1), and the kind in the page. |
 | `eaves_m` | Typical eaves overhang, `min-max` in metres. |
 | `storeys` | `min-max` and the commonest, as `1-2 (1)`. |
@@ -68,6 +68,9 @@ Columns of `classes.csv`. Lists use `;` between items and `:` before a share, fo
 | `confidence` | `low`, `medium` or `high`. `high` needs statistics or measurement for the shares. |
 | `source_ids` | Ids from `sources.csv`, separated by `;`. |
 | `note` | Anything that qualifies the row. |
+| `stock_basis` | What `stock_share` counts: `dwellings` (preferred), `buildings`, `households` or `floor_area`; empty when unknown (ADR 0130). |
+| `evidence_detail` | Evidence per group of columns, as `group=evidence;...`. Groups: `storeys`, `eras`, `walls`, `roofs`, `colours`, `windows`, `sizes`; terms as in `evidence`. Leave out a group the note says nothing about (ADR 0130). |
+| `wall_basis` | What `wall_materials` records: `finish` (what the eye sees) or `structure` (what statistics count); empty when unknown (ADR 0130). |
 
 Columns of `regions.csv`: `region_id`, `iso3`, `name`, `units` (ISO 3166-2 codes separated by `;`), `climate` (Köppen–Geiger classes), `distinct_because` (one sentence), `example_places`, `built_sites` (3DGeo-Tiles sites inside it, if any), `confidence`, `source_ids`, `note`.
 
@@ -117,18 +120,20 @@ Ten pilot countries, 71 regions, 497 region-and-class rows and 521 sources. Each
 - **Photographs** were of little use: Wikimedia Commons rate-limited the searches, so most pages cite ten or so photographs at most, and some compilers could read only a photograph's page, not the image. Such rows say so.
 - **Our own sites** contribute roof colours (Christchurch, Zurich, Luxembourg) and roof-plane counts. Plane counts cannot tell a hip from a gable, so they guide the roof-form shares and do not set them.
 
-### Method questions the first pass raised
+### Method questions the first pass raised: answered
 
-These are open; the answers go into the next version of this page, and the tables are then revised.
+The eight questions are answered in [ADR 0130](../../decisions/0130-survey-method-answers.md) (27 December 2026):
 
-1. **`stock_share`:** censuses count dwellings or residential buildings, not all buildings. Compilers used different denominators, each stated in the row's note. The column needs one rule, or a second column naming the denominator.
-2. **`evidence` is one value per row,** yet most rows mix statistics (storeys, eras) with judgement (roof forms, colours). A value per group of columns would be more honest. Until then, read the note.
-3. **Low blocks of flats:** two-storey multi-dwelling buildings (plexes, two-flats, four-in-a-block, garden apartments) fall between `detached_house` and `apartment` (three storeys or more). Mobile homes and informal housing have no class.
-4. **Shops under flats** fit both `shop_commercial` and `apartment`; compilers chose differently.
-5. **Missing vocabulary:** a paved flat terrace roof, a low roof behind a parapet, slate-hung and ceramic-tile-faced walls, earth walls other than adobe, metal lap siding, brick veneer against solid brick, and roller blinds against hinged shutters.
-6. **Era bins** follow each country's statistics and differ between countries.
-7. **Regions are bound to ISO 3166-2 units.** Belts that cut several units (the Alps and Pyrenees, the English limestone belt, the Australian arid interior, which has no unit at all) are described in words only.
-8. **Wall material or wall look:** rendered concrete block is `render` to the eye and block in the statistics. Styles need the look.
+1. **`stock_share`:** kept as the source gives it. A new column, `stock_basis`, names the denominator: `dwellings` is preferred, then `buildings`, `households` or `floor_area`.
+2. **Evidence per group:** a new column, `evidence_detail`, gives the evidence for each group of columns (`storeys=statistics;colours=photos`). `evidence` stays as the strongest evidence behind the row.
+3. **Low blocks of flats** (plexes, two-flats, four-in-a-block, garden flats) go in `terrace_row`, and mobile homes in `detached_house`. Informal housing is a look of the class whose form it has. No class is added.
+4. **Shops under flats:** `apartment` when there are two or more storeys of flats above the shop, otherwise `shop_commercial`. Older rows are not reclassified.
+5. **Vocabulary:** the terms are added to the column table above (`flat_parapet`, `earth`, `paved_terrace`, `tile_faced`, `slate_hung`, `rammed_earth`, `cob`, `metal_siding`, `brick_veneer`, and `roller` or `hinged` shutters).
+6. **Era bins** stay national, because eras are descriptive.
+7. **Belts across units** stay in words in the region's note.
+8. **Wall look against structure:** a new column, `wall_basis`, says whether `wall_materials` is the `finish` or the `structure`. Packs need the finish.
+
+The three new columns were then filled row by row from what each note says, and a silent note leaves the cell empty. Of 1,498 class rows, 1,170 have `evidence_detail`, 296 a `stock_basis` and 171 a `wall_basis`. 72 shares stay without a basis because the notes do not name one; most are Brazil's and the United States' house rows.
 
 ### Joining and checking
 
@@ -288,3 +293,6 @@ The owner approved regional packs for **China and India only** (hub #41, 26 Dece
   - Tibet was split from the south-west because its flat-roofed stone and earth houses differ from the street.
   - The regions rest on the 2010 census by province (storeys, structure, period built) and the 2016 agricultural census by macro-region. Roofs, colours and windows are judgement.
   - Taiwan keeps `twn-country`.
+- **India:** [IND-REGIONAL.md](IND-REGIONAL.md), eight regions: Himalaya, north, Ganges plain, east, north-east, west, centre and south.
+  - The hill states were split from the north. Goa joins the south, because its tiled roofs and laterite walls follow the Kerala pattern.
+  - No new state table could be read: the census sites did not answer. So the regions rest on the census 2011 state shares and the 2008-09 dwelling shares the country survey had recorded. 52 of the 56 rows are low confidence.

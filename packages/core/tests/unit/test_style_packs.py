@@ -17,7 +17,14 @@ import pytest
 
 from three_dgeo_tiles import style as style_mod
 from three_dgeo_tiles.buildings import packs
-from three_dgeo_tiles.buildings.stage import ROOF_NORMAL_PX, BuildingsStage, appearance
+from three_dgeo_tiles.buildings.stage import (
+    ROOF_NORMAL_PX,
+    TEMPLATE_MAX_OVERHANG,
+    TEMPLATE_VERSION,
+    BuildingsStage,
+    appearance,
+)
+from three_dgeo_tiles.buildings.templates import MIN_RECTANGULARITY
 from three_dgeo_tiles.style import (
     PACK_MIN_CONFIDENCE,
     Style,
@@ -191,7 +198,12 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
     style = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-canterbury"})))
     extra = BuildingsStage().extra_fingerprint(SimpleNamespace(style=style))  # type: ignore[arg-type]
     assert extra == {
-        "building_pack": {"id": "nzl-canterbury", "sha256": packs.pack_sha256("nzl-canterbury")}
+        "building_pack": {"id": "nzl-canterbury", "sha256": packs.pack_sha256("nzl-canterbury")},
+        "building_templates": {  # ADR 0115 step 3
+            "version": TEMPLATE_VERSION,
+            "max_overhang": TEMPLATE_MAX_OVERHANG,
+            "min_rectangularity": MIN_RECTANGULARITY,
+        },
     }
     other = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-otago-southland"}), "b.json"))
     assert other.pack_sha256 != style.pack_sha256

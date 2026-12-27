@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "gha-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "gha-country",
  "name": "Ghana",
  "description": "Country-wide draft revised from the survey: single-storey rendered sandcrete-block houses and mud houses under metal sheet roofs, compound houses of rooms round a courtyard, a few storey houses, semi-detached estate houses, walk-up flats and multi-storey compounds, container shops, timber kiosks and rows of stores, and block warehouses.",
  "evidence": {
   "survey": "docs/reference/building-styles/GHA.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/GHA.md). Resting on statistics, the 2021 census: dwelling units by type, outer wall and roof, urban, rural and by region (gha-1: detached 63.3%, compound rooms 20.9%, semi-detached 8.0%, flats 3.1%; cement block or concrete 64.1%, mud or earth 29.6%; metal sheet 82.1%, slate or asbestos 8.8%, thatch 3.1%), and structures by type and completion (gha-2: 95.8% of conventional detached and semi-detached structures have a ground floor only; containers, kiosks and wooden structures are a fifth of all structures; about 12% of structures in residential use are roofed but unfinished). These set the weights of the house, semi-detached, farm and small-shop looks, the roof materials and the storeys in no_lidar. Resting on literature: the compound house and its decline (gha-3 to gha-5), sandcrete and sheet roofs (gha-4, gha-6, gha-9), containers (gha-10, gha-11). Still judgement: roof forms and pitches, most colours, every window and size, the split between apartment looks, block-built shops, and every office, tower and shed look. Confidence stays low although the house weights rest on the census: the census counts flats and tall structures but nothing tells the apartment looks apart, so their weights are judgement. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/GHA.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/GHA.md). Resting on statistics, the 2021 census: dwelling units by type, outer wall and roof, urban, rural and by region (gha-1: detached 63.3%, compound rooms 20.9%, semi-detached 8.0%, flats 3.1%; cement block or concrete 64.1%, mud or earth 29.6%; metal sheet 82.1%, slate or asbestos 8.8%, thatch 3.1%), and structures by type and completion (gha-2: 95.8% of conventional detached and semi-detached structures have a ground floor only; containers, kiosks and wooden structures are a fifth of all structures; about 12% of structures in residential use are roofed but unfinished). These set the weights of the house, semi-detached, farm and small-shop looks, the roof materials and the storeys in no_lidar. Resting on literature: the compound house and its decline (gha-3 to gha-5), sandcrete and sheet roofs (gha-4, gha-6, gha-9), containers (gha-10, gha-11). Still judgement: roof forms and pitches, most colours, every window and size, the split between apartment looks, block-built shops, and every office, tower and shed look. Confidence stays low although the house weights rest on the census: the census counts flats and tall structures but nothing tells the apartment looks apart, so their weights are judgement. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/GHA.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3108,6 +3108,22 @@
    "roof_forms": {
     "gable": 0.6,
     "hip": 0.25,
+    "shed": 0.1,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    15,
+    40
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.85,
     "shed": 0.1,
     "flat": 0.05
    },

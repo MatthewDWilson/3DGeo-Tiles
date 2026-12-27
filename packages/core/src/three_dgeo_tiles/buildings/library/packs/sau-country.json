@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "sau-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "sau-country",
  "name": "Saudi Arabia",
  "description": "Country-wide second draft, revised from the survey. Flat-roofed concrete buildings throughout: walled two-floor villas in beige render or pale limestone, many of them divided into flats by floor, the older and plainer popular houses, plain apartment buildings that hold half of all dwellings, strip shops and glass towers.",
  "evidence": {
   "survey": "docs/reference/building-styles/SAU.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (SAU.md, 23 sources, 3 of them statistics read through press reports, plus one paper that tabulates the census by region). What rests on statistics: the balance between villas, villas divided by floor and the older 'traditional' houses (census 2022 and the 2024 housing survey, turned from dwellings into buildings by the survey's own arithmetic), and the regional weight of apartments. The split of looks inside the apartment class and inside the villas is still judgement, so confidence stays low. Also judgement: every roof and finish, the colours as first written (they follow one written description of Riyadh villas and one of Riyadh stone), all window figures and storeys, and the whole of the attached, shop, office, shed and farm classes. no_lidar for the house, row and apartment classes is read again off the looks. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 5 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SAU.md); the other colours are still judgement."
+  "note": "Second draft of a country-wide pack, revised from the country survey (SAU.md, 23 sources, 3 of them statistics read through press reports, plus one paper that tabulates the census by region). What rests on statistics: the balance between villas, villas divided by floor and the older 'traditional' houses (census 2022 and the 2024 housing survey, turned from dwellings into buildings by the survey's own arithmetic), and the regional weight of apartments. The split of looks inside the apartment class and inside the villas is still judgement, so confidence stays low. Also judgement: every roof and finish, the colours as first written (they follow one written description of Riyadh villas and one of Riyadh stone), all window figures and storeys, and the whole of the attached, shop, office, shed and farm classes. no_lidar for the house, row and apartment classes is read again off the looks. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 5 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/SAU.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -123,6 +123,22 @@
     "2": 0.2
    },
    "storey_m": 4.1,
+   "roof_forms": {
+    "flat": 0.43,
+    "gable": 0.37,
+    "shed": 0.2
+   },
+   "pitch_deg": [
+    8.0,
+    15.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "flat": 0.43,
     "gable": 0.37,

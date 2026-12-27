@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "idn-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "idn-country",
  "name": "Indonesia",
  "description": "Indonesia as a whole, weighted by where people live (more than half on Java): single-storey rendered brick houses under red clay tiles on Java and Bali and under corrugated metal elsewhere, with asbestos-cement sheet in Jakarta and a few other provinces, timber houses on stilts in the outer islands, dense wall-to-wall kampung houses and small estate row houses, rows of two- and three-storey shophouses (ruko) on every main road, walk-up public flats, painted concrete apartment towers in the big cities, and rendered brick or steel sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/IDN.md",
   "confidence": "low",
-  "note": "Country-wide pack revised from the country-level survey of 25 December 2026 (25 sources, 8 of them statistics). House roof materials follow household statistics as reported in the press (tile 57%, metal sheet 31 to 37%, asbestos-cement sheet 9%); house storeys, shop storeys and the split of industrial sheds follow a 2011 field survey of about 800 buildings in parts of Java, Sumatra, Bali and Lombok. The split between detached and attached houses, every apartment, office and farm weight, the colours other than those checked against photographs (below), and every window, door and roof form are still judgement: no statistic of dwelling type exists. Confidence stays low. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 11 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/IDN.md); the other colours are still judgement."
+  "note": "Country-wide pack revised from the country-level survey of 25 December 2026 (25 sources, 8 of them statistics). House roof materials follow household statistics as reported in the press (tile 57%, metal sheet 31 to 37%, asbestos-cement sheet 9%); house storeys, shop storeys and the split of industrial sheds follow a 2011 field survey of about 800 buildings in parts of Java, Sumatra, Bali and Lombok. The split between detached and attached houses, every apartment, office and farm weight, the colours other than those checked against photographs (below), and every window, door and roof form are still judgement: no statistic of dwelling type exists. Confidence stays low. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 11 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/IDN.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3564,6 +3564,21 @@
    "roof_forms": {
     "gable": 0.6,
     "hip": 0.35,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    18,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

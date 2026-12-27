@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "qat-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "qat-country",
  "name": "Qatar",
  "description": "Country-wide second draft, revised from the survey. Beige concrete villas behind plot walls and compounds of houses alike, the older popular houses, rendered apartment buildings of four to eight floors, a large share of workers' accommodation blocks, and the glass towers of West Bay and Lusail.",
  "evidence": {
   "survey": "docs/reference/building-styles/QAT.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (QAT.md, 26 sources, 7 of them statistics read through the news agency, press reports and one site that reproduces census tables). What rests on statistics: the share of older popular houses among houses (census 2015), the dominance of villas in new building (permits 2023 and 2024), the youth of the apartment stock (censuses 2010 to 2020), the weight of workers' accommodation (population in labour camps, 2015 and 2020) and the uses of towers between 90 and 149 m. Each was turned into a weight by the survey's own arithmetic, and the split of looks inside the villas and the apartment buildings is still judgement, so confidence stays low. Also judgement: every roof and finish, the colours as first written (beige rests on one essay), all window figures and storeys, and the whole of the shop, mid-rise, shed and farm classes. no_lidar for the house, row, apartment and tower classes is read again off the looks. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/QAT.md); the other colours are still judgement."
+  "note": "Second draft of a country-wide pack, revised from the country survey (QAT.md, 26 sources, 7 of them statistics read through the news agency, press reports and one site that reproduces census tables). What rests on statistics: the share of older popular houses among houses (census 2015), the dominance of villas in new building (permits 2023 and 2024), the youth of the apartment stock (censuses 2010 to 2020), the weight of workers' accommodation (population in labour camps, 2015 and 2020) and the uses of towers between 90 and 149 m. Each was turned into a weight by the survey's own arithmetic, and the split of looks inside the villas and the apartment buildings is still judgement, so confidence stays low. Also judgement: every roof and finish, the colours as first written (beige rests on one essay), all window figures and storeys, and the whole of the shop, mid-rise, shed and farm classes. no_lidar for the house, row, apartment and tower classes is read again off the looks. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 14 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/QAT.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -124,6 +124,22 @@
     "2": 0.2
    },
    "storey_m": 4.1,
+   "roof_forms": {
+    "flat": 0.46,
+    "gable": 0.3,
+    "shed": 0.24
+   },
+   "pitch_deg": [
+    8.0,
+    15.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "flat": 0.46,
     "gable": 0.3,

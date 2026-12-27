@@ -29,6 +29,7 @@ import numpy.typing as npt
 import shapely
 from shapely.geometry.polygon import orient
 
+from three_dgeo_tiles.buildings import templates as tpl_mod
 from three_dgeo_tiles.citymodel.cityjson import Vertices, hex_colour
 
 #: roofer floor ring: vertices within 1 cm of the lowest are the floor (snap_ground).
@@ -184,6 +185,39 @@ def extrusion(
     }
 
 
+def template_solid(row: Mapping[str, Any], vx: Vertices) -> dict[str, Any] | None:
+    """The buildings stage's template building (ADR 0115 step 3) as a closed LoD2 Solid,
+    rebuilt from the footprint and ``reconstruction_params.template`` exactly as the
+    stage placed it: the floor (down), then one surface per wall and roof triangle.
+    None when the record carries no template."""
+    raw = row.get("reconstruction_params")
+    params = json.loads(raw) if isinstance(raw, str) and raw else {}
+    t = params.get("template") if isinstance(params, dict) else None
+    fit = tpl_mod.fit_rectangle(row["geometry"]) if t else None
+    if t is None or fit is None:
+        return None
+    fit = fit.scaled_to(float(row["geometry"].area))
+    base = float(row["base_elev_m"])
+    solid = tpl_mod.placed_solid(
+        fit, base, float(t["eaves_m"]), str(t["form"]), float(t["pitch_deg"])
+    )
+    corners = fit.corners()[::-1]  # clockwise from above: the floor faces down
+    surfaces: list[Any] = [[vx.ring([(float(x), float(y), base) for x, y in corners])]]
+    values = [0]
+    for kind, tris in ((2, solid.walls), (1, solid.roof)):
+        for tri in tris:
+            ring = vx.ring(tri.tolist())
+            if len(ring) >= 3:
+                surfaces.append([ring])
+                values.append(kind)
+    return {
+        "type": "Solid",
+        "lod": "2",
+        "boundaries": [surfaces],
+        "semantics": {"surfaces": [{"type": k} for k in SURFACE_KINDS], "values": [values]},
+    }
+
+
 def slivers(t: npt.NDArray[np.float64]) -> npt.NDArray[np.bool_]:
     """(k, 3, 3) triangles -> True where less than ``SLIVER_M`` high over the longest edge."""
     e = np.stack([t[:, 1] - t[:, 0], t[:, 2] - t[:, 1], t[:, 0] - t[:, 2]], axis=1)
@@ -303,6 +337,9 @@ def building(
                 if g is not None:
                     geoms.append(g)
         kind = "roofer_lod22" if row.get("lod") == "LoD2.2" else "roofer_lod12"
+    elif row.get("lod") == "LoD2" and (solid := template_solid(row, vx)) is not None:
+        geoms.append(solid)
+        kind = "template"
     else:
         top = float(row["roof_elev_max_m"])
         for poly in polygons(row["geometry"]):

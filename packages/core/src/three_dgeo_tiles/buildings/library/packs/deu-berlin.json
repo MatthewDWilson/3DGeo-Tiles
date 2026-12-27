@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "deu-berlin",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "deu-berlin",
  "name": "Berlin, Germany",
  "description": "Berlin: five-storey stuccoed tenements with side wings round courtyards, many stripped of their stucco; coloured rendered estates of the 1920s; post-war rows and large panel estates east and west; block-edge offices in stone and render; multi-storey brick factories. Houses stand only at the edge: settlers' houses, villas and recent houses.",
  "evidence": {
   "survey": "docs/reference/building-styles/DEU.md",
   "confidence": "low",
-  "note": "Every class row for Berlin is low confidence: the survey found no Berlin statistics on building type, age, roofs or walls, and its house rows copy the eastern pattern. All weights, colours and sizes are judgement from the survey's literature notes and the writer's knowledge. The survey's farm row is empty; the farm looks are those of deu-east, as the survey says to use. Looks that also fit here are copied from deu-rhine-ruhr with the same ids, and several are the same looks as in the deu-east pack of this batch. No web request was made for this pack: it rests on the survey page and tables in the repository and on the writer's own knowledge. Nothing is measured from a built site and no person has checked it."
+  "note": "Every class row for Berlin is low confidence: the survey found no Berlin statistics on building type, age, roofs or walls, and its house rows copy the eastern pattern. All weights, colours and sizes are judgement from the survey's literature notes and the writer's knowledge. The survey's farm row is empty; the farm looks are those of deu-east, as the survey says to use. Looks that also fit here are copied from deu-rhine-ruhr with the same ids, and several are the same looks as in the deu-east pack of this batch. No web request was made for this pack: it rests on the survey page and tables in the repository and on the writer's own knowledge. Nothing is measured from a built site and no person has checked it. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -130,6 +130,21 @@
    "roof_forms": {
     "gable": 0.81,
     "hip": 0.11,
+    "shed": 0.08
+   },
+   "pitch_deg": [
+    40,
+    55
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.92,
     "shed": 0.08
    },
    "pitch_deg": [

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "fra-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "fra-country",
  "name": "France",
  "description": "Metropolitan France as a whole: rendered pavillons under tile in most of the country, slate in the west and barrel tile in the south; rendered and stone town houses, brick rows in the north; Haussmann stone blocks, post-war slabs and recent rendered residences; stone farms and steel sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/FRA.md",
   "confidence": "medium",
-  "note": "Country-wide pack, revised from the country-level survey (FRA.md, 34 sources, 8 of them statistics). What rests on statistics: the era weights of the house and apartment looks, fitted to the 2023 census (fra-3) and, for apartment buildings, to counts of buildings by period (fra-9); house sizes (fra-4); the near absence of flat roofs on houses (fra-8). What rests on trade figures: clay tile against concrete tile and slate (fra-10, fra-11). What is still judgement: the split between regional variants, wall materials, every colour, windows, shutters, and all non-residential classes. The half-timbered houses of Alsace and Normandy, Alpine chalets, Basque houses and the overseas departments are left out; they need regional packs. Wall and roof colours of the commoner looks were then checked against 40 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/FRA.md); the other colours are still judgement."
+  "note": "Country-wide pack, revised from the country-level survey (FRA.md, 34 sources, 8 of them statistics). What rests on statistics: the era weights of the house and apartment looks, fitted to the 2023 census (fra-3) and, for apartment buildings, to counts of buildings by period (fra-9); house sizes (fra-4); the near absence of flat roofs on houses (fra-8). What rests on trade figures: clay tile against concrete tile and slate (fra-10, fra-11). What is still judgement: the split between regional variants, wall materials, every colour, windows, shutters, and all non-residential classes. The half-timbered houses of Alsace and Normandy, Alpine chalets, Basque houses and the overseas departments are left out; they need regional packs. Wall and roof colours of the commoner looks were then checked against 40 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/FRA.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -3199,6 +3199,21 @@
    "roof_forms": {
     "gable": 0.9,
     "hip": 0.05,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
     "shed": 0.05
    },
    "pitch_deg": [

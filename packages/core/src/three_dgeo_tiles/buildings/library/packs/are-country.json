@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "are-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "are-country",
  "name": "United Arab Emirates",
  "description": "Country-wide second draft, revised from the survey. Beige and white rendered villas of two floors behind boundary walls, the standard villas of citizens' housing estates and the older one-storey national houses, developer town houses, rendered apartment buildings of five to twelve floors over shops, and a very large share of glazed and balconied residential towers in Dubai, Abu Dhabi and Sharjah; metal sheds in the free zones.",
  "evidence": {
   "survey": "docs/reference/building-styles/ARE.md",
   "confidence": "low",
-  "note": "Second draft of a country-wide pack, revised from the country survey (ARE.md, 26 sources, 9 of them statistics). What rests on statistics: that the older one-storey national and Arabic houses are a large part of the houses (counts of Abu Dhabi emirate 2010 and Sharjah 2015), that developer-built villas dominate recent building in Dubai (municipal completions), that apartment buildings average about thirty flats (same counts), and that tall towers are overwhelmingly residential (lists of tall buildings). There has been no federal census since 2005, so every count is for one emirate and one year, and the weights built on them are estimates; confidence stays low. Still judgement: every roof form and covering, wall finish and colour (no source records them), all window figures, and the whole of the attached, shop, office, shed and farm classes. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ARE.md); the other colours are still judgement."
+  "note": "Second draft of a country-wide pack, revised from the country survey (ARE.md, 26 sources, 9 of them statistics). What rests on statistics: that the older one-storey national and Arabic houses are a large part of the houses (counts of Abu Dhabi emirate 2010 and Sharjah 2015), that developer-built villas dominate recent building in Dubai (municipal completions), that apartment buildings average about thirty flats (same counts), and that tall towers are overwhelmingly residential (lists of tall buildings). There has been no federal census since 2005, so every count is for one emirate and one year, and the weights built on them are estimates; confidence stays low. Still judgement: every roof form and covering, wall finish and colour (no source records them), all window figures, and the whole of the attached, shop, office, shed and farm classes. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 10 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/ARE.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "looks": {
   "detached_house": [
@@ -2541,6 +2541,22 @@
     "2": 0.05
    },
    "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.55,
+    "gable": 0.3,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
    "roof_forms": {
     "flat": 0.55,
     "gable": 0.3,

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "uga-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "uga-country",
  "name": "Uganda",
  "description": "Country-wide second draft, revised from the survey: one-storey houses of bare or plastered burnt brick, of sun-dried brick and of mud on poles under iron-sheet roofs, round thatched huts, rows of rented single rooms (mizigo), plastered walk-up apartments, trading-centre shop rows with verandas, Kampala's shopping arcades, godowns and smallholding buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/UGA.md",
   "confidence": "low",
-  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the detached houses and of the rented-room rows now rest on household statistics: dwelling types, wall and roof materials in the 2019-20 panel sample, the 2019/20 household survey and the 2024 census headline figures (uga-1, uga-3 to uga-7). Confidence stays low because the apartment weights rest on nothing (flats are 0.1% of sampled households and no source describes them), the dwelling-type and unburnt-brick shares are unweighted sample counts, and the census report itself could not be read. Most colours, every window, roof form and pitch, the split of brick into bare and plastered, and all shop, office, industrial and farm-shed weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/UGA.md); the other colours are still judgement."
+  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the detached houses and of the rented-room rows now rest on household statistics: dwelling types, wall and roof materials in the 2019-20 panel sample, the 2019/20 household survey and the 2024 census headline figures (uga-1, uga-3 to uga-7). Confidence stays low because the apartment weights rest on nothing (flats are 0.1% of sampled households and no source describes them), the dwelling-type and unburnt-brick shares are unweighted sample counts, and the census report itself could not be read. Most colours, every window, roof form and pitch, the split of brick into bare and plastered, and all shop, office, industrial and farm-shed weights are still the writer's judgement. Nothing is measured from a built site. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 18 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/UGA.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -141,6 +141,21 @@
    "roof_forms": {
     "gable": 0.48,
     "hip": 0.4,
+    "shed": 0.12
+   },
+   "pitch_deg": [
+    12.0,
+    42.0
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.88,
     "shed": 0.12
    },
    "pitch_deg": [

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "tur-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "tur-country",
  "name": "Türkiye",
  "description": "The whole country. By count most buildings are low: 44% have one storey and 30% two, and half of those standing in 2000 are masonry houses of brick, concrete block, stone or adobe, the material changing by region. By people the country lives in flats: the rendered concrete-frame apartment house of three to seven storeys with hollow-brick infill and balconies on every floor, built side by side along the street with shops below, usually under a low tiled roof; since 2000 taller estate blocks and mass-housing towers, which now house half of all households. Timber survives on the Black Sea and in old town quarters.",
  "evidence": {
   "survey": "docs/reference/building-styles/TUR.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/TUR.md). Resting on statistics: the storeys of buildings and of households' buildings (tur-1, tur-5), building age (tur-1, tur-4), the split between masonry and concrete frame and the wall materials of each (tur-4); these set the weights of the house looks by wall material and of the apartment looks by age and height. The census is from 2000, later years are permits only, and both were read in academic tabulations, not in the statistics office's own tables. Resting on literature: the form of the ordinary apartment block and of tunnel-form blocks (tur-8 to tur-10), rural and traditional houses (tur-11, tur-12). Still judgement: tiled against flat roofs, rendered against bare walls, the colours other than those checked against photographs (below), every window and size, and all shop, office and industrial looks, for which the survey found nothing. Nothing is measured from a built site and no person has checked it. Confidence set to low when the pack was staged: the census is from 2000 and was read at second hand. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TUR.md); the other colours are still judgement."
+  "note": "Revised from the country survey (docs/reference/building-styles/TUR.md). Resting on statistics: the storeys of buildings and of households' buildings (tur-1, tur-5), building age (tur-1, tur-4), the split between masonry and concrete frame and the wall materials of each (tur-4); these set the weights of the house looks by wall material and of the apartment looks by age and height. The census is from 2000, later years are permits only, and both were read in academic tabulations, not in the statistics office's own tables. Resting on literature: the form of the ordinary apartment block and of tunnel-form blocks (tur-8 to tur-10), rural and traditional houses (tur-11, tur-12). Still judgement: tiled against flat roofs, rendered against bare walls, the colours other than those checked against photographs (below), every window and size, and all shop, office and industrial looks, for which the survey found nothing. Nothing is measured from a built site and no person has checked it. Confidence set to low when the pack was staged: the census is from 2000 and was read at second hand. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TUR.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -129,6 +129,22 @@
    "roof_forms": {
     "hip": 0.35,
     "gable": 0.3,
+    "flat": 0.25,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    15,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.65,
     "flat": 0.25,
     "shed": 0.1
    },

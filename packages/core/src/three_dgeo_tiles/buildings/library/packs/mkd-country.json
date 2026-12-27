@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mkd-country",
- "version": "0.3.0",
+ "version": "0.3.1",
  "region": "mkd-country",
  "name": "North Macedonia",
  "description": "North Macedonia: self-built family houses in masonry tied with concrete under low tiled hip roofs, many unrendered; old single-storey village houses of earth and timber, and stone houses in the western mountains; large family houses in the north-west; concrete apartment estates built in Skopje and the larger towns after the 1963 earthquake, and recent developer blocks.",
  "evidence": {
   "survey": "docs/reference/building-styles/MKD.md",
   "confidence": "low",
-  "note": "Revised from the country-level survey (MKD.md, 34 sources, 9 of them statistics or press reports of official figures). The survey found no statistics by type of building, floors, period or material, so the house and apartment weights do not rest on statistics and confidence stays low. What the survey supports: houses are by far the commonest building (1.57 dwellings a building; 71.2% of people in detached houses); masonry tied with concrete after 1963 and plain masonry before; an old earth-and-timber village house; concrete apartment estates with plastered and painted fronts; a third of buildings with an insulated facade. Every weight, size and window figure is still judgement. Nothing is measured from a built site and no person has checked it. Skopje, the north-west (Polog), the mountain west and the east are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MKD.md); the other colours are still judgement."
+  "note": "Revised from the country-level survey (MKD.md, 34 sources, 9 of them statistics or press reports of official figures). The survey found no statistics by type of building, floors, period or material, so the house and apartment weights do not rest on statistics and confidence stays low. What the survey supports: houses are by far the commonest building (1.57 dwellings a building; 71.2% of people in detached houses); masonry tied with concrete after 1963 and plain masonry before; an old earth-and-timber village house; concrete apartment estates with plastered and painted fronts; a third of buildings with an insulated facade. Every weight, size and window figure is still judgement. Nothing is measured from a built site and no person has checked it. Skopje, the north-west (Polog), the mountain west and the east are mixed at their national weight. Wall and roof colours of the commoner looks were then checked against 12 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/MKD.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
  },
  "no_lidar": {
   "detached_house": {
@@ -139,6 +139,21 @@
    "roof_forms": {
     "gable": 0.72,
     "hip": 0.1,
+    "shed": 0.18
+   },
+   "pitch_deg": [
+    15,
+    35
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.82,
     "shed": 0.18
    },
    "pitch_deg": [
