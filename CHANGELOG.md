@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.194.0] — 2026-12-27
 
-- Grass tufts stand upright (library 1.29.0): the grass cards' texture coordinates ran the wrong way for glTF, which reads v = 0 from the image's top row, so the tufts drew upside down in the viewer (found by the workstream H agent's first placed tufts). The cards and strap leaves now run v from 1 at the base to 0 at the tip. No product places grass yet, so no product changes. Library relock by the M12 agent: only the 15 grass models' buffers change.
+- Grass tufts stand upright (library 1.28.0): the grass cards' texture coordinates ran the wrong way for glTF, which reads v = 0 from the image's top row, so the tufts drew upside down in the viewer (found by the workstream H agent's first placed tufts). The cards and strap leaves now run v from 1 at the base to 0 at the tip. No product places grass yet, so no product changes. Library relock by the M12 agent: only the 15 grass models' buffers change.
 
 ## [0.193.0] — 2026-12-27
 
