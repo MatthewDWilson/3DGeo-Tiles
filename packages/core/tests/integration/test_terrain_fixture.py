@@ -264,7 +264,16 @@ def test_street_widths_are_measured_by_default_and_the_style_can_switch_them_off
     terr = built["res"]["terrain"]
     assert terr.outputs["street_widths"] == "street_widths.parquet"
     widths = pd.read_parquet(terr.dir / "street_widths.parquet")
-    assert list(widths.columns) == ["feature_id", "width_m", "class_width_m", "parts", "sections"]
+    assert list(widths.columns) == [
+        "feature_id",
+        "width_m",
+        "class_width_m",
+        "left_m",
+        "right_m",
+        "parts",
+        "sections",
+    ]
+    assert (widths.left_m > 0).all() and (widths.right_m > 0).all()
     assert widths["feature_id"].is_monotonic_increasing
     assert (widths["width_m"] >= widths["class_width_m"]).all()
     summary = _qa(terr)["street_widths"]

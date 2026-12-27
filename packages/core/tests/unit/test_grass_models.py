@@ -80,3 +80,31 @@ def test_fallback_textures_are_cut_out_pngs() -> None:
         assert img.mode == "RGBA", fname
         alpha = np.asarray(img)[..., 3]
         assert 0.02 < (alpha > 0).mean() < 0.9, fname
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_cards_stand_upright_in_gltf(name: str) -> None:
+    """glTF puts v = 0 at the image's top row, and the grass cards have their tips at the
+    top of the image: so v must fall from 1 at the base to 0 at the tip (seen upside
+    down in the first placed tufts, 27 Dec 2026)."""
+    m = gm.tuft(name)
+    for p in m.parts:
+        quads = p.positions.reshape(-1, 4, 3).astype(float)  # cards and strip segments
+        vs = p.uvs[:, 1].reshape(-1, 4).astype(float)
+        base_y = quads[:, :2, 1].mean(axis=1)  # vertices 0, 1: the base edge
+        tip_y = quads[:, 2:, 1].mean(axis=1)
+        assert (vs[:, :2] > vs[:, 2:].max(axis=1, keepdims=True)).all(), (name, p.name)
+        assert (tip_y >= base_y - 1e-6).all(), (name, p.name)  # no card points down
+        assert vs.max() == pytest.approx(1.0) and vs.min() == pytest.approx(0.0)
+
+
+def test_fallback_blades_rise_from_the_bottom_of_the_image() -> None:
+    """The generated fallback card has the same up as the photo cards: base at the bottom."""
+    import io
+
+    from PIL import Image
+
+    png = gm._blades((120, 110, 70), 3)
+    alpha = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"))[:, :, 3] > 127
+    top, *_, bottom = np.array_split(alpha, 4, axis=0)
+    assert bottom.mean() > top.mean()
