@@ -15,13 +15,17 @@ import shapely
 from shapely.geometry import LineString
 
 from three_dgeo_tiles import layout
+from three_dgeo_tiles.pipeline.runner import load_pipeline_config
+from three_dgeo_tiles.style import load_style
 from three_dgeo_tiles.transport import parking
 from three_dgeo_tiles.transport.markings import marking_lines
-from three_dgeo_tiles.transport.stage import TransportStage
+from three_dgeo_tiles.transport.stage import PARKING_NOTE, TransportStage, style_config
 
 ROOT = Path(__file__).resolve().parents[4]
 ROAD = json.loads((ROOT / "styles/default.json").read_text())["road"]
 SPEC = ROAD["markings"]
+#: the transport stage's settings, as a build has them
+CFG = style_config(load_pipeline_config()["transport"], load_style())
 S = parking.settings(True)
 assert S is not None
 CLASSES = ["residential", "secondary", "tertiary", "unclassified"]
@@ -117,9 +121,13 @@ def test_junction_ends() -> None:
 
 def test_lane_lines_leave_the_strip_alone() -> None:
     row = {"class": "secondary"}
-    assert sum(k == "lane" for _, k in marking_lines(row, 15.0, SPEC)) == 2
-    assert sum(k == "lane" for _, k in marking_lines(row, 15.0, SPEC, 2.2)) == 0
-    assert marking_lines(row, 15.0, SPEC, 0.0) == marking_lines(row, 15.0, SPEC)
+    plain = marking_lines(row, 15.0, SPEC)
+    assert sum(k == "lane" for _, k in plain) == 2
+    assert sum(k == "lane" for _, k in marking_lines(row, 15.0, SPEC, (2.2, 2.2))) == 0
+    assert marking_lines(row, 15.0, SPEC, (0.0, 0.0)) == plain
+    # a strip on the left only: the right side keeps its two lanes and its lane line
+    one = [o for o, k in marking_lines(row, 15.0, SPEC, (2.2, 0.0)) if k == "lane"]
+    assert one == [o for o, k in plain if k == "lane" and o < 0]
 
 
 def roads(parking_spec: Any = True, sides: Any = None, **rec: Any) -> tuple[dict, dict]:
@@ -136,12 +144,14 @@ def roads(parking_spec: Any = True, sides: Any = None, **rec: Any) -> tuple[dict
 def test_stage_draws_strips_only_when_the_style_asks_and_counts_them() -> None:
     assert roads(None, {"r1": (6.5, 6.5)}) == ({}, {})
     out, stats = roads(True, {"r1": (6.5, 6.5)})
-    assert list(out) == ["r1"] and out["r1"][0] == 2.2 and stats["roads"] == 1
+    assert list(out) == ["r1"] and out["r1"][0] == (2.2, 2.2) and stats["roads"] == 1
     assert stats["length_m"] == {"drawn": 100.0, "not_measured": 100.0}
     assert stats["lopsided_share"] == 0.0
     out, stats = roads(True, {"r1": (8.0, 5.0)})
     assert out == {} and stats["lopsided_share"] == 1.0
     assert roads(True, {"r1": (6.5, 6.5)}, is_bridge=True)[0] == {}
+    one_side = roads(True, {"r1": (6.5, 6.5)}, parking_right="no")[0]
+    assert one_side["r1"][0] == (2.2, 0.0)
     assert roads(True, None)[1]["lopsided_share"] is None
 
 
@@ -159,11 +169,7 @@ def test_markings_report_the_roads_with_strips() -> None:
     halo = sh.box(-10, -10, 110, 60)
 
     def run(parking_spec: Any) -> tuple[dict[str, str], set[str]]:
-        cfg = {
-            **ROAD,
-            "priority": ["tertiary", "residential"],  # from the pipeline's transport config
-            "markings": {**SPEC, **({"parking": parking_spec} if parking_spec else {})},
-        }
+        cfg = {**CFG, "markings": {**SPEC, **({"parking": parking_spec} if parking_spec else {})}}
         fids: set[str] = set()
         marks = TransportStage._markings(rows, cfg, halo, (), None, {"r1": (6.5, 6.5)}, {}, fids)
         return marks, fids
@@ -171,6 +177,16 @@ def test_markings_report_the_roads_with_strips() -> None:
     off, none = run(None)
     on, fids = run(True)
     assert none == set() and fids == {"r1"}
+    # the product's metadata rows say so too, on the roads with strips only
+    placed = {f: [("cell", sh.box(0, 0, 1, 1))] for f in rows}
+    grid = SimpleNamespace(tile_id=lambda cell: "t0")
+    comp = {
+        r["feature_id"]: r["reconstruction_method"]
+        for r in TransportStage._companion(
+            rows, placed, {}, {}, CFG, grid, strip_fids=frozenset(fids)
+        )
+    }
+    assert comp["r1"].endswith(PARKING_NOTE) and PARKING_NOTE not in comp["r2"]
     assert off["r2"] == on["r2"]  # a street without strips is untouched
     area = lambda w: sh.from_wkb(bytes.fromhex(w)).area  # noqa: E731
     assert area(on["r1"]) > area(off["r1"])

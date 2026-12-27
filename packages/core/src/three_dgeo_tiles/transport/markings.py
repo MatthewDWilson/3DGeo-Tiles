@@ -64,11 +64,15 @@ def _lines(geom: BaseGeometry) -> list[BaseGeometry]:
 
 
 def marking_lines(
-    row: Mapping[str, Any], width: float, spec: Mapping[str, Any], reserved: float = 0.0
+    row: Mapping[str, Any],
+    width: float,
+    spec: Mapping[str, Any],
+    reserved: tuple[float, float] = (0.0, 0.0),
 ) -> list[tuple[float, str]]:
     """``[(offset_m, "solid" | "dashed" | "lane")]`` across a road (left positive).
-    ``reserved``: width on each side that is not for traffic lanes (a parking strip,
-    ADR 0129), so an arterial's lane lines are set out on what is left."""
+    ``reserved``: width on the left and on the right that is not for traffic lanes (a
+    parking strip, ADR 0129), so an arterial's lane lines are set out, side by side, on
+    what is left."""
     scheme = (spec.get("by_class") or {}).get(row.get("class"))
     if scheme is None or width < float(spec["min_width_m"]):
         return []
@@ -85,12 +89,12 @@ def marking_lines(
     out = [(0.0, "dashed")]
     if scheme == "arterial":
         out += edges
-        room = edge - reserved
-        per_side = max(1, int((room) // lane))
-        if per_side > 1:
-            step = room / per_side
-            for k in range(1, per_side):
-                out += [(k * step, "lane"), (-k * step, "lane")]
+        rooms = [edge - reserved[0], edge - reserved[1]]
+        lanes = [max(1, int(room // lane)) for room in rooms]
+        for k in range(1, max(lanes)):
+            for sign, room, n in ((1.0, rooms[0], lanes[0]), (-1.0, rooms[1], lanes[1])):
+                if k < n:
+                    out.append((sign * k * room / n, "lane"))
     else:
         key = "collector_edges_min_m" if scheme == "collector" else "local_edges_min_m"
         if width >= float(spec.get(key, math.inf)):
@@ -112,7 +116,7 @@ def _dashes(line: BaseGeometry, dash: float, gap: float) -> list[BaseGeometry]:
 def road_markings(line: BaseGeometry, row: Mapping[str, Any], width: float,
                   spec: Mapping[str, Any], mouths: BaseGeometry | None = None,
                   extra: Sequence[BaseGeometry] = (),
-                  reserved: float = 0.0) -> BaseGeometry:  # fmt: skip
+                  reserved: tuple[float, float] = (0.0, 0.0)) -> BaseGeometry:  # fmt: skip
     """The marking polygons of one road segment (possibly empty).
 
     ``mouths``: areas where the edge lines are cut (junction mouths). ``extra``:
