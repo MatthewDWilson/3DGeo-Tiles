@@ -2,9 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.199.0] — 2026-12-27
+## [0.200.0] — 2026-12-27
 
 - Crenellated parapets (workstream H, ADR 0137; the first part of facade detail): a landmark look's `parapet` (ADR 0133) is drawn as battlements along the level outer wall tops of flat roof parts, in the near building tiles, in the wall colour. At most 4,000 extra triangles a building. Drawing only: the building's mesh, height, companion row and city model are unchanged. The buildings fingerprint changes only for a pack whose landmark looks have a parapet; no shipped style names a pack.
+
+## [0.199.0] — 2026-12-28
+
+- Generic landmark looks, the loader (ADR 0136, the owner's request on hub #41): an optional library file `buildings/library/landmarks.json` (schema `landmarks.schema.json`, which reuses `pack.schema.json`'s entry by reference; up to 32 entries), checked like a pack's own landmark looks and tried after them. A matched building records `landmark_source` (`pack` or `generic`). The file joins `library.lock` and every pack's hash, so a build with a pack rebuilds when it changes. Only with `--style`, and the library has no such file yet: no product changes.
 
 ## [0.198.0] — 2026-12-28
 

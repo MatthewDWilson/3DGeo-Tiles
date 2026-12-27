@@ -142,3 +142,28 @@ def test_the_stage_draws_it_only_for_a_look_with_a_parapet(monkeypatch) -> None:
     assert np.allclose(np.linalg.norm(nrm, axis=1), 1.0)
     official = {**castle, "_official": True}  # published 3D buildings are left as they are
     assert stage._parapet_parts(official, mesh, None, None, stats) is None
+
+
+@pytest.mark.parametrize(
+    ("own", "generic", "want"),
+    [
+        ([], [], False),
+        ([{"look": {"id": "a"}}], [{"look": {"id": "b"}}], False),
+        ([{"look": {"parapet": SPEC}}], [], True),
+        # a pack with no parapet of its own still draws the generic castle's (ADR 0136)
+        ([], [{"look": {"parapet": SPEC}}], True),
+        ([{"look": {"id": "a"}}], [{"look": {"parapet": SPEC}}], True),
+    ],
+)
+def test_fingerprint_flag_covers_pack_and_generic_landmarks(
+    monkeypatch, own: list, generic: list, want: bool
+) -> None:
+    from types import SimpleNamespace
+
+    from three_dgeo_tiles import style as style_mod
+
+    pack = {"landmark_looks": own, "generic_landmarks": generic}
+    monkeypatch.setattr(style_mod, "building_pack", lambda pid, sha: pack)
+    flag = style_mod.Style.pack_has_parapet.func
+    assert flag(SimpleNamespace(pack_id="tst", pack_sha256="x")) is want
+    assert flag(SimpleNamespace(pack_id=None, pack_sha256=None)) is False
