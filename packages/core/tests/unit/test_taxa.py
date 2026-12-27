@@ -59,7 +59,7 @@ def test_parse_from_fields_and_rejects_non_names() -> None:
         ("Quercus robur", "quercus_medium", "species"),  # library 1.14.0
         ("Pinus radiata", "pine_mature", "species"),
         ("Pinus canariensis", "pine_medium", "genus"),
-        ("Metrosideros excelsa", "pohutukawa", "species"),
+        ("Metrosideros excelsa", "pohutukawa_dome", "species"),  # 1.16.0
         ("Washingtonia robusta", "fan_palm", "genus"),
         ("Cyathea medullaris", "tree_fern", "genus"),
         ("Archontophoenix cunninghamiana", "crownshaft_palm", "genus"),
@@ -166,7 +166,7 @@ def test_draw_stays_within_the_archetype_and_follows_the_weights() -> None:
     names = [g[0] for g in got if g]
     assert set(names) == {"Metrosideros", "Quercus robur"}  # the palm is another archetype
     assert 0.70 < names.count("Metrosideros") / len(names) < 0.80  # 3 : 1
-    assert ("Metrosideros", ("pohutukawa",)) in got
+    assert ("Metrosideros", ("pohutukawa_dome",)) in got
     assert taxa.draw(rng, "palm", 10.0, cs) == ("Washingtonia", ("fan_palm",))
     assert taxa.draw(rng, "conifer", 10.0, cs) is None  # no candidate: shape choice
 

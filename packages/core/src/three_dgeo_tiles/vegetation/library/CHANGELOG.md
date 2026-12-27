@@ -2,6 +2,12 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.26.0]
+
+- `pohutukawa_dome` (impl's generator `nz_models.pohutukawa`, CC BY 4.0): pōhutukawa (*Metrosideros excelsa*) and northern rātā (*M. robusta*) as a broad dome about 1.6 times as wide as tall, on three to five outward-leaning trunks, with low sweeping limbs, tufts of hanging aerial roots and a lumpy shell of leaf clusters Its form was checked claim by claim against sources by the M12 agent (Bergin & Hosking 2006, Allan 1961, NZPCN, the NZ Myrtaceae key, NZ Tree Register trees): the crown's edge falls to about 1.5 m, the low limbs sag towards the ground and one rests on it, and the generator draws the sources' mix of single-, few- and many-trunked trees. The exported `pohutukawa` (an oak preset, which the owner found did not read as the species, hub #47, 24 Dec 2026) is retired.
+- `taxa.json` 1.20.0: the umbrella_spreading form draws `pohutukawa_dome`.
+- The exported `pohutukawa` (EZ-Tree) is retired; the dome keeps its pōhutukawa blossom cards (`blossom_card`).
+
 ## [1.25.0]
 
 - **Malaysian rainforest batch** (owner, hub #47, 25 Dec 2026: "Yes add a Malaysian rainforest batch"): five generated forms (impl's `malaysia_models`) from the M12 agent's sourced form report (Tree Flora of Sabah and Sarawak, PROSEA, ICRAF). All evergreen, species-only:
