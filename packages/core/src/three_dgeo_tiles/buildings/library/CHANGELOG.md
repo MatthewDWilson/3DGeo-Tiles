@@ -1,5 +1,13 @@
 # Building style library: changelog
 
+## 0.33.0 — 2026-12-27
+
+- First landmark look (ADR 0133). `gbr-northern-england` 0.2.0 gains `fortified-masonry`, the opt-in castle look the owner chose for Carlisle Castle (hub #24, option B):
+  - **Matching:** given by OSM tag `building=castle` or `historic=castle`; never `ruins=yes`, and never castle_type motte, earthworks, ringwork, stately, manor or palace.
+  - **Look:** red sandstone with buff and grey stone, few small windows, and a crenellated parapet on flat roof parts (1.2 m high, 0.6 m thick, merlons 1.5 m, gaps 0.8 m; rendered by workstream H's facade code).
+  - It changes the look only, never the LiDAR geometry. Colours are judgement.
+- The same pack's gritstone house, gritstone terrace and stone high-street shop gain red sandstone at 0.12 (Carlisle, the Eden Valley, Furness), judgement.
+
 ## 0.32.0 — 2026-12-27
 
 - Photo check of the India regional packs (owner-approved, hub #41, 26 December): 315 Commons photos across eight regions, with no refusals (`docs/reference/building-styles/photos/IND-<REGION>.md`). Cell-grid readings went in at half share; eye counts, single photos and low-confidence readings were not applied. All eight packs change (0.1.2):
