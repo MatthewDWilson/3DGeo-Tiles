@@ -19,11 +19,9 @@ The parapet renderer (ADR 0137) already draws a plain full-height upstand. It us
   - A new `parapet.share`, 0 to 1 (default 1), gives the share of buildings with the look that get the parapet.
 - **The draw:** whether a building gets the parapet is drawn from a new named stream, `<fid>/pack-parapet`. Existing draws (`pack-look`, `pack-wall`, `pack-door`, `pack-roof`) do not shift. A landmark look's parapet keeps `share` 1, as in ADR 0133.
 - **Where:** the stage passes a class look's `parapet` to the renderer just as for landmark looks. `style_choices.parapet` is recorded only when one is drawn.
-- **Where it is drawn: only where the height is not measured** (option a). Plain parapets on class looks are drawn only on:
-  - template buildings, whose height comes from the pack's `no_lidar` entry (ADR 0115 step 3);
-  - official models that carry no parapet of their own.
-
-  They are never drawn on a LiDAR-measured roof. That roof's edge height already includes any real parapet.
+- **Where it is drawn: only where the height is not measured** (option a). Plain parapets on class looks are drawn only on template buildings, whose height comes from the pack's `no_lidar` entry (ADR 0115 step 3).
+  - **Never on a LiDAR-measured roof:** that roof's edge height already includes any real parapet.
+  - **Never on an official 3D building:** the owner chose to keep official buildings as published and report the difference (option A on dev PR 54; ADR 0042). The renderer already skips official rows for the same reason.
 - **Coping:** the renderer caps a plain parapet with a fixed 5 cm overhang in the look's trim lightness. There is no field.
 - **Colour:** the parapet takes the wall palette, as in ADR 0133, with no new material.
 - **Other forms:** false fronts (a tall flat front parapet on the street edge only) come later, in their own ADR, once plain is in. Stepped forms are not planned, because the stepped gables in the packs are gable ends rather than parapets.
@@ -34,7 +32,7 @@ The parapet renderer (ADR 0137) already draws a plain full-height upstand. It us
 
 ## Consequences
 - **Default output unchanged:** a build without a pack is unchanged, and a pack whose looks have no `parapet` is unchanged. Nothing is added to the companion's columns. This is not an output contract change (plan §5.4 to §5.6).
-- **Small effect at first:** on our LiDAR sites, plain parapets appear only on template buildings and on official models without parapets. Option (b) would be needed to reach most flat-roof buildings there.
+- **Small effect at first:** on our LiDAR sites, plain parapets appear only on template buildings. Option (b) would be needed to reach most flat-roof buildings there.
 - **Castles:** ADR 0133's crenellated parapet stands above the measured roof in the same way. The error is smaller there, because the merlons are short runs and the gaps are open. ADR 0137 records it.
 - **Pictures first:** before plain parapets go into packs beyond one trial pack, the owner sees before and after pictures through the real viewer (the glTF and Cesium path). Each picture comes with the triangle count of a dense flat-roof area, for example a Mediterranean pack on a real build.
 - **Order of work:**
