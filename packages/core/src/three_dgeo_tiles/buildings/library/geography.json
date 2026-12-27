@@ -1,0 +1,1091 @@
+{
+ "format": 1,
+ "version": "0.1.0",
+ "description": "Where each pack applies, for --style auto (P2-57): per building, a pack whose gss or iso3166_2 holds the building's subdivision, else the country's <iso3>-country pack, else the generic looks. Generated from the survey tables by scripts/catalogue/building_geography.py; do not edit by hand.",
+ "packs": {
+  "afg-country": {
+   "iso3166_1": "AF"
+  },
+  "ago-country": {
+   "iso3166_1": "AO"
+  },
+  "alb-country": {
+   "iso3166_1": "AL"
+  },
+  "are-country": {
+   "iso3166_1": "AE"
+  },
+  "arg-country": {
+   "iso3166_1": "AR"
+  },
+  "arm-country": {
+   "iso3166_1": "AM"
+  },
+  "aus-arid-interior": {
+   "iso3166_1": "AU",
+   "auto": false,
+   "note": "follows the arid zone, which cuts across states"
+  },
+  "aus-new-south-wales": {
+   "iso3166_1": "AU",
+   "iso3166_2": [
+    "AU-ACT",
+    "AU-NSW"
+   ]
+  },
+  "aus-queensland": {
+   "iso3166_1": "AU",
+   "iso3166_2": [
+    "AU-QLD"
+   ]
+  },
+  "aus-south-australia": {
+   "iso3166_1": "AU",
+   "iso3166_2": [
+    "AU-SA"
+   ]
+  },
+  "aus-tasmania": {
+   "iso3166_1": "AU",
+   "iso3166_2": [
+    "AU-TAS"
+   ]
+  },
+  "aus-tropical-north": {
+   "iso3166_1": "AU",
+   "iso3166_2": [
+    "AU-NT"
+   ]
+  },
+  "aus-victoria": {
+   "iso3166_1": "AU",
+   "iso3166_2": [
+    "AU-VIC"
+   ]
+  },
+  "aus-western-australia": {
+   "iso3166_1": "AU",
+   "iso3166_2": [
+    "AU-WA"
+   ]
+  },
+  "aut-country": {
+   "iso3166_1": "AT"
+  },
+  "aze-country": {
+   "iso3166_1": "AZ"
+  },
+  "bel-country": {
+   "iso3166_1": "BE"
+  },
+  "bfa-country": {
+   "iso3166_1": "BF"
+  },
+  "bgd-country": {
+   "iso3166_1": "BD"
+  },
+  "bgr-country": {
+   "iso3166_1": "BG"
+  },
+  "bih-country": {
+   "iso3166_1": "BA"
+  },
+  "blr-country": {
+   "iso3166_1": "BY"
+  },
+  "bol-country": {
+   "iso3166_1": "BO"
+  },
+  "bra-amazon-north": {
+   "iso3166_1": "BR",
+   "iso3166_2": [
+    "BR-AC",
+    "BR-AM",
+    "BR-AP",
+    "BR-PA",
+    "BR-RO",
+    "BR-RR"
+   ]
+  },
+  "bra-centre-west": {
+   "iso3166_1": "BR",
+   "iso3166_2": [
+    "BR-GO",
+    "BR-MS",
+    "BR-MT",
+    "BR-TO"
+   ]
+  },
+  "bra-federal-district": {
+   "iso3166_1": "BR",
+   "iso3166_2": [
+    "BR-DF"
+   ]
+  },
+  "bra-northeast": {
+   "iso3166_1": "BR",
+   "iso3166_2": [
+    "BR-AL",
+    "BR-BA",
+    "BR-CE",
+    "BR-MA",
+    "BR-PB",
+    "BR-PE",
+    "BR-PI",
+    "BR-RN",
+    "BR-SE"
+   ]
+  },
+  "bra-south": {
+   "iso3166_1": "BR",
+   "iso3166_2": [
+    "BR-PR",
+    "BR-RS",
+    "BR-SC"
+   ]
+  },
+  "bra-southeast": {
+   "iso3166_1": "BR",
+   "iso3166_2": [
+    "BR-ES",
+    "BR-MG",
+    "BR-RJ",
+    "BR-SP"
+   ]
+  },
+  "bwa-country": {
+   "iso3166_1": "BW"
+  },
+  "can-atlantic": {
+   "iso3166_1": "CA",
+   "iso3166_2": [
+    "CA-NB",
+    "CA-NL",
+    "CA-NS",
+    "CA-PE"
+   ]
+  },
+  "can-british-columbia": {
+   "iso3166_1": "CA",
+   "iso3166_2": [
+    "CA-BC"
+   ]
+  },
+  "can-north": {
+   "iso3166_1": "CA",
+   "iso3166_2": [
+    "CA-NT",
+    "CA-NU",
+    "CA-YT"
+   ]
+  },
+  "can-ontario": {
+   "iso3166_1": "CA",
+   "iso3166_2": [
+    "CA-ON"
+   ]
+  },
+  "can-prairies": {
+   "iso3166_1": "CA",
+   "iso3166_2": [
+    "CA-AB",
+    "CA-MB",
+    "CA-SK"
+   ]
+  },
+  "can-quebec": {
+   "iso3166_1": "CA",
+   "iso3166_2": [
+    "CA-QC"
+   ]
+  },
+  "che-graubunden": {
+   "iso3166_1": "CH",
+   "iso3166_2": [
+    "CH-GR"
+   ]
+  },
+  "che-jura": {
+   "iso3166_1": "CH",
+   "iso3166_2": [
+    "CH-JU",
+    "CH-NE"
+   ]
+  },
+  "che-mittelland": {
+   "iso3166_1": "CH",
+   "iso3166_2": [
+    "CH-AG",
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-FR",
+    "CH-LU",
+    "CH-SG",
+    "CH-SH",
+    "CH-SO",
+    "CH-TG",
+    "CH-ZG",
+    "CH-ZH"
+   ]
+  },
+  "che-prealps": {
+   "iso3166_1": "CH",
+   "iso3166_2": [
+    "CH-AI",
+    "CH-AR",
+    "CH-GL",
+    "CH-NW",
+    "CH-OW",
+    "CH-SZ",
+    "CH-UR"
+   ]
+  },
+  "che-romandie": {
+   "iso3166_1": "CH",
+   "iso3166_2": [
+    "CH-GE",
+    "CH-VD"
+   ]
+  },
+  "che-ticino": {
+   "iso3166_1": "CH",
+   "iso3166_2": [
+    "CH-TI"
+   ]
+  },
+  "che-valais": {
+   "iso3166_1": "CH",
+   "iso3166_2": [
+    "CH-VS"
+   ]
+  },
+  "chl-country": {
+   "iso3166_1": "CL"
+  },
+  "chn-country": {
+   "iso3166_1": "CN"
+  },
+  "chn-north": {
+   "iso3166_1": "CN",
+   "iso3166_2": [
+    "CN-BJ",
+    "CN-HA",
+    "CN-HE",
+    "CN-NM",
+    "CN-SD",
+    "CN-SX",
+    "CN-TJ"
+   ]
+  },
+  "chn-north-east": {
+   "iso3166_1": "CN",
+   "iso3166_2": [
+    "CN-HL",
+    "CN-JL",
+    "CN-LN"
+   ]
+  },
+  "chn-north-west": {
+   "iso3166_1": "CN",
+   "iso3166_2": [
+    "CN-GS",
+    "CN-NX",
+    "CN-QH",
+    "CN-SN",
+    "CN-XJ"
+   ]
+  },
+  "chn-south-coast": {
+   "iso3166_1": "CN",
+   "iso3166_2": [
+    "CN-FJ",
+    "CN-GD",
+    "CN-GX",
+    "CN-HI",
+    "CN-HK",
+    "CN-MO"
+   ]
+  },
+  "chn-south-west": {
+   "iso3166_1": "CN",
+   "iso3166_2": [
+    "CN-CQ",
+    "CN-GZ",
+    "CN-SC",
+    "CN-YN"
+   ]
+  },
+  "chn-tibet": {
+   "iso3166_1": "CN",
+   "iso3166_2": [
+    "CN-XZ"
+   ]
+  },
+  "chn-yangtze": {
+   "iso3166_1": "CN",
+   "iso3166_2": [
+    "CN-AH",
+    "CN-HB",
+    "CN-HN",
+    "CN-JS",
+    "CN-JX",
+    "CN-SH",
+    "CN-ZJ"
+   ]
+  },
+  "civ-country": {
+   "iso3166_1": "CI"
+  },
+  "cmr-country": {
+   "iso3166_1": "CM"
+  },
+  "cod-country": {
+   "iso3166_1": "CD"
+  },
+  "col-country": {
+   "iso3166_1": "CO"
+  },
+  "cri-country": {
+   "iso3166_1": "CR"
+  },
+  "cub-country": {
+   "iso3166_1": "CU"
+  },
+  "cyp-country": {
+   "iso3166_1": "CY"
+  },
+  "cze-country": {
+   "iso3166_1": "CZ"
+  },
+  "deu-bavaria": {
+   "iso3166_1": "DE",
+   "iso3166_2": [
+    "DE-BY"
+   ]
+  },
+  "deu-berlin": {
+   "iso3166_1": "DE",
+   "iso3166_2": [
+    "DE-BE"
+   ]
+  },
+  "deu-central-west": {
+   "iso3166_1": "DE",
+   "iso3166_2": [
+    "DE-HE",
+    "DE-RP",
+    "DE-SL"
+   ]
+  },
+  "deu-east": {
+   "iso3166_1": "DE",
+   "iso3166_2": [
+    "DE-BB",
+    "DE-SN",
+    "DE-ST",
+    "DE-TH"
+   ]
+  },
+  "deu-north": {
+   "iso3166_1": "DE",
+   "iso3166_2": [
+    "DE-HB",
+    "DE-HH",
+    "DE-MV",
+    "DE-NI",
+    "DE-SH"
+   ]
+  },
+  "deu-rhine-ruhr": {
+   "iso3166_1": "DE",
+   "iso3166_2": [
+    "DE-NW"
+   ]
+  },
+  "deu-southwest": {
+   "iso3166_1": "DE",
+   "iso3166_2": [
+    "DE-BW"
+   ]
+  },
+  "dnk-country": {
+   "iso3166_1": "DK"
+  },
+  "dom-country": {
+   "iso3166_1": "DO"
+  },
+  "dza-country": {
+   "iso3166_1": "DZ"
+  },
+  "ecu-country": {
+   "iso3166_1": "EC"
+  },
+  "egy-country": {
+   "iso3166_1": "EG"
+  },
+  "esp-andalusia": {
+   "iso3166_1": "ES",
+   "iso3166_2": [
+    "ES-AN",
+    "ES-CE",
+    "ES-ML"
+   ]
+  },
+  "esp-canaries": {
+   "iso3166_1": "ES",
+   "iso3166_2": [
+    "ES-CN"
+   ]
+  },
+  "esp-cantabrian-north": {
+   "iso3166_1": "ES",
+   "iso3166_2": [
+    "ES-AS",
+    "ES-CB",
+    "ES-NC",
+    "ES-PV"
+   ]
+  },
+  "esp-galicia": {
+   "iso3166_1": "ES",
+   "iso3166_2": [
+    "ES-GA"
+   ]
+  },
+  "esp-interior-north": {
+   "iso3166_1": "ES",
+   "iso3166_2": [
+    "ES-AR",
+    "ES-CL",
+    "ES-RI"
+   ]
+  },
+  "esp-interior-south": {
+   "iso3166_1": "ES",
+   "iso3166_2": [
+    "ES-CM",
+    "ES-EX"
+   ]
+  },
+  "esp-madrid": {
+   "iso3166_1": "ES",
+   "iso3166_2": [
+    "ES-MD"
+   ]
+  },
+  "esp-mediterranean": {
+   "iso3166_1": "ES",
+   "iso3166_2": [
+    "ES-CT",
+    "ES-IB",
+    "ES-MC",
+    "ES-VC"
+   ]
+  },
+  "est-country": {
+   "iso3166_1": "EE"
+  },
+  "eth-country": {
+   "iso3166_1": "ET"
+  },
+  "fin-country": {
+   "iso3166_1": "FI"
+  },
+  "fji-country": {
+   "iso3166_1": "FJ"
+  },
+  "fra-country": {
+   "iso3166_1": "FR"
+  },
+  "gbr-london": {
+   "iso3166_1": "GB",
+   "gss": [
+    "E12000007"
+   ]
+  },
+  "gbr-midlands": {
+   "iso3166_1": "GB",
+   "gss": [
+    "E12000004",
+    "E12000005"
+   ]
+  },
+  "gbr-northern-england": {
+   "iso3166_1": "GB",
+   "gss": [
+    "E12000001",
+    "E12000002",
+    "E12000003"
+   ]
+  },
+  "gbr-northern-ireland": {
+   "iso3166_1": "GB",
+   "iso3166_2": [
+    "GB-NIR"
+   ]
+  },
+  "gbr-scotland": {
+   "iso3166_1": "GB",
+   "iso3166_2": [
+    "GB-SCT"
+   ]
+  },
+  "gbr-south-east-east": {
+   "iso3166_1": "GB",
+   "gss": [
+    "E12000006",
+    "E12000008"
+   ]
+  },
+  "gbr-south-west": {
+   "iso3166_1": "GB",
+   "gss": [
+    "E12000009"
+   ]
+  },
+  "gbr-wales": {
+   "iso3166_1": "GB",
+   "iso3166_2": [
+    "GB-WLS"
+   ]
+  },
+  "geo-country": {
+   "iso3166_1": "GE"
+  },
+  "gha-country": {
+   "iso3166_1": "GH"
+  },
+  "grc-country": {
+   "iso3166_1": "GR"
+  },
+  "gtm-country": {
+   "iso3166_1": "GT"
+  },
+  "hnd-country": {
+   "iso3166_1": "HN"
+  },
+  "hrv-country": {
+   "iso3166_1": "HR"
+  },
+  "hti-country": {
+   "iso3166_1": "HT"
+  },
+  "hun-country": {
+   "iso3166_1": "HU"
+  },
+  "idn-country": {
+   "iso3166_1": "ID"
+  },
+  "ind-central": {
+   "iso3166_1": "IN",
+   "iso3166_2": [
+    "IN-CG",
+    "IN-MP"
+   ]
+  },
+  "ind-country": {
+   "iso3166_1": "IN"
+  },
+  "ind-east": {
+   "iso3166_1": "IN",
+   "iso3166_2": [
+    "IN-AN",
+    "IN-JH",
+    "IN-OD",
+    "IN-WB"
+   ]
+  },
+  "ind-gangetic": {
+   "iso3166_1": "IN",
+   "iso3166_2": [
+    "IN-BR",
+    "IN-UP"
+   ]
+  },
+  "ind-himalaya": {
+   "iso3166_1": "IN",
+   "iso3166_2": [
+    "IN-HP",
+    "IN-JK",
+    "IN-LA",
+    "IN-UK"
+   ]
+  },
+  "ind-north": {
+   "iso3166_1": "IN",
+   "iso3166_2": [
+    "IN-CH",
+    "IN-DL",
+    "IN-HR",
+    "IN-PB",
+    "IN-RJ"
+   ]
+  },
+  "ind-north-east": {
+   "iso3166_1": "IN",
+   "iso3166_2": [
+    "IN-AR",
+    "IN-AS",
+    "IN-ML",
+    "IN-MN",
+    "IN-MZ",
+    "IN-NL",
+    "IN-SK",
+    "IN-TR"
+   ]
+  },
+  "ind-south": {
+   "iso3166_1": "IN",
+   "iso3166_2": [
+    "IN-AP",
+    "IN-GA",
+    "IN-KA",
+    "IN-KL",
+    "IN-LD",
+    "IN-PY",
+    "IN-TN",
+    "IN-TS"
+   ]
+  },
+  "ind-west": {
+   "iso3166_1": "IN",
+   "iso3166_2": [
+    "IN-DH",
+    "IN-GJ",
+    "IN-MH"
+   ]
+  },
+  "irl-country": {
+   "iso3166_1": "IE"
+  },
+  "irn-country": {
+   "iso3166_1": "IR"
+  },
+  "irq-country": {
+   "iso3166_1": "IQ"
+  },
+  "isl-country": {
+   "iso3166_1": "IS"
+  },
+  "isr-country": {
+   "iso3166_1": "IL"
+  },
+  "ita-country": {
+   "iso3166_1": "IT"
+  },
+  "jam-country": {
+   "iso3166_1": "JM"
+  },
+  "jor-country": {
+   "iso3166_1": "JO"
+  },
+  "jpn-country": {
+   "iso3166_1": "JP"
+  },
+  "kaz-country": {
+   "iso3166_1": "KZ"
+  },
+  "ken-country": {
+   "iso3166_1": "KE"
+  },
+  "kgz-country": {
+   "iso3166_1": "KG"
+  },
+  "khm-country": {
+   "iso3166_1": "KH"
+  },
+  "kor-country": {
+   "iso3166_1": "KR"
+  },
+  "kwt-country": {
+   "iso3166_1": "KW"
+  },
+  "lao-country": {
+   "iso3166_1": "LA"
+  },
+  "lbn-country": {
+   "iso3166_1": "LB"
+  },
+  "lby-country": {
+   "iso3166_1": "LY"
+  },
+  "lka-country": {
+   "iso3166_1": "LK"
+  },
+  "ltu-country": {
+   "iso3166_1": "LT"
+  },
+  "lux-capital": {
+   "iso3166_1": "LU",
+   "iso3166_2": [
+    "LU-LU"
+   ]
+  },
+  "lux-gutland-eislek": {
+   "iso3166_1": "LU",
+   "iso3166_2": [
+    "LU-CA",
+    "LU-CL",
+    "LU-DI",
+    "LU-EC",
+    "LU-GR",
+    "LU-ME",
+    "LU-RD",
+    "LU-RM",
+    "LU-VD",
+    "LU-WI"
+   ]
+  },
+  "lux-minett": {
+   "iso3166_1": "LU",
+   "iso3166_2": [
+    "LU-ES"
+   ]
+  },
+  "lva-country": {
+   "iso3166_1": "LV"
+  },
+  "mar-country": {
+   "iso3166_1": "MA"
+  },
+  "mda-country": {
+   "iso3166_1": "MD"
+  },
+  "mdg-country": {
+   "iso3166_1": "MG"
+  },
+  "mex-country": {
+   "iso3166_1": "MX"
+  },
+  "mkd-country": {
+   "iso3166_1": "MK"
+  },
+  "mli-country": {
+   "iso3166_1": "ML"
+  },
+  "mlt-country": {
+   "iso3166_1": "MT"
+  },
+  "mmr-country": {
+   "iso3166_1": "MM"
+  },
+  "mne-country": {
+   "iso3166_1": "ME"
+  },
+  "mng-country": {
+   "iso3166_1": "MN"
+  },
+  "moz-country": {
+   "iso3166_1": "MZ"
+  },
+  "mwi-country": {
+   "iso3166_1": "MW"
+  },
+  "mys-country": {
+   "iso3166_1": "MY"
+  },
+  "nam-country": {
+   "iso3166_1": "NA"
+  },
+  "nga-country": {
+   "iso3166_1": "NG"
+  },
+  "nic-country": {
+   "iso3166_1": "NI"
+  },
+  "nld-country": {
+   "iso3166_1": "NL"
+  },
+  "nor-country": {
+   "iso3166_1": "NO"
+  },
+  "npl-country": {
+   "iso3166_1": "NP"
+  },
+  "nzl-auckland": {
+   "iso3166_1": "NZ",
+   "iso3166_2": [
+    "NZ-AUK"
+   ]
+  },
+  "nzl-canterbury": {
+   "iso3166_1": "NZ",
+   "iso3166_2": [
+    "NZ-CAN"
+   ]
+  },
+  "nzl-otago-southland": {
+   "iso3166_1": "NZ",
+   "iso3166_2": [
+    "NZ-OTA",
+    "NZ-STL"
+   ]
+  },
+  "nzl-provincial-north": {
+   "iso3166_1": "NZ",
+   "iso3166_2": [
+    "NZ-BOP",
+    "NZ-CIT",
+    "NZ-GIS",
+    "NZ-HKB",
+    "NZ-MBH",
+    "NZ-MWT",
+    "NZ-NSN",
+    "NZ-NTL",
+    "NZ-TAS",
+    "NZ-TKI",
+    "NZ-WKO"
+   ]
+  },
+  "nzl-wellington": {
+   "iso3166_1": "NZ",
+   "iso3166_2": [
+    "NZ-WGN"
+   ]
+  },
+  "nzl-west-coast": {
+   "iso3166_1": "NZ",
+   "iso3166_2": [
+    "NZ-WTC"
+   ]
+  },
+  "omn-country": {
+   "iso3166_1": "OM"
+  },
+  "pak-country": {
+   "iso3166_1": "PK"
+  },
+  "pan-country": {
+   "iso3166_1": "PA"
+  },
+  "per-country": {
+   "iso3166_1": "PE"
+  },
+  "phl-country": {
+   "iso3166_1": "PH"
+  },
+  "png-country": {
+   "iso3166_1": "PG"
+  },
+  "pol-country": {
+   "iso3166_1": "PL"
+  },
+  "prt-country": {
+   "iso3166_1": "PT"
+  },
+  "pry-country": {
+   "iso3166_1": "PY"
+  },
+  "qat-country": {
+   "iso3166_1": "QA"
+  },
+  "rou-country": {
+   "iso3166_1": "RO"
+  },
+  "rus-country": {
+   "iso3166_1": "RU"
+  },
+  "rwa-country": {
+   "iso3166_1": "RW"
+  },
+  "sau-country": {
+   "iso3166_1": "SA"
+  },
+  "sdn-country": {
+   "iso3166_1": "SD"
+  },
+  "sen-country": {
+   "iso3166_1": "SN"
+  },
+  "sgp-country": {
+   "iso3166_1": "SG"
+  },
+  "slb-country": {
+   "iso3166_1": "SB"
+  },
+  "slv-country": {
+   "iso3166_1": "SV"
+  },
+  "srb-country": {
+   "iso3166_1": "RS"
+  },
+  "svk-country": {
+   "iso3166_1": "SK"
+  },
+  "svn-country": {
+   "iso3166_1": "SI"
+  },
+  "swe-country": {
+   "iso3166_1": "SE"
+  },
+  "tha-country": {
+   "iso3166_1": "TH"
+  },
+  "tjk-country": {
+   "iso3166_1": "TJ"
+  },
+  "ton-country": {
+   "iso3166_1": "TO"
+  },
+  "tun-country": {
+   "iso3166_1": "TN"
+  },
+  "tur-country": {
+   "iso3166_1": "TR"
+  },
+  "twn-country": {
+   "iso3166_1": "TW"
+  },
+  "tza-country": {
+   "iso3166_1": "TZ"
+  },
+  "uga-country": {
+   "iso3166_1": "UG"
+  },
+  "ukr-country": {
+   "iso3166_1": "UA"
+  },
+  "ury-country": {
+   "iso3166_1": "UY"
+  },
+  "usa-alaska": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-AK"
+   ]
+  },
+  "usa-california": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-CA"
+   ]
+  },
+  "usa-florida": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-FL"
+   ]
+  },
+  "usa-hawaii": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-HI"
+   ]
+  },
+  "usa-mid-atlantic": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-DC",
+    "US-DE",
+    "US-MD",
+    "US-NJ",
+    "US-NY",
+    "US-PA"
+   ]
+  },
+  "usa-midwest": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-IA",
+    "US-IL",
+    "US-IN",
+    "US-KS",
+    "US-MI",
+    "US-MN",
+    "US-MO",
+    "US-ND",
+    "US-NE",
+    "US-OH",
+    "US-SD",
+    "US-WI"
+   ]
+  },
+  "usa-mountain-west": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-CO",
+    "US-ID",
+    "US-MT",
+    "US-UT",
+    "US-WY"
+   ]
+  },
+  "usa-new-england": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-CT",
+    "US-MA",
+    "US-ME",
+    "US-NH",
+    "US-RI",
+    "US-VT"
+   ]
+  },
+  "usa-pacific-northwest": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-OR",
+    "US-WA"
+   ]
+  },
+  "usa-south-central": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-AR",
+    "US-LA",
+    "US-OK",
+    "US-TX"
+   ]
+  },
+  "usa-southeast": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-AL",
+    "US-GA",
+    "US-KY",
+    "US-MS",
+    "US-NC",
+    "US-SC",
+    "US-TN",
+    "US-VA",
+    "US-WV"
+   ]
+  },
+  "usa-southwest": {
+   "iso3166_1": "US",
+   "iso3166_2": [
+    "US-AZ",
+    "US-NM",
+    "US-NV"
+   ]
+  },
+  "uzb-country": {
+   "iso3166_1": "UZ"
+  },
+  "ven-country": {
+   "iso3166_1": "VE"
+  },
+  "vnm-country": {
+   "iso3166_1": "VN"
+  },
+  "vut-country": {
+   "iso3166_1": "VU"
+  },
+  "wsm-country": {
+   "iso3166_1": "WS"
+  },
+  "yem-country": {
+   "iso3166_1": "YE"
+  },
+  "zaf-country": {
+   "iso3166_1": "ZA"
+  },
+  "zmb-country": {
+   "iso3166_1": "ZM"
+  },
+  "zwe-country": {
+   "iso3166_1": "ZW"
+  }
+ }
+}
