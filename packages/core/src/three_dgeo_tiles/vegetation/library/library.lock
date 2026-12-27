@@ -1,7 +1,7 @@
 {
  "_note": "sha256 of every file of the built library (ADR 0111). A rebuild of this VERSION must give these bytes; a change is a new VERSION with new hashes.",
  "library": "trees",
- "version": "1.27.0",
+ "version": "1.28.0",
  "files": {
   "abies_medium.bin": "d46a5a62e02d91181a2cdc31416759c0e5cf4103c4ceee6ce4310532f5efa349",
   "abies_small.bin": "53e60b705742792c09f49c0b01333e75bfbe61d47b786a4ab4aeb8947b86d5c0",
@@ -411,6 +411,7 @@
   "leaf_myrcia.png": "e7b57f885ffd102c758407f9754e793037e32141f928d9fd198a15218b59ba01",
   "leaf_needle.png": "6066ae8f768998435360920c0d46e6f0ac1f5d7521eb08e65b7ef8e0c75dfaaf",
   "leaf_oak.png": "d0136d2391c595a41bf3335ba7dea5495b8e01b203112f4453816258fb6db829",
+  "leaf_ohia_blossom.png": "dc36d3a8d4a71950fe5d0ebf59e151d9069e8fb521c25da7644d3ab758e72bde",
   "leaf_olea.png": "68b54938e4b711d371d29c666766b27607c5b8e7c9020923d24ee069c98f4c6b",
   "leaf_ostrya.png": "639b0a0c26f70b7bc9f14f700b6be6683727a178711b432611744a4e85412745",
   "leaf_pad.png": "e427c554824b13acaaabaec18a7b1582b34ad70b89610f12145d39df17cd4409",
@@ -497,6 +498,7 @@
   "oak_medium.bin": "802c78b924a3cdbc9c7163ebdb9984ea47f0b65669bb29adb004e77db36948a1",
   "ocotillo.bin": "74b8842e539f98f6a60a8f20cecb76f502234bbd5371349205b2d10b3f2f6882",
   "oenocarpus_palm.bin": "676dce139f8764a67d516536f7a8149c89e9f89bc9e8579253ee6193fc16333b",
+  "ohia.bin": "cd7849d6d25aa85ce5ba6d7071b32ba5d4ce2a2f06445740b9542e9c33ae1194",
   "olea_medium.bin": "de09cc9ad8c97a2a2c78e4659d70b0d570182634d766f912143e87b24545bca0",
   "olea_small.bin": "5721c6af0d48f02aec96b1b7fe9be9040d288378e0c1d7472ce4755ecb875cf5",
   "ombu.bin": "7f9b08c1ddc64d8edd6fab2183417d17e18dc00d3bc7a603434bde1b4e032696",

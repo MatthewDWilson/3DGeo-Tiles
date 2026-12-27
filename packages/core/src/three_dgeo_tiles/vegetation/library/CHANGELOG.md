@@ -2,6 +2,13 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.28.0]
+
+- **ʻŌhiʻa lehua (*Metrosideros polymorpha*) for the Hilo test site** (owner, hub #24, 27 Dec 2026: "Can we add the ʻōhiʻa species to our inventory?"): impl's generated form `ohia` (`nz_models.ohia`, seed 7), species-only (`by_shape: false`), built to the M12 agent's sourced form report (USDA Silvics of North America; Little & Skolmen, *Common Forest Trees of Hawaii*; NPS Hawaiʻi Volcanoes; Cole et al. 2025 and others).
+  - About 18 m tall on one upright trunk (2-3 stems in about one tree in five), with an open, irregular crown of leaf tufts on stiff, ascending, much-forked limbs, a few dead lower stubs and occasional aerial roots. Narrower and less dense than the pōhutukawa dome, with no limbs on the ground.
+  - Lehua blossom card `ohia` (profile `metrosideros-polymorpha`): orange-red to scarlet, #D63A2A (an estimate; no photo-sampled colour), lighter than the pōhutukawa's dark crimson, mid-March to June in Hawaiʻi.
+  - *M. polymorpha* now draws `ohia`, not `pohutukawa_dome`, through the model's species list; taxa 1.21.0 adds a species rule (`broad_round`, evergreen) in place of the genus's `umbrella_spreading`.
+
 ## [1.27.0]
 
 - **Grass and tussock tufts for close views** (owner, hub #47, 26 Dec 2026: "Can we generate some grasses for use in very close views?"; species approved 21:46Z): impl's 15 generated tuft models (`grass_models`), registered species-only, with forms from the M12 agent's sourced reports.
