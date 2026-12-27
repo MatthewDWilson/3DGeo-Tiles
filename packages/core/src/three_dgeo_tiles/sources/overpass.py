@@ -23,8 +23,9 @@ date, so its sha256 is the lock's checksum and the replay record.
   (how Overpass reports a refused or timed-out query) or no elements where the lock
   had some raises :class:`SourceUnavailableError`. It never falls back to live data.
 
-The lock's ``query`` holds ``date`` (the requested date), ``bbox_crs84``, ``halo_m``
-and ``elements`` (the number of elements per asset).
+The lock's ``query`` holds ``date`` (the requested date), ``bbox_crs84`` (the halo
+plus ``params.pad_m``), ``halo_m``, ``pad_m`` and ``elements`` (the number of elements
+per asset).
 """
 
 from __future__ import annotations
@@ -56,6 +57,10 @@ ROAD_KEYS = (
 AREA_SELECT = ("building", "historic", "castle_type", "barrier=city_wall")
 AREA_KEYS = ("building", "historic", "barrier", "castle_type", "ruins", "name")
 KINDS = ("roads", "areas")
+#: Margin added to the halo for the query box (m): a way is returned for the nodes it
+#: has inside the box, and an Overture segment that only just reaches the halo may be
+#: built from a way whose nodes all lie beyond it.
+PAD_M = 100.0
 #: Decimal places kept on outline coordinates (about a centimetre).
 COORD_DP = 7
 
@@ -168,7 +173,8 @@ class Overpass:
     def resolve(self, desc: SourceDescriptor, ctx: Context) -> LockEntry:
         p = desc.params
         date = str(p.get("date") or ctx.now()[:16] + ":00Z")
-        bbox = tuple(round(v, 6) for v in ctx.aoi.halo_crs84(ctx.halo_m).bounds)
+        pad = float(p.get("pad_m", PAD_M))
+        bbox = tuple(round(v, 6) for v in ctx.aoi.halo_crs84(ctx.halo_m + pad).bounds)
         assets, counts = [], {}
         for kind in KINDS:
             data = self._fetch(kind, bbox, date, p, ctx)
@@ -192,6 +198,7 @@ class Overpass:
                     "date": date,
                     "bbox_crs84": list(bbox),
                     "halo_m": ctx.halo_m,
+                    "pad_m": pad,
                     "elements": counts,
                 },
                 "assets": assets,

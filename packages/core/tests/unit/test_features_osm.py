@@ -47,6 +47,12 @@ def test_the_reference_of_an_overture_record() -> None:
     assert osm.osm_ref(_sp("w1014538528@8")) == ("w", 1014538528, 8)
     assert osm.osm_ref(_sp("r42@1")) == ("r", 42, 1)
     assert osm.osm_ref(_sp(None)) is None and osm.osm_ref(None) is None
+    # a road segment may name a route relation first, and more than one way
+    several = json.dumps({"sources": [{"record_id": r} for r in ("r19@2", "w5@1", "w7@3")]})
+    assert osm.osm_refs(several) == [("r", 19, 2), ("w", 5, 1), ("w", 7, 3)]
+    assert osm.osm_ref(several, types="w") == ("w", 5, 1)
+    assert osm.osm_ref(several, {("w", 7): 3}, "w") == ("w", 7, 3)
+    assert osm.osm_ref(several, {}, "w") is None
 
 
 def test_the_tags_table_is_sorted_with_sorted_keys() -> None:

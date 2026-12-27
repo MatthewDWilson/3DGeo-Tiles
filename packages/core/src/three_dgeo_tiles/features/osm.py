@@ -27,11 +27,28 @@ from shapely.geometry.base import BaseGeometry
 _REF = re.compile(r'"record_id":\s*"([wr])(\d+)@(\d+)"')
 
 
-def osm_ref(source_properties: str | None) -> tuple[str, int, int] | None:
-    """``(type, id, version)`` of the OpenStreetMap object an Overture record was built
-    from, read from its ``source_properties`` JSON; None where it has none."""
-    m = _REF.search(source_properties or "")
-    return (m.group(1), int(m.group(2)), int(m.group(3))) if m else None
+def osm_refs(source_properties: str | None) -> list[tuple[str, int, int]]:
+    """``(type, id, version)`` of every OpenStreetMap object an Overture record names in
+    its ``source_properties`` JSON, in the record's order. A road segment may name a
+    relation (a route) before its way, and more than one way."""
+    return [
+        (m.group(1), int(m.group(2)), int(m.group(3)))
+        for m in _REF.finditer(source_properties or "")
+    ]
+
+
+def osm_ref(
+    source_properties: str | None,
+    known: Mapping[tuple[str, int], Any] | None = None,
+    types: str = "wr",
+) -> tuple[str, int, int] | None:
+    """The OpenStreetMap object to read an Overture record's tags from: the first one
+    it names whose type is in ``types`` and, where ``known`` is given, that is in it.
+    None where there is none."""
+    for ref in osm_refs(source_properties):
+        if ref[0] in types and (known is None or (ref[0], ref[1]) in known):
+            return ref
+    return None
 
 
 def tags_json(tags: Mapping[str, str]) -> str:
@@ -155,24 +172,27 @@ def areas_table(rows: Sequence[Mapping[str, Any]], crs_name: str) -> Any:
 
 
 def join_stats(
-    source_properties: Iterable[str | None], versions: Mapping[tuple[str, int], int]
+    source_properties: Iterable[str | None],
+    versions: Mapping[tuple[str, int], int],
+    types: str = "wr",
 ) -> dict[str, Any]:
     """How the records of one Overture table join to the fetched objects.
 
     ``versions`` maps ``(type, id)`` to the fetched version. A record whose own version
     (``@8``) is lower than the fetched one was edited after the Overture release; a
-    higher one means the fetch is older than the release.
+    higher one means the fetch is older than the release. Only objects whose type is
+    in ``types`` count (roads join to ways, not to the route relations they belong to).
     """
     n = with_id = found = newer = older = 0
     for sp in source_properties:
         n += 1
-        ref = osm_ref(sp)
-        if ref is None:
+        if osm_ref(sp, types=types) is None:
             continue
         with_id += 1
-        fetched = versions.get((ref[0], ref[1]))
-        if fetched is None:
+        ref = osm_ref(sp, versions, types)
+        if ref is None:
             continue
+        fetched = versions[(ref[0], ref[1])]
         found += 1
         newer += fetched > ref[2]
         older += fetched < ref[2]

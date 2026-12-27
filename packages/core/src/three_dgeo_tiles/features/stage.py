@@ -354,7 +354,7 @@ def _osm_tables(
         out[name] = {"file": dest.name, "count": table.num_rows, "date": date}
     road_versions = {("w", int(e["id"])): int(e["version"]) for e in roads if e["type"] == "w"}
     area_versions = {(r["osm_type"], r["osm_id"]): r["osm_version"] for r in areas}
-    out["osm_tags"]["join"] = osm.join_stats(props.get("transport", []), road_versions)
+    out["osm_tags"]["join"] = osm.join_stats(props.get("transport", []), road_versions, "w")
     out["osm_areas"]["join"] = osm.join_stats(props.get("buildings", []), area_versions)
     out["osm_areas"]["left_out"] = left_out
     log.info("osm tags", roads=out["osm_tags"], areas=out["osm_areas"])
