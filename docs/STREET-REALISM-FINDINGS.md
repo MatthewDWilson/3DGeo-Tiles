@@ -671,6 +671,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No castle has been built yet.** The parapet was tried with a test entry on city buildings. A site with a mapped castle and LiDAR is needed to see the real case.
 - **Broken roofs look busy:** many small roof parts give many short runs and plain blocks.
 - **Party walls** are known only in textured styles, and sloping wall tops get no parapet.
+- **A measured roof edge may already be the top of a real parapet,** so drawn battlements can stand up to their own height too tall there. Accepted for castles; plain parapets will be drawn only where the roof is not measured (ADR 0138, proposed).
 - **A compact tangent encoding** is to be proposed to the Phase 2 agent first.
 - **Measure first:** the facade renderer gets the same before and after views and size table before any normal map is proposed to the owner.
 - **What the packs ask of the renderer** is listed in the building styles findings, `reference/building-styles/FINDINGS.md`, section 5: the contrasting base band, balconies, cladding patterns, a stone material generator, Sana'a's gypsum tracery, and the owner's two window rules (no window above the line where the roof slope begins unless it is whole, and no window against the front door). Those items are this workstream's to build.

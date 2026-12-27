@@ -54,6 +54,7 @@ Draw the parapet as extra wall triangles when the near building tile is written.
 
 ## Limitations
 
+- **A measured roof may already include the parapet.** On a roof measured from LiDAR, the height at the edge is often the top of the real parapet. Battlements drawn above it then stand up to `height_m` too tall at the wall line. For a crenellated castle roof the effect is mild (half the edge is gap, and the upstand is half the height), and it is accepted here. It is the reason plain parapets (ADR 0138, proposed) are drawn only on buildings without a measured roof. Drawing downwards from the measured height (the parapet's top at the measured edge, the roof face lowered inside it) is a later option, in its own ADR.
 - **Party walls are known only where facades are fitted** (ADR 0078, textured styles). In an untextured style a shared wall gets a parapet.
 - **Sloping wall tops get none,** so a flat part that tilts along its outer edge is left bare on that edge.
 - **Corners:** the two runs at a corner overlap in a square the thickness wide. Nothing is mitred.
