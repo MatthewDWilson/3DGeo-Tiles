@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.184.0] — 2026-12-27
+
+- Kerbside parking strips (workstream H, ADR 0129; asked for by the owner): the style key `road.markings.parking` marks a parking strip on each side of a street that was measured kerb to kerb and is 10.5 m or wider, with bay marks on tertiary and busier streets. A rule, not an observation; mapped parking on the road record wins where a source gives it. Opt-in: in no shipped style, and the transport layer is unchanged without the key.
+- **For every site on a LiDAR ground model:** the terrain stage cache is invalidated once (measuring version 2), and `street_widths.parquet` gains `left_m` and `right_m`, the measured gutter offsets either side of the mapped centreline. Widths are unchanged.
+
 ## [0.183.0] — 2026-12-26
 
 - Overhead wires (workstream H, ADR 0123): the style key `furniture.wires` draws three sagging wires between mapped power poles, wherever two consecutive points of a mapped minor line both lie on a drawn pole; those poles turn so that the cross-arm lies across the line. The wires are a plain mesh in the furniture tile (a new `plain=` argument of the instanced tile writer; tiles without wires are byte-identical), and each span is a furniture feature. No shipped style sets the key, so products are unchanged without it. With it: Porirua gains 153 spans and 0.68 MB (+0.5%).

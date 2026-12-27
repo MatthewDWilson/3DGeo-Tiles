@@ -73,7 +73,20 @@ The key is in no shipped style. Without it nothing in the transport layer change
 
 ## Results
 
-RESULTS
+Three sites, each built twice from the same code: without the key, and with `"parking": true`. All six builds pass QA and the validator (0 errors, 0 warnings).
+
+| | Roads with strips | Length with strips | Too narrow | Lopsided | Not measured | Lopsided share |
+|---|---|---|---|---|---|---|
+| Christchurch 500 m | 4 | 0.7 km | 0 km | 0 km | 4.3 km | 0% |
+| Kaiapoi | 34 | 6.3 km | 10.4 km | 1.1 km | 42.1 km | 14% |
+| Porirua | 15 | 2.9 km | 7.1 km | 0.1 km | 32.3 km | 3% |
+
+- **Lengths are of marked roads at grade.** "Lopsided share" is the lopsided length as a share of the length that would otherwise get strips.
+- **Cost:** the transport layer grows by 13 KB, 161 KB and 78 KB (1.5%, 1.8% and 0.9% of the layer). Marking triangles go from 5,817 to 7,033, from 135,432 to 149,022 and from 102,915 to 109,627.
+- **Without the key** the marking area and triangle counts are what they were.
+- **The gutter offsets** cost one rebuild of the terrain stage on a LiDAR site. `street_widths.parquet` gains two columns.
+
+VIEWS
 
 ## Limitations
 
