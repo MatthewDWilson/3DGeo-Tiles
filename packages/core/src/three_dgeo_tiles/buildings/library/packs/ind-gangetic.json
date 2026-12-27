@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ind-gangetic",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "ind-gangetic",
  "name": "Middle Gangetic plain, India",
  "description": "Uttar Pradesh and Bihar: dense villages and towns of bare and plastered burnt brick under flat brick-on-beam and concrete roofs, brick houses under country-tile gables, mud houses under thatch or tile, crowded old-city lanes and informal rows, and few flats.",
  "evidence": {
   "survey": "docs/reference/building-styles/IND-REGIONAL.md",
   "confidence": "low",
-  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-gangetic, survey confidence low) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: brick or stone slab roofs on 45% of census houses in Uttar Pradesh (ind-1) raise the unplastered brick house, which carries the brick-on-beam slab roofs, from 0.14 to 0.23 by folding in the country's stone house (stone walls do not occur on the plain); the west-coast tiled house is replaced by a brick house under country tiles with the same weight (no tile figure was read: judgement). Rows: 26% of households in Uttar Pradesh lived in an 'other' dwelling in 2008-09, against 15.3% nationally (ind-1), so the informal row takes the weight of the dropped southern street house (0.26 to 0.36). Flats: under 6% of households in Uttar Pradesh and Bihar (2008-09) bears on how many buildings are flats, not on the apartment looks; the chawl is dropped as absent. Bihar was not read. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-gangetic, survey confidence low) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: brick or stone slab roofs on 45% of census houses in Uttar Pradesh (ind-1) raise the unplastered brick house, which carries the brick-on-beam slab roofs, from 0.14 to 0.23 by folding in the country's stone house (stone walls do not occur on the plain); the west-coast tiled house is replaced by a brick house under country tiles with the same weight (no tile figure was read: judgement). Rows: 26% of households in Uttar Pradesh lived in an 'other' dwelling in 2008-09, against 15.3% nationally (ind-1), so the informal row takes the weight of the dropped southern street house (0.26 to 0.36). Flats: under 6% of households in Uttar Pradesh and Bihar (2008-09) bears on how many buildings are flats, not on the apartment looks; the chawl is dropped as absent. Bihar was not read. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of some looks were then checked against Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/IND-GANGETIC.md), applied at half share as cell-grid readings; the other colours are still judgement or the country pack's."
  },
  "no_lidar": {
   "detached_house": {
@@ -410,19 +410,23 @@
      "palette": [
       {
        "colour": "#a4553a",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8f4a34",
-       "weight": 0.25
+       "weight": 0.3
       },
       {
        "colour": "#9a6e5a",
        "weight": 0.25
       },
       {
+       "colour": "#8f4a34",
+       "weight": 0.23
+      },
+      {
        "colour": "#b5674a",
-       "weight": 0.15
+       "weight": 0.12
+      },
+      {
+       "colour": "#8a6a5c",
+       "weight": 0.1
       }
      ]
     },
@@ -495,10 +499,6 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#a4553a",
-       "weight": 0.3
-      },
-      {
        "colour": "#8f4a34",
        "weight": 0.2
       },
@@ -507,12 +507,24 @@
        "weight": 0.2
       },
       {
-       "colour": "#b5674a",
+       "colour": "#a4553a",
        "weight": 0.15
       },
       {
        "colour": "#e8e2d2",
        "weight": 0.15
+      },
+      {
+       "colour": "#92685a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5674a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#6e5a4c",
+       "weight": 0.07
       }
      ]
     },
@@ -555,19 +567,27 @@
      "fallback_palette": [
       {
        "colour": "#9b5a40",
-       "weight": 0.35
-      },
-      {
-       "colour": "#a8563a",
-       "weight": 0.25
+       "weight": 0.28
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.25
+       "weight": 0.23
+      },
+      {
+       "colour": "#8f6e61",
+       "weight": 0.17
+      },
+      {
+       "colour": "#a8563a",
+       "weight": 0.13
+      },
+      {
+       "colour": "#6a564c",
+       "weight": 0.12
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.15
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.5
