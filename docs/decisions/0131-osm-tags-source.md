@@ -73,7 +73,13 @@ A road split from one way inherits that way's tags on each part.
 
 **Where the mapped lane count does not fit the measured width** (four lanes on a 6 m road), the width is kept, the lanes are not drawn too narrow, and the mismatch is counted in QA.
 
-**This part follows in a second pull request,** after the parking strips (ADR 0129, PR #233) are merged, because it changes the code they add. The first pull request adds the source and the two tables.
+The fields are set only where the style has parking strips on, because the strip rule is all that reads them. A product without strips is unchanged by the source.
+
+A mapped lane count that would need lanes narrower than 2.5 m is the mismatch: it is set aside and counted as `lanes_too_many`.
+
+**On a road with a strip,** `reconstruction_method` says "kerbside parking strip where OpenStreetMap maps parking, width by rule" where a side with a strip has mapped parking, and "by rule" otherwise. A road that read a lane count or a parking tag lists `osm.way_tags` in its `licence_refs`.
+
+**This part is a second pull request,** after the parking strips (ADR 0129, PR #233) and the source (PR #234), because it changes the code they add.
 
 ### QA
 
@@ -133,3 +139,18 @@ Christchurch 500 m, built on 27 December 2026 from a lock with the source added 
 - A way is returned for the nodes it has inside the query box, so a way that only crosses the edge of the area was missed. The box is now 100 m wider than the halo (`pad_m`).
 
 **Not done here:** the comparison of a whole product with and without the source, layer by layer. The two builds on the workstation reused stage outputs cached by different versions of the code, so their difference says nothing. The claim rests on the unchanged fingerprint and on the tests.
+
+### The transport stage reading the tags (second pull request)
+
+Christchurch 500 m, strips on, built without the source and with it. Validator: 0 errors, 0 warnings.
+
+| | Roads with strips | Length with strips | Too narrow |
+|---|---|---|---|
+| By rule only | 4 | 690 m | 0 m |
+| With mapped tags | 3 | 570 m | 120 m |
+
+- **One street lost its strips:** 120 m whose mapped lane count leaves less than 2 m a side.
+- **Tags read:** 427 of 437 roads and paths found their way. 51 took a mapped lane count, and 1 a parking tag on each side.
+- **Lane counts set aside:** 7, where the count would need lanes narrower than 2.5 m. All are on streets that were not measured, so their width is the class width.
+- **Credit:** 28 roads inside the area list `osm.way_tags` in `licence_refs`.
+- **Not seen at this site:** a strip removed or kept by a mapped parking tag. Only one road has one. The rule is covered by unit tests.
