@@ -13,6 +13,13 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
   - *Persea* (avocado, *P. americana*, 7k): `persea_medium` (19,176), a dense low-branched evergreen; `persea_small` (11,616). Leaf: Auckland Museum herbarium AK347201 (Steve Benham), CC BY 4.0; bark: iNaturalist photo 397857946 (Patricio Novoa), CC BY 4.0.
 - Taxa 1.24.0: *Koelreuteria* genus form `small_round` → `broad_round` (mature trees 9–13 m, about as wide as tall); misspelling fixes for the six genera (*Koelreutaria*, *Cinnamomun*, *Zelkova seratta* and others) and synonyms checked against the GBIF backbone (*Zelkova crenata* → *Z. carpinifolia*, *Koelreuteria henryi* and *K. formosana* → *K. elegans*, *Cinnamomum zeylanicum* → *C. verum*, *Persea gratissima* → *P. americana*, *Chamaecyparis funebris* → *Cupressus funebris*).
 
+## [1.33.0]
+
+- **Taxa 1.23.0: three genera fixed for the genus-model step** (ADR 0091 amendment, 0.210.0). No model changes.
+  - *Agathis*: `conical_conifer` → `tall_emergent`. Kauri are broad-leaved emergents, so *A. robusta* (Queensland kauri) and the bare genus now draw the kauri models instead of pines.
+  - *Vachellia*: `desert_broadleaf` → `umbrella_spreading`. Most are savanna umbrella thorns (*tortilis*, *erioloba*, *karroo*, *nilotica*), so the genus now draws the umbrella thorn and fever tree models. Species rules keep the American *V. farnesiana* and *V. constricta* on the desert models.
+  - *Hesperocyparis*: a genus entry the same as *Cupressus*, so species without a model of their own draw the cypress models.
+
 ## [1.32.0]
 
 - **Tree leaves stand the right way up in glTF viewers.** glTF puts texture v = 0 at the image's top row; the leaf images have their stem at the bottom. Before this, leaf cards drew upside down in CesiumJS, with the leaf tips at the twig (found by the procgen agent on the grass cards, 1.28.0, and checked on trees with marked textures in the gallery).
