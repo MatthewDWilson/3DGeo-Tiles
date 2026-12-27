@@ -41,7 +41,7 @@ from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.buildings import archetypes as arch_mod
-from three_dgeo_tiles.buildings import colour
+from three_dgeo_tiles.buildings import colour, landmarks
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings import templates as tpl_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
@@ -164,12 +164,14 @@ def appearance(
     roof_observed: bool,
     context: str | None = None,
     archetype: tuple[str, float, str] | None = None,
+    tags: Mapping[str, str] | None = None,
 ) -> tuple[tuple[int, int, int, int], tuple[int, int, int, int], dict[str, Any]]:
     """Facade colour from the style; the roof keeps its ortho colour when observed,
     else a fallback from the style (§5.10 measured-first rule). ``context`` is the
     building's context label: a matching ``context_rules`` entry overrides the building
     section (ADR 0072). ``archetype`` is ``(archetype, confidence, evidence)`` (ADR 0075),
-    recorded and available to the rules. Returns (facade, roof, style_choices)."""
+    recorded and available to the rules. ``tags``: the footprint's OSM tags, for the
+    pack's landmark looks (ADR 0133). Returns (facade, roof, style_choices)."""
     group = style.facade_group(group, archetype)  # ADR 0077 (opt-in per style)
     b, rule = style.building_section(context, group, archetype[0] if archetype else None)
     rng = style.rng(feature_id)
@@ -202,7 +204,7 @@ def appearance(
         choices["roof_fallback_colour"] = fallback
     if style.pack_id is not None:  # ADR 0115: a look from the style's pack (opt-in)
         facade, roof = _pack_look(style, feature_id, b, group, context, archetype, roof_observed,
-                                  facade, roof, choices)  # fmt: skip
+                                  facade, roof, choices, tags)  # fmt: skip
     return hex_rgba(facade), roof, choices  # type: ignore[return-value]
 
 
@@ -217,6 +219,7 @@ def _pack_look(
     facade: str,
     roof: tuple[int, ...],
     choices: dict[str, Any],
+    tags: Mapping[str, str] | None = None,
 ) -> tuple[str, tuple[int, ...]]:
     """The facade colour and roof colour with a look from the style's pack (ADR 0115),
     updating ``choices``; unchanged when the pack has no list for the building.
@@ -230,11 +233,26 @@ def _pack_look(
     The roof follows ADR 0115 section 4: an observed colour stays; else a calibrated
     profile's measured palette (the section's draw, already made); else the look's
     ``fallback_palette``. The door colour comes from the look only where the section
-    draws a door and the look gives a palette."""
-    looks = style.pack_looks(archetype, group, context)
-    if not looks:
-        return facade, roof
-    look = pick_look(style.rng(f"{feature_id}/pack-look"), looks)
+    draws a door and the look gives a palette.
+
+    A landmark look (ADR 0133) comes first: a footprint whose OSM ``tags`` match an
+    entry of the pack's ``landmark_looks`` takes that entry's look with no draw (the
+    ``pack-look`` stream is not used), whatever its class list; its colours are drawn
+    as for any look. Recorded as ``look_by`` ``"landmark"`` with the entry's index, and
+    the look's ``parapet`` is passed on for the facade code."""
+    landmark = style.pack_landmark(tags)
+    if landmark is not None:
+        look = landmark[1]["look"]
+        choices["look_by"] = "landmark"
+        choices["landmark_index"] = landmark[0]
+        choices["landmark_id"] = str(landmark[1]["id"])
+        if look.get("parapet"):
+            choices["parapet"] = dict(look["parapet"])
+    else:
+        looks = style.pack_looks(archetype, group, context)
+        if not looks:
+            return facade, roof
+        look = pick_look(style.rng(f"{feature_id}/pack-look"), looks)
     wall_rng = style.rng(f"{feature_id}/pack-wall")
     facade = pick_colour(wall_rng, look["wall"]["palette"])
     if b.get("facade_jitter"):
@@ -644,7 +662,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 [a.get("register")],
             )[0]  # fmt: skip
         facade_rgba, rgba, choices = appearance(
-            style, fid, b["group"], rgba, roof_observed, b.get("context"), arch
+            style, fid, b["group"], rgba, roof_observed, b.get("context"), arch, b.get("tags")
         )
         if b.get("arch") is not None:
             choices.update(register_choices(b["arch"].get("register")))
@@ -1691,6 +1709,31 @@ class BuildingsStage:
                     "cfg": dict(arch_cfg),
                     "register": regs[n_g + k],
                 }
+        # ADR 0133: OSM tags for the pack's landmark looks, only when it lists any and
+        # the features stage has an OSM areas table
+        tags_of: dict[str, dict[str, str]] = {}
+        if (
+            style.pack_id is not None
+            and building_pack(style.pack_id, style.pack_sha256).get("landmark_looks")
+            and "osm_areas" in feats.outputs
+        ):
+            areas = gpd.read_parquet(feats.dir / feats.outputs["osm_areas"]["file"])
+            props = (
+                gdf["source_properties"]
+                if "source_properties" in gdf.columns
+                else [None] * len(gdf)
+            )
+            footprints = zip(gdf["feature_id"], gdf.geometry.values, props, strict=True)
+            area_rows = list(
+                zip(
+                    areas["osm_type"],
+                    areas["osm_id"],
+                    areas["tags"],
+                    areas.geometry.values,
+                    strict=True,
+                )
+            )
+            tags_of = landmarks.tags_for(footprints, area_rows)
         on_street: list[str] = []
         owned: dict[Cell, list[dict[str, Any]]] = {}
         base_rows: dict[str, dict[str, Any]] = {}
@@ -1722,6 +1765,8 @@ class BuildingsStage:
                     ),
                     "context": context_of.get(fid),
                     "arch": arch_of.get(fid),
+                    # only where a landmark entry could use them (ADR 0133)
+                    **({"tags": tags_of[fid]} if fid in tags_of else {}),
                 }
             )
             base_rows[fid] = {
