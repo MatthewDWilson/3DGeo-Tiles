@@ -34,8 +34,8 @@ The companion document for building styles is `reference/building-styles/FINDING
 | Traffic signals | merged (0.178.0) | ADR 0122 |
 | Small street objects | merged (0.179.0) | ADR 0124 |
 | Overhead wires | open PR #193, waiting for the owner | ADR 0123 (proposed) |
-| Gates across the way | open PR #196, waiting for the owner | ADR 0125 (proposed) |
-| Openings in barriers at gates | open PR #199, waiting for the owner | ADR 0126 (proposed) |
+| Gates across the way | merged (0.180.0) | ADR 0125 |
+| Openings in barriers at gates | merged (0.181.0) | ADR 0126 |
 | Orthophoto detail on paved and bare ground | tried and not adopted (record merged in 0.157.0, documents only) | ADR 0127 |
 | LiDAR intensity for markings | research, not used yet | ADR 0119, under Alternatives |
 | Kerbs from ground LiDAR points | research, no code in the repository | none |
@@ -441,7 +441,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Open question:** poles invented along a mapped line would draw wires in more places, but the poles would be guesses. Left for a later step with its own evidence.
 - **Waiting for the owner's look** before the merge.
 
-## Gates across the way (open PR #196)
+## Gates across the way (merged, 0.180.0)
 
 ### What it does
 
@@ -454,7 +454,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Placed:** Porirua 44 (40 vehicle gates, 2 pedestrian gates, 2 barrier arms), Christchurch 500 m 5, Kaiapoi 16. Validator clean.
 - **Cost:** furniture layer +97 KB, +43 KB and +60 KB. That is under 0.1% of the product at Porirua and Kaiapoi and 0.6% at Christchurch 500 m.
 - **Frame time:** 808 ms to 775 ms, 329 ms to 323 ms, 1,421 ms to 1,433 ms, within the run-to-run spread.
-- **Seen in 22 views:** good on open ways, where the gate lies square across the way at a believable size. Image on the pull-request branch: `evidence/street-realism/gates/pairs.jpg`.
+- **Seen in 22 views:** good on open ways, where the gate lies square across the way at a believable size. Image: `evidence/street-realism/gates/pairs.jpg`.
 - **Poor in 9 of the 13 gate views at Porirua and Kaiapoi:** the gate stands in a solid fence that is drawn through it. The next piece fixes this.
 
 ### Limitations and open questions
@@ -468,7 +468,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Whole-product sizes were not compared,** because the buildings layer differs by more than this option's cost from run to run.
 - **Waiting for the owner's look** before the merge.
 
-## Openings in barriers at gates (open PR #199)
+## Openings in barriers at gates (merged, 0.181.0)
 
 ### What it does
 
@@ -480,7 +480,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Gates near a mapped barrier:** 36 of 44 placed gates at Porirua, 5 of 13 at Kaiapoi and 1 of 5 in Christchurch 500 m lie within 1 m of one.
 - **Openings cut:** Porirua 59, Christchurch 500 m 2, Kaiapoi 7. Validator clean.
 - **Cost:** barriers layer −7.1 KB, +0.1 KB and −1.5 KB.
-- **Seen:** all 9 close views that had a fence through the gate now show the gate in an opening. Image on the pull-request branch: `evidence/street-realism/gate-gaps/pairs.jpg`.
+- **Seen:** all 9 close views that had a fence through the gate now show the gate in an opening. Image: `evidence/street-realism/gate-gaps/pairs.jpg`.
 - **One wide opening, checked:** at one Porirua pedestrian gate the opening is about 5.8 m. The 12.4 m fence there has two mapped gates, and the 0.8 m piece left between them is dropped by an existing rule for pieces under 1.5 m.
 
 ### Limitations and open questions
@@ -488,7 +488,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Barriers inferred from parcels are not opened.** A mapped gate in an inferred fence is left for a later step.
 - **The opening does not know the gate model.** Its width comes from the style, so the two must be kept in step by hand (3.8 m and 1.2 m in the evidence).
 - **A gate more than 1 m from its barrier opens nothing.**
-- **Alone, this change leaves a plain gap.** The pictures need the gates of PR #196.
+- **Alone, this change leaves a plain gap.** The pictures need the gates (merged, 0.180.0).
 - **Waiting for the owner's look** before the merge.
 
 ## Orthophoto detail on paved and bare ground (tried and not adopted)
@@ -657,7 +657,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - [ ] Whether any option becomes a default in a shipped style: contact shadows, ground detail, road detail, furniture, kerbs, raised footpaths, parked cars, water waves, crossings, signs.
 - [ ] Whether 25% is also the right figure for frame time (ADR 0120 applies it by the agents' reading).
 - [ ] Confirm CC BY 4.0 for the furniture models (ADR 0116).
-- [ ] Look at and merge, or not: overhead wires (PR #193), gates (PR #196), openings in barriers at gates (PR #199).
+- [ ] Look at and merge, or not: overhead wires (PR #193).
 - [ ] Whether to draw crossings that the map tags only as "marked", which means drawing what the data does not state (ADR 0119).
 - [ ] Whether to invent poles along a mapped power line so that wires can be drawn in more places (ADR 0123).
 
