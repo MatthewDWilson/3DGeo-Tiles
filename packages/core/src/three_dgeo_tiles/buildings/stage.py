@@ -293,6 +293,8 @@ def _pack_look(
 
 #: Footprints within this distance of a building may be in the way of its balconies (m).
 BALCONY_REACH_M = 2.0
+#: Neighbouring footprints are shrunk by this before the test (m).
+BALCONY_OVERLAP_M = 0.3
 #: A balcony without a palette is the wall colour times this (ADR 0139).
 BALCONY_FALLBACK_SHADE = 0.72
 
@@ -1736,6 +1738,8 @@ class BuildingsStage:
                     "version": balcony_mod.BALCONY_VERSION,
                     "max_triangles": balcony_mod.MAX_TRIANGLES,
                     "fallback_shade": BALCONY_FALLBACK_SHADE,
+                    "reach_m": BALCONY_REACH_M,
+                    "overlap_m": BALCONY_OVERLAP_M,
                 }
             if style.pack_has_parapet:  # ADR 0137: only where a look of the pack has one
                 extra["parapet"] = {
@@ -2184,7 +2188,13 @@ class BuildingsStage:
                     if int(j) != i
                 ]
                 if close_by:
-                    records[i]["_balcony_clear"] = shapely.union_all(geoms[sorted(close_by)])
+                    # Shrunk a little: mapped footprints that touch often overlap by a few
+                    # centimetres, which must not count as being in the way.
+                    blocked = shapely.buffer(
+                        shapely.union_all(geoms[sorted(close_by)]), -BALCONY_OVERLAP_M
+                    )
+                    if not blocked.is_empty:
+                        records[i]["_balcony_clear"] = blocked
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):
                 uri = content_uri(cell)

@@ -205,6 +205,8 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
         "version": balcony_mod.BALCONY_VERSION,
         "max_triangles": balcony_mod.MAX_TRIANGLES,
         "fallback_shade": 0.72,
+        "reach_m": 2.0,
+        "overlap_m": 0.3,
     }
     assert ("parapet" in extra) == style.pack_has_parapet
     extra.pop("parapet", None)
