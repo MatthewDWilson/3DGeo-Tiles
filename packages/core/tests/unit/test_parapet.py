@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Crenellated parapets (ADR 0136): pure geometry on synthetic blocks."""
+"""Crenellated parapets (ADR 0137): pure geometry on synthetic blocks."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Crenellated parapets on flat roof parts (ADR 0136; the look field of ADR 0133).
+"""Crenellated parapets on flat roof parts (ADR 0137; the look field of ADR 0133).
 
 A look may carry a ``parapet``. This module turns it into extra wall triangles: a low
 upstand along the level outer edges of a building's flat roof parts, with merlons

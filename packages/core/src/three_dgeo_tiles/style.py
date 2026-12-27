@@ -237,7 +237,7 @@ class Style:
     def pack_has_parapet(self) -> bool:
         """Whether any landmark look of the style's pack carries a ``parapet`` (ADR
         0133), so that the parapet renderer's version enters the buildings
-        fingerprint only for such packs (ADR 0136)."""
+        fingerprint only for such packs (ADR 0137)."""
         pid = self.pack_id
         if pid is None:
             return False

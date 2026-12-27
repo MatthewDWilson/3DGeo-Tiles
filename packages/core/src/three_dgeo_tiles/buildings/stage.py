@@ -1083,7 +1083,7 @@ def _parapet_parts(
     transformer: Any,
     stats: list[dict[str, Any]] | None,
 ) -> tuple[FloatArray, FloatArray] | None:
-    """ENU positions (3k, 3) and normals (3k, 3) of the building's parapet (ADR 0136),
+    """ENU positions (3k, 3) and normals (3k, 3) of the building's parapet (ADR 0137),
     or None. Drawing only: the mesh, the companion and the city model are unchanged.
     ``stats`` (the stage's QA) gains one entry per building that asked for one."""
     spec = parapet_spec(row)
@@ -1113,7 +1113,7 @@ def _tile_glb(
     """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id.
 
     With ``parapets`` (a list that gains one QA entry per building), buildings whose
-    look has a parapet get it drawn in the wall colour (ADR 0136).
+    look has a parapet get it drawn in the wall colour (ADR 0137).
 
     With ``texturing``, walls carry the facade texture of their group over the facade
     colour, and roofs the procedural texture of their pattern over the roof colour
@@ -1639,7 +1639,7 @@ class BuildingsStage:
                 "max_overhang": TEMPLATE_MAX_OVERHANG,
                 "min_rectangularity": tpl_mod.MIN_RECTANGULARITY,
             }
-            if style.pack_has_parapet:  # ADR 0136: only where a look of the pack has one
+            if style.pack_has_parapet:  # ADR 0137: only where a look of the pack has one
                 extra["parapet"] = {
                     "version": parapet_mod.PARAPET_VERSION,
                     "max_triangles": parapet_mod.MAX_TRIANGLES,
@@ -2072,7 +2072,7 @@ class BuildingsStage:
                 wall.blank, walls_cfg,
             )  # fmt: skip
 
-        # ADR 0136: parapets are drawn in the near tiles only, and only where a look asks.
+        # ADR 0137: parapets are drawn in the near tiles only, and only where a look asks.
         parapet_qa: list[dict[str, Any]] | None = (
             [] if any(parapet_spec(r) for r in records) else None
         )
