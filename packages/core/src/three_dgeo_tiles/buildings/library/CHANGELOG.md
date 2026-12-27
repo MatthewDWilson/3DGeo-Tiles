@@ -1,5 +1,19 @@
 # Building style library: changelog
 
+## 0.34.0 — 2026-12-27
+
+- Generic landmark looks (ADR 0136), as the owner asked on hub #41 (27 December): `landmarks.json` 0.1.0 gives one look per type of building, the same in every country, tried after a pack's own `landmark_looks`. Eight entries, by OSM tag:
+  - **castle:** `historic=castle` or `building=castle`, but never ruins, mottes, earthworks, ringworks or country houses. Grey and buff stone, few small windows, and a crenellated parapet.
+  - **church:** `building` church, chapel or cathedral. Stone, brick and pale render, tall narrow windows, and a steep slate, tile or metal roof.
+  - **mosque:** white, cream and sand render, with flat roofs in pale, green or grey.
+  - **temple:** temple or shrine. Red, ochre and pale walls, dark tiled roofs and deep eaves.
+  - **stadium:** stadium or grandstand. Grey and white concrete and ribbon openings.
+  - **glasshouse:** greenhouse or glasshouse. Glass walls, with a pale metal roof, since the library has no glass roof material.
+  - **silo:** silo or storage tank. Galvanised steel and concrete, with no windows.
+  - **hangar:** grey, green and white metal cladding and wide roller doors.
+- They apply only when a pack is chosen, and match nothing until a lock has the OSM tags source (ADR 0131). Only the look changes, never the LiDAR geometry. Colours are judgement.
+- `landmarks.json` enters every pack's hash, so every pack's sha256 in `library.lock` changes. No pack file changes.
+
 ## 0.33.0 — 2026-12-27
 
 - First landmark look (ADR 0133). `gbr-northern-england` 0.2.0 gains `fortified-masonry`, the opt-in castle look the owner chose for Carlisle Castle (hub #24, option B):

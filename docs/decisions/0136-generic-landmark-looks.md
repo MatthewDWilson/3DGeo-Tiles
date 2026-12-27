@@ -5,22 +5,23 @@
 - **Related:** ADR 0115 (building style packs), ADR 0131 (OpenStreetMap source), ADR 0133 (landmark looks by OpenStreetMap tag)
 
 ## Context
-ADR 0133 lets a style pack give a building a look by its OpenStreetMap tags. The entries live in the pack: only `gbr-northern-england` has one, the red-sandstone castle for Carlisle. A castle in any other region gets an ordinary class look. Copying the entry into every pack would mean 214 copies of one look, and pack entries cannot reuse a shared look with `use`.
+ADR 0133 lets a style pack give a building a look by its OpenStreetMap tags. The entries live in the pack: only `gbr-northern-england` has one, the red-sandstone castle for Carlisle. A castle in any other region gets an ordinary class look. Copying the entry into every pack would mean a copy in each of the 214 packs, and pack entries cannot reuse a shared look with `use`.
 
 The owner wants one generic look per type of building, the same in every country, and asked which other kinds of building the styles miss. The eight classes every pack has (detached house, attached house, apartment block, low-rise shop or office, mid-rise commercial, tower, industrial shed, farm building) draw a church, a stadium or a glasshouse as the nearest class.
 
 The workstream I agent proposed this file and writes its looks. The loader, schema and stage hook are the Phase 2 agent's, as in ADR 0133.
 
 ## Decision
-- **Library file:** `buildings/library/landmarks.json`, checked by `landmarks.schema.json`:
+- **Library file:** `buildings/library/landmarks.json` (`packs.LANDMARKS_FILE`), read by `packs.load_landmarks()` and checked by `landmarks.schema.json`:
   - `format` (1), `version`, and `looks`, a list of 1 to 32 entries.
-  - Each entry has the same form as a pack's `landmark_looks` entry: `id`, `match`, optional `exclude`, and `look`. The schema reuses `pack.schema.json`'s `$defs` (`tag_match`, `look`, `parapet`) by `$ref` rather than copying them.
+  - Each entry has the same form as a pack's `landmark_looks` entry: `id`, `match`, optional `exclude`, and `look`. The schema's `looks.items` is a `$ref` to `pack.schema.json#/properties/landmark_looks/items`, resolved through a registry of sibling schemas, so nothing is copied.
   - Each look is checked with the same rules as pack looks, against `materials.json`.
   - The file is in `LOCKED_GLOBS`, so `library.lock` covers it.
-- **Order:** a footprint tries its pack's own `landmark_looks` first, then the generic list. The first match wins. A regional entry therefore replaces the generic one where a region has its own, as Carlisle's red sandstone does.
-- **Only with a pack:** the generic list applies only when a style pack is chosen (`--style`). A build without a pack is unchanged, and so is the default output. The OSM tag lookup runs when the pack or the generic file has entries.
-- **Record:** a matched building records `look_by = "landmark"`, `landmark_index`, `landmark_id`, and `landmark_source`, which is `"pack"` or `"generic"`. The index counts within its source.
-- **Fingerprint:** the generic file's content hash joins the buildings fingerprint for builds that use a pack. Editing a generic look rebuilds those builds only.
+  - A loaded pack carries the list as `pack["generic_landmarks"]`.
+- **Order:** a footprint tries its pack's own `landmark_looks` first, then the generic list. The first match wins. `Style.pack_landmark()` returns `(source, index, entry)`. A regional entry therefore replaces the generic one where a region has its own, as Carlisle's red sandstone does.
+- **Only with a pack:** the generic list applies only when a style pack is chosen (`--style`). A build without a pack is unchanged, and so is the default output. The OSM tag lookup runs when the pack or the generic file has entries (`Style.pack_has_landmarks()`).
+- **Record:** a matched building records `look_by = "landmark"`, `landmark_index`, `landmark_id`, and `landmark_source`, which is `"pack"` or `"generic"`. The index is counted within its source, so a generic match's `landmark_index` 0 is the generic list's first entry.
+- **Fingerprint:** the generic file's content joins every pack's `pack_sha256`, which is in the buildings fingerprint. Editing a generic look rebuilds builds that use a pack, and only those. Adding or changing the file changes every pack's hash in `library.lock`, so it comes with a library version bump.
 - **What changes:** as in ADR 0133, only the look changes: palette, materials and the optional parapet. The geometry measured from LiDAR is never changed. A church keeps the height and roof the LiDAR measured. The look gives it stone and slate, not a spire.
 - **One look per entry:** a generic entry gives one look, with no regional colour variation. That is the owner's "generic look for these types". Colours come from published sources and a Commons photo check under `refs/PHOTO.md`, recorded in the entry's evidence, as for packs.
 
