@@ -30,7 +30,7 @@ Matched on tags the OSM source keeps today (`building`, `historic`, `castle_type
 
 | id | match | exclude |
 |---|---|---|
-| `castle` | `historic` castle or city_gate, `building=castle` | `ruins=yes`; `castle_type` in motte, earthworks, ringwork, stately, manor, palace |
+| `castle` | `historic` castle or city_gate, `building=castle` | `ruins=yes`; `castle_type` in motte, earthworks, ringwork, stately, manor, palace, chateau, mansion, shiro |
 | `church` | `building` in church, chapel, cathedral | `ruins=yes` |
 | `mosque` | `building=mosque` | `ruins=yes` |
 | `temple` | `building` in temple, shrine | `ruins=yes` |
@@ -40,6 +40,12 @@ Matched on tags the OSM source keeps today (`building`, `historic`, `castle_type
 | `hangar` | `building=hangar` | |
 
 Fortified gates (`historic=city_gate`) take the castle look too: Carlisle Castle's two gatehouses are tagged so, and a medieval town gate is the same masonry. The GBR pack's own castle entry matches them as well. The castle look is masonry in greys and buffs with few windows and the ADR 0133 crenellated parapet. The parapet is drawn once the workstream H renderer lands, and until then it is recorded only.
+
+**How common they are** (counted on the public QLever copy of OpenStreetMap, a weekly snapshot, 27 December 2026; research, not a build input):
+- `building=` values: greenhouse 864,759; church 444,070; chapel 124,312; mosque 111,054; storage_tank 109,682; hangar 97,960; silo 70,193; temple 34,273; grandstand 29,684; stadium 12,699; shrine 6,940; castle 4,008; cathedral 3,467.
+- `historic=castle`: about 55,000 objects, of which about 45% carry no `building` tag. Those are mostly enclosures, which ADR 0133's inheritance rule covers. About 16,000 are country houses (`castle_type` stately, manor, palace), which are excluded.
+- `castle_type=shiro` (Japanese castles, about 115) is excluded too: white plaster under tile is not the grey masonry look.
+- `man_made=` values far outnumber the matching `building=` values: storage_tank 908,190; silo 378,354; water_tower 171,016; lighthouse 15,507; windmill 12,638. The silo entry and the later lighthouse, water tower and windmill entries therefore wait for `man_made` in the OSM source.
 
 ### Later entries
 - **Railway stations:** `building=train_station`, on the tags kept today.

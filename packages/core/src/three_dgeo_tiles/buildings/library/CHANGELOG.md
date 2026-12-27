@@ -3,7 +3,7 @@
 ## 0.34.0 — 2026-12-27
 
 - Generic landmark looks (ADR 0136), as the owner asked on hub #41 (27 December): `landmarks.json` 0.1.0 gives one look per type of building, the same in every country, tried after a pack's own `landmark_looks`. Eight entries, by OSM tag:
-  - **castle:** `historic=castle` or `city_gate`, or `building=castle`, but never ruins, mottes, earthworks, ringworks or country houses. Grey and buff stone, few small windows, and a crenellated parapet.
+  - **castle:** `historic=castle` or `city_gate`, or `building=castle`, but never ruins, mottes, earthworks, ringworks, country houses (stately, manor, palace, chateau, mansion) or Japanese castles (`shiro`, white plaster under tile, which the grey masonry look does not fit). Grey and buff stone, few small windows, and a crenellated parapet.
   - **church:** `building` church, chapel or cathedral. Stone, brick and pale render, tall narrow windows, and a steep slate, tile or metal roof.
   - **mosque:** white, cream and sand render, with flat roofs in pale, green or grey.
   - **temple:** temple or shrine. Red, ochre and pale walls, dark tiled roofs and deep eaves.
