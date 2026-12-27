@@ -48,6 +48,21 @@ A street without a mapped width is drawn at its class width (`road.width_by_clas
 - **What stays:** a mapped width wins, a street is never drawn narrower than its class width, and service roads, footpaths and cycleways keep their class widths.
 - **Where it does nothing:** sites on a coarse ground model, and streets whose gutters do not show (about 70% to 85% of street length at the three evidence sites).
 
+## Kerbside parking strips (workstream H, ADR 0129)
+
+A `parking` key inside `road.markings` marks parking strips on streets that were measured kerb to kerb (ADR 0128) and are wide enough. **No profile in this folder has it.**
+
+```json
+"parking": true
+```
+
+- **Where:** a measured street with at least 2.0 m to spare on each side beside two traffic lanes of 3.25 m (so 10.5 m or wider), whose two gutters lie within 1 m of evenly either side of the mapped centreline.
+- **What is drawn:** a dashed line 2.2 m in from each road edge. On tertiary and busier streets, a mark across the strip every 6 m divides it into bays.
+- **Junctions and crossings:** a strip stops 6 m before a junction and 6 m either side of a marked crossing, and is cut where another road joins.
+- **It is a rule, not an observation.** The road's `reconstruction_method` says so. Mapped parking on the road record (`parking_left`, `parking_right`) wins where a source gives it. No source does yet.
+- **Settings:** an object in place of `true` overrides the defaults: `lanes`, `lane_m`, `strip_m`, `min_strip_m`, `max_side_diff_m`, `end_clear_m`, `line` (`dashed` or `solid`), `dash_m`, `gap_m`, `bay_m`, `bay_classes` and `classes`.
+- **QA:** `transport_qa.json` gains `parking_strips`: the roads with strips, the road length by outcome, and the share left out because the gutters are lopsided.
+
 ## Water waves (workstream H, ADR 0117)
 
 A `waves` key in the `water` section gives the water a normal map of its ripple pattern, so that light glints on the crests and the shading moves with the view. **No profile in this folder sets it.** It needs `water.ripple`.
@@ -263,6 +278,36 @@ A style option inside `furniture`; without it there are none.
 - **Poles turn:** a pole that carries wires faces along its line.
 - **In the data:** each span is a furniture feature whose `reconstruction_method` contains "generated wires".
 - **Limit:** a wire is under a pixel beyond about 80 m and breaks into dashes.
+
+## Grass tufts on open ground (workstream H, ADR 0135)
+
+A `groundcover` section places grass, tussock and flax tufts for close views. **No profile in this folder has it:** without the section there is no groundcover layer.
+
+```json
+"groundcover": {
+  "tufts": {
+    "by_land": {
+      "water_edge": [
+        {"model": "harakeke", "weight": 0.5, "spacing_m": 2.5, "clump": "group"},
+        {"model": "tussock_silver", "weight": 0.2, "spacing_m": 1.0, "clump": "grid"}
+      ],
+      "scrub": [{"model": "grass_rough", "weight": 0.6, "spacing_m": 0.8, "clump": "drift"}]
+    },
+    "flowering_share": {"harakeke": 0.35}
+  }
+}
+```
+
+- **`by_land`:** a land class to the tuft models that grow there. The key is the class of a land feature (`scrub`, `grassland`, `garden`, `wetland`, `dune`), or `water_edge` for the ground beside mapped water.
+  - **`model`:** a tuft model of the tree library (ADR 0132). Name the base model, not its `_flowering` variant.
+  - **`weight`:** the share of the entry's lattice cells that hold a tuft, from 0 to 1.
+  - **`spacing_m`:** the usual distance between neighbouring tufts.
+  - **`clump`:** `single` (scattered), `grid` (nearly regular, as planted), `drift` (patches with bare ground between) or `group` (loose groups of 3 to 7).
+- **`flowering_share`:** for a model with a flowering variant, the share of its tufts that take it.
+- **Budgets:** `max_per_tile` (400), `max_triangles_per_tile` (12,000) and `max_per_site` (60,000). Over a budget, tufts are thinned evenly.
+- **Other keys:** `tall_clear_m` (1.5) and `junction_clear_m` (12) keep tall models back from carriageways and junctions; `clear_m` (0.4), `water_edge_m` (3), `scale` (0.8 to 1.2) and `far_share` (0.1).
+- **Lawn is not planted.** Mown grass (`grass`) is better left to the ground texture: do not list it.
+- **Every tuft is placed by rule.** The metadata has one feature for each tile, land class and model.
 
 ## Pedestrian crossings (workstream H, ADR 0119)
 

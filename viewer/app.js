@@ -31,6 +31,7 @@
     vegetation: ["tree", "canopy"],
     barriers: ["barrier"],
     furniture: ["furniture"],
+    groundcover: ["groundcover"],
   };
 
   const test = {
