@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.200.0] — 2026-12-28
+
+- ʻōhiʻa (*Metrosideros polymorpha*) for the Hilo test site (owner, hub #24, 03:45 UTC 27 December 2026): a generated tree form after the M12 agent's sourced form report (`nz_models.ohia`), with a narrow, open, tufted crown on stiff, ascending, much-forked limbs, mostly one upright trunk, and light aerial roots on about a quarter of trees. A new lehua phenology profile (`metrosideros-polymorpha`, phenology 1.6.0), orange-red, at half the pōhutukawa's strength, mid-March to June, counted from the summer solstice so it works in the tropics. Taxa 1.21.0 sends *M. polymorpha* to `ohia` instead of the pōhutukawa dome. Tree library 1.30.0 (the M12 agent: models, catalogue, relock).
+
 ## [0.199.0] — 2026-12-28
 
 - Generic landmark looks, the loader (ADR 0136, the owner's request on hub #41): an optional library file `buildings/library/landmarks.json` (schema `landmarks.schema.json`, which reuses `pack.schema.json`'s entry by reference; up to 32 entries), checked like a pack's own landmark looks and tried after them. A matched building records `landmark_source` (`pack` or `generic`). The file joins `library.lock` and every pack's hash, so a build with a pack rebuilds when it changes. Only with `--style`, and the library has no such file yet: no product changes.
