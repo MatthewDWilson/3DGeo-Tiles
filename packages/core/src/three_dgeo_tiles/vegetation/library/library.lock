@@ -1,7 +1,7 @@
 {
  "_note": "sha256 of every file of the built library (ADR 0111). A rebuild of this VERSION must give these bytes; a change is a new VERSION with new hashes.",
  "library": "trees",
- "version": "1.26.0",
+ "version": "1.27.0",
  "files": {
   "abies_medium.bin": "d46a5a62e02d91181a2cdc31416759c0e5cf4103c4ceee6ce4310532f5efa349",
   "abies_small.bin": "53e60b705742792c09f49c0b01333e75bfbe61d47b786a4ab4aeb8947b86d5c0",
