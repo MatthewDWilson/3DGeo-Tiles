@@ -1,0 +1,25 @@
+# Basel where Switzerland, France and Germany meet (P2-57): the --style auto test on
+# global sources only (owner, hub #41, 27 December 2026). Build with --style auto (OSM
+# boundaries, added at acquire) or --style auto-naturalearth (Natural Earth).
+id: ch-basel-tripoint
+description: Basel tripoint, about 2.5 km² across CH, FR and DE; global sources only (GLO-30, Meta/WRI canopy height, Sentinel-2, Overture); the --style auto test
+aoi_id: basel-tripoint
+region: ch-utm32
+halo_m: 50
+sources:
+  - model.basel_tripoint_dtm
+  - model.basel_tripoint_dsm
+  - model.basel_tripoint_points
+  - copernicus.sentinel2_tci_32tlt_20250530   # ground colour evidence (10 m)
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.egm2008
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+overrides: {}
+pipeline:
+  prepare:
+    ortho: {res_m: 2.0}   # a 10 m source: no finer ortho
