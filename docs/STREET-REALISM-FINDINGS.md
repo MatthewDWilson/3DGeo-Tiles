@@ -42,6 +42,9 @@ The companion document for building styles is `reference/building-styles/FINDING
 | Street widths measured from the ground model | merged (0.170.0); on by default at the owner's direction | ADR 0128 |
 | Facade detail | not started (it is step 4 of the building style packs) | ADR 0115, ADR 0118 |
 | Kerbside parking strips | merged (0.196.0); step 1 of four the owner approved | ADR 0129 |
+| OpenStreetMap tags read directly | approved by the owner (P2-50), merging as 0.197.0; step 3 | ADR 0131 |
+| Roads reading mapped lanes and parking | pull request follows the source; steps 2 and 3 | ADR 0131 |
+| Parked cars at the kerb | pull request follows the lanes; step 4 | ADR 0134 (proposed) |
 | Driveways | not started: waits for the owner's key for the land parcels source | none |
 | Small ground relief and kerbs from LiDAR breaklines | research, see the two sections on kerbs and street widths | none |
 | Opt-in budget of 25% | owner's decision, in force | ADR 0120 |
@@ -625,6 +628,48 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **One strip width.** Angle parking is drawn as a parallel strip.
 - **The marking follows New Zealand practice** as seen at the three sites.
 
+## OpenStreetMap tags read directly
+
+### What it does
+
+- An optional source fetches the tags that Overture drops (lane counts, kerbside parking, landmark tags such as `historic=castle`) from the Overpass API, and joins them to the Overture roads and buildings by the OpenStreetMap id each record names.
+- With parking strips on, a road takes its mapped lane count in place of the two-lane assumption, and mapped parking tags decide each side.
+
+### Findings
+
+- **The join by id works.** At Christchurch 500 m every road and path record that names a way found it, and all 183 buildings with an id found their area. The only records without a match are tram tracks, which are not fetched.
+- **A record can name several objects.** A road segment may name a route relation before its way, and more than one way. Taking the first id joined only 91% of roads.
+- **A way is returned only for the nodes it has inside the query box,** so ways that cross the edge of the area were missed until the box was widened by 100 m.
+- **A dated query is repeatable,** and the cleaned content has the same checksum whenever it is fetched.
+- **Responses carry contributors' names and ids.** They are dropped before anything is cached.
+- **Mapped lanes change little at one small site:** 51 roads took a lane count, and one 120 m street lost its strips because its lanes leave no room.
+
+### Limitations and open questions
+
+- **Kerbside parking is hardly mapped** at the New Zealand sites (1 street in 675), so the mapped parking rule is tested by unit tests and not yet seen in a product.
+- **A mapped lane count that does not fit the width** is set aside (7 at Christchurch 500 m, all on streets that were not measured). Lane lines are still drawn by road class, not by the mapped count.
+- **Not verified:** how far back the Overpass service serves a dated query, and how it behaves for a large city.
+- **Left and right** are taken by the direction of the way, on the understanding that an Overture segment keeps it. This has not been checked against a street with parking mapped on one side.
+
+## Parked cars at the kerb (written, follows the strips)
+
+### What it does
+
+- With `furniture.parked_cars.kerbside` in the style, a share of the 6 m bays in the kerbside strips gets a car, parallel to the kerb and pointing the way the traffic beside it goes.
+
+### Findings
+
+- **Cars at the kerb change a wide street more than the lines do.** With six bays in ten filled, the streets read as lived-in.
+- **Counts at 60%:** 72, 894 and 311 cars at Christchurch 500 m, Kaiapoi and Porirua. The furniture layer grows by 0.15 MB, 1.1 MB and 0.16 MB.
+- **One place works out the strips.** The transport stage writes the bays to a side table and the furniture stage reads it, so a car always stands in a bay that is drawn.
+
+### Limitations and open questions
+
+- **The cars are the simple box models** used in car parks. From eye height the nearest ones look blocky.
+- **Cars ignore driveways,** as the bays do.
+- **One share for the whole site.** A shopping street and a cul-de-sac fill equally.
+- **Which way each car faces** is covered by a unit test and was not judged from the views.
+
 ## Grass tufts on open ground
 
 ### What it does
@@ -713,7 +758,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 **Open technical questions**
 
 - [ ] Street widths: 69% to 85% of street length is still at its class width at the New Zealand sites, and more elsewhere. Next steps are offsets for each side, lane markings that follow the width, a full build on a site outside New Zealand, and a rule for streets with a dished profile and no kerb step (Burlington).
-- [ ] Parking strips: the next three steps (mapped tags, the OpenStreetMap tags source, parked cars in the strips), a separate offset for each side of a road, and how other countries mark kerbside parking.
+- [ ] Parking strips: a separate offset for each side of a road, a street with parking mapped on one side to check left and right, better car models, and how other countries mark kerbside parking.
 - [ ] Kerbs stay at the modelled edge. Kerb steps in LiDAR are not a basis for placing them.
 - [ ] Whether central Christchurch has low or flush kerbs (not checked).
 - [ ] Contact shadows do not reach the road layer.
