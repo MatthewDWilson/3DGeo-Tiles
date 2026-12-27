@@ -1005,6 +1005,14 @@ def tree_mean_colour(trees: tuple[Any, Any, Any], points: Any, res_m: float) -> 
     return np.clip(np.rint(out), 0, 255).astype(np.uint8), have
 
 
+def grass_flowers(style: Any) -> bool:
+    """Whether the style gives grass tufts flowering heads (ADR 0135:
+    ``groundcover.tufts.flowering_share`` with a share above 0)."""
+    gc = style.doc.get("groundcover") or {}
+    share = (gc.get("tufts") or {}).get("flowering_share") or {}
+    return any(float(v) > 0 for v in share.values())
+
+
 class VegetationStage:
     name = "vegetation"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
@@ -1585,6 +1593,9 @@ class VegetationStage:
         if pheno_site is not None and detail_tiles:
             # flower_flag only where a near tree's model has flowers (§5.4 amendment)
             flowers = any(m in FLOWER_PROFILES for m in chosen.values()) if inst_trees else False
+            # ADR 0135: flowering grass tufts are drawn with the same code layout, so
+            # the viewer needs the flag when the style gives tufts a flowering share
+            flowers = flowers or grass_flowers(style_of(ctx))
             doc["extras"]["phenology"] = phenology.viewer_table(pheno_site, flowers=flowers)
             # the style's dimming of autumn colours (owner, hub #24); absent at 1.0
             value = float((season_cfg or {}).get("autumn_value", 1.0))

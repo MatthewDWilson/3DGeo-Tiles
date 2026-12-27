@@ -289,3 +289,30 @@ def test_the_generic_castle_has_the_parapet_and_flat_roofs() -> None:
     castle = packs.load_landmarks()[0]["look"]
     assert castle["parapet"]["form"] == "crenellated"
     assert castle["typical"]["roof_form"] == "flat" and "pitch_deg" not in castle["typical"]
+def test_a_building_way_takes_landmark_keys_from_its_enclosure() -> None:
+    """Carlisle: the castle is a curtain-wall ring (historic=castle, no building); the
+    keep and barracks inside are building=yes ways of their own (styles, after #234)."""
+    ring = box(-100, -100, 100, 100)
+    areas = [
+        ("w", 1, {"barrier": "city_wall", "historic": "castle", "castle_type": "defensive"},
+         ring),
+        ("w", 2, {"building": "yes"}, box(0, 0, 20, 20)),  # the keep
+        ("w", 3, {"building": "yes", "historic": "city_gate"}, box(-95, 0, -85, 10)),
+        ("w", 4, {"building": "house"}, box(50, 50, 60, 60)),  # its own kind: kept
+        ("w", 5, {"building": "yes"}, box(300, 300, 310, 310)),  # outside
+        ("r", 6, {"historic": "castle", "ruins": "yes"}, box(1000, 0, 1100, 100)),
+        ("w", 7, {"building": "yes"}, box(1010, 10, 1020, 20)),  # inside a ruin
+    ]  # fmt: skip
+
+    def named(i: int) -> str:
+        return json.dumps([{"record_id": f"w{i}@1"}])
+
+    got = landmarks.tags_for([(f"f{i}", areas[i - 1][3], named(i)) for i in (2, 3, 4, 5, 7)], areas)
+    assert got["f2"] == {"building": "yes", "historic": "castle", "castle_type": "defensive"}
+    assert got["f3"] == {"building": "yes", "historic": "city_gate", "castle_type": "defensive"}
+    assert got["f4"] == {"building": "house"}
+    assert got["f5"] == {"building": "yes"}
+    assert got["f7"] == {"building": "yes", "historic": "castle", "ruins": "yes"}
+    castle = {"id": "c", "match": {"historic": ["castle"]}, "exclude": {"ruins": ["yes"]}}
+    hits = {f: landmarks.match([castle], t) for f, t in got.items()}
+    assert [f for f, h in hits.items() if h] == ["f2"]
