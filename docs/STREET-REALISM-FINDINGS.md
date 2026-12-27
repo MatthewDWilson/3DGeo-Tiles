@@ -33,7 +33,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 | Give-way and stop signs, bicycle stands | merged in 0.140.0 | ADR 0121 |
 | Traffic signals | merged (0.178.0) | ADR 0122 |
 | Small street objects | merged (0.179.0) | ADR 0124 |
-| Overhead wires | open PR #193, waiting for the owner | ADR 0123 (proposed) |
+| Overhead wires | merged (0.183.0) | ADR 0123 |
 | Gates across the way | merged (0.180.0) | ADR 0125 |
 | Openings in barriers at gates | merged (0.181.0) | ADR 0126 |
 | Orthophoto detail on paved and bare ground | tried and not adopted (record merged in 0.157.0, documents only) | ADR 0127 |
@@ -387,7 +387,6 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No signal shows a phase.** The lenses are unlit colours.
 - **One head height and one housing colour per country.** The United States alone has several regional kinds.
 - **Width is the road's modelled width,** as for the signs.
-- **Waiting for the owner's look** before the merge, because the models are new.
 
 ## Small street objects (merged, 0.179.0)
 
@@ -412,9 +411,8 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **A hydrant plate is moved off the carriageway** like other furniture. Real covers are often in the road.
 - **Vending machines, charging posts and information boards have no content:** no brand, screen or map.
 - **Not drawn:** bicycle rental docks, ATMs, artwork, fountains, toilets and catenary masts.
-- **Waiting for the owner's look** before the merge.
 
-## Overhead wires (open PR #193)
+## Overhead wires (merged, 0.183.0)
 
 ### What it does
 
@@ -427,7 +425,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Where the data allows it:** in the cached areas, one city has street-level lines mapped well (3,190 poles, 397 minor lines, 89% of line points on a mapped pole, median span 32 m). Elsewhere the mapped lines are mostly transmission lines with spans of 200 to 750 m and few towers mapped.
 - **Measured at Porirua only:** 153 spans. Furniture layer 3.864 MB to 4.542 MB. Product 126.29 MB to 126.97 MB (+0.5%). Mean frame time 810 ms without against 785 ms with, within the run-to-run spread. Validator clean.
 - **Mesh size:** a first version with flat-shaded quads cost 1.56 MB for the same spans. Shared vertices brought it to 0.68 MB.
-- **Seen:** three sagging wires run from pole to pole and meet the ends of each cross-arm. Image on the pull-request branch: `evidence/street-realism/wires/pairs.jpg`.
+- **Seen:** three sagging wires run from pole to pole and meet the ends of each cross-arm. Image: `evidence/street-realism/wires/pairs.jpg`.
 - **Tried and not adopted:** flat ribbons (they vanish when seen edge on, the usual view from the street) and one-pixel lines (viewers differ in how they draw them).
 
 ### Limitations and open questions
@@ -439,7 +437,6 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No service lines to houses and no transformers.**
 - **Three wires on every span,** whatever the real line carries.
 - **Open question:** poles invented along a mapped line would draw wires in more places, but the poles would be guesses. Left for a later step with its own evidence.
-- **Waiting for the owner's look** before the merge.
 
 ## Gates across the way (merged, 0.180.0)
 
@@ -466,7 +463,6 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No blocks or swing gates are mapped in the three areas,** so those models are checked by unit tests and the model sheet only.
 - **Not drawn:** kissing gates, stiles and cattle grids (34 points in the cached areas together).
 - **Whole-product sizes were not compared,** because the buildings layer differs by more than this option's cost from run to run.
-- **Waiting for the owner's look** before the merge.
 
 ## Openings in barriers at gates (merged, 0.181.0)
 
@@ -489,7 +485,6 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **The opening does not know the gate model.** Its width comes from the style, so the two must be kept in step by hand (3.8 m and 1.2 m in the evidence).
 - **A gate more than 1 m from its barrier opens nothing.**
 - **Alone, this change leaves a plain gap.** The pictures need the gates (merged, 0.180.0).
-- **Waiting for the owner's look** before the merge.
 
 ## Orthophoto detail on paved and bare ground (tried and not adopted)
 
@@ -657,7 +652,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - [ ] Whether any option becomes a default in a shipped style: contact shadows, ground detail, road detail, furniture, kerbs, raised footpaths, parked cars, water waves, crossings, signs.
 - [ ] Whether 25% is also the right figure for frame time (ADR 0120 applies it by the agents' reading).
 - [ ] Confirm CC BY 4.0 for the furniture models (ADR 0116).
-- [ ] Look at and merge, or not: overhead wires (PR #193).
+- [x] Looked at and approved by the owner on 26 December 2026, and merged: traffic signals, small street objects, gates, openings in barriers at gates, overhead wires (0.178.0 to 0.181.0, and 0.183.0).
 - [ ] Whether to draw crossings that the map tags only as "marked", which means drawing what the data does not state (ADR 0119).
 - [ ] Whether to invent poles along a mapped power line so that wires can be drawn in more places (ADR 0123).
 
