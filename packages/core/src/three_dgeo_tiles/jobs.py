@@ -209,9 +209,8 @@ def run_build(
     from three_dgeo_tiles.sources.http import HttpClient
     from three_dgeo_tiles.sources.lock import SourceLock
     from three_dgeo_tiles.sources.registry import (
-        ResolveResult,
         acquire_sources,
-        resolve_sources,
+        resolve_and_acquire,
         write_outputs,
     )
 
@@ -248,8 +247,7 @@ def run_build(
                 lock = acquire_sources(lock, by_id, ctx)
                 lock.write(lock_path)
             else:
-                res = resolve_sources(profile, descs, ctx)
-                res = ResolveResult(acquire_sources(res.lock, by_id, ctx), res.skipped)
+                res = resolve_and_acquire(profile, descs, ctx)
                 write_outputs(res, resolve_dir)
 
     overrides = _deep_merge(profile.pipeline, req.options.overrides())
