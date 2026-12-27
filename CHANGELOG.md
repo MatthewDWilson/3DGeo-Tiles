@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.199.0] — 2026-12-28
+
+- Generic landmark looks, the loader (ADR 0136, the owner's request on hub #41): an optional library file `buildings/library/landmarks.json` (schema `landmarks.schema.json`, which reuses `pack.schema.json`'s entry by reference; up to 32 entries), checked like a pack's own landmark looks and tried after them. A matched building records `landmark_source` (`pack` or `generic`). The file joins `library.lock` and every pack's hash, so a build with a pack rebuilds when it changes. Only with `--style`, and the library has no such file yet: no product changes.
+
 ## [0.198.0] — 2026-12-28
 
 - Grass tufts lit evenly (library 1.29.0; the owner's lighting choice (b), hub #47, 27 December 2026): each grass leaf card has a back twin 2 cm behind it, both with normals leaning up, and the grass leaf materials are single-sided. Before, the viewer lit the back of each double-sided card as facing away from the light, so about half the cards of a tuft read nearly black. Heads and flowers are unchanged. No product places grass until the groundcover layer (ADR 0135), so nothing else changes. Library relock by the M12 agent: only the 15 grass models' buffers change.
