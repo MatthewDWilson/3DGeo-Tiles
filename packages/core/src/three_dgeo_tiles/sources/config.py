@@ -72,6 +72,8 @@ Role = Literal[
     "canopy_height_grid",
     #: OpenStreetMap tags joined to Overture records by id (ADR 0131).
     "osm_tags",
+    #: Country, subdivision and region codes of the area from OpenStreetMap (ADR 0142).
+    "osm_boundaries",
 ]
 
 
