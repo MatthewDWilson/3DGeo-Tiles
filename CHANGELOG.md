@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.191.0] — 2026-12-27
+
+- v1.0 plan, draft (`docs/V1-PLAN.md`): the work to 1.0.0 as the owner asked (hub #24 and #41, 26–27 December 2026). Items: defaults review, OSM coverage doc, OSM trees, three new test sites (Carlisle, Hilo, Musina) with setting combinations, validation against independent reference data, the contract freeze, and two Zenodo records (vegetation models; building styles), with leads, order, licences, checkpoints and the open decisions.
+
 ## [0.190.0] — 2026-12-27
 
 - Landmark looks by OpenStreetMap tag (ADR 0133; owner's choice for Carlisle Castle, hub #24): a style pack may list `landmark_looks`. A footprint whose OSM tags match an entry (any listed value of a `match` key, none of `exclude`; first entry wins) takes that entry's look before the class draw and with no random draw. Only the palette, materials and an optional `parapet` change, never the LiDAR geometry. `parapet` is a new optional look field (crenellated; height, thickness, merlon, gap, maximum roof slope, with ranges), rendered later by the facade code with a cap of 4,000 triangles per building. Tags come from the features stage's optional `osm_areas` table (OSM source, ADR 0131), by the OSM id a footprint's sources name, else the smallest containing area. Choices record `look_by: landmark` and the entry. No shipped pack lists entries yet, so products are unchanged.
