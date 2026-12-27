@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.199.0] — 2026-12-28
+
+- Landmark looks reach the buildings inside a castle (ADR 0133 amendment): a building way tagged only `building=yes` takes `historic`, `castle_type` and `ruins` from the smallest area around it that has them. At Carlisle the castle is the curtain-wall ring, and its keep and gatehouses are separate building ways, so before this none took the castle look. Its own tags win, `building` is never inherited, and buildings of a named kind keep their own tags. Only builds with a style pack (`--style`).
+
 ## [0.197.0] — 2026-12-27
 
 - OpenStreetMap tags source (workstream H, ADR 0131; asked for by the owner): the optional source `osm.way_tags` (adapter `overpass`, role `osm_tags`) fetches the allow-listed tags of roads and of buildings and landmark areas from the Overpass API at a date pinned in the lock. The features stage writes them as `osm_tags.parquet` and `osm_areas.parquet`, joined to Overture records by the OpenStreetMap id each record names. Only cleaned content is cached, without contributor details. In no shipped profile; a lock without the source builds as before, with the same features fingerprint.
