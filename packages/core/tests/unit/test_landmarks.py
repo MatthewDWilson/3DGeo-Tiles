@@ -235,6 +235,65 @@ def test_generic_landmarks_enter_the_pack_hash_only_when_present(tmp_path: Any) 
     assert packs.pack_sha256(pid, with_) != packs.pack_sha256(pid, without)
 
 
+# ---------------------------------------- the shipped generic landmark looks (ADR 0136)
+
+SHIPPED_GENERIC = [
+    "castle", "church", "mosque", "temple", "stadium", "glasshouse", "silo", "hangar",
+]  # fmt: skip
+
+
+def test_the_library_ships_the_listed_generic_looks() -> None:
+    assert [e["id"] for e in packs.load_landmarks()] == SHIPPED_GENERIC
+
+
+def _generic_hit(tags: dict[str, str]) -> str | None:
+    hit = landmarks.match(packs.load_landmarks(), tags)
+    return None if hit is None else str(hit[1]["id"])
+
+
+@pytest.mark.parametrize(
+    ("tags", "want"),
+    [
+        ({"historic": "castle"}, "castle"),
+        ({"building": "castle"}, "castle"),
+        ({"building": "yes", "historic": "city_gate"}, "castle"),
+        ({"historic": "castle", "ruins": "yes"}, None),
+        ({"historic": "castle", "castle_type": "stately"}, None),
+        ({"historic": "castle", "castle_type": "motte"}, None),
+        ({"historic": "castle", "castle_type": "shiro"}, None),
+        ({"historic": "castle", "castle_type": "chateau"}, None),
+        ({"historic": "castle", "castle_type": "fortress"}, "castle"),
+        ({"building": "chapel"}, "church"),
+        ({"building": "cathedral"}, "church"),
+        ({"building": "church", "ruins": "yes"}, None),
+        ({"building": "mosque"}, "mosque"),
+        ({"building": "shrine"}, "temple"),
+        ({"building": "grandstand"}, "stadium"),
+        ({"building": "greenhouse"}, "glasshouse"),
+        ({"building": "storage_tank"}, "silo"),
+        ({"building": "hangar"}, "hangar"),
+        ({"building": "house"}, None),
+        ({"building": "yes", "name": "Castle Street Shops"}, None),
+    ],
+)
+def test_generic_looks_match_by_type(tags: dict[str, str], want: str | None) -> None:
+    assert _generic_hit(tags) == want
+
+
+def test_a_pack_landmark_comes_before_the_generic_castle() -> None:
+    """Carlisle keeps the red sandstone of the GBR pack's own entry."""
+    pack = packs.load_pack("gbr-northern-england")
+    tags = {"historic": "castle"}
+    assert landmarks.match(pack["landmark_looks"], tags) is not None
+    assert [e["id"] for e in pack["generic_landmarks"]] == SHIPPED_GENERIC
+
+
+def test_the_generic_castle_has_the_parapet_and_flat_roofs() -> None:
+    castle = packs.load_landmarks()[0]["look"]
+    assert castle["parapet"]["form"] == "crenellated"
+    assert castle["typical"]["roof_form"] == "flat" and "pitch_deg" not in castle["typical"]
+
+
 def test_a_building_way_takes_landmark_keys_from_its_enclosure() -> None:
     """Carlisle: the castle is a curtain-wall ring (historic=castle, no building); the
     keep and barracks inside are building=yes ways of their own (styles, after #234)."""
