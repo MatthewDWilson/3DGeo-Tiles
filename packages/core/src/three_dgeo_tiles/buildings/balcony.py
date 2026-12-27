@@ -222,8 +222,10 @@ def balcony_triangles(
         spots = [(z, face.lo + (k + 0.5) * bay) for z in floors for k in range(face.bays)]
 
     def clear(s0: float, s1: float) -> bool:
-        return keep_clear is None or keep_clear.is_empty or not _plan(face, s0, s1, depth).intersects(
-            keep_clear
+        return (
+            keep_clear is None
+            or keep_clear.is_empty
+            or not _plan(face, s0, s1, depth).intersects(keep_clear)
         )
 
     tris: list[list[tuple[float, float, float]]] = []

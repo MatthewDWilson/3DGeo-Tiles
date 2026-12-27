@@ -28,6 +28,7 @@ def _box(length: float, depth: float, height: float) -> np.ndarray:
         ]
     )
 
+
 OPEN = {"form": "open", "colour": "#806040"}
 ENCLOSED = {"form": "enclosed", "colour": "#2f5d3a"}
 
@@ -57,7 +58,9 @@ def test_a_house_gets_one_open_balcony_over_the_door() -> None:
     assert st["balconies"] == 1 and st["continuous"] == 0 and st["why_none"] is None
     assert len(tris) == bal.OPEN_TRIANGLES == st["triangles"]
     # over the door: the middle bay, at the first floor, out from the front wall
-    assert tris[..., 0].min() == pytest.approx(4.5 - 1.2) and tris[..., 0].max() == pytest.approx(5.7)
+    assert tris[..., 0].min() == pytest.approx(4.5 - 1.2) and tris[..., 0].max() == pytest.approx(
+        5.7
+    )
     assert tris[..., 1].min() == pytest.approx(-bal.OPEN_DEPTH_HOUSE_M)
     assert tris[..., 1].max() == pytest.approx(0.0)
     assert tris[..., 2].min() == pytest.approx(3.0 - bal.SLAB_M)
@@ -83,7 +86,9 @@ def test_enclosed_is_a_closed_box_a_bay_wide() -> None:
     assert tris[..., 2].max() == pytest.approx(6.0 - bal.ENCLOSED_HEAD_GAP_M)
     assert _outward(tris, tris.reshape(-1, 3).min(axis=0), tris.reshape(-1, 3).max(axis=0))
     # a wide bay is capped
-    tris, _ = bal.balcony_triangles(_box(12.0, 7.0, 6.0), 0.0, 6.0, 3.0, _front_door(12.0), ENCLOSED)
+    tris, _ = bal.balcony_triangles(
+        _box(12.0, 7.0, 6.0), 0.0, 6.0, 3.0, _front_door(12.0), ENCLOSED
+    )
     assert tris[..., 0].max() - tris[..., 0].min() == pytest.approx(bal.ENCLOSED_MAX_WIDTH_M)
 
 
@@ -157,3 +162,49 @@ def test_follows_a_turned_building() -> None:
     back[..., 0], back[..., 1] = c * x + s * y, -s * x + c * y
     # the same balcony, whatever order the faces came in
     assert np.allclose(np.sort(back.reshape(-1, 3), axis=0), np.sort(t0.reshape(-1, 3), axis=0))
+
+
+def test_the_stage_draws_them_only_for_a_building_that_drew_one(monkeypatch) -> None:
+    from three_dgeo_tiles.buildings import stage
+
+    monkeypatch.setattr(stage, "nztm_to_enu", lambda xyz, anchor, tf: np.asarray(xyz))
+    origin = np.array([1000.0, 2000.0])
+    walls = _box(9.0, 7.0, 6.0)  # the building's local frame
+    wall = stage.WallTexture(None, 3.0, 3.0, (0.1, -0.1))  # type: ignore[arg-type]
+    d = _front_door(9.0)
+    row = {
+        "feature_id": "building:1",
+        "style_choices": {"balcony": {"form": "open", "colour": "#806040"}},
+        "door_edge": (d[0] + 1000.0, d[1] + 2000.0, d[2] + 1000.0, d[3] + 2000.0),
+    }
+    assert stage.balcony_spec({"style_choices": '{"look": "a"}'}) is None
+    assert stage.balcony_spec(row) == {"form": "open", "colour": "#806040"}
+    stats: list[dict] = []
+    args = (walls, origin, 0.0, wall, None, None, None)
+    assert stage._balcony_parts({"feature_id": "b", "style_choices": {}}, *args, stats) is None
+    assert stage._balcony_parts(row, *args, None) is None and stats == []  # far tiles
+    pos, nrm, col = stage._balcony_parts(row, *args, stats)
+    assert len(pos) == len(nrm) == len(col) == 3 * bal.OPEN_TRIANGLES
+    assert stats == [
+        {
+            "feature_id": "building:1",
+            "form": "open",
+            "balconies": 1,
+            "continuous": 0,
+            "dropped": 0,
+            "triangles": bal.OPEN_TRIANGLES,
+            "why_none": None,
+        }
+    ]
+    # back in the region's coordinates, on the front wall, in the recorded colour
+    assert pos[:, 0].min() == pytest.approx(1003.3) and pos[:, 1].max() == pytest.approx(2000.0)
+    assert (col == [0x80, 0x60, 0x40, 255]).all()
+    assert np.allclose(np.linalg.norm(nrm, axis=1), 1.0)
+    # a neighbour in front of it, given in the region's coordinates
+    blocked = {**row, "_balcony_clear": box(1000.0, 1997.0, 1009.0, 1999.5)}
+    assert stage._balcony_parts(blocked, *args, stats) is None
+    assert stats[-1]["dropped"] == 1 and stats[-1]["why_none"] == "not clear"
+    # no door edge: none, and the QA says why
+    assert stage._balcony_parts({**row, "door_edge": None}, *args, stats) is None
+    assert stats[-1]["why_none"] == "no door edge"
+    assert stage._balcony_parts({**row, "_official": True}, *args, stats) is None

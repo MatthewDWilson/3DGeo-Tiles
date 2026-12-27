@@ -41,6 +41,7 @@ from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.buildings import archetypes as arch_mod
+from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import colour, landmarks
 from three_dgeo_tiles.buildings import parapet as parapet_mod
 from three_dgeo_tiles.buildings import roofs as roofs_mod
@@ -273,10 +274,33 @@ def _pack_look(
         )
         roof = hex_rgba(fallback)
         choices["roof_fallback_colour"] = fallback
+    balcony = look.get("balcony")
+    if balcony and float(balcony.get("share", 0)) > 0:  # ADR 0139
+        # Its own stream, used only for a look that has balconies, so no other draw moves.
+        brng = style.rng(f"{feature_id}/pack-balcony")
+        if float(brng.random()) < float(balcony["share"]):
+            colour = (
+                pick_colour(brng, balcony["palette"])
+                if balcony.get("palette")
+                else balcony_fallback_colour(facade)
+            )
+            choices["balcony"] = {"form": str(balcony.get("form", "open")), "colour": colour}
     choices["pack"] = style.pack_id
     choices["look"] = str(look["id"])
     choices["wall_material"] = str(look["wall"]["material"])
     return facade, roof
+
+
+#: Footprints within this distance of a building may be in the way of its balconies (m).
+BALCONY_REACH_M = 2.0
+#: A balcony without a palette is the wall colour times this (ADR 0139).
+BALCONY_FALLBACK_SHADE = 0.72
+
+
+def balcony_fallback_colour(facade: str) -> str:
+    """The colour of a balcony whose look gives no palette: the wall colour darkened."""
+    r, g, b, _ = hex_rgba(facade)
+    return "#{:02x}{:02x}{:02x}".format(*(round(v * BALCONY_FALLBACK_SHADE) for v in (r, g, b)))
 
 
 #: roofer's floor ring is flat (at rf_h_ground, mm-rounded): its lowest vertices.
@@ -1103,6 +1127,55 @@ def _parapet_parts(
     return p.reshape(-1, 3), np.repeat(n, 3, axis=0)
 
 
+def balcony_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    """The balcony recorded in a building's ``style_choices`` (ADR 0139), or None."""
+    sc = row.get("style_choices")
+    if not sc:
+        return None
+    v = (json.loads(sc) if isinstance(sc, str) else sc).get("balcony")
+    return v if isinstance(v, Mapping) and v.get("form") in balcony_mod.FORMS else None
+
+
+def _balcony_parts(
+    row: Mapping[str, Any],
+    walls: FloatArray,
+    origin: FloatArray,
+    base: float,
+    wall: WallTexture,
+    cfg: Mapping[str, Any] | None,
+    anchor: Anchor,
+    transformer: Any,
+    stats: list[dict[str, Any]] | None,
+) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
+    """ENU positions (3k, 3), normals (3k, 3) and colours (3k, 4) of the building's
+    balconies (ADR 0139), or None. ``walls`` are its wall triangles in the building's
+    local frame (region CRS less ``origin``), with the ``base`` and the ``wall``
+    texture of the facade fit. Drawing only, as the parapet. ``stats`` (the stage's
+    QA) gains one entry per building that asked for balconies."""
+    spec = balcony_spec(row)
+    if stats is None or spec is None or row.get("_official"):
+        return None
+    edge = row.get("door_edge")
+    if edge is not None:
+        edge = (edge[0] - origin[0], edge[1] - origin[1], edge[2] - origin[0], edge[3] - origin[1])
+    clear = row.get("_balcony_clear")
+    if clear is not None:
+        clear = shapely.affinity.translate(clear, -origin[0], -origin[1])
+    tris, st = balcony_mod.balcony_triangles(
+        walls, base, wall.bay_m, wall.storey_m, edge, spec,
+        keep_clear=clear, cfg=cfg or walls_mod.DEFAULTS,
+    )  # fmt: skip
+    stats.append({"feature_id": row["feature_id"], **st})
+    if not len(tris):
+        return None
+    world = tris.reshape(-1, 3) + np.array([origin[0], origin[1], 0.0])
+    p = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n = n / np.linalg.norm(n, axis=1, keepdims=True)
+    rgba = np.asarray(hex_rgba(str(spec["colour"])), dtype=np.uint8)
+    return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.tile(rgba, (3 * len(p), 1))
+
+
 def _tile_glb(
     path: Path,
     items: list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]],
@@ -1113,11 +1186,14 @@ def _tile_glb(
     encoding: GltfEncoding | None = None,
     door: Mapping[str, Any] | None = None,
     parapets: list[dict[str, Any]] | None = None,
+    balconies: list[dict[str, Any]] | None = None,
 ) -> tuple[Box, int]:
     """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id.
 
     With ``parapets`` (a list that gains one QA entry per building), buildings whose
-    look has a parapet get it drawn in the wall colour (ADR 0137).
+    look has a parapet get it drawn in the wall colour (ADR 0137). With ``balconies``
+    (likewise) and ``texturing``, buildings that drew balconies get them on the street
+    front (ADR 0139); they need the facade fit, so an untextured tile has none.
 
     With ``texturing``, walls carry the facade texture of their group over the facade
     colour, and roofs the procedural texture of their pattern over the roof colour
@@ -1127,7 +1203,7 @@ def _tile_glb(
     items = sorted(items, key=lambda t: t[0]["feature_id"])
     if texturing is not None:
         return _textured_tile_glb(
-            path, items, anchor, transformer, texturing, encoding, door, parapets
+            path, items, anchor, transformer, texturing, encoding, door, parapets, balconies
         )
     pos, nrm, col, fids = [], [], [], []
     for i, (row, mesh, roof) in enumerate(items):
@@ -1190,6 +1266,7 @@ def _textured_tile_glb(
     encoding: GltfEncoding | None = None,
     door: Mapping[str, Any] | None = None,
     parapets: list[dict[str, Any]] | None = None,
+    balconies: list[dict[str, Any]] | None = None,
 ) -> tuple[Box, int]:
     keys = [
         "walls", *(f"walls-{g}" for g in sorted(tx.groups)),
@@ -1258,6 +1335,17 @@ def _textured_tile_glb(
             d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(pa[0]), 1)))
             wall_rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
             d["col"].append(np.tile(wall_rgba, (len(pa[0]), 1)))
+        ba = _balcony_parts(
+            row, q[~is_roof], origin, float(mesh.xyz[:, 2].min()), wall, tx.walls_cfg,
+            anchor, transformer, balconies,
+        )  # fmt: skip
+        if ba is not None:  # plain: its own colour at the wall texture's blank spot
+            d = parts[wall_key]
+            d["pos"].append(ba[0])
+            d["nrm"].append(ba[1])
+            d["fid"].append(np.full(len(ba[0]), i, dtype=np.int64))
+            d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(ba[0]), 1)))
+            d["col"].append(ba[2])
         dp = _door_parts(row, door, anchor, transformer)
         if dp is not None:
             d = parts["doors"]
@@ -1643,6 +1731,12 @@ class BuildingsStage:
                 "max_overhang": TEMPLATE_MAX_OVERHANG,
                 "min_rectangularity": tpl_mod.MIN_RECTANGULARITY,
             }
+            if style.pack_has_balcony:  # ADR 0139: only where a look of the pack has them
+                extra["balcony"] = {
+                    "version": balcony_mod.BALCONY_VERSION,
+                    "max_triangles": balcony_mod.MAX_TRIANGLES,
+                    "fallback_shade": BALCONY_FALLBACK_SHADE,
+                }
             if style.pack_has_parapet:  # ADR 0137: only where a look of the pack has one
                 extra["parapet"] = {
                     "version": parapet_mod.PARAPET_VERSION,
@@ -2076,6 +2170,21 @@ class BuildingsStage:
         parapet_qa: list[dict[str, Any]] | None = (
             [] if any(parapet_spec(r) for r in records) else None
         )
+        # ADR 0139: balconies likewise. One that would touch another footprint is dropped.
+        balcony_qa: list[dict[str, Any]] | None = None
+        asking = [i for i, r in enumerate(records) if balcony_spec(r)]
+        if asking and textured:
+            balcony_qa = []
+            geoms = np.asarray([r["geometry"] for r in records], dtype=object)
+            tree = shapely.STRtree(geoms)
+            for i in asking:
+                close_by = [
+                    int(j)
+                    for j in tree.query(geoms[i], predicate="dwithin", distance=BALCONY_REACH_M)
+                    if int(j) != i
+                ]
+                if close_by:
+                    records[i]["_balcony_clear"] = shapely.union_all(geoms[sorted(close_by)])
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):
                 uri = content_uri(cell)
@@ -2084,6 +2193,7 @@ class BuildingsStage:
                     encoding=GltfEncoding.from_config(ctx.config.get("gltf")),
                     door=bstyle.get("door") if cell.level == leaf else None,
                     parapets=parapet_qa if cell.level == leaf else None,
+                    balconies=balcony_qa if cell.level == leaf else None,
                 )  # fmt: skip
                 contents[cell] = TileContent(uri, box)
                 sizes[uri] = size
@@ -2109,6 +2219,21 @@ class BuildingsStage:
                 "capped": sum(bool(e["capped"]) for e in parapet_qa),
                 "triangles": sum(e["triangles"] for e in parapet_qa),
                 "by_building": sorted(parapet_qa, key=lambda e: e["feature_id"]),
+            }
+        if balcony_qa is not None:
+            no_balcony: dict[str, int] = {}
+            for e in balcony_qa:
+                if e["why_none"]:
+                    no_balcony[e["why_none"]] = no_balcony.get(e["why_none"], 0) + 1
+            qa["balconies"] = {
+                "buildings": len(balcony_qa),
+                "drawn": sum(e["triangles"] > 0 for e in balcony_qa),
+                "balconies": sum(e["balconies"] for e in balcony_qa),
+                "continuous": sum(e["continuous"] for e in balcony_qa),
+                "dropped": sum(e["dropped"] for e in balcony_qa),
+                "none_because": dict(sorted(no_balcony.items())),
+                "triangles": sum(e["triangles"] for e in balcony_qa),
+                "triangles_max": max((e["triangles"] for e in balcony_qa), default=0),
             }
         oq = cfg["qa"].get("roof_dsm_official_median_abs_m", 1.0)
         off_med = float(np.median(official_d)) if len(official_d) else None
