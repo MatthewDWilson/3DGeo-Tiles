@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.201.0] — 2026-12-28
+
+- Generic landmark looks (workstream I, ADR 0136; asked for by the owner on hub #41): the building style library 0.34.0 adds `landmarks.json`, one look per type of building, the same in every country, chosen by OpenStreetMap tag after a pack's own landmark looks: castle (castles and fortified gates, not ruins, mottes or country houses; with the crenellated parapet), church, mosque, temple, stadium, glasshouse, silo and hangar. `gbr-northern-england` 0.2.1 also matches `historic=city_gate`, for Carlisle Castle's gatehouses. Only with a style pack, and nothing matches without the OSM tags source in the lock; only the look changes, never the LiDAR geometry. Colours are judgement. Every pack's hash in `library.lock` changes; no product without a pack changes.
+
 ## [0.200.0] — 2026-12-28
 
 - ʻōhiʻa (*Metrosideros polymorpha*) for the Hilo test site (owner, hub #24, 03:45 UTC 27 December 2026): a generated tree form after the M12 agent's sourced form report (`nz_models.ohia`), with a narrow, open, tufted crown on stiff, ascending, much-forked limbs, mostly one upright trunk, and light aerial roots on about a quarter of trees. A new lehua phenology profile (`metrosideros-polymorpha`, phenology 1.6.0), orange-red, at half the pōhutukawa's strength, mid-March to June, counted from the summer solstice so it works in the tropics. Taxa 1.21.0 sends *M. polymorpha* to `ohia` instead of the pōhutukawa dome. Tree library 1.30.0 (the M12 agent: models, catalogue, relock).
