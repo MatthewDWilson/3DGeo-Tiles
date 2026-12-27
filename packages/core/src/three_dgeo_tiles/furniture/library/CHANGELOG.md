@@ -1,5 +1,9 @@
 # Furniture library changelog
 
+## [0.7.0] — 2026-12-28
+
+- Parked cars reshaped (ADR 0140; the owner asked for less boxy cars, still generic, on hub #41 on 27 December 2026): the 30 `car_*` models gain a bonnet that slopes to a chamfered nose, a chamfered tail, bumpers that turn under, windows between painted pillars, a chamfered roof edge, and eight-sided wheels in dark arches. Sizes, shapes, colours and the two materials are unchanged. Triangles: 70 before, 182 or 186 now (budget 200). No other model changes.
+
 ## [0.6.0] — 2026-12-26
 
 - Gates and blocks across a way (ADR 0125): `gate` (pedestrian), `gate_wide` (vehicle), `lift_gate` (a lowered barrier arm), `barrier_block` (concrete) and `cycle_barrier` (two staggered hoops), generated here, untextured. The 59 earlier models are byte-identical.
