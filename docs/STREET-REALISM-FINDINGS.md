@@ -686,7 +686,7 @@ The companion document for building styles is `reference/building-styles/FINDING
   - Buildings without a door, one-storey buildings and untextured styles get none.
   - The rail is a solid panel: no balusters, glass, corbels or loggias.
   - How many balconies a building has follows one rule; the packs' free-text `kind` is not read.
-  - The triangle cap has not been measured on a dense apartment site.
+  - The triangle cap was measured on a 500 m square of central Auckland: 23 buildings got balconies, 56 storeys fell back to the full-width form, the largest building used 1,820 of 2,000 triangles, and the largest tile grew 7.9%.
 
 ## Cross-cutting limitations
 

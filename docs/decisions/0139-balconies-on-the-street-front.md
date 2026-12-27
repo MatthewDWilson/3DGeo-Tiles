@@ -102,5 +102,21 @@ Christchurch, the 500 m central square (142 buildings), built twice with the sam
 - The rail is a solid panel in the darkened wall colour. From the street it reads as a row of boxes, which is right for rendered concrete balconies and wrong for iron or glass ones.
 - On two buildings the balconies are on a narrow end wall, because the door is there.
 
-**Not yet measured:** the cap on a dense apartment site, and a tile budget there. The largest building here used 1,344 of the 2,000 triangles, and 17 storeys on other buildings fell back to the full-width form.
+**The cap, on a dense site.** A 500 m square of Auckland's central city (136 buildings, many apartment and office towers), again in the Malta pack as a stress test, without and with the renderer:
+
+| | Without | With |
+|---|---|---|
+| Buildings that drew / got balconies | | 32 / 23 |
+| Single balconies | | 313 |
+| Full-width storeys (the cap) | | 56 |
+| Balconies dropped for a neighbour | | 45 |
+| Extra triangles (largest building) | | 10,008 (1,820) |
+| Buildings layer, bytes | 1,518,252 | 1,707,524 (+12.5%) |
+| Largest buildings tile, bytes | 407,736 | 439,824 (+7.9%) |
+| Buildings stage, seconds | 71.0 | 70.9 |
+| Validator | 0 errors, 0 warnings | 0 errors, 0 warnings |
+
+- The cap holds: no building is over 2,000 triangles, and towers fall back to one full-width balcony a storey.
+- The largest tile grows by 32 KB, so the cap of 2,000 stays as it is.
+- This run has no pictures; the views are from Christchurch.
 
