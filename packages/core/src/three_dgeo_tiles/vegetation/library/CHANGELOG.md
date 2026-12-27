@@ -2,6 +2,13 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.33.0]
+
+- **Taxa 1.23.0: three genera fixed for the genus-model step** (ADR 0091 amendment, 0.210.0). No model changes.
+  - *Agathis*: `conical_conifer` → `tall_emergent`. Kauri are broad-leaved emergents, so *A. robusta* (Queensland kauri) and the bare genus now draw the kauri models instead of pines.
+  - *Vachellia*: `desert_broadleaf` → `umbrella_spreading`. Most are savanna umbrella thorns (*tortilis*, *erioloba*, *karroo*, *nilotica*), so the genus now draws the umbrella thorn and fever tree models. Species rules keep the American *V. farnesiana* and *V. constricta* on the desert models.
+  - *Hesperocyparis*: a genus entry the same as *Cupressus*, so species without a model of their own draw the cypress models.
+
 ## [1.32.0]
 
 - **Tree leaves stand the right way up in glTF viewers.** glTF puts texture v = 0 at the image's top row; the leaf images have their stem at the bottom. Before this, leaf cards drew upside down in CesiumJS, with the leaf tips at the twig (found by the procgen agent on the grass cards, 1.28.0, and checked on trees with marked textures in the gallery).

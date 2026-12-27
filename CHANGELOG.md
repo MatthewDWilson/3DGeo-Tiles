@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.212.0] — 2026-12-28
+
+- Tree library 1.33.0 (taxa 1.23.0): *Agathis* now draws kauri rather than pines, *Vachellia* draws the umbrella thorns (the American sweet acacia keeps the desert models), and *Hesperocyparis* gets a genus entry, completing the genus-model step of 0.210.0. No model changes.
+
 ## [0.211.0] — 2026-12-28
 
 - Tree library 1.32.0: tree leaf cards stand the right way up in CesiumJS and other glTF viewers (texture v = 0 is the image's top row). 35 generated models (the Phase 2 agent's card, spray, frond and fan-blade builders) and all 229 exported models (the EZ-Tree exporter and the jacaranda converter, by the M12 agent) change only their leaf UVs. Grass was fixed in 1.28.0.
