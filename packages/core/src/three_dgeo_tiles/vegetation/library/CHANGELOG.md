@@ -2,6 +2,12 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.32.0]
+
+- **Tree leaves stand the right way up in glTF viewers.** glTF puts texture v = 0 at the image's top row; the leaf images have their stem at the bottom. Before this, leaf cards drew upside down in CesiumJS, with the leaf tips at the twig (found by the procgen agent on the grass cards, 1.28.0, and checked on trees with marked textures in the gallery).
+  - **Generated models (35):** the Phase 2 agent's `card()`, clump spray, ocotillo tufts, `ribbon()` fronds and `fan_blade()` now run v from 1 at the base to 0 at the tip (palms, tree ferns, Norfolk pine, baobabs, pōhutukawa, ʻōhiʻa and others).
+  - **Exported models (all 229):** the EZ-Tree exporter writes the leaf part as 1 − v (EZ-Tree's quad has v = 0 at the stem, for three.js's flipped textures), and the jacaranda converter puts v = 0 at the card's top. Only the leaf UVs change, each exactly 1 − v of before; branches, fruit, flowers and textures are unchanged.
+
 ## [1.31.0]
 
 - **More OSM tree tags resolve** (owner, hub #41, 27 Dec 2026: "it would be good to have the fallback and additional genera coverage"). Taxa 1.22.0, from the M12 agent's survey of OpenStreetMap `natural=tree` tags worldwide (QLever `osm-planet`, planet of 14 Dec with updates to 26 Dec 2026; 2.14 M species tags and 1.67 M genus tags). No model changes.
