@@ -1,0 +1,1040 @@
+{
+ "format": 1,
+ "version": "0.2.0",
+ "description": "Generic landmark looks by OpenStreetMap tag (ADR 0136): one look per type of building, the same in every country, tried after a style pack's own landmark_looks. Colours: judgement, with seven of the eight looks photo-checked (castle not: too few usable photos).",
+ "looks": [
+  {
+   "id": "castle",
+   "match": {
+    "historic": [
+     "castle",
+     "city_gate"
+    ],
+    "building": [
+     "castle"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ],
+    "castle_type": [
+     "motte",
+     "earthworks",
+     "ringwork",
+     "stately",
+     "manor",
+     "palace",
+     "chateau",
+     "mansion",
+     "shiro"
+    ]
+   },
+   "look": {
+    "id": "castle",
+    "label": "Fortified masonry with battlements",
+    "weight": 1.0,
+    "eras": "1000-1700",
+    "note": "Grey and buff stone of castles in many countries; few, small windows; battlements on flat roof parts. Generic look given by OSM tag (ADR 0136), never a model of one building; colours are judgement, not yet photo-checked.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#9c958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5a88f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#857e74",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c2b59b",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6c665e",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 6.0,
+     "storey_m": 4.0,
+     "width": 0.12,
+     "height": 0.35,
+     "sill_m": 1.2,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3628",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.5,
+      "stone_slab": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6a6a68",
+       "weight": 0.6
+      },
+      {
+       "colour": "#5f6368",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 20.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "parapet": {
+     "form": "crenellated",
+     "height_m": 1.2,
+     "thickness_m": 0.6,
+     "merlon_m": 1.5,
+     "gap_m": 0.8,
+     "max_roof_slope_deg": 10
+    }
+   }
+  },
+  {
+   "id": "church",
+   "match": {
+    "building": [
+     "church",
+     "chapel",
+     "cathedral"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "church",
+    "label": "Stone or brick church",
+    "weight": 1.0,
+    "eras": "1100-now",
+    "note": "Stone, brick and pale render of parish churches and chapels; tall narrow windows; steep slate or tile roof. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-church).",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#b0a48e",
+       "weight": 0.24
+      },
+      {
+       "colour": "#8f8778",
+       "weight": 0.165
+      },
+      {
+       "colour": "#ece6d8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a0523c",
+       "weight": 0.115
+      },
+      {
+       "colour": "#c9b48e",
+       "weight": 0.11
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9cdb4",
+       "weight": 0.06
+      },
+      {
+       "colour": "#9a7a62",
+       "weight": 0.04
+      },
+      {
+       "colour": "#957466",
+       "weight": 0.02
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 4.5,
+     "storey_m": 8.0,
+     "width": 0.25,
+     "height": 0.6,
+     "sill_m": 2.0,
+     "frame_m": 0.08,
+     "panes": [
+      2,
+      4
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3628",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.45,
+      "plain_clay_tile": 0.3,
+      "standing_seam": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5e60",
+       "weight": 0.375
+      },
+      {
+       "colour": "#9a5a44",
+       "weight": 0.175
+      },
+      {
+       "colour": "#6f7d74",
+       "weight": 0.16
+      },
+      {
+       "colour": "#8a5540",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a7a49c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#757069",
+       "weight": 0.04
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 30.0,
+     "roof_form": "gable",
+     "pitch_deg": 50.0
+    }
+   }
+  },
+  {
+   "id": "mosque",
+   "match": {
+    "building": [
+     "mosque"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "mosque",
+    "label": "Rendered mosque",
+    "weight": 1.0,
+    "eras": "1500-now",
+    "note": "White, cream and sand render with green or grey domes and flat roofs; arched windows read as tall portrait openings. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-mosque).",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1ede2",
+       "weight": 0.375
+      },
+      {
+       "colour": "#e3d6bb",
+       "weight": 0.215
+      },
+      {
+       "colour": "#c9cfd0",
+       "weight": 0.09
+      },
+      {
+       "colour": "#b9a27c",
+       "weight": 0.08
+      },
+      {
+       "colour": "#d4c3a0",
+       "weight": 0.075
+      },
+      {
+       "colour": "#cdb58f",
+       "weight": 0.07
+      },
+      {
+       "colour": "#a7906f",
+       "weight": 0.035
+      },
+      {
+       "colour": "#8d4a3c",
+       "weight": 0.03
+      },
+      {
+       "colour": "#5fa09a",
+       "weight": 0.03
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 4.0,
+     "storey_m": 6.0,
+     "width": 0.3,
+     "height": 0.55,
+     "sill_m": 1.5,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5d50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3628",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.2,
+     "height_m": 3.5
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "standing_seam": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d9d4c8",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3f7a5c",
+       "weight": 0.225
+      },
+      {
+       "colour": "#9aa0a4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#787e84",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5f9e94",
+       "weight": 0.05
+      },
+      {
+       "colour": "#4e4549",
+       "weight": 0.05
+      },
+      {
+       "colour": "#9a3a32",
+       "weight": 0.025
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 20.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   }
+  },
+  {
+   "id": "temple",
+   "match": {
+    "building": [
+     "temple",
+     "shrine"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "temple",
+    "label": "Temple or shrine",
+    "weight": 1.0,
+    "eras": "1000-now",
+    "note": "Red, ochre and pale render or timber walls with dark tiled roofs, for Buddhist, Hindu and Shinto temples alike. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-temple).",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#b23a2a",
+       "weight": 0.195
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.175
+      },
+      {
+       "colour": "#ece8df",
+       "weight": 0.17
+      },
+      {
+       "colour": "#8a5a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d9a441",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2efe8",
+       "weight": 0.075
+      },
+      {
+       "colour": "#d2c47e",
+       "weight": 0.05
+      },
+      {
+       "colour": "#6b6258",
+       "weight": 0.03
+      },
+      {
+       "colour": "#a87953",
+       "weight": 0.03
+      },
+      {
+       "colour": "#6488a4",
+       "weight": 0.025
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 4.5,
+     "width": 0.3,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.08,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c2a1e",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3628",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c08a2e",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.5,
+      "plain_clay_tile": 0.3,
+      "timber_shingle": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4b4e52",
+       "weight": 0.325
+      },
+      {
+       "colour": "#8a5540",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3a5a4a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#6e7076",
+       "weight": 0.125
+      },
+      {
+       "colour": "#94664a",
+       "weight": 0.11
+      },
+      {
+       "colour": "#d4b060",
+       "weight": 0.06
+      },
+      {
+       "colour": "#b8562e",
+       "weight": 0.05
+      },
+      {
+       "colour": "#e8e4dc",
+       "weight": 0.04
+      }
+     ],
+     "eaves_m": 1.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 18.0,
+     "roof_form": "hip",
+     "pitch_deg": 32.0
+    }
+   }
+  },
+  {
+   "id": "stadium",
+   "match": {
+    "building": [
+     "stadium",
+     "grandstand"
+    ]
+   },
+   "look": {
+    "id": "stadium",
+    "label": "Concrete and steel stand",
+    "weight": 1.0,
+    "eras": "1950-now",
+    "note": "Grey and white concrete with metal cladding; wide horizontal openings; light metal or membrane roofs. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-stadium).",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#bdbab3",
+       "weight": 0.325
+      },
+      {
+       "colour": "#d9d8d3",
+       "weight": 0.225
+      },
+      {
+       "colour": "#8d8f90",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0f0ec",
+       "weight": 0.085
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.075
+      },
+      {
+       "colour": "#b4a079",
+       "weight": 0.04
+      },
+      {
+       "colour": "#e5cca8",
+       "weight": 0.025
+      },
+      {
+       "colour": "#5d6b4e",
+       "weight": 0.025
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 8.0,
+     "storey_m": 5.0,
+     "width": 0.8,
+     "height": 0.25,
+     "sill_m": 1.5,
+     "frame_m": 0.05,
+     "panes": [
+      4,
+      1
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8d8f90",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 3.5
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d6d8d8",
+       "weight": 0.475
+      },
+      {
+       "colour": "#a7abad",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f2ee",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6d7274",
+       "weight": 0.075
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 100.0,
+     "depth_m": 30.0,
+     "roof_form": "shed",
+     "pitch_deg": 6.0
+    }
+   }
+  },
+  {
+   "id": "glasshouse",
+   "match": {
+    "building": [
+     "greenhouse",
+     "glasshouse"
+    ]
+   },
+   "look": {
+    "id": "glasshouse",
+    "label": "Glasshouse",
+    "weight": 1.0,
+    "eras": "1900-now",
+    "note": "Glass walls on light frames; the library has no glass roof material, so the roof takes pale metal colours. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-glasshouse).",
+    "wall": {
+     "material": "glass_curtain",
+     "palette": [
+      {
+       "colour": "#cfdcd8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b8c9c6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9aa6a2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7e8a84",
+       "weight": 0.125
+      },
+      {
+       "colour": "#e4ebe8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8c4c4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#dfe3df",
+       "weight": 0.075
+      },
+      {
+       "colour": "#a4b5cc",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#d9dcdc"
+    },
+    "windows": {
+     "shape": "curtain",
+     "bay_m": 3.0,
+     "storey_m": 4.0,
+     "width": 0.95,
+     "height": 0.95,
+     "sill_m": 0.3,
+     "frame_m": 0.04,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#d9dcdc",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8d8f90",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#dfe6e4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4ceca",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6dad8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c4ccca",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8ecea",
+       "weight": 0.075
+      },
+      {
+       "colour": "#a4b5cc",
+       "weight": 0.075
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 60.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    }
+   }
+  },
+  {
+   "id": "silo",
+   "match": {
+    "building": [
+     "silo",
+     "storage_tank"
+    ]
+   },
+   "look": {
+    "id": "silo",
+    "label": "Silo or tank",
+    "weight": 1.0,
+    "eras": "1900-now",
+    "note": "Galvanised steel and pale concrete; no windows. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-silo).",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b9bcbc",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d0ccc4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d6d6d0",
+       "weight": 0.125
+      },
+      {
+       "colour": "#cfc8b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c0c4c4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8d9193",
+       "weight": 0.075
+      },
+      {
+       "colour": "#a39d92",
+       "weight": 0.075
+      },
+      {
+       "colour": "#8a8780",
+       "weight": 0.05
+      },
+      {
+       "colour": "#dcdcda",
+       "weight": 0.025
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 10.0,
+     "storey_m": 10.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8d9193",
+       "weight": 0.6
+      },
+      {
+       "colour": "#5a5d61",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.7,
+      "concrete_slab": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c4c7c7",
+       "weight": 0.525
+      },
+      {
+       "colour": "#9aa0a4",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6e7d8c",
+       "weight": 0.075
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 8.0,
+     "depth_m": 8.0,
+     "roof_form": "flat"
+    }
+   }
+  },
+  {
+   "id": "hangar",
+   "match": {
+    "building": [
+     "hangar"
+    ]
+   },
+   "look": {
+    "id": "hangar",
+    "label": "Aircraft hangar",
+    "weight": 1.0,
+    "eras": "1930-now",
+    "note": "Grey, green and white metal cladding; full-width doors; low curved or gabled metal roofs. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-hangar).",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#a9adad",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d8d6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f0efea",
+       "weight": 0.09
+      },
+      {
+       "colour": "#6e7a6a",
+       "weight": 0.075
+      },
+      {
+       "colour": "#4f5a4c",
+       "weight": 0.06
+      },
+      {
+       "colour": "#a39a7e",
+       "weight": 0.05
+      },
+      {
+       "colour": "#7a7767",
+       "weight": 0.025
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 8.0,
+     "storey_m": 10.0,
+     "width": 0.6,
+     "height": 0.08,
+     "sill_m": 8.0,
+     "frame_m": 0.07,
+     "panes": [
+      4,
+      1
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#a9adad",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 8.0,
+     "height_m": 6.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "standing_seam": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6e7a6a",
+       "weight": 0.125
+      },
+      {
+       "colour": "#4a4a4e",
+       "weight": 0.075
+      },
+      {
+       "colour": "#63584c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 50.0,
+     "depth_m": 40.0,
+     "roof_form": "gable",
+     "pitch_deg": 10.0
+    }
+   }
+  }
+ ]
+}
