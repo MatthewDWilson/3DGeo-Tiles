@@ -54,6 +54,7 @@ Then build with `--style path/to/my-style.json`. The pack id is the file name in
 
    Each class needs at least one look. Five to seven per class is the aim, three to seven for towers. Buildings that are the same everywhere, such as curtain-wall towers and steel sheds, can take a shared look: `{"use": "intl-steel-portal-shed", "weight": 0.3}` (see `shared.json`).
 5. Add the region's looks to `catalogue/<region_id>.json`: a sentence per look and what stands behind it.
+6. Regenerate `geography.json`, which says where each pack applies, from the survey tables: `pixi run python scripts/catalogue/building_geography.py`. The check in **Checks** fails if two packs claim the same subdivision.
 
 ## D. A new country
 Write the survey page first: `docs/reference/building-styles/<ISO3>.md` and its tables (`<ISO3>-regions.csv`, `<ISO3>-classes.csv`, `<ISO3>-sources.csv`). The folder's `README.md` gives the method, and any existing country shows the form. Then write `<iso3>-country.json` as in C.
