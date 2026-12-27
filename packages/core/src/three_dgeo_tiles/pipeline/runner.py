@@ -297,6 +297,15 @@ def _lock_inputs(ctx: BuildContext, roles: tuple[str, ...]) -> list[dict[str, An
     return out
 
 
+def _side_tables(stage: Stage, upstream: Mapping[str, StageResult]) -> dict[str, Any]:
+    found = {}
+    for name, output in sorted(getattr(stage, "optional_upstream_outputs", {}).items()):
+        res = upstream.get(name)
+        if res is not None and output in res.outputs:
+            found[f"{name}.{output}"] = sha256_file(res.dir / res.outputs[output]["file"])
+    return {"side_tables": found} if found else {}
+
+
 def fingerprint_inputs(
     stage: Stage, ctx: BuildContext, upstream: Mapping[str, StageResult]
 ) -> dict[str, Any]:
@@ -313,6 +322,11 @@ def fingerprint_inputs(
                 if "tileset" in upstream[n].outputs
             },
         },
+        # ADR 0134: a side table of another stage that this one reads when it is there
+        # (``optional_upstream_outputs``: stage -> output name). Its content counts, not
+        # the stage's fingerprint: this stage re-runs when the table changes, and one
+        # without the table keeps the fingerprint it had.
+        **_side_tables(stage, upstream),
         "lock": _lock_inputs(ctx, stage.lock_roles),
         "config": _stage_config(stage, ctx),
         "aoi": {"sha256": ctx.aoi.sha256, "halo_m": ctx.halo_m},
@@ -397,7 +411,11 @@ def _describe_files(root: Path) -> dict[str, dict[str, Any]]:
 
 
 def run_stage(stage: Stage, ctx: BuildContext, upstream: Mapping[str, StageResult]) -> StageResult:
-    needed = (*stage.upstream, *getattr(stage, "optional_upstream", ()))
+    needed = (
+        *stage.upstream,
+        *getattr(stage, "optional_upstream", ()),
+        *getattr(stage, "optional_upstream_outputs", {}),
+    )
     missing = [n for n in needed if n not in upstream]
     if missing:
         raise StageError(f"{stage.name}: upstream stages not run: {missing}")

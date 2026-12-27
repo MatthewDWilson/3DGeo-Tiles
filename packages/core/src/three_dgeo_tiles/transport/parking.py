@@ -187,6 +187,72 @@ def strip_marks(
     return out
 
 
+def strip_bays(
+    line: BaseGeometry,
+    width: float,
+    strip: float,
+    on: tuple[bool, bool],
+    s: Mapping[str, Any],
+    *,
+    at_junction: tuple[bool, bool] = (True, True),
+    mouths: BaseGeometry | None = None,
+    traffic_side: str = "left",
+) -> list[tuple[str, BaseGeometry, tuple[float, float]]]:
+    """The parking bays of one road line's strips, for parked cars (ADR 0134):
+    ``(key, rectangle, facing)``. The bays are the ones :func:`strip_marks` sets out:
+    ``bay_m`` long, as many as fit along each run of the strip, centred on it. A
+    rectangle spans the strip from its line to the road edge. ``facing`` is the unit
+    vector of the traffic beside the bay, which a parked car points along. The key is
+    the side (``L`` or ``R`` of the line's direction) and the bay's number on it."""
+    clear = float(s["end_clear_m"])
+    a = clear if at_junction[0] else 0.0
+    b = float(line.length) - (clear if at_junction[1] else 0.0)
+    bay = float(s["bay_m"])
+    if b - a < bay:
+        return []
+    core = substring(line, a, b)
+    out: list[tuple[str, BaseGeometry, tuple[float, float]]] = []
+    for side, wanted, name in ((1.0, on[0], "L"), (-1.0, on[1], "R")):
+        if not wanted:
+            continue
+        number = 0
+        inner = side * (width / 2 - strip)
+        for c in _parts(shapely.offset_curve(core, inner, join_style="round")):
+            runs = [c]
+            if mouths is not None and not mouths.is_empty:
+                runs = _parts(shapely.difference(c, mouths))
+            for run in runs:
+                n = int(run.length // bay)
+                start = (float(run.length) - n * bay) / 2
+                for k in range(n):
+                    d = core.project(run.interpolate(start + (k + 0.5) * bay))
+                    q0 = core.interpolate(max(d - 0.5, 0.0))
+                    q1 = core.interpolate(min(d + 0.5, core.length))
+                    tx, ty = q1.x - q0.x, q1.y - q0.y
+                    length = float(np.hypot(tx, ty))
+                    if length <= 0:
+                        continue
+                    tx, ty = tx / length, ty / length
+                    nx, ny = -ty * side, tx * side  # from the centreline towards this kerb
+                    m = core.interpolate(d)
+                    mid = width / 2 - strip / 2
+                    cx, cy = m.x + mid * nx, m.y + mid * ny
+                    hl, hw = bay / 2, strip / 2
+                    rect = shapely.Polygon(
+                        [
+                            (cx - hl * tx - hw * nx, cy - hl * ty - hw * ny),
+                            (cx + hl * tx - hw * nx, cy + hl * ty - hw * ny),
+                            (cx + hl * tx + hw * nx, cy + hl * ty + hw * ny),
+                            (cx - hl * tx + hw * nx, cy - hl * ty + hw * ny),
+                        ]
+                    )
+                    # traffic on the left keeps the line's direction on its left side
+                    way = side if traffic_side == "left" else -side
+                    out.append((f"{name}:{number}", rect, (way * tx, way * ty)))
+                    number += 1
+    return out
+
+
 def _bay_marks(
     run: BaseGeometry, core: BaseGeometry, inner: float, outer: float, bay: float, half: float
 ) -> list[BaseGeometry]:
