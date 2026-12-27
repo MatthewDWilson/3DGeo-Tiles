@@ -10723,6 +10723,432 @@
    "status": "own",
    "seed": 526,
    "height_m": 24
+  },
+  "styphnolobium_medium": {
+   "genus": "Styphnolobium",
+   "species": [
+    "Styphnolobium",
+    "Styphnolobium japonicum"
+   ],
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "South America",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides styphnolobium_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_styphnolobium.png",
+    "leaf_styphnolobium.png"
+   ],
+   "references": [
+    "https://plants.ces.ncsu.edu/plants/styphnolobium-japonicum/",
+    "https://www.treesandshrubsonline.org/articles/styphnolobium/styphnolobium-japonicum/",
+    "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=24280",
+    "https://en.wikipedia.org/wiki/Styphnolobium_japonicum",
+    "https://commons.wikimedia.org/wiki/File:Sophora_japonica_JPG2Aa.jpg",
+    "https://commons.wikimedia.org/wiki/File:Japanese_Pagoda_(Styphnolobium_japonicum)_(29093116085).jpg",
+    "https://commons.wikimedia.org/wiki/File:Friedensstra%C3%9Fe_14_(Schulhof),_Schwerin_-_Schnurbaum_(2026-05-03).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.34.0"
+  },
+  "styphnolobium_small": {
+   "genus": "Styphnolobium",
+   "species": [],
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "South America",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides styphnolobium_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_styphnolobium.png",
+    "leaf_styphnolobium.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Styphnolobium_japonicum,_Arnold_Arboretum_-_IMG_6050.JPG",
+    "https://plants.ces.ncsu.edu/plants/styphnolobium-japonicum/",
+    "https://www.treesandshrubsonline.org/articles/styphnolobium/styphnolobium-japonicum/"
+   ],
+   "status": "own",
+   "added_in": "1.34.0"
+  },
+  "koelreuteria_medium": {
+   "genus": "Koelreuteria",
+   "species": [
+    "Koelreuteria",
+    "Koelreuteria paniculata",
+    "Koelreuteria bipinnata",
+    "Koelreuteria elegans",
+    "Koelreuteria integrifolia"
+   ],
+   "family": "Sapindaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides koelreuteria_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_koelreuteria.png",
+    "leaf_koelreuteria.png"
+   ],
+   "references": [
+    "https://plants.ces.ncsu.edu/plants/koelreuteria-paniculata/",
+    "https://www.treesandshrubsonline.org/articles/koelreuteria/koelreuteria-paniculata/",
+    "https://www.treesandshrubsonline.org/articles/koelreuteria/koelreuteria-bipinnata/",
+    "https://commons.wikimedia.org/wiki/File:Koelreuteria_paniculata_(Jardin_des_plantes_de_Paris)_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Koelreuteria_paniculata_D.jpg",
+    "https://commons.wikimedia.org/wiki/File:Koelreuteria_paniculata_(1)_foto_uit_Meise_Nationale_Plantentuin.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.34.0"
+  },
+  "koelreuteria_small": {
+   "genus": "Koelreuteria",
+   "species": [],
+   "family": "Sapindaceae",
+   "form": "small_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides koelreuteria_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_koelreuteria.png",
+    "leaf_koelreuteria.png"
+   ],
+   "references": [
+    "https://plants.ces.ncsu.edu/plants/koelreuteria-paniculata/",
+    "https://www.treesandshrubsonline.org/articles/koelreuteria/koelreuteria-paniculata/",
+    "https://www.rhs.org.uk/plants/49265/wd/details"
+   ],
+   "status": "own",
+   "added_in": "1.34.0"
+  },
+  "cinnamomum_medium": {
+   "genus": "Cinnamomum",
+   "family": "Lauraceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cinnamomum.png",
+    "leaf_cinnamomum.png"
+   ],
+   "status": "own",
+   "species": [
+    "Cinnamomum",
+    "Cinnamomum camphora",
+    "Cinnamomum glanduliferum"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides cinnamomum_medium.json",
+   "references": [
+    "https://vicflora.rbg.vic.gov.au/flora/taxon/10149a56-cf6d-47ba-8e6c-96b30a4addce",
+    "https://nzpcn.org.nz/flora/species/cinnamomum-camphora",
+    "https://www.nparks.gov.sg/FloraFaunaWeb/Flora/2/8/2805",
+    "https://edis.ifas.ufl.edu/publication/ST167",
+    "https://ipm.ucanr.edu/home-and-landscape/camphor-tree/",
+    "https://en.wikipedia.org/wiki/Camphora_officinarum",
+    "https://commons.wikimedia.org/wiki/File:Goulburn_Court_House_Cinnamonum_camphora_001.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cinnamomum_camphora_-_Christchurch_Botanic_Gardens_-_Christchurch,_NZ_-_DSC01078.jpg"
+   ],
+   "added_in": "1.34.0"
+  },
+  "cinnamomum_small": {
+   "genus": "Cinnamomum",
+   "family": "Lauraceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cinnamomum.png",
+    "leaf_cinnamomum.png"
+   ],
+   "status": "own",
+   "species": [
+    "Cinnamomum verum",
+    "Cinnamomum burmanni"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides cinnamomum_small.json",
+   "references": [
+    "https://vicflora.rbg.vic.gov.au/flora/taxon/10149a56-cf6d-47ba-8e6c-96b30a4addce",
+    "https://nzpcn.org.nz/flora/species/cinnamomum-camphora",
+    "https://www.nparks.gov.sg/FloraFaunaWeb/Flora/2/8/2805",
+    "https://commons.wikimedia.org/wiki/File:Starr_060225-6159_Cinnamomum_camphora.jpg"
+   ],
+   "added_in": "1.34.0"
+  },
+  "persea_medium": {
+   "genus": "Persea",
+   "family": "Lauraceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_persea.png",
+    "leaf_persea.png"
+   ],
+   "status": "own",
+   "species": [
+    "Persea",
+    "Persea americana",
+    "Persea indica",
+    "Persea borbonia",
+    "Persea caerulea"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides persea_medium.json",
+   "references": [
+    "https://growables.org/information/TropicalFruit/AvocadoJuliaMorton.htm",
+    "https://growables.org/information/TropicalFruit/AvocadoAgroForest.htm",
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=1274",
+    "https://dendro.cnre.vt.edu/DENDROLOGY/carddetail.cfm?ID=1136",
+    "https://commons.wikimedia.org/wiki/File:Starr_060928-0513_Persea_americana.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_061231-3028_Persea_americana.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rural_landscape_and_avocado_tree_in_Uganda.jpg"
+   ],
+   "added_in": "1.34.0"
+  },
+  "persea_small": {
+   "genus": "Persea",
+   "family": "Lauraceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_persea.png",
+    "leaf_persea.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides persea_small.json",
+   "references": [
+    "https://growables.org/information/TropicalFruit/AvocadoJuliaMorton.htm",
+    "https://growables.org/information/TropicalFruit/AvocadoAgroForest.htm",
+    "https://commons.wikimedia.org/wiki/File:Starr-140117-4000-Persea_americana-Little_Cado_habit-Hawea_Pl_Olinda-Maui_(24608463284).jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr_061225-2974_Persea_americana.jpg"
+   ],
+   "added_in": "1.34.0"
+  },
+  "zelkova_medium": {
+   "genus": "Zelkova",
+   "family": "Ulmaceae",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_zelkova.png",
+    "leaf_zelkova.png"
+   ],
+   "status": "own",
+   "form": "vase_upright",
+   "species": [
+    "Zelkova",
+    "Zelkova serrata",
+    "Zelkova carpinifolia",
+    "Zelkova sinica"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides zelkova_medium.json",
+   "references": [
+    "https://plants.ces.ncsu.edu/plants/zelkova-serrata/",
+    "https://plantdatabase.uconn.edu/detail.php?pid=554",
+    "https://www.treesandshrubsonline.org/articles/zelkova/zelkova-serrata/",
+    "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=93",
+    "https://commons.wikimedia.org/wiki/File:Japanese_Zelkova_(38509824416).jpg",
+    "https://commons.wikimedia.org/wiki/File:Zelkova_serrata_-_Tyler_Arboretum_-_DSC01769.JPG"
+   ],
+   "added_in": "1.34.0"
+  },
+  "zelkova_small": {
+   "genus": "Zelkova",
+   "family": "Ulmaceae",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_zelkova.png",
+    "leaf_zelkova.png"
+   ],
+   "status": "own",
+   "form": "vase_upright",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides zelkova_small.json",
+   "references": [
+    "https://plants.ces.ncsu.edu/plants/zelkova-serrata/",
+    "https://commons.wikimedia.org/wiki/File:Zelkova_serrata_Autumn.jpg"
+   ],
+   "added_in": "1.34.0"
+  },
+  "chamaecyparis_medium": {
+   "genus": "Chamaecyparis",
+   "family": "Cupressaceae",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_chamaecyparis.png",
+    "leaf_chamaecyparis.png"
+   ],
+   "status": "own",
+   "form": "conical_conifer",
+   "species": [
+    "Chamaecyparis",
+    "Chamaecyparis lawsoniana",
+    "Chamaecyparis nootkatensis",
+    "Chamaecyparis thyoides",
+    "Chamaecyparis formosensis"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides chamaecyparis_medium.json",
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/chamaecyparis/chamaecyparis-lawsoniana/",
+    "https://www.rhs.org.uk/plants/3571/wd/details",
+    "https://www.conifers.org/cu/Chamaecyparis_lawsoniana.php",
+    "https://woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/lawson-cypress",
+    "https://commons.wikimedia.org/wiki/File:Chamaecyparis_lawsoniana_2.jpg"
+   ],
+   "added_in": "1.34.0"
+  },
+  "chamaecyparis_small": {
+   "genus": "Chamaecyparis",
+   "family": "Cupressaceae",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_chamaecyparis.png",
+    "leaf_chamaecyparis.png"
+   ],
+   "status": "own",
+   "form": "conical_conifer",
+   "species": [
+    "Chamaecyparis obtusa",
+    "Chamaecyparis pisifera"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides chamaecyparis_small.json",
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/chamaecyparis/chamaecyparis-obtusa/",
+    "https://www.treesandshrubsonline.org/articles/chamaecyparis/chamaecyparis-pisifera/",
+    "https://commons.wikimedia.org/wiki/File:Chamaecyparis_lawsoniana_-_Jardim_Bot%C3%A2nico_da_Universidade_de_Coimbra_-_Coimbra,_Portugal_-_DSC08772.jpg"
+   ],
+   "added_in": "1.34.0"
   }
  },
  "ohia": {
