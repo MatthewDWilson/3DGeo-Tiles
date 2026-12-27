@@ -13,7 +13,7 @@ code, then the country's pack; a building matching none takes the shared generic
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -82,3 +82,37 @@ def choose(
     if iso3166_1 and iso3166_1 in index.country:
         return index.country[iso3166_1], "country"
     return None, "generic"
+
+
+#: The boundary codes a piece carries and a building records (ADR 0142 column names).
+CODE_COLUMNS = ("iso3166_1", "iso3166_2", "iso3166_2_local", "gss")
+
+
+def assign(
+    points: Mapping[str, Any],
+    pieces: Sequence[tuple[Any, Mapping[str, str | None]]],
+    index: PackIndex,
+) -> dict[str, dict[str, str]]:
+    """Feature id → ``{pack, pack_by, <codes>}`` (codes that are set only; ``pack``
+    absent for the generic looks). ``points``: each building's representative point;
+    ``pieces``: ``(polygon, codes)`` in the table's order, the first piece holding a point
+    wins. A point in no piece (outside the cells asked about) gets ``pack_by: none``."""
+    import shapely
+
+    geoms = [g for g, _ in pieces]
+    tree = shapely.STRtree(geoms)
+    fids = sorted(points)
+    hit: dict[int, int] = {}
+    if fids and geoms:
+        pi, gi = tree.query([points[f] for f in fids], predicate="intersects")
+        for p, g in sorted(zip(pi.tolist(), gi.tolist(), strict=True)):
+            hit.setdefault(p, g)
+    out: dict[str, dict[str, str]] = {}
+    for k, fid in enumerate(fids):
+        if k not in hit:
+            out[fid] = {"pack_by": "none"}
+            continue
+        codes = {c: v for c in CODE_COLUMNS if (v := pieces[hit[k]][1].get(c))}
+        pack, by = choose(index, *(codes.get(c) for c in CODE_COLUMNS))
+        out[fid] = {**codes, "pack_by": by, **({"pack": pack} if pack else {})}
+    return out

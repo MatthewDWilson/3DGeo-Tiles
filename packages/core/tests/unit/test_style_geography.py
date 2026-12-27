@@ -88,3 +88,34 @@ def test_the_shipped_geography_places_basel_and_london() -> None:
     assert geo.choose(idx, "DE", "DE-BW") == ("deu-southwest", "subdivision")
     assert geo.choose(idx, "FR", "FR-GES", "FR-68") == ("fra-country", "country")
     assert geo.choose(idx, "GB", "GB-ENG", "GB-LND", "E09000033")[0] == "gbr-london"
+
+
+def test_buildings_take_the_piece_their_point_falls_in() -> None:
+    from shapely.geometry import Point, box
+
+    pieces = [
+        (box(0, 0, 10, 10), {"iso3166_1": "CH", "iso3166_2": "CH-BS"}),
+        (box(10, 0, 20, 10),
+         {"iso3166_1": "FR", "iso3166_2": "FR-GES", "iso3166_2_local": "FR-68"}),
+    ]  # fmt: skip
+    pts = {"a": Point(5, 5), "b": Point(15, 5), "c": Point(50, 50)}
+    got = geo.assign(pts, pieces, INDEX)
+    assert got["a"] == {"iso3166_1": "CH", "iso3166_2": "CH-BS", "pack_by": "subdivision",
+                        "pack": "che-mittelland"}  # fmt: skip
+    assert got["b"]["pack"] == "fra-country" and got["b"]["iso3166_2_local"] == "FR-68"
+    assert got["c"] == {"pack_by": "none"}
+
+
+def test_an_auto_build_fingerprints_the_library_and_the_boundary_set() -> None:
+    from types import SimpleNamespace
+
+    from three_dgeo_tiles.buildings.stage import BuildingsStage
+
+    def extra(**pack: str) -> Any:
+        ctx = SimpleNamespace(style=_auto_style(**pack))
+        return BuildingsStage().extra_fingerprint(ctx)  # type: ignore[arg-type]
+
+    got = extra()
+    assert got["building_pack"]["id"] == "auto" and got["building_pack"]["boundaries"] == "osm"
+    assert len(got["building_pack"]["library"]) == 64 and "building_templates" in got
+    assert extra(boundaries="naturalearth") != got
