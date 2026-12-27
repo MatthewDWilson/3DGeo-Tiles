@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "mys-country",
- "version": "0.3.1",
+ "version": "0.4.0",
  "region": "mys-country",
  "name": "Malaysia",
  "description": "Malaysia as a whole, weighted by where people live (mostly the towns of the peninsula's west coast): rows of single- and double-storey terrace houses under concrete tile, rendered bungalows with car porches, timber kampung houses on stilts under metal roofs, five-storey walk-up flats and painted condominium towers, rows of shop-offices with a covered five-foot way, pre-war shophouses in the old centres, and terrace factories and steel sheds.",
@@ -3678,5 +3678,118 @@
     35
    ]
   }
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "mosque-tajug",
+   "match": {
+    "building": [
+     "mosque"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "mosque-tajug",
+    "label": "Mosque with a tiered roof (tajug)",
+    "weight": 1.0,
+    "eras": "1500-now",
+    "note": "White, cream and pale grey render under dark tiered tile or metal roofs, some green or red: Indonesia and Malaysia. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours from the Commons photo check of the generic look (refs lm-mosque), the readings for this region, with judgement.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1ede2",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c1c4c7",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ada892",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8d4a3c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f7a5c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.5,
+     "storey_m": 5.0,
+     "width": 0.3,
+     "height": 0.5,
+     "sill_m": 1.2,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3628",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "concrete_tile": 0.3,
+      "standing_seam": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4e4549",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5e5a56",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f7a5c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a3a32",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 20.0,
+     "depth_m": 20.0,
+     "roof_form": "hip",
+     "pitch_deg": 35.0
+    }
+   }
+  }
+ ]
 }
