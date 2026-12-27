@@ -2,7 +2,7 @@
 
 Regional building style packs and the materials they draw on (ADR 0115; workstream I, ADR 0114).
 
-**Nothing in a build reads this folder yet.** A style will name a pack with `building.pack` in a later step. Until then products are unchanged by anything here; the building gallery is the only reader.
+A build reads a pack only when the style chosen with `--style` names it with `building.pack` (ADR 0115 step 2); no shipped style does, so default products are unchanged by anything here. To make or improve a pack, see `docs/ADD-A-STYLE-PACK.md`.
 
 ## Files
 
@@ -28,7 +28,7 @@ A pack holds, per archetype (ADR 0075), **five to seven looks** (three to seven 
 
 `no_lidar` gives storeys, storey height, roof forms and pitch for sites without LiDAR.
 
-Looks are few because each distinct look in a tile costs texture bytes; variety comes from the colours, which are free. `eaves_m`, `balcony`, `base` and `ground` are kept in the format and not drawn yet. `base` takes one fixed `colour`, a `palette` that varies from building to building (drawn from the look's own `base` seed sub-stream) or a `lightness` relative to the wall, in that order of precedence. `balcony` may give a `form` (`open`, the default, or `enclosed`) and a `palette` drawn per building from the look's own `balcony` seed sub-stream; without a palette the renderer uses its documented fallback colour.
+Looks are few because each distinct look in a tile costs texture bytes; variety comes from the colours, which are free. `eaves_m`, `balcony`, `porch`, `base` and `ground` are kept in the format; the products draw them as the facade renderer (workstream H) adds each one. `base` takes one fixed `colour`, a `palette` that varies from building to building (drawn from the look's own `base` seed sub-stream) or a `lightness` relative to the wall, in that order of precedence. `balcony` may give a `form` (`open`, the default, or `enclosed`) and a `palette` drawn per building from the look's own `balcony` seed sub-stream; without a palette the renderer uses its documented fallback colour.
 
 A pack is a **prior** from the building-style survey (`docs/reference/building-styles/`), not a measurement. Its `evidence` block and `catalogue.json` say what stands behind each look.
 
