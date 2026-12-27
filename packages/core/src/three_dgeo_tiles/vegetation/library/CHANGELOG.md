@@ -2,6 +2,10 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.29.0]
+
+- **Grass tufts lit from above** (owner, hub #47, 27 Dec 2026: lighting option (b)): every grass leaf card gets a back twin 2 cm behind it, and both cards' normals lean 60% upwards. The `leaves_grass_*` materials are single-sided, so CesiumJS no longer negates the normal on the back face of a double-sided card. Before this, the vertical cards caught little light under a high sun and drew dark olive. Heads and flowers are unchanged. Only the 15 grass models' geometry changes; their textures are unchanged.
+
 ## [1.28.0]
 
 - **Grass tufts stand upright in glTF viewers:** the tuft cards and strips (`grass_models`) now run texture v from 1 at the base to 0 at the tip, matching glTF's convention (v = 0 is the image's top row) and the grass cards, whose bases are at the bottom of the image. Before this they drew upside down in CesiumJS, with the tips at the ground and the heads at the base (found by the procgen agent). Only the 15 grass models' geometry changes; their textures are unchanged.
