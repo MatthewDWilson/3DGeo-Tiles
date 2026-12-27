@@ -6,6 +6,16 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Docs: ADR 0131 records the look at QLever that the owner asked for (an analysis tool, not a build source, because its public copy has no dated query); `docs/STATUS.md` records the merges of the mapped lanes (0.207.0) and the parked cars at the kerb (0.208.0). No product changes.
 
+## [0.209.0] — 2026-12-28
+
+- More landmark looks (workstream I, ADR 0136 amendment; asked for by the owner on hub #41), building style library 0.35.0:
+  - **Generic:** a Japanese castle look (castle_type shiro) and a chateau or mansion look.
+  - **Regional, in the country packs** (each wins over the generic look in its pack):
+    - temples: East Asian, Theravada, South Asian and Himalayan;
+    - mosques: Ottoman, tiered-roof (tajug) and Sahel earth;
+    - a Greek church in the Greece pack.
+  - 38 packs gain landmark looks. Temple and mosque colours come from the regional Commons readings; the other four looks are judgement.
+  - Only with a style pack; no product without a pack changes.
 ## [0.208.0] — 2026-12-27
 
 - Parked cars at the kerb (workstream H, ADR 0134; asked for by the owner): the style key `furniture.parked_cars.kerbside` gives the share of the bays in the kerbside parking strips that hold a car, parallel to the kerb and facing the way traffic on that side runs. The transport stage writes the strips' bays to a side table that is not part of the product, and the furniture stage reads it, so a car always stands in a drawn strip. Opt-in: in no shipped style; without the key the furniture layer and both stages' fingerprints are unchanged.
