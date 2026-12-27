@@ -2,6 +2,17 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.207.0] — 2026-12-28
+
+- More landmark looks (workstream I, ADR 0136 amendment; asked for by the owner on hub #41), building style library 0.35.0:
+  - **Generic:** a Japanese castle look (castle_type shiro) and a chateau or mansion look.
+  - **Regional, in the country packs** (each wins over the generic look in its pack):
+    - temples: East Asian, Theravada, South Asian and Himalayan;
+    - mosques: Ottoman, tiered-roof (tajug) and Sahel earth;
+    - a Greek church in the Greece pack.
+  - 38 packs gain landmark looks. Temple and mosque colours come from the regional Commons readings; the other four looks are judgement.
+  - Only with a style pack; no product without a pack changes.
+
 ## [0.206.0] — 2026-12-27
 
 - Refactor: `buildings.walls.fitted_wall_spans` returns the wall faces, bays and storeys that the facade fitting of ADR 0078 uses, so that balconies can be placed on the window bays (workstream H, facade detail). `fitted_wall_uv` is built on it and gives the same texture coordinates as before (tested bit for bit). No product change.
