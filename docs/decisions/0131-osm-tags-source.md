@@ -117,6 +117,22 @@ Spike on 26 December 2026 against the main Overpass instance, for the Kaiapoi bo
 - **Default or opt-in is the owner's decision** (see the pull request). The source is listed in no shipped profile until he decides.
 - **Tags can disagree with the Overture geometry** where a way was edited after the Overture release. The QA counts say how often.
 
+## Considered later: QLever (27 December 2026)
+
+The owner asked on hub #41 whether QLever (a SPARQL engine from the University of Freiburg, Apache 2.0, with a public copy of the whole of OpenStreetMap at `https://qlever.dev/osm-planet`) is useful.
+
+- **Tried:** all railway stations worldwide, 104,319, in 1.6 seconds; roads with a lane count and their geometry in a few blocks of Christchurch in 1.0 second. No key or account.
+- **Used for analysis only:** worldwide and per-country tag counts, finding test sites, and survey statistics for style packs. Overpass times out on these.
+- **Not a build source:**
+  - **No dated query.** The public copy is rebuilt weekly from the planet file, can be up to two weeks old, and cannot be asked for an earlier date, so the replay this ADR depends on is not possible.
+  - **Service level.** A university research service with no guarantee; its notes give a timeout of at least 600 seconds and ask heavy users to run their own copy.
+  - **Running our own copy of the planet** needs about 60 GB of memory, 1.5 TB of disk and 20 hours, against 36 GB on the development workstation.
+- **Before it could become a second adapter** (the Phase 2 agent's points):
+  - a way to pin a snapshot by date or hash;
+  - the terms of the hosted endpoint, read in full;
+  - the size of a country-sized index;
+  - a cached response that holds geometry and tags only, with no contributor metadata.
+
 ## Results
 
 Christchurch 500 m, built on 27 December 2026 from a lock with the source added (`3dgeo-tiles sources add osm.way_tags`). The product passes QA and the validator (0 errors, 0 warnings).
