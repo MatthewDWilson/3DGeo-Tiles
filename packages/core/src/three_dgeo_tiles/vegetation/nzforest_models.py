@@ -106,6 +106,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import (
@@ -140,7 +141,7 @@ Segment = tuple[F, float, float]
 
 
 def _arc(p: F) -> float:
-    return float(np.sum(np.linalg.norm(np.diff(p, axis=0), axis=1)))
+    return float(np.sum(vm.norm(np.diff(p, axis=0), axis=1)))
 
 
 def _grow(b: Builder, rng: np.random.Generator, start: F, d: F, targets: list[F], r: float,
@@ -150,7 +151,7 @@ def _grow(b: Builder, rng: np.random.Generator, start: F, d: F, targets: list[F]
     branch, each half reached from a fork point part-way to its centroid."""
     if len(targets) == 1:
         t = targets[0]
-        dist = float(np.linalg.norm(t - start))
+        dist = float(vm.norm(t - start))
         path = curve(start, start + d * dist * 0.4, t, 4)
         b.tube(BARK, path, np.linspace(r, max(r * taper, 0.03), 4), 5, v_scale=0.5)
         segs.append((path, r, max(r * taper, 0.03)))
@@ -159,7 +160,7 @@ def _grow(b: Builder, rng: np.random.Generator, start: F, d: F, targets: list[F]
     # split by azimuth about the branch's heading (in the horizontal)
     c = np.mean(targets, axis=0)
     side = _unit(np.cross(d, UP) + 1e-9)
-    order = sorted(targets, key=lambda p: float((p - c) @ side))
+    order = sorted(targets, key=lambda p: vm.dot(p - c, side))
     half = len(order) // 2
     for group in (order[:half], order[half:]):
         g = np.mean(group, axis=0)
@@ -167,7 +168,7 @@ def _grow(b: Builder, rng: np.random.Generator, start: F, d: F, targets: list[F]
         if len(group) == 1:
             _grow(b, rng, start, d, group, r * taper, taper, segs, forks, depth + 1)
             continue
-        dist = float(np.linalg.norm(f - start))
+        dist = float(vm.norm(f - start))
         path = curve(start, start + d * dist * 0.4, f, 4)
         r1 = r * taper
         b.tube(BARK, path, np.linspace(r, r1, 4), 6, v_scale=0.5)

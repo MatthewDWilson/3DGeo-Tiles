@@ -78,6 +78,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.rosette_models import _unit
@@ -139,14 +140,14 @@ def loft(b: Builder, mat: str, rows: F, v_scale: float = 0.5) -> None:
         g = geo(rows)
     n, k, _ = rows.shape
     nrm = -g
-    ln = np.linalg.norm(nrm, axis=2, keepdims=True)
+    ln = vm.norm(nrm, axis=2, keepdims=True)
     fallback = rows - centre
-    fallback /= np.maximum(np.linalg.norm(fallback, axis=2, keepdims=True), 1e-9)
+    fallback /= np.maximum(vm.norm(fallback, axis=2, keepdims=True), 1e-9)
     nrm = np.where(ln > 1e-12, nrm / np.maximum(ln, 1e-12), fallback)
     pos = np.concatenate([rows, rows[:, :1]], axis=1)
     nrm = np.concatenate([nrm, nrm[:, :1]], axis=1)
     mid = rows.mean(axis=1)
-    dist = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(mid, axis=0), axis=1))]
+    dist = np.r_[0.0, np.cumsum(vm.norm(np.diff(mid, axis=0), axis=1))]
     uu, vv = np.meshgrid(np.arange(k + 1) / k, dist * v_scale)
     uv = np.stack([uu, vv], axis=-1)
     tris = []
@@ -259,7 +260,7 @@ def spray(b: Builder, rng: np.random.Generator, c: F, r: float, flat: float, n: 
         along = out(az + rng.uniform(-0.6, 0.6)) * math.cos(el) + UP * math.sin(el)
         roll = rng.uniform(-1.0, 1.0)
         flat_side = np.cross(along, UP)
-        flat_side = _unit(flat_side) if np.linalg.norm(flat_side) > 1e-6 else out(az + 1.6)
+        flat_side = _unit(flat_side) if vm.norm(flat_side) > 1e-6 else out(az + 1.6)
         across = _unit(
             flat_side * math.cos(roll) + _unit(np.cross(flat_side, along)) * math.sin(roll)
         )

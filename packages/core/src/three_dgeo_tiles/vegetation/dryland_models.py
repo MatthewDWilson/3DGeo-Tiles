@@ -88,6 +88,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import curve, draw, out, raw_top, spray
 from three_dgeo_tiles.vegetation.rosette_models import _unit
@@ -110,18 +111,18 @@ Segment = tuple[F, float, float, int]
 def _split(start: F, d: F, targets: list[F], k: int) -> list[list[F]]:
     """``targets`` split into ``k`` groups of near-equal size, contiguous in their
     direction round the branch's heading ``d`` from ``start``, cut at the widest gap."""
-    side = _unit(np.cross(d, UP)) if abs(float(d @ UP)) < 0.95 else np.array([1.0, 0.0, 0.0])
+    side = _unit(np.cross(d, UP)) if abs(vm.dot(d, UP)) < 0.95 else np.array([1.0, 0.0, 0.0])
     other = _unit(np.cross(side, d))
     c = np.mean(targets, axis=0)
     angs = []
     for t in targets:
         v = t - c
-        v = v - d * float(v @ d)
-        if float(np.linalg.norm(v)) < 1e-9:
-            v = t - start - d * float((t - start) @ d)
+        v = v - d * vm.dot(v, d)
+        if float(vm.norm(v)) < 1e-9:
+            v = t - start - d * vm.dot(t - start, d)
         # rounded so that ties (symmetric targets) are exact on every machine: the last
         # bit of a float differs between CPUs, and would reorder them
-        angs.append(round(math.atan2(float(v @ other), float(v @ side)), 9))
+        angs.append(round(math.atan2(vm.dot(v, other), vm.dot(v, side)), 9))
     order = sorted(range(len(targets)), key=lambda i: (angs[i], i))
     a = [angs[i] for i in order]
     gaps = [round((a[(j + 1) % len(a)] - a[j]) % (2 * math.pi), 9) for j in range(len(a))]
@@ -146,7 +147,7 @@ def fork_to(b: Builder, rng: np.random.Generator, start: F, d: F, targets: list[
     n = len(targets)
     if n == 1:
         t = targets[0]
-        dist = float(np.linalg.norm(t - start))
+        dist = float(vm.norm(t - start))
         ctrl = start + d * dist * 0.4
         if tip_up:
             ctrl = ctrl * (1 - tip_up) + (t - UP * dist * 0.5) * tip_up
@@ -165,7 +166,7 @@ def fork_to(b: Builder, rng: np.random.Generator, start: F, d: F, targets: list[
         g = np.mean(group, axis=0)
         levels = math.ceil(math.log2(len(group))) + 1
         f = start + (g - start) * rng.uniform(0.85, 1.15) / (levels + 0.4)
-        dist = float(np.linalg.norm(f - start))
+        dist = float(vm.norm(f - start))
         path = curve(start, start + d * dist * 0.45, f, 3)
         r1 = max(r * k**-thin, r_min)
         b.tube(mat, path, np.array([r, (r + r1) / 2 * (1 + swell), r1]), sides(r), v_scale=0.5)

@@ -75,6 +75,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import curve, draw, loft, out, raw_top
@@ -224,7 +225,7 @@ def _spine(b: Builder, base: F, n: F, length: float) -> None:
     for i in range(3):
         a, c = ring[i], ring[(i + 1) % 3]
         f = _unit(np.cross(c - a, tip - a))
-        if float(f @ n) < 0:
+        if vm.dot(f, n) < 0:
             f = -f
         pos += [a, c, tip]
         nrm += [f, f, f]
