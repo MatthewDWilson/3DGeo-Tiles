@@ -279,6 +279,36 @@ A style option inside `furniture`; without it there are none.
 - **In the data:** each span is a furniture feature whose `reconstruction_method` contains "generated wires".
 - **Limit:** a wire is under a pixel beyond about 80 m and breaks into dashes.
 
+## Grass tufts on open ground (workstream H, ADR 0135)
+
+A `groundcover` section places grass, tussock and flax tufts for close views. **No profile in this folder has it:** without the section there is no groundcover layer.
+
+```json
+"groundcover": {
+  "tufts": {
+    "by_land": {
+      "water_edge": [
+        {"model": "harakeke", "weight": 0.5, "spacing_m": 2.5, "clump": "group"},
+        {"model": "tussock_silver", "weight": 0.2, "spacing_m": 1.0, "clump": "grid"}
+      ],
+      "scrub": [{"model": "grass_rough", "weight": 0.6, "spacing_m": 0.8, "clump": "drift"}]
+    },
+    "flowering_share": {"harakeke": 0.35}
+  }
+}
+```
+
+- **`by_land`:** a land class to the tuft models that grow there. The key is the class of a land feature (`scrub`, `grassland`, `garden`, `wetland`, `dune`), or `water_edge` for the ground beside mapped water.
+  - **`model`:** a tuft model of the tree library (ADR 0132). Name the base model, not its `_flowering` variant.
+  - **`weight`:** the share of the entry's lattice cells that hold a tuft, from 0 to 1.
+  - **`spacing_m`:** the usual distance between neighbouring tufts.
+  - **`clump`:** `single` (scattered), `grid` (nearly regular, as planted), `drift` (patches with bare ground between) or `group` (loose groups of 3 to 7).
+- **`flowering_share`:** for a model with a flowering variant, the share of its tufts that take it.
+- **Budgets:** `max_per_tile` (400), `max_triangles_per_tile` (12,000) and `max_per_site` (60,000). Over a budget, tufts are thinned evenly.
+- **Other keys:** `tall_clear_m` (1.5) and `junction_clear_m` (12) keep tall models back from carriageways and junctions; `clear_m` (0.4), `water_edge_m` (3), `scale` (0.8 to 1.2) and `far_share` (0.1).
+- **Lawn is not planted.** Mown grass (`grass`) is better left to the ground texture: do not list it.
+- **Every tuft is placed by rule.** The metadata has one feature for each tile, land class and model.
+
 ## Pedestrian crossings (workstream H, ADR 0119)
 
 Mapped pedestrian crossings are a style option: without `road.markings.crossings` there are none, and the transport layer is what it was.
