@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Landmark looks from OSM tags (ADR 0133): ids, tag lookup, matching, the schema."""
+"""Landmark looks from OSM tags (ADR 0133): ids, tag lookup, matching, the schema; and
+the library's generic landmark looks (ADR 0136)."""
 
 from __future__ import annotations
 
@@ -168,3 +169,67 @@ def test_a_landmark_look_credits_the_osm_tags_source() -> None:
     )
     assert "osm.way_tags" not in plain and "osm.way_tags" in marked
     assert provenance.parse(_licence_refs(base, lock)) == plain
+
+
+# ------------------------------------------------- generic landmark looks (ADR 0136)
+
+
+def _library_with(tmp_path: Any, doc: dict[str, Any] | None) -> Any:
+    import shutil
+
+    lib = tmp_path / "library"
+    shutil.copytree(packs.LIBRARY_DIR, lib)
+    (lib / packs.LANDMARKS_FILE).unlink(missing_ok=True)
+    if doc is not None:
+        (lib / packs.LANDMARKS_FILE).write_text(json.dumps(doc), encoding="utf-8")
+    return lib
+
+
+def _generic(*entries: dict[str, Any]) -> dict[str, Any]:
+    return {"format": 1, "version": "1.0.0", "looks": list(entries)}
+
+
+def test_generic_landmarks_load_check_and_join_every_pack(tmp_path: Any) -> None:
+    entry = {"id": "church", "match": {"building": ["church"]},
+             "exclude": {"ruins": ["yes"]}, "look": _a_look()}  # fmt: skip
+    lib = _library_with(tmp_path, _generic(entry))
+    assert [e["id"] for e in packs.load_landmarks(lib)] == ["church"]
+    assert [e["id"] for e in packs.load_pack("nzl-canterbury", lib)["generic_landmarks"]] == [
+        "church"
+    ]
+    # the same rules as a pack's own entries: the schema (by reference) and the checks
+    for bad, err in (
+        (_generic({**entry, "match": {}}), "match"),
+        (_generic(*[{**entry, "id": f"e{i}"} for i in range(33)]), "looks"),
+        ({**_generic(entry), "version": "one"}, "version"),
+        (_generic(entry, entry), "unique"),
+    ):
+        with pytest.raises(packs.PackError, match=err):
+            packs.load_landmarks(_library_with(tmp_path / err, bad))
+    unsummed = copy.deepcopy(entry)
+    unsummed["look"]["wall"]["palette"][0]["weight"] = 7.0
+    with pytest.raises(packs.PackError):
+        packs.load_landmarks(_library_with(tmp_path / "sum", _generic(unsummed)))
+
+
+def test_generic_landmarks_enter_the_pack_hash_only_when_present(tmp_path: Any) -> None:
+    """Without the file every pack's hash is as before ADR 0136; with it, every pack's
+    hash changes, so builds that use a pack rebuild and builds without one do not."""
+    without = _library_with(tmp_path / "a", None)
+    entry = {"id": "church", "match": {"building": ["church"]}, "look": _a_look()}
+    with_ = _library_with(tmp_path / "b", _generic(entry))
+    pid = "nzl-canterbury"
+
+    def old_hash(lib: Any) -> str:
+        import hashlib
+
+        e = packs.lock_entries(lib)
+        parts = e[f"packs/{pid}.json"] + e["materials.json"] + e.get("shared.json", "")
+        return hashlib.sha256((parts + e.get(f"national/{pid[:3]}.json", "")).encode()).hexdigest()
+
+    assert packs.lock_entries(without).get(packs.LANDMARKS_FILE) is None
+    assert packs.load_landmarks(without) == []
+    assert packs.pack_sha256(pid, without) == old_hash(without)
+    assert packs.lock_entries(with_).get(packs.LANDMARKS_FILE)
+    assert old_hash(without) == old_hash(with_)  # the other inputs are the same
+    assert packs.pack_sha256(pid, with_) != packs.pack_sha256(pid, without)
