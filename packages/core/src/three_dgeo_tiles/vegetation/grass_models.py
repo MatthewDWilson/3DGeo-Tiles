@@ -205,7 +205,7 @@ def _up_lit(n: F) -> F:
     return _unit(n * (1.0 - UP_LEAN) + UP * UP_LEAN)
 
 
-def _add_quad(b: Builder, mat: str, pos: F, n: F, uv: F, tris: F) -> None:
+def _add_quad(b: Builder, mat: str, pos: F, n: F, uv: F, tris: npt.NDArray[np.int64]) -> None:
     """A quad; a leaf quad gets a back card too (the owner's lighting choice (b), hub #47,
     27 Dec 2026). The viewer lights the back of a double-sided card with its normal
     turned away, so half of a tuft's vertical cards read nearly black. The leaf
