@@ -144,6 +144,8 @@ def test_measure_streets_one_width_a_street():
         ("road:b", 10.0, 1),
     ]
     assert rows[0]["class_width_m"] == 7.0 and rows[0]["sections"] == 30
+    # the gutter offsets either side of the centreline are kept for the parking strips
+    assert rows[0]["left_m"] + rows[0]["right_m"] == pytest.approx(rows[0]["width_m"])
     assert summary == {
         "streets": 4,
         "measured": 2,
