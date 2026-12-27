@@ -53,6 +53,8 @@ MATERIALS: dict[str, dict[str, Any]] = {
     "bin_green": {"texture": None, "alpha": False, "color": [0.16, 0.36, 0.22, 1.0]},
     # Gates and blocks across a way (ADR 0125): the grey of a concrete block.
     "concrete": {"texture": None, "alpha": False, "color": [0.66, 0.65, 0.62, 1.0]},
+    # Overhead wires (ADR 0123): not a model's material; the wires are a mesh of their own.
+    "wire": {"texture": None, "alpha": False, "color": [0.10, 0.10, 0.11, 1.0]},
     # Parked cars (ADR 0116): one body material per paint colour, and one dark
     # material for the glass and the tyres (a third material costs 0.6 KB per model per tile).
     "glass": {"texture": None, "alpha": False, "color": [0.10, 0.13, 0.16, 1.0]},
