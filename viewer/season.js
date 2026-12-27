@@ -23,7 +23,8 @@
 
 (function () {
   const YEAR = 365;
-  const ROWS = 9; // 4 colour rows, offsets, flags, blossom colour, blossom window, fruit
+  // 4 colour rows, offsets, flags, blossom colour, blossom window, fruit, dry window (2 rows)
+  const ROWS = 11;
   const DAY0 = Date.UTC(2001, 0, 1);
 
   function hexRgb(h) {
@@ -31,12 +32,16 @@
     return [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16));
   }
 
-  // Profiles as an N x 8 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
+  // Profiles as an N x 10 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
   // flags (autumn window, colour count), row 6 blossom colour (alpha: strength), row 7
   // blossom window (start, end +128; blue 255: tints from afar, 128: cards only; alpha
   // 128: from the solstice), row 8 the fruit window (§5.4 amendment, 0.118.0): start and
   // end as days 0-364 (low bytes in red and green; blue: bit 0 the start's high bit,
   // bit 1 the end's, bit 2 set: from the solstice; alpha 255 where the profile has one).
+  // Rows 9-10 the dry-season window (ADR 0092 amendment): its start and end in days from
+  // the solstice do not fit a byte, so row 9 holds each as a low and a high byte (start
+  // lo, start hi, end lo, end hi; 0-364), row 10 its cover (x 255), ramp (days), the
+  // blossom's card strength and alpha 255 where the profile has a dry window.
   function profileTexture(table) {
     const n = table.profiles.length;
     const data = new Uint8Array(n * ROWS * 4);
@@ -58,6 +63,19 @@
         const s = day(fr.start), e = day(fr.end);
         set(i, 8, [s & 255, e & 255, (s >> 8) + 2 * (e >> 8) + (fr.anchor === "solstice" ? 4 : 0),
                    255]);
+      }
+      const dry = p.dry;
+      // row 10 blue: the blossom's card strength (x 255; 0: the strength as for the tint)
+      const cs = bl && bl.card_strength != null ? Math.max(1, Math.round(255 * bl.card_strength)) : 0;
+      if (dry) {
+        const day = (v) => ((Math.round(v) % YEAR) + YEAR) % YEAR;
+        const s = day(dry.start), e = day(dry.end);
+        set(i, 9, [s & 255, s >> 8, e & 255, e >> 8]);
+        set(i, 10, [Math.round(255 * dry.cover),
+                    Math.max(0, Math.min(255, Math.round(dry.ramp == null ? 21 : dry.ramp))),
+                    cs, 255]);
+      } else if (cs) {
+        set(i, 10, [0, 0, cs, 0]);
       }
       cols.forEach((c, r) => set(i, r, [...hexRgb(c), 255]));
       set(i, 4, [b(p.colour_start), b(p.peak), b(p.fall_end), b(p.leafout)]);
@@ -143,7 +161,9 @@
                           0.4, 2.5);
       float cover = 1.0;
       vec3 leaf = u_summer;  // this tree's leaf colour today (sRGB)
-      if (meta.r > 0.5 && u_peak >= 0.0) {  // an autumn window (not evergreen blossom or jacaranda)
+      // an autumn window (not evergreen blossom, jacaranda or a dry-season profile),
+      // only where the site has a peak
+      if (meta.r > 0.5 && u_peak >= 0.0) {
         float k = u_spread;
         float start = u_peak + jit + floor(k * off.r + 0.5);
         float pk = u_peak + jit + floor(k * off.g + 0.5);
@@ -168,11 +188,27 @@
           if (since > 0.0 && since < wrapDay(leafout - end)) cover = 0.0;
         }
       }
+      // dry-season leaf-off (ADR 0092 amendment): from the solstice, down to the
+      // window's cover over its ramp and back; the minimum with the autumn cover, and
+      // the leaf colour as it is
+      vec4 dhi = floor(prof(idx, 10.0) * 255.0 + 0.5);
+      if (dhi.a > 127.5) {
+        vec4 dlo = floor(prof(idx, 9.0) * 255.0 + 0.5);
+        float ds = dlo.r + 256.0 * dlo.g;
+        float dspan = max(1.0, wrapDay(dlo.b + 256.0 * dlo.a - ds));
+        float dd = wrapDay(u_day - (u_solstice + jit + ds));
+        if (dd <= dspan) {
+          float dramp = max(1.0, min(dhi.g, dspan * 0.5));
+          float f = min(1.0, min(dd / dramp, (dspan - dd) / dramp));
+          cover = min(cover, 1.0 - (1.0 - dhi.r / 255.0) * f);
+        }
+      }
       // blossom (hub #47): over the leaves from the blossom base + start to + end, only
       // for large trees (blue 255) and only from afar: a tint looks wrong up close
       vec4 bwin = floor(prof(idx, 7.0) * 255.0 + 0.5);
       float far = smoothstep(u_bloomNear, u_bloomFar, length(fsInput.attributes.positionEC));
-      float bw = 0.0;  // how far into flower (cards follow it, whatever the tint)
+      float bw = 0.0;  // how far into flower: the tint's share
+      float cw = 0.0;  // the cards' share (card strength where set, whatever the tint)
       float bbase = bwin.a < 200.0 ? u_solstice : u_bloom;
       if (bwin.b > 0.5 && bbase >= 0.0) {
         float bstart = bbase + jit + bwin.r - 128.0;
@@ -181,9 +217,13 @@
         if (bt <= bspan) {
           vec4 bc = prof(idx, 6.0);  // rgb: level 1 colour, a: strength
           float ramp = max(1.0, u_bloomRamp * bspan);
-          bw = bc.a * min(1.0, min(bt / ramp, (bspan - bt) / ramp));
+          float rf = min(1.0, min(bt / ramp, (bspan - bt) / ramp));
+          bw = bc.a * rf;
+          float cs = prof(idx, 10.0).b;
+          cw = (cs > 0.0 ? cs : bc.a) * rf;
           float tw = bw * far;  // level 1 tint: large trees (blue 255), from afar, no card
-          if (tw > 0.0 && bwin.b > 200.0 && card < 0.5 && bnode < 0.5) {
+          // no tint without a site peak, as tree_state (cards follow blossom_weight)
+          if (tw > 0.0 && bwin.b > 200.0 && card < 0.5 && bnode < 0.5 && u_peak >= 0.0) {
             material.diffuse = czm_srgbToLinear(mix(leaf, bc.rgb, tw)) * ratio;
             cover = max(cover, tw);
           }
@@ -193,10 +233,10 @@
       float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
       if (bnode > 0.5) {
         // the card keeps its own colour; it shows where the hash falls under the weight
-        if (bw <= 0.0 || h >= bw) discard;
+        if (cw <= 0.0 || h >= cw) discard;
         return;
       }
-      if (card > 0.5 && bw > 0.0 && h < bw) discard;  // the card shows here instead
+      if (card > 0.5 && cw > 0.0 && h < cw) discard;  // the card shows here instead
       if (cover < 0.999 && h >= cover) discard;
     #endif
     }`;

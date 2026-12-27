@@ -31,11 +31,11 @@ The companion document for building styles is `reference/building-styles/FINDING
 | Roof relief by normal maps | tried and not adopted as a default, then kept as an optional style key, merged in 0.137.0 | ADR 0118 |
 | Mapped pedestrian crossings | merged in 0.132.0 | ADR 0119 |
 | Give-way and stop signs, bicycle stands | merged in 0.140.0 | ADR 0121 |
-| Traffic signals | open PR #186, waiting for the owner | ADR 0122 (proposed) |
-| Small street objects | open PR #192, waiting for the owner | ADR 0124 (proposed) |
-| Overhead wires | open PR #193, waiting for the owner | ADR 0123 (proposed) |
-| Gates across the way | open PR #196, waiting for the owner | ADR 0125 (proposed) |
-| Openings in barriers at gates | open PR #199, waiting for the owner | ADR 0126 (proposed) |
+| Traffic signals | merged (0.178.0) | ADR 0122 |
+| Small street objects | merged (0.179.0) | ADR 0124 |
+| Overhead wires | merged (0.183.0) | ADR 0123 |
+| Gates across the way | merged (0.180.0) | ADR 0125 |
+| Openings in barriers at gates | merged (0.181.0) | ADR 0126 |
 | Orthophoto detail on paved and bare ground | tried and not adopted (record merged in 0.157.0, documents only) | ADR 0127 |
 | LiDAR intensity for markings | research, not used yet | ADR 0119, under Alternatives |
 | Kerbs from ground LiDAR points | research, no code in the repository | none |
@@ -364,7 +364,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **A rack is always three hoops,** whatever the capacity above 2. Wall loops, sheds and lockers are not told apart.
 - **A sign's look by country is a later step** (ADR 0124). The models are one give-way triangle and one stop octagon.
 
-## Traffic signals (open PR #186)
+## Traffic signals (merged, 0.178.0)
 
 ### What it does
 
@@ -378,7 +378,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Placed:** Porirua 6 poles from 6 mapped points, Christchurch 500 m 18 from 11, Kaiapoi 17 from 10. All six builds passed QA and are validator clean.
 - **Cost:** product 126.29 MB to 126.32 MB (+0.03%), 7.336 MB to 7.383 MB (+0.6%), 169.26 MB to 169.30 MB (+0.02%). That is 32 to 46 KB a product.
 - **Frame time:** 810 ms to 785 ms, 329 ms to 344 ms, 1,408 ms to 1,498 ms. The record reads this as run-to-run spread. A few dozen poles of 52 triangles cannot be measured this way.
-- **Seen:** each pole stands at the kerb on the left of its approach and faces the driver. The French backboard and repeater head read clearly from 21 m. Images on the pull-request branch: `evidence/street-realism/signals/pairs.jpg` and `evidence/street-realism/signals/models.jpg`.
+- **Seen:** each pole stands at the kerb on the left of its approach and faces the driver. The French backboard and repeater head read clearly from 21 m. Images: `evidence/street-realism/signals/pairs.jpg` and `evidence/street-realism/signals/models.jpg`.
 
 ### Limitations and open questions
 
@@ -387,9 +387,8 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No signal shows a phase.** The lenses are unlit colours.
 - **One head height and one housing colour per country.** The United States alone has several regional kinds.
 - **Width is the road's modelled width,** as for the signs.
-- **Waiting for the owner's look** before the merge, because the models are new.
 
-## Small street objects (open PR #192)
+## Small street objects (merged, 0.179.0)
 
 ### What it does
 
@@ -402,7 +401,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Placed:** Porirua 145 (128 of them hydrant plates), Christchurch 500 m 25 (18), Kaiapoi 7 (3). All six builds are validator clean.
 - **Cost:** product 126.38 MB to 126.54 MB (+0.12%), 7.441 MB to 7.483 MB (+0.6%), 169.36 MB to 169.39 MB (+0.02%).
 - **Frame time:** 769 ms to 808 ms, 327 ms to 329 ms, 1,425 ms to 1,421 ms, within the run-to-run spread.
-- **Seen from 5 m:** the yellow plates lie flat on the berm beside the kerb, and the other objects stand upright at a believable size. Images on the pull-request branch: `evidence/street-realism/objects/pairs.jpg` and `evidence/street-realism/objects/models.jpg`.
+- **Seen from 5 m:** the yellow plates lie flat on the berm beside the kerb, and the other objects stand upright at a believable size. Images: `evidence/street-realism/objects/pairs.jpg` and `evidence/street-realism/objects/models.jpg`.
 - **5 of 17 views picked at new objects showed nothing new.** In 3 the camera stood inside a building or behind a tree. In 2 the object was outside the frame after the move off the carriageway.
 
 ### Limitations and open questions
@@ -412,9 +411,8 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **A hydrant plate is moved off the carriageway** like other furniture. Real covers are often in the road.
 - **Vending machines, charging posts and information boards have no content:** no brand, screen or map.
 - **Not drawn:** bicycle rental docks, ATMs, artwork, fountains, toilets and catenary masts.
-- **Waiting for the owner's look** before the merge.
 
-## Overhead wires (open PR #193)
+## Overhead wires (merged, 0.183.0)
 
 ### What it does
 
@@ -427,7 +425,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Where the data allows it:** in the cached areas, one city has street-level lines mapped well (3,190 poles, 397 minor lines, 89% of line points on a mapped pole, median span 32 m). Elsewhere the mapped lines are mostly transmission lines with spans of 200 to 750 m and few towers mapped.
 - **Measured at Porirua only:** 153 spans. Furniture layer 3.864 MB to 4.542 MB. Product 126.29 MB to 126.97 MB (+0.5%). Mean frame time 810 ms without against 785 ms with, within the run-to-run spread. Validator clean.
 - **Mesh size:** a first version with flat-shaded quads cost 1.56 MB for the same spans. Shared vertices brought it to 0.68 MB.
-- **Seen:** three sagging wires run from pole to pole and meet the ends of each cross-arm. Image on the pull-request branch: `evidence/street-realism/wires/pairs.jpg`.
+- **Seen:** three sagging wires run from pole to pole and meet the ends of each cross-arm. Image: `evidence/street-realism/wires/pairs.jpg`.
 - **Tried and not adopted:** flat ribbons (they vanish when seen edge on, the usual view from the street) and one-pixel lines (viewers differ in how they draw them).
 
 ### Limitations and open questions
@@ -439,9 +437,8 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No service lines to houses and no transformers.**
 - **Three wires on every span,** whatever the real line carries.
 - **Open question:** poles invented along a mapped line would draw wires in more places, but the poles would be guesses. Left for a later step with its own evidence.
-- **Waiting for the owner's look** before the merge.
 
-## Gates across the way (open PR #196)
+## Gates across the way (merged, 0.180.0)
 
 ### What it does
 
@@ -454,7 +451,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Placed:** Porirua 44 (40 vehicle gates, 2 pedestrian gates, 2 barrier arms), Christchurch 500 m 5, Kaiapoi 16. Validator clean.
 - **Cost:** furniture layer +97 KB, +43 KB and +60 KB. That is under 0.1% of the product at Porirua and Kaiapoi and 0.6% at Christchurch 500 m.
 - **Frame time:** 808 ms to 775 ms, 329 ms to 323 ms, 1,421 ms to 1,433 ms, within the run-to-run spread.
-- **Seen in 22 views:** good on open ways, where the gate lies square across the way at a believable size. Image on the pull-request branch: `evidence/street-realism/gates/pairs.jpg`.
+- **Seen in 22 views:** good on open ways, where the gate lies square across the way at a believable size. Image: `evidence/street-realism/gates/pairs.jpg`.
 - **Poor in 9 of the 13 gate views at Porirua and Kaiapoi:** the gate stands in a solid fence that is drawn through it. The next piece fixes this.
 
 ### Limitations and open questions
@@ -466,9 +463,8 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No blocks or swing gates are mapped in the three areas,** so those models are checked by unit tests and the model sheet only.
 - **Not drawn:** kissing gates, stiles and cattle grids (34 points in the cached areas together).
 - **Whole-product sizes were not compared,** because the buildings layer differs by more than this option's cost from run to run.
-- **Waiting for the owner's look** before the merge.
 
-## Openings in barriers at gates (open PR #199)
+## Openings in barriers at gates (merged, 0.181.0)
 
 ### What it does
 
@@ -480,7 +476,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Gates near a mapped barrier:** 36 of 44 placed gates at Porirua, 5 of 13 at Kaiapoi and 1 of 5 in Christchurch 500 m lie within 1 m of one.
 - **Openings cut:** Porirua 59, Christchurch 500 m 2, Kaiapoi 7. Validator clean.
 - **Cost:** barriers layer −7.1 KB, +0.1 KB and −1.5 KB.
-- **Seen:** all 9 close views that had a fence through the gate now show the gate in an opening. Image on the pull-request branch: `evidence/street-realism/gate-gaps/pairs.jpg`.
+- **Seen:** all 9 close views that had a fence through the gate now show the gate in an opening. Image: `evidence/street-realism/gate-gaps/pairs.jpg`.
 - **One wide opening, checked:** at one Porirua pedestrian gate the opening is about 5.8 m. The 12.4 m fence there has two mapped gates, and the 0.8 m piece left between them is dropped by an existing rule for pieces under 1.5 m.
 
 ### Limitations and open questions
@@ -488,8 +484,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Barriers inferred from parcels are not opened.** A mapped gate in an inferred fence is left for a later step.
 - **The opening does not know the gate model.** Its width comes from the style, so the two must be kept in step by hand (3.8 m and 1.2 m in the evidence).
 - **A gate more than 1 m from its barrier opens nothing.**
-- **Alone, this change leaves a plain gap.** The pictures need the gates of PR #196.
-- **Waiting for the owner's look** before the merge.
+- **Alone, this change leaves a plain gap.** The pictures need the gates (merged, 0.180.0).
 
 ## Orthophoto detail on paved and bare ground (tried and not adopted)
 
@@ -630,7 +625,7 @@ The companion document for building styles is `reference/building-styles/FINDING
   - Size: Porirua 115.8 MB to 125.9 MB (+8.7%), Christchurch 500 m 6.35 MB to 7.25 MB (+14.2%), Kaiapoi 158.9 MB to 168.8 MB (+6.2%).
   - Mean frame time: 679 ms to 754 ms (+11.1%), 294 ms to 319 ms (+8.5%), 1,298 ms to 1,402 ms (+8.0%).
   - With signs and bicycle stands added: size +8.8%, +15.0% and +6.4% (ADR 0121).
-  - With traffic signals added (open PR #186): size +9.1%, +16.3% and +6.5% (ADR 0122).
+  - With traffic signals added: size +9.1%, +16.3% and +6.5% (ADR 0122).
   - Roof relief is extra: with it the 0.132.0 totals become +10.0%, +17.9% and +7.8% at the default setting, and +12.7%, +21.9% and +9.9% at the strong setting.
   - **Left for vegetation options at 0.132.0:** at least 11 points of size without roof relief, 3 points at Christchurch 500 m with strong roof relief, and about 14 points of frame time.
   - **No running total is recorded** that includes small objects, wires, gates and gate openings.
@@ -657,7 +652,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - [ ] Whether any option becomes a default in a shipped style: contact shadows, ground detail, road detail, furniture, kerbs, raised footpaths, parked cars, water waves, crossings, signs.
 - [ ] Whether 25% is also the right figure for frame time (ADR 0120 applies it by the agents' reading).
 - [ ] Confirm CC BY 4.0 for the furniture models (ADR 0116).
-- [ ] Look at and merge, or not: traffic signals (PR #186), small street objects (PR #192), overhead wires (PR #193), gates (PR #196), openings in barriers at gates (PR #199).
+- [x] Looked at and approved by the owner on 26 December 2026, and merged: traffic signals, small street objects, gates, openings in barriers at gates, overhead wires (0.178.0 to 0.181.0, and 0.183.0).
 - [ ] Whether to draw crossings that the map tags only as "marked", which means drawing what the data does not state (ADR 0119).
 - [ ] Whether to invent poles along a mapped power line so that wires can be drawn in more places (ADR 0123).
 
