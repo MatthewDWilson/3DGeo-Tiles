@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.201.0] — 2026-12-28
+
+- Flowering grass tufts show their heads in the viewer (ADR 0135): the vegetation layer's phenology table carries `flower_flag` when the style gives grass tufts a flowering share above 0 (`groundcover.tufts.flowering_share`), as it already does when a near tree has flowers. No shipped style sets that key, so no product changes.
+
 ## [0.200.0] — 2026-12-28
 
 - ʻōhiʻa (*Metrosideros polymorpha*) for the Hilo test site (owner, hub #24, 03:45 UTC 27 December 2026): a generated tree form after the M12 agent's sourced form report (`nz_models.ohia`), with a narrow, open, tufted crown on stiff, ascending, much-forked limbs, mostly one upright trunk, and light aerial roots on about a quarter of trees. A new lehua phenology profile (`metrosideros-polymorpha`, phenology 1.6.0), orange-red, at half the pōhutukawa's strength, mid-March to June, counted from the summer solstice so it works in the tropics. Taxa 1.21.0 sends *M. polymorpha* to `ohia` instead of the pōhutukawa dome. Tree library 1.30.0 (the M12 agent: models, catalogue, relock).
