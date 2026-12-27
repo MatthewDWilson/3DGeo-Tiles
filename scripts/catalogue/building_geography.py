@@ -4,9 +4,12 @@
 Each pack covers the ISO 3166-2 subdivisions listed in its survey region's ``units``
 (``docs/reference/building-styles/tables/<ISO3>-regions.csv``); a ``<iso3>-country`` pack
 covers its whole country. England's regions have no ISO 3166-2 codes, so its five packs
-carry the ONS region codes (GSS ``E12...``), which OpenStreetMap tags as ``ref:gss`` on
-the admin_level 5 boundaries. ``--style auto`` reads the file to choose a pack per
-building; it does not read the survey tables.
+carry GSS codes: their ONS regions (``E12``) and every local authority, county and
+unitary authority in them (``tables/GBR-gss.csv``, from the ONS district-to-region and
+district-to-county lookups of 2019 and 2025; Open Government Licence v3). OpenStreetMap
+tags those as ``ref:gss`` on its county and district boundaries; it maps few regions.
+``--style auto`` reads the file to choose a pack per building; it does not read the survey
+tables.
 
     pixi run python scripts/catalogue/building_geography.py           # write
     pixi run python scripts/catalogue/building_geography.py --check   # compare only
@@ -61,7 +64,7 @@ ALPHA2 = {
 }  # fmt: skip
 
 #: England's packs by ONS region (GSS E12): the regions their survey rows name.
-GSS = {
+REGIONS = {
     "gbr-northern-england": ["E12000001", "E12000002", "E12000003"],  # NE, NW, Yorkshire
     "gbr-midlands": ["E12000004", "E12000005"],  # East and West Midlands
     "gbr-south-east-east": ["E12000006", "E12000008"],  # East of England, South East
@@ -73,15 +76,26 @@ GSS = {
 NOT_AUTO = {"aus-arid-interior": "follows the arid zone, which cuts across states"}
 
 
+def gss_codes() -> dict[str, list[str]]:
+    """Per English pack, its regions and every authority code in them."""
+    with (TABLES / "GBR-gss.csv").open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    return {
+        pid: sorted(set(regions) | {r["gss"] for r in rows if r["region_gss"] in regions})
+        for pid, regions in REGIONS.items()
+    }
+
+
 def build() -> dict[str, Any]:
+    gss = gss_codes()
     packs: dict[str, dict[str, Any]] = {}
     for table in sorted(TABLES.glob("*-regions.csv")):
         with table.open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 pid = row["region_id"]
                 entry: dict[str, Any] = {"iso3166_1": ALPHA2[row["iso3"]]}
-                if pid in GSS:
-                    entry["gss"] = GSS[pid]
+                if pid in gss:
+                    entry["gss"] = gss[pid]
                 elif pid in NOT_AUTO:
                     entry["auto"] = False
                     entry["note"] = NOT_AUTO[pid]

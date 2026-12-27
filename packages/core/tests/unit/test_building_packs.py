@@ -303,7 +303,10 @@ def test_shipped_geography() -> None:
     assert geo["deu-southwest"] == {"iso3166_1": "DE", "iso3166_2": ["DE-BW"]}
     assert "CH-BS" in geo["che-mittelland"]["iso3166_2"]  # Basel, the cross-border test
     assert geo["fra-country"] == {"iso3166_1": "FR"}
-    assert geo["gbr-london"]["gss"] == ["E12000007"]
+    london = geo["gbr-london"]["gss"]
+    assert "E12000007" in london and "E09000001" in london  # the region and the City
+    assert "E06000065" in geo["gbr-northern-england"]["gss"]  # North Yorkshire unitary (2023)
+    assert "E10000023" in geo["gbr-northern-england"]["gss"]  # its former county
     assert not any("GB-ENG" in e.get("iso3166_2", []) for e in geo.values())
     assert geo["aus-arid-interior"]["auto"] is False
 
@@ -312,7 +315,7 @@ def test_shipped_geography() -> None:
     ("edit", "message"),
     [
         (lambda p: p["deu-bavaria"].update(iso3166_2=["DE-BY", "DE-BW"]), "claimed by"),
-        (lambda p: p["gbr-midlands"].update(gss=["E12000007"]), "claimed by"),
+        (lambda p: p["gbr-midlands"]["gss"].append("E09000001"), "claimed by"),
         (lambda p: p["deu-bavaria"].update(iso3166_2=["AT-9"]), "is not in DE"),
         (lambda p: p.pop("fra-country"), "packs missing"),
         (lambda p: p["deu-bavaria"].pop("iso3166_2"), "needs codes or auto false"),

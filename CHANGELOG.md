@@ -6,7 +6,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Where each building style pack applies, for `--style auto` (workstream I; P2-57, the owner's go on hub #41). Building style library 0.36.0 adds `geography.json`, generated from the survey tables by `scripts/catalogue/building_geography.py`:
   - regional packs list their ISO 3166-2 subdivisions;
-  - England's five packs list ONS region codes (`ref:gss` in OSM);
+  - England's five packs list the GSS codes of their regions and of every county and district authority in them (ONS lookups, Open Government Licence v3; `ref:gss` in OSM);
   - country packs list their ISO 3166-1 code;
   - `aus-arid-interior` is reached only by name.
 

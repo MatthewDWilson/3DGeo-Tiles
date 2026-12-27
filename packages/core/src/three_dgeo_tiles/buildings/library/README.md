@@ -15,7 +15,7 @@ A build reads a pack only when the style chosen with `--style` names it with `bu
 | `national/<iso3>.json` | Looks used in more than one region of a country, taken the same way by that country's packs. |
 | `pack.schema.json`, `shared.schema.json`, `national.schema.json`, `materials.schema.json` | JSON Schemas. `three_dgeo_tiles.buildings.packs` validates every file and adds the cross-checks a schema cannot express. |
 | `catalogue.json`, `catalogue/<pack_id>.json` | What people write: for each look, a description, the evidence behind it and the survey page; for each material, notes. Shared and national looks and the materials are in `catalogue.json`; each pack's own looks are in its file under `catalogue/`. |
-| `geography.json` | Where each pack applies (P2-57): ISO 3166-2 subdivisions for a regional pack, ONS region codes (`gss`) for England's, the ISO 3166-1 code alone for a country pack; `auto: false` for a pack reached only by name. Generated from the survey tables by `scripts/catalogue/building_geography.py`, never edited by hand. Locked, but not part of a pack's hash. |
+| `geography.json` | Where each pack applies (P2-57): ISO 3166-2 subdivisions for a regional pack, GSS codes (`gss`) for England's: its ONS regions and every county and district in them, from `tables/GBR-gss.csv`, the ISO 3166-1 code alone for a country pack; `auto: false` for a pack reached only by name. Generated from the survey tables by `scripts/catalogue/building_geography.py`, never edited by hand. Locked, but not part of a pack's hash. |
 | `library.lock` | The sha256 of `VERSION`, `materials.json`, the shared and national looks and every pack. A unit test compares it with the files. |
 
 ## A pack
