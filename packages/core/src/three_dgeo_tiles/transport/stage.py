@@ -551,6 +551,8 @@ class TransportStage:
             }
         if road.get("footpath"):  # ADR 0112
             extra["road_footpath"] = FOOTPATH_VERSION
+        if (road.get("markings") or {}).get("parking"):  # ADR 0129, 0134
+            extra["parking"] = parking_mod.PARKING_VERSION
         return extra
 
     def run(

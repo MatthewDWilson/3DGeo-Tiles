@@ -40,6 +40,9 @@ DEFAULTS: dict[str, Any] = {
 }
 #: Mapped values that say a side has no kerbside parking.
 NO_PARKING = frozenset({"no", "separate"})
+#: Bump when the strips or what the stage writes for them change, so that cached
+#: transport layers of products with strips are rebuilt. 2: the bays table (ADR 0134).
+PARKING_VERSION = "2"
 #: Mapped values that say a side has it.
 HAS_PARKING = frozenset({"lane", "street_side", "yes", "on_kerb", "half_on_kerb"})
 #: Road ends closer than this meet at a node (m), as in ``markings``.
