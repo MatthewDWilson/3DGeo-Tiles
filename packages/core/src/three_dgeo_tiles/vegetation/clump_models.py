@@ -68,7 +68,7 @@ def _card(b: Builder, mat: str, p: F, d: F, length: float, width: float, roll: f
     """Two crossed quads from ``p`` along ``d`` (a leaf spray), the first turned ``roll``
     radians about ``d`` from the horizontal."""
     s0, n0 = _frame(d)
-    quad_uv = np.array([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]])
+    quad_uv = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]])  # base at the bottom
     for a in (roll, roll + math.pi / 2):
         s = s0 * math.cos(a) + n0 * math.sin(a)
         n = _unit(np.cross(s, d))
