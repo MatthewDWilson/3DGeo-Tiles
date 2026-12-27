@@ -23,6 +23,21 @@ date, so its sha256 is the lock's checksum and the replay record.
   (how Overpass reports a refused or timed-out query) or no elements where the lock
   had some raises :class:`SourceUnavailableError`. It never falls back to live data.
 
+A descriptor with the role ``osm_boundaries`` (ADR 0142) fetches something else with
+the same rules, for choosing a regional style where no style is named:
+
+- ``boundaries``: the ways of the administrative boundary relations of the levels in
+  ``params.levels`` (2 country, 4 subdivision, 5 and 6 the next levels down, which
+  carry county codes in England and department codes in France), and of any
+  relations matching ``params.region_filters``, that lie in the box. Only the
+  lines in the box are fetched, never a whole relation: a country's outline with its
+  coast is tens of megabytes.
+- ``cells``: those lines cut the box into cells (:func:`cells`), and one ``is_in``
+  query asks, for a point inside each cell, which boundary areas contain it. Overpass
+  tests the point against the whole relation, so the answer is exact at the box edge.
+  Per area only its id, level and codes (``ISO3166-1``, ``ISO3166-2``, ``ref:gss``)
+  are kept. The points are in the lock's ``query``, so the same query is sent again.
+
 The lock's ``query`` holds ``date`` (the requested date), ``bbox_crs84`` (the halo
 plus ``params.pad_m``), ``halo_m``, ``pad_m`` and ``elements`` (the number of elements
 per asset).
@@ -57,6 +72,18 @@ ROAD_KEYS = (
 AREA_SELECT = ("building", "historic", "castle_type", "barrier=city_wall")
 AREA_KEYS = ("building", "historic", "barrier", "castle_type", "ruins", "name")
 KINDS = ("roads", "areas")
+#: The role, the fetches and the defaults of the boundaries source (ADR 0142).
+BOUNDARY_ROLE = "osm_boundaries"
+BOUNDARY_KINDS = ("boundaries", "cells")
+LEVELS = (2, 4, 5, 6)
+#: Overpass filters of further relations to cut by (none by default).
+REGION_FILTERS: tuple[str, ...] = ()
+#: The code kept from a containing area, by the name it has in the cache.
+CODE_KEYS = {"ISO3166-1": "iso3166_1", "ISO3166-2": "iso3166_2", "ref:gss": "gss"}
+#: At most this many cells are asked about, the largest first (one GET carries them).
+MAX_CELLS = 40
+#: Cells smaller than this share of the box are slivers of the cut, and are left out.
+MIN_CELL_SHARE = 1e-7
 #: Margin added to the halo for the query box (m): a way is returned for the nodes it
 #: has inside the box, and an Overture segment that only just reaches the halo may be
 #: built from a way whose nodes all lie beyond it.
@@ -86,6 +113,17 @@ def query_text(
     head = f'[out:json][timeout:{int(p.get("timeout_s", 120))}][date:"{date}"];'
     if kind == "roads":
         return f'{head}way["highway"]{box};out tags meta;'
+    if kind in BOUNDARY_KINDS:
+        levels = "|".join(str(int(v)) for v in p.get("levels", LEVELS))
+        admin = f'["boundary"="administrative"]["admin_level"~"^({levels})$"]'
+        filters = [admin, *p.get("region_filters", REGION_FILTERS)]
+        if kind == "boundaries":  # no ``meta``: nothing about contributors is sent at all
+            rels = "".join(f"rel{f}{box};" for f in filters)
+            return f"{head}({rels});way(r){box};out geom;"
+        areas = "".join(f"area.a{f};" for f in filters)
+        return head + "".join(
+            f"is_in({lat},{lon})->.a;({areas});out tags;out count;" for lon, lat in p["points"]
+        )
     parts = "".join(
         f"{t}{f}{box};"
         for f in _filters(p.get("area_select", AREA_SELECT))
@@ -114,6 +152,16 @@ def clean(kind: str, raw: Mapping[str, Any], keys: Iterable[str]) -> dict[str, A
         raise OverpassError("the response is not Overpass JSON")
     if raw.get("remark"):
         raise OverpassError(f"Overpass remark: {str(raw['remark'])[:200]}")
+    if kind == "boundaries":
+        ways = [
+            {"type": "w", "id": int(el["id"]), "geometry": _line(el.get("geometry"))}
+            for el in raw["elements"]
+            if el.get("type") == "way"
+        ]
+        ways.sort(key=lambda r: int(r["id"]))  # type: ignore[call-overload]
+        return {"kind": kind, "elements": ways}
+    if kind == "cells":
+        return {"kind": kind, "elements": _containers(raw["elements"], list(keys))}
     keep = set(keys)
     out = []
     for el in raw["elements"]:
@@ -142,6 +190,54 @@ def clean(kind: str, raw: Mapping[str, Any], keys: Iterable[str]) -> dict[str, A
     return {"kind": kind, "elements": out}
 
 
+def _containers(elements: Iterable[Mapping[str, Any]], points: list[Any]) -> list[dict[str, Any]]:
+    """Per asked point, the areas that contain it: each ``out count`` element closes
+    the answer for one point, in the order asked."""
+    out: list[dict[str, Any]] = []
+    areas: list[dict[str, Any]] = []
+    for el in elements:
+        if el.get("type") == "count":
+            if len(out) == len(points):
+                raise OverpassError("more answers than points in the is_in response")
+            areas.sort(key=lambda a: (a["admin_level"], a["id"]))
+            out.append({"point": [float(v) for v in points[len(out)]], "areas": areas})
+            areas = []
+        elif el.get("type") == "area":
+            tags = el.get("tags") or {}
+            row = {"id": int(el["id"]), "admin_level": str(tags.get("admin_level", ""))}
+            row.update({name: str(tags[k]) for k, name in CODE_KEYS.items() if k in tags})
+            areas.append(row)
+    if len(out) != len(points):
+        raise OverpassError(f"{len(out)} answers for {len(points)} points in the is_in response")
+    return out
+
+
+def cells(ways: Iterable[Mapping[str, Any]], bbox: Iterable[float]) -> list[Any]:
+    """The cells that boundary lines cut the box into: polygons in CRS84, sorted by the
+    point each is asked about (:func:`cell_point`). With no line in the box there is
+    one cell, the box. Every line fetched takes part, so an enclave wholly inside the
+    box is its own cell. Slivers (under ``MIN_CELL_SHARE`` of the box) are left out.
+    """
+    import shapely
+    from shapely.geometry import LineString, box
+
+    frame = box(*bbox)
+    lines = [LineString(w["geometry"]) for w in ways if len(w.get("geometry") or []) >= 2]
+    inside = [g for g in (ln.intersection(frame) for ln in lines) if not g.is_empty]
+    if not inside:
+        return [frame]
+    noded = shapely.union_all([frame.boundary, *inside])
+    parts = shapely.get_parts(shapely.polygonize(list(shapely.get_parts(noded))))
+    out = [g for g in parts if g.area >= MIN_CELL_SHARE * frame.area]
+    return sorted(out, key=cell_point)
+
+
+def cell_point(cell: Any) -> tuple[float, float]:
+    """The point of a cell that is asked about: inside it, to ``COORD_DP`` places."""
+    pt = cell.representative_point()
+    return (round(float(pt.x), COORD_DP), round(float(pt.y), COORD_DP))
+
+
 def dumps(content: Mapping[str, Any]) -> bytes:
     """The cached bytes of cleaned content (stable: sorted keys, no spaces)."""
     return (json.dumps(content, sort_keys=True, separators=(",", ":")) + "\n").encode()
@@ -152,7 +248,11 @@ def read(path: Path) -> list[dict[str, Any]]:
     return list(json.loads(path.read_text(encoding="utf-8"))["elements"])
 
 
-def _keys(kind: str, p: Mapping[str, Any]) -> tuple[str, ...]:
+def _keys(kind: str, p: Mapping[str, Any]) -> tuple[Any, ...]:
+    if kind == "cells":  # the points asked about, which the answers are matched to
+        return tuple(p.get("points", ()))
+    if kind == "boundaries":
+        return ()
     if kind == "roads":
         return tuple(p.get("road_keys", ROAD_KEYS))
     return tuple(p.get("area_keys", AREA_KEYS))
@@ -171,13 +271,20 @@ class Overpass:
         return dumps(clean(kind, raw, _keys(kind, p)))
 
     def resolve(self, desc: SourceDescriptor, ctx: Context) -> LockEntry:
-        p = desc.params
+        p = dict(desc.params)
         date = str(p.get("date") or ctx.now()[:16] + ":00Z")
         pad = float(p.get("pad_m", PAD_M))
         bbox = tuple(round(v, 6) for v in ctx.aoi.halo_crs84(ctx.halo_m + pad).bounds)
+        boundaries = desc.role == BOUNDARY_ROLE
         assets, counts = [], {}
-        for kind in KINDS:
+        extra: dict[str, Any] = {}
+        for kind in BOUNDARY_KINDS if boundaries else KINDS:
             data = self._fetch(kind, bbox, date, p, ctx)
+            if kind == "boundaries":  # the cells to ask about, the largest first
+                found = cells(json.loads(data)["elements"], bbox)
+                asked = sorted(found, key=lambda c: -c.area)[:MAX_CELLS]
+                p["points"] = extra["points"] = sorted(list(cell_point(c)) for c in asked)
+                extra["cells_left_out"] = len(found) - len(asked)
             dest = _file(ctx, desc.id, date, kind, bbox)
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
@@ -188,7 +295,7 @@ class Overpass:
                     size=len(data), checksum_source="download", role="data",
                 )
             )  # fmt: skip
-        if counts["roads"] == 0:
+        if not boundaries and counts["roads"] == 0:
             raise OverpassError(f"{desc.id}: no roads in the area at {date}")
         log.info("overpass resolved", source=desc.id, date=date, **counts)
         return LockEntry.model_validate(
@@ -200,6 +307,7 @@ class Overpass:
                     "halo_m": ctx.halo_m,
                     "pad_m": pad,
                     "elements": counts,
+                    **extra,
                 },
                 "assets": assets,
             }
@@ -209,13 +317,16 @@ class Overpass:
         date = str(entry.query["date"])
         bbox = tuple(entry.query["bbox_crs84"])
         out = []
+        params = dict(desc.params)
+        if "points" in entry.query:  # the same points are asked about again
+            params["points"] = [tuple(pt) for pt in entry.query["points"]]
         for a in entry.assets:
             dest = _file(ctx, desc.id, date, a.id, bbox)
             if dest.is_file() and a.sha256 and sha256_file(dest) == a.sha256:
                 out.append(a.model_copy(update={"path": ctx.rel(dest)}))
                 continue
             try:
-                data = self._fetch(a.id, bbox, date, desc.params, ctx)
+                data = self._fetch(a.id, bbox, date, params, ctx)
             except Exception as exc:
                 raise SourceUnavailableError(
                     f"{desc.id}: could not fetch the {a.id} again as at {date} "
@@ -244,4 +355,7 @@ def _key_digest(p: Mapping[str, Any]) -> str:
         "area_keys": sorted(_keys("areas", p)),
         "area_select": sorted(p.get("area_select", AREA_SELECT)),
     }
+    if "levels" in p or "region_filters" in p:
+        spec["levels"] = sorted(str(v) for v in p.get("levels", LEVELS))
+        spec["region_filters"] = sorted(p.get("region_filters", REGION_FILTERS))
     return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:12]

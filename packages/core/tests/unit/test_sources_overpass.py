@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 import httpx
 import pytest
 import respx
+import shapely
 from sources_helpers import make_context
 
 from three_dgeo_tiles.sources import overpass
@@ -195,3 +196,120 @@ def test_the_source_is_described_and_in_no_shipped_profile() -> None:
     assert d["params"] == {}
     for profile in sorted((root / "profiles").glob("*.yml")):
         assert "osm.way_tags" not in profile.read_text(), profile.name
+
+
+# --- the boundaries role (ADR 0142) ------------------------------------------------
+
+BOUNDS = SourceDescriptor(
+    id="osm.boundaries",
+    adapter="overpass",
+    role="osm_boundaries",
+    title="OpenStreetMap boundaries",
+    licence="ODbL-1.0",
+    attribution="© OpenStreetMap contributors (ODbL)",
+    required=False,
+    params={"levels": [2, 4, 5, 6]},
+)
+WEST = [{"type": "area", "id": 3600000002, **WHO,
+         "tags": {"admin_level": "2", "ISO3166-1": "AA", "name": "Aland"}},
+        {"type": "area", "id": 3600000004,
+         "tags": {"admin_level": "4", "ISO3166-2": "AA-W", "name": "West"}}]  # fmt: skip
+EAST = [{"type": "area", "id": 3600000005,
+         "tags": {"admin_level": "6", "ref:gss": "E06000057", "ISO3166-2": "GB-NBL"}},
+        {"type": "area", "id": 3600000003,
+         "tags": {"admin_level": "2", "ISO3166-1": "BB"}}]  # fmt: skip
+
+
+def _mock_bounds(split: bool = True) -> list[str]:
+    """Boundary ways: one meridian through the middle of the asked box (or none).
+    ``is_in``: west of it country AA and subdivision AA-W, east of it BB and a region."""
+    import re
+
+    seen: list[str] = []
+    mid: list[float] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        q = parse_qs(urlsplit(str(request.url)).query)["data"][0]
+        seen.append(q)
+        if "is_in" not in q:
+            s_, w, n, e = (
+                float(v) for v in re.search(r"way\(r\)\(([-\d.,]+)\)", q).group(1).split(",")
+            )
+            mid[:] = [(w + e) / 2]
+            line = [{"lat": s_ - 1, "lon": mid[0]}, {"lat": n + 1, "lon": mid[0]}]
+            ways = [{"type": "way", "id": 9, **WHO, "geometry": line, "tags": {"name": "x"}}]
+            return httpx.Response(200, json=_response(ways if split else []))
+        elements: list[dict[str, Any]] = []
+        for lat, lon in re.findall(r"is_in\(([-\d.]+),([-\d.]+)\)", q):
+            del lat
+            elements += [*(WEST if float(lon) < mid[0] else EAST), {"type": "count", "id": 0}]
+        return httpx.Response(200, json=_response(elements))
+
+    respx.get(url__startswith=overpass.ENDPOINT).mock(side_effect=handler)
+    return seen
+
+
+@respx.mock
+def test_boundaries_cut_the_box_and_ask_about_each_cell(tmp_path: Path) -> None:
+    seen = _mock_bounds()
+    ctx = make_context(tmp_path)
+    entry = overpass.Overpass().resolve(BOUNDS, ctx)
+    assert [a.id for a in entry.assets] == ["boundaries", "cells"] and len(seen) == 2
+    assert 'rel["boundary"="administrative"]["admin_level"~"^(2|4|5|6)$"]' in seen[0]
+    assert seen[0].endswith("out geom;") and "meta" not in seen[0]  # no contributor data asked
+    assert seen[1].count("is_in(") == 2 and all('[date:"2026-01-01T00:00:00Z"]' in q for q in seen)
+    assert len(entry.query["points"]) == 2 and entry.query["cells_left_out"] == 0
+
+    ways = overpass.read(ctx.cache_root / str(entry.assets[0].path))
+    assert [sorted(w) for w in ways] == [["geometry", "id", "type"]]
+    answers = overpass.read(ctx.cache_root / str(entry.assets[1].path))
+    assert [a["point"] for a in answers] == entry.query["points"]  # west first
+    assert answers[0]["areas"] == [
+        {"id": 3600000002, "admin_level": "2", "iso3166_1": "AA"},
+        {"id": 3600000004, "admin_level": "4", "iso3166_2": "AA-W"},
+    ]
+    assert answers[1]["areas"] == [
+        {"id": 3600000003, "admin_level": "2", "iso3166_1": "BB"},
+        {"id": 3600000005, "admin_level": "6", "iso3166_2": "GB-NBL", "gss": "E06000057"},
+    ]
+    text = (ctx.cache_root / str(entry.assets[1].path)).read_text()
+    assert "Aland" not in text and "Mapper" not in text  # codes only: names change
+
+    # replay: the cache, then the same dated queries about the same points
+    adapter = overpass.Overpass()
+    adapter.acquire(entry, BOUNDS, ctx)
+    assert len(seen) == 2
+    for a in entry.assets:
+        (ctx.cache_root / str(a.path)).unlink()
+    adapter.acquire(entry, BOUNDS, ctx)
+    assert seen[2:] == seen[:2]
+
+
+@respx.mock
+def test_no_boundary_in_the_box_is_one_cell(tmp_path: Path) -> None:
+    seen = _mock_bounds(split=False)
+    entry = overpass.Overpass().resolve(BOUNDS, make_context(tmp_path))
+    assert entry.query["elements"] == {"boundaries": 0, "cells": 1}
+    assert seen[1].count("is_in(") == 1
+
+
+def test_cells_keep_an_enclave_and_answers_must_match_the_points() -> None:
+    box = (0.0, 0.0, 4.0, 2.0)
+    ring = [[1, 0.5], [2, 0.5], [2, 1.5], [1, 1.5], [1, 0.5]]
+    got = overpass.cells([{"geometry": ring}, {"geometry": [[3, -1], [3, 3]]}], box)
+    assert sorted(round(c.area, 6) for c in got) == [1.0, 2.0, 5.0]  # enclave, east, the rest
+    assert all(c.covers(shapely.Point(overpass.cell_point(c))) for c in got)
+    assert overpass.cells([{"geometry": [[9, 9], [9.5, 9.5]]}], box)[0].area == 8.0  # outside
+    with pytest.raises(overpass.OverpassError, match="answers"):
+        overpass.clean("cells", {"elements": [{"type": "count"}]}, [(0, 0), (1, 1)])
+    with pytest.raises(overpass.OverpassError, match="more answers"):
+        overpass.clean("cells", {"elements": [{"type": "count"}, {"type": "count"}]}, [(0, 0)])
+
+
+def test_the_boundaries_source_is_described_and_in_no_shipped_profile() -> None:
+    root = Path(__file__).resolve().parents[4] / "config" / "sources"
+    d = load_descriptors(root / "defaults.yml")["osm.boundaries"]
+    assert d["adapter"] == "overpass" and d["role"] == "osm_boundaries" and d["required"] is False
+    assert d["licence"] == "ODbL-1.0" and d["params"] == {"levels": [2, 4, 5, 6]}
+    for profile in sorted((root / "profiles").glob("*.yml")):
+        assert "osm.boundaries" not in profile.read_text(), profile.name

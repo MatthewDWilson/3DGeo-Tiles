@@ -10,6 +10,10 @@ module turns that into two tables and says how well they join to the Overture re
 - ``osm_areas``: ``osm_type`` (``w`` or ``r``), ``osm_id``, ``osm_version``, ``tags``
   and the outline ``geometry`` in the processing CRS (read by landmark looks, ADR 0133).
 
+- ``osm_boundaries`` (ADR 0142, from the ``osm_boundaries`` source): the pieces of the
+  area by ``iso3166_1``, ``iso3166_2``, ``iso3166_2_local`` and ``gss``, with
+  ``piece_id`` and ``geometry``.
+
 An Overture record names its OpenStreetMap object in ``sources[].record_id``, e.g.
 ``w1014538528@8`` (way 1014538528, version 8), so the join is by id.
 """
@@ -169,6 +173,82 @@ def areas_table(rows: Sequence[Mapping[str, Any]], crs_name: str) -> Any:
         }
     )
     return tbl.replace_schema_metadata({b"geo": geo_metadata(gdf)})
+
+
+def boundary_rows(
+    ways: Iterable[Mapping[str, Any]],
+    answers: Iterable[Mapping[str, Any]],
+    bbox: Iterable[float],
+) -> list[dict[str, Any]]:
+    """The pieces of the box by country, subdivision and region (ADR 0142), in CRS84.
+
+    The box is cut into cells by the boundary lines, as the source did; each cell
+    takes the codes of the answer whose point lies in it: ``iso3166_1`` from a level-2
+    area, ``iso3166_2`` from a level-4 one, and from the deepest other area that has
+    one ``iso3166_2_local`` (a county or department code) and ``gss`` (a United Kingdom
+    ``ref:gss``); ``None`` where there is none. Cells with the same
+    three codes are merged into one piece. A cell that was not asked about (over the
+    source's limit) is left out. Sorted by the piece's representative point, which
+    gives ``piece_id``.
+    """
+    from shapely.geometry import Point
+
+    from three_dgeo_tiles.sources import overpass
+
+    want = {"iso3166_1": "iso3166_1", "iso3166_2": "iso3166_2"}
+    want.update({"iso3166_2_local": "iso3166_2", "gss": "gss"})
+    level = {"iso3166_1": ("2",), "iso3166_2": ("4",)}
+    found = overpass.cells(ways, bbox)
+    groups: dict[tuple[str | None, ...], list[Any]] = {}
+    for ans in answers:
+        pt = Point(ans["point"])
+        cell = next((c for c in found if c.covers(pt)), None)
+        if cell is None:
+            continue
+        codes = tuple(_code(ans["areas"], key, level.get(col)) for col, key in want.items())
+        groups.setdefault(codes, []).append(cell)
+    rows = []
+    for codes, members in groups.items():
+        geom = shapely.union_all(members)
+        pt = geom.representative_point()
+        rows.append({**dict(zip(want, codes, strict=True)), "geometry": geom, "_at": (pt.x, pt.y)})
+    rows.sort(key=lambda r: r["_at"])
+    return [
+        {"piece_id": i, **{k: v for k, v in r.items() if k != "_at"}} for i, r in enumerate(rows)
+    ]
+
+
+def boundaries_table(rows: Sequence[Mapping[str, Any]], crs_name: str) -> Any:
+    """The ``osm_boundaries`` GeoParquet table. ``rows`` hold geometry in ``crs_name``."""
+    import geopandas as gpd
+    import pyarrow as pa
+
+    from three_dgeo_tiles.features.stage import geo_metadata
+
+    geoms = [r["geometry"] for r in rows]
+    gdf = gpd.GeoDataFrame(
+        {"piece_id": [r["piece_id"] for r in rows]}, geometry=geoms, crs=crs_name
+    )
+    tbl = pa.table(
+        {
+            "piece_id": pa.array([r["piece_id"] for r in rows], pa.int32()),
+            "iso3166_1": pa.array([r["iso3166_1"] for r in rows], pa.string()),
+            "iso3166_2": pa.array([r["iso3166_2"] for r in rows], pa.string()),
+            "iso3166_2_local": pa.array([r["iso3166_2_local"] for r in rows], pa.string()),
+            "gss": pa.array([r["gss"] for r in rows], pa.string()),
+            "geometry": pa.array(shapely.to_wkb(geoms).tolist(), pa.binary()),
+        }
+    )
+    return tbl.replace_schema_metadata({b"geo": geo_metadata(gdf)})
+
+
+def _code(areas: Sequence[Mapping[str, Any]], key: str, levels: tuple[str, ...] | None) -> Any:
+    """The code ``key`` of the area at one of ``levels``, or with ``None`` of the
+    deepest area below level 4 (areas are sorted by level, then id)."""
+    if levels:
+        return next((a[key] for a in areas if a["admin_level"] in levels and key in a), None)
+    local = [a for a in areas if a["admin_level"] not in ("2", "3", "4") and key in a]
+    return local[-1][key] if local else None
 
 
 def join_stats(
