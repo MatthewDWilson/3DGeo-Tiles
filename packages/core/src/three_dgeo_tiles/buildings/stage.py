@@ -42,6 +42,7 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import colour, landmarks
+from three_dgeo_tiles.buildings import parapet as parapet_mod
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings import templates as tpl_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
@@ -1070,6 +1071,38 @@ def _door_parts(
     return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.tile(rgba, (6, 1))
 
 
+def parapet_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    """The parapet recorded in a building's ``style_choices`` (ADR 0133), or None."""
+    sc = row.get("style_choices")
+    if not sc:
+        return None
+    v = (json.loads(sc) if isinstance(sc, str) else sc).get("parapet")
+    return v if isinstance(v, Mapping) and v.get("form") == "crenellated" else None
+
+
+def _parapet_parts(
+    row: Mapping[str, Any],
+    mesh: TriMesh,
+    anchor: Anchor,
+    transformer: Any,
+    stats: list[dict[str, Any]] | None,
+) -> tuple[FloatArray, FloatArray] | None:
+    """ENU positions (3k, 3) and normals (3k, 3) of the building's parapet (ADR 0137),
+    or None. Drawing only: the mesh, the companion and the city model are unchanged.
+    ``stats`` (the stage's QA) gains one entry per building that asked for one."""
+    spec = parapet_spec(row)
+    if stats is None or spec is None or row.get("_official"):
+        return None
+    tris, st = parapet_mod.parapet_triangles(mesh, mesh_outline(mesh), spec, row.get("_party"))
+    stats.append({"feature_id": row["feature_id"], **st})
+    if not len(tris):
+        return None
+    p = nztm_to_enu(tris.reshape(-1, 3), anchor, transformer).reshape(-1, 3, 3)
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n = n / np.linalg.norm(n, axis=1, keepdims=True)
+    return p.reshape(-1, 3), np.repeat(n, 3, axis=0)
+
+
 def _tile_glb(
     path: Path,
     items: list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]],
@@ -1079,8 +1112,12 @@ def _tile_glb(
     texturing: Texturing | None = None,
     encoding: GltfEncoding | None = None,
     door: Mapping[str, Any] | None = None,
+    parapets: list[dict[str, Any]] | None = None,
 ) -> tuple[Box, int]:
     """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id.
+
+    With ``parapets`` (a list that gains one QA entry per building), buildings whose
+    look has a parapet get it drawn in the wall colour (ADR 0137).
 
     With ``texturing``, walls carry the facade texture of their group over the facade
     colour, and roofs the procedural texture of their pattern over the roof colour
@@ -1089,7 +1126,9 @@ def _tile_glb(
     """
     items = sorted(items, key=lambda t: t[0]["feature_id"])
     if texturing is not None:
-        return _textured_tile_glb(path, items, anchor, transformer, texturing, encoding, door)
+        return _textured_tile_glb(
+            path, items, anchor, transformer, texturing, encoding, door, parapets
+        )
     pos, nrm, col, fids = [], [], [], []
     for i, (row, mesh, roof) in enumerate(items):
         if row.get("_official"):
@@ -1114,6 +1153,13 @@ def _tile_glb(
             nrm.append(dp[1])
             col.append(dp[2])
             fids.append(np.full(6, i, dtype=np.int64))
+        pa = _parapet_parts(row, mesh, anchor, transformer, parapets)
+        if pa is not None:
+            wall_rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
+            pos.append(pa[0])
+            nrm.append(pa[1])
+            col.append(np.tile(wall_rgba, (len(pa[0]), 1)))
+            fids.append(np.full(len(pa[0]), i, dtype=np.int64))
     specs, boxes = _official_specs(items, anchor, transformer, material.roughness)
     if pos:
         enu_all = np.concatenate(pos)
@@ -1143,6 +1189,7 @@ def _textured_tile_glb(
     tx: Texturing,
     encoding: GltfEncoding | None = None,
     door: Mapping[str, Any] | None = None,
+    parapets: list[dict[str, Any]] | None = None,
 ) -> tuple[Box, int]:
     keys = [
         "walls", *(f"walls-{g}" for g in sorted(tx.groups)),
@@ -1202,6 +1249,15 @@ def _textured_tile_glb(
             else:
                 rgba = np.asarray(roof)
             d["col"].append(np.tile(rgba.astype(np.uint8), (3 * k, 1)))
+        pa = _parapet_parts(row, mesh, anchor, transformer, parapets)
+        if pa is not None:  # plain wall: the facade colour at the texture's blank spot
+            d = parts[wall_key]
+            d["pos"].append(pa[0])
+            d["nrm"].append(pa[1])
+            d["fid"].append(np.full(len(pa[0]), i, dtype=np.int64))
+            d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(pa[0]), 1)))
+            wall_rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
+            d["col"].append(np.tile(wall_rgba, (len(pa[0]), 1)))
         dp = _door_parts(row, door, anchor, transformer)
         if dp is not None:
             d = parts["doors"]
@@ -1587,6 +1643,11 @@ class BuildingsStage:
                 "max_overhang": TEMPLATE_MAX_OVERHANG,
                 "min_rectangularity": tpl_mod.MIN_RECTANGULARITY,
             }
+            if style.pack_has_parapet:  # ADR 0137: only where a look of the pack has one
+                extra["parapet"] = {
+                    "version": parapet_mod.PARAPET_VERSION,
+                    "max_triangles": parapet_mod.MAX_TRIANGLES,
+                }
         return extra or None
 
     def run(
@@ -2011,6 +2072,10 @@ class BuildingsStage:
                 wall.blank, walls_cfg,
             )  # fmt: skip
 
+        # ADR 0137: parapets are drawn in the near tiles only, and only where a look asks.
+        parapet_qa: list[dict[str, Any]] | None = (
+            [] if any(parapet_spec(r) for r in records) else None
+        )
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):
                 uri = content_uri(cell)
@@ -2018,6 +2083,7 @@ class BuildingsStage:
                     ws.path / uri, tiles[cell], anchor, transformer, material, texturing(cell),
                     encoding=GltfEncoding.from_config(ctx.config.get("gltf")),
                     door=bstyle.get("door") if cell.level == leaf else None,
+                    parapets=parapet_qa if cell.level == leaf else None,
                 )  # fmt: skip
                 contents[cell] = TileContent(uri, box)
                 sizes[uri] = size
@@ -2033,6 +2099,17 @@ class BuildingsStage:
         # §6.6 applies to the roofs roofer reconstructs; official roofs get their own row
         # and limit (the human, #54: keep them as published, report the difference).
         qa = self._qa(records, roofer_d, cfg, sizes)
+        if parapet_qa is not None:
+            qa["parapets"] = {
+                "buildings": len(parapet_qa),
+                "drawn": sum(e["triangles"] > 0 for e in parapet_qa),
+                "length_m": round(sum(e["length_m"] for e in parapet_qa), 2),
+                "merlons": sum(e["merlons"] for e in parapet_qa),
+                "plain_runs": sum(e["plain"] for e in parapet_qa),
+                "capped": sum(bool(e["capped"]) for e in parapet_qa),
+                "triangles": sum(e["triangles"] for e in parapet_qa),
+                "by_building": sorted(parapet_qa, key=lambda e: e["feature_id"]),
+            }
         oq = cfg["qa"].get("roof_dsm_official_median_abs_m", 1.0)
         off_med = float(np.median(official_d)) if len(official_d) else None
         qa["summary"]["roof_dsm_official_median_abs_m"] = (

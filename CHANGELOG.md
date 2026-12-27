@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.202.0] — 2026-12-27
+
+- Crenellated parapets (workstream H, ADR 0137; the first part of facade detail): a landmark look's `parapet` (ADR 0133) is drawn as battlements along the level outer wall tops of flat roof parts, in the near building tiles, in the wall colour. At most 4,000 extra triangles a building. Drawing only: the building's mesh, height, companion row and city model are unchanged. The buildings fingerprint changes only for a pack whose landmark looks have a parapet; no shipped style names a pack.
+
 ## [0.201.0] — 2026-12-27
 
 - Refactor: `buildings.walls.fitted_wall_spans` returns the wall faces, bays and storeys that the facade fitting of ADR 0078 uses, so that balconies can be placed on the window bays (workstream H, facade detail). `fitted_wall_uv` is built on it and gives the same texture coordinates as before (tested bit for bit). No product change.

@@ -40,7 +40,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 | LiDAR intensity for markings | research, not used yet | ADR 0119, under Alternatives |
 | Kerbs from ground LiDAR points | research, no code in the repository | none |
 | Street widths measured from the ground model | merged (0.170.0); on by default at the owner's direction | ADR 0128 |
-| Facade detail | not started (it is step 4 of the building style packs) | ADR 0115, ADR 0118 |
+| Facade detail | started: crenellated parapets, open pull request waiting for the owner; balconies and the base band next | ADR 0115, ADR 0118, ADR 0137 (proposed) |
 | Kerbside parking strips | merged (0.196.0); step 1 of four the owner approved | ADR 0129 |
 | Driveways | not started: waits for the owner's key for the land parcels source | none |
 | Small ground relief and kerbs from LiDAR breaklines | research, see the two sections on kerbs and street widths | none |
@@ -650,19 +650,28 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Not seen in a product yet:** seasonal heads, the photo cards, and any site outside New Zealand.
 - **Rings** of hummock grass are not a clump form yet.
 
-## Facade detail (not started)
+## Facade detail (started: parapets)
 
 ### What it does
 
-- Plan section H lists facade detail as the last part of H3. Nothing is built.
+- Plan section H lists facade detail as the last part of H3.
+- **Parapets (ADR 0137, open pull request):** a landmark look's `parapet` is drawn as battlements along the level outer wall tops of flat roof parts, in the near tiles, in the wall colour. Evidence: `evidence/street-realism/parapets/pairs.jpg` (on the pull request's branch).
 - Since then the building style packs (ADR 0115, workstream I) have set the order: this workstream writes the facade renderer as step 4, after the pack format and the packs themselves.
 
 ### Findings
 
 - **From the roof trial (ADR 0118):** relief finer than about 0.5 m is invisible from the street. Tangents are required by the validator and cost as much as the maps. The tangent derivation from texture coordinates on branch `h3-roof-normals` works for walls as it stands.
 
+- **Parapets are cheap.** Tried on 39 real buildings at Christchurch 500 m: 1,600 merlons on 3.6 km of wall top cost 22,654 triangles and 381 KB, about 17 KB per 1,000 triangles. No building reached the cap of 4,000.
+- **Real roof meshes split a wall top into many short edges.** Joining them into runs before fitting merlons is what makes the battlements even.
+- **Adding to the drawing, not to the mesh,** keeps the measured height, the storey fitting and the city model unchanged.
+
 ### Limitations and open questions
 
+- **No castle has been built yet.** The parapet was tried with a test entry on city buildings. A site with a mapped castle and LiDAR is needed to see the real case.
+- **Broken roofs look busy:** many small roof parts give many short runs and plain blocks.
+- **Party walls** are known only in textured styles, and sloping wall tops get no parapet.
+- **A measured roof edge may already be the top of a real parapet,** so drawn battlements can stand up to their own height too tall there. Accepted for castles; plain parapets will be drawn only where the roof is not measured (ADR 0138, proposed).
 - **A compact tangent encoding** is to be proposed to the Phase 2 agent first.
 - **Measure first:** the facade renderer gets the same before and after views and size table before any normal map is proposed to the owner.
 - **What the packs ask of the renderer** is listed in the building styles findings, `reference/building-styles/FINDINGS.md`, section 5: the contrasting base band, balconies, cladding patterns, a stone material generator, Sana'a's gypsum tracery, and the owner's two window rules (no window above the line where the roof slope begins unless it is whole, and no window against the front door). Those items are this workstream's to build.
@@ -728,7 +737,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - [ ] Wires: break into dashes beyond about 80 m, measured on one site, no transmission towers.
 - [ ] Gates: one width per model, always closed, gates in parcel-inferred fences are not opened, opening width kept in step with the gate model by hand.
 - [ ] Compact tangent encoding, to be proposed to the Phase 2 agent before facade normal maps.
-- [ ] Facade detail is not started. Its list of wanted features is in `reference/building-styles/FINDINGS.md`, section 5.
+- [ ] Facade detail: parapets are written (ADR 0137). Balconies, the base band and the ground floor are not. The list of wanted features is in `reference/building-styles/FINDINGS.md`, section 5.
 - [ ] Driveways are not started. They wait for the owner's key for the land parcels source. Until then a kerb has no opening and a rule lamp can stand at an unmapped driveway.
 - [ ] Paved-ground detail from LiDAR intensity (dense surveys only) and from mapped surface tags: named as better sources, not built.
 - [ ] Orthophoto detail was not tested on a site with large, clean paved areas.
