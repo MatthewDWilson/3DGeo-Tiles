@@ -61,3 +61,27 @@ Fortified gates (`historic=city_gate`) take the castle look too: Carlisle Castle
 - **Default output unchanged:** a build without a pack never reads the file, and the default output is unchanged. This is not an output contract change (plan §5.4 to §5.6).
 - **Order of work:** the Phase 2 agent's loader and schema come first. The workstream I agent's looks and tests follow on that branch.
 - **Testing:** a test lists the shipped generic entries, as `SHIPPED_LANDMARKS` does for packs.
+
+## Amendment, 28 December 2026: more generic looks, and regional looks in country packs
+The owner, on the agent hub (#41, 16:40 UTC 27 December 2026): "I would include the Japanese castles, chateau and mansions … Yes, please split the temples and mosque roofs." On Greek churches: "if we add it to the Greece country pack, it would override the generic when used, correct?" Yes: a pack's own entry comes first.
+- **New generic entries:**
+  - `japanese-castle` (`castle_type=shiro`): white plaster and black boarding over a stone base, grey tile roofs in tiers.
+  - `country-house` (`castle_type` chateau or mansion): pale stone, render and brick under slate or plain tile, often mansard.
+
+  The `castle` entry keeps excluding these types, so they reach their own looks. Stately homes, manors and palaces stay excluded and take their class look.
+- **Splits through country packs:** where a type's look depends on the region, the country and regional packs carry their own entry, which wins over the generic one. The generic entry stays as the fallback everywhere else.
+
+| entry | packs |
+|---|---|
+| `temple-east-asia` | China (country and six regions), Japan, Korea, Taiwan, Viet Nam |
+| `temple-theravada` | Thailand, Myanmar, Laos, Cambodia, Sri Lanka |
+| `temple-south-asia` | India (country and seven regions), Nepal |
+| `temple-himalayan` | `chn-tibet`, `ind-himalaya` |
+| `mosque-ottoman` | Türkiye, Bosnia and Herzegovina, Albania, North Macedonia, Bulgaria |
+| `mosque-tajug` | Indonesia, Malaysia |
+| `mosque-sahel` | Mali, Burkina Faso |
+| `church-greek` | Greece |
+
+- **Colours:** the temple and mosque entries use the Commons readings of the generic photo check for their region (`docs/reference/building-styles/photos/LM-TEMPLE.md`, `LM-MOSQUE.md`). `temple-himalayan`, `japanese-castle`, `country-house` and `church-greek` are judgement.
+- **Shapes:** domes, towers, gopurams and spikes come from the LiDAR shape or not at all. The looks give colours and materials only, as before.
+
