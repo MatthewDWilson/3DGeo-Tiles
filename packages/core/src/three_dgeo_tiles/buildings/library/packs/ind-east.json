@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ind-east",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "ind-east",
  "name": "East India: Bengal, Odisha and the Chota Nagpur plateau",
  "description": "West Bengal, Odisha, Jharkhand and the Andaman and Nicobar Islands: mud houses on raised plinths under steep thatch and tile roofs in the villages, tiled and sheet-roofed brick houses, flat-roofed concrete towns, and the old flat-roofed brick townhouses of Kolkata.",
  "evidence": {
   "survey": "docs/reference/building-styles/IND-REGIONAL.md",
   "confidence": "low",
-  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-east, survey confidence low) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: mud, bamboo, grass or wood walls on 57% of census houses in Jharkhand and 54% in Odisha (ind-1) raise the mud house to 0.30 (the country's generic mud house, 0.12, is replaced by the Bengal mud house on a plinth); tiles on 50% of houses in Jharkhand (ind-1) keep the tiled house at the country's 0.17; the stone house is dropped (stone walls about 3%, judgement); the other house looks keep the country's proportions. Farm: the same census shares raise the tiled farmhouse (0.20 to 0.25) and the mud-and-thatch hut (0.12 to 0.20); the size of the rise is judgement. Rows: the Kolkata townhouse takes the place and weight of the southern street house, and the builder floor is dropped, both as absent; the rest keep the country's proportions. West Bengal was not read; the Andaman and Nicobar Islands have no evidence of their own. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-east, survey confidence low) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: mud, bamboo, grass or wood walls on 57% of census houses in Jharkhand and 54% in Odisha (ind-1) raise the mud house to 0.30 (the country's generic mud house, 0.12, is replaced by the Bengal mud house on a plinth); tiles on 50% of houses in Jharkhand (ind-1) keep the tiled house at the country's 0.17; the stone house is dropped (stone walls about 3%, judgement); the other house looks keep the country's proportions. Farm: the same census shares raise the tiled farmhouse (0.20 to 0.25) and the mud-and-thatch hut (0.12 to 0.20); the size of the rise is judgement. Rows: the Kolkata townhouse takes the place and weight of the southern street house, and the builder floor is dropped, both as absent; the rest keep the country's proportions. West Bengal was not read; the Andaman and Nicobar Islands have no evidence of their own. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of some looks were then checked against Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/IND-EAST.md), applied at half share as cell-grid readings; the other colours are still judgement or the country pack's."
  },
  "no_lidar": {
   "detached_house": {
@@ -187,11 +187,11 @@
      "palette": [
       {
        "colour": "#b08a62",
-       "weight": 0.35
+       "weight": 0.18
       },
       {
        "colour": "#c9a57a",
-       "weight": 0.25
+       "weight": 0.18
       },
       {
        "colour": "#9a8f80",
@@ -199,11 +199,23 @@
       },
       {
        "colour": "#e8e2d2",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#b29976",
+       "weight": 0.13
+      },
+      {
+       "colour": "#8a7058",
+       "weight": 0.13
       },
       {
        "colour": "#8a6a4a",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#6a4a3c",
+       "weight": 0.05
       }
      ]
     },
@@ -244,15 +256,31 @@
      "fallback_palette": [
       {
        "colour": "#9a8660",
-       "weight": 0.5
-      },
-      {
-       "colour": "#7d6c4c",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#9b5a40",
-       "weight": 0.2
+       "weight": 0.18
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8c8278",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a7660",
+       "weight": 0.13
+      },
+      {
+       "colour": "#6f645e",
+       "weight": 0.07
+      },
+      {
+       "colour": "#8a8c8e",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.9
@@ -350,19 +378,23 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.25
+       "weight": 0.23
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#c47a5c",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#8c8278",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.8
@@ -1198,15 +1230,11 @@
      "palette": [
       {
        "colour": "#e6d29a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e8e2d2",
        "weight": 0.25
       },
       {
-       "colour": "#c97a5a",
-       "weight": 0.15
+       "colour": "#e8e2d2",
+       "weight": 0.2
       },
       {
        "colour": "#d9a8a0",
@@ -1214,7 +1242,23 @@
       },
       {
        "colour": "#b9c9b0",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#c97a5a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c8b088",
+       "weight": 0.07
+      },
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a08a88",
+       "weight": 0.05
       }
      ]
     },
@@ -3254,19 +3298,23 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.25
+       "weight": 0.23
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#c47a5c",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#8c8278",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.7

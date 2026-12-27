@@ -1,6 +1,6 @@
 {
  "files": {
-  "VERSION": "8c4f709e958791f38fd4d06c953c9182f61a05abbc45508e281b907f08b52210",
+  "VERSION": "e0ccf7913110f807adecc59be43ce6fb334f82a8a7f70f70fbbba34bf1eeaaf2",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
   "national/bra.json": "e9763836d1ad611232c905a9f433efb7dc234cf9b51519777531c135dec1540c",
@@ -114,15 +114,15 @@
   "packs/hti-country.json": "4c855055a3fd78b81903c2098541dff706c3ec04f4aea321ff02af89008fcc95",
   "packs/hun-country.json": "78865b00db0f14d64caee1d00fbc8cf82f46923d62d682550a85894d5a26471b",
   "packs/idn-country.json": "f5b53500ad9f5a6d29525ef1d79cf9d646937802f10086b98746e292e1964ac2",
-  "packs/ind-central.json": "c7e18e478abfb4d6e40f579bf60da663639e04eb7d7ea8bfb295ab6158c9aba5",
+  "packs/ind-central.json": "6be66e1a37d4674a296eb7922ab78a50d1dd1e8077bfa67126013296f46ac4fb",
   "packs/ind-country.json": "6d3075b3dc34920354c6785458da2514970d1ae3d15e2262da776cffe31d76e6",
-  "packs/ind-east.json": "a80f4afb004b8bb715712f9923075f738a5cf5975f518ecebe0b4907242bfe6b",
-  "packs/ind-gangetic.json": "b321740971df75075be045f0f85e1cdbee5271ab6be7719441632fd39ddd6950",
-  "packs/ind-himalaya.json": "c981ce0946f79c94ac6b7ad2d349dca1195f9205e231da229a7318251285d6a2",
-  "packs/ind-north-east.json": "e439a181054719f44addf64dfc106e565d1889e002215d2b324244487774bf03",
-  "packs/ind-north.json": "686d8ce9bde12830f2b1bbcb8cdacfde14c058805090ce88b9acec34d4879388",
-  "packs/ind-south.json": "c1483750febe61f2d3817d83c5e7b987b0037eccf90faa5d3009b3fc6815a7c9",
-  "packs/ind-west.json": "1c0c7e4f54dbdf77ea6470d7c12acdb9593d2c7166c8a749c6cde8dbe4011c6d",
+  "packs/ind-east.json": "044128ff1975372d6791024751d2d3bd30e85cdb55722d76573dc4308eecce40",
+  "packs/ind-gangetic.json": "4e2244e4d3cb8cc8b19161fa504174f84a704fe3a3d44bd1e9f1bb23bb9dea9b",
+  "packs/ind-himalaya.json": "5260b49d656bd6e8b822a7dd380e0c8a2724b59afcb2b62d2e55ff3c6279b94c",
+  "packs/ind-north-east.json": "7d896f0187a862e6d1f20cc652284348964bb4f6a31d31dabd03e88dfd7b59bc",
+  "packs/ind-north.json": "721d8062bb0bdb32206e00ba9bae1a204d39c2472f6ac323d317dd319af9ec90",
+  "packs/ind-south.json": "430488209b1b9b0e380c6b5101563cb235ebbdc4575194968fca14a03be645dc",
+  "packs/ind-west.json": "cfc119712e22269d938c615d46885de6d68eda4e120d9b9177910b01892713b4",
   "packs/irl-country.json": "c58b2cb2eb32244ba5d8f7da4bd746a0f989a793b7ce5ef5053f2577d0e6671f",
   "packs/irn-country.json": "da61f059c6ce508078a870982c1d5f1b90371943c4fd375255a76ca9663b47b5",
   "packs/irq-country.json": "2c273559e2c449a9ef434598c0118a740962a318a2c3d26fca36c542547eeb6e",
@@ -229,5 +229,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.31.0"
+ "version": "0.32.0"
 }

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ind-south",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "ind-south",
  "name": "South India and the west coast",
  "description": "Karnataka, Kerala, Tamil Nadu, Andhra Pradesh, Telangana, Puducherry, Lakshadweep and Goa: brightly painted plastered houses under flat concrete roofs on the Deccan and in Tamil Nadu, laterite and plastered houses under steep hipped Mangalore-tile roofs on the coast, agraharam and tiled street rows, and the most flats outside Mumbai.",
  "evidence": {
   "survey": "docs/reference/building-styles/IND-REGIONAL.md",
   "confidence": "low",
-  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-south, survey confidence medium) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: tiles on 49% of census houses in Goa, 37% in Kerala and 33% in Karnataka, and mortared stone (laterite) walls on 63% in Goa and 48% in Kerala (ind-1), moved forward in the regional survey to tiles 0.25 and stone 0.18, give the tiled looks 0.25 (plastered tiled house 0.13, new laterite tiled house 0.12) and the stone-walled looks 0.18 (laterite house 0.12, flat-roofed stone house 0.06); the split is judgement. The mud house is dropped (mud walls about 3%); the single-storey house is replaced by the brightly painted one with the same form; the four looks the census does not split keep the country's proportions. Farm: the tile shares raise the tiled farmhouse from 0.20 to 0.26. Tamil Nadu, Andhra Pradesh and Telangana were not read. Over half of urban households in Andhra Pradesh (with Telangana) lived in flats in 2008-09 (ind-1): this bears on how many buildings are flats, not on the apartment looks; the builder floor and the chawl are dropped as absent. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-south, survey confidence medium) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: tiles on 49% of census houses in Goa, 37% in Kerala and 33% in Karnataka, and mortared stone (laterite) walls on 63% in Goa and 48% in Kerala (ind-1), moved forward in the regional survey to tiles 0.25 and stone 0.18, give the tiled looks 0.25 (plastered tiled house 0.13, new laterite tiled house 0.12) and the stone-walled looks 0.18 (laterite house 0.12, flat-roofed stone house 0.06); the split is judgement. The mud house is dropped (mud walls about 3%); the single-storey house is replaced by the brightly painted one with the same form; the four looks the census does not split keep the country's proportions. Farm: the tile shares raise the tiled farmhouse from 0.20 to 0.26. Tamil Nadu, Andhra Pradesh and Telangana were not read. Over half of urban households in Andhra Pradesh (with Telangana) lived in flats in 2008-09 (ind-1): this bears on how many buildings are flats, not on the apartment looks; the builder floor and the chawl are dropped as absent. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of some looks were then checked against Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/IND-SOUTH.md), applied at half share as cell-grid readings; the other colours are still judgement or the country pack's."
  },
  "no_lidar": {
   "detached_house": {
@@ -187,32 +187,48 @@
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#ecd27a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#cfe0c8",
+       "colour": "#f3f0e8",
        "weight": 0.17
       },
       {
-       "colour": "#a9c8dc",
-       "weight": 0.15
+       "colour": "#cfe0c8",
+       "weight": 0.14
       },
       {
        "colour": "#e6c3c3",
-       "weight": 0.15
+       "weight": 0.14
       },
       {
-       "colour": "#f3f0e8",
-       "weight": 0.15
+       "colour": "#a9c8dc",
+       "weight": 0.13
+      },
+      {
+       "colour": "#ecd27a",
+       "weight": 0.09
       },
       {
        "colour": "#efe6cf",
-       "weight": 0.1
+       "weight": 0.08
+      },
+      {
+       "colour": "#e0b860",
+       "weight": 0.06
       },
       {
        "colour": "#c9a0d0",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#d8d6d0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#e0a070",
+       "weight": 0.05
+      },
+      {
+       "colour": "#b890c8",
+       "weight": 0.04
       }
      ]
     },
@@ -654,19 +670,35 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.22
+      },
+      {
+       "colour": "#a8806a",
+       "weight": 0.18
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
        "colour": "#c47a5c",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#9a7060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7d6755",
+       "weight": 0.07
+      },
+      {
+       "colour": "#a19b94",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.8
@@ -754,19 +786,35 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.4
+       "weight": 0.28
+      },
+      {
+       "colour": "#a8806a",
+       "weight": 0.17
       },
       {
        "colour": "#b86a48",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#9a7060",
+       "weight": 0.1
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.15
+       "weight": 0.08
+      },
+      {
+       "colour": "#7d6755",
+       "weight": 0.07
+      },
+      {
+       "colour": "#a19b94",
+       "weight": 0.07
       }
      ],
      "eaves_m": 1.0
@@ -1338,19 +1386,35 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.22
+      },
+      {
+       "colour": "#a8806a",
+       "weight": 0.18
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
        "colour": "#c47a5c",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#9a7060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7d6755",
+       "weight": 0.07
+      },
+      {
+       "colour": "#a19b94",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.6
@@ -3230,19 +3294,35 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.22
+      },
+      {
+       "colour": "#a8806a",
+       "weight": 0.18
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
        "colour": "#c47a5c",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#9a7060",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7d6755",
+       "weight": 0.07
+      },
+      {
+       "colour": "#a19b94",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.7
