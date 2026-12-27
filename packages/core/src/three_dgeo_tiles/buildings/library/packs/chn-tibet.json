@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "chn-tibet",
- "version": "0.1.2",
+ "version": "0.2.0",
  "region": "chn-tibet",
  "name": "Tibet, China",
  "description": "Tibet: flat-roofed houses of whitewashed stone and earth with small black-framed windows, one to three storeys round courtyards (54% of households lived on one floor and 41% on two or three in 2010), sloping slate and shingle roofs in the wetter east, concrete village and town houses, very few blocks, and a stock nearly all built since 2000.",
@@ -2998,5 +2998,110 @@
     27
    ]
   }
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "temple-himalayan",
+   "match": {
+    "building": [
+     "temple",
+     "shrine",
+     "monastery"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "temple-himalayan",
+    "label": "Himalayan Buddhist temple or monastery",
+    "weight": 1.0,
+    "eras": "1000-now",
+    "note": "Whitewash and maroon walls with ochre bands and flat roofs with gold trim: Tibetan, Ladakhi and Sikkimese gompas. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours are judgement.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#ece8e0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6e2a24",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9a35a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a8378",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.3
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 3.5,
+     "width": 0.25,
+     "height": 0.35,
+     "sill_m": 1.0,
+     "frame_m": 0.08,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6e2a24",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c08a2e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6e6a62",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5c4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8913c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   }
+  }
+ ]
 }
