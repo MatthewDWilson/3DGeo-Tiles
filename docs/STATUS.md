@@ -576,6 +576,11 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Close views inspected:** merlons are whole, evenly spaced and flush with the wall; none carries a window. Roofs with many small parts look busy.
   - **Fingerprint:** changes only for a pack whose landmark looks have a parapet.
   - **Tests:** 11 unit tests; 335 related unit tests pass.
+- **Balconies on the street front (ADR 0139; facade detail, second part; provisional version; the merge waits for the owner's look).** A look's `balcony.share` is the share of its buildings with balconies. They are drawn on the door's wall face, one to a window bay on each upper storey (a house gets one over the door), open or enclosed, near textured tiles only. The mesh, the heights and the city model are unchanged.
+  - **Measured:** Christchurch 500 m in the Malta pack (a stress test): 43 of 142 buildings drew balconies, 18 got them (280 single, 17 full-width storeys), 7,650 triangles, buildings layer +8.2%, stage 76.8 → 77.7 s. Validator 0 errors, 0 warnings. Canterbury pack: 1 building got them.
+  - **Views inspected:** balconies line up with the bays and floors of the facade texture. Two buildings have them on a narrow end wall, because the door is there.
+  - **Not yet measured:** the triangle cap on a dense apartment site.
+  - **Fingerprint:** changes for a pack with a look whose share is above 0, which is nearly every pack. No shipped style names a pack.
 - **Grass tufts on open ground (ADR 0135; `groundcover` in the style; the owner asked for grasses for very close views on hub #47; he approved the merge and the level 3 and level 5 tiles on 27 December 2026).** A new opt-in stage and layer place the tree library's tuft models (ADR 0132) in the land classes a style lists and beside water.
   - **Species are the style's choice.** The evidence styles follow the M12 agent's table for each site.
   - **Detail in two steps:** a level-3 tile holds the tall clumps and a tenth of the rest; tiles two levels finer (64 m) hold the others and load within about 120 m. This is new in the output contract (plan §5.2 and §5.3), so it is put to the owner with the merge.

@@ -67,6 +67,8 @@ Three things were settled with the other agents before this was written:
 
 - **One rule for how many.** `kind` says "a balcony to every flat", "over the door" or "full-width", and nothing reads it. Many Mediterranean and Latin American terraces have one per window bay, and get one over the door here.
 - **A balcony may hang over a road or footpath,** up to 1.2 m. Only other footprints are kept clear.
+- **The door's face is not always the main front.** Where the door sits on a narrow end wall, the balconies are on that end and the long street side has none (seen on two of the four buildings pictured).
+- **A neighbour within reach removes them.** A balcony is dropped where another footprint, shrunk by 0.3 m, lies in its outline. Small units enclosed by other footprints therefore get none.
 - **Buildings without a door get none:** the style must draw doors, and the building must have found a street side.
 - **Untextured styles draw none.**
 - **Not drawn:** balusters, glass, arches, columns, corbels, loggias cut into the wall, verandas over the footpath, and balconies on side or rear walls.
@@ -74,4 +76,31 @@ Three things were settled with the other agents before this was written:
 
 ## Results
 
-To be added from the evidence builds.
+Christchurch, the 500 m central square (142 buildings), built twice with the same style: without the renderer (the parapet branch) and with it. Pictures: `docs/evidence/street-realism/balconies/pairs.jpg`, from the real viewer.
+
+**The Malta pack, as a stress test.** Christchurch's buildings in Maltese looks are not a real place. The pack was chosen because its looks have high shares.
+
+| | Without | With |
+|---|---|---|
+| Buildings that drew balconies | | 43 |
+| Buildings that got them | | 18 |
+| Single balconies | | 280 |
+| Full-width storeys (the cap) | | 17 |
+| Balconies dropped for a neighbour | | 36 |
+| Buildings with none: not clear | | 16 |
+| Buildings with none: one storey | | 9 |
+| Extra triangles (largest building) | | 7,650 (1,344) |
+| Buildings layer, bytes | 1,527,080 | 1,651,720 (+8.2%) |
+| Buildings stage, seconds | 76.8 | 77.7 |
+| Validator | 0 errors, 0 warnings | 0 errors, 0 warnings |
+
+**The Canterbury pack** on the same square: 3 buildings drew balconies, 1 got them (27 balconies, 756 triangles), and 2 had one storey. Central Christchurch's commercial looks rarely have them.
+
+**What the pictures show:**
+
+- The balconies sit on the window bays, one to a bay on each upper storey, and line up with the floors of the facade texture.
+- The rail is a solid panel in the darkened wall colour. From the street it reads as a row of boxes, which is right for rendered concrete balconies and wrong for iron or glass ones.
+- On two buildings the balconies are on a narrow end wall, because the door is there.
+
+**Not yet measured:** the cap on a dense apartment site, and a tile budget there. The largest building here used 1,344 of the 2,000 triangles, and 17 storeys on other buildings fell back to the full-width form.
+

@@ -246,6 +246,13 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Parapets, without and with](parapets/pairs.jpg)
 
+## Balconies on the street front (ADR 0139; a look's `balcony`; 28 December 2026)
+
+- `balconies/pairs.jpg`: three views at Christchurch 500 m in the Malta pack, without and with the balcony renderer. This is a stress test, not a real place: the pack was chosen because its looks have high balcony shares.
+- Products: built on the development workstation on 28 December 2026 from the branches `h9-parapet` (without) and `h12-balconies` (with), and rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Balconies, without and with](balconies/pairs.jpg)
+
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 
 - `groundcover/pairs.jpg`: five views, each without and with tufts. Kaiapoi (a river edge, grassland, and scrub from 8 m), Christchurch 500 m (a river edge) and Porirua (a wetland).
