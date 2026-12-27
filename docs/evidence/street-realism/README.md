@@ -222,6 +222,12 @@ The five models.
 
 ![The five gate models](gates/models.jpg)
 
+## Openings at mapped gates (ADR 0126; `barrier.gate_gap_m`; 26 December 2026)
+
+Porirua with the gates of ADR 0125 drawn, without and with the opening in the mapped fence.
+
+![A fence through its gate, and the fence opened](gate-gaps/pairs.jpg)
+
 ## Orthophoto detail on paved and bare ground: not adopted (ADR 0127; 26 December 2026)
 
 Ground textures seen from above, without and with the photo's fine pattern. It arrives as scraps on cleared lots and as speckle on open ground, and hardly shows from the street.
