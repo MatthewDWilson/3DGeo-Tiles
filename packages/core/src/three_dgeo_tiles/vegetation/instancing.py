@@ -1069,7 +1069,7 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
     "root_models": ("banyan", "mangrove"),
     "clump_models": ("bamboo", "cholla"),
     "tropical_models": ("coconut_palm", "frangipani"),
-    "nz_models": ("pohutukawa_dome",),
+    "nz_models": ("pohutukawa_dome", "ohia"),
     # the iconic species, after the M12 agent's sourced form reports (Forms_iconic)
     "emergent_models": ("ceiba_emergent", "dinizia_emergent", "dipteryx_emergent"),
     "stiltpalm_models": ("socratea_palm", "iriartea_palm"),
