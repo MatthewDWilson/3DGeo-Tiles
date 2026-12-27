@@ -163,7 +163,20 @@ FLOWER_PREFIX = "flower_"
 #: The flower kinds of the M12 agent's flower exports (25 Dec 2026): a photo
 #: ``flower_<kind>.png`` in ``textures.json`` is accepted for these before any model in
 #: ``models.json`` names them. The generated fallback takes the profile's blossom colour.
-FLOWER_KINDS: frozenset[str] = frozenset({"cassia"})
+FLOWER_KINDS: frozenset[str] = frozenset(
+    {
+        "cassia",
+        # the grass heads (grass_models), drawn in their windows
+        "bluestem_little",
+        "grass_rough",
+        "harakeke",
+        "marram",
+        "pampas",
+        "toetoe",
+        "tussock_red",
+        "tussock_silver",
+    }
+)
 #: The emissive term of a flower material, as a share of its own texture
 #: (``emissiveFactor``, with the base-colour texture as ``emissiveTexture``, as the glTF
 #: writer's self-lit materials). Under the scene's lighting the brightest photo texture
@@ -1073,6 +1086,24 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "kapur",
         "chengal",
         "hopea_subcanopy",
+    ),
+    # close-view grass and tussock tufts (owner, hub #47, 26 Dec 2026; m12's target forms)
+    "grass_models": (
+        "alang_alang",
+        "alang_alang_flowering",
+        "bluestem_little",
+        "grass_rough",
+        "harakeke",
+        "harakeke_flowering",
+        "marram",
+        "pampas",
+        "toetoe",
+        "toetoe_flowering",
+        "triodia_hummock",
+        "triodia_hummock_flowering",
+        "tussock_red",
+        "tussock_red_flowering",
+        "tussock_silver",
     ),
 }
 
