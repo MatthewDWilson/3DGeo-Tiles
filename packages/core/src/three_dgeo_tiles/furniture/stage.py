@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -115,6 +116,17 @@ class FurnitureStage:
             fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
         if style_of(ctx).section(SECTION).get("signs") is not None:
             fp["signs"] = rules.SIGNS_VERSION  # only with the key (ADR 0121)
+        if style_of(ctx).section(SECTION).get("gates") is not None:
+            fp["gates"] = rules.GATES_VERSION  # only with the key (ADR 0125)
+        signals = style_of(ctx).section(SECTION).get("signals")
+        if signals is not None:  # only with the key (ADR 0122)
+            # the country map is library data: a change to it must rebuild
+            fp["signals"] = {
+                "version": rules.SIGNALS_VERSION,
+                "model": fm.signal_model(
+                    crs.region().country, signals.get("model"), crs.region().traffic_side
+                ),
+            }
         return fp
 
     def run(
@@ -142,6 +154,9 @@ class FurnitureStage:
         entry = ctx.entry_by_role("infrastructure", required=False)
         records = ov.read_records(ctx.asset_file(entry)) if entry is not None else []
         items = rules.mapped_items(records, spec, aoi, streets, [g for *_, g in lines])
+        # A general model gives way to the one its country uses (ADR 0124).
+        country = crs.region().country
+        items = [replace(it, model=fm.country_model(it.model, country)) for it in items]
 
         sign_spec = spec.get("signs")
         if sign_spec:  # ADR 0121
@@ -151,6 +166,28 @@ class FurnitureStage:
                 for it in rules.sign_items(
                     records, sign_spec, aoi, lines, crs.region().traffic_side
                 )
+                if it.feature_id not in taken
+            ]
+        signal_spec = spec.get("signals")
+        if signal_spec:  # ADR 0122
+            taken = {it.feature_id for it in items}
+            model = fm.signal_model(
+                crs.region().country, signal_spec.get("model"), crs.region().traffic_side
+            )
+            items += [
+                it
+                for it in rules.signal_items(
+                    records, signal_spec, aoi, lines, model, crs.region().traffic_side
+                )
+                if it.feature_id not in taken
+            ]
+        gate_spec = spec.get("gates")
+        if gate_spec:  # ADR 0125
+            taken = {it.feature_id for it in items}
+            ways = rules.way_lines(transport, clip=halo)
+            items += [
+                it
+                for it in rules.gate_items(records, gate_spec, aoi, ways)
                 if it.feature_id not in taken
             ]
         lamp_spec = spec.get("rule_lamps")

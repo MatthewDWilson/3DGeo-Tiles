@@ -2,6 +2,25 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.181.0] — 2026-12-26
+
+- Openings at mapped gates (ADR 0126): the style key `barrier.gate_gap_m` cuts a mapped fence, wall or hedge at each mapped gate within 1 m of it, by one width or by a width for each gate class, with a narrower one for gates on foot ways. No shipped style sets the key, so products are unchanged without it. With it: 59, 2 and 7 openings on the three test sites.
+
+## [0.180.0] — 2026-12-26
+
+- Gates across the way (workstream H, ADR 0125; furniture library 0.6.0): the style key `furniture.gates` puts a mapped gate, barrier arm, block or cycle barrier on the centreline of the way it is mapped on, lying across it. Five new generated models: a pedestrian gate, a vehicle gate (used on ways for vehicles), a lowered barrier arm, a concrete block and a staggered cycle barrier. No shipped style sets the key, so products are unchanged without it. With it: 43 to 97 KB a product on the three test sites. A fence drawn through a gate is not opened yet.
+
+## [0.179.0] — 2026-12-26
+
+- Small street objects (workstream H, ADR 0124; furniture library 0.5.0): 13 new generated models, so that a style can name nine more mapped classes in `furniture.classes`: fire hydrant, post box, drinking water, vending machine, information board, recycling, waste disposal, charging station and street cabinet (and `utility_pole` with the existing power pole). A general model gives way to the model for the country of the build's region (`furniture/library/countries.json`): a hydrant is a yellow cover plate in New Zealand, Britain, Ireland and Australia and a red pillar elsewhere; a post box is a red box on a post by default, a blue box on legs in the United States, a red pillar in Britain and a yellow box in 12 countries. No shipped style names the new classes, so products are unchanged without them. With them: 27 to 154 KB a product on the three test sites.
+
+## [0.178.0] — 2026-12-26
+
+- Traffic signals (workstream H, ADR 0122; furniture library 0.4.0): the style key `furniture.signals` places a signal pole for each approach of a mapped signal, beside the road on the side drivers keep to, facing them. The model follows the country of the build's region (`furniture/library/signals.json`): a generic post by default, a mast arm with yellow heads for the United States (mirrored where traffic keeps left), a backboard with a repeater head for France; a style may override it with `furniture.signals.model`. No shipped style sets the key, so products are unchanged without it. With it: 32 to 46 KB a product on the three test sites.
+
+## [0.177.0] — 2026-12-27
+
+- Building-style survey (workstream I): ADR 0130 answers the survey's eight method questions. The class tables gain three columns, `stock_basis`, `evidence_detail` and `wall_basis`, which the join script checks, filled row by row from each note (1,170, 296 and 171 of 1,498 rows). FINDINGS.md marks the regional packs, step 3 and the method questions done. Documentation and survey tables only.
 ## [0.176.0] — 2026-12-26
 
 - Tree library 1.25.0: a Malaysian rainforest batch of five generated forms (owner, hub #47), from the M12 agent's sourced form report: red meranti and seraya (Shorea), kapur (Dryobalanops), chengal (Neobalanocarpus) and a Hopea subcanopy tree; Anisoptera joins keruing. Taxa 1.19.0.
@@ -53,7 +72,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 - Building styles (workstream I, library 0.24.0): the second photo pass for the Pacific and Sahel packs and four thin New Zealand areas, with half-share colour corrections. Products unchanged unless a style names one of these packs.
 ## [0.163.0] — 2026-12-26
 
-- Documentation (workstream H): `docs/STREET-REALISM-FINDINGS.md`, the findings and limitations of street-level realism in one place, with a checklist for the review at the end. Asked for by the owner. Products unchanged.
+- Documentation (workstream H): `docs/STREET-REALISM-FINDINGS.md`, the findings and limitations of street-level realism in one place, with a checklist for the review at the end. Asked for by the owner. Products unchanged. The OpenStreetMap coverage list now shows `highway=traffic_signals` as optional, and notes that street lamps can also be placed by rule.
 
 ## [0.162.0] — 2026-12-26
 

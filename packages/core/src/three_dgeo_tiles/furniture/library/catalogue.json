@@ -1,6 +1,21 @@
 {
  "_note": "The furniture models, described for people (ADR 0112). Measured values (size, triangles) are checked against the generated models by a unit test.",
  "models": {
+  "barrier_block": {
+   "description": "A concrete block that closes a way to vehicles: 1 m wide (along x), 0.6 m tall, its top narrower than its foot.",
+   "class": "block",
+   "variant": "default",
+   "height_m": 0.6,
+   "width_m": 1.0,
+   "depth_m": 0.6,
+   "triangles": 10,
+   "materials": [
+    "concrete"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
   "bench": {
    "description": "A 1.8 m bench with a timber seat and back on two steel frames.",
    "class": "bench",
@@ -576,6 +591,114 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.2.0"
   },
+  "charging_station": {
+   "description": "A charging post for electric cars: a slim white pedestal with a dark screen, 1.45 m tall.",
+   "class": "charging_station",
+   "variant": "default",
+   "height_m": 1.45,
+   "width_m": 0.24,
+   "depth_m": 0.21,
+   "triangles": 24,
+   "materials": [
+    "glass",
+    "paint_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "cycle_barrier": {
+   "description": "A staggered cycle barrier across a path (along x): two steel hoops 0.95 m wide and 1 m tall, one from each side, 1 m apart along the path.",
+   "class": "cycle_barrier",
+   "variant": "default",
+   "height_m": 1.03,
+   "width_m": 1.86,
+   "depth_m": 1.06,
+   "triangles": 112,
+   "materials": [
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
+  "drinking_fountain": {
+   "description": "A steel drinking fountain: a pedestal with a bowl, 0.95 m tall.",
+   "class": "drinking_water",
+   "variant": "default",
+   "height_m": 0.95,
+   "width_m": 0.34,
+   "depth_m": 0.34,
+   "triangles": 50,
+   "materials": [
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "fire_hydrant": {
+   "description": "A red pillar hydrant, 0.72 m tall, with two side outlets and one at the front.",
+   "class": "fire_hydrant",
+   "variant": "default",
+   "height_m": 0.72,
+   "width_m": 0.32,
+   "depth_m": 0.3,
+   "triangles": 96,
+   "materials": [
+    "sign_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "fire_hydrant_plate": {
+   "description": "An underground hydrant as it shows at the surface: a yellow cover plate, 0.4 m square (New Zealand, Britain, Ireland, Australia).",
+   "class": "fire_hydrant",
+   "variant": "plate",
+   "height_m": 0.02,
+   "width_m": 0.4,
+   "depth_m": 0.4,
+   "triangles": 12,
+   "materials": [
+    "sign"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "gate": {
+   "description": "A closed pedestrian gate across a path (along x): two timber posts 1.1 m apart and a steel leaf of two rails and four bars, 1.2 m tall.",
+   "class": "gate",
+   "variant": "default",
+   "height_m": 1.25,
+   "width_m": 1.2,
+   "depth_m": 0.1,
+   "triangles": 96,
+   "materials": [
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
+  "gate_wide": {
+   "description": "A closed vehicle gate across a way (along x): two timber posts 3.6 m apart and a steel leaf of five rails and three stiles, 1.2 m tall.",
+   "class": "gate",
+   "variant": "wide",
+   "height_m": 1.3,
+   "width_m": 3.8,
+   "depth_m": 0.12,
+   "triangles": 120,
+   "materials": [
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
   "give_way_sign": {
    "description": "A give-way sign: a red triangle with a white centre, point down, on a 2.6 m post.",
    "class": "give_way",
@@ -593,6 +716,39 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.3.0"
   },
+  "information_board": {
+   "description": "An information board: a white panel between two timber posts, 1.9 m tall.",
+   "class": "information",
+   "variant": "default",
+   "height_m": 1.9,
+   "width_m": 1.24,
+   "depth_m": 0.08,
+   "triangles": 36,
+   "materials": [
+    "sign_white",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "lift_gate": {
+   "description": "A lowered barrier arm across a way (along x): a grey cabinet, a white arm 3.6 m long at 1 m with three red bands, and a rest post at its tip.",
+   "class": "lift_gate",
+   "variant": "default",
+   "height_m": 1.1,
+   "width_m": 3.95,
+   "depth_m": 0.34,
+   "triangles": 72,
+   "materials": [
+    "paint_white",
+    "sign_red",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
   "path_lamp": {
    "description": "A 5 m post-top lamp for paths and squares.",
    "class": "street_lamp",
@@ -609,6 +765,70 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.1.0"
   },
+  "post_box": {
+   "description": "A red post box on a post, 1.45 m tall.",
+   "class": "post_box",
+   "variant": "default",
+   "height_m": 1.45,
+   "width_m": 0.44,
+   "depth_m": 0.33,
+   "triangles": 46,
+   "materials": [
+    "dark",
+    "sign_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "post_box_pillar": {
+   "description": "A red pillar box as in Britain: a round pillar with a domed cap, 1.6 m tall.",
+   "class": "post_box",
+   "variant": "pillar",
+   "height_m": 1.6,
+   "width_m": 0.46,
+   "depth_m": 0.46,
+   "triangles": 84,
+   "materials": [
+    "dark",
+    "sign_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "post_box_us": {
+   "description": "A blue collection box as in the USA: a wide body on four legs with a stepped, rounded top.",
+   "class": "post_box",
+   "variant": "us",
+   "height_m": 1.18,
+   "width_m": 0.56,
+   "depth_m": 0.51,
+   "triangles": 96,
+   "materials": [
+    "dark",
+    "paint_blue"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "post_box_yellow": {
+   "description": "A yellow post box on a pedestal, as in France, Germany and much of Europe.",
+   "class": "post_box",
+   "variant": "yellow",
+   "height_m": 1.35,
+   "width_m": 0.48,
+   "depth_m": 0.35,
+   "triangles": 36,
+   "materials": [
+    "dark",
+    "sign"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
   "power_pole": {
    "description": "A 9 m timber pole with one cross-arm and three insulators. No wires.",
    "class": "power_pole",
@@ -624,6 +844,22 @@
    "source": "generator",
    "licence": "CC-BY-4.0",
    "added_in": "0.1.0"
+  },
+  "recycling_bin": {
+   "description": "A green recycling bin with a yellow lid, 1.05 m tall.",
+   "class": "recycling",
+   "variant": "default",
+   "height_m": 1.05,
+   "width_m": 0.64,
+   "depth_m": 0.74,
+   "triangles": 24,
+   "materials": [
+    "bin_green",
+    "sign"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
   },
   "stop_sign": {
    "description": "A stop sign: a red octagon with a white rim on a 2.7 m post. No lettering.",
@@ -642,6 +878,22 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.3.0"
   },
+  "street_cabinet": {
+   "description": "A grey street cabinet on a dark plinth, 1.1 m wide and 1.15 m tall.",
+   "class": "street_cabinet",
+   "variant": "default",
+   "height_m": 1.15,
+   "width_m": 1.14,
+   "depth_m": 0.44,
+   "triangles": 24,
+   "materials": [
+    "dark",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
   "street_lamp": {
    "description": "An 8 m road lamp: a tapered steel post, a 1.5 m arm and a lantern.",
    "class": "street_lamp",
@@ -659,6 +911,97 @@
    "licence": "CC-BY-4.0",
    "added_in": "0.1.0"
   },
+  "traffic_signal": {
+   "description": "A generic traffic signal: a 3.4 m dark post with one three-lens head.",
+   "class": "traffic_signals",
+   "variant": "default",
+   "height_m": 3.44,
+   "width_m": 0.3,
+   "depth_m": 0.18,
+   "triangles": 52,
+   "materials": [
+    "dark",
+    "lens_amber",
+    "lens_green",
+    "lens_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "traffic_signal_fr": {
+   "description": "A signal as in France: a 3.4 m post, the main head on a black backboard with a white edge, and a small repeater head at eye height.",
+   "class": "traffic_signals",
+   "variant": "fr",
+   "height_m": 3.4,
+   "width_m": 0.6,
+   "depth_m": 0.33,
+   "triangles": 106,
+   "materials": [
+    "dark",
+    "lens_amber",
+    "lens_green",
+    "lens_red",
+    "sign_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "traffic_signal_us": {
+   "description": "A signal as in the USA: a 6 m pole with a 7 m mast arm over the road and two yellow heads.",
+   "class": "traffic_signals",
+   "variant": "us",
+   "height_m": 6.0,
+   "width_m": 7.13,
+   "depth_m": 0.26,
+   "triangles": 94,
+   "materials": [
+    "lens_amber",
+    "lens_green",
+    "lens_red",
+    "signal_yellow",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "traffic_signal_us_left": {
+   "description": "The US signal mirrored, for regions that keep left: the mast arm reaches to the driver's right.",
+   "class": "traffic_signals",
+   "variant": "us_left",
+   "height_m": 6.0,
+   "width_m": 7.13,
+   "depth_m": 0.26,
+   "triangles": 94,
+   "materials": [
+    "lens_amber",
+    "lens_green",
+    "lens_red",
+    "signal_yellow",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "vending_machine": {
+   "description": "A white vending machine with a dark window, 1 m wide and 1.83 m tall.",
+   "class": "vending_machine",
+   "variant": "default",
+   "height_m": 1.83,
+   "width_m": 1.0,
+   "depth_m": 0.81,
+   "triangles": 24,
+   "materials": [
+    "glass",
+    "paint_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
   "waste_basket": {
    "description": "A round litter bin, 0.9 m tall.",
    "class": "waste_basket",
@@ -674,6 +1017,22 @@
    "source": "generator",
    "licence": "CC-BY-4.0",
    "added_in": "0.1.0"
+  },
+  "waste_container": {
+   "description": "A large green waste container on wheels with a dark lid, 1.8 m long.",
+   "class": "waste_disposal",
+   "variant": "default",
+   "height_m": 1.25,
+   "width_m": 1.84,
+   "depth_m": 1.14,
+   "triangles": 72,
+   "materials": [
+    "bin_green",
+    "dark"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
   }
  }
 }
