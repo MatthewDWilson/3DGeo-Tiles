@@ -219,3 +219,24 @@ def test_schema_takes_the_key_and_no_shipped_style_sets_it() -> None:
             assert "parking" not in (
                 json.loads(path.read_text()).get("road", {}).get("markings") or {}
             )
+
+
+def test_strips_stop_either_side_of_a_marked_crossing() -> None:
+    import shapely as sh
+
+    from three_dgeo_tiles.transport.markings import Road
+
+    cfg = {"markings": {**SPEC, "parking": True}}
+    rows = {"r1": {"class": "tertiary"}}
+    rs = [Road("r1", LINE, 13.0, 0)]
+    crossing = sh.box(48, -6.5, 52, 6.5)  # a crossing's rectangle, 4 m deep, mid-road
+
+    def marks(crossings: Any) -> Any:
+        out = TransportStage._parking_strips(rows, rs, cfg, {}, {"r1": (6.5, 6.5)}, {}, crossings)
+        return sh.union_all(out["r1"][1])
+
+    plain, cut = marks(None), marks({"r1": [crossing]})
+    # end_clear_m either side, less half a line width: a bay mark may end the strip
+    clear = sh.box(48 - 6 + 0.1, -6.5, 52 + 6 - 0.1, 6.5)
+    assert plain.intersects(crossing) and not cut.intersects(clear)
+    assert cut.area < plain.area  # the bays are set out again in each part

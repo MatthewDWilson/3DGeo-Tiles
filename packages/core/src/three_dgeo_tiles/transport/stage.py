@@ -969,7 +969,9 @@ class TransportStage:
                 crossing_stats["roads"] = len(cross)
                 crossing_stats["polygons"] = sum(len(v) for v in cross.values())
         clear = shapely.union_all([a for v in areas.values() for a in v]) if areas else None
-        strips = TransportStage._parking_strips(rows, roads, cfg, mouths, sides, parking_stats)
+        strips = TransportStage._parking_strips(
+            rows, roads, cfg, mouths, sides, parking_stats, areas
+        )
         if strip_fids is not None:
             strip_fids.update(strips)
         out = {}
@@ -999,11 +1001,13 @@ class TransportStage:
         mouths: Mapping[str, BaseGeometry],
         sides: Mapping[str, tuple[float, float]] | None,
         stats: dict[str, Any] | None,
+        crossings: Mapping[str, Sequence[BaseGeometry]] | None = None,
     ) -> dict[str, tuple[tuple[float, float], list[BaseGeometry]]]:
         """``road id -> ((strip width left, right), marking polygons)`` of the kerbside
         parking strips (ADR 0129): on the at-grade marked streets that were measured, by
         rule; a side without a strip has width 0. Empty unless the style has
-        ``road.markings.parking``.
+        ``road.markings.parking``. A strip stops ``end_clear_m`` either side of a
+        marked crossing on its road (``crossings``: the crossing rectangles by road id).
 
         ``stats`` gets the number of roads with strips, the road length by outcome, and
         ``lopsided_share``: of the length that would get strips (drawn plus lopsided),
@@ -1029,6 +1033,11 @@ class TransportStage:
             length[outcome] = length.get(outcome, 0.0) + float(r.line.length)
             if outcome != parking_mod.DRAWN:
                 continue
+            keep_out = [mouths[r.fid]] if r.fid in mouths else []
+            keep_out += [
+                shapely.buffer(a, float(s["end_clear_m"]), cap_style="flat", join_style="mitre")
+                for a in (crossings or {}).get(r.fid, ())
+            ]
             polys = parking_mod.strip_marks(
                 r.line,
                 r.width,
@@ -1039,7 +1048,7 @@ class TransportStage:
                 line_width=float(spec["line_width_m"]),
                 kerb_inset=float(spec["edge_inset_m"]),
                 at_junction=at_junction[r.fid],
-                mouths=mouths.get(r.fid),
+                mouths=shapely.union_all(keep_out) if keep_out else None,
             )
             if polys:
                 out[r.fid] = ((strip if on[0] else 0.0, strip if on[1] else 0.0), polys)
