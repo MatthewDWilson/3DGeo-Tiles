@@ -115,6 +115,24 @@ def test_schema_accepts_a_landmark_look_and_checks_it() -> None:
         _validate(_pack_with([wrong_mat]))
 
 
-def test_no_shipped_pack_lists_landmark_looks_yet() -> None:
+SHIPPED_LANDMARKS = {"gbr-northern-england": ["fortified-masonry"]}
+
+
+def test_only_the_listed_packs_ship_landmark_looks() -> None:
     for pid in packs.pack_ids():
-        assert "landmark_looks" not in packs.load_pack(pid), pid
+        entries = packs.load_pack(pid).get("landmark_looks", [])
+        assert [e["id"] for e in entries] == SHIPPED_LANDMARKS.get(pid, []), pid
+
+
+def test_gbr_castle_look_skips_ruins_mounds_and_country_houses() -> None:
+    (entry,) = packs.load_pack("gbr-northern-england")["landmark_looks"]
+    assert entry["exclude"]["ruins"] == ["yes"]
+    assert set(entry["exclude"]["castle_type"]) == {
+        "motte",
+        "earthworks",
+        "ringwork",
+        "stately",
+        "manor",
+        "palace",
+    }
+    assert entry["look"]["parapet"]["form"] == "crenellated"
