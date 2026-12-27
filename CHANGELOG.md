@@ -6,6 +6,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Kerbside parking strips (workstream H, ADR 0129; asked for by the owner): the style key `road.markings.parking` marks a parking strip on each side of a street that was measured kerb to kerb and is 10.5 m or wider, with bay marks on tertiary and busier streets. A rule, not an observation; mapped parking on the road record wins where a source gives it. Opt-in: in no shipped style, and the transport layer is unchanged without the key.
 - **For every site on a LiDAR ground model:** the terrain stage cache is invalidated once (measuring version 2), and `street_widths.parquet` gains `left_m` and `right_m`, the measured gutter offsets either side of the mapped centreline. Widths are unchanged.
+- OpenStreetMap tags source (workstream H, ADR 0131; asked for by the owner): the optional source `osm.way_tags` (adapter `overpass`, role `osm_tags`) fetches the allow-listed tags of roads and of buildings and landmark areas from the Overpass API at a date pinned in the lock. The features stage writes them as `osm_tags.parquet` and `osm_areas.parquet`, joined to Overture records by the OpenStreetMap id each record names. Only cleaned content is cached, without contributor details. In no shipped profile; a lock without the source builds as before, with the same features fingerprint.
 
 ## [0.192.0] — 2026-12-27
 

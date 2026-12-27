@@ -58,6 +58,7 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
         "lcz_grid",
         "forest_type_grid",
         "building_register",  # ADR 0076
+        "osm_tags",  # ADR 0131/0133: landmark looks match on OpenStreetMap tags
     ),
     "transport": ("transport", "dem", "geoid"),
     # ADR 0066/0067: the wet-or-dry decision and the dry-bed colour read the imagery

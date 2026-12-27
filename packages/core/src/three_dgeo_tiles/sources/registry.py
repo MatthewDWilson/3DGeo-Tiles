@@ -27,6 +27,7 @@ from three_dgeo_tiles.sources.lds_wfs import LdsWfs
 from three_dgeo_tiles.sources.local_file import LocalFile
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
 from three_dgeo_tiles.sources.modelled_terrain import ModelledTerrain
+from three_dgeo_tiles.sources.overpass import Overpass
 from three_dgeo_tiles.sources.overture import Overture
 from three_dgeo_tiles.sources.stac_api import StacApi
 from three_dgeo_tiles.sources.stac_series import StacSeries
@@ -47,6 +48,7 @@ ADAPTERS: dict[str, Adapter] = {
     "udata": Udata(),
     "tiles3d": Tiles3d(),
     "overture": Overture(),
+    "overpass": Overpass(),
     "local_file": LocalFile(),
     "lds_wfs": LdsWfs(),
     "grid_tiles": GridTiles(),
