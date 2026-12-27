@@ -37,6 +37,10 @@ the same rules, for choosing a regional style where no style is named:
   tests the point against the whole relation, so the answer is exact at the box edge.
   Per area only its id, level and codes (``ISO3166-1``, ``ISO3166-2``, ``ref:gss``)
   are kept. The points are in the lock's ``query``, so the same query is sent again.
+  **This query is not dated:** Overpass answers ``is_in`` from its current areas
+  whatever date is asked (checked 27 December 2026), so the answer is as at the fetch.
+  The cached answer is the record. A later fetch that differs (a code or a boundary
+  changed since) fails like any other changed content.
 
 The lock's ``query`` holds ``date`` (the requested date), ``bbox_crs84`` (the halo
 plus ``params.pad_m``), ``halo_m``, ``pad_m`` and ``elements`` (the number of elements
@@ -80,8 +84,10 @@ LEVELS = (2, 4, 5, 6)
 REGION_FILTERS: tuple[str, ...] = ()
 #: The code kept from a containing area, by the name it has in the cache.
 CODE_KEYS = {"ISO3166-1": "iso3166_1", "ISO3166-2": "iso3166_2", "ref:gss": "gss"}
-#: At most this many cells are asked about, the largest first (one GET carries them).
-MAX_CELLS = 40
+#: At most this many cells are asked about, the largest first.
+MAX_CELLS = 100
+#: Points per ``is_in`` request (the query travels in the URL).
+CELLS_PER_GET = 25
 #: Cells smaller than this share of the box are slivers of the cut, and are left out.
 MIN_CELL_SHARE = 1e-7
 #: Margin added to the halo for the query box (m): a way is returned for the nodes it
@@ -121,7 +127,7 @@ def query_text(
             rels = "".join(f"rel{f}{box};" for f in filters)
             return f"{head}({rels});way(r){box};out geom;"
         areas = "".join(f"area.a{f};" for f in filters)
-        return head + "".join(
+        return f"[out:json][timeout:{int(p.get('timeout_s', 120))}];" + "".join(  # not dated
             f"is_in({lat},{lon})->.a;({areas});out tags;out count;" for lon, lat in p["points"]
         )
     parts = "".join(
@@ -265,9 +271,18 @@ def _file(ctx: Context, desc_id: str, date: str, kind: str, bbox: Iterable[float
 
 class Overpass:
     def _fetch(self, kind: str, bbox: Any, date: str, p: Mapping[str, Any], ctx: Context) -> bytes:
-        url = f"{p.get('endpoint', ENDPOINT)}?data={quote(query_text(kind, bbox, date, p))}"
         ctx.downloads.append(f"overpass:{kind}@{date}")
-        raw = json.loads(ctx.http.get_bytes(url))
+        points = list(p.get("points", ())) if kind == "cells" else []
+        chunks = [points[i : i + CELLS_PER_GET] for i in range(0, len(points), CELLS_PER_GET)]
+        raw: dict[str, Any] = {"elements": []}
+        parts: list[list[Any] | None] = [*chunks] if chunks else [None]
+        for part in parts:
+            q = query_text(kind, bbox, date, p if part is None else {**p, "points": part})
+            got = json.loads(ctx.http.get_bytes(f"{p.get('endpoint', ENDPOINT)}?data={quote(q)}"))
+            if "elements" not in got or got.get("remark"):
+                raw = got
+                break
+            raw["elements"] += got["elements"]
         return dumps(clean(kind, raw, _keys(kind, p)))
 
     def resolve(self, desc: SourceDescriptor, ctx: Context) -> LockEntry:
@@ -285,6 +300,12 @@ class Overpass:
                 asked = sorted(found, key=lambda c: -c.area)[:MAX_CELLS]
                 p["points"] = extra["points"] = sorted(list(cell_point(c)) for c in asked)
                 extra["cells_left_out"] = len(found) - len(asked)
+                if len(found) > len(asked):
+                    log.warning(
+                        "overpass: more boundary cells than are asked about; the smallest "
+                        "get no codes",
+                        source=desc.id, aoi=ctx.aoi.aoi_id, cells=len(found), asked=len(asked),
+                    )  # fmt: skip
             dest = _file(ctx, desc.id, date, kind, bbox)
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)

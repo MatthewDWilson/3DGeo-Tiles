@@ -257,7 +257,8 @@ def test_boundaries_cut_the_box_and_ask_about_each_cell(tmp_path: Path) -> None:
     assert [a.id for a in entry.assets] == ["boundaries", "cells"] and len(seen) == 2
     assert 'rel["boundary"="administrative"]["admin_level"~"^(2|4|5|6)$"]' in seen[0]
     assert seen[0].endswith("out geom;") and "meta" not in seen[0]  # no contributor data asked
-    assert seen[1].count("is_in(") == 2 and all('[date:"2026-01-01T00:00:00Z"]' in q for q in seen)
+    assert seen[1].count("is_in(") == 2 and '[date:"2026-01-01T00:00:00Z"]' in seen[0]
+    assert "[date:" not in seen[1]  # is_in answers from today's areas whatever the date
     assert len(entry.query["points"]) == 2 and entry.query["cells_left_out"] == 0
 
     ways = overpass.read(ctx.cache_root / str(entry.assets[0].path))
@@ -291,6 +292,21 @@ def test_no_boundary_in_the_box_is_one_cell(tmp_path: Path) -> None:
     entry = overpass.Overpass().resolve(BOUNDS, make_context(tmp_path))
     assert entry.query["elements"] == {"boundaries": 0, "cells": 1}
     assert seen[1].count("is_in(") == 1
+
+
+@respx.mock
+def test_many_cells_are_asked_about_in_several_requests(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen = _mock_bounds()
+    monkeypatch.setattr(overpass, "CELLS_PER_GET", 1)
+    entry = overpass.Overpass().resolve(BOUNDS, make_context(tmp_path))
+    assert [q.count("is_in(") for q in seen] == [0, 1, 1]
+    assert entry.query["elements"] == {"boundaries": 1, "cells": 2}
+    monkeypatch.setattr(overpass, "MAX_CELLS", 1)  # the smaller cell is left out, and said
+    (tmp_path / "b").mkdir()
+    entry = overpass.Overpass().resolve(BOUNDS, make_context(tmp_path / "b"))
+    assert entry.query["cells_left_out"] == 1 and len(entry.query["points"]) == 1
 
 
 def test_cells_keep_an_enclave_and_answers_must_match_the_points() -> None:

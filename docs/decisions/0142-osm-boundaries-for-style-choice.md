@@ -25,10 +25,11 @@ decides when it is read.
 2. **Cells.** Those lines, with the box outline, are polygonised. Every line takes
    part, so an enclave inside the box is its own cell. With no line there is one
    cell, the box.
-3. **Codes by `is_in`.** A second dated query asks, for one point inside each cell,
-   which boundary areas contain it. Overpass tests the point against the whole
-   relation, so the answer is exact at the box edge. At most 40 cells are asked
-   about, the largest first.
+3. **Codes by `is_in`.** A second query asks, for one point inside each cell, which
+   boundary areas contain it. Overpass tests the point against the whole relation,
+   so the answer is exact at the box edge. At most 100 cells are asked about, the
+   largest first, 25 points to a request. **This query is not dated** (see the
+   spike below).
 4. **What is cached:** the lines (way id and coordinates) and, per point, each area's
    id, level and codes (`ISO3166-1`, `ISO3166-2`, `ref:gss`). No names, and nothing
    about contributors (the query does not ask for it). Both files are hashed in the
@@ -58,6 +59,21 @@ decides when it is read.
 
 Times are for both queries. The cache size is mostly the coastline or border lines.
 
+## Spike: `is_in` ignores the date (27 December 2026)
+
+The Phase 2 agent asked for this check in review. A point in Strasbourg (48.58,
+7.75), where the region changed from Alsace to Grand Est in 2016:
+
+| Query as at | `rel[admin_level=4]` in a box | `is_in` at the point |
+|---|---|---|
+| 2014-06-01 | Alsace, FR-A | Grand Est, FR-GES |
+| 2026-12-27 | Grand Est, FR-GES | Grand Est, FR-GES |
+| no date | Grand Est, FR-GES | Grand Est, FR-GES |
+
+The relation query follows the date; `is_in` answers from the current areas (the
+response's `timestamp_areas_base`) and reports no error. So the cells query is sent
+without a date, and the limit below is stated.
+
 ## Limits
 
 - Countries that keep their `ISO3166-2` codes at level 3 give a null `iso3166_2`;
@@ -65,11 +81,17 @@ Times are for both queries. The cache size is mostly the coastline or border lin
   `iso3166_2_local`.
 - A metropolitan county (Sheffield above) has no `ISO3166-2` code at level 6, only the
   combined authority's GSS code at level 5.
-- Whether Overpass area lookups follow the pinned date exactly is not verified: areas
-  are derived data. A boundary that moved between the date and the fetch could give
-  a newer answer the first time. The cached answer is what is replayed afterwards.
+- **The codes are as at the fetch, not the pinned date** (the spike above). The lines
+  are dated. The cached answer, hashed in the lock, is the record, and a build from
+  the same cache is reproducible. A fetch on another machine later gives the same
+  bytes unless a containing boundary or one of its codes changed in between; then
+  acquire fails as it does for changed tags ("restore the cached file or make the
+  lock again"), and never silently uses the newer answer. Only area ids, levels and
+  codes are compared, so renames and other edits do not trigger it.
 - At sea, beyond territorial waters, a piece has no codes.
-- More than 40 cells: the smallest are left out of the table and counted in the QA.
+- More than 100 cells: the smallest are left out of the table, counted in the lock
+  and the QA (`cells_left_out`), and a warning names the AOI. With levels 2 to 6 the
+  largest count seen is 6 (Basel). A building in such a cell matches no piece.
 
 ## Licence
 
