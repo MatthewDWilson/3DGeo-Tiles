@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 
@@ -110,7 +111,7 @@ def banyan(seed: int = 91) -> Model:
             t = rng.uniform(0.3, 0.85)
             p = at(t)
             d = out * rng.uniform(0.4, 0.9) + side * rng.choice([-1.0, 1.0]) * rng.uniform(0.6, 1)
-            d = d / np.linalg.norm(d)
+            d = d / vm.norm(d)
             ln = rng.uniform(3.0, 5.5)
             end = p + d * ln + UP * rng.uniform(1.0, 2.2)
             br = np.array(

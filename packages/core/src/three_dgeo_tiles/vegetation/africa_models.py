@@ -60,6 +60,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import bark_fallback, draw, out, raw_top, renamed
@@ -92,7 +93,7 @@ TEXTURES: dict[str, Callable[[], bytes]] = {
 def _rotate(v: F, axis: F, angle: float) -> F:
     """``v`` turned ``angle`` radians about the unit ``axis`` (Rodrigues)."""
     c, s = math.cos(angle), math.sin(angle)
-    r: F = v * c + np.cross(axis, v) * s + axis * float(axis @ v) * (1 - c)
+    r: F = v * c + np.cross(axis, v) * s + axis * vm.dot(axis, v) * (1 - c)
     return r
 
 
@@ -127,7 +128,7 @@ def _hit(p: F, d: F, c: F, rad: tuple[float, float]) -> float:
     horizontal radius ``rad[0]`` and vertical ``rad[1]`` is."""
     s = np.array([1.0 / rad[0], 1.0 / rad[1], 1.0 / rad[0]])
     q, e = (p - c) * s, d * s
-    a, bq, cc = float(e @ e), 2 * float(q @ e), float(q @ q) - 1.0
+    a, bq, cc = vm.dot(e, e), 2 * vm.dot(q, e), vm.dot(q, q) - 1.0
     return float((-bq + math.sqrt(max(bq * bq - 4 * a * cc, 0.0))) / (2 * a))
 
 
