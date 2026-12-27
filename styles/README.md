@@ -63,6 +63,19 @@ A `parking` key inside `road.markings` marks parking strips on streets that were
 - **Settings:** an object in place of `true` overrides the defaults: `lanes`, `lane_m`, `strip_m`, `min_strip_m`, `max_side_diff_m`, `end_clear_m`, `line` (`dashed` or `solid`), `dash_m`, `gap_m`, `bay_m`, `bay_classes` and `classes`.
 - **QA:** `transport_qa.json` gains `parking_strips`: the roads with strips, the road length by outcome, and the share left out because the gutters are lopsided.
 
+## Parked cars at the kerb (workstream H, ADR 0134)
+
+A `kerbside` key inside `furniture.parked_cars` puts cars in the kerbside parking strips. **No profile in this folder has it.**
+
+```json
+"parked_cars": {"occupancy": 0.55, "kerbside": 0.6}
+```
+
+- **What it is:** the share of the strips' bays that get a car, from 0 to 1. `occupancy` stays the share for car parks.
+- **It needs `road.markings.parking`,** which draws the strips. A street without strips gets no cars.
+- **Each car** stands in a 6 m bay, parallel to the kerb, and points the way the traffic beside it goes. The same bays get the same cars on every build.
+- **Every car is placed by rule.** Its metadata gives its bay as `kerbside`.
+
 ## Water waves (workstream H, ADR 0117)
 
 A `waves` key in the `water` section gives the water a normal map of its ripple pattern, so that light glints on the crests and the shading moves with the view. **No profile in this folder sets it.** It needs `water.ripple`.

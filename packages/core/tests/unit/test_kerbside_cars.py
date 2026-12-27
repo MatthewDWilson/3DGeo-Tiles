@@ -104,8 +104,10 @@ def test_the_fingerprint_counts_the_table_by_content_and_only_when_it_exists(
     plain = SimpleNamespace(optional_upstream_outputs={})
     without = {"transport": SimpleNamespace(dir=tmp_path, outputs={"tileset": "tileset.json"})}
     # no table: nothing is added, so the fingerprint is what it was before ADR 0134
-    assert runner._side_tables(stage, without) == {} == runner._side_tables(plain, without)
-    assert runner._side_tables(stage, {}) == {}
+    assert (
+        runner._side_tables(stage, None, without) == {} == runner._side_tables(plain, None, without)
+    )
+    assert runner._side_tables(stage, None, {}) == {}
 
     path = tmp_path / "_parking_bays.parquet"
     rows = [(f"road:x:{k}", "road:x", rect, f) for k, rect, f in _bays()]
@@ -113,9 +115,41 @@ def test_the_fingerprint_counts_the_table_by_content_and_only_when_it_exists(
     having = {
         "transport": SimpleNamespace(dir=tmp_path, outputs={"parking_bays": {"file": path.name}})
     }
-    a = runner._side_tables(stage, having)
+    a = runner._side_tables(stage, None, having)
     assert list(a["side_tables"]) == ["transport.parking_bays"]
-    assert runner._side_tables(stage, having) == a  # the same bays, the same fingerprint
+    assert runner._side_tables(stage, None, having) == a  # the same bays, the same fingerprint
     _write_bays(rows[:-1], path)
-    assert runner._side_tables(stage, having) != a  # it follows the bays' bytes
+    assert runner._side_tables(stage, None, having) != a  # it follows the bays' bytes
     assert FurnitureStage.optional_upstream_outputs == {"transport": "parking_bays"}
+    # a stage that does not want the table for this build: nothing, though it exists
+    off = SimpleNamespace(
+        optional_upstream_outputs={"transport": "parking_bays"},
+        side_tables_wanted=lambda ctx: False,
+    )
+    assert runner._side_tables(off, None, having) == {}
+    on = SimpleNamespace(
+        optional_upstream_outputs={"transport": "parking_bays"},
+        side_tables_wanted=lambda ctx: True,
+    )
+    assert runner._side_tables(on, None, having) == runner._side_tables(stage, None, having)
+
+
+def test_the_furniture_stage_wants_the_bays_only_with_the_kerbside_key(
+    monkeypatch: Any,
+) -> None:
+    from three_dgeo_tiles.furniture import stage as fstage
+
+    def style(section: Any) -> Any:
+        return lambda ctx: SimpleNamespace(section=lambda name: section)
+
+    monkeypatch.setattr(fstage, "enabled", lambda ctx: True)
+    for section, want in (
+        ({"parked_cars": {"occupancy": 0.5, "kerbside": 0.6}}, True),
+        ({"parked_cars": {"occupancy": 0.5, "kerbside": 0.0}}, True),
+        ({"parked_cars": {"occupancy": 0.5}}, False),
+        ({}, False),
+    ):
+        monkeypatch.setattr(fstage, "style_of", style(section))
+        assert FurnitureStage().side_tables_wanted(None) is want
+    monkeypatch.setattr(fstage, "enabled", lambda ctx: False)
+    assert FurnitureStage().side_tables_wanted(None) is False

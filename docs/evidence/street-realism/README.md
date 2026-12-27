@@ -239,6 +239,11 @@ Porirua without and with wires between mapped power poles, three views from the 
 - `parking/pairs.jpg`: four views, each without the key and with `"parking": true`. Kaiapoi (a residential street measured 15.0 m, from 14 m and from eye height), Christchurch (13.5 m) and Porirua (a tertiary street measured 12.0 m, with bay marks and a zebra crossing the strips stop at).
 - Products: built on the development workstation on 27 December 2026 from the pull request's code, Christchurch 500 m, Porirua and Kaiapoi. Validator: 0 errors, 0 warnings.
 
+## Parked cars at the kerb (ADR 0134; `furniture.parked_cars.kerbside`; 27 December 2026)
+
+- `kerbside-cars/pairs.jpg`: four views, each with strips only and with `"kerbside": 0.6`. Porirua (a street measured 11.5 m, from 14 m and from eye height; a tertiary street with bay marks and a crossing) and Kaiapoi (a residential street measured 15.0 m).
+- Products: built on the development workstation on 27 December 2026 from the branch's code. Validator: 0 errors, 0 warnings.
+
 ## Orthophoto detail on paved and bare ground: not adopted (ADR 0127; 26 December 2026)
 
 Ground textures seen from above, without and with the photo's fine pattern. It arrives as scraps on cleared lots and as speckle on open ground, and hardly shows from the street.

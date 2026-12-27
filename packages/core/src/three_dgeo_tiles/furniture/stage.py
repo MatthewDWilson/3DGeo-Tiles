@@ -131,6 +131,14 @@ class FurnitureStage:
     config_key = "furniture"
     style_sections: tuple[str, ...] = (SECTION, "road")
 
+    def side_tables_wanted(self, ctx: BuildContext) -> bool:
+        """Whether this build reads the kerbside bays: only with the style's
+        ``furniture.parked_cars.kerbside`` (ADR 0134)."""
+        if not enabled(ctx):
+            return False
+        cars_spec = style_of(ctx).section(SECTION).get("parked_cars") or {}
+        return cars_spec.get("kerbside") is not None
+
     @staticmethod
     def _kerbside_bays(transport: StageResult | None) -> list[cars.Bay]:
         """The bays of the kerbside parking strips the transport stage drew (ADR 0134);

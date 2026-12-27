@@ -297,7 +297,15 @@ def _lock_inputs(ctx: BuildContext, roles: tuple[str, ...]) -> list[dict[str, An
     return out
 
 
-def _side_tables(stage: Stage, upstream: Mapping[str, StageResult]) -> dict[str, Any]:
+def _side_tables(
+    stage: Stage, ctx: BuildContext, upstream: Mapping[str, StageResult]
+) -> dict[str, Any]:
+    """The digests of the optional side tables a stage reads (ADR 0134). A stage may
+    say it does not want them for this build (``side_tables_wanted(ctx)``, e.g. its
+    style key is off): then nothing is added, and it is not rebuilt when they change."""
+    wanted = getattr(stage, "side_tables_wanted", None)
+    if wanted is not None and not wanted(ctx):
+        return {}
     found = {}
     for name, output in sorted(getattr(stage, "optional_upstream_outputs", {}).items()):
         res = upstream.get(name)
@@ -326,7 +334,7 @@ def fingerprint_inputs(
         # (``optional_upstream_outputs``: stage -> output name). Its content counts, not
         # the stage's fingerprint: this stage re-runs when the table changes, and one
         # without the table keeps the fingerprint it had.
-        **_side_tables(stage, upstream),
+        **_side_tables(stage, ctx, upstream),
         "lock": _lock_inputs(ctx, stage.lock_roles),
         "config": _stage_config(stage, ctx),
         "aoi": {"sha256": ctx.aoi.sha256, "halo_m": ctx.halo_m},
@@ -411,6 +419,8 @@ def _describe_files(root: Path) -> dict[str, dict[str, Any]]:
 
 
 def run_stage(stage: Stage, ctx: BuildContext, upstream: Mapping[str, StageResult]) -> StageResult:
+    # A stage named in ``optional_upstream_outputs`` must have run, as for
+    # ``optional_upstream``: every stage always runs, so this only fixes the order.
     needed = (
         *stage.upstream,
         *getattr(stage, "optional_upstream", ()),
