@@ -47,6 +47,7 @@ A street gets strips when all of these hold:
 
 - **The strip line:** a line `strip_m` (2.2 m) in from each road edge, dashed by default (1 m marks, 1 m gaps), or solid.
 - **Bays:** on the busier classes (`bay_classes`: tertiary and above), a mark across the strip every `bay_m` (6 m). Residential streets get the line only. In reality most have no marking at all, and the line is there to make the two traffic lanes read.
+- **Crossings:** a strip stops `end_clear_m` either side of a marked crossing on its road (ADR 0119).
 - **Junctions:** a strip stops `end_clear_m` (6 m) before an end of the road that is a junction, and is cut at the mouths of joining roads, as edge lines are. An end that only continues into the next mapped piece of the same road is not a junction.
 - **Lane lines:** an arterial's lane lines are set out on the width left between the strips, so a 15 m secondary street reads as two lanes and two strips, not four lanes.
 
@@ -73,7 +74,7 @@ The key is in no shipped style. Without it nothing in the transport layer change
 
 ## Results
 
-Three sites, each built twice from the same code: without the key, and with `"parking": true`. All six builds pass QA and the validator (0 errors, 0 warnings).
+Three sites, each built twice: without the key, and with `"parking": true` (the second from the final code, after the review and the crossing fix). All six builds pass QA and the validator (0 errors, 0 warnings).
 
 | | Roads with strips | Length with strips | Too narrow | Lopsided | Not measured | Lopsided share |
 |---|---|---|---|---|---|---|
@@ -82,11 +83,18 @@ Three sites, each built twice from the same code: without the key, and with `"pa
 | Porirua | 15 | 2.9 km | 7.1 km | 0.1 km | 32.3 km | 3% |
 
 - **Lengths are of marked roads at grade.** "Lopsided share" is the lopsided length as a share of the length that would otherwise get strips.
-- **Cost:** the transport layer grows by 13 KB, 161 KB and 78 KB (1.5%, 1.8% and 0.9% of the layer). Marking triangles go from 5,817 to 7,033, from 135,432 to 149,022 and from 102,915 to 109,627.
+- **Cost:** the transport layer grows by 12 KB, 162 KB and 76 KB (1.4%, 1.8% and 0.9% of the layer). Marking triangles go from 5,817 to 7,033, from 135,432 to 149,022 and from 102,915 to 109,545.
 - **Without the key** the marking area and triangle counts are what they were.
 - **The gutter offsets** cost one rebuild of the terrain stage on a LiDAR site. `street_widths.parquet` gains two columns.
 
-VIEWS
+**What the close views show** (`docs/evidence/street-realism/parking/pairs.jpg`; 9 streets, each from 1.7 m and from 14 m, without and with the key):
+
+- On the measured streets of 11.5 m to 15 m, a dashed line runs 2.2 m in from each edge, and the centre line is unchanged. The street reads as two traffic lanes with parking at each kerb, where before it read as one very wide lane each way.
+- The tertiary street at Porirua (12.0 m) also has the bay marks.
+- The 10.0 m street at Porirua is unchanged: too narrow by the rule.
+- **A defect found in the first views and fixed:** the strip line and bay marks ran across a zebra crossing at Porirua. Strips now stop either side of a marked crossing; the second set of views shows it.
+- **Still visible:** the strip line runs beside the solid edge line the whole way, so the kerb side carries two lines. Bay marks are evenly spaced and take no account of driveways.
+- **The note:** in the three products, 3, 13 and 31 roads carry "kerbside parking strip by rule (procedural)" in `reconstruction_method`. The roads with strips number 4, 15 and 34; the others lie in the margin outside the area and have no metadata row.
 
 ## Limitations
 

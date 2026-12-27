@@ -610,12 +610,13 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **The extra width of measured streets is kerbside parking** on the streets checked against the orthophotos: marked bays with parked cars in Christchurch (tertiary, 13.0 m), painted edge lines with a 3 m strip at Kaiapoi (tertiary, 13.0 m), and unmarked kerbside parking at Kaiapoi (residential, 12.5 m).
 - **The mapped data hardly shows it.** In OpenStreetMap, 1 street in 675 at the three sites has a `parking:` tag. The lane count is mapped on 57% to 86% of streets. The road source (Overture) passes on neither.
 - **Each Overture road carries its OpenStreetMap way id,** so tags can be joined by id without matching geometry.
-- **Strips drawn (three sites, built without and with the key, validator clean):** 4, 34 and 15 roads, 0.7 km, 6.3 km and 2.9 km. Transport layer +13 KB, +161 KB and +78 KB.
+- **Strips drawn (three sites, built without and with the key, validator clean):** 4, 34 and 15 roads, 0.7 km, 6.3 km and 2.9 km. Transport layer +12 KB, +162 KB and +76 KB.
 - **Most measured streets are evenly placed about the mapped centreline:** the two gutters are within 1 m of each other on 83%, 79% and 92% of measured street length. Of the length that would otherwise get strips, 0%, 14% and 3% is left out as lopsided.
 - **A dated Overpass query is repeatable:** the same query 7 minutes apart returned identical content after the live data had moved on.
 
 ### Limitations and open questions
 
+- **Two lines at the kerb.** The strip line runs beside the solid edge line, which is not how every street is marked.
 - **A strip is inferred.** It says the street has room for parking, not that parking is allowed. No-parking lines, bus stops, loading zones and driveways are not known, and marks run across driveways.
 - **Only measured streets get strips,** which is 15% to 31% of street length at the three sites before the width test.
 - **Lopsided streets get none** until a road can be drawn with a separate offset on each side.
