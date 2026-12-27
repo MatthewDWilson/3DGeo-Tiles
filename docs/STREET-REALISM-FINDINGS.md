@@ -33,7 +33,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 | Give-way and stop signs, bicycle stands | merged in 0.140.0 | ADR 0121 |
 | Traffic signals | merged (0.178.0) | ADR 0122 |
 | Small street objects | merged (0.179.0) | ADR 0124 |
-| Overhead wires | merged (0.182.0) | ADR 0123 |
+| Overhead wires | merged (0.183.0) | ADR 0123 |
 | Gates across the way | merged (0.180.0) | ADR 0125 |
 | Openings in barriers at gates | merged (0.181.0) | ADR 0126 |
 | Orthophoto detail on paved and bare ground | tried and not adopted (record merged in 0.157.0, documents only) | ADR 0127 |
@@ -412,7 +412,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Vending machines, charging posts and information boards have no content:** no brand, screen or map.
 - **Not drawn:** bicycle rental docks, ATMs, artwork, fountains, toilets and catenary masts.
 
-## Overhead wires (merged, 0.182.0)
+## Overhead wires (merged, 0.183.0)
 
 ### What it does
 
@@ -652,7 +652,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - [ ] Whether any option becomes a default in a shipped style: contact shadows, ground detail, road detail, furniture, kerbs, raised footpaths, parked cars, water waves, crossings, signs.
 - [ ] Whether 25% is also the right figure for frame time (ADR 0120 applies it by the agents' reading).
 - [ ] Confirm CC BY 4.0 for the furniture models (ADR 0116).
-- [x] Looked at and approved by the owner on 26 December 2026, and merged: traffic signals, small street objects, gates, openings in barriers at gates, overhead wires (0.178.0 to 0.182.0).
+- [x] Looked at and approved by the owner on 26 December 2026, and merged: traffic signals, small street objects, gates, openings in barriers at gates, overhead wires (0.178.0 to 0.181.0, and 0.183.0).
 - [ ] Whether to draw crossings that the map tags only as "marked", which means drawing what the data does not state (ADR 0119).
 - [ ] Whether to invent poles along a mapped power line so that wires can be drawn in more places (ADR 0123).
 
