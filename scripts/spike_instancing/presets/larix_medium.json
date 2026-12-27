@@ -1,0 +1,50 @@
+{
+ "_note": "Larix medium (European larch, L. decidua, mature park/street tree, about 22 m; also L. sibirica, L. laricina, L. kaempferi and hybrids): EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. One branch level: a straight single trunk (gnarliness 0), 80 widely spaced, downswept branches (105 deg from the trunk) from 12% of the height whose thin tips turn up under a weak upward force (0.002) - the 'downswept branches that turn upward near their tips' of the Gymnosperm Database; branch length 5.5 falling with height (EZ-Tree evergreen rule) for a narrow, open pyramid. Leaf card = a K\u00f6hler long shoot with about 7 short-shoot needle tufts, 0.32 m (+45% over the true 0.22 m shoot of about four tuft diameters, within the +50% allowance) to reach cover 0.83. Trunk sections 8 / segments 6, branch sections 4 / segments 3: triangles go to the cards. 18,656 triangles; H 22.2 m; extent width 9.2 m (H/W 2.43); side-view cover 0.83 (0.1 m px). Variant l6 in work/ov.",
+ "branch": {
+  "levels": 1,
+  "length": {
+   "0": 22,
+   "1": 5.5
+  },
+  "radius": {
+   "0": 0.35,
+   "1": 0.35
+  },
+  "angle": {
+   "1": 105
+  },
+  "children": {
+   "0": 80
+  },
+  "start": {
+   "1": 0.12
+  },
+  "gnarliness": {
+   "0": 0.0,
+   "1": 0.06
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.002
+  },
+  "sections": {
+   "0": 8,
+   "1": 4
+  },
+  "segments": {
+   "0": 6,
+   "1": 3
+  }
+ },
+ "leaves": {
+  "count": 52,
+  "size": 0.32,
+  "angle": 50,
+  "start": 0.08,
+  "sizeVariance": 0.3
+ }
+}

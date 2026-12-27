@@ -1,0 +1,79 @@
+{
+  "_note": "Princess tree, mature street or park tree (Paulownia tomentosa at about 12 m; also P. fortunei, P. elongata and the other species): EZ-Tree 'Oak Medium' (deciduous growth mode) with a short stout trunk (clear stem about 0.1-0.15 of the height, DBH about 0.034 x H = 0.41 m at 12 m), 7 stout spreading limbs at 60 degrees from a quarter of the height, 7 branches per limb and 5 twigs per branch, 7 single-leaf cards per twig (size 2.55 = 0.55 m card at 12 m; the leaf blade is 0.62 of the card, so leaves draw at 0.34 m, true 25 cm +36%): a broad, domed, dense crown about as wide as tall (H : full crown width 0.94), widest at about 0.47 of the height (genus batch, top-100 batch B). Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 60,
+      "2": 55,
+      "3": 40
+    },
+    "children": {
+      "0": 7,
+      "1": 7,
+      "2": 5
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.005
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "length": {
+      "0": 20,
+      "1": 24,
+      "2": 9,
+      "3": 3.5
+    },
+    "radius": {
+      "0": 1.1,
+      "1": 0.75,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.25,
+      "2": 0.2,
+      "3": 0.15
+    },
+    "twist": {
+      "0": 0.05,
+      "1": -0.05,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 2.55,
+    "angle": 45,
+    "start": 0.2,
+    "sizeVariance": 0.3
+  }
+}

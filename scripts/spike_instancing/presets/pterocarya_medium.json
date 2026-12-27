@@ -1,0 +1,79 @@
+{
+  "_note": "Wingnut, mature park or street tree (Pterocarya fraxinifolia at about 15 m; also P. caucasica, P. stenoptera, P. rhoifolia, P. x rehderiana): EZ-Tree 'Oak Medium' (deciduous growth mode) with a very short, thick trunk that divides at about a tenth of the height (DBH about 0.042 x H = 0.63 m at 15 m), 9 heavy spreading limbs at 60 degrees (a multi-stemmed look), 5 branches per limb and 7 twigs per branch, a slight upward force, and 4 spray cards per twig (each card a shoot of three pinnate leaves; size 2.3 = 0.67 m card at 15 m, leaflets drawn at about 10 cm, true scale): a broad, rounded, dense crown wider than tall (H : full crown width 0.87), widest at about 0.35-0.45 of the height, foliage nearly to the ground (genus batch, top-100 batch B). Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 60,
+      "2": 50,
+      "3": 45
+    },
+    "children": {
+      "0": 9,
+      "1": 5,
+      "2": 7
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.008
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.15,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "length": {
+      "0": 16,
+      "1": 21,
+      "2": 9,
+      "3": 4
+    },
+    "radius": {
+      "0": 1.3,
+      "1": 0.7,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 6,
+      "1": 4,
+      "2": 2,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.15,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.05,
+      "1": -0.05,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 4,
+    "size": 2.3,
+    "angle": 50,
+    "start": 0.1,
+    "sizeVariance": 0.3
+  }
+}
