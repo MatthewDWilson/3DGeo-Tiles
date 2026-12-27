@@ -34,8 +34,7 @@ import numpy as np
 import numpy.typing as npt
 
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
-from three_dgeo_tiles.vegetation.rosette_models import _unit
-from three_dgeo_tiles.vegetation.tiered_models import card
+from three_dgeo_tiles.vegetation.tiered_models import _CARD_TRIS, _CARD_UV
 
 if TYPE_CHECKING:
     from three_dgeo_tiles.vegetation.instancing import Model
@@ -173,13 +172,41 @@ def _horizontal(az: float) -> F:
     return np.array([math.cos(az), 0.0, math.sin(az)])
 
 
+def _unit(v: F) -> F:
+    """``v`` scaled to length 1, in plain float arithmetic. ``np.linalg.norm`` goes
+    through BLAS, whose kernels differ by CPU in the last bit, and the library lock
+    hashes these bytes, so the tufts avoid it (CI runners differ)."""
+    x, y, z = (float(c) for c in v)
+    n = math.sqrt(x * x + y * y + z * z)
+    return np.array([x / n, y / n, z / n]) if n > 1e-9 else np.array([1.0, 0.0, 0.0])
+
+
+def _cross(a: F, b: F) -> F:
+    """The cross product in plain float arithmetic (see :func:`_unit`)."""
+    ax, ay, az = (float(c) for c in a)
+    bx, by, bz = (float(c) for c in b)
+    return np.array([ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx])
+
+
+def card(b: Builder, mat: str, base: F, along: F, across: F, length: float,
+         width: float) -> None:  # fmt: skip
+    """A leaf card (two triangles), as ``tiered_models.card`` but bit-stable across CPUs
+    (:func:`_unit`)."""
+    a, s = _unit(along), _unit(across)
+    n = _unit(_cross(s, a))
+    h = s * width / 2
+    tip = base + a * length
+    pos = np.array([base - h, base + h, tip + h, tip - h])
+    b.add(mat, pos, np.tile(n, (4, 1)), _CARD_UV.copy(), _CARD_TRIS.copy())
+
+
 def _strip(b: Builder, mat: str, path: F, width: float, side: F) -> None:
     """A bent strap leaf along ``path``: one quad per segment, v running base to tip."""
     h = _unit(side) * width / 2
     n_seg = len(path) - 1
     for i in range(n_seg):
         p0, p1 = path[i], path[i + 1]
-        n = _unit(np.cross(h, _unit(p1 - p0)))
+        n = _unit(_cross(h, _unit(p1 - p0)))
         pos = np.array([p0 - h, p0 + h, p1 + h, p1 - h])
         v0, v1 = i / n_seg, (i + 1) / n_seg
         uv = np.array([[0.0, v0], [1.0, v0], [1.0, v1], [0.0, v1]])
