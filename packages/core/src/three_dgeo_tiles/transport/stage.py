@@ -127,6 +127,8 @@ FloatArray = npt.NDArray[np.float64]
 IndexArray = npt.NDArray[np.int64]
 
 LEVEL = 2
+#: Added to the reconstruction method of a road with parking strips (ADR 0129).
+PARKING_NOTE = "; kerbside parking strip by rule (procedural)"
 #: Road-surface vs L3-terrain clearance sample spacing (m).
 CLEARANCE_STEP_M = 0.5
 #: Clearance below this is a z-fighting risk.
@@ -635,9 +637,10 @@ class TransportStage:
         crossing_points = self._crossing_points(ctx, cfg, halo)
         crossing_stats: dict[str, int] = {}
         parking_stats: dict[str, Any] = {}
+        strip_fids: set[str] = set()
         sides = street_sides(terr) if (cfg.get("markings") or {}).get("parking") else {}
         marks = self._markings(
-            rows, cfg, halo, crossing_points, crossing_stats, sides, parking_stats
+            rows, cfg, halo, crossing_points, crossing_stats, sides, parking_stats, strip_fids
         )
         kerbs: dict[str, str] = {}
         if cfg.get("kerb"):  # ADR 0112: along paved roads of the listed classes
@@ -766,6 +769,8 @@ class TransportStage:
                     if np.isfinite(z):
                         surface_at_point[fid] = float(z)
                 row = self._row(rows[fid], cfg, fid in deck_fids, fid in rail_profiles)
+                if fid in strip_fids:  # ADR 0129: a rule, not an observation
+                    row["reconstruction_method"] += PARKING_NOTE
                 surface_mat = transport_material(roughness_for(rows[fid], cfg), cfg)
                 surface_uv = None
                 surface_rgba = colour_for(rows[fid], cfg)
@@ -929,6 +934,7 @@ class TransportStage:
         crossing_stats: dict[str, int] | None = None,
         sides: Mapping[str, tuple[float, float]] | None = None,
         parking_stats: dict[str, Any] | None = None,
+        strip_fids: set[str] | None = None,
     ) -> dict[str, str]:
         """WKB of each road's marking polygons (ADR 0032); roads without any are left out.
         ``sides``: the measured gutter offsets of the measured streets, for the parking
@@ -963,6 +969,8 @@ class TransportStage:
                 crossing_stats["polygons"] = sum(len(v) for v in cross.values())
         clear = shapely.union_all([a for v in areas.values() for a in v]) if areas else None
         strips = TransportStage._parking_strips(rows, roads, cfg, mouths, sides, parking_stats)
+        if strip_fids is not None:
+            strip_fids.update(strips)
         out = {}
         for fid, line in lines.items():
             rec = rows[fid]

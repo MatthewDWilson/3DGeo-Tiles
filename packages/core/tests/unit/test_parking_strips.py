@@ -145,6 +145,37 @@ def test_stage_draws_strips_only_when_the_style_asks_and_counts_them() -> None:
     assert roads(True, None)[1]["lopsided_share"] is None
 
 
+def test_markings_report_the_roads_with_strips() -> None:
+    import shapely as sh
+
+    rows = {
+        "r1": {"feature_id": "r1", "class": "tertiary", "geometry": LINE, "width_m": 13.0},
+        "r2": {
+            "feature_id": "r2",
+            "class": "residential",
+            "geometry": LineString([(0, 50), (100, 50)]),
+        },
+    }
+    halo = sh.box(-10, -10, 110, 60)
+
+    def run(parking_spec: Any) -> tuple[dict[str, str], set[str]]:
+        cfg = {
+            **ROAD,
+            "priority": ["tertiary", "residential"],  # from the pipeline's transport config
+            "markings": {**SPEC, **({"parking": parking_spec} if parking_spec else {})},
+        }
+        fids: set[str] = set()
+        marks = TransportStage._markings(rows, cfg, halo, (), None, {"r1": (6.5, 6.5)}, {}, fids)
+        return marks, fids
+
+    off, none = run(None)
+    on, fids = run(True)
+    assert none == set() and fids == {"r1"}
+    assert off["r2"] == on["r2"]  # a street without strips is untouched
+    area = lambda w: sh.from_wkb(bytes.fromhex(w)).area  # noqa: E731
+    assert area(on["r1"]) > area(off["r1"])
+
+
 def test_street_sides_reads_new_files_and_tolerates_old_ones(tmp_path: Path) -> None:
     def terrain(frame: pd.DataFrame) -> SimpleNamespace:
         frame.to_parquet(tmp_path / "street_widths.parquet", index=False)
