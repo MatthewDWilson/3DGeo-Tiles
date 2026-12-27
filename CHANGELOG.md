@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.193.0] — 2026-12-27
+
+- OpenStreetMap tags source (workstream H, ADR 0131; asked for by the owner): the optional source `osm.way_tags` (adapter `overpass`, role `osm_tags`) fetches the allow-listed tags of roads and of buildings and landmark areas from the Overpass API at a date pinned in the lock. The features stage writes them as `osm_tags.parquet` and `osm_areas.parquet`, joined to Overture records by the OpenStreetMap id each record names. Only cleaned content is cached, without contributor details. In no shipped profile; a lock without the source builds as before, with the same features fingerprint.
+
 ## [0.192.0] — 2026-12-27
 
 - Building gallery (workstream I): `scripts/catalogue/building_palettes.py` draws a palette sheet per style pack. Each look, including landmark looks, gets a row with three bars, wall, roof fallback and door, whose segments are as wide as each colour's share. The contact sheets show only each look's two heaviest wall colours, so changes that keep those on top, such as the half-share photo corrections, show only here. It needs no browser or GPU, takes about a minute for all 214 packs, and `--library` draws an older copy for a before and after. Unit tests added; no product change.

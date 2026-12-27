@@ -30,6 +30,7 @@ Add one optional source, `osm.way_tags` (role `osm_tags`, adapter `overpass`), w
 - **Only allow-listed keys are kept,** one list per table, in the source's `params`:
   - roads: `highway`, `lanes`, `lanes:forward`, `lanes:backward`, `oneway`, `parking:left`, `parking:right`, `parking:both`, and the same three with `:orientation` and `:restriction`;
   - areas: `building`, `historic`, `barrier`, `castle_type`, `ruins`, `name`.
+- **The query box** is the bounding box of the area plus the halo plus 100 m (`pad_m`), so that a way crossing the edge is fetched.
 - **The date is pinned.** `resolve` takes the current time, rounded down to the minute, as the date and puts it in the query (`[date:"..."]`). That requested date goes in the lock.
   - A dated response still reports the live data time. That value is never written to the lock.
 - **Only cleaned content is cached.** Of each element the cache keeps its type, id, version, the allow-listed tags and, for areas, the outline, sorted by type and id.
@@ -112,4 +113,23 @@ Spike on 26 December 2026 against the main Overpass instance, for the Kaiapoi bo
 
 ## Results
 
-RESULTS
+Christchurch 500 m, built on 27 December 2026 from a lock with the source added (`3dgeo-tiles sources add osm.way_tags`). The product passes QA and the validator (0 errors, 0 warnings).
+
+| | Fetched | Cached size | Overture records | With an OpenStreetMap id | Found |
+|---|---|---|---|---|---|
+| Roads and paths | 1,183 ways | 89 KB | 457 | 447 | 431 (96.4%) |
+| Buildings and landmark areas | 336 ways and relations | 126 KB | 221 buildings | 183 | 183 (100%) |
+
+- **The 16 records not found are tram tracks.** They name a way, but a tramway has no `highway` tag and is not fetched. Every road and path record with an id found its way.
+- **Edited since the Overture release:** 5 of the 183 buildings, none of the roads.
+- **Tags there:** `lanes` on 102 of the first 710 ways fetched, a `parking:` tag on 1.
+- **Size elsewhere:** for Kaiapoi (16 km²) the cleaned files are 121 KB (1,662 ways) and 1.5 MB (4,827 areas, nearly all building outlines). The raw responses were 0.7 MB and 4.9 MB, and each query took 1 to 3 seconds.
+- **Credit:** the product's `ATTRIBUTION.md` lists `osm.way_tags` with "© OpenStreetMap contributors (ODbL)".
+- **Without the source:** the features stage of a lock without it keeps the fingerprint it had before this change (the build reused the stage output cached earlier), and writes neither table.
+
+**Two faults found by the first real build and fixed:**
+
+- A road record can name a route relation before its way, and more than one way. Roads now join to the first way they name that was fetched. Before the fix 90.8% joined.
+- A way is returned for the nodes it has inside the query box, so a way that only crosses the edge of the area was missed. The box is now 100 m wider than the halo (`pad_m`).
+
+**Not done here:** the comparison of a whole product with and without the source, layer by layer. The two builds on the workstation reused stage outputs cached by different versions of the code, so their difference says nothing. The claim rests on the unchanged fingerprint and on the tests.
