@@ -562,3 +562,41 @@ def test_pack_edit_in_a_live_process_reloads(
     # the first style keeps the looks that match its own (old) fingerprint
     assert [lk["id"] for lk, _ in first.pack_looks(None, "residential", None)] == ["plain-house"]
     assert loads == [PACK_ID, PACK_ID]
+
+
+# --------------------------------------------------------------- landmark looks (ADR 0133)
+
+CASTLE = {
+    "id": "fortified-masonry",
+    "match": {"building": ["castle"], "historic": ["castle"]},
+    "exclude": {"ruins": ["yes"], "castle_type": ["stately", "manor", "palace"]},
+    "look": _look("keep", 1.0, ["#8a3b2e"], "#5a5a5a",
+                  parapet={"form": "crenellated", "height_m": 1.2, "thickness_m": 0.6}),
+}  # fmt: skip
+
+
+def test_landmark_look_by_tags_before_the_class_draw(
+    synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR 0133: a footprint whose OSM tags match takes the entry's look with no draw,
+    whatever its class list; excluded tags and other footprints keep every draw."""
+    monkeypatch.setitem(
+        style_mod._PACKS, (PACK_ID, SYNTH_SHA), {**SYNTH_PACK, "landmark_looks": [CASTLE]}
+    )
+    s, fid = synth.pack, "bldg:c:1"
+    args = (fid, "industrial", (9, 9, 9, 255), False, None, None)  # no class list covers it
+    f, r, ch = appearance(s, *args, {"historic": "castle"})
+    assert ch["look"] == "keep" and ch["look_by"] == "landmark" and ch["landmark_index"] == 0
+    assert ch["landmark_id"] == "fortified-masonry" and ch["wall_material"] == "keep-wall"
+    assert ch["parapet"] == {"form": "crenellated", "height_m": 1.2, "thickness_m": 0.6}
+    assert f == (0x8A, 0x3B, 0x2E, 255) or "facade_palette_colour" in ch  # jitter allowed
+    assert r == (0x5A, 0x5A, 0x5A, 255)
+    # a stately home tagged historic=castle, and no tags at all: as without the entry
+    for tags in ({"historic": "castle", "castle_type": "stately"}, None, {}):
+        assert appearance(s, *args, tags) == appearance(s, *args)
+    # a house with matching tags: the landmark look, not its class draw
+    _, _, house = appearance(s, "bldg:c:2", "residential", (9, 9, 9, 255), False, None, None,
+                             {"building": "castle"})  # fmt: skip
+    assert house["look"] == "keep"
+    # without a pack the tags change nothing
+    assert appearance(synth.plain, *args, {"historic": "castle"}) == appearance(synth.plain, *args)

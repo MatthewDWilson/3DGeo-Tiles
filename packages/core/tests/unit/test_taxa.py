@@ -13,6 +13,7 @@ from three_dgeo_tiles.vegetation.stage import MODEL_HEIGHTS, TREE_MODELS
 TABLE = taxa.load_table()
 INDEX = taxa.model_index(TREE_MODELS)
 SHAPES = {m["name"]: tuple(m["shapes"]) for m in TREE_MODELS}
+BY_NAME = {m["name"]: m for m in TREE_MODELS}
 
 
 def res(name: str | None = None, **kw: str) -> taxa.Resolution:
@@ -59,7 +60,7 @@ def test_parse_from_fields_and_rejects_non_names() -> None:
         ("Quercus robur", "quercus_medium", "species"),  # library 1.14.0
         ("Pinus radiata", "pine_mature", "species"),
         ("Pinus canariensis", "pine_medium", "genus"),
-        ("Metrosideros excelsa", "pohutukawa", "species"),
+        ("Metrosideros excelsa", "pohutukawa_dome", "species"),  # 1.16.0
         ("Washingtonia robusta", "fan_palm", "genus"),
         ("Cyathea medullaris", "tree_fern", "genus"),
         ("Archontophoenix cunninghamiana", "crownshaft_palm", "genus"),
@@ -136,8 +137,14 @@ def test_tables_are_consistent() -> None:
     reach = set(INDEX.values()) | {m for f in TABLE.forms.values() for m in f["models"]}
     groups = taxa.size_groups(TREE_MODELS)  # a size listing no species: via its partners
     reach |= {m for r in list(reach) for m in groups.get(r, ())}
+    # a variant (``variant_of``, the grass tufts with heads all year) through its base
+    reach |= {m["name"] for m in TREE_MODELS if m.get("variant_of") in reach}
     states = {m["name"] for m in TREE_MODELS if m.get("state")}
     assert reach | states == names and not reach & states
+    for m in TREE_MODELS:  # a variant names a model, never another variant
+        v = m.get("variant_of")
+        assert v is None or (v in names and not BY_NAME[v].get("variant_of")), m["name"]
+    assert {m.get("size") for m in TREE_MODELS} <= {None, "tall"}
 
 
 def test_a_name_listed_by_two_models_is_an_error() -> None:
@@ -166,7 +173,7 @@ def test_draw_stays_within_the_archetype_and_follows_the_weights() -> None:
     names = [g[0] for g in got if g]
     assert set(names) == {"Metrosideros", "Quercus robur"}  # the palm is another archetype
     assert 0.70 < names.count("Metrosideros") / len(names) < 0.80  # 3 : 1
-    assert ("Metrosideros", ("pohutukawa",)) in got
+    assert ("Metrosideros", ("pohutukawa_dome",)) in got
     assert taxa.draw(rng, "palm", 10.0, cs) == ("Washingtonia", ("fan_palm",))
     assert taxa.draw(rng, "conifer", 10.0, cs) is None  # no candidate: shape choice
 

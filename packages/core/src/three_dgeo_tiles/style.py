@@ -222,6 +222,17 @@ class Style:
         weights = _normalise([float(lk["weight"]) for lk in kept], f"{pid}: looks")
         return list(zip(kept, weights, strict=True))
 
+    def pack_landmark(self, tags: Mapping[str, str] | None) -> tuple[int, Mapping[str, Any]] | None:
+        """The style pack's landmark look for a footprint with OSM ``tags`` (ADR 0133),
+        as ``(entry index, entry)``; None without a pack, an entry or a match."""
+        pid = self.pack_id
+        if pid is None or not tags:
+            return None
+        from three_dgeo_tiles.buildings import landmarks
+
+        entries = building_pack(pid, self.pack_sha256).get("landmark_looks") or ()
+        return landmarks.match(entries, tags)
+
     @functools.cached_property
     def pack_sha256(self) -> str | None:
         """The pack's content hash for the buildings fingerprint (its file, the materials

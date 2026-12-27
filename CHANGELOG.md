@@ -7,6 +7,39 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 - Kerbside parking strips (workstream H, ADR 0129; asked for by the owner): the style key `road.markings.parking` marks a parking strip on each side of a street that was measured kerb to kerb and is 10.5 m or wider, with bay marks on tertiary and busier streets. A rule, not an observation; mapped parking on the road record wins where a source gives it. Opt-in: in no shipped style, and the transport layer is unchanged without the key.
 - **For every site on a LiDAR ground model:** the terrain stage cache is invalidated once (measuring version 2), and `street_widths.parquet` gains `left_m` and `right_m`, the measured gutter offsets either side of the mapped centreline. Widths are unchanged.
 
+## [0.192.0] — 2026-12-27
+
+- Building gallery (workstream I): `scripts/catalogue/building_palettes.py` draws a palette sheet per style pack. Each look, including landmark looks, gets a row with three bars, wall, roof fallback and door, whose segments are as wide as each colour's share. The contact sheets show only each look's two heaviest wall colours, so changes that keep those on top, such as the half-share photo corrections, show only here. It needs no browser or GPU, takes about a minute for all 214 packs, and `--library` draws an older copy for a before and after. Unit tests added; no product change.
+
+## [0.191.0] — 2026-12-27
+
+- Building styles (workstream I): the first landmark look (ADR 0133). `gbr-northern-england` gains `fortified-masonry`, the opt-in castle look the owner chose for Carlisle Castle (hub #24): red sandstone with buff and grey stone, few small windows, and a crenellated parapet on flat roof parts. It is given by OSM tag `building=castle` or `historic=castle`, never to ruins, mounds or country houses. It is inert today: nothing matches until the OSM areas table exists, and the parapet stays undrawn until workstream H's renderer lands. The same pack's ordinary stone looks gain red sandstone at 0.12 for Carlisle and the Eden Valley (style library 0.33.0). Packs stay opt-in.
+
+## [0.190.0] — 2026-12-27
+
+- Landmark looks by OpenStreetMap tag (ADR 0133; owner's choice for Carlisle Castle, hub #24): a style pack may list `landmark_looks`. A footprint whose OSM tags match an entry (any listed value of a `match` key, none of `exclude`; first entry wins) takes that entry's look before the class draw and with no random draw. Only the palette, materials and an optional `parapet` change, never the LiDAR geometry. `parapet` is a new optional look field (crenellated; height, thickness, merlon, gap, maximum roof slope, with ranges), rendered later by the facade code with a cap of 4,000 triangles per building. Tags come from the features stage's optional `osm_areas` table (OSM source, ADR 0131), by the OSM id a footprint's sources name, else the smallest containing area. Choices record `look_by: landmark` and the entry. No shipped pack lists entries yet, so products are unchanged.
+
+## [0.189.0] — 2026-12-27
+
+- Generated tree forms are bit-stable across CPUs: `vegetation/vecmath.py` (`norm`, `dot`, `rowdot`, `matmul`) replaces `np.linalg.norm`, `np.dot`, `@` and `np.einsum` in the generators and the fallback-texture code. Those reduce through BLAS or SIMD kernels whose last bit depends on the CPU, and a CI runner had rebuilt the marram tuft to bytes other than the lock's (#223). The new helpers add in a fixed order with elementwise operations only. Every generated model and texture rebuilds to the same bytes as before, so the tree-library lock is unchanged and products are unchanged.
+
+## [0.188.0] — 2026-12-27
+
+- Landmark policy (workstream I): following the owner's direction (hub #24), freedom-of-panorama questions are decided by the Wikimedia Commons table's Buildings column, which counts only exceptions that allow commercial use. Our statute readings stay as background. Venue photography and drone terms do not apply where the project takes no photographs and flies no drones. Carlisle Castle is added as a worked example: plain LoD2, plus an opt-in fortified-masonry look (ADR 0133, proposed). Documentation only.
+## [0.187.0] — 2026-12-27
+
+- Grass and tussock tufts for close views (owner, hub #47, 26 Dec 2026; ADR 0132; tree library 1.27.0; phenology profiles 1.5.0): 15 library models, 6–54 triangles each, from `vegetation/grass_models.py`. Ten species: red and silver tussock, toetoe, harakeke, rough verge grass, marram, *Triodia*, pampas, little bluestem and alang-alang. Five `_flowering` variants carry heads on a share of clumps. Leaves are drawn cards that take the instance tint. Seasonal heads sit on flower nodes, with eight solstice-anchored `grass-<id>` windows (up to 300 days). All-year heads are untinted. The m12 agent supplied photo head cards: toetoe and pampas plumes, the black kōrari and bright red harakeke flowers. New optional `models.json` keys: `variant_of` and `size: "tall"`. Tufts use `desert_shrub` as their far stand-in and are never chosen by shape. Taxa listed on the tufts, such as *Phormium* and *Cortaderia*, now resolve to them in tree inventories. Placement is procgen's opt-in follow-up. Adding profiles shifts the profile code order of seasonal products.
+
+## [0.186.0] — 2026-12-27
+
+- Building styles (workstream I): the eight India regional packs are photo-checked against 315 Wikimedia Commons photographs (owner-approved, hub #41). Cell-grid readings go in at half share, and all eight packs change (style library 0.32.0). The largest change is blue, teal and green limewash in central India. Packs stay opt-in, so default products are unchanged.
+## [0.185.0] — 2026-12-27
+
+- Pōhutukawa as a generated form (hub #47: the owner found the old model did not read as the species): `nz_models.pohutukawa_dome`, a broad dome about 1.6 times as wide as tall on three to five outward-leaning trunks, with low sweeping limbs and hanging aerial roots (about 10k triangles; form checked against sources by the M12 agent: Bergin & Hosking 2006, Allan 1961, NZPCN). Tree library 1.16.0: *Metrosideros excelsa* and *M. robusta* draw it (taxa 1.13.0); the exported `pohutukawa` (an oak preset) is retired. Products with trees get new fingerprints.
+
+## [0.184.0] — 2026-12-27
+
+- Building styles (workstream I): the seven China regional packs are photo-checked against 280 Wikimedia Commons photographs (owner-approved, hub #41). Cell-grid readings go in at half share, and six packs change (style library 0.31.0). Packs stay opt-in, so default products are unchanged.
 ## [0.183.0] — 2026-12-26
 
 - Overhead wires (workstream H, ADR 0123): the style key `furniture.wires` draws three sagging wires between mapped power poles, wherever two consecutive points of a mapped minor line both lie on a drawn pole; those poles turn so that the cross-arm lies across the line. The wires are a plain mesh in the furniture tile (a new `plain=` argument of the instanced tile writer; tiles without wires are byte-identical), and each span is a furniture feature. No shipped style sets the key, so products are unchanged without it. With it: Porirua gains 153 spans and 0.68 MB (+0.5%).

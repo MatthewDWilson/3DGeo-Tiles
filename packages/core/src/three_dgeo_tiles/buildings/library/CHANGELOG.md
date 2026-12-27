@@ -1,5 +1,36 @@
 # Building style library: changelog
 
+## 0.33.0 — 2026-12-27
+
+- First landmark look (ADR 0133). `gbr-northern-england` 0.2.0 gains `fortified-masonry`, the opt-in castle look the owner chose for Carlisle Castle (hub #24, option B):
+  - **Matching:** given by OSM tag `building=castle` or `historic=castle`; never `ruins=yes`, and never castle_type motte, earthworks, ringwork, stately, manor or palace.
+  - **Look:** red sandstone with buff and grey stone, few small windows, and a crenellated parapet on flat roof parts (1.2 m high, 0.6 m thick, merlons 1.5 m, gaps 0.8 m; rendered by workstream H's facade code).
+  - It changes the look only, never the LiDAR geometry. Colours are judgement.
+- The same pack's gritstone house, gritstone terrace and stone high-street shop gain red sandstone at 0.12 (Carlisle, the Eden Valley, Furness), judgement.
+
+## 0.32.0 — 2026-12-27
+
+- Photo check of the India regional packs (owner-approved, hub #41, 26 December): 315 Commons photos across eight regions, with no refusals (`docs/reference/building-styles/photos/IND-<REGION>.md`). Cell-grid readings went in at half share; eye counts, single photos and low-confidence readings were not applied. All eight packs change (0.1.2):
+  - **Central:** blue, teal and green limewash join the mud country-tile house.
+  - **Roofs:** weathered grey-brown tile across the tiled looks of the east, west, central and south, the Gangetic country-tile house and the south's laterite tile house.
+  - **Himalaya:** lighter, greyer slate.
+  - **North:** darker, greyer Rajasthan sandstone, with Jaisalmer orange.
+  - **Gangetic:** browner bare brick.
+  - **North-east:** bamboo and timber walls and maroon sheet roofs on Assam-type houses.
+  - **South:** more white, plus orange, on painted RCC houses.
+
+## 0.31.0 — 2026-12-27
+
+- Photo check of the China regional packs (owner-approved, hub #41, 26 December): 40 Commons photos per region, 280 in all, with no refusals (`docs/reference/building-styles/photos/CHN-<REGION>.md`).
+- Cell-grid readings went in at half share; eye counts and single-photo readings were not applied. Six packs change (0.1.2):
+  - **North-east:** the seven-storey brick slab gains mauve-brown brick, and painted walk-ups a peach.
+  - **North-west:** measured earth tones for the adobe courtyard house and the flat-roof row.
+  - **Yangtze:** a weathered whitewash and lighter grey tile for the white-walled house and terrace.
+  - **South coast:** neutral to warm grey brick for the Lingnan house (the draft was green-grey).
+  - **South-west:** weathered grey-brown fir for the stilt and timber row houses, under mid-grey rather than near-black tile.
+  - **Tibet:** weathered whitewash, grey granite facing on the newer Lhasa rows, and greyer earth.
+- `chn-north` is unchanged: all three of its readings were single-photo or eye counts.
+
 ## 0.30.0 — 2026-12-27
 
 - Every pack gains a `no_lidar` entry for `outbuilding` (sheds, garages, stores), so that the templates of ADR 0115 step 3 also cover unobserved outbuildings when a style names a pack. Until now such a footprint kept today's flat block, as did the one unobserved footprint of the Kaiapoi fixture.

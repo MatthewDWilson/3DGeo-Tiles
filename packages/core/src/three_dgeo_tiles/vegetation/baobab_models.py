@@ -62,6 +62,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import (
@@ -155,7 +156,7 @@ def foliage(b: Builder, rng: np.random.Generator, c: F, r: float, flat: float, n
     count = max(6, round(n * (r / 1.6) ** 2 * 10))
     for _ in range(count):
         d = rng.normal(size=3)
-        d *= rng.uniform(0.0, 1.0) ** (1 / 3) / max(float(np.linalg.norm(d)), 1e-9)
+        d *= rng.uniform(0.0, 1.0) ** (1 / 3) / max(float(vm.norm(d)), 1e-9)
         # kept inside the lobes' volume: the cards' own reach (about one spray size) is
         # taken off the height, so the crown keeps its sourced top and thickness
         p = c + np.array([d[0] * r, d[1] * max(r * flat - LEAF_SPRAY_M, 0.1), d[2] * r])

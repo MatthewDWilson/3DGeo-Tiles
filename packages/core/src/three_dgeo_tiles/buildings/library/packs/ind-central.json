@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ind-central",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "ind-central",
  "name": "Central India",
  "description": "Madhya Pradesh and Chhattisgarh: single-storey mud and brick houses under dark hand-made clay-tile roofs, the most tiled roofs in India, beside flat-roofed concrete towns, village streets of joined tiled houses and old-town rows.",
  "evidence": {
   "survey": "docs/reference/building-styles/IND-REGIONAL.md",
   "confidence": "low",
-  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-central, survey confidence medium) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: tiles on 65% of census houses in Chhattisgarh and 46% in Madhya Pradesh, and mud, bamboo, grass or wood walls on 64% and 51% (ind-1), give the tiled looks 0.50 (the new mud house under hand-made tiles 0.35, replacing the country's mud house; the plastered tiled house 0.15), as the regional survey's moved-forward house row has (tiles 0.45, mud 0.38); the other five looks share the rest in the country's proportions. Farm: the same tile shares raise the tiled farmhouse from 0.20 to 0.35, the others rescaled. Dropped as absent: the Delhi builder floor and the chawl; the southern tiled street house stays for the village streets of joined tiled houses. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-central, survey confidence medium) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: tiles on 65% of census houses in Chhattisgarh and 46% in Madhya Pradesh, and mud, bamboo, grass or wood walls on 64% and 51% (ind-1), give the tiled looks 0.50 (the new mud house under hand-made tiles 0.35, replacing the country's mud house; the plastered tiled house 0.15), as the regional survey's moved-forward house row has (tiles 0.45, mud 0.38); the other five looks share the rest in the country's proportions. Farm: the same tile shares raise the tiled farmhouse from 0.20 to 0.35, the others rescaled. Dropped as absent: the Delhi builder floor and the chawl; the southern tiled street house stays for the village streets of joined tiled houses. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of some looks were then checked against Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/IND-CENTRAL.md), applied at half share as cell-grid readings; the other colours are still judgement or the country pack's."
  },
  "no_lidar": {
   "detached_house": {
@@ -188,27 +188,51 @@
      "palette": [
       {
        "colour": "#b08a62",
-       "weight": 0.35
-      },
-      {
-       "colour": "#e9d9b8",
        "weight": 0.25
       },
       {
-       "colour": "#c9a57a",
-       "weight": 0.15
+       "colour": "#e9d9b8",
+       "weight": 0.18
       },
       {
-       "colour": "#f3f0e8",
+       "colour": "#8a7e70",
        "weight": 0.1
       },
       {
-       "colour": "#a9c8dc",
+       "colour": "#f3f0e8",
        "weight": 0.08
       },
       {
-       "colour": "#8a6a4a",
+       "colour": "#c9a57a",
        "weight": 0.07
+      },
+      {
+       "colour": "#8ab8c0",
+       "weight": 0.07
+      },
+      {
+       "colour": "#5e8a8c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.04
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.04
+      },
+      {
+       "colour": "#94c5a4",
+       "weight": 0.04
+      },
+      {
+       "colour": "#5f4a36",
+       "weight": 0.04
+      },
+      {
+       "colour": "#c8b1b6",
+       "weight": 0.04
       }
      ]
     },
@@ -248,19 +272,31 @@
      "fallback_palette": [
       {
        "colour": "#8a4a35",
-       "weight": 0.35
+       "weight": 0.25
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.3
+       "weight": 0.22
+      },
+      {
+       "colour": "#807470",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6e6557",
+       "weight": 0.13
       },
       {
        "colour": "#7a5040",
-       "weight": 0.2
+       "weight": 0.1
       },
       {
        "colour": "#a8563a",
-       "weight": 0.15
+       "weight": 0.08
+      },
+      {
+       "colour": "#8f8a88",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.6
@@ -3246,20 +3282,36 @@
      },
      "fallback_palette": [
       {
+       "colour": "#6a4a42",
+       "weight": 0.2
+      },
+      {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#807470",
+       "weight": 0.15
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
-       "colour": "#6a4a42",
-       "weight": 0.25
+       "colour": "#6e6557",
+       "weight": 0.13
       },
       {
        "colour": "#c47a5c",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#8f8a88",
+       "weight": 0.07
+      },
+      {
+       "colour": "#8a4a35",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.7

@@ -110,6 +110,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import curve, draw, loft, out, raw_top
 from three_dgeo_tiles.vegetation.nzforest_models import cap_crown
@@ -136,13 +137,13 @@ MATERIALS: dict[str, dict[str, Any]] = {
 def _rotate(v: F, axis: F, angle: float) -> F:
     """``v`` turned ``angle`` radians about the unit ``axis`` (Rodrigues)."""
     c, s = math.cos(angle), math.sin(angle)
-    r: F = v * c + np.cross(axis, v) * s + axis * float(axis @ v) * (1 - c)
+    r: F = v * c + np.cross(axis, v) * s + axis * vm.dot(axis, v) * (1 - c)
     return r
 
 
 def _perp(d: F) -> F:
     """A unit vector at right angles to the unit ``d``."""
-    return _unit(np.cross(d, UP) if abs(float(d @ UP)) < 0.95 else np.cross(d, out(0.3)))
+    return _unit(np.cross(d, UP) if abs(vm.dot(d, UP)) < 0.95 else np.cross(d, out(0.3)))
 
 
 def _gnarled(rng: np.random.Generator, p0: F, d: F, length: float, rise: float, kink: float,
@@ -176,7 +177,7 @@ def _sleeve(b: Builder, rng: np.random.Generator, path: F, outer: float, step: f
     tufts ``step`` long, end to end along the shoot, each three narrow needle cards
     crossed round it (the needles stand out about ``width / 2`` all round). Returns the
     number of tufts."""
-    seg = np.linalg.norm(np.diff(path, axis=0), axis=1)
+    seg = vm.norm(np.diff(path, axis=0), axis=1)
     arc = np.r_[0.0, np.cumsum(seg)]
     total = float(arc[-1])
     s0 = total * (1.0 - outer)
@@ -204,7 +205,7 @@ def _live_limb(b: Builder, rng: np.random.Generator, p: F, centre: F, radii: tup
     in bottlebrush tufts spread through it."""
     rx, ry = radii
     d0 = _unit(centre - p)
-    ln = float(np.linalg.norm(centre - p))
+    ln = float(vm.norm(centre - p))
     path = _gnarled(rng, p, _unit(d0 - UP * 0.25), ln, 0.35, 0.1, 6)
     path[-1] = centre
     b.tube(BARK, path, np.linspace(r, r * 0.6, len(path)), 7, v_scale=0.5)
@@ -221,7 +222,7 @@ def _live_limb(b: Builder, rng: np.random.Generator, p: F, centre: F, radii: tup
             u = rng.uniform(0.45, 1.0)
             t = centre + out(a2) * rx * u + UP * ry * rng.uniform(-0.6, 0.85)
             sd = _unit(t - q)
-            sl = float(np.linalg.norm(t - q))
+            sl = float(vm.norm(t - q))
             sh = _gnarled(rng, q, sd, sl, 0.15, 0.12, 4)
             b.tube(BARK, sh, np.linspace(r * 0.3, 0.012, 4), 4, v_scale=0.5)
             _brush(b, rng, sh, min(1.0, max(0.3, sl * rng.uniform(0.6, 0.9))),
@@ -306,8 +307,8 @@ def _bristlecone_strip(seed: int) -> tuple[Model, dict[str, Any]]:
     for j in range(64):
         t = 2 * math.pi * j / 64
         v = _unit(_slab_point(np.zeros(3), a, bb, th, t))
-        if float(v @ -out(az_down)) > best:
-            best, t_up = float(v @ -out(az_down)), t
+        if vm.dot(v, -out(az_down)) > best:
+            best, t_up = vm.dot(v, -out(az_down)), t
     assert t_up is not None
     strip_ts = [t_up] + ([t_up + rng.uniform(1.6, 3.0)] if n_strips == 2 else [])
     half = math.pi * share  # half the strip's angular width
@@ -494,7 +495,7 @@ def _ends(segs: list[tuple[F, float, float]], skip: int) -> list[F]:
     ends = []
     for path, _, _ in segs[skip:]:
         e = path[-1]
-        if not any(float(np.linalg.norm(e - s)) < 1e-6 for s in starts):
+        if not any(float(vm.norm(e - s)) < 1e-6 for s in starts):
             ends.append(e)
     return ends
 

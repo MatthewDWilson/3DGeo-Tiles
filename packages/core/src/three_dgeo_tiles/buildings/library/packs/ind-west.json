@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "ind-west",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "ind-west",
  "name": "West India: Gujarat and Maharashtra",
  "description": "Gujarat, Maharashtra and Dadra and Nagar Haveli and Daman and Diu: plastered brick houses under flat concrete roofs, Mangalore-tiled houses on the Konkan coast, chawls, dense informal rows and Ahmedabad's pols, the most shared and informal dwellings in India, and Mumbai's residential towers.",
  "evidence": {
   "survey": "docs/reference/building-styles/IND-REGIONAL.md",
   "confidence": "low",
-  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-west, survey confidence low) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: no Gujarat or Maharashtra material figure was read, so the house looks keep the country's weights; the Konkan Mangalore-tile house the survey asks for is the country's tiled house, which already describes the Konkan. Rows: 30% of households in Maharashtra lived in an 'other' dwelling (rooms in shared buildings, chawls, informal rows) in 2008-09, against 15.3% nationally (ind-1), so the informal row takes the weight of the dropped Delhi builder floor (0.26 to 0.34) and the chawl rises from 0.04 to 0.10 (ind-14), the other apartment looks rescaled; the size of the rises is judgement. Towers: the Mumbai tower is split from the residential tower (0.58 into 0.38 and 0.20, ind-18), so the residential share is unchanged. Gujarat's under 6% of households in flats (2008-09) bears on how many buildings are flats, not on the looks. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Regional pack drafted from the regional survey (docs/reference/building-styles/IND-REGIONAL.md, region ind-west, survey confidence low) and the country pack ind-country 0.3.0, whose format, looks and conventions it keeps. Resting on statistics: only the census 2011 state shares of roof and wall materials recorded in the regional survey and the 2008-09 dwelling-type shares (ind-1), read at second hand from a ministry compendium; the survey found no new state table. Houses: no Gujarat or Maharashtra material figure was read, so the house looks keep the country's weights; the Konkan Mangalore-tile house the survey asks for is the country's tiled house, which already describes the Konkan. Rows: 30% of households in Maharashtra lived in an 'other' dwelling (rooms in shared buildings, chawls, informal rows) in 2008-09, against 15.3% nationally (ind-1), so the informal row takes the weight of the dropped Delhi builder floor (0.26 to 0.34) and the chawl rises from 0.04 to 0.10 (ind-14), the other apartment looks rescaled; the size of the rises is judgement. Towers: the Mumbai tower is split from the residential tower (0.58 into 0.38 and 0.20, ind-18), so the residential share is unchanged. Gujarat's under 6% of households in flats (2008-09) bears on how many buildings are flats, not on the looks. Taken over from the country pack: every look not named above, with its form, sizes, windows and colours, including the colours the country pack checked against 30 Wikimedia Commons photographs (docs/reference/building-styles/photos/IND.md); the whole no_lidar block, because the survey found no regional storeys statistic; and every shop, office, tower and industrial weight, for which the survey has nothing regional. Judgement: the colours, sizes and windows of the new regional looks, the size of every rise named above beyond what the census shares fix, and every weight between looks the census does not separate. Confidence low, below the survey's where that is medium, because the apartment, shop, office and industrial weights do not rest on statistics. No web request was made in drafting it, nothing is measured from a built site, and no person has checked it. The no_lidar roof-form shares of the house and farm classes are summed from this pack's own looks (judgement), as in the China regional packs; storeys stay the country's, since no regional storeys statistic was found. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of some looks were then checked against Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/IND-WEST.md), applied at half share as cell-grid readings; the other colours are still judgement or the country pack's."
  },
  "no_lidar": {
   "detached_house": {
@@ -362,19 +362,35 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.22
+      },
+      {
+       "colour": "#b08a72",
+       "weight": 0.15
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.25
+       "weight": 0.13
+      },
+      {
+       "colour": "#8f7a6c",
+       "weight": 0.12
       },
       {
        "colour": "#c47a5c",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#6c5f4c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8b8c8e",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.8
@@ -1335,19 +1351,35 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.22
+      },
+      {
+       "colour": "#b08a72",
+       "weight": 0.15
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.25
+       "weight": 0.13
+      },
+      {
+       "colour": "#8f7a6c",
+       "weight": 0.12
       },
       {
        "colour": "#c47a5c",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#6c5f4c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8b8c8e",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.6
@@ -3520,19 +3552,35 @@
      "fallback_palette": [
       {
        "colour": "#a8563a",
-       "weight": 0.3
+       "weight": 0.22
+      },
+      {
+       "colour": "#b08a72",
+       "weight": 0.15
       },
       {
        "colour": "#8a4a36",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
        "colour": "#6a4a42",
-       "weight": 0.25
+       "weight": 0.13
+      },
+      {
+       "colour": "#8f7a6c",
+       "weight": 0.12
       },
       {
        "colour": "#c47a5c",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#6c5f4c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8b8c8e",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.7

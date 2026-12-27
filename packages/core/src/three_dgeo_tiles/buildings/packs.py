@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -116,6 +116,34 @@ def _shares(where: str, weights: list[float]) -> None:
         raise PackError(f"{where}: weights sum to {total:.3f}, not 1")
 
 
+def _check_look(look: Mapping[str, Any], lw: str, need: Callable[[str, str, str], None]) -> None:
+    """The cross-checks of one look (materials exist, palettes and tables sum to 1)."""
+    need(look["wall"]["material"], "wall", lw)
+    if "material" in look.get("base", {}):
+        need(look["base"]["material"], "wall", lw)
+    if "palette" in look.get("base", {}):
+        _shares(f"{lw}.base.palette", [float(c["weight"]) for c in look["base"]["palette"]])
+    if "palette" in look.get("balcony", {}):
+        bp = look["balcony"]["palette"]
+        _shares(f"{lw}.balcony.palette", [float(c["weight"]) for c in bp])
+    _shares(f"{lw}.wall.palette", [float(c["weight"]) for c in look["wall"]["palette"]])
+    roof = look["roof"]
+    tables = [roof["materials"], *(roof.get("material_by_colour") or {}).values()]
+    for table in tables:
+        _shares(f"{lw}.roof", [float(v) for v in table.values()])
+        for name in table:
+            need(name, "roof", lw)
+    _shares(
+        f"{lw}.roof.fallback_palette",
+        [float(c["weight"]) for c in roof["fallback_palette"]],
+    )
+    if "door" in look:
+        _shares(f"{lw}.door.palette", [float(c["weight"]) for c in look["door"]["palette"]])
+    typical = look["typical"]
+    if typical["roof_form"] != "flat" and "pitch_deg" not in typical:
+        raise PackError(f"{lw}.typical: a pitched roof form needs 'pitch_deg'")
+
+
 def check_pack(pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any]]) -> None:
     """Cross-checks the schema cannot express: the id matches the region, look ids are
     unique in their list, weights and shares sum to 1, and every material exists and is
@@ -136,31 +164,13 @@ def check_pack(pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any
             raise PackError(f"{where}: look ids must be unique")
         _shares(where, [float(look["weight"]) for look in looks])
         for look in looks:
-            lw = f"{where}.{look['id']}"
-            need(look["wall"]["material"], "wall", lw)
-            if "material" in look.get("base", {}):
-                need(look["base"]["material"], "wall", lw)
-            if "palette" in look.get("base", {}):
-                _shares(f"{lw}.base.palette", [float(c["weight"]) for c in look["base"]["palette"]])
-            if "palette" in look.get("balcony", {}):
-                bp = look["balcony"]["palette"]
-                _shares(f"{lw}.balcony.palette", [float(c["weight"]) for c in bp])
-            _shares(f"{lw}.wall.palette", [float(c["weight"]) for c in look["wall"]["palette"]])
-            roof = look["roof"]
-            tables = [roof["materials"], *(roof.get("material_by_colour") or {}).values()]
-            for table in tables:
-                _shares(f"{lw}.roof", [float(v) for v in table.values()])
-                for name in table:
-                    need(name, "roof", lw)
-            _shares(
-                f"{lw}.roof.fallback_palette",
-                [float(c["weight"]) for c in roof["fallback_palette"]],
-            )
-            if "door" in look:
-                _shares(f"{lw}.door.palette", [float(c["weight"]) for c in look["door"]["palette"]])
-            typical = look["typical"]
-            if typical["roof_form"] != "flat" and "pitch_deg" not in typical:
-                raise PackError(f"{lw}.typical: a pitched roof form needs 'pitch_deg'")
+            _check_look(look, f"{where}.{look['id']}", need)
+    landmarks = pack.get("landmark_looks") or []
+    ids = [e["id"] for e in landmarks]
+    if len(set(ids)) != len(ids):
+        raise PackError(f"{pid}: landmark_looks ids must be unique")
+    for e in landmarks:  # ADR 0133
+        _check_look(e["look"], f"{pid}: landmark_looks.{e['id']}", need)
     for key, nl in (pack.get("no_lidar") or {}).items():
         where = f"{pid}: no_lidar.{key}"
         _shares(f"{where}.storeys", [float(v) for v in nl["storeys"].values()])
