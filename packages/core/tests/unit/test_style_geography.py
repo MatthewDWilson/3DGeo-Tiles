@@ -119,3 +119,43 @@ def test_an_auto_build_fingerprints_the_library_and_the_boundary_set() -> None:
     assert got["building_pack"]["id"] == "auto" and got["building_pack"]["boundaries"] == "osm"
     assert len(got["building_pack"]["library"]) == 64 and "building_templates" in got
     assert extra(boundaries="naturalearth") != got
+
+
+def test_natural_earth_pieces_give_country_and_subdivision(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import zipfile
+    from types import SimpleNamespace
+
+    import geopandas as gpd
+    from pyproj import Transformer
+    from shapely.geometry import box
+
+    from three_dgeo_tiles import crs
+    from three_dgeo_tiles.buildings import stage
+
+    monkeypatch.setattr(crs, "horizontal_crs", lambda: "EPSG:2056")
+    shp = tmp_path / "ne"
+    shp.mkdir()
+    gpd.GeoDataFrame(
+        {"iso_a2": ["CH", "-1"], "iso_3166_2": ["CH-BS", "FR-68"]},
+        geometry=[box(7.55, 47.5, 7.60, 47.6), box(7.50, 47.5, 7.55, 47.6)],
+        crs=4326,
+    ).to_file(shp / "ne_10m_admin_1_states_provinces.shp")
+    zpath = tmp_path / "ne.zip"
+    with zipfile.ZipFile(zpath, "w") as z:
+        for f in shp.iterdir():
+            z.write(f, f.name)
+    x, y = Transformer.from_crs(4326, 2056, always_xy=True).transform(7.55, 47.55)
+    aoi = box(x - 200, y - 200, x + 200, y + 200)
+    entry = object()
+    ctx = SimpleNamespace(
+        entry_by_role=lambda role, required=True: entry,
+        asset_file=lambda e, i=0: zpath,
+        aoi=SimpleNamespace(nztm=aoi, halo_crs84=lambda m: box(7.53, 47.53, 7.57, 47.57)),
+        halo_m=50.0,
+    )
+    got = stage.naturalearth_pieces(ctx)  # type: ignore[arg-type]
+    codes = sorted((c["iso3166_1"], c["iso3166_2"]) for _, c in got)
+    assert codes == [("CH", "CH-BS"), ("FR", "FR-68")]  # "-1" country from the subdivision
+    assert all(p.within(aoi.buffer(50.001).envelope) for p, _ in got)

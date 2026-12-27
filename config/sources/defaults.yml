@@ -1245,3 +1245,20 @@ sources:
     attribution: "Contains modified Copernicus Sentinel data (2024); via Earth Search (Element 84) and the AWS Registry of Open Data"
     params:
       url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/M/KB/2024/8/S2B_20MKB_20240818_0_L2A/TCI.tif
+
+  # Natural Earth admin-1 states and provinces, 1:10m, version 5.1.1 (ADR 0144): the
+  # country and subdivision boundaries --style auto places buildings by when a build
+  # leaves out OSM data (owner, hub #41, 27 December 2026). Public domain ("No
+  # permission is needed to use Natural Earth", naturalearthdata.com/about/terms-of-use,
+  # read 2026-12-28). One 14.9 MB zip that the publisher replaces in place, so the
+  # cached file and its sha256 are the replay record (http_file). Generalised: borders
+  # are good to a few hundred metres.
+  - id: naturalearth.admin1_10m
+    adapter: http_file
+    role: admin_boundaries
+    title: "Natural Earth 1:10m Cultural Vectors, Admin 1 – States, Provinces"
+    licence: Public domain
+    attribution: "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com"
+    required: false
+    params:
+      url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip

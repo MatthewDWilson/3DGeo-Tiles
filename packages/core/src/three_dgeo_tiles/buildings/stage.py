@@ -617,12 +617,15 @@ def _class6_by_building(laz: list[str], polys: dict[str, BaseGeometry]) -> dict[
     return {k: np.concatenate(v) for k, v in zs.items()}
 
 
-def _boundary_pieces(style: Style, feats: StageResult) -> list[tuple[Any, dict[str, Any]]]:
-    """The boundary pieces ``--style auto`` places buildings by (P2-57, ADR 0144): the
-    features stage's OSM boundaries table (ADR 0142), as ``(polygon, codes)`` in its
-    order. Without that table the build stops: an auto style needs the source."""
-    if style.pack_boundaries != "osm":
-        raise StageError(f"--style auto: boundaries {style.pack_boundaries!r} are not built yet")
+def _boundary_pieces(
+    ctx: BuildContext, style: Style, feats: StageResult
+) -> list[tuple[Any, dict[str, Any]]]:
+    """The boundary pieces ``--style auto`` places buildings by (P2-57, ADR 0144), as
+    ``(polygon, codes)``: the features stage's OSM boundaries table (ADR 0142), or with
+    ``boundaries: naturalearth`` the Natural Earth admin-1 areas meeting the AOI and its
+    halo. Without the source the build stops: an auto style needs it."""
+    if style.pack_boundaries == "naturalearth":
+        return naturalearth_pieces(ctx)
     out = feats.outputs.get("osm_boundaries")
     if out is None:
         raise StageError(
@@ -635,6 +638,36 @@ def _boundary_pieces(style: Style, feats: StageResult) -> list[tuple[Any, dict[s
         (g, {c: (None if pd.isna(v) else str(v)) for c, v in zip(cols, vals, strict=True)})
         for g, *vals in zip(t.geometry.values, *(t[c] for c in cols), strict=True)
     ]
+
+
+def naturalearth_pieces(ctx: BuildContext) -> list[tuple[Any, dict[str, Any]]]:
+    """Natural Earth admin-1 areas (the ``admin_boundaries`` source, ADR 0144) meeting the
+    AOI and its halo, clipped to that box, in the processing CRS, sorted by their
+    representative points: ``iso_a2`` is the country (from ``iso_3166_2`` where Natural
+    Earth gives none) and ``iso_3166_2`` the subdivision (departments in France)."""
+    entry = ctx.entry_by_role("admin_boundaries", required=False)
+    if entry is None:
+        raise StageError(
+            "--style auto with boundaries naturalearth needs the naturalearth.admin1_10m "
+            "source in the lock (ADR 0144); add it to the profile and acquire again"
+        )
+    box84 = ctx.aoi.halo_crs84(ctx.halo_m)
+    t = gpd.read_file(f"zip://{ctx.asset_file(entry)}", bbox=tuple(box84.bounds))
+    if t.crs is not None and t.crs.to_epsg() != 4326:
+        t = t.to_crs(4326)
+    frame = shapely.box(*ctx.aoi.nztm.buffer(ctx.halo_m).bounds)
+    t = t.to_crs(crs.horizontal_crs())
+    out = []
+    for g, a2, sub in zip(t.geometry.values, t["iso_a2"], t["iso_3166_2"], strict=True):
+        piece = g.intersection(frame)
+        if piece.is_empty or piece.area == 0:
+            continue
+        sub_s = str(sub) if isinstance(sub, str) and "-" in sub else None
+        a2_s = str(a2) if isinstance(a2, str) and len(a2) == 2 and a2.isalpha() else None
+        country = a2_s or (sub_s.split("-", 1)[0] if sub_s else None)
+        out.append((piece, {"iso3166_1": country, "iso3166_2": sub_s}))
+    out.sort(key=lambda p: tuple(p[0].representative_point().coords[0]))
+    return out
 
 
 def process_batch(job: dict[str, Any]) -> dict[str, Any]:
@@ -1590,7 +1623,8 @@ class BuildingsStage:
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
-    lock_roles: tuple[str, ...] = ("buildings_3d", "building_register")
+    # ``admin_boundaries`` (ADR 0144) is optional: a lock without it keeps the fingerprint
+    lock_roles: tuple[str, ...] = ("buildings_3d", "building_register", "admin_boundaries")
     config_key = "buildings"
     consumes_style = True
 
@@ -1775,7 +1809,7 @@ class BuildingsStage:
             )
             tags_of = landmarks.tags_for(footprints, area_rows)
         # P2-57, ADR 0144: under ``--style auto`` each building's pack by where it stands
-        pieces = _boundary_pieces(style, feats) if style.pack_auto else []
+        pieces = _boundary_pieces(ctx, style, feats) if style.pack_auto else []
         pidx = geo_mod.library_index() if style.pack_auto else None
         points = {
             f: g.representative_point()
