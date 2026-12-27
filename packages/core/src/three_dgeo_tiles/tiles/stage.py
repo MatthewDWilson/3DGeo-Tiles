@@ -60,7 +60,8 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
         "building_register",  # ADR 0076
         "osm_tags",  # ADR 0131/0133: landmark looks match on OpenStreetMap tags
     ),
-    "transport": ("transport", "dem", "geoid"),
+    # ADR 0131: lane counts and kerbside parking read from OpenStreetMap tags.
+    "transport": ("transport", "dem", "geoid", "osm_tags"),
     # ADR 0066/0067: the wet-or-dry decision and the dry-bed colour read the imagery
     # and, where locked, the Sentinel-2 series.
     "water": ("water", "lidar", "dem", "geoid", "imagery", "satellite_series"),
