@@ -54,7 +54,7 @@ class StyleError(ValueError):
 _PACKS: dict[tuple[str, str], Mapping[str, Any]] = {}
 
 
-#: ``building.pack.id`` for a pack per building by where it stands (P2-57, ADR 0143).
+#: ``building.pack.id`` for a pack per building by where it stands (P2-57, ADR 0144).
 AUTO_PACK = "auto"
 
 
@@ -186,12 +186,12 @@ class Style:
 
     @property
     def pack_auto(self) -> bool:
-        """Whether each building takes the pack of where it stands (P2-57, ADR 0143)."""
+        """Whether each building takes the pack of where it stands (P2-57, ADR 0144)."""
         return (self.doc["building"].get("pack") or {}).get("id") == AUTO_PACK
 
     @property
     def pack_boundaries(self) -> str:
-        """Under ``auto``: ``osm`` (default) or ``naturalearth`` (ADR 0143)."""
+        """Under ``auto``: ``osm`` (default) or ``naturalearth`` (ADR 0144)."""
         return str((self.doc["building"].get("pack") or {}).get("boundaries", "osm"))
 
     def with_pack(self, pack_id: str | None) -> Style:

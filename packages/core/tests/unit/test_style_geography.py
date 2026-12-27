@@ -13,7 +13,7 @@ import pytest
 from three_dgeo_tiles.buildings import geography as geo
 
 GEO = {
-    "packs": {
+    **{
         "che-mittelland": {"iso3166_1": "CH", "iso3166_2": ["CH-BS", "CH-BL"]},
         "che-country": {"iso3166_1": "CH"},
         "deu-southwest": {"iso3166_1": "DE", "iso3166_2": ["DE-BW"]},
@@ -43,8 +43,8 @@ def test_a_building_takes_the_most_local_pack(codes: tuple, want: tuple) -> None
 
 
 def test_a_code_claimed_twice_is_an_error() -> None:
-    bad = {"packs": {"a-x": {"iso3166_1": "CH", "iso3166_2": ["CH-BS"]},
-                     "b-x": {"iso3166_1": "CH", "iso3166_2": ["CH-BS"]}}}  # fmt: skip
+    bad = {"a-x": {"iso3166_1": "CH", "iso3166_2": ["CH-BS"]},
+           "b-x": {"iso3166_1": "CH", "iso3166_2": ["CH-BS"]}}  # fmt: skip
     with pytest.raises(ValueError, match="CH-BS is claimed by a-x and b-x"):
         geo.pack_index(bad)
 
@@ -80,3 +80,11 @@ def test_boundaries_belong_to_auto_only() -> None:
     schema = json.loads((Path(base.path).parent / "schema.json").read_text(encoding="utf-8"))
     with pytest.raises(StyleError):
         validate_style(doc, schema)
+
+
+def test_the_shipped_geography_places_basel_and_london() -> None:
+    idx = geo.library_index()
+    assert geo.choose(idx, "CH", "CH-BS") == ("che-mittelland", "subdivision")
+    assert geo.choose(idx, "DE", "DE-BW") == ("deu-southwest", "subdivision")
+    assert geo.choose(idx, "FR", "FR-GES", "FR-68") == ("fra-country", "country")
+    assert geo.choose(idx, "GB", "GB-ENG", "GB-LND", "E09000033")[0] == "gbr-london"

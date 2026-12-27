@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Which style pack a building takes under ``--style auto`` (P2-57, ADR 0143).
+"""Which style pack a building takes under ``--style auto`` (P2-57, ADR 0144).
 
 The library's ``geography.json`` (workstream I) says where each pack applies: a regional
 pack lists ISO 3166-2 subdivision codes, or GSS codes in England (where ISO 3166-2 has
@@ -31,8 +31,10 @@ class PackIndex:
 
 
 def pack_index(geography: Mapping[str, Any]) -> PackIndex:
-    """The lookup tables of ``geography.json``'s ``packs``. A code claimed by two packs
-    is an error (the library check also refuses it); ``auto: false`` packs are left out."""
+    """The lookup tables of the library's pack geography, by pack id
+    (:func:`~three_dgeo_tiles.buildings.packs.load_geography`). A code claimed by two
+    packs is an error (the library check also refuses it); ``auto: false`` packs are left
+    out."""
     gss: dict[str, str] = {}
     sub: dict[str, str] = {}
     country: dict[str, str] = {}
@@ -42,7 +44,7 @@ def pack_index(geography: Mapping[str, Any]) -> PackIndex:
             raise ValueError(f"geography: {code} is claimed by {table[code]} and {pack}")
         table[code] = pack
 
-    for pack, e in sorted(geography["packs"].items()):
+    for pack, e in sorted(geography.items()):
         if e.get("auto") is False:
             continue
         codes_gss, codes_sub = e.get("gss") or [], e.get("iso3166_2") or []
@@ -53,6 +55,13 @@ def pack_index(geography: Mapping[str, Any]) -> PackIndex:
         if not codes_gss and not codes_sub:
             claim(country, str(e["iso3166_1"]), pack)
     return PackIndex(gss, sub, country)
+
+
+def library_index() -> PackIndex:
+    """:func:`pack_index` of the shipped library."""
+    from three_dgeo_tiles.buildings import packs
+
+    return pack_index(packs.load_geography())
 
 
 def choose(
