@@ -159,3 +159,17 @@ def test_natural_earth_pieces_give_country_and_subdivision(
     codes = sorted((c["iso3166_1"], c["iso3166_2"]) for _, c in got)
     assert codes == [("CH", "CH-BS"), ("FR", "FR-68")]  # "-1" country from the subdivision
     assert all(p.within(aoi.buffer(50.001).envelope) for p, _ in got)
+
+
+@pytest.mark.parametrize(
+    ("name", "boundaries"), [("auto", "osm"), ("auto-naturalearth", "naturalearth")]
+)
+def test_style_auto_names_load_the_default_with_a_pack_per_building(
+    name: str, boundaries: str
+) -> None:
+    from three_dgeo_tiles.jobs import style_path
+    from three_dgeo_tiles.style import load_style
+
+    s = load_style(Path(name))
+    assert s.id == name and s.pack_auto and s.pack_boundaries == boundaries
+    assert load_style(style_path(name)).sha256 == s.sha256  # the API takes the same names

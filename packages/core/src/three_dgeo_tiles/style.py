@@ -519,13 +519,33 @@ def _validate_building(b: Mapping[str, Any], where: str) -> None:
                 _normalise(list(w.values()), f"{where}.roof_texture.by_group.{group}.{kind}")
 
 
+#: ``--style auto`` and ``--style auto-naturalearth`` (P2-57, ADR 0144): the default
+#: profile with a pack per building, by OSM or Natural Earth boundaries.
+AUTO_STYLES = {"auto": "osm", "auto-naturalearth": "naturalearth"}
+
+
+def auto_style_doc(name: str) -> dict[str, Any]:
+    """The default profile with ``building.pack`` set to ``auto`` (``name`` in
+    :data:`AUTO_STYLES`); its id is ``name``, so the product's ``style_profile`` says so."""
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["id"] = name
+    doc["building"]["pack"] = {"id": AUTO_PACK, "boundaries": AUTO_STYLES[name]}
+    return dict(doc)
+
+
 def load_style(path: Path | None = None, *, country: str | None = None) -> Style:
-    """Load and validate a style profile (default: ``styles/default.json``)."""
+    """Load and validate a style profile (default: ``styles/default.json``). ``auto`` and
+    ``auto-naturalearth``, when no such file exists, are the default profile with a pack
+    per building (:func:`auto_style_doc`)."""
     path = path or default_style_path()
-    try:
-        doc = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as e:
-        raise StyleError(f"{path}: {e}") from None
+    if str(path) in AUTO_STYLES and not Path(path).exists():
+        doc = auto_style_doc(str(path))
+        path = default_style_path()
+    else:
+        try:
+            doc = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as e:
+            raise StyleError(f"{path}: {e}") from None
     schema = json.loads(_schema_path(Path(path)).read_text(encoding="utf-8"))
     validate_style(doc, schema)
     scope = doc["scope"]

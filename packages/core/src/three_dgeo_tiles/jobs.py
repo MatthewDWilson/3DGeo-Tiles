@@ -142,6 +142,10 @@ def profile_path(profile_id: str, root: Path | None = None) -> Path:
 
 
 def style_path(style_id: str, root: Path | None = None) -> Path:
+    from three_dgeo_tiles.style import AUTO_STYLES
+
+    if style_id in AUTO_STYLES:  # P2-57: a pack per building (load_style knows the name)
+        return Path(style_id)
     p = (root or registry_root()) / "styles" / f"{style_id}.json"
     if style_id == "schema" or not p.is_file():
         raise RequestError(f"unknown style {style_id!r}")

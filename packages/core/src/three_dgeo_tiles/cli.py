@@ -277,7 +277,14 @@ def build(
         ),
     ] = None,
     style: Annotated[
-        Path | None, typer.Option("--style", help="Style profile (default styles/default.json).")
+        Path | None,
+        typer.Option(
+            "--style",
+            help=(
+                "Style profile (default styles/default.json); auto: a building style pack "
+                "per building by OSM boundaries, auto-naturalearth: by Natural Earth."
+            ),
+        ),
     ] = None,
     output: Annotated[
         Path, typer.Option("--output", help="Publish root: <output>/<aoi_id>/<fp16>/.")
