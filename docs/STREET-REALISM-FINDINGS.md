@@ -41,9 +41,11 @@ The companion document for building styles is `reference/building-styles/FINDING
 | Kerbs from ground LiDAR points | research, no code in the repository | none |
 | Street widths measured from the ground model | merged (0.170.0); on by default at the owner's direction | ADR 0128 |
 | Facade detail | not started (it is step 4 of the building style packs) | ADR 0115, ADR 0118 |
+| Kerbside parking strips | merged (0.196.0); step 1 of four the owner approved | ADR 0129 |
 | Driveways | not started: waits for the owner's key for the land parcels source | none |
 | Small ground relief and kerbs from LiDAR breaklines | research, see the two sections on kerbs and street widths | none |
 | Opt-in budget of 25% | owner's decision, in force | ADR 0120 |
+| Grass tufts on open ground | merged (0.195.0) | ADR 0135 |
 
 ## Evidence views and the "before" set
 
@@ -589,13 +591,64 @@ The companion document for building styles is `reference/building-styles/FINDING
 
 - **Most street length is not measured:** 69% to 85% at the three sites keeps its class width. No gutter shows in the 1 m ground model on rural roads, embankments, streets that fall to one side and streets with low kerbs. A town therefore still has streets drawn too narrow. Outside New Zealand the share measured is lower still.
 - **The width is centred on the mapped centreline.** Where the centreline is off-centre, or a street has parking on one side, the street is the right width in the wrong place by up to a metre or two. Offsets for each side are the planned second step and need a change in every stage that draws a road edge.
-- **Lane markings do not follow.** A street now 13 m wide still carries one centre line. The owner asked (26 December 2026) whether the extra width is kerbside parking, and whether parking bays could be marked from mapped data. The assessment is to follow.
+- **Lane markings do not follow.** A street now 13 m wide still carries one centre line. Much of the extra width is kerbside parking. See "Kerbside parking strips" below.
 - **Kerb to kerb includes parking bays and painted medians.**
 - **A footpath mapped inside the real carriageway disappears** under the wider street (3 footpaths and 1 cycleway at Kaiapoi).
 - **The settings are first values,** checked by eye against the photo, not fitted to surveyed kerb lines.
 - **Built evidence is three New Zealand sites.** The five sites in other countries were measured and checked against their photos, but not built. Streets with open drains or no kerb are expected not to measure, which has not been tested.
 - **The widest measured street (19.0 m, Kaiapoi) lies outside the orthophoto** and could not be checked.
 - **Existing sites keep their old source locks.** For those the build reads the ground model's grid from the shipped source list. A copy of the software installed without that list measures nothing from an old lock until the sources are fetched again.
+
+## Kerbside parking strips
+
+### What it does
+
+- With `road.markings.parking` in the style, a street that was measured kerb to kerb and is 10.5 m or wider gets a dashed line 2.2 m in from each edge, between the traffic lanes and the parking. Tertiary and busier streets also get a mark across the strip every 6 m.
+- The owner asked for it on 26 December 2026, and approved four steps: the strip by rule, mapped tags winning, lanes and parking tags read from OpenStreetMap directly, and parked cars in the strips. This is the first.
+
+### Findings
+
+- **The extra width of measured streets is kerbside parking** on the streets checked against the orthophotos: marked bays with parked cars in Christchurch (tertiary, 13.0 m), painted edge lines with a 3 m strip at Kaiapoi (tertiary, 13.0 m), and unmarked kerbside parking at Kaiapoi (residential, 12.5 m).
+- **The mapped data hardly shows it.** In OpenStreetMap, 1 street in 675 at the three sites has a `parking:` tag. The lane count is mapped on 57% to 86% of streets. The road source (Overture) passes on neither.
+- **Each Overture road carries its OpenStreetMap way id,** so tags can be joined by id without matching geometry.
+- **Strips drawn (three sites, built without and with the key, validator clean):** 4, 34 and 15 roads, 0.7 km, 6.3 km and 2.9 km. Transport layer +12 KB, +162 KB and +76 KB.
+- **Most measured streets are evenly placed about the mapped centreline:** the two gutters are within 1 m of each other on 83%, 79% and 92% of measured street length. Of the length that would otherwise get strips, 0%, 14% and 3% is left out as lopsided.
+- **A dated Overpass query is repeatable:** the same query 7 minutes apart returned identical content after the live data had moved on.
+
+### Limitations and open questions
+
+- **Two lines at the kerb.** The strip line runs beside the solid edge line, which is not how every street is marked.
+- **A strip is inferred.** It says the street has room for parking, not that parking is allowed. No-parking lines, bus stops, loading zones and driveways are not known, and marks run across driveways.
+- **Only measured streets get strips,** which is 15% to 31% of street length at the three sites before the width test.
+- **Lopsided streets get none** until a road can be drawn with a separate offset on each side.
+- **Two traffic lanes are assumed** until the mapped lane count is read.
+- **One strip width.** Angle parking is drawn as a parallel strip.
+- **The marking follows New Zealand practice** as seen at the three sites.
+
+## Grass tufts on open ground
+
+### What it does
+
+- With a `groundcover` section in the style, a new layer places grass, tussock and flax tufts from the tree library in the land classes the style lists, and beside water. The style chooses the species.
+- Evidence: `evidence/street-realism/groundcover/pairs.jpg`.
+
+### Findings
+
+- **Wet edges gain the most.** Flax and toetoe above low tussock turn a bare painted bank into a planted one.
+- **A leaf tile is too large a unit for small plants.** Level-3 tiles are 256 m wide. A budget of 400 tufts there cut 823 of 2,011 at the smallest site. Tiles two levels finer (64 m) hold the full density and load only within about 120 m.
+- **Budgets still bind on large natural areas:** 10,096 of 28,234 tufts were cut at Kaiapoi and 27,657 of 78,730 at Porirua, where four in five are rough grass in scrub.
+- **The cost is small:** 0.45 MB, 3.6 MB and 5.6 MB at the three sites, and 3 to 15 seconds.
+- **A lattice tied to the map keeps placement stable.** A tuft's place depends on its lattice cell, land class and model only, so it does not move when the AOI, the tiles or other entries change.
+- **A model preview is not a viewer check.** The first real views showed the library's tufts upside down, because the preview that had been used reads textures the other way up. They also showed that the library stores each tuft 10 m tall.
+
+### Limitations and open questions
+
+- **The tufts are dark** against pale ground, and are not tinted to the ground beneath them.
+- **From 8 m the low tussocks read as dots.** They are meant for eye height.
+- **Verges are not planted:** there is no mapped verge polygon. Dunes need a mapped `dune` or `sand` class, and none of the three sites has one.
+- **Gardens are planted as the style says,** whatever really grows in them.
+- **Not seen in a product yet:** seasonal heads, the photo cards, and any site outside New Zealand.
+- **Rings** of hummock grass are not a clump form yet.
 
 ## Facade detail (not started)
 
@@ -659,6 +712,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 **Open technical questions**
 
 - [ ] Street widths: 69% to 85% of street length is still at its class width at the New Zealand sites, and more elsewhere. Next steps are offsets for each side, lane markings that follow the width, a full build on a site outside New Zealand, and a rule for streets with a dished profile and no kerb step (Burlington).
+- [ ] Parking strips: the next three steps (mapped tags, the OpenStreetMap tags source, parked cars in the strips), a separate offset for each side of a road, and how other countries mark kerbside parking.
 - [ ] Kerbs stay at the modelled edge. Kerb steps in LiDAR are not a basis for placing them.
 - [ ] Whether central Christchurch has low or flush kerbs (not checked).
 - [ ] Contact shadows do not reach the road layer.

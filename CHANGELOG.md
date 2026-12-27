@@ -2,9 +2,26 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.199.0] — 2026-12-28
+
+- ʻōhiʻa (*Metrosideros polymorpha*) for the Hilo test site (owner, hub #24, 03:45 UTC 27 December 2026): a generated tree form after the M12 agent's sourced form report (`nz_models.ohia`), with a narrow, open, tufted crown on stiff, ascending, much-forked limbs, mostly one upright trunk, and light aerial roots on about a quarter of trees. A new lehua phenology profile (`metrosideros-polymorpha`, phenology 1.6.0), orange-red, at half the pōhutukawa's strength, mid-March to June, counted from the summer solstice so it works in the tropics. Taxa 1.21.0 sends *M. polymorpha* to `ohia` instead of the pōhutukawa dome. Tree library 1.30.0 (the M12 agent: models, catalogue, relock).
+
+## [0.198.0] — 2026-12-28
+
+- Grass tufts lit evenly (library 1.29.0; the owner's lighting choice (b), hub #47, 27 December 2026): each grass leaf card has a back twin 2 cm behind it, both with normals leaning up, and the grass leaf materials are single-sided. Before, the viewer lit the back of each double-sided card as facing away from the light, so about half the cards of a tuft read nearly black. Heads and flowers are unchanged. No product places grass until the groundcover layer (ADR 0135), so nothing else changes. Library relock by the M12 agent: only the 15 grass models' buffers change.
+
+## [0.197.0] — 2026-12-27
+
+- OpenStreetMap tags source (workstream H, ADR 0131; asked for by the owner): the optional source `osm.way_tags` (adapter `overpass`, role `osm_tags`) fetches the allow-listed tags of roads and of buildings and landmark areas from the Overpass API at a date pinned in the lock. The features stage writes them as `osm_tags.parquet` and `osm_areas.parquet`, joined to Overture records by the OpenStreetMap id each record names. Only cleaned content is cached, without contributor details. In no shipped profile; a lock without the source builds as before, with the same features fingerprint.
+
+## [0.196.0] — 2026-12-27
+
+- Kerbside parking strips (workstream H, ADR 0129; asked for by the owner): the style key `road.markings.parking` marks a parking strip on each side of a street that was measured kerb to kerb and is 10.5 m or wider, with bay marks on tertiary and busier streets. A rule, not an observation; mapped parking on the road record wins where a source gives it. Opt-in: in no shipped style, and the transport layer is unchanged without the key.
+- **For every site on a LiDAR ground model:** the terrain stage cache is invalidated once (measuring version 2), and `street_widths.parquet` gains `left_m` and `right_m`, the measured gutter offsets either side of the mapped centreline. Widths are unchanged.
+
 ## [0.195.0] — 2026-12-27
 
-- ʻōhiʻa (*Metrosideros polymorpha*) for the Hilo test site (owner, hub #24, 03:45 UTC 27 December 2026): a generated tree form after the M12 agent's sourced form report (`nz_models.ohia`), with a narrow, open, tufted crown on stiff, ascending, much-forked limbs, mostly one upright trunk, and light aerial roots on about a quarter of trees. A new lehua phenology profile (`metrosideros-polymorpha`, phenology 1.6.0), orange-red, at half the pōhutukawa's strength, mid-March to June, counted from the summer solstice so it works in the tropics. Taxa 1.21.0 sends *M. polymorpha* to `ohia` instead of the pōhutukawa dome. Tree library 1.29.0 (the M12 agent: models, catalogue, relock).
+- Grass tufts on open ground (workstream H, ADR 0135): a new opt-in `groundcover` stage and layer place the tree library's grass, tussock and flax tufts in the land classes a style lists (`groundcover.tufts.by_land`) and beside water, clear of buildings, roads, paths and water. Each model's share of flowering tufts is set in the style. Hard budgets (400 tufts and 12,000 triangles in a tile, 60,000 tufts in a site) thin evenly. A level-3 tile holds the tall clumps and a tenth of the rest, and tiles two levels finer hold the others, so the full density loads only from near. No shipped style has the section, and products without it are unchanged.
 
 ## [0.194.0] — 2026-12-27
 

@@ -1,0 +1,212 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Kerbside parking strips on measured streets (workstream H, ADR 0129).
+
+A street measured kerb to kerb (ADR 0128) is often far wider than its traffic lanes,
+because cars park at the kerb. With ``road.markings.parking`` in the style, such a
+street gets a line between the traffic lanes and the parking strip on each side, and,
+on the busier classes, short marks across the strip that divide it into bays.
+
+The strip is a rule, not an observation: it is drawn where the measured width leaves
+room for it beside the traffic lanes, the two gutters lie about evenly either side of
+the mapped centreline, and nothing mapped says otherwise. A side whose mapped parking
+(``parking_left`` and ``parking_right`` on the road record, where a source gives them)
+says there is none gets no strip, and one that says there is gets it whatever the
+class. Pure geometry; the transport stage calls it for the roads it marks.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+import numpy as np
+import shapely
+from shapely.geometry.base import BaseGeometry
+from shapely.ops import substring
+
+#: Defaults of ``road.markings.parking``; the style's values override them.
+DEFAULTS: dict[str, Any] = {
+    "lanes": 2,  # traffic lanes assumed on a street
+    "lane_m": 3.25,  # width kept for each traffic lane
+    "strip_m": 2.2,  # width of a parking strip
+    "min_strip_m": 2.0,  # room needed on each side beside the lanes
+    "max_side_diff_m": 1.0,  # the two gutters may differ by this about the centreline
+    "end_clear_m": 6.0,  # no strip this close to a junction
+    "line": "dashed",  # the line between lane and strip: dashed or solid
+    "dash_m": 1.0,
+    "gap_m": 1.0,
+    "bay_m": 6.0,  # length of a bay
+    "bay_classes": ["tertiary", "secondary", "primary", "trunk"],
+}
+#: Mapped values that say a side has no kerbside parking.
+NO_PARKING = frozenset({"no", "separate"})
+#: Mapped values that say a side has it.
+HAS_PARKING = frozenset({"lane", "street_side", "yes", "on_kerb", "half_on_kerb"})
+#: Road ends closer than this meet at a node (m), as in ``markings``.
+NODE_TOL_M = 0.5
+
+DRAWN, NOT_MEASURED, NARROW, LOPSIDED, UNMARKED_CLASS, MAPPED_NONE = (
+    "drawn",
+    "not_measured",
+    "narrow",
+    "lopsided",
+    "class_not_marked",
+    "mapped_none",
+)
+
+
+def settings(spec: Mapping[str, Any] | bool | None) -> dict[str, Any] | None:
+    """The settings of ``road.markings.parking``: None when absent or false, the
+    defaults for ``true``, and the defaults with the style's values over them."""
+    if not spec:
+        return None
+    return {**DEFAULTS, **(spec if isinstance(spec, Mapping) else {})}
+
+
+def _mapped(rec: Mapping[str, Any], key: str) -> str | None:
+    v = rec.get(key)
+    return None if v is None or (isinstance(v, float) and np.isnan(v)) else str(v)
+
+
+def strip_plan(
+    rec: Mapping[str, Any],
+    width: float,
+    sides: tuple[float, float] | None,
+    classes: Sequence[str],
+    s: Mapping[str, Any],
+) -> tuple[str, float, tuple[bool, bool]]:
+    """``(outcome, strip width, (left, right))`` for one road: whether a strip is drawn,
+    how wide, and on which sides. ``sides`` are the measured gutter offsets (left,
+    right), None for a road that was not measured; ``classes`` the marked road classes
+    that get strips."""
+    if sides is None:
+        return NOT_MEASURED, 0.0, (False, False)
+    mapped = (_mapped(rec, "parking_left"), _mapped(rec, "parking_right"))
+    if rec.get("class") not in classes and not any(m in HAS_PARKING for m in mapped):
+        return UNMARKED_CLASS, 0.0, (False, False)
+    spare = (width - float(s["lanes"]) * float(s["lane_m"])) / 2
+    if spare < float(s["min_strip_m"]):
+        return NARROW, 0.0, (False, False)
+    if abs(sides[0] - sides[1]) > float(s["max_side_diff_m"]):
+        return LOPSIDED, 0.0, (False, False)
+    on = (mapped[0] not in NO_PARKING, mapped[1] not in NO_PARKING)
+    if not any(on):
+        return MAPPED_NONE, 0.0, on
+    return DRAWN, min(spare, float(s["strip_m"])), on
+
+
+def junction_ends(lines: Mapping[str, BaseGeometry]) -> dict[str, tuple[bool, bool]]:
+    """For each road line, whether its start and its end are at a junction: anything
+    but a plain continuation, where exactly one other road ends at the same point and
+    none passes through. A dead end counts as a junction too (cars turn there)."""
+    fids = sorted(lines)
+    geoms = [lines[f] for f in fids]
+    tree = shapely.STRtree(geoms)
+    out: dict[str, tuple[bool, bool]] = {}
+    for i, fid in enumerate(fids):
+        flags = []
+        for at_end in (False, True):
+            p = shapely.Point(geoms[i].coords[-1] if at_end else geoms[i].coords[0])
+            near = [int(j) for j in tree.query(p.buffer(NODE_TOL_M)) if int(j) != i]
+            near = [j for j in near if geoms[j].distance(p) <= NODE_TOL_M]
+            ends = [
+                j
+                for j in near
+                if min(
+                    shapely.Point(geoms[j].coords[0]).distance(p),
+                    shapely.Point(geoms[j].coords[-1]).distance(p),
+                )
+                <= NODE_TOL_M
+            ]
+            flags.append(not (len(near) == 1 and len(ends) == 1))
+        out[fid] = (flags[0], flags[1])
+    return out
+
+
+def _parts(geom: BaseGeometry) -> list[BaseGeometry]:
+    return [
+        g for g in getattr(geom, "geoms", [geom]) if g.geom_type == "LineString" and not g.is_empty
+    ]
+
+
+def _dashes(line: BaseGeometry, dash: float, gap: float) -> list[BaseGeometry]:
+    length = float(line.length)
+    if length < dash:
+        return []
+    n = int((length - dash) // (dash + gap))
+    start = (length - (n * (dash + gap) + dash)) / 2
+    return [substring(line, a, a + dash) for a in start + np.arange(n + 1) * (dash + gap)]
+
+
+def strip_marks(
+    line: BaseGeometry,
+    width: float,
+    strip: float,
+    on: tuple[bool, bool],
+    s: Mapping[str, Any],
+    *,
+    bays: bool,
+    line_width: float,
+    kerb_inset: float,
+    at_junction: tuple[bool, bool] = (True, True),
+    mouths: BaseGeometry | None = None,
+) -> list[BaseGeometry]:
+    """The marking polygons of the parking strips of one road line (a LineString):
+    on each side that is ``on``, a line ``strip`` in from the road edge, kept
+    ``end_clear_m`` back from the ends that are junctions and cut at the mouths of
+    joining roads; with ``bays``, a short mark across the strip every ``bay_m``."""
+    half = line_width / 2
+    clear = float(s["end_clear_m"])
+    a = clear if at_junction[0] else 0.0
+    b = float(line.length) - (clear if at_junction[1] else 0.0)
+    if b - a < float(s["bay_m"]):
+        return []
+    core = substring(line, a, b)
+    out: list[BaseGeometry] = []
+    for side, wanted in ((1.0, on[0]), (-1.0, on[1])):
+        if not wanted:
+            continue
+        inner = side * (width / 2 - strip)
+        outer = side * (width / 2 - kerb_inset)
+        for c in _parts(shapely.offset_curve(core, inner, join_style="round")):
+            runs = [c]
+            if mouths is not None and not mouths.is_empty:
+                runs = _parts(shapely.difference(c, mouths))
+            for run in runs:
+                if run.length < float(s["bay_m"]):
+                    continue
+                if s["line"] == "solid":
+                    segs = [run]
+                else:
+                    segs = _dashes(run, float(s["dash_m"]), float(s["gap_m"]))
+                out += [shapely.buffer(g, half, cap_style="flat") for g in segs if g.length > 0]
+                if bays:
+                    out += _bay_marks(run, core, inner, outer, float(s["bay_m"]), half)
+    return out
+
+
+def _bay_marks(
+    run: BaseGeometry, core: BaseGeometry, inner: float, outer: float, bay: float, half: float
+) -> list[BaseGeometry]:
+    """Marks across the strip, from the strip line to the road edge, at the ends of the
+    bays that fit along ``run`` (centred on it)."""
+    n = int(run.length // bay)
+    if n < 1:
+        return []
+    start = (float(run.length) - n * bay) / 2
+    out = []
+    for k in range(n + 1):
+        p = run.interpolate(start + k * bay)
+        d = core.project(p)
+        q0, q1 = core.interpolate(max(d - 0.5, 0.0)), core.interpolate(min(d + 0.5, core.length))
+        tx, ty = q1.x - q0.x, q1.y - q0.y
+        length = float(np.hypot(tx, ty))
+        if length <= 0:
+            continue
+        m = core.interpolate(d)
+        nx, ny = -ty / length, tx / length  # left of the direction of the line
+        tick = shapely.LineString(
+            [(m.x + inner * nx, m.y + inner * ny), (m.x + outer * nx, m.y + outer * ny)]
+        )
+        out.append(shapely.buffer(tick, half, cap_style="flat"))
+    return out
