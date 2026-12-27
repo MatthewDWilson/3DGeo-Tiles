@@ -49,3 +49,11 @@ A pack chooses a building's look by its class list and a weighted draw (ADR 0115
 - **Tags:** until the OSM areas table exists, no footprint has tags. The matching is unit-tested on synthetic areas.
 - **City walls:** they are usually OSM lines, not footprints, so they get no look here. A crenellated wall profile in `barriers/` would be a later step, sharing one merlon helper with the parapet.
 - **Generality:** the look is generic: fortified masonry for any castle the tags name, never a model of one building. This follows the owner's preference.
+
+## Amendment (28 December 2026): landmark keys from the enclosure
+- **Problem:** at Carlisle, the castle is mapped as its curtain-wall ring (`historic=castle`, `castle_type=defensive`, no `building`). The keep, the gatehouses and the barracks are `building=yes` ways of their own. Each footprint names its own way, so it took only `building=yes`, and none got the castle look. The workstream I agent found this after the OSM tags source merged (#234).
+- **Rule:** a footprint matched by its own OSM way, whose `building` is generic (`yes`, or none), also takes the keys `historic`, `castle_type` and `ruins` that it lacks from the smallest other area containing it that has any of them.
+  - Its own tags win, and `building` is never inherited.
+  - A building of a named kind (`house`, `church` and so on) keeps only its own tags.
+  - A building inside a ruined castle inherits `ruins=yes`, so the castle entry's `exclude` still drops it.
+- **Unchanged:** this applies only to builds with a style pack, like every landmark look.

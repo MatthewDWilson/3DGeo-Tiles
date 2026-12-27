@@ -234,7 +234,8 @@ def test_only_large_trees_tint_and_only_from_afar() -> None:
         for pid in ph.profile_ids()
         if (ph.profile(pid).get("blossom") or {}).get("tint") == "distant"
     }
-    assert tinted == {"aesculus", "robinia", "jacaranda", "metrosideros", "cassia-fistula"}
+    assert tinted == {"aesculus", "robinia", "jacaranda", "metrosideros", "cassia-fistula",
+                      "metrosideros-polymorpha"}  # fmt: skip
     for pid in ph.profile_ids():  # every blossom says which it is
         b = ph.profile(pid).get("blossom")
         assert b is None or b["tint"] in ("distant", "none")
@@ -299,6 +300,23 @@ def test_pohutukawa_flowers_at_christmas_and_stays_evergreen() -> None:
         assert colour is not None and colour[0] > 2 * colour[1] and cover == 1.0  # red
         assert ph.tree_state(_doy(7, 1), s, "metrosideros") == (None, 1.0)
         assert all(ph.tree_state(d, s, "metrosideros")[1] == 1.0 for d in range(ph.YEAR))
+
+
+#: Hilo, Hawaiʻi: tropical, monthly means about 22-25 °C (rounded; a test site, not data)
+HILO = (19.72, [22.0, 22.0, 22.2, 22.6, 23.2, 23.9, 24.3, 24.5, 24.4, 24.0, 23.3, 22.5])
+
+
+def test_ohia_flowers_in_spring_at_hilo_from_the_solstice() -> None:
+    """m12's form table: the strongest lehua flowering is mid-March to June in Hawaiʻi;
+    a solstice window, so it works in the tropics, where no blossom base exists."""
+    s = _site(HILO)
+    pid = ph.blossom_profile_of("Metrosideros polymorpha")
+    assert pid == "metrosideros-polymorpha"
+    assert ph.blossom_profile_of("Metrosideros excelsa") == "metrosideros"  # unchanged
+    colour, cover = ph.tree_state(_doy(5, 1), s, pid, distance_m=ph.BLOOM_FAR_M)
+    assert colour is not None and colour[0] > 1.5 * colour[1] and cover == 1.0
+    for month in (1, 9, 11):
+        assert ph.tree_state(_doy(month, 15), s, pid, distance_m=ph.BLOOM_FAR_M) == (None, 1.0)
 
 
 def test_blossom_profiles_for_evergreens() -> None:

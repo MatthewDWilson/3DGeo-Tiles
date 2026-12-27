@@ -50,6 +50,14 @@ def _tags(value: Any) -> dict[str, str]:
     return {str(k): str(v) for k, v in raw.items()}
 
 
+#: Landmark keys a building way without them takes from the smallest area around it
+#: that has any (ADR 0133 amendment): Carlisle Castle is a curtain-wall ring tagged
+#: ``historic=castle``; its keep and gatehouses are ``building=yes`` ways of their own.
+INHERITED_KEYS = ("historic", "castle_type", "ruins")
+#: ``building`` values that say nothing about the kind, so the enclosure may.
+GENERIC_BUILDING = frozenset({"yes"})
+
+
 def tags_for(
     footprints: Iterable[tuple[str, BaseGeometry, str | None]],
     areas: Sequence[tuple[str, int, Any, BaseGeometry]],
@@ -57,26 +65,49 @@ def tags_for(
     """``feature id -> tags`` for footprints ``(feature_id, geometry,
     source_properties)`` from ``areas`` ``(osm_type, osm_id, tags, outline)``: by the
     OSM id the sources name, else the smallest area containing the footprint's
-    representative point. Footprints matched by neither are left out."""
+    representative point. Footprints matched by neither are left out.
+
+    A footprint matched by id whose own ``building`` is generic (``yes``, or none)
+    also takes the :data:`INHERITED_KEYS` it lacks from the smallest other area
+    containing it that has any of them; its own tags win, and ``building`` is never
+    inherited. So a keep inside a castle enclosure is a castle, and a building inside
+    a ruined one is excluded with it."""
     if not areas:
         return {}
     by_ref = {(t, int(i)): _tags(tags) for t, i, tags, _ in areas}
     polys = [(g.area, k, g) for k, (_, _, _, g) in enumerate(areas) if g.geom_type in
              ("Polygon", "MultiPolygon") and not g.is_empty]  # fmt: skip
     tree = shapely.STRtree([g for _, _, g in polys]) if polys else None
+
+    def around(geom: BaseGeometry) -> list[tuple[float, int, BaseGeometry]]:
+        if tree is None:
+            return []
+        p = geom.representative_point()
+        return sorted(
+            (polys[int(j)] for j in tree.query(p, predicate="within")),
+            key=lambda h: (h[0], h[1]),  # smallest, then first
+        )
+
     out: dict[str, dict[str, str]] = {}
     for fid, geom, props in footprints:
         ref = next((r for r in osm_refs(props) if r in by_ref), None)
         if ref is not None:  # the first named record that is in the table
-            out[fid] = by_ref[ref]
+            own = dict(by_ref[ref])
+            if own.get("building", "yes") in GENERIC_BUILDING:
+                for _, k, _ in around(geom):
+                    if (areas[k][0], int(areas[k][1])) == ref:
+                        continue  # its own outline
+                    outer = _tags(areas[k][2])
+                    if any(key in outer for key in INHERITED_KEYS):
+                        for key in INHERITED_KEYS:
+                            if key in outer and key not in own:
+                                own[key] = outer[key]
+                        break
+            out[fid] = own
             continue
-        if tree is None:
-            continue
-        p = geom.representative_point()
-        hits = [polys[int(j)] for j in tree.query(p, predicate="within")]
+        hits = around(geom)
         if hits:
-            _, k, _ = min(hits, key=lambda h: (h[0], h[1]))  # smallest, then first
-            out[fid] = _tags(areas[k][2])
+            out[fid] = _tags(areas[hits[0][1]][2])
     return out
 
 
