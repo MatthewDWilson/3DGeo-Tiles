@@ -173,3 +173,15 @@ def test_style_auto_names_load_the_default_with_a_pack_per_building(
     s = load_style(Path(name))
     assert s.id == name and s.pack_auto and s.pack_boundaries == boundaries
     assert load_style(style_path(name)).sha256 == s.sha256  # the API takes the same names
+
+
+def test_an_auto_style_adds_its_boundary_source_to_the_profile(tmp_path: Path) -> None:
+    from three_dgeo_tiles.sources.config import repo_root, resolve_profile, style_sources
+
+    prof = repo_root() / "config" / "sources" / "profiles"
+    path = sorted(prof.glob("*.yml"))[0]
+    base, _ = resolve_profile(path)
+    assert style_sources("default") == [] and style_sources(None) == []
+    for name, sid in (("auto", "osm.boundaries"), ("auto-naturalearth", "naturalearth.admin1_10m")):
+        p, d = resolve_profile(path, extra=style_sources(name))
+        assert p.sources == [*base.sources, sid] and d[-1].id == sid

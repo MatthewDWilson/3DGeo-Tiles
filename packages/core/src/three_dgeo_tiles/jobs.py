@@ -209,7 +209,7 @@ def run_build(
     from three_dgeo_tiles.pipeline.build import build_context, default_pipeline
     from three_dgeo_tiles.publish import publish
     from three_dgeo_tiles.sources.base import Context
-    from three_dgeo_tiles.sources.config import _deep_merge, resolve_profile
+    from three_dgeo_tiles.sources.config import _deep_merge, resolve_profile, style_sources
     from three_dgeo_tiles.sources.http import HttpClient
     from three_dgeo_tiles.sources.lock import SourceLock
     from three_dgeo_tiles.sources.registry import (
@@ -226,7 +226,7 @@ def run_build(
     job_dir.mkdir(parents=True, exist_ok=True)
     aoi_path = job_dir / "aoi.geojson"
     aoi_path.write_text(json.dumps(req.aoi, sort_keys=True), encoding="utf-8")
-    profile, descs = resolve_profile(profile_path(req.profile))
+    profile, descs = resolve_profile(profile_path(req.profile), extra=style_sources(req.style))
     profile = profile.model_copy(update={"aoi_id": req.aoi_id})
     crs.set_region(profile.region)
     aoi = load_aoi(aoi_path, req.aoi_id)
