@@ -926,6 +926,18 @@ sources:
     attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL)"
     params: {theme: base, type: infrastructure, release: latest}
 
+  # OpenStreetMap tags that Overture drops, joined by the way id in each Overture
+  # record (ADR 0131). Optional, and listed in no shipped profile.
+  - id: osm.way_tags
+    adapter: overpass
+    role: osm_tags
+    title: "OpenStreetMap tags for roads and landmark areas (Overpass API, pinned date)"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors (ODbL)"
+    required: false
+    params: {}
+
   - id: proj.nzgeoid2016
     adapter: local_file
     role: geoid
