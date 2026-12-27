@@ -18,7 +18,7 @@
 | V2 | **OSM coverage doc:** what OSM gives per site and per feature type (roads, lanes and parking, buildings and parts, trees, street furniture, water), how complete it is, and what the pipeline uses from it. The basis for "use the full detail in OSM" (owner, #24). | workstream H | Phase 2, M12 | ADR 0131 (OSM source) |
 | V3 | **OSM trees:** `natural=tree` points with `species`, `genus` or `leaf_type` become a species-points input (as council inventories do, ADR 0091). A LiDAR tree within a small radius takes the OSM taxon, with no duplicate. An OSM point with no LiDAR tree is added only where no canopy covers it. Each tree records its source. | Phase 2 | workstream H (source) | ADR 0131, V2 |
 | V4 | **New test sites:** three sites, about 7 × 7 km each, built end to end with the setting combinations in section 2. Each comes with QA numbers, viewpoints, the validator and a short site report. | Phase 2 | all | V1 |
-| V5 | **Validation against independent reference data:** per site, measured against data the pipeline did not use: building heights and roof forms (held-out LiDAR or official 3D models where they exist), tree positions and heights (inventories, field plots), and road widths. One table across all sites. At Hilo, an evaluation-only comparison with GlobalBuildingAtlas heights (GBA.Height is CC BY-NC 4.0: aggregate statistics only, sampled inside our own footprints, matched to the LiDAR year where possible (its heights are mostly from 2019 imagery), with the citation Zhu et al. 2025, ESSD 17, doi:10.5194/essd-17-6647-2025, and never in products, CI or git; owner to confirm) estimates how far ML heights can be trusted at sites without LiDAR. | Phase 2 | M12 (data) | V4 |
+| V5 | **Validation against independent reference data:** per site, measured against data the pipeline did not use: building heights and roof forms (held-out LiDAR or official 3D models where they exist), tree positions and heights (inventories, field plots), and road widths. One table across all sites. At Hilo (which has LiDAR), Google Open Buildings footprints, and their 2.5D heights where published, are compared with the LiDAR footprints and heights, to estimate how far machine-learned data can be trusted at sites without LiDAR such as Musina. GlobalBuildingAtlas is not used at all (owner, hub #24, 12:12 UTC 27 December 2026: "let's not use GBA data at all - safer that way"). | Phase 2 | M12 (data) | V4 |
 | V6 | **Contract freeze:** review of the CLI, the API and the output contract (plan §5.4–5.6). Anything still changing is settled or marked experimental, and a written stability promise goes in `VERSIONING.md`. | Phase 2 | M12 (plugin) | V1, V5 |
 | V7 | **Zenodo record: vegetation models.** The tree library's models and textures (CC BY 4.0), with model cards, sources and the form reports. Lawn grass for generic urban use is left out (owner, hub #47). The library is frozen for the record. | M12 | Phase 2 (export tool) | V6 |
 | V8 | **Zenodo record: building styles.** The packs, the catalogue, the survey tables and docs, and the contact sheets, under CC BY 4.0 (owner, hub #41). | workstream I | Phase 2 | V6 |
@@ -42,7 +42,7 @@
 ## 3. Licences
 - **Products:** products with OSM-derived content are released under ODbL (owner, #24, 27 December 2026), which settles the OSM licence questions.
 - **Zenodo records:** CC BY 4.0. The model and texture sources are already recorded per file.
-- **Evaluation-only data:** CC BY-NC sources, such as GlobalBuildingAtlas, appear only as published error statistics. They never go into a product, fixture or record.
+- **Non-commercial data:** CC BY-NC sources, such as GlobalBuildingAtlas, are not used, not even for evaluation (owner, hub #24).
 
 ## 4. Checkpoints
 - **V1-R1** after V1: the defaults table and before/after builds.
@@ -52,7 +52,7 @@
 ## 5. Decisions for the owner
 1. Is the item list and its order right?
 2. **Validation reference data:** which independent data per site is acceptable (section 1, V5)?
-3. **GlobalBuildingAtlas:** the evaluation-only comparison at Hilo, yes or no?
+3. ~~**GlobalBuildingAtlas:** the evaluation-only comparison at Hilo, yes or no?~~ Answered: no GBA; compare Google Open Buildings with LiDAR instead (hub #24, 27 December 2026).
 4. **Zenodo:** one record per library (vegetation, building styles), or a single community with two records?
 
 ## 6. Items from the review agent
