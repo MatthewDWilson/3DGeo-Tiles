@@ -289,6 +289,8 @@ def test_the_generic_castle_has_the_parapet_and_flat_roofs() -> None:
     castle = packs.load_landmarks()[0]["look"]
     assert castle["parapet"]["form"] == "crenellated"
     assert castle["typical"]["roof_form"] == "flat" and "pitch_deg" not in castle["typical"]
+
+
 def test_a_building_way_takes_landmark_keys_from_its_enclosure() -> None:
     """Carlisle: the castle is a curtain-wall ring (historic=castle, no building); the
     keep and barracks inside are building=yes ways of their own (styles, after #234)."""
