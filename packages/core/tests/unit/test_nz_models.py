@@ -12,7 +12,7 @@ import pytest
 from three_dgeo_tiles.vegetation import instancing as inst
 from three_dgeo_tiles.vegetation import nz_models as nz
 
-SIZES = {"pohutukawa_dome": "large"}
+SIZES = {"pohutukawa_dome": "large", "ohia": "large"}
 
 
 def _points(m: inst.Model, prefix: str) -> np.ndarray:
@@ -105,3 +105,65 @@ def test_pohutukawa_habits_follow_the_sources() -> None:
     assert far[:, 1].min() < 0.1 * s  # the resting limb reaches the ground far out
     for sd in range(20):  # every variant stays within budget
         assert inst.budget_status(nz._pohutukawa(sd)[0].triangles, "large") == "ok"
+
+
+def test_ohia_deterministic() -> None:
+    a, b = nz.ohia(), nz.ohia()
+    for p, q in zip(a.parts, b.parts, strict=True):
+        assert np.array_equal(p.positions, q.positions) and np.array_equal(p.indices, q.indices)
+
+
+def test_ohia_narrow_open_crown_on_an_upright_trunk() -> None:
+    """The M12 agent's form table (27 Dec 2026): the crown 0.55-0.85 of the height across,
+    much narrower than the pōhutukawa; its base well above the ground, with no limb
+    resting on it; foliage in tufts on the forked tips, not a closed shell."""
+    for sd in (7, 1, 2, 3, 5):
+        m, f = nz._ohia(sd)
+        s = inst.REF_HEIGHT_M / f["top"]
+        leaves = _points(m, "leaves")
+        width = max(np.ptp(leaves[:, 0]), np.ptp(leaves[:, 2])) / s
+        assert 0.4 * f["top"] < width < 1.0 * f["top"], (sd, width)
+        # no foliage low down, and no bark far out near the ground
+        assert leaves[:, 1].min() / s > 0.8 * f["crown_base"]
+        bark = _points(m, "bark") / s
+        far = bark[np.hypot(bark[:, 0], bark[:, 2]) > 2.5]
+        assert far[:, 1].min() > 1.0
+
+
+def _plan_cover(m: inst.Model, top: float, cell: float = 0.5) -> float:
+    """The share of the crown's disc, in plan, with a leaf triangle's centre above it."""
+    s = inst.REF_HEIGHT_M / top
+    c = np.concatenate(
+        [q.positions[q.indices.reshape(-1, 3)].mean(axis=1) for q in m.parts
+         if q.name.startswith("leaves")]
+    ) / s  # fmt: skip
+    r = 0.45 * max(np.ptp(c[:, 0]), np.ptp(c[:, 2]))
+    edges = np.append(np.arange(-r, r, cell), r)
+    h, _, _ = np.histogram2d(c[:, 0], c[:, 2], bins=[edges, edges])
+    mid = (edges[:-1] + edges[1:]) / 2
+    xx, zz = np.meshgrid(mid, mid, indexing="ij")
+    disc = np.hypot(xx, zz) < r
+    return float((h[disc] > 0).mean())
+
+
+def test_ohia_crown_is_more_open_than_the_pohutukawa() -> None:
+    """Clumpy but filled (the M12 agent's review of the first preview, 27 Dec 2026): many
+    small tufts through the crown, over its centre too, with sky gaps between them, so
+    the crown covers less of its disc than the pōhutukawa's closed shell, but more than
+    a ring of a few separate pads (the first draft's 0.5)."""
+    m, f = nz._pohutukawa(105)
+    shell = _plan_cover(m, f["top"])
+    open_ = np.mean([_plan_cover(*(lambda mf: (mf[0], mf[1]["top"]))(nz._ohia(sd)))
+                     for sd in range(20)])  # fmt: skip
+    assert 0.65 < open_ < 0.92 * shell, (open_, shell)
+
+
+def test_ohia_habits_follow_the_form_table() -> None:
+    """Mostly one trunk (about 80%), else two or three; aerial roots on about a quarter."""
+    facts = [nz._ohia(s)[1] for s in range(80)]
+    single = sum(f["trunks"] == 1 for f in facts) / len(facts)
+    assert 0.65 < single < 0.92 and all(1 <= f["trunks"] <= 3 for f in facts)
+    assert 0.1 < sum(f["roots"] for f in facts) / len(facts) < 0.4
+    assert all(0.15 * f["top"] <= f["crown_base"] <= 0.4 * f["top"] for f in facts)
+    for sd in range(20):
+        assert inst.budget_status(nz._ohia(sd)[0].triangles, "large") == "ok"
