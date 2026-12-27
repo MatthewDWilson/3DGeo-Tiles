@@ -41,6 +41,7 @@ AdapterName = Literal[
     "arcgis_image",
     "url_cog",
     "modelled_terrain",
+    "overpass",
 ]
 Role = Literal[
     "lidar",
@@ -69,6 +70,8 @@ Role = Literal[
     "building_register",
     #: A canopy-height raster (Meta/WRI 1 m; ADR 0097): vegetation where there is no LiDAR.
     "canopy_height_grid",
+    #: OpenStreetMap tags joined to Overture records by id (ADR 0131).
+    "osm_tags",
 ]
 
 
