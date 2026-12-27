@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Porches, verandas, canopies and arcades at the door (ADR 0143).
 
 A look's ``porch`` is drawn on the wall face the door sits on, at the ground storey:

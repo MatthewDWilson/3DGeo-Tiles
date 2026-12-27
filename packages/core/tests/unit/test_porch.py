@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Porches at the door (ADR 0143): the geometry, the look's record and the wiring."""
 
 from __future__ import annotations

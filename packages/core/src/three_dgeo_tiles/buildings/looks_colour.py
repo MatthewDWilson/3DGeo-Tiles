@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Colours a look gives relative to the wall colour (ADR 0115): trim, frames and joints.
 
 Shared by the building gallery and the facade drawing, so that a product shows what the

@@ -35,7 +35,7 @@ from three_dgeo_tiles.buildings import packs as packs_mod
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings import templates as tp
 from three_dgeo_tiles.buildings import walls as walls_mod
-from three_dgeo_tiles.buildings.looks_colour import hex_of, rgb_of, shifted, tone
+from three_dgeo_tiles.buildings.looks_colour import TRIM_DEFAULT, hex_of, rgb_of, shifted, tone
 from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, TextureSpec, build_glb
 
 FloatArray = npt.NDArray[np.float64]
@@ -214,7 +214,7 @@ def preview_cell(
         u0, u1 = (bay_m - ww) / 2, (bay_m + ww) / 2
         v0, v1 = sill, sill + wh
         fr = float(w.get("frame_m", 0.06))
-        frame = tone(w.get("frame") or look.get("trim"), wall, 0.25)
+        frame = tone(w.get("frame") or look.get("trim"), wall, TRIM_DEFAULT)
         inside = (u >= u0) & (u <= u1) & (v >= v0) & (v <= v1)
         surround = (u >= u0 - fr) & (u <= u1 + fr) & (v >= v0 - fr) & (v <= v1 + fr)
         nx, ny = w.get("panes", [1, 1])
@@ -443,7 +443,7 @@ def pack_glb(
             rpos, rnrm = _gltf(roof, e, n)
             roof_parts.setdefault(pattern, []).append((rpos, rnrm, ruv.reshape(-1, 2), rgb))
         wall_rgb = rgb_of(slot["colour"])
-        trim = tone(look.get("trim"), wall_rgb, 0.25)
+        trim = tone(look.get("trim"), wall_rgb, TRIM_DEFAULT)
 
         def add(tri: FloatArray, colour: Sequence[float]) -> None:
             dpos, dnrm = _gltf(tri, e, n)  # noqa: B023
@@ -608,7 +608,7 @@ def _look_record(
         "wall_material": wall["material"],
         "wall_label": materials[wall["material"]]["label"],
         "wall_palette": wall["palette"],
-        "trim": hex_of(tone(look.get("trim"), wall_rgb, 0.25)),
+        "trim": hex_of(tone(look.get("trim"), wall_rgb, TRIM_DEFAULT)),
         "windows": look["windows"],
         "roof_materials": {
             m: {"share": s, "label": materials[m]["label"]}
