@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.185.0] — 2026-12-27
+## [0.186.0] — 2026-12-27
 
 - Building styles (workstream I): the eight India regional packs are photo-checked against 315 Wikimedia Commons photographs (owner-approved, hub #41). Cell-grid readings go in at half share, and all eight packs change (style library 0.32.0). The largest change is blue, teal and green limewash in central India. Packs stay opt-in, so default products are unchanged.
 
