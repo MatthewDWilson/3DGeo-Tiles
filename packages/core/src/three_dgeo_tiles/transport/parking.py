@@ -84,7 +84,9 @@ def strip_plan(
     mapped = (_mapped(rec, "parking_left"), _mapped(rec, "parking_right"))
     if rec.get("class") not in classes and not any(m in HAS_PARKING for m in mapped):
         return UNMARKED_CLASS, 0.0, (False, False)
-    spare = (width - float(s["lanes"]) * float(s["lane_m"])) / 2
+    lanes = rec.get("lanes")  # mapped (ADR 0131), else the style's assumption
+    lanes = float(s["lanes"]) if lanes is None or lanes != lanes else float(lanes)
+    spare = (width - lanes * float(s["lane_m"])) / 2
     if spare < float(s["min_strip_m"]):
         return NARROW, 0.0, (False, False)
     if abs(sides[0] - sides[1]) > float(s["max_side_diff_m"]):

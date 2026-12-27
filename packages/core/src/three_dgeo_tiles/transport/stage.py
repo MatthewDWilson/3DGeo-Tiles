@@ -87,6 +87,7 @@ from three_dgeo_tiles.tiles.tileset import (
     write_json,
 )
 from three_dgeo_tiles.transport import crossings as crossings_mod
+from three_dgeo_tiles.transport import mapped as mapped_mod
 from three_dgeo_tiles.transport import parking as parking_mod
 from three_dgeo_tiles.transport.bridges import (
     DECK,
@@ -129,6 +130,17 @@ IndexArray = npt.NDArray[np.int64]
 LEVEL = 2
 #: Added to the reconstruction method of a road with parking strips (ADR 0129).
 PARKING_NOTE = "; kerbside parking strip by rule (procedural)"
+#: The same where OpenStreetMap maps parking on a side that has a strip (ADR 0131).
+PARKING_NOTE_MAPPED = "; kerbside parking strip where OpenStreetMap maps parking, width by rule"
+
+
+def parking_note(rec: Mapping[str, Any]) -> str:
+    """What a road with a parking strip adds to its reconstruction method."""
+    sides = (rec.get("parking_left"), rec.get("parking_right"))
+    mapped = any(v in parking_mod.HAS_PARKING for v in sides)
+    return PARKING_NOTE_MAPPED if mapped else PARKING_NOTE
+
+
 #: Road-surface vs L3-terrain clearance sample spacing (m).
 CLEARANCE_STEP_M = 0.5
 #: Clearance below this is a z-fighting risk.
@@ -638,7 +650,18 @@ class TransportStage:
         crossing_stats: dict[str, int] = {}
         parking_stats: dict[str, Any] = {}
         strip_fids: set[str] = set()
-        sides = street_sides(terr) if (cfg.get("markings") or {}).get("parking") else {}
+        parking_on = bool((cfg.get("markings") or {}).get("parking"))
+        sides = street_sides(terr) if parking_on else {}
+        mapped_stats: dict[str, Any] | None = None
+        mapped_fids: set[str] = set()
+        if parking_on and "osm_tags" in feats.outputs:  # ADR 0131: mapped tags win
+            import pyarrow.parquet as pq
+
+            t = pq.read_table(feats.dir / feats.outputs["osm_tags"]["file"]).to_pydict()
+            tags_by_way = {("w", int(i)): j for i, j in zip(t["osm_id"], t["tags"], strict=True)}
+            mapped_stats, mapped_fids = mapped_mod.apply(
+                rows, tags_by_way, {f: width_for(r, cfg) for f, r in rows.items()}
+            )
         marks = self._markings(
             rows, cfg, halo, crossing_points, crossing_stats, sides, parking_stats, strip_fids
         )
@@ -770,7 +793,7 @@ class TransportStage:
                         surface_at_point[fid] = float(z)
                 row = self._row(rows[fid], cfg, fid in deck_fids, fid in rail_profiles)
                 if fid in strip_fids:  # ADR 0129: a rule, not an observation
-                    row["reconstruction_method"] += PARKING_NOTE
+                    row["reconstruction_method"] += parking_note(rows[fid])
                 surface_mat = transport_material(roughness_for(rows[fid], cfg), cfg)
                 surface_uv = None
                 surface_rgba = colour_for(rows[fid], cfg)
@@ -832,6 +855,7 @@ class TransportStage:
             frozenset(rail_profiles),
             {r: provenance.role_ids(ctx.lock, r) for r in ("dem", "dsm")},
             frozenset(strip_fids),
+            (frozenset(mapped_fids), provenance.role_ids(ctx.lock, "osm_tags")),
         )  # fmt: skip
         self._write_companion(ws.path / "_companion.parquet", companion)
         d = np.concatenate(clearance) if clearance else np.zeros(0)
@@ -876,6 +900,8 @@ class TransportStage:
         }
         if cfg["markings"].get("parking"):  # ADR 0129; only when on
             qa["parking_strips"] = parking_stats
+            if mapped_stats is not None:
+                qa["parking_strips"]["mapped_tags"] = mapped_stats
         if cfg["markings"].get("crossings"):  # ADR 0119; only when on
             qa["crossings"] = {
                 "mapped": len(crossing_points),
@@ -1257,6 +1283,7 @@ class TransportStage:
         rail_fids: frozenset[str] = frozenset(),
         sources: Mapping[str, list[str]] | None = None,
         strip_fids: frozenset[str] = frozenset(),
+        mapped: tuple[frozenset[str], list[str]] = (frozenset(), []),
     ) -> list[dict[str, Any]]:
         bridges = bridges or {}
         sources = sources or {}
@@ -1271,7 +1298,7 @@ class TransportStage:
             z = surface_at_point.get(fid)
             base = TransportStage._row(rec, cfg, br is not None, fid in rail_fids)
             if fid in strip_fids:  # ADR 0129: a rule, not an observation
-                base["reconstruction_method"] += PARKING_NOTE
+                base["reconstruction_method"] += parking_note(rec)
             out.append(
                 {
                     **base,
@@ -1286,6 +1313,8 @@ class TransportStage:
                         rec.get("licence_refs"),
                         sources.get("dem"),
                         sources.get("dsm") if br is not None else None,
+                        # ADR 0131: lanes or parking read from OpenStreetMap tags
+                        mapped[1] if fid in mapped[0] else None,
                     ),
                     "reconstruction_params": json.dumps(
                         {
