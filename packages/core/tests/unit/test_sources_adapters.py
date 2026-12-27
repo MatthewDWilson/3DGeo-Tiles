@@ -24,6 +24,7 @@ from three_dgeo_tiles.sources.registry import (
     SourceError,
     acquire_sources,
     coverage_markdown,
+    resolve_and_acquire,
     resolve_sources,
 )
 
@@ -598,3 +599,18 @@ def test_http_file_changed_upstream_fails_loudly(tmp_path: Path) -> None:
     respx.get(url).mock(return_value=httpx.Response(200, content=_register_zip(pts[:3] + pts)))
     with pytest.raises(Exception, match=r"sha256|size"):
         acquire_sources(lock, {desc.id: desc}, ctx)
+
+
+@respx.mock
+def test_a_new_lock_leaves_out_an_optional_source_that_fails_to_download(tmp_path: Path) -> None:
+    # procgen, 28 December 2026: a 504 from an optional source stopped acquire for a new AOI
+    bodies = _mock_stac(shapely.box(*SQUARE_NZTM).buffer(1000))
+    for name in bodies:
+        respx.get(STAC + f"{name}.tiff").mock(return_value=httpx.Response(504))
+    ctx = make_context(tmp_path)
+    desc = _stac_desc().model_copy(update={"required": False})
+    res = resolve_and_acquire(_profile(desc.id), [desc], ctx)
+    assert res.lock.entries == [] and "504" in res.skipped[desc.id]
+    # a required source still stops the run
+    with pytest.raises(Exception, match="504"):
+        resolve_and_acquire(_profile(desc.id), [_stac_desc()], ctx)
