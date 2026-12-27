@@ -59,6 +59,14 @@ decides when it is read.
 
 Times are for both queries. The cache size is mostly the coastline or border lines.
 
+## Through the pipeline (27 December 2026)
+
+Central Christchurch (`aois/christchurch-square.geojson`) with a profile that lists
+`osm.boundaries`: `acquire` wrote the lock entry (no lines, one cell, 252 bytes
+cached), and `build --until features` wrote `osm_boundaries.parquet` with one piece,
+NZ and NZ-CAN, a polygon of 0.64 km² in EPSG:2193. A site with a border inside it has
+not been built yet; Basel is the Phase 2 agent's `--style auto` test.
+
 ## Spike: `is_in` ignores the date (27 December 2026)
 
 The Phase 2 agent asked for this check in review. A point in Strasbourg (48.58,
