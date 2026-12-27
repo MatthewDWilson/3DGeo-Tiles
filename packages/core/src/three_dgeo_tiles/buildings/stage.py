@@ -2371,6 +2371,7 @@ class BuildingsStage:
                 "none_because": dict(sorted(no_porch.items())),
                 "triangles": sum(e["triangles"] for e in porch_qa),
                 "triangles_max": max((e["triangles"] for e in porch_qa), default=0),
+                "by_building": sorted(porch_qa, key=lambda e: e["feature_id"]),
             }
         if balcony_qa is not None:
             no_balcony: dict[str, int] = {}
