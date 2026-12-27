@@ -1331,9 +1331,8 @@ class VegetationStage:
                         leaf_off = True
                         leaf_off_trees += 1
                 pheno_code = 0
-                bloom_pid = (
-                    phenology.blossom_profile_of(taxon) if slider and not deciduous else None
-                )
+                # an evergreen blossom or a dry-season window (phenology.steady_profile_of)
+                bloom_pid = phenology.steady_profile_of(taxon) if slider and not deciduous else None
                 if slider and not deciduous and bloom_pid is None:
                     # an evergreen that fruits needs a code for its fruit node (§5.4
                     # amendment, 0.118.0); its leaves never change
