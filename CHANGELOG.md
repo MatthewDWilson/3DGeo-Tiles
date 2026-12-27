@@ -6,6 +6,11 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Tree library 1.32.0: tree leaf cards stand the right way up in CesiumJS and other glTF viewers (texture v = 0 is the image's top row). 35 generated models (the Phase 2 agent's card, spray, frond and fan-blade builders) and all 229 exported models (the EZ-Tree exporter and the jacaranda converter, by the M12 agent) change only their leaf UVs. Grass was fixed in 1.28.0.
 
+## [0.208.0] — 2026-12-27
+
+- Parked cars at the kerb (workstream H, ADR 0134; asked for by the owner): the style key `furniture.parked_cars.kerbside` gives the share of the bays in the kerbside parking strips that hold a car, parallel to the kerb and facing the way traffic on that side runs. The transport stage writes the strips' bays to a side table that is not part of the product, and the furniture stage reads it, so a car always stands in a drawn strip. Opt-in: in no shipped style; without the key the furniture layer and both stages' fingerprints are unchanged.
+- **Pipeline runner:** a stage may name optional side tables of an upstream stage (`optional_upstream_outputs`). Their checksum enters its fingerprint only where the table exists and the stage says it wants it.
+
 ## [0.207.0] — 2026-12-27
 
 - Roads read mapped lanes and kerbside parking (workstream H, ADR 0131, second part; asked for by the owner): where the style has parking strips on and the lock has the OpenStreetMap tags source, a road takes its mapped `lanes` count in place of the two-lane assumption, and `parking:left`, `parking:right` and `parking:both` decide each side's strip. A lane count that would need lanes narrower than 2.5 m is set aside and counted. A road that read a tag credits `osm.way_tags`. Products without strips, or from a lock without the source, are unchanged.

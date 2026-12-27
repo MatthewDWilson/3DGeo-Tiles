@@ -116,7 +116,8 @@ def leaf_cards(cent: np.ndarray, nrm: np.ndarray, cards: int, seed: int = 3):  #
             b = len(pos) * 4
             pos.append(q)
             nr.append(np.tile(n, (4, 1)))
-            uv.append([[0, 1], [1, 1], [1, 0], [0, 0]])  # glTF: v = 0 is the image's top (the card's top)
+            # glTF: v = 0 is the image's top (the card's top)
+            uv.append([[0, 1], [1, 1], [1, 0], [0, 0]])
             idx.append([b, b + 1, b + 2, b, b + 2, b + 3])
     return (
         np.concatenate(pos).astype(np.float32),
