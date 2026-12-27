@@ -199,6 +199,7 @@ def acquire(
         SourceError,
         acquire_sources,
         merge_into,
+        resolve_and_acquire,
         resolve_sources,
         write_outputs,
     )
@@ -225,8 +226,7 @@ def acquire(
                 _echo("warning: the lock was incomplete; checksums were filled in", err=True)
             _echo(f"acquire --lock: {len(ctx.downloads)} downloads")
             return
-        result = resolve_sources(prof, descs, ctx)
-        result = ResolveResult(acquire_sources(result.lock, by_id, ctx), result.skipped)
+        result = resolve_and_acquire(prof, descs, ctx)
     lock_path, cov = write_outputs(result, _out_dir(out, prof.aoi_id))
     _echo(f"{lock_path}\n{cov}\n{len(ctx.downloads)} downloads")
 
