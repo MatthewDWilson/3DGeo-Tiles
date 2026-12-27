@@ -1,0 +1,79 @@
+{
+  "_note": "Golden rain tree, young tree (K. paniculata nursery standard of 4-7 m): EZ-Tree 'Oak Medium' (deciduous growth mode) with a straight, slender clear stem to about 0.2 of the height (DBH about 0.019 x H = 0.11 m at 6 m), 6 crooked ascending limbs at 50 degrees, 4 branches per limb and 3 twigs per branch, and 2 spray cards per twig (size 5.0 = 0.53 m at 6 m): an irregular, rounded-oval crown about 1.2 times as tall as wide (genus batch, top-100 batch A). Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 50,
+      "2": 45,
+      "3": 45
+    },
+    "children": {
+      "0": 6,
+      "1": 4,
+      "2": 3
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.2,
+      "2": 0.25,
+      "3": 0.1
+    },
+    "length": {
+      "0": 28,
+      "1": 18,
+      "2": 8,
+      "3": 3
+    },
+    "radius": {
+      "0": 0.6,
+      "1": 0.6,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 2,
+    "size": 5.0,
+    "angle": 50,
+    "start": 0.1,
+    "sizeVariance": 0.3
+  }
+}

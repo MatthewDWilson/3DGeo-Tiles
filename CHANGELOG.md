@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.212.0] — 2026-12-28
+
+- Tree library 1.34.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch A): *Styphnolobium* (pagoda tree), *Cinnamomum* (camphor laurel), *Zelkova*, *Chamaecyparis* (Lawson cypress), *Koelreuteria* (golden rain tree) and *Persea* (avocado), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.24.0 adds their name fixes.
+
 ## [0.211.0] — 2026-12-28
 
 - Tree library 1.32.0: tree leaf cards stand the right way up in CesiumJS and other glTF viewers (texture v = 0 is the image's top row). 35 generated models (the Phase 2 agent's card, spray, frond and fan-blade builders) and all 229 exported models (the EZ-Tree exporter and the jacaranda converter, by the M12 agent) change only their leaf UVs. Grass was fixed in 1.28.0.
