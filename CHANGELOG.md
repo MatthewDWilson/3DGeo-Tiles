@@ -6,6 +6,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Tree library 1.32.0: tree leaf cards stand the right way up in CesiumJS and other glTF viewers (texture v = 0 is the image's top row). 35 generated models (the Phase 2 agent's card, spray, frond and fan-blade builders) and all 229 exported models (the EZ-Tree exporter and the jacaranda converter, by the M12 agent) change only their leaf UVs. Grass was fixed in 1.28.0.
 
+## [0.210.0] — 2026-12-28
+
+- Tree species: a tree tagged with a bare genus, or with an unmodelled species of a modelled genus, now takes that genus's modelled species when its crown archetype matches (ADR 0091 amendment; asked for by the owner on hub #41 after the OSM tree-tag survey). Where the genus form's own model list names some of those models, only they are used, so a bare *Metrosideros* stays pōhutukawa. 29 genera take the new step, 21 of them with different models: for example, *Fraxinus* now draws the ash rather than oak, ash or jacaranda (about 118,000 OSM trees), and *Populus* draws the broad black poplar. Products that draw tree models rebuild once (`taxa_resolve: 2` in the vegetation fingerprint).
+
 ## [0.209.0] — 2026-12-28
 
 - More landmark looks (workstream I, ADR 0136 amendment; asked for by the owner on hub #41), building style library 0.35.0:

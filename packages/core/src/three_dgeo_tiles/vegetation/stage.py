@@ -1059,6 +1059,7 @@ class VegetationStage:
         inst_cfg = ctx.config["vegetation"].get("instancing") or {}
         if inst_cfg.get("enabled"):
             out["tree_library"] = library_inputs(inst_cfg)
+            out["taxa_resolve"] = taxa.RESOLVE_VERSION  # ADR 0091 amendment
             if (inst_cfg.get("patch_shrubs") or {}).get("models"):
                 out["patch_shrubs"] = PATCH_SHRUBS_ALGORITHM
             if season_cfg.get("mode") == season_mod.TIME_SLIDER:
