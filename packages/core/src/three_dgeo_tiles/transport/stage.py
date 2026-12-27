@@ -134,6 +134,29 @@ PARKING_NOTE = "; kerbside parking strip by rule (procedural)"
 PARKING_NOTE_MAPPED = "; kerbside parking strip where OpenStreetMap maps parking, width by rule"
 
 
+def _write_bays(
+    bays: Sequence[tuple[str, str, BaseGeometry, tuple[float, float]]], path: Any
+) -> None:
+    """``_parking_bays.parquet`` (ADR 0134): one row per bay of a kerbside parking strip,
+    sorted by ``bay``: ``bay`` (the key), ``road`` (feature id), ``facing_x`` and
+    ``facing_y`` (the unit vector a parked car points along) and ``geometry`` (the
+    bay's rectangle, WKB, in the processing CRS)."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    rows = sorted(bays, key=lambda b: b[0])
+    table = pa.table(
+        {
+            "bay": pa.array([b[0] for b in rows], pa.string()),
+            "road": pa.array([b[1] for b in rows], pa.string()),
+            "facing_x": pa.array([round(b[3][0], 6) for b in rows], pa.float64()),
+            "facing_y": pa.array([round(b[3][1], 6) for b in rows], pa.float64()),
+            "geometry": pa.array(shapely.to_wkb([b[2] for b in rows]).tolist(), pa.binary()),
+        }
+    )
+    pq.write_table(table, path, compression="zstd", write_statistics=True)
+
+
 def parking_note(rec: Mapping[str, Any]) -> str:
     """What a road with a parking strip adds to its reconstruction method."""
     sides = (rec.get("parking_left"), rec.get("parking_right"))
@@ -528,6 +551,8 @@ class TransportStage:
             }
         if road.get("footpath"):  # ADR 0112
             extra["road_footpath"] = FOOTPATH_VERSION
+        if (road.get("markings") or {}).get("parking"):  # ADR 0129, 0134
+            extra["parking"] = parking_mod.PARKING_VERSION
         return extra
 
     def run(
@@ -662,9 +687,16 @@ class TransportStage:
             mapped_stats, mapped_fids = mapped_mod.apply(
                 rows, tags_by_way, {f: width_for(r, cfg) for f, r in rows.items()}
             )
+        bays: list[tuple[str, str, BaseGeometry, tuple[float, float]]] = []
         marks = self._markings(
-            rows, cfg, halo, crossing_points, crossing_stats, sides, parking_stats, strip_fids
-        )
+            rows, cfg, halo, crossing_points, crossing_stats, sides, parking_stats, strip_fids,
+            bays,
+        )  # fmt: skip
+        bays_out: dict[str, Any] = {}
+        if parking_on:  # ADR 0134: where a parked car may stand, for the furniture stage
+            dest = ws.path / "_parking_bays.parquet"  # not part of the product
+            _write_bays(bays, dest)
+            bays_out = {"parking_bays": {"file": dest.name, "count": len(bays)}}
         kerbs: dict[str, str] = {}
         if cfg.get("kerb"):  # ADR 0112: along paved roads of the listed classes
             kspec = cfg["kerb"]
@@ -936,6 +968,7 @@ class TransportStage:
             "root_error": doc["root"]["geometricError"],
             "companion": "_companion.parquet",
             "qa": "transport_qa.json",
+            **bays_out,
             **qa["summary"],
         }
 
@@ -962,6 +995,7 @@ class TransportStage:
         sides: Mapping[str, tuple[float, float]] | None = None,
         parking_stats: dict[str, Any] | None = None,
         strip_fids: set[str] | None = None,
+        bays: list[tuple[str, str, BaseGeometry, tuple[float, float]]] | None = None,
     ) -> dict[str, str]:
         """WKB of each road's marking polygons (ADR 0032); roads without any are left out.
         ``sides``: the measured gutter offsets of the measured streets, for the parking
@@ -996,7 +1030,7 @@ class TransportStage:
                 crossing_stats["polygons"] = sum(len(v) for v in cross.values())
         clear = shapely.union_all([a for v in areas.values() for a in v]) if areas else None
         strips = TransportStage._parking_strips(
-            rows, roads, cfg, mouths, sides, parking_stats, areas
+            rows, roads, cfg, mouths, sides, parking_stats, areas, bays
         )
         if strip_fids is not None:
             strip_fids.update(strips)
@@ -1028,6 +1062,7 @@ class TransportStage:
         sides: Mapping[str, tuple[float, float]] | None,
         stats: dict[str, Any] | None,
         crossings: Mapping[str, Sequence[BaseGeometry]] | None = None,
+        bays: list[tuple[str, str, BaseGeometry, tuple[float, float]]] | None = None,
     ) -> dict[str, tuple[tuple[float, float], list[BaseGeometry]]]:
         """``road id -> ((strip width left, right), marking polygons)`` of the kerbside
         parking strips (ADR 0129): on the at-grade marked streets that were measured, by
@@ -1038,7 +1073,10 @@ class TransportStage:
         ``stats`` gets the number of roads with strips, the road length by outcome, and
         ``lopsided_share``: of the length that would get strips (drawn plus lopsided),
         the share left without them because the two gutters are not evenly placed. It
-        is None where no street was measured."""
+        is None where no street was measured.
+
+        ``bays``, when given, receives the bays of the drawn strips, for parked cars
+        (ADR 0134): ``(key, road id, rectangle, facing)``."""
         spec = cfg.get("markings") or {}
         s = parking_mod.settings(spec.get("parking"))
         if s is None:
@@ -1078,6 +1116,20 @@ class TransportStage:
             )
             if polys:
                 out[r.fid] = ((strip if on[0] else 0.0, strip if on[1] else 0.0), polys)
+                if bays is not None:
+                    bays += [
+                        (f"{r.fid}:{key}", r.fid, rect, facing)
+                        for key, rect, facing in parking_mod.strip_bays(
+                            r.line,
+                            r.width,
+                            strip,
+                            on,
+                            s,
+                            at_junction=at_junction[r.fid],
+                            mouths=shapely.union_all(keep_out) if keep_out else None,
+                            traffic_side=crs.region().traffic_side,
+                        )
+                    ]
         if stats is not None:
             measured = sum(v for k, v in length.items() if k != parking_mod.NOT_MEASURED)
             stats.update(
