@@ -19,6 +19,16 @@ def test_osm_ref_from_the_overture_sources() -> None:
     assert landmarks.osm_ref('[{"record_id": "r56"}]') == ("r", 56)
     assert landmarks.osm_ref('[{"record_id": "n5@2"}]') is None  # a node is no footprint
     assert landmarks.osm_ref(None) is None and landmarks.osm_ref("") is None
+    two = json.dumps([{"record_id": "r7@1"}, {"record_id": "w8@2"}])
+    assert landmarks.osm_refs(two) == [("r", 7), ("w", 8)]
+
+
+def test_of_several_named_records_the_first_in_the_table_wins() -> None:
+    """A record can name a relation that is not an area before its way."""
+    props = json.dumps([{"record_id": "r7@1"}, {"record_id": "w8@2"}])
+    areas = [("w", 8, '{"historic": "castle"}', box(0, 0, 1, 1))]
+    got = landmarks.tags_for([("f", box(500, 500, 501, 501), props)], areas)
+    assert got == {"f": {"historic": "castle"}}
 
 
 def test_tags_by_id_then_the_smallest_containing_area() -> None:
@@ -136,3 +146,25 @@ def test_gbr_castle_look_skips_ruins_mounds_and_country_houses() -> None:
         "palace",
     }
     assert entry["look"]["parapet"]["form"] == "crenellated"
+
+
+def test_a_landmark_look_credits_the_osm_tags_source() -> None:
+    """A building whose look the OSM tags chose lists that source in its licence_refs;
+    other buildings do not."""
+    from types import SimpleNamespace
+
+    from three_dgeo_tiles import provenance
+    from three_dgeo_tiles.buildings.stage import _licence_refs
+
+    entry = SimpleNamespace
+    lock = SimpleNamespace(
+        entries=[entry(source_id="dem.x", role="dem"),
+                 entry(source_id="osm.way_tags", role="osm_tags")]
+    )  # fmt: skip
+    base = {"licence_refs": provenance.refs(["fp.y"]), "height_source": "official"}
+    plain = provenance.parse(_licence_refs({**base, "style_choices": '{"look_by": "class"}'}, lock))
+    marked = provenance.parse(
+        _licence_refs({**base, "style_choices": '{"look_by": "landmark"}'}, lock)
+    )
+    assert "osm.way_tags" not in plain and "osm.way_tags" in marked
+    assert provenance.parse(_licence_refs(base, lock)) == plain

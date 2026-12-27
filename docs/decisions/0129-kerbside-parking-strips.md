@@ -1,6 +1,6 @@
 # ADR 0129: kerbside parking strips on measured streets
 
-- **Status:** proposed (the owner asked for it on hub #41, 26 December 2026; the merge waits for his look, because it adds road markings to products that switch it on).
+- **Status:** accepted (the owner asked for it on hub #41, 26 December 2026, and approved the merge there on 27 December 2026, decision P2-49).
 - **Date:** 26 December 2026
 - **Workstream:** H, street-level realism
 - **Follows:** ADR 0128 (street widths measured from the ground model), ADR 0032 (road markings)

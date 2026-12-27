@@ -1287,12 +1287,16 @@ def _licence_refs(r: Mapping[str, Any], lock: Any) -> str:
     """Sources of a building (``provenance``): its footprint or 3D source and the DEM
     (ground and base); for a reconstructed building also the LiDAR (roofer, class 6,
     observation) and the DSM (LoD1 heights, conflict checks); and the imagery when the
-    roof colour was observed."""
+    roof colour was observed; and the OpenStreetMap tags when they chose its landmark
+    look (ADR 0133)."""
     ids = [*provenance.parse(r["licence_refs"]), *provenance.role_ids(lock, "dem")]
     if r.get("height_source") != "official":
         ids += provenance.role_ids(lock, "lidar", "dsm")
     if r.get("roof_colour_observed"):
         ids += provenance.role_ids(lock, "imagery")
+    sc = r.get("style_choices")
+    if sc and json.loads(sc).get("look_by") == "landmark":  # its look came from OSM tags
+        ids += provenance.role_ids(lock, "osm_tags")
     return provenance.refs(ids)
 
 
