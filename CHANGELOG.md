@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.190.0] — 2026-12-27
+
+- Landmark looks by OpenStreetMap tag (ADR 0133; owner's choice for Carlisle Castle, hub #24): a style pack may list `landmark_looks`. A footprint whose OSM tags match an entry (any listed value of a `match` key, none of `exclude`; first entry wins) takes that entry's look before the class draw and with no random draw. Only the palette, materials and an optional `parapet` change, never the LiDAR geometry. `parapet` is a new optional look field (crenellated; height, thickness, merlon, gap, maximum roof slope, with ranges), rendered later by the facade code with a cap of 4,000 triangles per building. Tags come from the features stage's optional `osm_areas` table (OSM source, ADR 0131), by the OSM id a footprint's sources name, else the smallest containing area. Choices record `look_by: landmark` and the entry. No shipped pack lists entries yet, so products are unchanged.
+
 ## [0.188.0] — 2026-12-27
 
 - Landmark policy (workstream I): following the owner's direction (hub #24), freedom-of-panorama questions are decided by the Wikimedia Commons table's Buildings column, which counts only exceptions that allow commercial use. Our statute readings stay as background. Venue photography and drone terms do not apply where the project takes no photographs and flies no drones. Carlisle Castle is added as a worked example: plain LoD2, plus an opt-in fortified-masonry look (ADR 0133, proposed). Documentation only.

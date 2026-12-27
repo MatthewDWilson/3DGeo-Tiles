@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Landmark looks: a building's look from its OpenStreetMap tags (ADR 0133).
+
+A style pack may list ``landmark_looks``. A footprint whose OSM tags match an entry
+gets that entry's look, chosen before the class draw and without a random draw; the
+first matching entry wins. Only the look changes (palette, materials, an optional
+parapet), never the geometry measured from LiDAR. Without a pack, or without an OSM
+areas table, nothing matches and nothing changes.
+
+The tags come from the features stage's optional ``osm_areas`` table (OpenStreetMap
+ways and multipolygons with building, historic, barrier or castle_type tags, from the
+OSM source, ADR 0131): columns ``osm_type`` (``w`` or ``r``), ``osm_id``, ``tags``
+(a JSON object) and the outline ``geometry``. A footprint takes the tags of the area
+whose OSM id its sources name (an Overture footprint drawn from OSM names its way or
+relation as ``w<id>@<version>``); failing that, those of the smallest area containing
+its representative point. Pure functions; the buildings stage calls them.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Iterable, Mapping, Sequence
+from typing import Any
+
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+#: An OSM record named in a footprint's sources: ``w123@4`` or ``r56@1``.
+OSM_REF = re.compile(r'"record_id":\s*"([wr])(\d+)(?:@\d+)?"')
+
+
+def osm_ref(source_properties: str | None) -> tuple[str, int] | None:
+    """The OSM way or relation a footprint was drawn from, from its
+    ``source_properties`` (the Overture sources); None when it names none."""
+    if not source_properties:
+        return None
+    m = OSM_REF.search(source_properties)
+    return (m.group(1), int(m.group(2))) if m else None
+
+
+def _tags(value: Any) -> dict[str, str]:
+    raw = json.loads(value) if isinstance(value, str) else dict(value or {})
+    return {str(k): str(v) for k, v in raw.items()}
+
+
+def tags_for(
+    footprints: Iterable[tuple[str, BaseGeometry, str | None]],
+    areas: Sequence[tuple[str, int, Any, BaseGeometry]],
+) -> dict[str, dict[str, str]]:
+    """``feature id -> tags`` for footprints ``(feature_id, geometry,
+    source_properties)`` from ``areas`` ``(osm_type, osm_id, tags, outline)``: by the
+    OSM id the sources name, else the smallest area containing the footprint's
+    representative point. Footprints matched by neither are left out."""
+    if not areas:
+        return {}
+    by_ref = {(t, int(i)): _tags(tags) for t, i, tags, _ in areas}
+    polys = [(g.area, k, g) for k, (_, _, _, g) in enumerate(areas) if g.geom_type in
+             ("Polygon", "MultiPolygon") and not g.is_empty]  # fmt: skip
+    tree = shapely.STRtree([g for _, _, g in polys]) if polys else None
+    out: dict[str, dict[str, str]] = {}
+    for fid, geom, props in footprints:
+        ref = osm_ref(props)
+        if ref is not None and ref in by_ref:
+            out[fid] = by_ref[ref]
+            continue
+        if tree is None:
+            continue
+        p = geom.representative_point()
+        hits = [polys[int(j)] for j in tree.query(p, predicate="within")]
+        if hits:
+            _, k, _ = min(hits, key=lambda h: (h[0], h[1]))  # smallest, then first
+            out[fid] = _tags(areas[k][2])
+    return out
+
+
+def _any(spec: Mapping[str, Sequence[str]], tags: Mapping[str, str]) -> bool:
+    return any(tags.get(key) in values for key, values in spec.items())
+
+
+def match(
+    entries: Sequence[Mapping[str, Any]], tags: Mapping[str, str] | None
+) -> tuple[int, Mapping[str, Any]] | None:
+    """The first ``landmark_looks`` entry, with its index, whose ``match`` has a key
+    with one of its listed values in ``tags`` and whose ``exclude`` has none; None
+    without tags or a match."""
+    if not tags:
+        return None
+    for i, e in enumerate(entries):
+        if _any(e["match"], tags) and not _any(e.get("exclude") or {}, tags):
+            return i, e
+    return None
