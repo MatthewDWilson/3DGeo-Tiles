@@ -3,6 +3,11 @@
 
 from __future__ import annotations
 
+import copy
+import json
+from pathlib import Path
+from typing import Any
+
 import pytest
 
 from three_dgeo_tiles.buildings import geography as geo
@@ -42,3 +47,36 @@ def test_a_code_claimed_twice_is_an_error() -> None:
                      "b-x": {"iso3166_1": "CH", "iso3166_2": ["CH-BS"]}}}  # fmt: skip
     with pytest.raises(ValueError, match="CH-BS is claimed by a-x and b-x"):
         geo.pack_index(bad)
+
+
+def _auto_style(**pack: str) -> Any:
+    from three_dgeo_tiles.style import Style, load_style, validate_style
+
+    base = load_style()
+    doc = copy.deepcopy(dict(base.doc))
+    doc["building"]["pack"] = {"id": "auto", **pack}
+    schema = json.loads((Path(base.path).parent / "schema.json").read_text(encoding="utf-8"))
+    validate_style(doc, schema)
+    return Style(doc, base.path)
+
+
+def test_an_auto_style_has_no_pack_of_its_own_and_lends_one_per_building() -> None:
+    s = _auto_style()
+    assert s.pack_auto and s.pack_id is None and s.pack_sha256 is None
+    assert s.pack_boundaries == "osm"
+    one = s.with_pack("che-mittelland")
+    assert (one.pack_id, one.pack_auto) == ("che-mittelland", False)
+    assert one.pack_sha256  # the chosen pack is loaded and hashed as when named
+    assert s.with_pack(None).pack_id is None and not s.with_pack(None).pack_auto
+    assert _auto_style(boundaries="naturalearth").pack_boundaries == "naturalearth"
+
+
+def test_boundaries_belong_to_auto_only() -> None:
+    from three_dgeo_tiles.style import StyleError, load_style, validate_style
+
+    base = load_style()
+    doc = copy.deepcopy(dict(base.doc))
+    doc["building"]["pack"] = {"id": "che-mittelland", "boundaries": "osm"}
+    schema = json.loads((Path(base.path).parent / "schema.json").read_text(encoding="utf-8"))
+    with pytest.raises(StyleError):
+        validate_style(doc, schema)
