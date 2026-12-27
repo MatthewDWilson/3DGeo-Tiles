@@ -29,6 +29,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.rosette_models import (
     _directions,
@@ -184,7 +185,7 @@ def _buttress(b: Builder, base: F, r: float, height: float, n: int,
         # the normal opposes the builder-frame winding, as ``Builder.tube`` does (bark is
         # one-sided, and the library's axes mirror the winding), so the lit face shows
         face = _unit(np.cross(pos[1] - pos[0], pos[3] - pos[0]))
-        if face @ side > 0:
+        if vm.dot(face, side) > 0:
             side = -side
         nrm = np.array([side] * 4)
         uv = np.array([[0.0, height], [0.0, 0.0], [reach, 0.0], [reach * 0.45, height * 0.35]])

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
+
 if TYPE_CHECKING:
     from three_dgeo_tiles.vegetation.instancing import Model
 
@@ -39,9 +41,9 @@ class Builder:
             a, b, c = pos_f[tris[:, 0]], pos_f[tris[:, 1]], pos_f[tris[:, 2]]
             face = np.cross(b - a, c - a)
             nsum = np.asarray(nrm, dtype=np.float64)[tris].sum(axis=1)
-            dot = np.einsum("ij,ij->i", face, nsum)
-            area = np.linalg.norm(face, axis=1)
-            size = area * np.linalg.norm(nsum, axis=1)
+            dot = vm.rowdot(face, nsum)
+            area = vm.norm(face, axis=1)
+            size = area * vm.norm(nsum, axis=1)
             edge2 = np.max(
                 [((b - a) ** 2).sum(1), ((c - b) ** 2).sum(1), ((a - c) ** 2).sum(1)], axis=0
             )
@@ -65,14 +67,14 @@ class Builder:
         rad = np.broadcast_to(np.asarray(radius, dtype=np.float64), (len(path),))
         n = len(path)
         tang = np.gradient(path, axis=0)
-        tang /= np.linalg.norm(tang, axis=1, keepdims=True)
+        tang /= vm.norm(tang, axis=1, keepdims=True)
         ref = np.array([1.0, 0.0, 0.0])
         pos, nrm, uv = [], [], []
-        dist = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+        dist = np.r_[0.0, np.cumsum(vm.norm(np.diff(path, axis=0), axis=1))]
         for i in range(n):
             t = tang[i]
-            u = np.cross(t, ref if abs(t @ ref) < 0.9 else UP)
-            u /= np.linalg.norm(u)
+            u = np.cross(t, ref if abs(vm.dot(t, ref)) < 0.9 else UP)
+            u /= vm.norm(u)
             v = np.cross(t, u)
             for k in range(sides + 1):
                 a = 2 * math.pi * k / sides
@@ -147,7 +149,7 @@ def saguaro(seed: int = 11) -> Model:
 def _pad(b: Builder, centre: F, normal: F, up: F, w: float, h: float) -> None:
     """A flat oval pad (a flattened ellipsoid, 0.18 of its width thick)."""
     side = np.cross(up, normal)
-    side /= np.linalg.norm(side)
+    side /= vm.norm(side)
     nu, nv = 14, 8
     pos, nrm, uv, tris = [], [], [], []
     for i in range(nv + 1):
@@ -157,7 +159,7 @@ def _pad(b: Builder, centre: F, normal: F, up: F, w: float, h: float) -> None:
             x, y, z = math.cos(phi) * math.cos(th), math.sin(phi), math.cos(phi) * math.sin(th)
             pos.append(centre + side * x * w / 2 + up * y * h / 2 + normal * z * w * 0.09)
             n = side * x / w + up * y / h + normal * z / (w * 0.18)
-            nrm.append(n / np.linalg.norm(n))
+            nrm.append(n / vm.norm(n))
             uv.append((k / nu, i / nv))
     for i in range(nv):
         for k in range(nu):
@@ -182,11 +184,11 @@ def prickly_pear(seed: int = 12) -> Model:
             tilt = rng.uniform(-0.6, 0.6)
             yaw = rng.uniform(0, 2 * math.pi)
             up = up * math.cos(tilt) + np.array([math.cos(yaw), 0, math.sin(yaw)]) * math.sin(tilt)
-            up /= np.linalg.norm(up)
+            up /= vm.norm(up)
             normal = np.cross(up, np.array([math.sin(yaw), 0.0, -math.cos(yaw)]))
-            if np.linalg.norm(normal) < 1e-6:
+            if vm.norm(normal) < 1e-6:
                 normal = np.array([1.0, 0.0, 0.0])
-            normal /= np.linalg.norm(normal)
+            normal /= vm.norm(normal)
             centre = base + up * h / 2
             _pad(b, centre, normal, up, w, h)
             base = centre + up * h * 0.45
@@ -216,7 +218,7 @@ def ocotillo(seed: int = 13) -> Model:
             s = np.array([math.cos(a), 0.0, math.sin(a)]) * 0.07
             quad = np.array([p - s, p + s, p + s + UP * 0.1, p - s + UP * 0.1])
             n = np.cross(s, UP)
-            n = n / (np.linalg.norm(n) or 1.0)
+            n = n / (vm.norm(n) or 1.0)
             b.add("leaves_fine", quad, np.tile(n, (4, 1)),
                   np.array([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]),
                   np.array([[0, 1, 2], [0, 2, 3]]))  # fmt: skip

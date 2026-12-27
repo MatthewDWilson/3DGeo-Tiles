@@ -2,10 +2,21 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.191.0] — 2026-12-27
+
+- Building styles (workstream I): the first landmark look (ADR 0133). `gbr-northern-england` gains `fortified-masonry`, the opt-in castle look the owner chose for Carlisle Castle (hub #24): red sandstone with buff and grey stone, few small windows, and a crenellated parapet on flat roof parts. It is given by OSM tag `building=castle` or `historic=castle`, never to ruins, mounds or country houses. It is inert today: nothing matches until the OSM areas table exists, and the parapet stays undrawn until workstream H's renderer lands. The same pack's ordinary stone looks gain red sandstone at 0.12 for Carlisle and the Eden Valley (style library 0.33.0). Packs stay opt-in.
+
 ## [0.190.0] — 2026-12-27
 
 - Landmark looks by OpenStreetMap tag (ADR 0133; owner's choice for Carlisle Castle, hub #24): a style pack may list `landmark_looks`. A footprint whose OSM tags match an entry (any listed value of a `match` key, none of `exclude`; first entry wins) takes that entry's look before the class draw and with no random draw. Only the palette, materials and an optional `parapet` change, never the LiDAR geometry. `parapet` is a new optional look field (crenellated; height, thickness, merlon, gap, maximum roof slope, with ranges), rendered later by the facade code with a cap of 4,000 triangles per building. Tags come from the features stage's optional `osm_areas` table (OSM source, ADR 0131), by the OSM id a footprint's sources name, else the smallest containing area. Choices record `look_by: landmark` and the entry. No shipped pack lists entries yet, so products are unchanged.
 
+<<<<<<< HEAD
+=======
+## [0.189.0] — 2026-12-27
+
+- Generated tree forms are bit-stable across CPUs: `vegetation/vecmath.py` (`norm`, `dot`, `rowdot`, `matmul`) replaces `np.linalg.norm`, `np.dot`, `@` and `np.einsum` in the generators and the fallback-texture code. Those reduce through BLAS or SIMD kernels whose last bit depends on the CPU, and a CI runner had rebuilt the marram tuft to bytes other than the lock's (#223). The new helpers add in a fixed order with elementwise operations only. Every generated model and texture rebuilds to the same bytes as before, so the tree-library lock is unchanged and products are unchanged.
+
+>>>>>>> origin/main
 ## [0.188.0] — 2026-12-27
 
 - Landmark policy (workstream I): following the owner's direction (hub #24), freedom-of-panorama questions are decided by the Wikimedia Commons table's Buildings column, which counts only exceptions that allow commercial use. Our statute readings stay as background. Venue photography and drone terms do not apply where the project takes no photographs and flies no drones. Carlisle Castle is added as a worked example: plain LoD2, plus an opt-in fortified-masonry look (ADR 0133, proposed). Documentation only.
