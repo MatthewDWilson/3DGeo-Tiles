@@ -11,7 +11,16 @@
   - **glasshouse:** greenhouse or glasshouse. Glass walls, with a pale metal roof, since the library has no glass roof material.
   - **silo:** silo or storage tank. Galvanised steel and concrete, with no windows.
   - **hangar:** grey, green and white metal cladding and wide roller doors.
-- They apply only when a pack is chosen, and match nothing until a lock has the OSM tags source (ADR 0131). Only the look changes, never the LiDAR geometry. Colours are judgement.
+- Photo check (owner-approved, hub #41, 27 December): 299 Commons photos, several countries per look, with no refusals (`docs/reference/building-styles/photos/LM-<LOOK>.md`). The cell-grid readings went in at half share, and seven looks changed (`landmarks.json` 0.2.0). The castle did not change, because only 9 photos were usable.
+  - **church:** more white and cream render, less brick; red clay roofs lead, and grey metal joins them.
+  - **mosque:** mud brick and colour accents join the walls; lead-grey and teal domes join the green.
+  - **temple:** whitewash is now the commonest wall; grey, brown and gold roofs.
+  - **glasshouse:** darker grey-green walls, because glass seen from outside shows the plants and shade inside.
+  - **silo:** warmer, lighter concrete greys (concrete elevators outnumber steel bins about two to one).
+  - **hangar:** darker military green, plus khaki cladding.
+  - **stadium:** small changes.
+  - **Too varied for one look,** in the photos: temples (East Asian, South Asian and Theravada) and mosque roofs (Ottoman, tiered tile, Sahel earth). Splitting them is left for later.
+- They apply only when a pack is chosen, and match nothing until a lock has the OSM tags source (ADR 0131). Only the look changes, never the LiDAR geometry.
 - `gbr-northern-england` 0.2.1: its `fortified-masonry` entry also matches `historic=city_gate`, so Carlisle Castle's gatehouses take the red sandstone. Found by matching the real OSM areas of the castle.
 - `landmarks.json` enters every pack's hash, so every pack's sha256 in `library.lock` changes. No pack file changes.
 

@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "0.1.0",
- "description": "Generic landmark looks by OpenStreetMap tag (ADR 0136): one look per type of building, the same in every country, tried after a style pack's own landmark_looks. Colours are judgement, not yet photo-checked.",
+ "version": "0.2.0",
+ "description": "Generic landmark looks by OpenStreetMap tag (ADR 0136): one look per type of building, the same in every country, tried after a style pack's own landmark_looks. Colours: judgement, with seven of the eight looks photo-checked (castle not: too few usable photos).",
  "looks": [
   {
    "id": "castle",
@@ -143,29 +143,45 @@
     "label": "Stone or brick church",
     "weight": 1.0,
     "eras": "1100-now",
-    "note": "Stone, brick and pale render of parish churches and chapels; tall narrow windows; steep slate or tile roof. Generic look given by OSM tag (ADR 0136), never a model of one building; colours are judgement, not yet photo-checked.",
+    "note": "Stone, brick and pale render of parish churches and chapels; tall narrow windows; steep slate or tile roof. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-church).",
     "wall": {
      "material": "stone_ashlar",
      "palette": [
       {
        "colour": "#b0a48e",
-       "weight": 0.3
+       "weight": 0.24
       },
       {
        "colour": "#8f8778",
-       "weight": 0.2
+       "weight": 0.165
+      },
+      {
+       "colour": "#ece6d8",
+       "weight": 0.15
       },
       {
        "colour": "#a0523c",
-       "weight": 0.15
-      },
-      {
-       "colour": "#e6e0d2",
-       "weight": 0.2
+       "weight": 0.115
       },
       {
        "colour": "#c9b48e",
-       "weight": 0.15
+       "weight": 0.11
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9cdb4",
+       "weight": 0.06
+      },
+      {
+       "colour": "#9a7a62",
+       "weight": 0.04
+      },
+      {
+       "colour": "#957466",
+       "weight": 0.02
       }
      ]
     },
@@ -214,15 +230,27 @@
      "fallback_palette": [
       {
        "colour": "#5c5e60",
-       "weight": 0.5
+       "weight": 0.375
       },
       {
-       "colour": "#8a5540",
-       "weight": 0.3
+       "colour": "#9a5a44",
+       "weight": 0.175
       },
       {
        "colour": "#6f7d74",
-       "weight": 0.2
+       "weight": 0.16
+      },
+      {
+       "colour": "#8a5540",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a7a49c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#757069",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.3
@@ -253,29 +281,45 @@
     "label": "Rendered mosque",
     "weight": 1.0,
     "eras": "1500-now",
-    "note": "White, cream and sand render with green or grey domes and flat roofs; arched windows read as tall portrait openings. Generic look given by OSM tag (ADR 0136), never a model of one building; colours are judgement, not yet photo-checked.",
+    "note": "White, cream and sand render with green or grey domes and flat roofs; arched windows read as tall portrait openings. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-mosque).",
     "wall": {
      "material": "render_smooth",
      "palette": [
       {
        "colour": "#f1ede2",
-       "weight": 0.4
+       "weight": 0.375
       },
       {
        "colour": "#e3d6bb",
-       "weight": 0.25
-      },
-      {
-       "colour": "#d4c3a0",
-       "weight": 0.15
+       "weight": 0.215
       },
       {
        "colour": "#c9cfd0",
-       "weight": 0.1
+       "weight": 0.09
       },
       {
        "colour": "#b9a27c",
-       "weight": 0.1
+       "weight": 0.08
+      },
+      {
+       "colour": "#d4c3a0",
+       "weight": 0.075
+      },
+      {
+       "colour": "#cdb58f",
+       "weight": 0.07
+      },
+      {
+       "colour": "#a7906f",
+       "weight": 0.035
+      },
+      {
+       "colour": "#8d4a3c",
+       "weight": 0.03
+      },
+      {
+       "colour": "#5fa09a",
+       "weight": 0.03
       }
      ]
     },
@@ -323,15 +367,31 @@
      "fallback_palette": [
       {
        "colour": "#d9d4c8",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#3f7a5c",
-       "weight": 0.3
+       "weight": 0.225
       },
       {
        "colour": "#9aa0a4",
-       "weight": 0.3
+       "weight": 0.2
+      },
+      {
+       "colour": "#787e84",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5f9e94",
+       "weight": 0.05
+      },
+      {
+       "colour": "#4e4549",
+       "weight": 0.05
+      },
+      {
+       "colour": "#9a3a32",
+       "weight": 0.025
       }
      ],
      "eaves_m": 0.0
@@ -362,29 +422,49 @@
     "label": "Temple or shrine",
     "weight": 1.0,
     "eras": "1000-now",
-    "note": "Red, ochre and pale render or timber walls with dark tiled roofs, for Buddhist, Hindu and Shinto temples alike. Generic look given by OSM tag (ADR 0136), never a model of one building; colours are judgement, not yet photo-checked.",
+    "note": "Red, ochre and pale render or timber walls with dark tiled roofs, for Buddhist, Hindu and Shinto temples alike. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-temple).",
     "wall": {
      "material": "render_smooth",
      "palette": [
       {
        "colour": "#b23a2a",
-       "weight": 0.25
+       "weight": 0.195
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.25
+       "weight": 0.175
       },
       {
-       "colour": "#d9a441",
-       "weight": 0.15
+       "colour": "#ece8df",
+       "weight": 0.17
       },
       {
        "colour": "#8a5a3a",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#d9a441",
+       "weight": 0.1
       },
       {
        "colour": "#f2efe8",
-       "weight": 0.15
+       "weight": 0.075
+      },
+      {
+       "colour": "#d2c47e",
+       "weight": 0.05
+      },
+      {
+       "colour": "#6b6258",
+       "weight": 0.03
+      },
+      {
+       "colour": "#a87953",
+       "weight": 0.03
+      },
+      {
+       "colour": "#6488a4",
+       "weight": 0.025
       }
      ]
     },
@@ -433,15 +513,35 @@
      "fallback_palette": [
       {
        "colour": "#4b4e52",
-       "weight": 0.5
-      },
-      {
-       "colour": "#3a5a4a",
-       "weight": 0.2
+       "weight": 0.325
       },
       {
        "colour": "#8a5540",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#3a5a4a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#6e7076",
+       "weight": 0.125
+      },
+      {
+       "colour": "#94664a",
+       "weight": 0.11
+      },
+      {
+       "colour": "#d4b060",
+       "weight": 0.06
+      },
+      {
+       "colour": "#b8562e",
+       "weight": 0.05
+      },
+      {
+       "colour": "#e8e4dc",
+       "weight": 0.04
       }
      ],
      "eaves_m": 1.2
@@ -468,17 +568,17 @@
     "label": "Concrete and steel stand",
     "weight": 1.0,
     "eras": "1950-now",
-    "note": "Grey and white concrete with metal cladding; wide horizontal openings; light metal or membrane roofs. Generic look given by OSM tag (ADR 0136), never a model of one building; colours are judgement, not yet photo-checked.",
+    "note": "Grey and white concrete with metal cladding; wide horizontal openings; light metal or membrane roofs. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-stadium).",
     "wall": {
      "material": "concrete_panel",
      "palette": [
       {
        "colour": "#bdbab3",
-       "weight": 0.35
+       "weight": 0.325
       },
       {
        "colour": "#d9d8d3",
-       "weight": 0.25
+       "weight": 0.225
       },
       {
        "colour": "#8d8f90",
@@ -486,11 +586,23 @@
       },
       {
        "colour": "#f0f0ec",
-       "weight": 0.1
+       "weight": 0.085
       },
       {
        "colour": "#3f5d7a",
-       "weight": 0.1
+       "weight": 0.075
+      },
+      {
+       "colour": "#b4a079",
+       "weight": 0.04
+      },
+      {
+       "colour": "#e5cca8",
+       "weight": 0.025
+      },
+      {
+       "colour": "#5d6b4e",
+       "weight": 0.025
       }
      ]
     },
@@ -538,7 +650,7 @@
      "fallback_palette": [
       {
        "colour": "#d6d8d8",
-       "weight": 0.5
+       "weight": 0.475
       },
       {
        "colour": "#a7abad",
@@ -546,7 +658,11 @@
       },
       {
        "colour": "#f2f2ee",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#6d7274",
+       "weight": 0.075
       }
      ],
      "eaves_m": 0.5
@@ -573,21 +689,41 @@
     "label": "Glasshouse",
     "weight": 1.0,
     "eras": "1900-now",
-    "note": "Glass walls on light frames; the library has no glass roof material, so the roof takes pale metal colours. Generic look given by OSM tag (ADR 0136), never a model of one building; colours are judgement, not yet photo-checked.",
+    "note": "Glass walls on light frames; the library has no glass roof material, so the roof takes pale metal colours. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-glasshouse).",
     "wall": {
      "material": "glass_curtain",
      "palette": [
       {
        "colour": "#cfdcd8",
-       "weight": 0.5
+       "weight": 0.25
       },
       {
        "colour": "#b8c9c6",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#9aa6a2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7e8a84",
+       "weight": 0.125
       },
       {
        "colour": "#e4ebe8",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8c4c4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#dfe3df",
+       "weight": 0.075
+      },
+      {
+       "colour": "#a4b5cc",
+       "weight": 0.05
       }
      ]
     },
@@ -630,11 +766,27 @@
      "fallback_palette": [
       {
        "colour": "#dfe6e4",
-       "weight": 0.6
+       "weight": 0.3
       },
       {
        "colour": "#c4ceca",
-       "weight": 0.4
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6dad8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c4ccca",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8ecea",
+       "weight": 0.075
+      },
+      {
+       "colour": "#a4b5cc",
+       "weight": 0.075
       }
      ],
      "eaves_m": 0.0
@@ -661,25 +813,45 @@
     "label": "Silo or tank",
     "weight": 1.0,
     "eras": "1900-now",
-    "note": "Galvanised steel and pale concrete; no windows. Generic look given by OSM tag (ADR 0136), never a model of one building; colours are judgement, not yet photo-checked.",
+    "note": "Galvanised steel and pale concrete; no windows. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-silo).",
     "wall": {
      "material": "metal_ribbed",
      "palette": [
       {
        "colour": "#b9bcbc",
-       "weight": 0.4
+       "weight": 0.3
+      },
+      {
+       "colour": "#d0ccc4",
+       "weight": 0.15
       },
       {
        "colour": "#d6d6d0",
-       "weight": 0.25
+       "weight": 0.125
       },
       {
        "colour": "#cfc8b8",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#c0c4c4",
+       "weight": 0.1
       },
       {
        "colour": "#8d9193",
-       "weight": 0.15
+       "weight": 0.075
+      },
+      {
+       "colour": "#a39d92",
+       "weight": 0.075
+      },
+      {
+       "colour": "#8a8780",
+       "weight": 0.05
+      },
+      {
+       "colour": "#dcdcda",
+       "weight": 0.025
       }
      ]
     },
@@ -716,11 +888,15 @@
      "fallback_palette": [
       {
        "colour": "#c4c7c7",
-       "weight": 0.6
+       "weight": 0.525
       },
       {
        "colour": "#9aa0a4",
        "weight": 0.4
+      },
+      {
+       "colour": "#6e7d8c",
+       "weight": 0.075
       }
      ],
      "eaves_m": 0.0
@@ -745,21 +921,17 @@
     "label": "Aircraft hangar",
     "weight": 1.0,
     "eras": "1930-now",
-    "note": "Grey, green and white metal cladding; full-width doors; low curved or gabled metal roofs. Generic look given by OSM tag (ADR 0136), never a model of one building; colours are judgement, not yet photo-checked.",
+    "note": "Grey, green and white metal cladding; full-width doors; low curved or gabled metal roofs. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-hangar).",
     "wall": {
      "material": "metal_ribbed",
      "palette": [
       {
        "colour": "#a9adad",
-       "weight": 0.35
+       "weight": 0.3
       },
       {
        "colour": "#d6d8d6",
        "weight": 0.25
-      },
-      {
-       "colour": "#6e7a6a",
-       "weight": 0.15
       },
       {
        "colour": "#8a8f93",
@@ -767,7 +939,23 @@
       },
       {
        "colour": "#f0efea",
-       "weight": 0.1
+       "weight": 0.09
+      },
+      {
+       "colour": "#6e7a6a",
+       "weight": 0.075
+      },
+      {
+       "colour": "#4f5a4c",
+       "weight": 0.06
+      },
+      {
+       "colour": "#a39a7e",
+       "weight": 0.05
+      },
+      {
+       "colour": "#7a7767",
+       "weight": 0.025
       }
      ]
     },
@@ -815,7 +1003,7 @@
      "fallback_palette": [
       {
        "colour": "#b8bcbd",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#8c8c88",
@@ -823,7 +1011,15 @@
       },
       {
        "colour": "#6e7a6a",
-       "weight": 0.2
+       "weight": 0.125
+      },
+      {
+       "colour": "#4a4a4e",
+       "weight": 0.075
+      },
+      {
+       "colour": "#63584c",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.2
