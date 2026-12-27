@@ -1,5 +1,14 @@
 # Building style library: changelog
 
+## 0.36.0 — 2026-12-28
+
+- **`geography.json` 0.1.0** (P2-57, `--style auto`): where each of the 214 packs applies, generated from the survey tables by `scripts/catalogue/building_geography.py`.
+  - Regional packs list their ISO 3166-2 subdivisions.
+  - England's five packs list GSS codes instead of the shared `GB-ENG`: their ONS regions and every county, unitary and district authority in them, 2019 and 2025 codes both (`tables/GBR-gss.csv`, from the ONS lookups; Open Government Licence v3, credited in `LICENCE.md`). OSM carries them as `ref:gss` on county and district boundaries.
+  - Country packs list only their ISO 3166-1 code.
+  - `aus-arid-interior` is `auto: false`, reached only by name.
+- The library check rejects a subdivision or country claimed by two packs, a code outside the pack's country, and a pack missing from the file. The file is in the lock but not in `pack_sha256`, so builds that name their pack are unchanged.
+
 ## 0.35.0 — 2026-12-28
 
 - More landmark looks, as the owner asked on hub #41 (27 December; ADR 0136 amendment):
