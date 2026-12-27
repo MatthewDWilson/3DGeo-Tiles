@@ -233,6 +233,37 @@ A style option inside `furniture`; without it there are none.
 - **Which model:** `wide` on a way for vehicles, `default` on a way for people on foot or on bicycles. A plain string gives one model everywhere.
 - **Limits:** one width for each model, every gate closed, and a fence is not opened where a gate stands in it.
 
+## Openings at mapped gates (ADR 0126)
+
+A style option inside `barrier`; without it a mapped fence runs through its gates.
+
+```json
+"barrier": {
+  "gate_gap_m": {"gate": 3.8, "swing_gate": 3.8, "lift_gate": 4.0, "foot": 1.2}
+}
+```
+
+- **What:** a mapped barrier is cut for this width at each mapped gate within 1 m of it. One number serves every gate; a map gives a width by class, and `foot` is the width for a gate on a footway, path or cycleway.
+- **Not opened:** generated (parcel-inferred) barriers, and anything at a block, bollard or cycle barrier.
+- **With `furniture.gates`:** keep the widths in step with the gate models (3.8 m and 1.2 m).
+
+## Overhead wires (workstream H, ADR 0123)
+
+A style option inside `furniture`; without it there are none.
+
+```json
+"furniture": {
+  "wires": {}
+}
+```
+
+- **Where:** between two consecutive points of a mapped line that both lie on a drawn, mapped power pole. No pole is invented.
+- **What:** three wires a span, hanging with `sag` (default 0.025 of the span's length), `width_m` wide (default 0.04).
+- **Which lines:** `classes` (default `["minor_line"]`; `power_line` is possible). A span longer than `max_span_m` (default 120) is left out.
+- **Poles turn:** a pole that carries wires faces along its line.
+- **In the data:** each span is a furniture feature whose `reconstruction_method` contains "generated wires".
+- **Limit:** a wire is under a pixel beyond about 80 m and breaks into dashes.
+
 ## Pedestrian crossings (workstream H, ADR 0119)
 
 Mapped pedestrian crossings are a style option: without `road.markings.crossings` there are none, and the transport layer is what it was.

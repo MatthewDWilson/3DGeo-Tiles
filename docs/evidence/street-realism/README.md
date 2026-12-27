@@ -222,6 +222,18 @@ The five models.
 
 ![The five gate models](gates/models.jpg)
 
+## Openings at mapped gates (ADR 0126; `barrier.gate_gap_m`; 26 December 2026)
+
+Porirua with the gates of ADR 0125 drawn, without and with the opening in the mapped fence.
+
+![A fence through its gate, and the fence opened](gate-gaps/pairs.jpg)
+
+## Overhead wires (ADR 0123; `furniture.wires`; 26 December 2026)
+
+Porirua without and with wires between mapped power poles, three views from the street. The poles that carry wires have turned so that the cross-arm lies across the line.
+
+![Overhead wires, without and with](wires/pairs.jpg)
+
 ## Orthophoto detail on paved and bare ground: not adopted (ADR 0127; 26 December 2026)
 
 Ground textures seen from above, without and with the photo's fine pattern. It arrives as scraps on cleared lots and as speckle on open ground, and hardly shows from the street.
