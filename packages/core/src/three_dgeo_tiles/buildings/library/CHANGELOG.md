@@ -3,7 +3,7 @@
 ## 0.34.0 — 2026-12-27
 
 - Generic landmark looks (ADR 0136), as the owner asked on hub #41 (27 December): `landmarks.json` 0.1.0 gives one look per type of building, the same in every country, tried after a pack's own `landmark_looks`. Eight entries, by OSM tag:
-  - **castle:** `historic=castle` or `building=castle`, but never ruins, mottes, earthworks, ringworks or country houses. Grey and buff stone, few small windows, and a crenellated parapet.
+  - **castle:** `historic=castle` or `city_gate`, or `building=castle`, but never ruins, mottes, earthworks, ringworks or country houses. Grey and buff stone, few small windows, and a crenellated parapet.
   - **church:** `building` church, chapel or cathedral. Stone, brick and pale render, tall narrow windows, and a steep slate, tile or metal roof.
   - **mosque:** white, cream and sand render, with flat roofs in pale, green or grey.
   - **temple:** temple or shrine. Red, ochre and pale walls, dark tiled roofs and deep eaves.
@@ -12,6 +12,7 @@
   - **silo:** silo or storage tank. Galvanised steel and concrete, with no windows.
   - **hangar:** grey, green and white metal cladding and wide roller doors.
 - They apply only when a pack is chosen, and match nothing until a lock has the OSM tags source (ADR 0131). Only the look changes, never the LiDAR geometry. Colours are judgement.
+- `gbr-northern-england` 0.2.1: its `fortified-masonry` entry also matches `historic=city_gate`, so Carlisle Castle's gatehouses take the red sandstone. Found by matching the real OSM areas of the castle.
 - `landmarks.json` enters every pack's hash, so every pack's sha256 in `library.lock` changes. No pack file changes.
 
 ## 0.33.0 — 2026-12-27

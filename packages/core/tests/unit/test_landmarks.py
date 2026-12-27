@@ -256,6 +256,7 @@ def _generic_hit(tags: dict[str, str]) -> str | None:
     [
         ({"historic": "castle"}, "castle"),
         ({"building": "castle"}, "castle"),
+        ({"building": "yes", "historic": "city_gate"}, "castle"),
         ({"historic": "castle", "ruins": "yes"}, None),
         ({"historic": "castle", "castle_type": "stately"}, None),
         ({"historic": "castle", "castle_type": "motte"}, None),

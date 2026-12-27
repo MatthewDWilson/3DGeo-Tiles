@@ -30,7 +30,7 @@ Matched on tags the OSM source keeps today (`building`, `historic`, `castle_type
 
 | id | match | exclude |
 |---|---|---|
-| `castle` | `historic=castle`, `building=castle` | `ruins=yes`; `castle_type` in motte, earthworks, ringwork, stately, manor, palace |
+| `castle` | `historic` castle or city_gate, `building=castle` | `ruins=yes`; `castle_type` in motte, earthworks, ringwork, stately, manor, palace |
 | `church` | `building` in church, chapel, cathedral | `ruins=yes` |
 | `mosque` | `building=mosque` | `ruins=yes` |
 | `temple` | `building` in temple, shrine | `ruins=yes` |
@@ -39,7 +39,7 @@ Matched on tags the OSM source keeps today (`building`, `historic`, `castle_type
 | `silo` | `building` in silo, storage_tank | |
 | `hangar` | `building=hangar` | |
 
-The castle look is masonry in greys and buffs with few windows and the ADR 0133 crenellated parapet. The parapet is drawn once the workstream H renderer lands, and until then it is recorded only.
+Fortified gates (`historic=city_gate`) take the castle look too: Carlisle Castle's two gatehouses are tagged so, and a medieval town gate is the same masonry. The GBR pack's own castle entry matches them as well. The castle look is masonry in greys and buffs with few windows and the ADR 0133 crenellated parapet. The parapet is drawn once the workstream H renderer lands, and until then it is recorded only.
 
 ### Later entries
 - **Railway stations:** `building=train_station`, on the tags kept today.
