@@ -81,6 +81,10 @@ LAYERS: dict[str, LayerSpec] = {
     "barriers": LayerSpec("barriers", "ADD", 20.0, {3: 0.0}),  # ADR 0038
     # ADR 0112: small objects, so they load from nearer than the barriers do
     "furniture": LayerSpec("furniture", "ADD", 15.0, {3: 0.0}),
+    # ADR 0135: grass tufts, for close views only. A leaf tile holds the tall clumps and a
+    # thin share of the rest; the others are two levels finer and load within about
+    # 120 m (the leaf tile's error against a 16-pixel threshold on a 1080-pixel view).
+    "groundcover": LayerSpec("groundcover", "ADD", 8.0, {3: 2.0, 5: 0.0}),
 }
 
 

@@ -556,6 +556,14 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Cost:** product +0.03%, +0.6%, +0.02% (32 to 46 KB); frame times within the run-to-run spread (785, 344, 1,498 ms against 810, 329, 1,408 ms). Running total with every H option but roof relief: size +9.1%, +16.3%, +6.5%.
   - **Seen:** `docs/evidence/street-realism/signals/pairs.jpg` (without and with) and `signals/models.jpg` (the three models at the same two junctions).
   - **Limit:** the pipeline carries no one-way tag, so at a junction mapped as one point a one-way street leading away still gets a pole.
+- **Grass tufts on open ground (ADR 0135; `groundcover` in the style; the owner asked for grasses for very close views on hub #47; he approved the merge and the level 3 and level 5 tiles on 27 December 2026).** A new opt-in stage and layer place the tree library's tuft models (ADR 0132) in the land classes a style lists and beside water.
+  - **Species are the style's choice.** The evidence styles follow the M12 agent's table for each site.
+  - **Detail in two steps:** a level-3 tile holds the tall clumps and a tenth of the rest; tiles two levels finer (64 m) hold the others and load within about 120 m. This is new in the output contract (plan §5.2 and §5.3), so it is put to the owner with the merge.
+  - **Hard budgets:** 400 tufts and 12,000 triangles in a tile, 60,000 tufts in a site, thinned evenly.
+  - **Measured (library 1.28.0; validator 0 errors, 0 warnings):** 2,011, 18,138 and 51,073 tufts kept at Christchurch 500 m, Kaiapoi and Porirua (of 2,011, 28,234 and 78,730 placed). Layer 0.45 MB, 3.6 MB and 5.6 MB.
+  - **Close views inspected:** flax and toetoe stand above low tussock on the river banks, and rough grass lies in patches on scrub and grassland, clear of water and paths. The tufts are dark against pale ground, and from 8 m the low ones read as dots.
+  - **Found on the way:** the library's tufts drew upside down in the viewer (fixed by the Phase 2 agent in 0.194.0), and the library stores each tuft 10 m tall, so placement scales it.
+  - **Tests:** 10 unit tests; the full unit suite passed on the branch (1,547 passed, 6 skipped) before the last merge of `main`.
 - **Street widths measured from the ground model (ADR 0128; 0.170.0; approved by the owner on hub #41, 26 December 2026, P2-47).** The owner asked on hub #41 (26 December 2026) for street width from the LiDAR, generic for any site with LiDAR, and on by default.
   - **What it does:** the terrain stage measures each street kerb to kerb from cross-sections of the ground model and writes `street_widths.parquet`. Every stage that reads the road features uses the measured width in place of the class width. A mapped width wins, and a street is never narrower than its class width.
   - **Where:** sites whose ground model source has a grid of 1 m or finer (`native_res_m`, new on every ground model source). A style switches it off with `road.measured_width: false`.
