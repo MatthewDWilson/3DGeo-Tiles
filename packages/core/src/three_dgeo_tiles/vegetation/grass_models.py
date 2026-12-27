@@ -34,7 +34,7 @@ import numpy as np
 import numpy.typing as npt
 
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
-from three_dgeo_tiles.vegetation.tiered_models import _CARD_TRIS, _CARD_UV
+from three_dgeo_tiles.vegetation.tiered_models import _CARD_TRIS
 
 if TYPE_CHECKING:
     from three_dgeo_tiles.vegetation.instancing import Model
@@ -188,6 +188,13 @@ def _cross(a: F, b: F) -> F:
     return np.array([ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx])
 
 
+#: A card's texture coordinates, base then tip: glTF puts v = 0 at the image's top row,
+#: and the grass cards (the photo cards and :func:`_blades`) have their base at the
+#: bottom of the image and the tips at the top, so the base is v = 1 and the tip v = 0.
+#: (``tiered_models._CARD_UV`` runs the other way, for leaf textures with no up.)
+_CARD_UV_UP = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]])
+
+
 def card(b: Builder, mat: str, base: F, along: F, across: F, length: float,
          width: float) -> None:  # fmt: skip
     """A leaf card (two triangles), as ``tiered_models.card`` but bit-stable across CPUs
@@ -197,18 +204,19 @@ def card(b: Builder, mat: str, base: F, along: F, across: F, length: float,
     h = s * width / 2
     tip = base + a * length
     pos = np.array([base - h, base + h, tip + h, tip - h])
-    b.add(mat, pos, np.tile(n, (4, 1)), _CARD_UV.copy(), _CARD_TRIS.copy())
+    b.add(mat, pos, np.tile(n, (4, 1)), _CARD_UV_UP.copy(), _CARD_TRIS.copy())
 
 
 def _strip(b: Builder, mat: str, path: F, width: float, side: F) -> None:
-    """A bent strap leaf along ``path``: one quad per segment, v running base to tip."""
+    """A bent strap leaf along ``path``: one quad per segment, v running from 1 at the
+    base to 0 at the tip (the image's bottom to its top, as :data:`_CARD_UV_UP`)."""
     h = _unit(side) * width / 2
     n_seg = len(path) - 1
     for i in range(n_seg):
         p0, p1 = path[i], path[i + 1]
         n = _unit(_cross(h, _unit(p1 - p0)))
         pos = np.array([p0 - h, p0 + h, p1 + h, p1 - h])
-        v0, v1 = i / n_seg, (i + 1) / n_seg
+        v0, v1 = 1.0 - i / n_seg, 1.0 - (i + 1) / n_seg
         uv = np.array([[0.0, v0], [1.0, v0], [1.0, v1], [0.0, v1]])
         b.add(mat, pos, np.tile(n, (4, 1)), uv, _QUAD.copy())
 
