@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.228.0] — 2026-12-28
+
+- Crown-centred leaf normals in the EZ-Tree exporter (the fine-needle form; owner, hub #65). An overrides file may ask for `_foliage_normals` (`"crown"` or `{"mode": "crown", "blend": b}`), and the exporter then writes leaf normals turned towards the unit vector from the leaf-vertex centroid, the same rule as the generated forms' `needles.crown_normals`, so a crown shades as one volume instead of as flat cards. The export meta records `foliage_normals` with `applied: true`, so the library build does not apply it twice. Without the key, the output is byte-identical (checked on `larix_medium`). A shared sphere-fixture test runs the exporter's `crown_normals.mjs` against the rule at 1e-6; it is skipped where node is not installed. No library model changes.
+
 ## [0.227.0] — 2026-12-28
 
 - Style library 0.38.0: optional `no_lidar.<class>.max_ridge_rise_m` raises the ridge cap for a class whose deep buildings keep steep roofs, such as Black Forest and Emmental farmhouses (ADR 0115 ridge cap; workstream I fills it from the survey).
