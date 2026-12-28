@@ -2,9 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.240.0] — 2026-12-29
+## [0.241.0] — 2026-12-29
 
 - Tree library 1.37.0 (taxa 1.27.0): genus fixes for 25 common names, misspellings and segregate genera that OpenStreetMap trees carry as their `genus` (Mango, Birch, Linden, Ash, Elm, *Thuya*, *Hedlundia* and others), so about 3,900 tagged trees that resolved to nothing get their genus's model or crown form. No model changes.
+
+## [0.240.0] — 2026-12-29
+
+- Fix: a DEM or DSM made from several source tiles kept only the first tile (a regression in 0.233.0, partial LiDAR). `gdalwarp -of VRT` reads only its first source, so a full Kaiapoi build stopped with 73.75% nodata, and a site whose first tile covered almost all the AOI would have kept a strip of nodata. The tiles are now mosaicked (`gdal.BuildVRT`) before the warp. The prepare stage's algorithm version goes to 4, so a prepare made by 0.233.0–0.238.0 is not reused. Found by the workstream H agent.
 
 ## [0.239.0] — 2026-12-29
 
