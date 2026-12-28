@@ -15,13 +15,14 @@ Adopted for the first public release (0.1.0), following the policy of the sister
 
 ### The metadata schema has its own version
 
-The per-feature metadata schema (`EXT_structural_metadata`, `three_dgeo_tiles.gltf.metadata.SCHEMA_VERSION`, currently 1.2.0) is versioned separately, because products and clients check it on its own. Any change to it is at least a MINOR release of the software.
+The per-feature metadata schema (`EXT_structural_metadata`, `three_dgeo_tiles.gltf.metadata.SCHEMA_VERSION`) is versioned separately, because products and clients check it on its own. Any change to it is at least a MINOR release of the software.
 
 ## Where the version lives
 
 - `VERSION` (repository root, one line) is the source of truth.
 - `three_dgeo_tiles.__version__` and `version` in `packages/core/pyproject.toml` mirror it; `3dgeo-tiles --version` prints it, and every product's manifest and tilesets record it as `generator`.
-- The README badge shows it.
+- The EDDIE plugin has the same version: `packages/eddie-plugin/pyproject.toml` and `packages/eddie-plugin/src/eddie_3dgeo_tiles/__init__.py`.
+- `README.md` shows it twice: in the badge, and in the line that gives the project's status.
 
 `packages/core/tests/unit/test_version.py` checks that these agree and that `CHANGELOG.md` has an entry for the version.
 
@@ -31,7 +32,7 @@ Semver's `0.x` series means "anything may change at any time", which describes t
 
 - Default products still change with review feedback (styles, facades, vegetation, water).
 - The output contract was amended several times during development (ADRs 0021, 0041, 0046).
-- Heights and footprints are checked against the LiDAR and DSM they were built from, but not yet against independent survey data, and only five regions have been built.
+- Heights and footprints are checked against the LiDAR and DSM they were built from, but not yet against independent survey data.
 
 ## Why start at 0.1.0
 
@@ -44,6 +45,6 @@ Earlier commits and milestone tags (`m1-done` … `m11-done`, `m10-exit`) are no
 ## Making a release
 
 1. Decide PATCH or MINOR with the rules above. The test is whether default products or the output contract change; when in doubt, choose MINOR.
-2. **Every merged PR bumps the version** (usually PATCH). Update `VERSION`, `__version__`, `pyproject.toml` and the README badge together in the PR's **final** commit, not when the branch starts, so parallel branches do not conflict.
+2. **Every merged PR bumps the version** (usually PATCH). Update all the places under "Where the version lives", and `CHANGELOG.md`, together in the PR's **final** commit, not when the branch starts, so parallel branches do not conflict.
 3. Give the version its own `CHANGELOG.md` entry (`## [0.1.1] — 2026-12-20`); `## [Unreleased]` collects work on branches not yet merged.
 4. Tag the merge commit (`git tag -a v0.1.1 -m ...`), so every version string can be traced to its code. Publish a GitHub release, with notes from the CHANGELOG entry, for MINOR versions only.
