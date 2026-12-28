@@ -124,6 +124,7 @@ An architecture decision record (ADR) states one decision, why it was made, what
 | [0142](0142-osm-boundaries-for-style-choice.md) | Country, subdivision and region codes from OpenStreetMap | proposed †, 2026-12-28 | An optional source gives the country, subdivision and county codes for each part of the area. | 0144 (style name in place of a `--boundaries` option) |
 | [0143](0143-porches-at-the-door.md) | Porches, verandas, canopies and arcades at the door | accepted, 2026-12-28 | Draw porches, verandas, canopies and arcades at the door, kept to the entrance area. | — |
 | [0144](0144-style-auto.md) | `--style auto`, a building style pack per building by where it stands | proposed †, 2026-12-28 | `--style auto` gives each building the style pack of the place it stands in. | 0115 (ridge cap fixes the Basel roof fault), 0145 (LiDAR at Basel) |
+| [0147](0147-eaves-soffit-and-fascia.md) | Soffit and fascia under a template roof's overhang | proposed †, 2026-12-28 | Close the underside and edge of the roof overhang on estimated buildings. | — |
 | [0148](0148-plinth-band.md) | The plinth band, a look's `base` at the foot of the walls | proposed †, 2026-12-28 | Draw a look's base as a coloured band along the foot of the walls. | — |
 
 ## Context layer and calibration
@@ -224,4 +225,4 @@ An architecture decision record (ADR) states one decision, why it was made, what
 ## Numbers not in this folder
 
 - **0061 to 0064** were reserved for the EDDIE plugin work and never used.
-- **0138** (plain parapets), **0141** (official-sources catalogue), **0146** (gable ends without window rows) and **0147** (soffit and fascia) are in open pull requests: #246, #260, #275 and #277. The code of 0138 is already on `main`.
+- **0138** (plain parapets), **0141** (official-sources catalogue) and **0146** (gable ends without window rows) are in open pull requests: #246, #260 and #275. The code of 0138 is already on `main`.
