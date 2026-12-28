@@ -66,23 +66,59 @@ branch (with, the entrance limits of point 6 included). Validator: 0 errors, 0 w
   viewer from sampled ground heights. Row 1 is a veranda on posts, held to 12 m; rows 2 to 4
   are canopies over the door.
 
-## Amendment, 28 December 2026: a canopy or porch sits over the door
+## Amendment, 28 December 2026: doors clear of windows, posts clear of doors, canopy height
 
-The first version hung every kind 0.15 m under the ground storey's head. On a tall
-ground storey the canopy then sat well above the door (row 4 of the first picture;
-the workstream I agent suggested the rule below, and the owner was told of the weak
-point on hub #65).
+The owner looked at the porch pictures on hub #65 and asked for four corrections
+(28 December 2026, 01:52 and 03:46 UTC): doors sat on top of windows; a door could
+look detached from its building; a veranda post stood in front of a door; and a first
+attempt at lowering canopies (0.3 m over the door) was too low.
 
-- **Rule:** a canopy or porch has its underside 0.3 m above the door's head, and is
-  never higher than before (the storey head still limits it). The door's height is
-  the style's `door.height_m`, or 2.1 m where the style draws no door.
-- **Verandas and arcades are unchanged:** they keep to the storey head.
-- **PORCH_VERSION "4".** Builds with a pack whose looks have a porch rebuild the
-  buildings stage once.
-- **Result (Christchurch 500 m, Canterbury pack):** the same 49 porches, 586
-  triangles; validator 0 errors, 0 warnings. Picture:
-  `docs/evidence/street-realism/porches/canopy-height.jpg` (left 0.224.0, right this
-  rule; rows 1 to 3 canopies, row 4 a veranda, unchanged).
+1. **The door goes on the wall.** The door of issue #31 is drawn on the mapped
+   footprint's edge. A measured wall can stand up to 0.5 m from that edge, so the door
+   could float in front of the wall or sink into it. In textured near tiles the door
+   is now drawn on the wall face that the facade fit finds for the door's edge (the
+   face rule of ADR 0139), 6 cm proud of it. Where no face is found, the door stays on
+   the footprint edge as before; the stage's QA counts both (`doors`).
+2. **A plain surround.** Behind the door a panel of plain wall, in the wall's colour,
+   covers the facade from the ground to 0.35 m above the door's head and 0.45 m to
+   each side, 3 cm proud of the wall. No window shows behind or beside the door. Two
+   triangles a building.
+3. **Posts keep clear of the door.** No post of a porch, veranda or arcade stands in
+   front of the door or within 0.3 m of its sides. Where an even row of posts would
+   put one there, the row is redrawn with one post more or fewer, still even, so that
+   the door is between two posts. Only where no even row clears the door is a post
+   moved to the nearer side.
+4. **Canopy height.** A canopy or porch has its underside at most 0.9 m above the
+   door's head (3.0 m over a 2.1 m door) and never above the ground storey's head,
+   the first version's rule. On an ordinary 3 m storey it is where it was when
+   porches merged; on a tall ground storey it no longer hangs at the first floor.
+   Tried and rejected: 0.3 m (the owner: too low) and 0.6 m (still read as low in
+   the pictures). Verandas and arcades keep to the storey head.
+
+**This changes every product, not only those with a style pack.** Points 1 and 2 are
+in the door drawing, and every shipped style, the default included, draws doors on a
+facade texture. The buildings fingerprint gains `door` (the renderer's version) for
+such styles, so every product's buildings stage rebuilds once and its near building
+tiles change. The owner asked for the fix in general terms, and it was put to him as
+a change to all products before the merge. Points 3 and 4 are `PORCH_VERSION` "4" and
+reach only builds with a style pack that has porches.
+
+**Not changed:** the far tiles, the untextured writer, where the door is along its wall
+(the middle of the door edge), and the building's mesh, table and city model.
+
+**Results** (central Christchurch, 500 m, Canterbury pack, built on the development
+workstation on 28 December 2026; `docs/evidence/street-realism/porches/doors-corrected.jpg`,
+through the real viewer, left 0.224.0, right corrected):
+
+- **Doors:** 135 of 136 buildings with a door have it on the wall face with a
+  surround; one has no wall face at its door edge and keeps the old placement.
+- **Porches:** the same 49 (46 canopies, 3 verandas), 12 posts, 586 triangles. No
+  post stands in front of a door (row 5 of the picture).
+- **Validator:** 0 errors, 0 warnings. Buildings layer 1.585 MB to 1.591 MB
+  (approximate, ADR 0016).
+- **Seen in the pictures:** no window shows behind a door; the door stands on its
+  wall; a canopy sits just above the surround. Windows beside the surround are cut
+  by it, which reads as a framed entrance.
 
 ## Limits
 
@@ -90,6 +126,10 @@ point on hub #65).
   on a free wall would fix it, and door placement is not part of this work.
 - **The door's height is the style's,** one value for every building, so a canopy can
   be a little high or low over a door that would really be taller or shorter.
+- **The surround is plain wall,** not a door frame: on a glazed ground floor it reads
+  as a solid panel around the door.
+- **A door on a wall the facade fit calls plain or cannot find** stays on the footprint
+  edge, without a surround.
 - A veranda can run up to a neighbour's wall at its end (row 3).
 - No balustrade, steps or roof pitch: the slab is flat.
 - `stoop` and `recessed` are recorded but not drawn.

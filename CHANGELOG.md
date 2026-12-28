@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.228.0] — 2026-12-28 (provisional; renumbered at merge)
 
-- Porches: a canopy or porch sits 0.3 m over the door's head, and no higher than the ground storey's head as before, so it no longer hangs at the first floor on a tall ground storey (ADR 0143 amendment). Verandas and arcades are unchanged. Builds with a style pack that has porches rebuild the buildings stage once.
+- Doors and porches, the owner's corrections (ADR 0143 amendment, hub #65): in textured near tiles the door is drawn on its wall face instead of the mapped footprint edge, with a plain wall surround behind it, so no window shows behind a door and no door stands away from its wall. No porch, veranda or arcade post stands in front of the door. A canopy or porch has its underside at most 0.9 m above the door's head, never above the ground storey's head. **The door change reaches every product, the default style included:** the buildings stage rebuilds once and near building tiles change. Stage QA gains `doors`.
 
 ## [0.227.0] — 2026-12-28
 

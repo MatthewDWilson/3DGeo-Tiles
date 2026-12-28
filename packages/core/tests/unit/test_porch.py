@@ -56,16 +56,17 @@ def test_canopy_is_a_slab_over_the_door_without_posts() -> None:
     assert (part == porch.SLAB).all() and _outward(tris)
     assert tris[..., 0].min() == pytest.approx(4.5) and tris[..., 0].max() == pytest.approx(7.5)
     assert tris[..., 1].min() == pytest.approx(-2.0) and tris[..., 1].max() == pytest.approx(0.0)
-    # just over the door, a slab thick
-    under = porch.DOOR_HEIGHT_M + porch.OVER_DOOR_M
-    assert tris[..., 2].min() == pytest.approx(under)
-    assert tris[..., 2].max() == pytest.approx(under + porch.SLAB_M)
+    # an ordinary 3 m storey: under the storey head, a slab thick, as before
+    top = tris[..., 2].max()
+    assert tris[..., 2].min() == pytest.approx(top - porch.SLAB_M)
+    assert porch.DOOR_HEIGHT_M < top - porch.SLAB_M <= porch.DOOR_HEIGHT_M + porch.OVER_DOOR_M
 
 
 def test_veranda_runs_the_face_on_posts_to_the_ground() -> None:
     tris, part, st = _make({"kind": "veranda"})
     assert st["width_m"] == 12.0 and st["depth_m"] == porch.DEPTH_M["veranda"]
-    assert st["posts"] == 5 and st["triangles"] == 10 + 5 * 8  # about every 3.2 m
+    # about every 3.2 m would be five, with one in front of the door: six, evenly
+    assert st["posts"] == 6 and st["triangles"] == 10 + 6 * 8
     posts = tris[part == porch.POST]
     assert posts[..., 2].min() == 0.0
     assert posts[..., 2].max() == pytest.approx(3.0 - porch.HEAD_GAP_M - porch.SLAB_M)
@@ -233,7 +234,7 @@ def test_the_stage_draws_it_in_the_two_recorded_colours(monkeypatch) -> None:
     args = (walls, origin, 0.0, wall, None, None, None)
     assert stage._porch_parts(row, *args, None) is None and stats == []  # far tiles
     pos, nrm, col = stage._porch_parts(row, *args, stats)
-    assert len(pos) == len(nrm) == len(col) == 3 * (10 + 5 * 8)
+    assert len(pos) == len(nrm) == len(col) == 3 * (10 + 6 * 8)
     assert stats[0]["feature_id"] == "building:1" and stats[0]["posts"] == 5
     assert (col[:30] == [0xA0, 0x20, 0x20, 255]).all()  # the slab
     assert (col[30:] == [0xC0, 0xC0, 0xC0, 255]).all()  # the posts
@@ -243,3 +244,13 @@ def test_the_stage_draws_it_in_the_two_recorded_colours(monkeypatch) -> None:
     assert stage._porch_parts(blocked, *args, stats) is None
     assert stats[-1]["why_none"] == "not clear"
     assert stage._porch_parts({**row, "_official": True}, *args, stats) is None
+
+
+def test_posts_stay_evenly_spaced_where_one_more_or_fewer_clears_the_door() -> None:
+    """A veranda whose even row of posts would put one in front of the door is redrawn
+    with one post more or fewer where that clears the door: the row stays even."""
+    for at in (5.2, 6.0, 4.2):
+        tris, part, st = _make({"kind": "veranda"}, at=at)
+        starts = np.sort(tris[part == porch.POST][..., 0].reshape(st["posts"], -1).min(axis=1))
+        gaps = np.diff(starts)
+        assert gaps.max() - gaps.min() < 1e-6, (at, starts)

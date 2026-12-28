@@ -45,7 +45,7 @@ MAX_ENTRANCE_SHARE = 0.6
 ENTRANCE_KINDS = ("canopy", "porch")
 #: A canopy or porch sits this far above the door's head (m) where the ground storey is
 #: taller, so that it shelters the door and does not hang at the first floor.
-OVER_DOOR_M = 0.6
+OVER_DOOR_M = 0.9
 #: The door's height and width where the style draws none (m).
 DOOR_HEIGHT_M = 2.1
 DOOR_WIDTH_M = 1.0
@@ -168,10 +168,17 @@ def porch_triangles(
         thick = PIER_M if kind == "arcade" else POST_M
         a, b = s0 + OVERSAIL_M, s1 - OVERSAIL_M - thick
         count = min(MAX_POSTS, max(2, round((b - a) / POST_SPACING_M) + 1))
-        # Posts keep clear of the door: one that would stand in the way moves to the
-        # nearer side of it, and two that then meet become one.
+        # Posts keep clear of the door. First choice: an even row, with one post more or
+        # fewer, that leaves the door between two posts. Failing that, a post that would
+        # stand in the way moves to the nearer side, and two that then meet become one.
         half = (DOOR_WIDTH_M if door_width_m is None else float(door_width_m)) / 2 + POST_CLEAR_M
         d0, d1 = ds - half - thick, ds + half
+        for n in (count, count + 1, count - 1, count + 2, count - 2):
+            if 2 <= n <= MAX_POSTS and not any(
+                d0 < a + (b - a) * k / (n - 1) < d1 for k in range(n)
+            ):
+                count = n
+                break
         places: list[float] = []
         for k in range(count):
             s = a + (b - a) * k / (count - 1)
