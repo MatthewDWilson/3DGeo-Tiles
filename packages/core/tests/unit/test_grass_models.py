@@ -96,7 +96,8 @@ def test_cards_stand_upright_in_gltf(name: str) -> None:
         tip_y = quads[:, 2:, 1].mean(axis=1)
         assert (vs[:, :2] > vs[:, 2:].max(axis=1, keepdims=True)).all(), (name, p.name)
         assert (tip_y >= base_y - 1e-6).all(), (name, p.name)  # no card points down
-        assert vs.max() == pytest.approx(1.0) and vs.min() == pytest.approx(0.0)
+        tip = gm.TIP_INSET if gm.SPECIES[name] in gm.BLADES else 0.0  # the drawn cards
+        assert vs.max() == pytest.approx(1.0) and vs.min() == pytest.approx(tip)
 
 
 def test_fallback_blades_rise_from_the_bottom_of_the_image() -> None:
@@ -215,3 +216,29 @@ def test_size_m_is_the_tufts_own_size(name: str) -> None:
     f, m = gm.FORMS[name], gm.tuft(name)
     assert size["height"] == f.height_m
     assert size["radius"] == pytest.approx(m.crown_radius_m * f.height_m / 10, abs=0.01)
+
+
+@pytest.mark.parametrize("sp", sorted(gm.BLADES))
+def test_a_drawn_card_is_as_bright_as_its_reported_colours(sp: str) -> None:
+    """The colours are read off photos, where the plant already shades itself."""
+    import io
+
+    from PIL import Image
+
+    f = gm.BLADES[sp]
+    a = np.asarray(Image.open(io.BytesIO(gm.TEXTURES[f"leaf_grass_{sp}.png"]())).convert("RGBA"))
+    got = a[a[..., 3] > 127][:, :3].mean()
+    live = np.average(
+        [np.mean(gm._rgb(c)) for c, _ in f.colours], weights=[w for _, w in f.colours]
+    )
+    want = live * (1 - f.dead_share) + np.mean(gm._rgb(f.dead)) * f.dead_share
+    assert got == pytest.approx(want, rel=0.04)
+
+
+def test_only_the_later_tufts_stop_short_of_the_card_tip() -> None:
+    """Textures repeat: at v = 0 the viewer blends in the card's opaque foot. The first
+    fifteen tufts are locked as they are."""
+    for name in NAMES:
+        low = min(float(p.uvs[:, 1].min()) for p in gm.tuft(name).parts)
+        later = gm.SPECIES[name] in gm.BLADES
+        assert low == pytest.approx(gm.TIP_INSET if later else 0.0, abs=1e-6), name

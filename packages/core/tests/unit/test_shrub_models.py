@@ -82,6 +82,10 @@ def test_crown_normals_point_out_and_up(models: dict[str, inst.Model], name: str
         key=lambda p: len(p.positions),
     )
     p, n = leaves.positions.astype(float), leaves.normals.astype(float)
+    if name in sm.SHRUBS and sm.SHRUBS[name].backs:  # every other card is a back twin
+        front = np.arange(len(p)) // 4 % 2 == 0
+        assert (n[~front][:, 1] > 0).mean() > 0.8  # lit from above, not from inside
+        p, n = p[front], n[front]
     far = np.hypot(p[:, 0], p[:, 2]) > 0.5 * np.hypot(p[:, 0], p[:, 2]).max()
     assert ((p[far][:, [0, 2]] * n[far][:, [0, 2]]).sum(axis=1) > 0).mean() > 0.9
 
@@ -225,3 +229,22 @@ def test_the_hedge_shrubs_leave_the_tree_models_their_species() -> None:
         (species,) = ENTRIES[name]["species"]
         assert trees[species] == "pittosporum_small"
     assert not set(taxa.load_table().plants.values()) & set(sm.MODELS)
+
+
+def test_leaf_cards_are_single_sided(models: dict[str, inst.Model]) -> None:
+    """The viewer lights the back of a double-sided card nearly black, which showed as
+    blue-black patches on every shrub (29 Dec 2026). Only a bush one can see through has
+    back twins."""
+    for name, f in sm.SHRUBS.items():
+        if name not in sm.LEAF_OF:
+            assert inst.MATERIALS[f"leaves_shrub_{name}"]["double_sided"] is False, name
+        assert f.backs == (f.core == 0), name
+
+
+def test_the_core_is_closed(models: dict[str, inst.Model]) -> None:
+    for name, f in sm.SHRUBS.items():
+        if f.core:
+            core = next(p for p in models[name].parts if "core" in p.name).positions
+            top = core[core[:, 1] > core[:, 1].max() - 1e-4]
+            wide = float(np.hypot(core[:, 0], core[:, 2]).max())
+            assert float(np.hypot(top[:, 0], top[:, 2]).max()) < 0.05 * wide, name

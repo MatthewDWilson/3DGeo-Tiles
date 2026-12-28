@@ -267,6 +267,12 @@ def _cross(a: F, b: F) -> F:
 _CARD_UV_UP = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]])
 
 
+#: A drawn card stops this share short of the image's top. Textures repeat, so at the very
+#: top the viewer blends in the image's bottom row, the opaque foot, and small prints of
+#: it hang above the plant like dashes. The first fifteen tufts are locked without it.
+TIP_INSET = 0.02
+
+
 #: How far a leaf card's normals lean towards up (glTF +y), and how far behind the front
 #: its back card sits: 2 cm, in the tuft's own metres before the library's normalisation.
 UP_LEAN = 0.6
@@ -417,6 +423,9 @@ def tuft(name: str, seed: int | None = None) -> Model:
     _leaves(b, rng, f, f"leaves_grass_{sp}", rng.uniform(0.0, math.pi))
     if f.heads:
         _heads(b, rng, f, f"flower_{sp}" if f.seasonal else f"heads_grass_{sp}")
+    if sp in BLADES:
+        for part in b.parts.values():
+            part[2][:] = [np.maximum(uv, [0.0, TIP_INSET]) for uv in part[2]]
     for _ in range(f.flower_cards):  # flowers along the top fifth of the stalks
         az = rng.uniform(0.0, 2 * math.pi)
         y = f.head_height_m * rng.uniform(0.78, 0.95)
@@ -610,7 +619,22 @@ def _blade_card(sp: str, size: int = 512) -> bytes:
                     break
         g = rng.uniform(0.82, 1.12)
         _stroke(img, pts, rng.uniform(*f.width), 1.2, rgb, 0.55 * g, 1.05 * g)
-    return _png(img)
+    return _png(_at_colour(img, f))
+
+
+def _at_colour(img: npt.NDArray[np.uint8], f: Blades) -> npt.NDArray[np.uint8]:
+    """The card with its mean brightness brought up to that of its reported colours: they
+    are read off photos, where the plant already shades itself, and the shading drawn
+    above would darken it a second time."""
+    dead = round(100 * f.dead_share)
+    total = sum(w for _, w in f.colours)
+    want = sum(sum(_rgb(c)) * w for c, w in f.colours) / total * (100 - dead)
+    want = (want + sum(_rgb(f.dead)) * dead) / 100
+    on = img[..., 3] > 0
+    gain = want / (int(img[on][:, :3].astype(np.int64).sum()) / int(on.sum()))
+    out = img.copy()
+    out[on, :3] = np.minimum(255.0, img[on][:, :3] * gain).astype(np.uint8)
+    return out
 
 
 def _head_canvas(w: int, h: int, sp: str) -> tuple[npt.NDArray[np.uint8], np.random.Generator]:
@@ -626,7 +650,7 @@ def _pingao_head() -> bytes:
     w, h = 128, 512
     img, rng = _head_canvas(w, h, "pingao")
     c = w / 2
-    _stroke(img, ((c, h - 1), (c, h / 2), (c, h * 0.1)), 5, 4, _rgb("#7d7a3c"), 0.7, 1.0)
+    _stroke(img, ((c, h - 1), (c, h / 2), (c, h * 0.1)), 15, 11, _rgb("#8d8a48"), 0.9, 1.1)
     for k in range(5):  # bracts
         y = h * (0.12 + 0.05 * k)
         d = (1 if k % 2 else -1) * w * rng.uniform(0.28, 0.46)
@@ -638,8 +662,8 @@ def _pingao_head() -> bytes:
         turn = math.sin(t * 9 * math.pi)
         r = w * (0.11 - 0.05 * t)
         x = c + turn * r * 0.55 + rng.uniform(-1.0, 1.0) * r * 0.8
-        _stroke(img, ((x, y), (x, y - 5), (x + turn * 3, y - 10)), 6, 3, _rgb("#4a2f1e"),
-                rng.uniform(0.6, 0.9), rng.uniform(0.9, 1.35))  # fmt: skip
+        _stroke(img, ((x, y), (x, y - 5), (x + turn * 3, y - 10)), 7, 4, _rgb("#5d3c26"),
+                rng.uniform(0.75, 1.0), rng.uniform(1.0, 1.45))  # fmt: skip
     return _png(img)
 
 
@@ -695,7 +719,9 @@ def _paspalum_head() -> bytes:
     w, h = 256, 1024
     img, rng = _head_canvas(w, h, "paspalum")
     c = w / 2
-    _stroke(img, ((c, h - 1), (c * 0.96, h * 0.5), (c, h * 0.06)), 5, 3, _rgb("#6f8a4a"), 0.75, 1.0)
+    _stroke(
+        img, ((c, h - 1), (c * 0.96, h * 0.5), (c, h * 0.06)), 11, 8, _rgb("#7f9a56"), 0.9, 1.05
+    )
     tips = ((0.10, 0.16), (0.88, 0.13), (0.14, 0.07), (0.84, 0.05), (0.56, 0.005))
     for k, (tx, ty) in enumerate(tips):
         y0 = h * (0.2 - 0.035 * k)

@@ -51,13 +51,18 @@ The owner approved five grasses and asked for shrubs and hedge plants (hub #65, 
     - The two balls are *clipped*: their cards lie along the surface and carry a mosaic of leaves instead of a twig.
     - Red robin's young red shoots are a seasonal part (`flower_photinia`), because red and green leaves show together, which a tint cannot do. A profile has one window, so its white flowers and the smaller flush after summer trimming are left out.
     - Hebes are listed under *Veronica*, their accepted name. The bare genus gets no model, since it also holds the small speedwells.
-- **Low versions:** eighteen of the shrubs are over 300 triangles and have a `<name>_low` model (138–298 triangles): the same plant, textures and season, with fewer and larger cards. `models.json` ties it to the full one with `low_of`.
+- **Low versions:** eighteen of the shrubs are over 300 triangles and have a `<name>_low` model (192–298 triangles): the same plant, textures and season, with fewer and larger cards. `models.json` ties it to the full one with `low_of`.
   - *Why not the automatic twin* (`instancing.mid_model`, ADR 0101): that twin is a plain rounded crown on a trunk (58 triangles), meant for a tree seen from hundreds of metres. A garden shrub is seen from the footpath. Compared side by side, the twin loses the flowers, the leaves and the whole outline of a rosette. The twins are unchanged, and still serve the mid-range level.
   - *How it is chosen:* a style or a taxon names only the full model. The placement picks the low one by distance or budget.
 - **Sizes in `models.json`:** every small plant has `size_m`, its real height and its footprint radius in metres, for spacing. A test holds it to the built model: the height within 8% (the outline is noisy), the radius within 1 cm. Shrubs over 1 m also have `"size": "tall"`, with its present meaning.
 - **Library check:** `instancing.check_small_plants` fails the build when a small plant has no size, or when a low version is over 300 triangles, lists a species, is in a size group, or points at a missing, low or variant model.
 - **Drawn cards:** the leaf, flower and head cards of both sets are drawn by the generator, in each species' own leaf shape and colours. They need no photo and no credit. A photo card can still replace one later.
 - **Colour:** the drawn cards carry the plant's own colour. A placement that tints them (ADR 0135 does not) would lose it, above all for pīngao.
+- **Seen in Cesium first:** the rough drawings hid four faults, all fixed before the owner saw the models.
+  - *Dark backs:* the viewer lights the back of a double-sided card nearly black. Shrub leaf cards are single-sided, as the tufts' are. A comparison on three shrubs showed no gain from back twins, so only the bush rose, which has no core, has them.
+  - *Dark grasses:* a drawn grass card's mean brightness now matches its reported colours, which were read off photos and already include the plant's own shade.
+  - *Prints above the plant:* textures repeat, so a card's opaque foot shows at its very tip. The new cards stop 2% short. The first fifteen tufts are locked without this.
+  - *Lost stalks:* a stalk needs to be about 10 texels wide to survive at a few metres.
 - **Flowers:** `flower_<id>` parts with a `grass-<id>` or `shrub-<id>` profile each. The windows are the reports' northern days counted from the summer solstice. Many exact days, sizes and colours are the reports' estimates, marked so there. Shrub windows may run to 300 days, like the grass heads.
 - **`plants` table:** seven names for the new grasses. No shrub has an entry, for the reason given above.
 - **Not included:** the creeping runners of pīngao, spinifex and kikuyu, which need a placement along a patch's edge; climbing plants, which need a wall.
