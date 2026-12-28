@@ -1,0 +1,73 @@
+{
+ "_note": "Casuarina small (drooping she-oak, Allocasuarina verticillata; also the bare genus Allocasuarina): a small rounded weeping tree about 8.7 m (4-10 m, mostly 5-8 m; spread 4-6 m: PlantNET, SA Plant Selector). EZ-Tree 1.1.0 'Ash Small' (deciduous growth mode: a rounded crown), seed 12345, metres. Short trunk (radius 0.2), 8 limbs from 42% of a 6 m stem at 42 deg, 4 x 3 children, a downward force (-0.03) so the twigs weep to about 0.6 m above the ground; 12 branchlet-spray cards per twig at 0.36 m and leaf angle 85 (the card's branchlets drawn about 22 cm; A. verticillata's are to 40 cm). 11,666 triangles (2,306 + 9,360); H 8.7 m; extent width 8.2 m, 2-98% width 6.0 m; corrected side cover 0.80. Variant s14 in work/ov.",
+ "type": "deciduous",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 6.0,
+   "1": 3.4,
+   "2": 1.8,
+   "3": 0.9
+  },
+  "start": {
+   "1": 0.42,
+   "2": 0.15,
+   "3": 0.1
+  },
+  "angle": {
+   "1": 42,
+   "2": 55,
+   "3": 50
+  },
+  "children": {
+   "0": 8,
+   "1": 4,
+   "2": 3
+  },
+  "radius": {
+   "0": 0.2,
+   "1": 0.55,
+   "2": 0.5,
+   "3": 0.5
+  },
+  "sections": {
+   "0": 5,
+   "1": 3,
+   "2": 2,
+   "3": 1
+  },
+  "segments": {
+   "0": 5,
+   "1": 3,
+   "2": 3,
+   "3": 3
+  },
+  "gnarliness": {
+   "0": 0.08,
+   "1": 0.2,
+   "2": 0.2,
+   "3": 0.15
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": -0.03
+  }
+ },
+ "leaves": {
+  "count": 12,
+  "size": 0.36,
+  "angle": 85,
+  "start": 0.0,
+  "sizeVariance": 0.3
+ }
+}

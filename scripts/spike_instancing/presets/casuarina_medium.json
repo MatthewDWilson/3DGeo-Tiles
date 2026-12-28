@@ -1,0 +1,67 @@
+{
+ "_note": "Casuarina medium (river she-oak, C. cunninghamiana; also C. glauca, C. equisetifolia): a mature street/park tree about 17 m (10-15 m in cultivation, 15-35 m by streams: PlantNET, SA Plant Selector). EZ-Tree 1.1.0 'Ash Medium' in evergreen growth mode (branch length falls with height: an open pyramid), seed 12345, metres. Straight trunk (radius 0.3) with 42 level-1 limbs at 63 deg from 14% of the height, 6 twigs each (one section, to spend triangles on leaves), slight downward force so the outer twigs droop; 17 branchlet-spray cards per twig over the whole twig, leaf angle 72, card 0.30 m = +50% over the true 0.20 m spray (notes.md). 19,464 triangles (2,328 + 17,136); H 17.0 m; extent width 8.6 m (H/W 1.97); corrected side cover 0.80 (cover2.py), an open species. Variant m10 in work/ov.",
+ "type": "evergreen",
+ "branch": {
+  "levels": 2,
+  "length": {
+   "0": 16,
+   "1": 6.8,
+   "2": 2.2
+  },
+  "start": {
+   "1": 0.14,
+   "2": 0.15
+  },
+  "angle": {
+   "1": 63,
+   "2": 50
+  },
+  "children": {
+   "0": 42,
+   "1": 6
+  },
+  "radius": {
+   "0": 0.3,
+   "1": 0.5,
+   "2": 0.5
+  },
+  "sections": {
+   "0": 6,
+   "1": 3,
+   "2": 1
+  },
+  "segments": {
+   "0": 5,
+   "1": 3,
+   "2": 3
+  },
+  "gnarliness": {
+   "0": 0.04,
+   "1": 0.15,
+   "2": 0.15
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0
+  },
+  "taper": {
+   "0": 0.8
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": -0.01
+  }
+ },
+ "leaves": {
+  "count": 17,
+  "size": 0.3,
+  "angle": 72,
+  "start": 0.0,
+  "sizeVariance": 0.3
+ }
+}
