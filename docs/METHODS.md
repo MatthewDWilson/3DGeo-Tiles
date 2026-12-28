@@ -33,7 +33,7 @@ The command `3dgeo-tiles acquire` resolves the sources for an AOI and a source p
 
 QA and publishing then run on the result (section 11). Each stage is a pure function of its inputs and its configuration. A stage reruns only when its fingerprint changes (section 12). [ARCHITECTURE.md](ARCHITECTURE.md) gives a shorter account of the stages, caching and seeds.
 
-**Not described here yet:** building style packs beyond their first step, and many of the options added since ADR 0100. Until they are, see the [decision index](decisions/README.md).
+**Not described here yet:** many of the options added since ADR 0100. Until they are, see the [decision index](decisions/README.md).
 
 Each site has a source profile in `config/sources/profiles/`, and most have their area in `aois/`. [ADD-A-LOCATION.md](ADD-A-LOCATION.md) explains how to add one.
 
@@ -1093,7 +1093,7 @@ Appearance is drawn from the style profile (`styles/default.json`, unless `--sty
    - Non-vertical triangles (floors) and `fit: false` keep the metre-based coordinates of ADR 0029: `u` along the triangle's tangent in units of `bay_m`, `v` in units of `storey_m`.
 5. **Doors** (style `building.door`; default width 1.0 m, height 2.1 m, 0.05 m proud of the wall, `street_reach_m` 40 m): a door colour is drawn from `door.palette`. The door edge is chosen on the plan outline of the written mesh (roofer can leave out parts such as carports), simplified at 5 cm, among edges at least 1.6 m long. An edge faces a street if a probe along its outward normal meets a street piece within `street_reach_m`; each street faced picks its nearest edge, and the longest of those wins. Without one, the edge nearest a street within reach is used, else the longest edge. The door's bottom is the L3 terrain 0.3 m in front of the edge's midpoint (else `ground_elev_m`), its width is at most the edge length minus 0.4 m, and no door is drawn on a building lower than the door height plus 0.4 m. Doors are drawn in L3 tiles only, for roofer and LoD1 buildings, not for official or procedural ones.
 
-With a building style pack (`building.pack`, ADR 0115; §12), a covered building's facade colour, door colour and unobserved roof fallback come from a look in the pack instead, and `style_choices` records `pack`, `look` and `wall_material`. Later steps add balconies, porches, parapets, plinths, landmark looks, and roof overhangs with their soffits and fascias (ADRs 0133, 0136–0139, 0143, 0147, 0148), and `--style auto` chooses the pack from the building's place (ADR 0142, ADR 0144).
+With a building style pack, a covered building's facade colour, door colour and unobserved roof colour come from a look in the pack instead, and it can get balconies, a porch and other details (section 5.8b).
 
 Facades of reconstructed buildings are always style-inferred, so these buildings carry `synthetic_appearance` = 1.
 
@@ -1132,6 +1132,51 @@ Spike (19 December 2026, cached stage outputs):
 | Christchurch | 22,209 | 58.3% | 6.8% | 4.8% | 6.1% | 0.6% | 0.0% | 4.9% | 1.9% | 16.3% | land 63%, class 19%, label 18% |
 | Tucson | 3,976 | 58.3% | 3.7% | 6.9% | 8.3% | 1.9% | 0.4% | 1.1% | 1.8% | 17.0% | class 73%, label 13%, land 13% |
 | Zurich | 5,121 | 3.7% | 7.8% | 76.5% | 0.9% | 2.8% | 0.6% | 0.3% | 4.1% | 2.6% | land 92%, label 6% |
+
+#### 5.8b Building style packs (ADR 0115)
+
+A building style pack describes the usual buildings of one region: a weighted list of **looks** for each class of building, with their materials, colours, door colours and details. No shipped style names a pack, so a default product uses none. [ADD-A-STYLE-PACK.md](ADD-A-STYLE-PACK.md) explains how to use and write one, and section 12 gives the style setting.
+
+**1. Which pack.** A style names one pack for the whole site, or `--style auto` chooses one for each building ([ADR 0144](decisions/0144-style-auto.md)). Under `auto`, the building's representative point is looked up in the boundaries in the lock: OpenStreetMap's ([ADR 0142](decisions/0142-osm-boundaries-for-style-choice.md)), or Natural Earth's with `--style auto-naturalearth`. The codes found there are matched to `library/geography.json` in this order, and `style_choices.pack_by` records which one matched:
+
+   | `pack_by` | Matched on |
+   |---|---|
+   | `gss` | The GSS code of an English county, unitary authority or district |
+   | `subdivision` | The ISO 3166-2 code, such as a Swiss canton or a German state |
+   | `local` | A more local ISO 3166-2 code, such as a French department |
+   | `country` | The country's own pack |
+   | `generic` | Nothing: the building keeps the default style's colours, with no look |
+   | `none` | The point is in no boundary piece. As for `generic` |
+
+**2. Which look.** The first of these that applies:
+   1. **A landmark look** ([ADR 0133](decisions/0133-landmark-looks.md), [ADR 0136](decisions/0136-generic-landmark-looks.md)). If the building's OpenStreetMap tags match an entry, such as a church or a castle, it takes that entry's look, with no random draw. The pack's own entries are tried first, then the library's generic ones (`library/landmarks.json`). This needs the `osm_areas` table, so the OpenStreetMap source must be in the lock. A footprint takes the tags of the OpenStreetMap object its sources name, or else of the smallest area that contains it. A plain `building=yes` inside a castle's enclosure also takes the enclosure's `historic`, `castle_type` and `ruins` tags.
+   2. **A look for its class.** The list for the building's archetype (section 5.8a) is used when the archetype is confident enough, and otherwise the list for its facade group. One look is drawn by weight.
+
+**3. What a look changes.** Wall, door and balcony colours, and the roof colour where none was observed. An observed roof colour always stays. The look's wall material is recorded, but **not drawn yet**: the window texture is still the style's.
+
+**4. Details drawn on the building.** All of these are drawing only. They appear in the nearest textured tiles, and the building's mesh, its heights and the city model don't change. Buildings from an official 3D model get none of them.
+
+   | Detail | Drawn where | Main limits |
+   |---|---|---|
+   | **Balconies** ([ADR 0139](decisions/0139-balconies-on-the-street-front.md)) | On the wall with the door, on the upper storeys, centred on the window bays. A share of the look's buildings has them. A house (at most 3 bays and 2 upper storeys) gets one, over the door | 2,000 triangles; above that, one long balcony per storey |
+   | **Porches** ([ADR 0143](decisions/0143-porches-at-the-door.md)) | At the door: `canopy`, `porch`, `veranda` or `arcade`. If a neighbour is in the way, it is made narrower, then shallower | At most 4.5 m wide for a canopy or porch, and 12 m for a veranda. An arcade may run the whole wall |
+   | **Plinth** ([ADR 0148](decisions/0148-plinth-band.md)) | A band of another colour at the foot of the walls, 3 cm proud. It leaves out the door and party walls | A quarter of a storey high; 480 triangles |
+   | **Parapet** ([ADR 0133](decisions/0133-landmark-looks.md), [0137](decisions/0137-crenellated-parapets.md), [0138](decisions/0138-plain-parapets-on-class-looks.md)) | On the outer edges of flat roof parts. A landmark's parapet is always drawn, also on a measured roof. A class look's parapet is drawn only on a building with no measured height, because a measured roof already includes any real one | 4,000 triangles |
+   | **Soffit and fascia** ([ADR 0147](decisions/0147-eaves-soffit-and-fascia.md)) | Under the roof overhang of a template building (below), 0.18 m deep | Templates only |
+
+   Balconies and porches need a door, so a building without one gets neither. `style_choices` records what the look asked for. The stage's own QA (`qa/stages/buildings_qa.json` in the product) counts what was drawn, and why nothing was. The difference can be large: in a Basel test build with `--style auto`, 129 buildings asked for a balcony and 29 got one, and 490 asked for a porch and 70 got one. The commonest reason was that the building had no door.
+
+**5. Buildings the LiDAR doesn't show.** With `buildings.unobserved.mode: procedural` (section 5.7), a footprint that the LiDAR does not confirm is built as the pack's typical building, a **template**, in place of a flat block:
+   1. **Class:** its entry in the pack's `no_lidar`, by confident archetype, or by facade group when the archetype isn't confident. Without an entry, it stays the flat block of section 5.7.
+   2. **Draws:** the number of storeys, then the roof form (flat, shed, gable or hip) and its pitch.
+   3. **Height:** the median of the observed buildings within `procedural_radius_m`. The eaves sit half the roof's rise below it, and at least 2.4 m up. With no neighbour that close, storeys × storey height gives the eaves.
+   4. **Shape:** the drawn roof on the footprint's smallest enclosing rectangle, scaled to the footprint's area. `lod` is `LoD2`. It becomes a flat block (`LoD1`) when the form is flat, the footprint has a hole or several parts, it fills less than 0.85 of its rectangle, or more than 0.08 of the rectangle would stand outside it.
+   5. **Deep buildings:** the roof rises at most 6 m above the eaves, or the pack's `max_ridge_rise_m`. The pitch is lowered to fit. If that gives less than 5°, the roof is flat, except on farm buildings, which keep 5°.
+   6. **Overhang:** the roof is carried past the walls by the look's `roof.eaves_m`, at most a third of the building's depth, and not along a party wall. The city model leaves the overhang out.
+
+   `height_source` is `procedural`, and `reconstruction_method` says which entry was used and where the height came from.
+
+**6. Seeds and caching.** Each choice has a random stream of its own (`<feature_id>/pack-look`, `/pack-wall`, `/pack-door`, `/pack-roof`, `/pack-balcony`, `/pack-base`, `/pack-parapet`, `/pack-storeys` and `/pack-roof-form`), so adding one doesn't change the others. The buildings stage's fingerprint includes the pack's content, or the whole library under `auto`, and the versions of the drawing code above. Without a pack it includes none of these.
 
 #### 5.9 Roofs: colour evidence and procedural textures
 
@@ -1234,6 +1279,11 @@ Written to `work/buildings/<fp16>/`:
 - `three_dgeo_tiles/buildings/official.py:decode_tile`, `load_entry`: b3dm/GLB decoding (Draco, node transforms, `RTC_CENTER`, ECEF to processing CRS) and splitting by batch id.
 - `three_dgeo_tiles/buildings/official.py:covered_share`, `triangle_kinds`, `texture_colour`, `roof_top_at`, `pack_atlas`: footprint overlap, triangle classes, mean texture colour, roof height for QA, atlas packing.
 - `three_dgeo_tiles/buildings/colour.py:roof_evidence`: ortho roof colour, pixel count and luminance spread.
+- `three_dgeo_tiles/buildings/packs.py:load_pack`, `pack_sha256`, `check_library`: style packs, their content hash and the library checks.
+- `three_dgeo_tiles/buildings/geography.py:choose`, `assign`: the pack of each building under `--style auto`.
+- `three_dgeo_tiles/buildings/landmarks.py:tags_for`, `match`: OpenStreetMap tags of a footprint, and its landmark look.
+- `three_dgeo_tiles/buildings/stage.py:pack_template`; `three_dgeo_tiles/buildings/templates.py:draw_no_lidar`, `fitted_pitch`, `placed_solid`, `overhang`: template buildings.
+- `three_dgeo_tiles/buildings/balcony.py`, `porch.py`, `plinth.py`, `parapet.py`, `eaves.py`: the details drawn on a building.
 - `three_dgeo_tiles/buildings/roofs.py:roof_slope_deg`, `roof_pattern`, `is_reddish`, `main_axis`, `roof_uv`: roof pattern choice and roof UVs.
 - `three_dgeo_tiles/textures.py:facade`, `roof`, `roof_mean`: procedural facade and roof textures and the roof textures' mean brightness.
 - `three_dgeo_tiles/layout.py:street_pieces`, `street_share`, `door_edge`: street carriageways, footprint share on streets, door edge.
@@ -2816,12 +2866,12 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
   - It applies only to buildings whose mapped class gives no group (`other`); a mapped class keeps its group.
   - It is read from the base section only, since context rules match on the group.
   - The Swiss and Canterbury styles map houses and apartments to residential, shop/office, mid-rise and towers to commercial, and industrial sheds and farm buildings to industrial, from confidence 0.5. Civic buildings, outbuildings and `unknown` stay `other`. The default style does not use it.
-- **Building style pack** (optional, [ADR 0115](decisions/0115-building-style-packs.md)): `building.pack` is `{"id": "<pack id>", "min_confidence": <0-1, optional>}` and names a pack in `buildings/library/packs/` (e.g. `nzl-canterbury`). Only a style chosen with `--style` can name one (ADR 0079); no shipped style does.
+- **Building style pack** (optional, [ADR 0115](decisions/0115-building-style-packs.md)): `building.pack` is `{"id": "<pack id>", "min_confidence": <0-1, optional>}` and names a pack in `buildings/library/packs/` (e.g. `nzl-canterbury`). Only a style chosen with `--style` can name one (ADR 0079); no shipped style does. `--style auto` sets the id to `auto`, with `boundaries` `osm` or `naturalearth`. Section 5.8b describes what a pack does to a building.
   - **Loading:** the pack is loaded and validated with the style. An unknown or invalid pack fails style loading. Base section only: context rules cannot set it.
   - **Look list:** the list under the building's archetype, when its confidence reaches the threshold and the pack has one (the threshold is `building.pack.min_confidence`; without it `facade_group_from_archetype.min_confidence`; without either 0.5); else the list under its facade group (`residential`, `commercial`, `industrial`, `other`); else none. A look's `when` (the context-rule matcher) filters the list and the weights are renormalised; if no look matches, the whole list is used.
-  - **What a look sets:** the facade colour (from the look's wall palette, then `facade_jitter`), the door colour (from the look's door palette, where the style draws a door), and the unobserved roof colour: an observed orthophoto colour first, then a calibrated profile's measured `roof_fallback_palette` (ADR 0083), then the look's `fallback_palette`, then the style's palette. The window texture, the facade variant and the roof pattern stay the style's until the cell renderer (ADR 0115 step 4). `material_by_colour` is not applied yet, so the reddish tile boost still runs, and no `roof_material` is recorded (ADR 0115, amendment for step 2).
+  - **What a look sets:** the facade colour (from the look's wall palette, then `facade_jitter`), the door colour (from the look's door palette, where the style draws a door), and the unobserved roof colour: an observed orthophoto colour first, then a calibrated profile's measured `roof_fallback_palette` (ADR 0083), then the look's `fallback_palette`, then the style's palette. The window texture, the facade variant and the roof pattern stay the style's until the cell renderer (ADR 0115, order of work). `material_by_colour` is not applied yet, so the reddish tile boost still runs, and no `roof_material` is recorded (ADR 0115, amendment for step 2).
   - **Seeds:** the look and its colours are drawn from their own streams of the building's seed (`Style.rng("<feature_id>/pack-look")`, `/pack-wall`, `/pack-door`, `/pack-roof`). The style's own draws are made first, as without a pack. So a building the pack does not cover keeps every draw, and a covered building keeps its facade variant.
-  - **Recording:** `style_choices` gains `pack`, `look` and `wall_material`, only for buildings that got a look.
+  - **Recording:** `style_choices` gains `pack`, `look` and `wall_material`, only for buildings that got a look, and the details the look asks for. [PRODUCTS.md](PRODUCTS.md#style_choices) lists the keys.
   - **Fingerprint:** the buildings stage's fingerprint gains `building_pack` (the pack id and the sha256 of the pack file, the materials and the shared and national looks it draws on). Without a pack, the fingerprint and the output are unchanged.
 - **Scope is advisory:** a profile whose scope excludes the region's country logs a warning and does not block.
 - **Default:** without `--style`, `styles/default.json` is used.
