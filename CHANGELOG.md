@@ -5,6 +5,14 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.249.0] — 2026-12-29
 - Fix: trees no longer stand in living streets. The vegetation stage's street surface left out `living_street`, like the layout's (ADR 0035), so 22 Kaiapoi trees stood 0.5 to 2.5 m inside one (review, #305). `street_surfaces` gains `also`, a set of minor classes to include, and the vegetation stage includes living streets at their own width. Vegetation `algorithm_version` 21.
 
+## [0.245.0] — 2026-12-29
+
+- Tree library 1.38.0, the first small plants beyond the grass tufts (ADR 0132, second amendment; owner, hub #65): 7 grass models (pīngao, spinifex, deergrass, kikuyu, paspalum), 22 garden shrubs, hedge plants and succulents, and 18 low versions of the larger shrubs. All are generated in code, at real sizes, with flowers and seed heads shown only in season. No shrub appears in a product until a placement asks for it. An inventory record of one of the new grasses is now drawn as its tuft (taxa 1.29.0). The existing models are unchanged.
+
+## [0.244.1] — 2026-12-29
+
+- Documentation: a getting started guide (`docs/GETTING-STARTED.md`), run from start to finish on the Kaiapoi sample, with a source profile that reads the sample files; and an index of the decision records by topic (`docs/decisions/README.md`). No code changes.
+
 ## [0.244.0] — 2026-12-29
 
 - Nine French regional building style packs (workstream I). Building style library 0.42.0:
