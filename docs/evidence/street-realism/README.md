@@ -125,6 +125,12 @@ Before: the same code and style without the key. After: `occupancy` 0.55, mapped
 - **Limits:** see ADR 0116.
 - `cars/report.json` holds the poses and frame times.
 
+### Reshaped cars (ADR 0140; furniture library 0.7.0; 28 December 2026)
+
+- `cars-reshaped/pairs.jpg`: three views of the same parked cars at Christchurch 500 m, with furniture library 0.6.0 and with 0.7.0. Built on the development workstation from `main` (0.203.0) and the branch `h13-smooth-cars`, and rendered through the real viewer.
+
+![Parked cars, before and after](cars-reshaped/pairs.jpg)
+
 ## Raised footpaths (H2, ADR 0112)
 
 Before is the kerbs set above. After adds `road.footpath` (`footway` and `pedestrian`, 0.12 m) to the same style.
@@ -250,6 +256,20 @@ Porirua without and with wires between mapped power poles, three views from the 
 - Products: built on the development workstation on 27 December 2026 from the branch's code, with the OpenStreetMap tags source in the lock. Validator: 0 errors, 0 warnings.
 
 ![Parapets, without and with](parapets/pairs.jpg)
+
+## Balconies on the street front (ADR 0139; a look's `balcony`; 28 December 2026)
+
+- `balconies/pairs.jpg`: three views at Christchurch 500 m in the Malta pack, without and with the balcony renderer. This is a stress test, not a real place: the pack was chosen because its looks have high balcony shares.
+- Products: built on the development workstation on 28 December 2026 from the branches `h9-parapet` (without) and `h12-balconies` (with), and rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Balconies, without and with](balconies/pairs.jpg)
+
+## Porches (ADR 0143)
+
+- `porches/pairs.jpg`: four views at Christchurch 500 m in the Canterbury pack, without (left) and with (right) the porch renderer, with porches held to the entrance area. Row 1 is a veranda (12 m), rows 2 to 4 canopies over the door.
+- Products: built on the development workstation on 28 December 2026 from the branches `h12-balconies` (without) and `h14-porches` (with), rendered through the real viewer with `scripts/evaluate/street_views.py` from sampled ground heights.
+
+![Porches, without and with](porches/pairs.jpg)
 
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 

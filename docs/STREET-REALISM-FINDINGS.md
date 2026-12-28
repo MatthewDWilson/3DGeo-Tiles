@@ -268,6 +268,13 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Hatchbacks are over their weight.** At Porirua they are 39% against a weight of 30%, because they replace shapes too long for short mapped bays.
 - **Open question for the review:** whether any shipped style turns cars on.
 
+### Reshaped cars (ADR 0140, furniture library 0.7.0)
+
+- **Why:** the owner asked on 27 December 2026 for less boxy cars that stay generic.
+- **What changed:** a bonnet that slopes to a chamfered nose, a chamfered tail, windows between painted pillars, a chamfered roof edge, and eight-sided wheels in dark arches. Sizes, colours and the two materials are as before.
+- **Measured** (Christchurch 500 m, 28 cars): 182 or 186 triangles a car, from 70. The furniture layer grew from 445 KB to 556 KB. Validator clean.
+- **Limits:** still angular up close. The tyre and its arch share one dark material, so together they read as one large wheel. No lamps, mirrors or door lines.
+
 ## Water waves
 
 ### What it does
@@ -721,6 +728,27 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **A compact tangent encoding** is to be proposed to the Phase 2 agent first.
 - **Measure first:** the facade renderer gets the same before and after views and size table before any normal map is proposed to the owner.
 - **What the packs ask of the renderer** is listed in the building styles findings, `reference/building-styles/FINDINGS.md`, section 5: the contrasting base band, balconies, cladding patterns, a stone material generator, Sana'a's gypsum tracery, and the owner's two window rules (no window above the line where the roof slope begins unless it is whole, and no window against the front door). Those items are this workstream's to build.
+
+### Balconies (ADR 0139)
+
+- **What it does:** a building whose look has a `balcony.share` draws once whether it has balconies. They go on the door's wall face, on the upper storeys, one to a window bay (a house gets one over the door). Open ones are a slab with a solid rail; enclosed ones are a closed box. Near, textured tiles only; the mesh and the city model are unchanged.
+- **Measured** (Christchurch 500 m in the Malta pack, a stress test): 43 of 142 buildings drew balconies and 18 got them (280 single, 17 full-width storeys); 7,650 triangles; the buildings layer grew 8.2%. In the Canterbury pack only 1 building got them.
+- **Limits:**
+  - The door's face is not always the main front, so some balconies sit on an end wall.
+  - A balcony may hang over a road or footpath; only other footprints are kept clear.
+  - Buildings without a door, one-storey buildings and untextured styles get none.
+  - The rail is a solid panel: no balusters, glass, corbels or loggias.
+  - How many balconies a building has follows one rule; the packs' free-text `kind` is not read.
+  - The triangle cap was measured on a 500 m square of central Auckland: 23 buildings got balconies, 56 storeys fell back to the full-width form, the largest building used 1,820 of 2,000 triangles, and the largest tile grew 7.9%.
+
+### Porches at the door (ADR 0143)
+
+- **What it does:** where a style pack's look names a canopy, porch, veranda or arcade, the building gets one on its door face: a flat slab, on posts or piers except for a canopy.
+- **Finding (Christchurch 500 m, Canterbury pack):** 49 of 105 buildings got one, for 586 triangles in all. Verandas on posts read clearly from the street; canopies read as a shelter over the door.
+- **Finding (the owner's direction, hub #65, 28 December 2026):** the style packs often ask for a canopy across the whole face, which drew canopies of 15 to 38 m. A canopy or porch is now held to the entrance area (at most 4.5 m and 60% of its face) and a veranda to a house front (12 m); only an arcade runs the whole face.
+- **Limitation:** 50 buildings got none because their door edge is on a wall shared with a neighbour. Making the porch smaller where a neighbour is in the way rescued only 3. The cause is door placement on enclosed units, which is outside this work.
+- **Limitation:** a canopy hangs under the storey head, so on a tall ground storey it sits well above the door.
+- **Limitation:** before and after sizes are not comparable between two builds, because the building reconstruction itself varies slightly from run to run.
 
 ## Cross-cutting limitations
 
