@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.242.0] — 2026-12-29
+
+- Kinds of library model (ADR 0132 amendment; owner, hub #65): each model in `models.json` may say it is a shrub, a grass or a ground cover, and a tree record is drawn as one of those only where the new `plants` table in `taxa.json` (1.28.0) names it. Groundwork for the small-plant models: every name resolves as before, and no product changes. The library check rejects a `plants` entry with a missing, tree or unlisted model. No library model changes.
+
 ## [0.241.0] — 2026-12-29
 
 - Tree library 1.37.0 (taxa 1.27.0): genus fixes for 25 common names, misspellings and segregate genera that OpenStreetMap trees carry as their `genus` (Mango, Birch, Linden, Ash, Elm, *Thuya*, *Hedlundia* and others), so about 3,900 tagged trees that resolved to nothing get their genus's model or crown form. No model changes.
