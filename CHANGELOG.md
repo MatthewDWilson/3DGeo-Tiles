@@ -2,9 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.241.0] — 2026-12-29
+## [0.242.0] — 2026-12-29
 
 - Fix: a style version bump now rebuilds the stages that hash only their own style sections (barriers, furniture, groundcover). Their fingerprint left out the profile's `id`, `version` and `global_seed`, which every seeded draw and the recorded `style_profile` use, so a bump left them "up to date" with the old `style_profile` in their rows (found and reproduced by the docs agent). `Style.section_sha256` includes the three for every section-hashed stage except the terrain (`style_seeded = False`: it is seeded by `ground.seed` and records no style profile, so a version bump keeps it). Barriers, furniture and groundcover rebuild once. Also: `doctor` reports a missing or stopped Docker as WARN, not FAIL, since builds don't use it.
+
+## [0.241.0] — 2026-12-29
+
+- Tree library 1.37.0 (taxa 1.27.0): genus fixes for 25 common names, misspellings and segregate genera that OpenStreetMap trees carry as their `genus` (Mango, Birch, Linden, Ash, Elm, *Thuya*, *Hedlundia* and others), so about 3,900 tagged trees that resolved to nothing get their genus's model or crown form. No model changes.
 
 ## [0.240.0] — 2026-12-29
 
