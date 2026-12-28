@@ -41,6 +41,9 @@ DEFAULTS: Mapping[str, Any] = {
     "gable_min_rise_m": 0.5,  # a sloping top edge rises at least this ...
     "gable_min_slope_deg": 10.0,  # ... at an angle between this ...
     "gable_max_slope_deg": 80.0,  # ... and this
+    # The cut goes on a storey line, so no window row is cut through: down to the line
+    # below where the eaves are within this share of a storey above it, else up.
+    "gable_snap_down_share": 0.25,
 }
 
 #: Bump when :func:`split_gables` or the gable rule of :func:`fitted_wall_uv` changes,
@@ -298,7 +301,9 @@ def split_gables(
     a gable end cut at that height (ADR 0146): the triangles (m, 3, 3), the index of the
     triangle each came from (m,), and whether each lies in a gable, above its eaves (m,).
 
-    The eaves are each face's own (:func:`_gable_zones`), not the building's. Pieces
+    The eaves are each face's own (:func:`_gable_zones`), not the building's, moved to
+    the nearest storey line of the facade fit so that no window row is cut through
+    (``gable_snap_down_share``). Pieces
     keep the order and winding of their triangles, so the result is deterministic. A
     building without a gable comes back as it was."""
     k = len(tri)
@@ -309,9 +314,17 @@ def split_gables(
     if fit is None:
         return same
     zone_of: dict[int, list[tuple[float, float, float]]] = {}
+    down = float(cfg["gable_snap_down_share"])
     for face in fit.faces:
         sel = face.triangles
-        for zone in _gable_zones(s[sel], z[sel], cfg) if face.bays else ():
+        for a, b, z0 in _gable_zones(s[sel], z[sel], cfg) if face.bays else ():
+            # on a storey line of the facade fit: a cut through a window row leaves slits
+            rows = (z0 - base) * fit.v_scale
+            whole = math.floor(rows + 1e-6)
+            line = whole if rows - whole <= down else whole + 1
+            zone = (a, b, base + line / fit.v_scale)
+            if float(z[sel].max()) - zone[2] < 1e-6:
+                continue  # the storey line is above this face's top
             for i in sel:
                 if s[i].min() < zone[1] - 1e-6 and s[i].max() > zone[0] + 1e-6:
                     zone_of.setdefault(int(i), []).append(zone)

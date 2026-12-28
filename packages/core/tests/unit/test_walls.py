@@ -332,3 +332,24 @@ def test_split_gables_is_deterministic() -> None:
     a = w.split_gables(tri, 0.0, 3.0, 3.0, cfg=GABLE_ON)
     b = w.split_gables(tri.copy(), 0.0, 3.0, 3.0, cfg=GABLE_ON)
     assert all((x == y).all() for x, y in zip(a, b, strict=True))
+
+
+def test_the_cut_goes_on_a_storey_line_so_no_window_row_is_cut_through() -> None:
+    """A gable end whose own eaves (5 m) are lower than the building's (6 m, two 3 m
+    storeys): the cut goes up to the storey line at 6 m, where the eaves are well into
+    a storey, and down to the line below, where they are just above it."""
+
+    def gable_end(eaves: float) -> np.ndarray:
+        ring = [(0.0, 0.0), (8.0, 0.0), (8.0, eaves), (4.0, 10.0), (0.0, eaves)]
+        pts = np.array([[20.0, y, z] for y, z in ring])
+        return np.stack([pts[[3, i, (i + 1) % 5]] for i in (4, 0, 1)])
+
+    side = _wall(0, 0, 20, 0, 0, 6.0)  # sets the building's eaves and its two storeys
+    for eaves, line in ((5.0, 6.0), (3.4, 3.0), (6.0, 6.0)):
+        cut, _, gable = w.split_gables(
+            np.concatenate([side, gable_end(eaves)]), 0.0, 3.0, 3.0, cfg=GABLE_ON
+        )
+        z = cut[gable][..., 2]
+        assert z.min() == pytest.approx(line), eaves
+        # below the line nothing is plain
+        assert not gable[cut[..., 2].max(axis=1) <= line + 1e-9].any()
