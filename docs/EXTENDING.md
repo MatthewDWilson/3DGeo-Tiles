@@ -122,7 +122,7 @@ For autumn colour, blossom or fruit, add a profile to `core/vegetation/phenology
 pixi run python scripts/library_build.py --models-dir <models-dir> --textures-dir <textures-dir> --update-lock
 ```
 
-**This needs every EZ-Tree model and texture in the library, not only yours.** They aren't in the repository, and a single model can't be locked alone. If you are an outside contributor, do the other steps and attach your exported files to the pull request. A maintainer will run this one.
+**This needs every EZ-Tree model and texture in the library, not only yours.** They will be released on Zenodo with version 1.0. A single model can't be locked alone. If you are an outside contributor, do the other steps and attach your exported files to the pull request. A maintainer will run this one.
 
 Then run the tests `test_tree_library.py`, `test_taxa.py` and `test_instancing.py`, and look at the tree in the [vegetation gallery](catalogue/vegetation-gallery.md).
 

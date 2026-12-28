@@ -22,14 +22,15 @@ The switch does three things:
    ```yaml
    vegetation:
      instancing:
-       models_dir: ~/3dgeo-data/spikes/instancing/models
+       models_dir: ~/tree-models      # your folder of exported models
    ```
 
-   **These model files are not in the repository or in a release yet.** The build needs
-   all of the library's exported models, whatever the site. Until they are published, you
-   have to export them again from the settings in the library's `catalogue.json`
-   ([EXTENDING.md](EXTENDING.md#a-tree-model) shows the command). There is no script that
-   exports them all.
+   **These model files will be released on Zenodo with version 1.0.** They are needed only
+   to *build* a product with the slider, not to view one. The build makes the models that
+   are written in Python by itself, but it reads the others, nearly all exported
+   from EZ-Tree, from this folder. It needs all of them, whatever the site. Before the release,
+   you can export them yourself from the settings in the library's `catalogue.json`
+   ([EXTENDING.md](EXTENDING.md#a-tree-model) shows the command for one model).
 
 2. **The style:** it sets the style's season mode to the slider. Any `--style` works. A
    style without a season block gets Canterbury's deciduous shares and leaf-off colours;
