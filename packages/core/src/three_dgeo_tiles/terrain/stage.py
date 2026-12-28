@@ -749,8 +749,8 @@ class TerrainStage:
         if ground is not None:
             shapes, mask, tree = ground["shapes"], ground["mask"], ground["tree"]
         anchor = anchor_for(ctx)
-        dem_entry = ctx.entry_by_role("dem")
-        assert dem_entry is not None
+        # ADR 0145: the observed source when there are two (the record names the first)
+        dem_entry = ctx.entries_by_role("dem")[0]
         aoi_wkt = ctx.aoi.nztm.wkt
 
         jobs: dict[str, dict[str, Any]] = {}

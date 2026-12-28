@@ -925,7 +925,9 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 # P2-23, ADR 0108: heights measured on a modelled source say "model"
                 "height_source": provenance.height_source(
                     source,
-                    bool(job.get("modelled_dsm" if source == "dsm" else "modelled_lidar")),
+                    bool(b["modelled"])
+                    if "modelled" in b  # ADR 0145: by where the building stands
+                    else bool(job.get("modelled_dsm" if source == "dsm" else "modelled_lidar")),
                 ),
                 "height_confidence": conf,
                 "fallback_reason": reason,
@@ -2138,6 +2140,8 @@ class BuildingsStage:
             for f, g in zip(gdf["feature_id"], gdf.geometry.values, strict=True)
         }
         auto_of = geo_mod.assign(points, bounds, pidx) if pidx is not None else {}
+        # ADR 0145: inside the observed footprint a building's heights are measured
+        observed_fp = provenance.observed_footprint(prep)
         pack_styles: dict[str, Style] = {}
 
         def style_by(auto: Mapping[str, Any] | None) -> Style:
@@ -2183,6 +2187,14 @@ class BuildingsStage:
                     # only where a landmark entry could use them (ADR 0133)
                     **({"tags": tags_of[fid]} if fid in tags_of else {}),
                     **({"auto": auto_of[fid]} if fid in auto_of else {}),
+                    **(
+                        {
+                            "modelled": observed_fp.intersection(row.geometry).area
+                            < 0.5 * row.geometry.area
+                        }
+                        if observed_fp is not None
+                        else {}
+                    ),
                 }
             )
             base_rows[fid] = {
