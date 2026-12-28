@@ -2,9 +2,19 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.227.0] — 2026-12-28
+## [0.226.0] — 2026-12-28
 
 - Tree library 1.35.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch B): *Larix* (larch), *Metasequoia* (dawn redwood), *Paulownia*, *Pterocarya* (wingnut), *Azadirachta* (neem) and *Tipuana* (tipu tree), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.25.0 adds their name fixes.
+
+## [0.225.0] — 2026-12-28
+
+- A Greek islands building style pack (workstream I; the owner asked on hub #41 and #65). Building style library 0.37.0:
+  - **New pack `grc-south-aegean`** (GR-L, the Cyclades and the Dodecanese). Whitewashed flat-roofed houses with coloured joinery, stone houses, the colour-washed Dodecanese towns, white shops and rooms-to-let, and a white church with a blue dome.
+  - **Survey:** a new region, from ELSTAT 2021 census rows: flat roofs on 87% of buildings against 39% nationally, and white limewash required by the 1989 decree.
+  - **Greece pack:** its church becomes the mainland Byzantine look.
+  - **Selection:** `--style auto` gives island buildings the island pack.
+
+  Opt-in, so products without a pack don't change.
 
 ## [0.224.0] — 2026-12-28
 
