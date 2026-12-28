@@ -1889,20 +1889,7 @@ class VegetationStage:
         from three_dgeo_tiles.vegetation import instancing as inst
 
         mdir = Path(str(cfg["models_dir"])).expanduser()
-        models = [
-            inst.load_exported(
-                mdir,
-                m["name"],
-                m["leaf"],
-                m["bark"],
-                m.get("base", "lowest"),
-                fruit_part=inst.fruit_part_of(m),
-                flower_part=inst.flower_part_of(m),
-            )
-            if m["source"] == "exported"
-            else inst.GENERATED_MODELS[m["name"]]()
-            for m in TREE_MODELS
-        ]
+        models = [inst.build_model(m, mdir, inst.GENERATED_MODELS) for m in TREE_MODELS]
         mr_cfg = cfg.get("mid_range") or {}
         mid_range = bool(mr_cfg.get("enabled"))
         if mid_range:  # low-poly twins for the mid-range level (ADR 0101)
