@@ -54,7 +54,7 @@ from three_dgeo_tiles.tiles.tileset import (
     tiles_version,
     write_json,
 )
-from three_dgeo_tiles.transport.stage import terrain_meshes
+from three_dgeo_tiles.transport.stage import UNPAVED, terrain_meshes
 from three_dgeo_tiles.vegetation import instancing as inst
 
 log = get_logger(__name__)
@@ -169,6 +169,8 @@ class FurnitureStage:
             fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
         if style_of(ctx).section(SECTION).get("signs") is not None:
             fp["signs"] = rules.SIGNS_VERSION  # only with the key (ADR 0121)
+        if style_of(ctx).section("road").get("footpath") is not None:
+            fp["shelters"] = rules.SHELTERS_VERSION  # only with raised footpaths
         if style_of(ctx).section(SECTION).get("rule_lamps") is not None:
             fp["rule_lamps"] = rules.LAMPS_VERSION  # only with the key
         if style_of(ctx).section(SECTION).get("gates") is not None:
@@ -214,6 +216,15 @@ class FurnitureStage:
         # A general model gives way to the one its country uses (ADR 0124).
         country = crs.region().country
         items = [replace(it, model=fm.country_model(it.model, country)) for it in items]
+        obstacles: BaseGeometry | None = None
+        path_spec = road.get("footpath")
+        if path_spec and any(it.model in rules.LARGE_FOOTPRINTS for it in items):
+            # a shelter stands wholly on or wholly off a raised footpath (ADR 0112)
+            obstacles = self._obstacles(feats, transport, road, streets, halo)
+            raised = rules.foot_surfaces(
+                transport, widths, default_w, halo, path_spec["classes"], UNPAVED
+            )
+            items = rules.off_raised_paths(items, raised, obstacles)
 
         sign_spec = spec.get("signs")
         if sign_spec:  # ADR 0121
@@ -261,7 +272,7 @@ class FurnitureStage:
             ]
             items += rules.rule_lamps(
                 lines, lamp_spec, aoi, lamps,
-                self._obstacles(feats, transport, road, streets, halo),
+                obstacles or self._obstacles(feats, transport, road, streets, halo),
                 rules.foot_surfaces(transport, widths, default_w, clip=halo),
             )  # fmt: skip
         car_kinds: dict[str, str] = {}

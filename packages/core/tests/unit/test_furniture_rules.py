@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import itertools
 import math
+from dataclasses import replace
 
 import pytest
 import shapely
@@ -536,3 +537,26 @@ def test_a_rule_lamp_keeps_to_the_road_side_of_a_footpath() -> None:
     }
     surf = rules.foot_surfaces([_road(), foot], {"footway": 2.0}, 6.0)
     assert surf.bounds == pytest.approx((0, 9, 100, 11))
+
+
+def test_a_shelter_across_a_raised_footpath_edge_moves_off_the_path() -> None:
+    """The review agent's finding (#305): the raised footpath ran through the shelter."""
+    path = LineString([(0, 6), (500, 6)]).buffer(1.0, cap_style="flat")  # y from 5 to 7
+    blocked = STREETS  # the road, y from -4 to 4
+    shelter = rules.Item("f:s", "bus_stop", "bus_shelter", 100.0, 7.5, (0.0, -1.0), rules.MAPPED)
+    pole = rules.Item("f:p", "bus_stop", "bus_stop", 120.0, 6.0, (0.0, -1.0), rules.MAPPED)
+    moved, same = rules.off_raised_paths([shelter, pole], path, blocked)
+    assert same == pole  # a pole can stand on the path
+    # straight back, away from the road it faces: its front edge clear of the path
+    assert moved.x == 100.0 and moved.facing == shelter.facing and moved.feature_id == "f:s"
+    assert 7.95 <= moved.y <= 8.25
+    # a building behind it: it moves forwards, between the road and the path
+    wall = box(0, 8.6, 500, 20)
+    narrow = LineString([(0, 7.5), (500, 7.5)]).buffer(0.5, cap_style="flat")  # y from 7 to 8
+    (fwd,) = rules.off_raised_paths([shelter], narrow, shapely.union_all([blocked, wall]))
+    assert fwd.x == 100.0 and 4.95 <= fwd.y <= 6.05
+    # nowhere to go: it stays; already clear: it stays; no raised path: nothing changes
+    assert rules.off_raised_paths([shelter], path, box(-10, -100, 510, 100)) == [shelter]
+    clear = replace(shelter, y=12.0)
+    assert rules.off_raised_paths([clear], path, blocked) == [clear]
+    assert rules.off_raised_paths([shelter], Polygon(), blocked) == [shelter]

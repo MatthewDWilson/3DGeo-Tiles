@@ -14,7 +14,7 @@ from __future__ import annotations
 import hashlib
 import math
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 import numpy as np
@@ -508,12 +508,19 @@ def foot_surfaces(
     width_by_class: Mapping[str, float],
     default_width_m: float,
     clip: BaseGeometry | None = None,
+    classes: Iterable[str] | None = None,
+    unpaved: Iterable[str] = (),
 ) -> BaseGeometry:
-    """The surfaces of the mapped paths for people on foot (:data:`FOOT_CLASSES`), at
-    grade, as drawn: each centreline widened to its width (its own, or its class's)."""
+    """The surfaces of the mapped paths for people on foot (:data:`FOOT_CLASSES`, or
+    ``classes``), at grade, as drawn: each centreline widened to its width (its own, or
+    its class's). A path whose ``road_surface`` is in ``unpaved`` is left out."""
     parts: list[BaseGeometry] = []
+    wanted = FOOT_CLASSES if classes is None else frozenset(classes)
+    skip = frozenset(unpaved)
     for row in transport:
-        if row.get("feature_type") != "road" or row.get("class") not in FOOT_CLASSES:
+        if row.get("feature_type") != "road" or row.get("class") not in wanted:
+            continue
+        if row.get("road_surface") in skip:
             continue
         w = row.get("width_m")
         if w is None or pd.isna(w) or float(w) <= 0:
@@ -522,6 +529,63 @@ def foot_surfaces(
             if clip is None or part.intersects(clip):
                 parts.append(part.buffer(float(w) / 2, cap_style="flat"))
     return shapely.union_all(parts) if parts else shapely.Polygon()
+
+
+#: Version of the rule that keeps a shelter off a raised footpath's edge. It enters the
+#: furniture fingerprint only where a style sets ``road.footpath``.
+SHELTERS_VERSION = "1"
+
+#: The ground a model covers, ``(across, deep)`` in metres with a margin, for the
+#: models that are large enough to straddle a footpath's edge.
+LARGE_FOOTPRINTS: dict[str, tuple[float, float]] = {"bus_shelter": (3.5, 1.9)}
+
+#: Such a model moves at most this far, in steps of :data:`LAMP_STEP_M` (m).
+SHELTER_MOVE_M = 3.0
+
+
+def _footprint(x: float, y: float, facing: tuple[float, float], size: tuple[float, float]) -> Any:
+    fx, fy = facing
+    hx, hy = size[0] / 2, size[1] / 2
+    return shapely.Polygon(
+        [
+            (x + a * hx * -fy + b * hy * fx, y + a * hx * fx + b * hy * fy)
+            for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+        ]
+    )
+
+
+def off_raised_paths(
+    items: Sequence[Item], raised: BaseGeometry, blocked: BaseGeometry
+) -> list[Item]:
+    """``items``, with each large model (:data:`LARGE_FOOTPRINTS`) that stands partly
+    on a raised footpath (``raised``) moved off it.
+
+    A raised footpath is a step up, so a shelter across its edge has some posts on the
+    path and some on the lower ground. The shelter moves straight back (away from the
+    way it faces), or else forwards, to the nearest place within
+    :data:`SHELTER_MOVE_M` where it covers no raised path and nothing of ``blocked``
+    (carriageways, buildings, water). With no such place it stays."""
+    if raised.is_empty:
+        return list(items)
+    shapely.prepare(raised)
+    shapely.prepare(blocked)
+    steps = int(SHELTER_MOVE_M / LAMP_STEP_M)
+    out = []
+    for it in items:
+        size = LARGE_FOOTPRINTS.get(it.model)
+        n = math.hypot(*it.facing)
+        if size is None or n == 0 or not raised.intersects(_footprint(it.x, it.y, it.facing, size)):
+            out.append(it)
+            continue
+        fx, fy = it.facing[0] / n, it.facing[1] / n
+        for d in [s * k * LAMP_STEP_M for k in range(1, steps + 1) for s in (-1.0, 1.0)]:
+            x, y = it.x + d * fx, it.y + d * fy
+            box = _footprint(x, y, (fx, fy), size)
+            if not raised.intersects(box) and not blocked.intersects(box):
+                it = replace(it, x=float(x), y=float(y))
+                break
+        out.append(it)
+    return out
 
 
 #: Version of the lamp rule. It enters the furniture fingerprint only where a style
