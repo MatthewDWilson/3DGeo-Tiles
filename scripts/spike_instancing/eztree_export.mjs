@@ -15,6 +15,10 @@
 // - a fruit part, if the overrides file has a `_fruit` object (keys starting with `_` are not
 //   EZ-Tree options): <name>.fruit_<kind>.<attr>.bin with its own entry in meta.parts. The fruit
 //   uses its own seeded RNG (mulberry32 from _fruit.seed), never EZ-Tree's.
+// - crown-centred leaf normals, if the overrides file has `_foliage_normals` ("crown" or
+//   {"mode": "crown", "blend": b}): the leaves' normals are written already turned
+//   (crown_normals.mjs), and meta.foliage_normals records {mode, blend, applied: true} so the
+//   library build does not apply them again.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -23,6 +27,7 @@ globalThis.document = {
 };
 const { Tree } = await import('@dgreenheck/ez-tree');
 const THREE = await import('three');
+const { crownNormals, foliageNormalsSpec } = await import('./crown_normals.mjs');
 
 const [outDir, seedArg, ...presets] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });
@@ -434,6 +439,8 @@ for (const arg of presets) {
   // eztree_export.mjs's (same files, same meta).
   const fruitSpec = overrides && overrides._fruit;
   const flowerSpec = overrides && overrides._flower;
+  // Crown-centred leaf normals (crown_normals.mjs), only when the overrides ask for them.
+  const normalsSpec = foliageNormalsSpec(overrides && overrides._foliage_normals);
   const frames = fruitSpec || flowerSpec ? installFrameCapture(t) : null;
   t.generate();
   const name = outName || preset.toLowerCase().replace(/\s+/g, '_');
@@ -447,7 +454,14 @@ for (const arg of presets) {
     const g = meshes[i].geometry;
     const files = {};
     for (const a of ['position', 'normal', 'uv']) {
-      const arr = Float32Array.from(g.attributes[a].array);
+      let arr = Float32Array.from(g.attributes[a].array);
+      if (part === 'leaves' && a === 'normal' && normalsSpec) {
+        arr = crownNormals(Float32Array.from(g.attributes.position.array), arr, normalsSpec.blend);
+      }
+      // glTF puts v = 0 at the image's top row; three.js (flipY) at its bottom. EZ-Tree's leaf
+      // quad has v = 0 at the stem, and the leaf textures have the stem at the bottom, so the
+      // leaves part is written as 1 - v (tree library 1.32.0; before, leaves drew upside down).
+      if (part === 'leaves' && a === 'uv') for (let k = 1; k < arr.length; k += 2) arr[k] = 1 - arr[k];
       const f = `${name}.${part}.${a}.bin`;
       writeFileSync(join(outDir, f), Buffer.from(arr.buffer));
       files[a] = f;
@@ -460,6 +474,7 @@ for (const arg of presets) {
     files.index = fi;
     meta.parts[part] = { vertices: g.attributes.position.count, triangles: idx.length / 3, files };
   });
+  if (normalsSpec) meta.foliage_normals = { ...normalsSpec, applied: true };
   if (frames) {
     // Frames of the trunk (level 0 and its leader continuations) and the level-1 limbs.
     const all = frames.map(frameRecord);

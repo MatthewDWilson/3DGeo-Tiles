@@ -389,6 +389,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
     base = extra()
     assert base["tree_library"]["version"] == inst.LIBRARY_VERSION
     assert base["tree_library"]["textures"] == "generated"
+    assert base["taxa_resolve"] == 2  # ADR 0091 amendment: the genus-model step
     assert extra(library={"version": "9.0.0"}) != base
     assert extra(textures_dir=str(_photo_dir(tmp_path))) != base
     (mdir / "pine_mature.p.bin").write_bytes(b"retuned")
@@ -609,6 +610,9 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
         "khaya_senegalensis",
         "shorea_robusta",
     }  # 1.21.0
+    # 1.36.0: southern beech (evergreen and deciduous) are species models with no
+    # shared group
+    genus |= {"nothofagus_medium", "nothofagus_small"}
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY

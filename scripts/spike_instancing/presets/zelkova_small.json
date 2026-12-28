@@ -1,0 +1,69 @@
+{
+ "_note": "Zelkova small (a young Japanese zelkova street tree, about 8 m): EZ-Tree 'Ash Medium' scaled to real metres (H about 8 units), a short trunk splitting into six very steep limbs (13 deg) for the narrow young vase, rounded top; true-scale leaf cards (size 0.28: about 0.27 m at 8 m, drawn leaf about 5-6 cm). H/W 1.42 (2-98%), 1.10 (extent). 10,430 triangles. Seed 12345.",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 2.0,
+   "1": 5.0,
+   "2": 2.0,
+   "3": 1.0
+  },
+  "start": {
+   "1": 0.4,
+   "2": 0.3,
+   "3": 0.1
+  },
+  "angle": {
+   "1": 13,
+   "2": 24,
+   "3": 38
+  },
+  "children": {
+   "0": 6,
+   "1": 4,
+   "2": 3
+  },
+  "radius": {
+   "0": 0.17
+  },
+  "gnarliness": {
+   "0": 0.02,
+   "1": 0.04,
+   "2": 0.08,
+   "3": 0.08
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": -0.005
+  },
+  "sections": {
+   "0": 6,
+   "1": 7,
+   "2": 4,
+   "3": 3
+  },
+  "segments": {
+   "0": 7,
+   "1": 5,
+   "2": 3,
+   "3": 3
+  }
+ },
+ "leaves": {
+  "count": 9,
+  "size": 0.28,
+  "sizeVariance": 0.25,
+  "angle": 50,
+  "start": 0
+ }
+}

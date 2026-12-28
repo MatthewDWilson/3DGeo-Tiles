@@ -1,5 +1,104 @@
 # Building style library: changelog
 
+## 0.41.0 — 2026-12-29
+
+- **Plain parapets, first trial pack** (ADR 0138): `nzl-canterbury` 0.4.0 gives six shop and apartment looks a plain parapet on a share of their template buildings.
+
+  | Look | Share | Height | Thickness |
+  |---|---|---|---|
+  | brick shops | 0.9 | 1.2 m | 0.3 m |
+  | rendered shops | 0.8 | 1.0 m | 0.25 m |
+  | precast retail boxes | 0.7 | 0.9 m | 0.2 m |
+  | concrete-block shops | 0.6 | 0.6 m | 0.2 m |
+  | rendered blocks | 0.5 | 0.6 m | 0.2 m |
+  | brick walk-ups | 0.4 | 0.6 m | 0.25 m |
+
+  The values are the compiler's judgement from photographs of central Christchurch and Canterbury towns. They are set on the pack's `use` entries, so the national and shared looks (and other packs) are unchanged.
+
+## 0.40.0 — 2026-12-29
+
+- **Plain parapets on class looks** (ADR 0138 step 2; `pack.schema.json`): `parapet.form` gains `plain` (a low upstand with a 5 cm coping in the look's trim tone; `merlon_m` and `gap_m` are not allowed with it), `parapet.share` (0–1, default 1) gives the share of buildings with the look that get it, drawn from `<feature_id>/pack-parapet`, and a `use` entry may override the shared look's `parapet` key by key, as `roof`. Plain parapets are drawn on template buildings only. No pack uses them yet.
+
+## 0.39.0 — 2026-12-28
+
+- **Ridge rise for unobserved buildings** (`no_lidar.<class>.max_ridge_rise_m`, the field of 0.38.0), so deep farmhouses keep their steep roofs under the 6 m default cap (hub #65, 28 December):
+  - `deu-southwest` 0.2.0: farm buildings 10 m and houses 8 m, for Black Forest farmhouses at 45–50° over 16–18 m;
+  - `che-mittelland` 0.2.0: farm buildings 9 m, for Bernese and Emmental farmhouses at 42–45° over 16 m or more.
+
+  The values are the compiler's, from the survey's pitches and the looks' typical sizes. `che-prealps` keeps the default, because its farmhouses (about 10–12 m at 38–40°) stay under 6 m.
+- **`roof.eaves_m` on the last five looks without it,** so every look has an overhang for the coming eaves drawing:
+  - 0 on three flat roofs: `can-prairies` office block and grain terminal, `deu-berlin` block-edge office;
+  - 0.3 m on two sheds: `can-prairies` arched machine shed, `deu-north` brick workshop hall.
+
+## 0.38.0 — 2026-12-28
+
+- `no_lidar.<class>.max_ridge_rise_m` (optional, 2–25 m): how high a template roof of the class may rise above its eaves before its pitch is lowered to fit (ADR 0115 ridge cap, 6 m when absent). For regions whose deep buildings keep steep roofs; workstream I fills it from the survey.
+
+## 0.37.0 — 2026-12-28
+
+- **New pack `grc-south-aegean` 0.1.0** (GR-L, the Cyclades and the Dodecanese), as the owner asked on hub #41 and #65: white and blue is the island style, not the national one.
+  - **Survey:** a new region in the Greece survey, with ELSTAT 2021 Buildings Census rows for GR-L. Flat terraces cover 86.8% of buildings against 38.8% for Greece, stone frames 27.5%, and four storeys or more 1.2%. The 1989 decree for the Cyclades' traditional settlements requires white limewash.
+  - **Looks:**
+    - whitewashed cubic houses and village rows with blue, green, oxblood, wood or turquoise joinery;
+    - stone houses and field houses;
+    - colour-washed and neoclassical Dodecanese houses;
+    - the tiled minority of Andros, Kea, Symi and Kastellorizo;
+    - small white blocks, white shops and rooms-to-let;
+    - `church-cycladic`: whitewashed walls under blue or white domes.
+  - **Colours** checked against 40 Commons photographs of Naxos, Santorini, Symi and Lindos (`docs/reference/building-styles/photos/GRC-SA.md`): neutral whites, deeper blues, pale ochre and apricot Dodecanese renders, weathered tiles, buff Dodecanese flat roofs.
+- **`grc-country` 0.5.0:** its church becomes the mainland Byzantine look (stone and brick under red tile). The white and blue church moves to the island pack.
+- `geography.json` 0.1.0 is regenerated, and `grc-south-aegean` claims GR-L.
+
+## 0.36.0 — 2026-12-28
+
+- **`geography.json` 0.1.0** (P2-57, `--style auto`): where each of the 214 packs applies, generated from the survey tables by `scripts/catalogue/building_geography.py`.
+  - Regional packs list their ISO 3166-2 subdivisions.
+  - England's five packs list GSS codes instead of the shared `GB-ENG`: their ONS regions and every county, unitary and district authority in them, 2019 and 2025 codes both (`tables/GBR-gss.csv`, from the ONS lookups; Open Government Licence v3, credited in `LICENCE.md`). OSM carries them as `ref:gss` on county and district boundaries.
+  - Country packs list only their ISO 3166-1 code.
+  - `aus-arid-interior` is `auto: false`, reached only by name.
+- The library check rejects a subdivision or country claimed by two packs, a code outside the pack's country, and a pack missing from the file. The file is in the lock but not in `pack_sha256`, so builds that name their pack are unchanged.
+
+## 0.35.0 — 2026-12-28
+
+- More landmark looks, as the owner asked on hub #41 (27 December; ADR 0136 amendment):
+  - **`landmarks.json` 0.3.0:**
+    - `japanese-castle` (castle_type shiro): white plaster, black boarding, grey tile tiers;
+    - `country-house` (castle_type chateau or mansion): pale stone, render and brick under slate or tile, mansard.
+  - **Temples and mosques split through country packs,** each pack's entry winning over the generic look:
+    - East Asian temples: China (country and six regions), Japan, Korea, Taiwan, Viet Nam;
+    - Theravada: Thailand, Myanmar, Laos, Cambodia, Sri Lanka;
+    - South Asian: India (country and seven regions), Nepal;
+    - Himalayan: Tibet, Indian Himalaya;
+    - Ottoman mosques: Türkiye, Bosnia and Herzegovina, Albania, North Macedonia, Bulgaria;
+    - tiered-roof mosques: Indonesia, Malaysia;
+    - Sahel earth mosques: Mali, Burkina Faso.
+  - **`church-greek`** in the Greece pack: Cycladic white under blue roofs, with mainland stone, brick and red tile as the smaller share.
+- 38 packs gain `landmark_looks`, and their minor versions go up. Temple and mosque colours come from the Commons readings of the generic check for each region; the other four new looks are judgement.
+
+## 0.34.0 — 2026-12-27
+
+- Generic landmark looks (ADR 0136), as the owner asked on hub #41 (27 December): `landmarks.json` 0.1.0 gives one look per type of building, the same in every country, tried after a pack's own `landmark_looks`. Eight entries, by OSM tag:
+  - **castle:** `historic=castle` or `city_gate`, or `building=castle`, but never ruins, mottes, earthworks, ringworks, country houses (stately, manor, palace, chateau, mansion) or Japanese castles (`shiro`, white plaster under tile, which the grey masonry look does not fit). Grey and buff stone, few small windows, and a crenellated parapet.
+  - **church:** `building` church, chapel or cathedral. Stone, brick and pale render, tall narrow windows, and a steep slate, tile or metal roof.
+  - **mosque:** white, cream and sand render, with flat roofs in pale, green or grey.
+  - **temple:** temple or shrine. Red, ochre and pale walls, dark tiled roofs and deep eaves.
+  - **stadium:** stadium or grandstand. Grey and white concrete and ribbon openings.
+  - **glasshouse:** greenhouse or glasshouse. Glass walls, with a pale metal roof, since the library has no glass roof material.
+  - **silo:** silo or storage tank. Galvanised steel and concrete, with no windows.
+  - **hangar:** grey, green and white metal cladding and wide roller doors.
+- Photo check (owner-approved, hub #41, 27 December): 299 Commons photos, several countries per look, with no refusals (`docs/reference/building-styles/photos/LM-<LOOK>.md`). The cell-grid readings went in at half share, and seven looks changed (`landmarks.json` 0.2.0). The castle did not change, because only 9 photos were usable.
+  - **church:** more white and cream render, less brick; red clay roofs lead, and grey metal joins them.
+  - **mosque:** mud brick and colour accents join the walls; lead-grey and teal domes join the green.
+  - **temple:** whitewash is now the commonest wall; grey, brown and gold roofs.
+  - **glasshouse:** darker grey-green walls, because glass seen from outside shows the plants and shade inside.
+  - **silo:** warmer, lighter concrete greys (concrete elevators outnumber steel bins about two to one).
+  - **hangar:** darker military green, plus khaki cladding.
+  - **stadium:** small changes.
+  - **Too varied for one look,** in the photos: temples (East Asian, South Asian and Theravada) and mosque roofs (Ottoman, tiered tile, Sahel earth). Splitting them is left for later.
+- They apply only when a pack is chosen, and match nothing until a lock has the OSM tags source (ADR 0131). Only the look changes, never the LiDAR geometry.
+- `gbr-northern-england` 0.2.1: its `fortified-masonry` entry also matches `historic=city_gate`, so Carlisle Castle's gatehouses take the red sandstone. Found by matching the real OSM areas of the castle.
+- `landmarks.json` enters every pack's hash, so every pack's sha256 in `library.lock` changes. No pack file changes.
+
 ## 0.33.0 — 2026-12-27
 
 - First landmark look (ADR 0133). `gbr-northern-england` 0.2.0 gains `fortified-masonry`, the opt-in castle look the owner chose for Carlisle Castle (hub #24, option B):
@@ -54,6 +153,7 @@
   - Centre: mud house under country tile.
   - South: laterite tile house and painted concrete house.
 - Not expressible yet: earth roofs, bamboo walls, laterite (tinted stone stands in), curved chala roofs, stilts.
+
 ## 0.28.0 — 2026-12-27
 
 - Seven regional packs for China (the owner approved regional packs for China and India only, hub #41, 26 December): `chn-north-east`, `chn-north`, `chn-north-west`, `chn-yangtze`, `chn-south-coast`, `chn-south-west` and `chn-tibet`, from the regional survey `docs/reference/building-styles/CHN-REGIONAL.md`.

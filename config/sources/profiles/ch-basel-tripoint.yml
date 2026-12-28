@@ -1,0 +1,41 @@
+# Basel where Switzerland, France and Germany meet (P2-57): the --style auto test on
+# global sources at first (owner, hub #41, 27 December 2026). Build with --style auto
+# (OSM boundaries, added at acquire) or --style auto-naturalearth (Natural Earth).
+# From ADR 0145 (owner, hub #65, 28 December 2026): swisstopo's LiDAR, terrain and
+# surface where they cover the Swiss part, over the global fallback elsewhere.
+id: ch-basel-tripoint
+description: Basel tripoint, about 2.5 km² across CH, FR and DE; swisstopo LiDAR in the Swiss part over global sources (GLO-30, Meta/WRI canopy height, Sentinel-2, Overture); the --style auto and partial LiDAR test
+aoi_id: basel-tripoint
+region: ch-utm32
+halo_m: 50
+sources:
+  - swisstopo.swisssurface3d          # observed, in the Swiss part only (ADR 0145)
+  - swisstopo.swissalti3d
+  - swisstopo.swisssurface3d_raster
+  - proj.chgeo2004_ln02               # LN02 to EGM2008 for the Swiss sources
+  - model.basel_tripoint_dtm
+  - model.basel_tripoint_dsm
+  - model.basel_tripoint_points
+  - copernicus.sentinel2_tci_32tlt_20250530   # ground colour evidence (10 m)
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.egm2008
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+# swisstopo covers only the Swiss part of the AOI, so the full-coverage checks are
+# lowered; the modelled sources fill the rest (ADR 0145).
+overrides:
+  swisstopo.swisssurface3d: {params: {min_coverage: 0.2}}
+  swisstopo.swissalti3d: {params: {min_coverage: 0.2}}
+  swisstopo.swisssurface3d_raster: {params: {min_coverage: 0.2}}
+pipeline:
+  prepare:
+    ortho: {res_m: 2.0}   # a 10 m source: no finer ortho
+  buildings:
+    # A modelled surface (30 m GLO-30 and canopy height) cannot see buildings, so every
+    # footprint is "not observed"; build them from their neighbours and, with a pack,
+    # as the pack's typical building for the class (ADR 0115 step 3) instead of dropping.
+    unobserved: {mode: procedural}

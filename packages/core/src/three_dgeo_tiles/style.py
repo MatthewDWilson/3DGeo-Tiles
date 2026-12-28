@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+import copy
 import functools
 import hashlib
 import json
@@ -51,6 +52,10 @@ class StyleError(ValueError):
 #: (the API, the EDDIE worker) is loaded again under its new hash, so a build's looks
 #: always match the hash in its fingerprint. Tests may insert one.
 _PACKS: dict[tuple[str, str], Mapping[str, Any]] = {}
+
+
+#: ``building.pack.id`` for a pack per building by where it stands (P2-57, ADR 0144).
+AUTO_PACK = "auto"
 
 
 def building_pack(pack_id: str, sha256: str | None = None) -> Mapping[str, Any]:
@@ -174,9 +179,31 @@ class Style:
 
     @property
     def pack_id(self) -> str | None:
-        """The building style pack the style names (``building.pack.id``, ADR 0115), or None."""
+        """The building style pack the style names (``building.pack.id``, ADR 0115), or None
+        (also under ``auto``: each building's own pack is :meth:`with_pack`'s)."""
         pack = self.doc["building"].get("pack")
-        return None if pack is None else str(pack["id"])
+        return None if pack is None or pack["id"] == AUTO_PACK else str(pack["id"])
+
+    @property
+    def pack_auto(self) -> bool:
+        """Whether each building takes the pack of where it stands (P2-57, ADR 0144)."""
+        return (self.doc["building"].get("pack") or {}).get("id") == AUTO_PACK
+
+    @property
+    def pack_boundaries(self) -> str:
+        """Under ``auto``: ``osm`` (default) or ``naturalearth`` (ADR 0144)."""
+        return str((self.doc["building"].get("pack") or {}).get("boundaries", "osm"))
+
+    def with_pack(self, pack_id: str | None) -> Style:
+        """This style with ``building.pack.id`` set to ``pack_id`` (None: no pack), for a
+        building under ``auto``; ``min_confidence`` is kept."""
+        doc = copy.deepcopy(dict(self.doc))
+        pack = {k: v for k, v in (doc["building"].get("pack") or {}).items() if k != "boundaries"}
+        if pack_id is None:
+            doc["building"].pop("pack", None)
+        else:
+            doc["building"]["pack"] = {**pack, "id": pack_id}
+        return Style(doc, self.path)
 
     @property
     def pack_min_confidence(self) -> float:
@@ -222,16 +249,82 @@ class Style:
         weights = _normalise([float(lk["weight"]) for lk in kept], f"{pid}: looks")
         return list(zip(kept, weights, strict=True))
 
-    def pack_landmark(self, tags: Mapping[str, str] | None) -> tuple[int, Mapping[str, Any]] | None:
-        """The style pack's landmark look for a footprint with OSM ``tags`` (ADR 0133),
-        as ``(entry index, entry)``; None without a pack, an entry or a match."""
+    def pack_landmark(
+        self, tags: Mapping[str, str] | None
+    ) -> tuple[str, int, Mapping[str, Any]] | None:
+        """The landmark look for a footprint with OSM ``tags``, as ``(source, index,
+        entry)``: the style pack's own ``landmark_looks`` first (ADR 0133; source
+        ``"pack"``), then the library's generic ones (ADR 0136; ``"generic"``), the index
+        counted within its source. None without a pack, an entry or a match."""
         pid = self.pack_id
         if pid is None or not tags:
             return None
         from three_dgeo_tiles.buildings import landmarks
 
-        entries = building_pack(pid, self.pack_sha256).get("landmark_looks") or ()
-        return landmarks.match(entries, tags)
+        pack = building_pack(pid, self.pack_sha256)
+        for source, key in (("pack", "landmark_looks"), ("generic", "generic_landmarks")):
+            hit = landmarks.match(pack.get(key) or (), tags)
+            if hit is not None:
+                return source, hit[0], hit[1]
+        return None
+
+    def pack_has_landmarks(self) -> bool:
+        """Whether any landmark look could apply: a pack is chosen and it, or the
+        library's generic list, has entries (ADR 0133, 0136)."""
+        if self.pack_id is None:
+            return False
+        pack = building_pack(self.pack_id, self.pack_sha256)
+        return bool(pack.get("landmark_looks") or pack.get("generic_landmarks"))
+
+    @functools.cached_property
+    def pack_has_porch(self) -> bool:
+        """Whether any look of the style's pack, or any landmark look that could apply,
+        has a porch of a kind that is drawn, so that the porch renderer's version enters
+        the buildings fingerprint only then (ADR 0143). Always true under ``--style
+        auto``, where any pack may be chosen."""
+        from three_dgeo_tiles.buildings.porch import KINDS
+
+        if self.pack_auto:  # ADR 0144: any pack of the library may be chosen
+            return True
+        pid = self.pack_id
+        if pid is None:
+            return False
+        pack = building_pack(pid, self.pack_sha256)
+        looks = [lk for group in (pack.get("looks") or {}).values() for lk in group]
+        for key in ("landmark_looks", "generic_landmarks"):
+            looks += [e.get("look") or {} for e in pack.get(key) or ()]
+        return any((lk.get("porch") or {}).get("kind") in KINDS for lk in looks)
+
+    @functools.cached_property
+    def pack_has_balcony(self) -> bool:
+        """Whether any look of the style's pack, or any landmark look that could apply,
+        has balconies (a ``balcony.share`` above 0), so that the balcony renderer's
+        version enters the buildings fingerprint only then (ADR 0139)."""
+        pid = self.pack_id
+        if self.pack_auto:  # ADR 0144: any pack of the library may be chosen
+            return True
+        if pid is None:
+            return False
+        pack = building_pack(pid, self.pack_sha256)
+        looks = [lk for group in (pack.get("looks") or {}).values() for lk in group]
+        for key in ("landmark_looks", "generic_landmarks"):
+            looks += [e.get("look") or {} for e in pack.get(key) or ()]
+        return any(float((lk.get("balcony") or {}).get("share", 0)) > 0 for lk in looks)
+
+    @functools.cached_property
+    def pack_has_parapet(self) -> bool:
+        """Whether any landmark look that could apply carries a ``parapet`` (ADR 0133):
+        the style pack's own ``landmark_looks`` or the library's generic ones (ADR
+        0136). The parapet renderer's version enters the buildings fingerprint only
+        then (ADR 0137)."""
+        pid = self.pack_id
+        if self.pack_auto:  # ADR 0144: any pack of the library may be chosen
+            return True
+        if pid is None:
+            return False
+        pack = building_pack(pid, self.pack_sha256)
+        entries = [*(pack.get("landmark_looks") or ()), *(pack.get("generic_landmarks") or ())]
+        return any((e.get("look") or {}).get("parapet") for e in entries)
 
     @functools.cached_property
     def pack_sha256(self) -> str | None:
@@ -432,8 +525,9 @@ def validate_style(doc: Mapping[str, Any], schema: Mapping[str, Any]) -> None:
         raise StyleError("tree.context_rules: rule IDs must be unique")
     if doc.get("groundcover") is not None:  # ADR 0135: an unknown tuft model fails here
         _validate_groundcover(doc["groundcover"])
-    if doc["building"].get("pack") is not None:  # ADR 0115: an unknown or bad pack fails here
-        building_pack(str(doc["building"]["pack"]["id"]))
+    pack = doc["building"].get("pack")
+    if pack is not None and pack["id"] != AUTO_PACK:  # ADR 0115: an unknown pack fails here
+        building_pack(str(pack["id"]))
 
 
 def _validate_groundcover(spec: Mapping[str, Any]) -> None:
@@ -475,13 +569,33 @@ def _validate_building(b: Mapping[str, Any], where: str) -> None:
                 _normalise(list(w.values()), f"{where}.roof_texture.by_group.{group}.{kind}")
 
 
+#: ``--style auto`` and ``--style auto-naturalearth`` (P2-57, ADR 0144): the default
+#: profile with a pack per building, by OSM or Natural Earth boundaries.
+AUTO_STYLES = {"auto": "osm", "auto-naturalearth": "naturalearth"}
+
+
+def auto_style_doc(name: str) -> dict[str, Any]:
+    """The default profile with ``building.pack`` set to ``auto`` (``name`` in
+    :data:`AUTO_STYLES`); its id is ``name``, so the product's ``style_profile`` says so."""
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["id"] = name
+    doc["building"]["pack"] = {"id": AUTO_PACK, "boundaries": AUTO_STYLES[name]}
+    return dict(doc)
+
+
 def load_style(path: Path | None = None, *, country: str | None = None) -> Style:
-    """Load and validate a style profile (default: ``styles/default.json``)."""
+    """Load and validate a style profile (default: ``styles/default.json``). ``auto`` and
+    ``auto-naturalearth``, when no such file exists, are the default profile with a pack
+    per building (:func:`auto_style_doc`)."""
     path = path or default_style_path()
-    try:
-        doc = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as e:
-        raise StyleError(f"{path}: {e}") from None
+    if str(path) in AUTO_STYLES and not Path(path).exists():
+        doc = auto_style_doc(str(path))
+        path = default_style_path()
+    else:
+        try:
+            doc = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as e:
+            raise StyleError(f"{path}: {e}") from None
     schema = json.loads(_schema_path(Path(path)).read_text(encoding="utf-8"))
     validate_style(doc, schema)
     scope = doc["scope"]

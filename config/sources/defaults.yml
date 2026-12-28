@@ -938,6 +938,19 @@ sources:
     required: false
     params: {}
 
+  # Country, subdivision and region codes of the area, for choosing a regional style
+  # where none is named (ADR 0142). Optional, and listed in no shipped profile.
+  - id: osm.boundaries
+    adapter: overpass
+    role: osm_boundaries
+    title: "OpenStreetMap administrative boundaries in the area (Overpass API, pinned date)"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors (ODbL)"
+    required: false
+    params:
+      levels: [2, 4, 5, 6]
+
   - id: proj.nzgeoid2016
     adapter: local_file
     role: geoid
@@ -1245,3 +1258,94 @@ sources:
     attribution: "Contains modified Copernicus Sentinel data (2024); via Earth Search (Element 84) and the AWS Registry of Open Data"
     params:
       url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/M/KB/2024/8/S2B_20MKB_20240818_0_L2A/TCI.tif
+
+  # Natural Earth admin-1 states and provinces, 1:10m, version 5.1.1 (ADR 0144): the
+  # country and subdivision boundaries --style auto places buildings by when a build
+  # leaves out OSM data (owner, hub #41, 27 December 2026). Public domain ("No
+  # permission is needed to use Natural Earth", naturalearthdata.com/about/terms-of-use,
+  # read 2026-12-28). One 14.9 MB zip that the publisher replaces in place, so the
+  # cached file and its sha256 are the replay record (http_file). Generalised: borders
+  # are good to a few hundred metres.
+  - id: naturalearth.admin1_10m
+    adapter: http_file
+    role: admin_boundaries
+    title: "Natural Earth 1:10m Cultural Vectors, Admin 1 – States, Provinces"
+    licence: Public domain
+    attribution: "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com"
+    required: false
+    params:
+      url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip
+
+  # Basel, where Switzerland, France and Germany meet (P2-57, the --style auto test; owner,
+  # hub #41, 27 December 2026): global sources only, as for Tapajós (ADR 0097), so one
+  # build spans three countries without any national data. GLO-30 tile N47 E007 and Meta
+  # canopy-height tile 120221030 cover the AOI; the Sentinel-2 scene is the clearest of
+  # 2022 to 2025 over it (Earth Search, 0.001% cloud).
+  - id: model.basel_tripoint_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Basel tripoint"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E007_00_DEM/Copernicus_DSM_COG_10_N47_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221030.tif
+
+  - id: model.basel_tripoint_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Basel tripoint"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E007_00_DEM/Copernicus_DSM_COG_10_N47_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221030.tif
+
+  - id: model.basel_tripoint_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Basel tripoint"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E007_00_DEM/Copernicus_DSM_COG_10_N47_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221030.tif
+
+  - id: copernicus.sentinel2_tci_32tlt_20250530
+    adapter: url_cog
+    role: imagery
+    title: "Copernicus Sentinel-2 L2A true colour (10 m), S2A 32TLT 2025-05-30 (0.001% cloud)"
+    crs: EPSG:32632
+    licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
+    attribution: "Contains modified Copernicus Sentinel data (2025); via Earth Search (Element 84) and the AWS Registry of Open Data"
+    params:
+      url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/LT/2025/5/S2A_32TLT_20250530_0_L2A/TCI.tif
+

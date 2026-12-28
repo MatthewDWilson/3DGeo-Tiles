@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
@@ -192,3 +193,73 @@ def test_fingerprint_gains_the_template_settings_with_a_pack(tmp_path: Path) -> 
     extra = BuildingsStage().extra_fingerprint(SimpleNamespace(style=_style(tmp_path)))  # type: ignore[arg-type]
     assert extra is not None
     assert extra["building_templates"]["max_overhang"] == TEMPLATE_MAX_OVERHANG
+
+
+def test_a_deep_footprint_gets_a_lower_pitch_and_says_so(tmp_path: Path) -> None:
+    """A 40 m deep house template keeps its form with the ridge 6 m above the eaves
+    (P2-57 follow-up); ``roof_pitch_fitted`` records it, and a shallow one is unchanged."""
+    from three_dgeo_tiles.buildings import templates as tp
+
+    style = _style(tmp_path)
+    nl = {"detached_house": {**HOUSE, "roof_forms": {"gable": 1.0}, "pitch_deg": [40.0, 40.0]}}
+    made = pack_template(style, nl, _row(_box(60.0, 40.0)), 0.0, None, "no_building")
+    assert made is not None
+    _mesh, values = made
+    sc = json.loads(values["style_choices"])
+    assert sc["roof_pitch_fitted"] is True and sc["roof_form"] == "gable"
+    assert sc["roof_pitch_deg"] == pytest.approx(math.degrees(math.atan(6.0 / 20.0)), abs=1e-3)
+    rise = values["roof_elev_max_m"] - values["roofer"]["template"]["eaves_m"]
+    assert rise == pytest.approx(tp.MAX_RIDGE_RISE_M, abs=1e-6)
+    assert "lowered from 40°" in values["reconstruction_method"]
+    small = pack_template(style, nl, _row(_box(12.0, 8.0)), 0.0, None, "no_building")
+    assert small is not None and "roof_pitch_fitted" not in json.loads(small[1]["style_choices"])
+
+
+def test_a_class_with_a_higher_ridge_cap_keeps_its_steep_roof(tmp_path: Path) -> None:
+    """``no_lidar.<class>.max_ridge_rise_m`` (ADR 0115 ridge cap): a big farmhouse whose
+    pack allows a 14 m rise keeps its 40° roof on a 30 m deep footprint."""
+    style = _style(tmp_path)
+    house = {**HOUSE, "roof_forms": {"gable": 1.0}, "pitch_deg": [40.0, 40.0]}
+    fp = _row(_box(40.0, 30.0))
+    capped = pack_template(style, {"detached_house": house}, fp, 0.0, None, "no_building")
+    kept = pack_template(
+        style, {"detached_house": {**house, "max_ridge_rise_m": 14.0}}, fp, 0.0, None, "no_building"
+    )
+    assert capped is not None and kept is not None
+    assert json.loads(capped[1]["style_choices"])["roof_pitch_fitted"] is True
+    sc = json.loads(kept[1]["style_choices"])
+    assert "roof_pitch_fitted" not in sc and sc["roof_pitch_deg"] == pytest.approx(40.0)
+
+
+def _looked(fp: Polygon, look: str = "fji-corrugated-iron-house") -> dict[str, Any]:
+    row = _row(fp)
+    sc = {**json.loads(row["style_choices"]), "look": look}
+    return {**row, "style_choices": json.dumps(sc)}
+
+
+def test_the_roof_overhangs_by_the_looks_eaves_except_at_a_party_wall(tmp_path: Path) -> None:
+    """ADR 0115 amendment: eaves and verges past the walls; the solid stays closed."""
+    style = _style(tmp_path)
+    fp = _box(12.0, 8.0)
+    made = pack_template(style, NO_LIDAR, _looked(fp), 10.0, None, "no_building")
+    assert made is not None
+    mesh, values = made
+    t = values["roofer"]["template"]
+    assert t["overhang_kinds"] == ["eaves", "verge", "eaves", "verge"]
+    assert t["overhang_m"] == [0.4, 0.4, 0.4, 0.4]  # the look's roof.eaves_m
+    xs = mesh.xyz[:, 0]
+    assert xs.max() - xs.min() == pytest.approx(12.8, abs=1e-6)
+    roof = mesh.xyz[mesh.tris[mesh.kind == ROOF]]
+    assert roof[..., 2].min() < 10.0 + 6.0  # the eaves drop below the wall top (6 m eaves)
+    # a neighbour against the east wall: no overhang there
+    east = _box(6.0, 8.0, x=1009.0)
+    party = pack_template(style, NO_LIDAR, _looked(fp), 10.0, None, "no_building", east)
+    assert party is not None
+    pt = party[1]["roofer"]["template"]
+    assert pt["overhang_kinds"][1] == "party" and pt["overhang_m"][1] == 0.0
+    assert party[0].xyz[:, 0].max() == pytest.approx(1006.0, abs=1e-6)
+    # a look without eaves (0.0) adds nothing
+    none = pack_template(
+        style, NO_LIDAR, _looked(fp, "fji-town-shop-with-awning"), 10.0, None, "no_building"
+    )
+    assert none is not None and none[1]["roofer"]["template"]["overhang_kinds"] == ["none"] * 4

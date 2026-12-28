@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "grc-country",
- "version": "0.3.1",
+ "version": "0.5.0",
  "region": "grc-country",
  "name": "Greece",
  "description": "Greece as a whole: single- and two-storey rendered houses under low tiled roofs or flat slab roofs, small concrete-frame apartment buildings of three to five flats, the city polykatoikia with continuous balconies (often on pilotis), neoclassical town houses, stone village houses and whitewashed island houses.",
@@ -3451,5 +3451,104 @@
     }
    }
   ]
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "church-greek",
+   "match": {
+    "building": [
+     "church",
+     "chapel",
+     "cathedral"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "church-greek",
+    "label": "Greek Orthodox church, mainland Byzantine",
+    "weight": 1.0,
+    "eras": "1000-now",
+    "note": "Stone courses framed by brick, or render, under red clay tile and the odd grey lead dome, as on the mainland and the larger islands. The white and blue island church is the grc-south-aegean pack's (hub #41, 27 December 2026). Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours are judgement.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#b8a88c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#a0523c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8cfbe",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 5.0,
+     "width": 0.2,
+     "height": 0.45,
+     "sill_m": 1.5,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3628",
+       "weight": 0.7
+      },
+      {
+       "colour": "#6b4a30",
+       "weight": 0.3
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.6,
+      "plain_clay_tile": 0.3,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a5a44",
+       "weight": 0.55
+      },
+      {
+       "colour": "#b5552e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8c8e",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 16.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    }
+   }
+  }
+ ]
 }
