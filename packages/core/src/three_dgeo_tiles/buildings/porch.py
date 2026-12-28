@@ -22,7 +22,7 @@ from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 
 #: Bump when the drawing changes, so the buildings fingerprint moves (ADR 0143).
-PORCH_VERSION = "2"
+PORCH_VERSION = "3"
 
 #: The kinds that are drawn. ``recessed`` needs a cut into the wall and ``stoop`` a
 #: raised door; neither is drawn.
@@ -35,6 +35,14 @@ WIDTH_SHARE = {"canopy": 0.0, "porch": 0.0, "veranda": 1.0, "arcade": 1.0}
 MAX_DEPTH_M = {"canopy": 6.0, "porch": 4.0, "veranda": 4.0, "arcade": 6.0}
 #: The least width: a door and 0.6 m to each side (m).
 MIN_WIDTH_M = 2.2
+#: The widest of each kind (m), whatever share the look asks for: a canopy or porch
+#: covers the entrance area, a veranda a house front, and only an arcade runs the whole
+#: face (the owner's direction on hub #65, 28 December 2026).
+MAX_WIDTH_M = {"canopy": 4.5, "porch": 4.5, "veranda": 12.0, "arcade": float("inf")}
+#: A canopy or porch also covers at most this share of its face.
+MAX_ENTRANCE_SHARE = 0.6
+#: The kinds held to the entrance area.
+ENTRANCE_KINDS = ("canopy", "porch")
 #: Where a neighbour is in the way: the shares of the asked width and depth tried in
 #: turn (each width at full depth first), and the least depth drawn (m).
 FIT_WIDTHS = (1.0, 0.5, 0.0)
@@ -109,7 +117,10 @@ def porch_triangles(
         return none("too low")
     depth = min(float(spec.get("depth_m", DEPTH_M[kind])), MAX_DEPTH_M[kind])
     share = float(spec.get("width_share", WIDTH_SHARE[kind]))
-    width = min(max(face.length * share, MIN_WIDTH_M), face.length)
+    if kind in ENTRANCE_KINDS:
+        share = min(share, MAX_ENTRANCE_SHARE)
+    asked = min(face.length * share, MAX_WIDTH_M[kind])
+    width = min(max(asked, MIN_WIDTH_M), face.length)
     if depth <= 0 or width < MIN_WIDTH_M - 1e-9:
         return none("too narrow")
     # Centred on the door, moved along to stay on the face.

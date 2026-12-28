@@ -48,13 +48,13 @@ def _outward(tris: np.ndarray) -> bool:
 
 
 def test_canopy_is_a_slab_over_the_door_without_posts() -> None:
-    tris, part, st = _make({"kind": "canopy", "depth_m": 2.0, "width_share": 0.5})
+    tris, part, st = _make({"kind": "canopy", "depth_m": 2.0, "width_share": 0.25})
     assert st == {
-        "kind": "canopy", "width_m": 6.0, "depth_m": 2.0, "posts": 0, "triangles": 10,
+        "kind": "canopy", "width_m": 3.0, "depth_m": 2.0, "posts": 0, "triangles": 10,
         "why_none": None, "fitted": False,
     }  # fmt: skip
     assert (part == porch.SLAB).all() and _outward(tris)
-    assert tris[..., 0].min() == pytest.approx(3.0) and tris[..., 0].max() == pytest.approx(9.0)
+    assert tris[..., 0].min() == pytest.approx(4.5) and tris[..., 0].max() == pytest.approx(7.5)
     assert tris[..., 1].min() == pytest.approx(-2.0) and tris[..., 1].max() == pytest.approx(0.0)
     # under the first floor, a slab thick
     assert tris[..., 2].max() == pytest.approx(3.0 - porch.HEAD_GAP_M)
@@ -84,6 +84,27 @@ def test_porch_is_the_least_width_and_stays_on_the_face() -> None:
     assert tris[..., 0].max() == pytest.approx(porch.MIN_WIDTH_M)
 
 
+def test_a_canopy_or_porch_keeps_to_the_entrance_whatever_share_is_asked() -> None:
+    """The owner's direction (hub #65, 28 December 2026): a porch usually covers the
+    entrance area, not the whole width of the building."""
+    for kind in ("canopy", "porch"):
+        # a look asking for the whole face gets the entrance width, centred on the door
+        tris, _, st = _make({"kind": kind, "width_share": 1.0}, length=30.0, at=10.0)
+        assert st["width_m"] == porch.MAX_WIDTH_M[kind] == 4.5
+        assert tris[..., 0].min() == pytest.approx(10.0 - 2.25 - 0.0, abs=0.2)
+        # on a short face, at most 60% of it
+        assert _make({"kind": kind, "width_share": 1.0}, length=5.0, at=2.5)[2][
+            "width_m"
+        ] == pytest.approx(3.0)
+        # and never under the least width
+        assert _make({"kind": kind, "width_share": 1.0}, length=3.0, at=1.5)[2][
+            "width_m"
+        ] == pytest.approx(porch.MIN_WIDTH_M)
+    # a veranda runs a house front and no further; an arcade runs the whole face
+    assert _make({"kind": "veranda"}, length=30.0)[2]["width_m"] == porch.MAX_WIDTH_M["veranda"]
+    assert _make({"kind": "arcade"}, length=30.0)[2]["width_m"] == 30.0
+
+
 def test_arcade_has_piers_and_depth_is_capped_by_kind() -> None:
     tris, part, st = _make({"kind": "arcade", "depth_m": 9.0})
     assert st["depth_m"] == porch.MAX_DEPTH_M["arcade"] == 6.0
@@ -100,7 +121,7 @@ def test_a_neighbour_in_the_way_makes_the_porch_narrower_then_shallower() -> Non
     full = porch.DEPTH_M["veranda"]
     _, _, st = _make({"kind": "veranda"}, keep_clear=box(-5.0, -9.0, 50.0, -(full * 0.7)))
     assert st["fitted"] and st["width_m"] == 12.0 and st["depth_m"] == pytest.approx(full * 0.6)
-    assert porch.PORCH_VERSION == "2"
+    assert porch.PORCH_VERSION == "3"
 
 
 @pytest.mark.parametrize(
