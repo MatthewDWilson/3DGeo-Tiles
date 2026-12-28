@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.234.0] — 2026-12-29
 
+- Plain parapets on class looks (ADR 0138 step 2; owner, hub #65, 28 Dec 11:59Z). Building style library 0.40.0: a look's `parapet.form` may be `plain`, a low wall above a flat roof's edge with a 5 cm coping in the look's trim tone (procgen's renderer, 0.229.0); `parapet.share` (0–1) gives the share of buildings with the look that get one, drawn from a new `<feature_id>/pack-parapet` stream, and a `use` entry may override the shared look's parapet key by key. Plain parapets are drawn on template buildings only, never on LiDAR-measured roofs or official 3D buildings, whose measured height already includes any parapet. No pack uses them yet (styles' trial is #281), so no product changes.
+
+## [0.233.0] — 2026-12-29
+
 - Partial LiDAR (ADR 0145): a profile may list an observed national source and the modelled global fallback for the same height role. The prepare stage converts the national source's height system with PROJ's grid (probed in every worker), blends the two DEMs and DSMs across a 50 m strip at the seam, and stops the build when the median step is over 5 m (a datum error). The national LiDAR is reprojected; the modelled points are used only outside the observed footprint. Buildings, trees and canopy are labelled measured or modelled (`height_source`) by where they stand. Basel tripoint now uses swisstopo's LiDAR, terrain and surface over the global sources: 1,847 buildings with measured roof shapes, where it had none. Same-datum sources are now warped to the horizontal CRS only, so turning the grids on can no longer shift them by the geoid height. Street widths are measured only where every ground model is fine enough. Other sites build as before.
 
 ## [0.232.0] — 2026-12-29
