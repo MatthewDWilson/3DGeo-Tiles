@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.237.0] — 2026-12-28
+
+- Roof overhangs on template buildings (ADR 0115 amendment; owner, hub #65, 28 Dec 12:02Z). A template building's roof now reaches past its walls by its look's `roof.eaves_m`, at most a third of the building's depth, drawn as roof-plane strips at the eaves and verges. There is none at a party wall (an edge whose middle half comes within 0.5 m of another footprint) and none on flat or sawtooth roofs. `reconstruction_params.template` records `overhang_m` and each edge's kind (eaves, verge, party, none). Drawing only: the city model is unchanged. Builds with a style pack rebuild the buildings stage once (template version 3). Basel (`--style auto`): 1,115 templates, median overhang 0.3 m.
+
 ## [0.236.0] — 2026-12-29
 
 - Plinth band (workstream H, ADR 0148; asked for by the workstream I agent): a style look's `base` is now drawn, as a band of its own colour along the foot of each wall, under the windows, stopping at the door and skipping party walls. The colour is recorded per building in `style_choices` (`base`), drawn from the look's palette on its own stream. Drawing only, in textured near tiles; default products are unchanged. Builds with a style pack rebuild the buildings stage once.
