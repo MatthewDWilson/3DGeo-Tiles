@@ -2,6 +2,23 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.39.0]
+
+- **No more dashes above the first fifteen grass tufts** (owner, hub #65, 28 Dec 2026, from before and after pictures). Textures repeat, so a card that reached the very top of its image showed the image's opaque foot as thin dashes in the air above the plant. These cards now stop 2% short, as the newer grasses' already did. Only the texture coordinates of the 15 models change: their shapes, normals, triangles and textures do not.
+
+## [1.38.0]
+
+- **Small plants: grasses, garden shrubs and succulents** (owner, hub #65, 28 Dec 2026: "Yes, they are to go in the library"). 47 generated models by the small-plants agent (`flora`), from its own sourced reports. Leaves, flowers and seed heads are drawn in code, so there is no photo and no credit. ADR 0132, second amendment.
+  - *Grasses* (7 models, 12–64 triangles): pīngao and spinifex, each also `_flowering`, deergrass, kikuyu and paspalum.
+  - *Flowering shrubs* (11, 296–1,060): oleander, bougainvillea, hibiscus, bush rose, *Rosa rugosa*, mophead and panicle hydrangea, two lavenders, laurustinus and guelder rose.
+  - *Evergreen and hedge shrubs* (8, 296–836): kohuhu, its dwarf ball, tobira, a broad-leaved and a box-leaved hebe, box, a clipped box ball and red robin.
+  - *Succulents* (3, 448–1,180): *Agave attenuata*, *Agave americana* and *Aloe maculata*.
+  - *Low versions* (18 `_low` models, 192–298) of the shrubs over 300 triangles, tied to the full model by `low_of`.
+- **Real sizes:** every small plant, the first fifteen tufts included, has `size_m` (height and footprint radius in metres). The build checks sizes and low versions (`instancing.check_small_plants`).
+- **Seasons:** 19 new phenology profiles (4 grass, 15 shrub). Flowers and seed heads show only in their windows. Many exact dates and colours are estimates, marked so. Leaves do not change with the season yet, so the deciduous shrubs (roses, hydrangeas, guelder rose) stay green in winter.
+- **Where they appear:** no shrub is used in a product until a placement asks for it. Taxa 1.29.0 adds seven grass names to the `plants` table, so an inventory record of one of those grasses is drawn as its tuft.
+- The existing models are unchanged.
+
 ## [1.37.0]
 
 - Taxa 1.27.0: genus fixes for 25 names that OpenStreetMap trees carry in the `genus` tag but that are not genera, found by extending the QLever tag survey (26 Dec 2026) to the 300 most-tagged values. Common names: Mango, Birch, Linden, Basswood, Ash, Elm, Walnut, Chestnut, Beech, Fir, Cottonwood, Poplar, Mulberry and Mullberry, German *Apfel*, French *Chêne*, Portuguese *Coqueiro* and *Jambalão*, and Pindo. Misspellings: *Thuya*, *Cypressus*. Segregate genera, mapped to the library's genus: *Hesperotropsis* to *Hesperocyparis*, *Hedlundia* and *Scandosorbus* to *Sorbus*, *Macromeles* to *Malus*. About 3,900 tagged trees that resolved to nothing now get their genus's model or form. Ambiguous names (Cedar, *Kastanie*, *Palmera*) are left alone. No model changes.

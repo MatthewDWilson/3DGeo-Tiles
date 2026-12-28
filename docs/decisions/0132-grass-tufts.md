@@ -34,3 +34,37 @@ The library now also takes shrubs, hedge plants and ground cover (the owner on h
 - **Other small plants are placed by kind,** by a placement that asks for them (ADR 0135).
 
 **Checked:** every name in the taxa table and the model lists, its bare genus, an unknown species of its genus, and a fastigiate cultivar of each (5,222 names) resolves exactly as before. With the kinds set but no `plants` table, the tufts' names resolve to nothing, so the table is what keeps the behaviour.
+
+## Second amendment, 29 December 2026: five more grasses, and garden shrubs
+
+The owner approved five grasses and asked for shrubs and hedge plants (hub #65, 28 December 2026). The small-plants agent (`flora`) builds them from its own sourced reports.
+
+- **Grasses (`grass_models.py`):** pīngao, spinifex, deergrass, kikuyu and paspalum, with `_flowering` variants of pīngao and spinifex (7 models, 12–64 triangles). New in the generator:
+  - a `mat` layout, for a creeping grass with no separate tufts;
+  - `burst` heads (three cards at right angles), for female spinifex;
+  - `head_lean_deg`, for leaning stalks.
+- **Seeds:** a later model takes its number from a table. The first fifteen keep theirs, so adding a model never changes another.
+- **Shrubs (`shrub_models.py`, kind `shrub`):**
+  - *card shrubs*: leafy twig cards on a crown profile round a dark leafy core, lit as one rounded body. Oleander, bougainvillea, hibiscus, bush rose, *Rosa rugosa*, two hydrangeas, two lavenders and two viburnums (11 models, 296–1,060 triangles);
+  - *rosettes*: solid leaves with a thickness and a channel. *Agave attenuata*, *Agave americana* and *Aloe maculata* (3 models, 448–1,180 triangles).
+  - *evergreen garden and hedge shrubs*, card shrubs too (8 models, 296–836 triangles): kohuhu, its dwarf ball, tobira, a broad-leaved and a box-leaved hebe, box, a clipped box ball and red robin.
+    - The two balls are *clipped*: their cards lie along the surface and carry a mosaic of leaves instead of a twig.
+    - Red robin's young red shoots are a seasonal part (`flower_photinia`), because red and green leaves show together, which a tint cannot do. A profile has one window, so its white flowers and the smaller flush after summer trimming are left out.
+    - Hebes are listed under *Veronica*, their accepted name. The bare genus gets no model, since it also holds the small speedwells.
+- **Low versions:** eighteen of the shrubs are over 300 triangles and have a `<name>_low` model (192–298 triangles): the same plant, textures and season, with fewer and larger cards. `models.json` ties it to the full one with `low_of`.
+  - *Why not the automatic twin* (`instancing.mid_model`, ADR 0101): that twin is a plain rounded crown on a trunk (58 triangles), meant for a tree seen from hundreds of metres. A garden shrub is seen from the footpath. Compared side by side, the twin loses the flowers, the leaves and the whole outline of a rosette. The twins are unchanged, and still serve the mid-range level.
+  - *How it is chosen:* a style or a taxon names only the full model. The placement picks the low one by distance or budget.
+- **Sizes in `models.json`:** every small plant has `size_m`, its real height and its footprint radius in metres, for spacing. A test holds it to the built model: the height within 8% (the outline is noisy), the radius within 1 cm. Shrubs over 1 m also have `"size": "tall"`, with its present meaning.
+- **Library check:** `instancing.check_small_plants` fails the build when a small plant has no size, or when a low version is over 300 triangles, lists a species, is in a size group, or points at a missing, low or variant model.
+- **Drawn cards:** the leaf, flower and head cards of both sets are drawn by the generator, in each species' own leaf shape and colours. They need no photo and no credit. A photo card can still replace one later.
+- **Colour:** the drawn cards carry the plant's own colour. A placement that tints them (ADR 0135 does not) would lose it, above all for pīngao.
+- **Seen in Cesium first:** the rough drawings hid four faults, all fixed before the owner saw the models.
+  - *Dark backs:* the viewer lights the back of a double-sided card nearly black. Shrub leaf cards are single-sided, as the tufts' are. A comparison on three shrubs showed no gain from back twins, so only the bush rose, which has no core, has them.
+  - *Dark grasses:* a drawn grass card's mean brightness now matches its reported colours, which were read off photos and already include the plant's own shade.
+  - *Prints above the plant:* textures repeat, so a card's opaque foot shows at its very tip. The new cards stop 2% short. The first fifteen tufts showed it too, and have the same fix since library 1.39.0 (`docs/evidence/small-plants/tufts-tips.png`).
+  - *Lost stalks:* a stalk needs to be about 10 texels wide to survive at a few metres.
+- **Flowers:** `flower_<id>` parts with a `grass-<id>` or `shrub-<id>` profile each. The windows are the reports' northern days counted from the summer solstice. Many exact days, sizes and colours are the reports' estimates, marked so there. Shrub windows may run to 300 days, like the grass heads.
+- **Leaves and seasons:** the leaves do not change yet, so the deciduous shrubs (the two roses, the two hydrangeas and guelder rose) stay green in winter. The owner asked about out-of-season forms when approving the set (hub #65); they are the next step.
+- **`plants` table:** seven names for the new grasses. No shrub has an entry, for the reason given above.
+- **Not included:** the creeping runners of pīngao, spinifex and kikuyu, which need a placement along a patch's edge; climbing plants, which need a wall.
+

@@ -70,6 +70,8 @@ def problems(built: dict, lock: dict, catalogue: dict) -> tuple[list[str], list[
     states = frozenset(m["name"] for m in TREE_MODELS if "state" in m)
     errors += inst.check_catalogue(catalogue, names, states)
     errors += taxa.check_plants(taxa.load_table(), TREE_MODELS)
+    built_tris = {n: int(m["triangles"]) for n, m in built["models"].items()}
+    errors += inst.check_small_plants(TREE_MODELS, built_tris)
     for name, entry in sorted(catalogue.get("models", {}).items()):
         tri = built["models"].get(name, {}).get("triangles")
         size = entry.get("size")
