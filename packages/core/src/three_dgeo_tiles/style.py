@@ -280,9 +280,12 @@ class Style:
     def pack_has_porch(self) -> bool:
         """Whether any look of the style's pack, or any landmark look that could apply,
         has a porch of a kind that is drawn, so that the porch renderer's version enters
-        the buildings fingerprint only then (ADR 0143)."""
+        the buildings fingerprint only then (ADR 0143). Always true under ``--style
+        auto``, where any pack may be chosen."""
         from three_dgeo_tiles.buildings.porch import KINDS
 
+        if self.pack_auto:  # ADR 0144: any pack of the library may be chosen
+            return True
         pid = self.pack_id
         if pid is None:
             return False
