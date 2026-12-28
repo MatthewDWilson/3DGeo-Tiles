@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.231.0] — 2026-12-28
+
+- Test: the exporter's crown-normal check (`test_crown_normals_export.py`) now also asserts that its rule equals `needles.crown_normals` on the shared sphere fixture (blend 1, 0.5 and 0), so the EZ-Tree export path and the generated forms cannot drift apart. No output changes.
+
 ## [0.230.0] — 2026-12-28
 
 - Needle forms, steps 1 and 2 (owner, hub #65, 28 Dec 03:42Z). The generated tree forms get the building blocks for fine needles: `needles.strands` (two-triangle strands along a shoot, v from base to tip, for m12's strand textures), `needles.cross_cluster` (crossed cards) and `needles.crown_normals` (leaf normals turned out from the crown centre, so a crown shades as one volume). A `models.json` entry may set `foliage_normals` (`{"mode": "crown", "blend": b}`): the build applies it to a generated model, and for an exported one checks that the export already applied the same mode and blend (the 0.228.0 exporter records it), so it is never applied twice. `build_model` now loads every library model for the vegetation stage and the gallery alike. No model sets the field yet: no output changes.
