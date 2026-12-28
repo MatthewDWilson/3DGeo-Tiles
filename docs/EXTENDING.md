@@ -166,7 +166,9 @@ Then run the tests `test_tree_library.py`, `test_taxa.py` and `test_instancing.p
    lock = json.loads(path.read_text())
    lock["version"] = fm.LIBRARY_VERSION
    lock["files"] = {m.bin_name: sha(m.blob) for m in map(inst.library_model, fm.all_models())}
-   lock["tables"] = {n: sha((fm.LIBRARY_DIR / n).read_bytes()) for n in ("countries.json", "signals.json")}
+   lock["tables"] = {
+       n: sha((fm.LIBRARY_DIR / n).read_bytes()) for n in ("countries.json", "signals.json")
+   }
    path.write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n")
    ```
 6. **Run the tests** `test_furniture_models.py` and `test_furniture_rules.py`.
