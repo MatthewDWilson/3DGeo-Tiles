@@ -44,6 +44,7 @@ from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import colour, landmarks, looks_colour
+from three_dgeo_tiles.buildings import eaves as eaves_mod
 from three_dgeo_tiles.buildings import geography as geo_mod
 from three_dgeo_tiles.buildings import parapet as parapet_mod
 from three_dgeo_tiles.buildings import porch as porch_mod
@@ -1018,6 +1019,8 @@ class Texturing:
     blank: tuple[float, float] | None = None  # of the shared facade texture (ADR 0078)
     #: ``buildings.walls`` (ADR 0078): fit the facade to the walls; None = metres.
     walls_cfg: Mapping[str, Any] | None = None
+    #: Gains one QA entry per building with a soffit and fascia (ADR 0147).
+    eaves: list[dict[str, Any]] | None = None
 
     def wall_for(self, group: str | None, variant: int | None = None) -> tuple[str, WallTexture]:
         """(primitive key, texture) of a building's walls: its group's variant (issue
@@ -1334,6 +1337,51 @@ def _porch_parts(
     return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.repeat(palette[part], 3, axis=0)
 
 
+def _eaves_parts(
+    row: Mapping[str, Any],
+    anchor: Anchor,
+    transformer: Any,
+    stats: list[dict[str, Any]] | None = None,
+) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
+    """ENU positions, normals and colours of the soffit and fascia under a template
+    building's roof overhang (ADR 0147), or None. The overhang is rebuilt from the
+    building's record (``reconstruction_params.template``: ``overhang_m`` and
+    ``overhang_kinds`` per rectangle edge), as the city model rebuilds the solid.
+    Drawing only, in the trim tone of the wall colour."""
+    raw = row.get("reconstruction_params")
+    params = json.loads(raw) if isinstance(raw, str) and raw else (raw or {})
+    t = params.get("template") if isinstance(params, Mapping) else None
+    amounts = [float(v) for v in (t or {}).get("overhang_m") or ()]
+    if not t or len(amounts) != 4 or max(amounts) <= 0.0 or row.get("_official"):
+        return None
+    fit = tpl_mod.fit_rectangle(row["geometry"])
+    if fit is None:
+        return None
+    fit = fit.scaled_to(float(row["geometry"].area))
+    base, form, pitch = float(row["base_elev_m"]), str(t["form"]), float(t["pitch_deg"])
+    party = [k == "party" for k in t.get("overhang_kinds") or ("none",) * 4]
+    ov = tpl_mod.placed_overhang(fit, base, float(t["eaves_m"]), form, pitch, max(amounts), party)
+    roof = tpl_mod.placed_solid(fit, base, float(t["eaves_m"]), form, pitch).roof
+    tris, part = eaves_mod.eaves_triangles(ov.strips, roof)
+    if not len(tris):
+        return None
+    if stats is not None:
+        stats.append(
+            {
+                "feature_id": row["feature_id"],
+                "soffit_triangles": int((part == eaves_mod.SOFFIT).sum()),
+                "fascia_triangles": int((part == eaves_mod.FASCIA).sum()),
+            }
+        )
+    p = nztm_to_enu(tris.reshape(-1, 3), anchor, transformer).reshape(-1, 3, 3)
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n = n / np.linalg.norm(n, axis=1, keepdims=True)
+    wall_rgba = row.get("facade_rgba") or colour.FACADE_RGBA
+    trim = looks_colour.shifted([v / 255 for v in wall_rgba[:3]], looks_colour.TRIM_DEFAULT)
+    rgba = np.asarray([*(round(255 * v) for v in trim), 255], dtype=np.uint8)
+    return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.tile(rgba, (3 * len(p), 1))
+
+
 def _balcony_parts(
     row: Mapping[str, Any],
     walls: FloatArray,
@@ -1567,6 +1615,14 @@ def _textured_tile_glb(
             d["fid"].append(np.full(len(po[0]), i, dtype=np.int64))
             d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(po[0]), 1)))
             d["col"].append(po[2])
+        ea = _eaves_parts(row, anchor, transformer, tx.eaves)
+        if ea is not None:  # ADR 0147: soffit and fascia, plain, in the trim tone
+            d = parts[wall_key]
+            d["pos"].append(ea[0])
+            d["nrm"].append(ea[1])
+            d["fid"].append(np.full(len(ea[0]), i, dtype=np.int64))
+            d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(ea[0]), 1)))
+            d["col"].append(ea[2])
         dp = _door_parts(row, door, anchor, transformer)
         if dp is not None:
             d = parts["doors"]
@@ -1961,6 +2017,11 @@ class BuildingsStage:
                 "version": TEMPLATE_VERSION,
                 "max_overhang": TEMPLATE_MAX_OVERHANG,
                 "min_rectangularity": tpl_mod.MIN_RECTANGULARITY,
+            }
+            extra["eaves"] = {  # ADR 0147: soffit and fascia under a template's overhang
+                "version": eaves_mod.EAVES_VERSION,
+                "fascia_m": eaves_mod.FASCIA_M,
+                "trim_default": looks_colour.TRIM_DEFAULT,
             }
             if style.pack_has_porch:  # ADR 0143: only where a look of the pack has one
                 extra["porch"] = {
@@ -2448,13 +2509,15 @@ class BuildingsStage:
         else:
             walls_cfg = None
 
+        eaves_qa: list[dict[str, Any]] = []
+
         def texturing(cell: Cell) -> Texturing | None:
             if wall_tex is None or cell.level != leaf:
                 return None
             wall, groups = wall_tex
             return Texturing(
                 wall.material, roof_plain, wall.bay_m, wall.storey_m, groups, roof_tex,
-                wall.blank, walls_cfg,
+                wall.blank, walls_cfg, eaves=eaves_qa,
             )  # fmt: skip
 
         # ADR 0137: parapets are drawn in the near tiles only, and only where a look asks.
@@ -2555,6 +2618,12 @@ class BuildingsStage:
                 "triangles": sum(e["triangles"] for e in porch_qa),
                 "triangles_max": max((e["triangles"] for e in porch_qa), default=0),
                 "by_building": sorted(porch_qa, key=lambda e: e["feature_id"]),
+            }
+        if eaves_qa:  # ADR 0147
+            qa["eaves"] = {
+                "buildings": len(eaves_qa),
+                "soffit_triangles": sum(e["soffit_triangles"] for e in eaves_qa),
+                "fascia_triangles": sum(e["fascia_triangles"] for e in eaves_qa),
             }
         if balcony_qa is not None:
             no_balcony: dict[str, int] = {}
