@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.244.1] — 2026-12-29
+
+- Documentation: a getting started guide (`docs/GETTING-STARTED.md`), run from start to finish on the Kaiapoi sample, with a source profile that reads the sample files; and an index of the decision records by topic (`docs/decisions/README.md`). No code changes.
+
 ## [0.244.0] — 2026-12-29
 
 - Nine French regional building style packs (workstream I). Building style library 0.42.0:
