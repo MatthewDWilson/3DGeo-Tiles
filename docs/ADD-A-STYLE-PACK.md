@@ -89,7 +89,7 @@ L=packages/core/src/three_dgeo_tiles/buildings/library
 $EDITOR $L/VERSION $L/CHANGELOG.md
 # 2. validate every pack against the schema and the cross-checks, and rewrite the lock
 pixi run python -m three_dgeo_tiles.buildings.packs --write-lock
-# 3. the pack tests
+# 3. the pack tests (several minutes)
 T=packages/core/tests/unit
 pixi run pytest -q -n 4 $T/test_building_packs.py $T/test_building_style_survey.py \
     $T/test_style_packs.py $T/test_landmarks.py $T/test_style_geography.py
