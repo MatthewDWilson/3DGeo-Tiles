@@ -164,3 +164,25 @@ def test_a_general_model_gives_way_to_its_country_model() -> None:
     assert fm.country_model("post_box", "NZ") == "post_box"
     assert fm.country_model("post_box_us", "FR") == "post_box_us"
     assert fm.country_model("bench", "FR") == "bench"
+
+
+@pytest.mark.parametrize("shape", sorted(fm.CAR_SHAPES))
+def test_car_keeps_its_size_and_two_materials(shape: str) -> None:
+    """ADR 0140: the reshaped car is as long, wide and tall as its shape says, has only
+    the paint and the dark material, and its bonnet slopes down to the nose."""
+    d = fm.CAR_SHAPES[shape]
+    m = fm.car(shape, "blue")
+    lo, hi = m.bounds
+    assert hi[2] - lo[2] == pytest.approx(d["l"], abs=1e-5)
+    assert hi[1] == pytest.approx(d["h"], abs=1e-5)
+    assert hi[0] - lo[0] == pytest.approx(d["w"] + 0.024, abs=1e-5)  # tyres 12 mm proud
+    assert [p.name for p in m.parts] == ["glass", "paint_blue"]
+    assert 150 < m.triangles <= 200
+    paint = next(p for p in m.parts if p.name == "paint_blue").positions
+    nose = paint[paint[:, 2] > d["l"] / 2 - 0.05]
+    assert nose[:, 1].max() < d["body"] - 0.15  # the nose is below the beltline
+    glass = next(p for p in m.parts if p.name == "glass").positions
+    windows = glass[glass[:, 1] > d["body"] - 1e-4]
+    # the windows lean in: narrower at the top than at the beltline
+    top = windows[windows[:, 1] > windows[:, 1].max() - 1e-4]
+    assert np.abs(top[:, 0]).max() < np.abs(windows[:, 0]).max() - 0.05

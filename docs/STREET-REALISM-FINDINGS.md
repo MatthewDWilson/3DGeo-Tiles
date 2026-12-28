@@ -268,6 +268,13 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Hatchbacks are over their weight.** At Porirua they are 39% against a weight of 30%, because they replace shapes too long for short mapped bays.
 - **Open question for the review:** whether any shipped style turns cars on.
 
+### Reshaped cars (ADR 0140, furniture library 0.7.0)
+
+- **Why:** the owner asked on 27 December 2026 for less boxy cars that stay generic.
+- **What changed:** a bonnet that slopes to a chamfered nose, a chamfered tail, windows between painted pillars, a chamfered roof edge, and eight-sided wheels in dark arches. Sizes, colours and the two materials are as before.
+- **Measured** (Christchurch 500 m, 28 cars): 182 or 186 triangles a car, from 70. The furniture layer grew from 445 KB to 556 KB. Validator clean.
+- **Limits:** still angular up close. The tyre and its arch share one dark material, so together they read as one large wheel. No lamps, mirrors or door lines.
+
 ## Water waves
 
 ### What it does

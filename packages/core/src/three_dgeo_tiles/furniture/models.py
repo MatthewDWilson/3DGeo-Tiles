@@ -613,41 +613,118 @@ CAR_SHAPES: dict[str, dict[str, float]] = {
 }
 CAR_COLOURS = ("white", "silver", "grey", "black", "blue", "red")
 WHEEL_M = 0.64  # tyre diameter
+WHEEL_SIDES = 8
+#: How far the bonnet's leading edge and the boot's trailing edge sit below the
+#: beltline, by shape (m). A van's short bonnet drops steeply; a ute's tray is level.
+CAR_NOSE_DROP = {"hatch": 0.14, "sedan": 0.13, "suv": 0.12, "ute": 0.10, "van": 0.28}
+CAR_TAIL_DROP = {"hatch": 0.0, "sedan": 0.06, "suv": 0.0, "ute": 0.12, "van": 0.0}
+_CAR_FLOOR_M = 0.20  # the underside
+_CAR_SILL_M = 0.34  # where the bumpers turn under
+_CAR_ROUND_M = 0.10  # the chamfer of the bonnet's and the boot's edge
+
+
+def _strip(
+    m: _Mesh,
+    lo0: Sequence[float],
+    lo1: Sequence[float],
+    hi0: Sequence[float],
+    hi1: Sequence[float],
+    breaks: Sequence[float],
+    materials: Sequence[str],
+) -> None:
+    """The flat quad lo0-lo1-hi1-hi0 (counter-clockwise from outside) cut across
+    into pieces at ``breaks`` (shares of its length), each in its own material."""
+    a0, a1, b0, b1 = (np.asarray(v, dtype=np.float64) for v in (lo0, lo1, hi0, hi1))
+    for t0, t1, mat in zip(breaks[:-1], breaks[1:], materials, strict=True):
+        quad = (a0 + t0 * (a1 - a0), a0 + t1 * (a1 - a0), b0 + t1 * (b1 - b0), b0 + t0 * (b1 - b0))
+        m.face(mat, np.stack(quad).tolist())
 
 
 def car(shape: str, colour: str) -> Model:
-    """A parked car: a body box, a cabin that narrows to a painted roof, and four
-    wheel boxes (70 triangles). Its
-    front is +z and it stands centred on the origin."""
+    """A parked car, generic and of no make (ADR 0116, reshaped in ADR 0140):
+
+    - a body with a bonnet that slopes down to a chamfered nose, a chamfered tail and
+      bumpers that turn under;
+    - a cabin of leaning windows between painted pillars, with a chamfered roof edge;
+    - four eight-sided wheels in dark wheel arches.
+
+    Two materials, the paint and one dark one for glass, tyres and arches. Its front
+    is +z and it stands centred on the origin."""
     d = CAR_SHAPES[shape]
     length, half = d["l"], d["w"] / 2
     paint = f"paint_{colour}"
     z0, z1 = -length / 2, length / 2
-    m = _Mesh()
-    m.box(paint, (-half, 0.22, z0), (half, d["body"], z1))
+    belt, top = d["body"], d["h"]
     c0, c1 = z0 + d["c0"] * length, z0 + d["c1"] * length
-    # The cabin narrows to the roof: four leaning glass faces and a painted top.
-    y0, y1, lean = d["body"], d["h"], 0.13
-    lo = [
-        (-half + 0.06, y0, c0),
-        (half - 0.06, y0, c0),
-        (half - 0.06, y0, c1),
-        (-half + 0.06, y0, c1),
+    nose, tail = belt - CAR_NOSE_DROP[shape], belt - CAR_TAIL_DROP[shape]
+    m = _Mesh()
+
+    # The body: a side profile (z, y), convex, counter-clockwise seen from -x, pushed
+    # across the car's width.
+    profile = [
+        (z0 + 0.06, _CAR_FLOOR_M),
+        (z1 - 0.06, _CAR_FLOOR_M),
+        (z1, _CAR_SILL_M),
+        (z1, nose - _CAR_ROUND_M),
+        (z1 - _CAR_ROUND_M, nose),
+        (c1, belt),
+        (c0, belt),
+        (min(z0 + _CAR_ROUND_M, c0), tail),
+        (z0, tail - _CAR_ROUND_M),
+        (z0, _CAR_SILL_M),
     ]
-    hi = [
-        (-half + 0.06 + lean, y1, c0 + d["r0"]),
-        (half - 0.06 - lean, y1, c0 + d["r0"]),
-        (half - 0.06 - lean, y1, c1 - d["r1"]),
-        (-half + 0.06 + lean, y1, c1 - d["r1"]),
-    ]
+    ring = [profile[0]]
+    for pt in profile[1:]:
+        if math.dist(pt, ring[-1]) > 1e-6:
+            ring.append(pt)
+    n = len(ring)
+    m.face(paint, [(-half, y, z) for z, y in ring])
+    m.face(paint, [(half, y, z) for z, y in reversed(ring)])
+    for k in range(n):
+        (za, ya), (zb, yb) = ring[k], ring[(k + 1) % n]
+        m.face(paint, ((half, ya, za), (half, yb, zb), (-half, yb, zb), (-half, ya, za)))
+
+    # The cabin: windows that lean in to a glass line, then a painted chamfer to the roof.
+    inset, lean, edge, drop = 0.06, 0.11, 0.05, 0.06
+    r0, r1 = d["r0"], d["r1"]
+    f = (top - drop - belt) / (top - belt)  # the glass line's share of the cabin's height
+
+    def rect(y: float, x: float, za: float, zb: float) -> list[tuple[float, float, float]]:
+        return [(-x, y, za), (x, y, za), (x, y, zb), (-x, y, zb)]
+
+    lo = rect(belt, half - inset, c0, c1)
+    mid = rect(top - drop, half - inset - lean, c0 + f * r0, c1 - f * r1)
+    hi = rect(top, half - inset - lean - edge, c0 + r0 + edge, c1 - r1 - edge)
+    side = ((0.0, 0.05, 0.47, 0.53, 0.95, 1.0), (paint, "glass", paint, "glass", paint))
+    end = ((0.0, 0.04, 0.96, 1.0), (paint, "glass", paint))
     for i in range(4):
         j = (i + 1) % 4
-        m.face("glass", (lo[j], lo[i], hi[i], hi[j]))
-    m.face(paint, (hi[3], hi[2], hi[1], hi[0]))
+        breaks, mats = end if i % 2 == 0 else side
+        _strip(m, lo[j], lo[i], mid[j], mid[i], breaks, mats)
+        m.face(paint, (mid[j], mid[i], hi[i], hi[j]))
+    m.face(paint, hi[::-1])
+
+    # Wheels: eight-sided, their axis across the car, standing 1 cm proud of a dark arch.
+    r = WHEEL_M / 2
+    ang = [2 * math.pi * k / WHEEL_SIDES for k in range(WHEEL_SIDES)]
     for zc in (z0 + 0.19 * length, z1 - 0.17 * length):
-        for side in (-1.0, 1.0):
-            x0, x1 = sorted((side * (half - 0.2), side * (half + 0.01)))
-            m.box("glass", (x0, 0.0, zc - WHEEL_M / 2), (x1, WHEEL_M, zc + WHEEL_M / 2))
+        for s in (-1.0, 1.0):
+            xo, xi = s * (half + 0.012), s * (half - 0.2)
+            rim = [(r + r * math.cos(a), zc + r * math.sin(a)) for a in ang]
+            if s < 0:  # counter-clockwise seen from outside
+                rim = rim[::-1]
+            m.face("glass", [(xo, y, z) for y, z in rim])
+            for k in range(WHEEL_SIDES):
+                (ya, za), (yb, zb) = rim[k], rim[(k + 1) % WHEEL_SIDES]
+                m.face("glass", ((xo, yb, zb), (xo, ya, za), (xi, ya, za), (xi, yb, zb)))
+            # the arch: the part of a wider circle that is above the floor
+            ra, xa = r + 0.07, s * (half + 0.004)
+            a0 = math.asin((_CAR_FLOOR_M - r) / ra)
+            arc = [a0 + (math.pi - 2 * a0) * k / 6 for k in range(7)]
+            arch = [(r + ra * math.sin(a), zc + ra * math.cos(a)) for a in arc]
+            if s > 0:
+                arch = arch[::-1]
+            m.face("glass", [(xa, y, z) for y, z in arch])
     return _model(f"car_{shape}_{colour}", m)
 
 
