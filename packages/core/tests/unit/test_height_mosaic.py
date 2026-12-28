@@ -86,3 +86,25 @@ def test_the_observed_footprint_follows_the_mask(tmp_path: object) -> None:
     fp = observed_footprint(path)
     assert fp.area == pytest.approx(50 * 40, rel=0.01)
     assert fp.bounds == pytest.approx((1000.0, 1960.0, 1050.0, 2000.0), abs=0.01)
+
+
+def test_a_feature_is_modelled_outside_the_observed_footprint(tmp_path: object) -> None:
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from shapely.geometry import box
+
+    from three_dgeo_tiles import provenance
+
+    d = Path(str(tmp_path))
+    (d / "observed_footprint.wkt").write_text(box(0, 0, 50, 40).wkt)
+    prep = SimpleNamespace(
+        dir=d, outputs={"observed_footprint": {"file": "observed_footprint.wkt"}}
+    )
+    fp = provenance.observed_footprint(prep)
+    lock = SimpleNamespace(entries=[])
+    assert provenance.modelled_at(fp, lock, "lidar", 10.0, 10.0) is False
+    assert provenance.modelled_at(fp, lock, "lidar", 80.0, 10.0) is True
+    assert provenance.observed_footprint(SimpleNamespace(dir=d, outputs={})) is None
+    modelled = SimpleNamespace(entries=[SimpleNamespace(role="lidar", version={"modelled": True})])
+    assert provenance.modelled_at(None, modelled, "lidar", 80.0, 10.0) is True
