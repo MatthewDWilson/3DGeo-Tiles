@@ -142,7 +142,7 @@ through the real viewer from in front of each door, left 0.224.0, right correcte
   door between two posts is not drawn.
 - **Validator:** 0 errors, 0 warnings. Buildings layer 1.585 MB to 1.595 MB
   (approximate, ADR 0016).
-- **Seen in the pictures:** SEEN_PLACEHOLDER
+- **Seen in the pictures:** at Christchurch 500 m (five doors seen head-on, 0.224.0 against this branch): the veranda has four posts and the glass double door is in the middle of its middle gap; each canopy sits just above its door and is centred on it; on glazed fronts the door is a glass double door in the glazing's tones; on the punched front the door stands in plain wall where a window was, and no door lies over a window. At Kaiapoi 4,129 of 4,253 doors are drawn on their wall; the other 124 (3%) have no bay where the door is and stay on the mapped footprint edge, as before.
 
 ## Limits
 
