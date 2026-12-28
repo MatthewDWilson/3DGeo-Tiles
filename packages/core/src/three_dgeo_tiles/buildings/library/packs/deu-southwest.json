@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "deu-southwest",
- "version": "0.1.1",
+ "version": "0.2.0",
  "region": "deu-southwest",
  "name": "Baden-Württemberg, Germany",
  "description": "Baden-Württemberg: white and pale rendered houses under steep red, brown and anthracite tiled gable roofs with moderate eaves; many small three-storey apartment houses with pitched roofs; Alemannic half-timber in the old cores; Black Forest farmhouses with huge half-hipped roofs, dark boarding and shingles. No slate and almost no brick.",
  "evidence": {
   "survey": "docs/reference/building-styles/DEU.md",
   "confidence": "low",
-  "note": "Every class row for this region is low confidence. The render share rests on the IWU survey's South part (85% single-leaf masonry, about 95% of it rendered); the weight of the small apartment house rests on the census share of buildings owned by owners' associations (16%, deu-1), which is an indirect sign only; the Black Forest farmhouse follows the survey's description (deu-21). Non-residential classes follow the national dataNWG pattern. Roof materials, all colours, windows, doors, porches, balconies and every tower look are judgement. Looks that also fit here are taken from national/deu.json and shared.json. No web request was made for this pack: it rests on the survey page and tables in the repository and on the writer's own knowledge. Nothing is measured from a built site and no person has checked it. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Every class row for this region is low confidence. The render share rests on the IWU survey's South part (85% single-leaf masonry, about 95% of it rendered); the weight of the small apartment house rests on the census share of buildings owned by owners' associations (16%, deu-1), which is an indirect sign only; the Black Forest farmhouse follows the survey's description (deu-21). Non-residential classes follow the national dataNWG pattern. Roof materials, all colours, windows, doors, porches, balconies and every tower look are judgement. Looks that also fit here are taken from national/deu.json and shared.json. No web request was made for this pack: it rests on the survey page and tables in the repository and on the writer's own knowledge. Nothing is measured from a built site and no person has checked it. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Ridge rise for unobserved buildings (library 0.39.0): Black Forest farmhouses keep their 45-50 degree roofs over 16-18 m depths (about 9-10 m of roof; DEU.md), so farm buildings may rise 10 m and houses 8 m before the pitch is lowered; the value is the compiler's, from the survey's pitches and the looks' typical sizes."
  },
  "no_lidar": {
   "detached_house": {
@@ -26,7 +26,8 @@
    "pitch_deg": [
     30,
     50
-   ]
+   ],
+   "max_ridge_rise_m": 8.0
   },
   "attached_house": {
    "storeys": {
@@ -134,7 +135,8 @@
    "pitch_deg": [
     40,
     50
-   ]
+   ],
+   "max_ridge_rise_m": 10.0
   },
   "outbuilding": {
    "storeys": {
