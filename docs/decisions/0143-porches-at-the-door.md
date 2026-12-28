@@ -54,7 +54,7 @@ branch (with, the entrance limits of point 6 included). Validator: 0 errors, 0 w
 | Not drawn | 50 not clear, 5 too low, 1 too narrow |
 | Triangles added | 586 in all, at most 50 on one building |
 | Posts | 12 |
-| Widths | 44 canopies of 2.2 to 4.5 m (30 at the 4.5 m limit); verandas 12 m, 12 m and 2.2 m |
+| Widths | all 46 canopies 2.2 to 4.5 m (30 at the 4.5 m limit); verandas 12 m, 12 m and 2.2 m |
 
 - **The 50 "not clear":** every one touches a neighbouring footprint, and 42 have under
   a quarter of their outline free. They are units inside a row or block whose door
