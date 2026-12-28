@@ -1,0 +1,79 @@
+{
+ "_note": "Nothofagus small: ñire (N. antarctica), a young cultivated tree about 8.7 m, deciduous. EZ-Tree 1.1.0 'Oak Medium' + these overrides (deciduous growth mode), seed 12345, units metres. A short trunk (radius 0.13, about 0.24 m at the base) dividing at about 0.6 m into 3 near-vertical stems (22 deg; TSO 'several near-vertical main stems'), each with 9 level side branches (62 -> 55 deg) of 1.6 m and short twigs; 10 leaf cards per twig. Leaf card = the upper flowering branch of Hooker's Flora Antarctica Plate CXXIII (leaf about 0.10 of the card, true card about 0.20 m); 0.30 m draws leaves about 3.0 cm (+50% on 2 cm, the mid of 1-3 cm). 11,176 triangles (2,376 branches + 8,800 leaves); H 8.7 m; leaf-extent width 5.9 m (H/W 1.49); corrected side cover 0.78 (an open crown: TSO 'crisp tiers of tiny, quite sparse foliage'), 0.60 hull. Variant s5 in work/ov.",
+ "type": "deciduous",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 1.8,
+   "1": 5,
+   "2": 1.6,
+   "3": 0.8
+  },
+  "start": {
+   "1": 0.35,
+   "2": 0.15,
+   "3": 0.1
+  },
+  "angle": {
+   "1": 22,
+   "2": 55,
+   "3": 45
+  },
+  "children": {
+   "0": 3,
+   "1": 9,
+   "2": 4
+  },
+  "radius": {
+   "0": 0.13,
+   "1": 0.55,
+   "2": 0.5,
+   "3": 0.6
+  },
+  "sections": {
+   "0": 4,
+   "1": 4,
+   "2": 2,
+   "3": 1
+  },
+  "segments": {
+   "0": 6,
+   "1": 5,
+   "2": 3,
+   "3": 3
+  },
+  "taper": {
+   "0": 0.6,
+   "1": 0.75,
+   "2": 0.7,
+   "3": 0.7
+  },
+  "gnarliness": {
+   "0": 0.08,
+   "1": 0.12,
+   "2": 0.15,
+   "3": 0.1
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.006
+  }
+ },
+ "leaves": {
+  "count": 10,
+  "size": 0.3,
+  "start": 0.0,
+  "angle": 55,
+  "sizeVariance": 0.3
+ }
+}

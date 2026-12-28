@@ -495,8 +495,62 @@
   "fji-country": {
    "iso3166_1": "FJ"
   },
+  "fra-auvergne-rhone-alpes": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-ARA"
+   ]
+  },
+  "fra-brittany": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-BRE"
+   ]
+  },
   "fra-country": {
    "iso3166_1": "FR"
+  },
+  "fra-grand-est": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-GES"
+   ]
+  },
+  "fra-hauts-de-france": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-HDF"
+   ]
+  },
+  "fra-ile-de-france": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-IDF"
+   ]
+  },
+  "fra-normandy": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-NOR"
+   ]
+  },
+  "fra-nouvelle-aquitaine": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-NAQ"
+   ]
+  },
+  "fra-occitanie": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-OCC"
+   ]
+  },
+  "fra-provence": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-PAC"
+   ]
   },
   "gbr-london": {
    "iso3166_1": "GB",
