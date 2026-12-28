@@ -47,6 +47,8 @@ Then build with `--style path/to/my-style.json`. The pack id is the file name in
    - `source_ids`: the sources behind it.
 2. **Copy the country pack** to `packs/<region_id>.json`, and set `id`, `region`, `name` and `description`.
 3. **Change what differs** from the country: usually the wall and roof materials and colours of houses, the share of each look, and the `no_lidar` storeys and roof forms.
+   - **Steep, deep roofs:** template roofs on buildings without LiDAR rise at most 6 m above the eaves before their pitch is lowered. Where your region's deep buildings really keep steep roofs, such as Black Forest farmhouses, set `no_lidar.<class>.max_ridge_rise_m` (2–25 m) and say why in `evidence.note`.
+   - **Eaves:** give every look `roof.eaves_m`, the overhang in metres: 0 for flat roofs, about 1.2–1.4 m for Alpine chalets.
 4. **Keep the eight classes:**
    - `detached_house`, `attached_house`, `apartment_block`;
    - `shop_office_lowrise`, `commercial_midrise`, `tower`;
