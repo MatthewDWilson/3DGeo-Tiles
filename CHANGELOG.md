@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.252.0] — 2026-12-29
+- Each building's `style_choices` records `pack_version` next to `pack`: the version of the style pack it was drawn from, so a tile can be traced to the exact pack (ADR 0149, approved by the owner on hub #65). Buildings `algorithm_version` 27.
+
 ## [0.247.1] — 2026-12-29
 
 - Fix: the season slider shows long flowering seasons in full. It could not hold a window that starts or ends more than 127 days from the solstice, so pampas, toetoe, marram, little bluestem and several of the new shrubs lost their flowers or seed heads too early. Only the viewer changes: existing products need no rebuild.

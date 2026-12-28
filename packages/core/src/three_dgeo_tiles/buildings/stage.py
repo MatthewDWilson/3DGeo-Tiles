@@ -297,6 +297,7 @@ def _pack_look(
     if porch and porch.get("kind") in porch_mod.KINDS:  # ADR 0143; no draw, so no stream
         choices["porch"] = porch_choice(porch, look.get("trim"), facade, roof)
     choices["pack"] = style.pack_id
+    choices["pack_version"] = style.pack_version  # ADR 0149: the exact pack
     choices["look"] = str(look["id"])
     choices["wall_material"] = str(look["wall"]["material"])
     return facade, roof
@@ -2103,7 +2104,8 @@ class BuildingsStage:
     # 23: archetypes (ADR 0075)
     # 24: the building register (ADR 0076)
     # 25: roof texture rule matched with the archetype (ADR 0077)
-    algorithm_version = "26"  # 26: facades fitted to the walls (ADR 0078)
+    # 26: facades fitted to the walls (ADR 0078); 27: style_choices.pack_version (ADR 0149)
+    algorithm_version = "27"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
