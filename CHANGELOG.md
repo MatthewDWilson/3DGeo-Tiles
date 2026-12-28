@@ -2,9 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.239.0] — 2026-12-29
+## [0.240.0] — 2026-12-29
 
 - Tree library 1.37.0 (taxa 1.27.0): genus fixes for 25 common names, misspellings and segregate genera that OpenStreetMap trees carry as their `genus` (Mango, Birch, Linden, Ash, Elm, *Thuya*, *Hedlundia* and others), so about 3,900 tagged trees that resolved to nothing get their genus's model or crown form. No model changes.
+
+## [0.239.0] — 2026-12-29
+
+- Soffit and fascia under a template roof's overhang (workstream H, ADR 0147; with the Phase 2 agent's overhang, ADR 0115 amendment): in textured near tiles each overhang is closed from below by a raked soffit and gets a 0.18 m fascia, or a bargeboard on a verge, in the trim tone. Basel: 561 of 2,013 buildings, 11,528 triangles, buildings layer +3.4%. Drawing only; default products have no templates and are unchanged. Builds with a style pack rebuild the buildings stage once.
 
 ## [0.238.0] — 2026-12-29
 
