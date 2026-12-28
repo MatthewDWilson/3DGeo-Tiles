@@ -184,7 +184,7 @@ def mapped_items(
 
 #: Version of the sign placement (ADR 0121). It enters the furniture fingerprint only
 #: where a style sets ``furniture.signs``.
-SIGNS_VERSION = "2"  # 2: never in another street's carriageway
+SIGNS_VERSION = "3"  # 2: never in another street's carriageway; 3: outwards on a short part
 
 #: A mapped sign further than this from every street centreline is left out (m).
 SIGN_SNAP_M = 2.0
@@ -194,6 +194,9 @@ SIGN_SNAP_M = 2.0
 #: :data:`CLEAR_BACK_M`; with no clear place it is left out.
 CLEAR_STEP_M = 0.5
 CLEAR_BACK_M = 20.0
+#: With no clear place back along its road (a short street part between two
+#: junctions), it moves outwards from its first place instead, at most this far (m).
+CLEAR_OUT_M = 10.0
 
 
 def _beside(
@@ -218,9 +221,10 @@ def _beside_clear(
 ) -> tuple[float, float, tuple[float, float]] | None:  # fmt: skip
     """:func:`_beside`, moved back along ``line`` (against the way those drivers
     travel, so away from the junction ahead of them) until it is at least half the
-    setback from every carriageway of ``surfaces``; None where no place within
-    :data:`CLEAR_BACK_M` is clear. The side and the facing stay those of the road at
-    the place found."""
+    setback from every carriageway of ``surfaces``. Where no place within
+    :data:`CLEAR_BACK_M` is clear, or the line ends first, it moves outwards from its
+    first place by up to :data:`CLEAR_OUT_M`; None where that finds none either. The
+    side and the facing stay those of the road at the place found."""
     place = _beside(line, d, forward, width, setback, keep)
     if surfaces is None or place is None:
         return place
@@ -237,6 +241,10 @@ def _beside_clear(
         if not 0.0 <= dk <= length:
             break
         place = _beside(line, dk, forward, width, setback, keep)
+        if place is not None and not blocked(place):
+            return place
+    for k in range(1, int(CLEAR_OUT_M / CLEAR_STEP_M) + 1):
+        place = _beside(line, d, forward, width, setback + k * CLEAR_STEP_M, keep)
         if place is not None and not blocked(place):
             return place
     return None
@@ -405,7 +413,7 @@ def gate_items(
 
 #: Version of the signal placement (ADR 0122). It enters the furniture fingerprint only
 #: where a style sets ``furniture.signals``.
-SIGNALS_VERSION = "2"  # 2: never in another street's carriageway
+SIGNALS_VERSION = "3"  # 2: never in another street's carriageway; 3: as the signs
 
 #: A street part ends at a junction signal when its end is within this of the point (m).
 SIGNAL_NODE_M = 3.0

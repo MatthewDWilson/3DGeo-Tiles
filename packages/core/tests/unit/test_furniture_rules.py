@@ -560,3 +560,20 @@ def test_a_shelter_across_a_raised_footpath_edge_moves_off_the_path() -> None:
     clear = replace(shelter, y=12.0)
     assert rules.off_raised_paths([clear], path, blocked) == [clear]
     assert rules.off_raised_paths([shelter], Polygon(), blocked) == [shelter]
+
+
+def test_a_sign_on_a_short_street_part_moves_outwards() -> None:
+    """Kaiapoi, 29 December 2026: 6 of 17 signals were left out, because the short
+    street part between two junctions ended before a place back along it was clear."""
+    line = LineString([(0, 0), (6, 0)])  # a 6 m part, 7 m wide, running east
+    # a slip road beside it covers the first place and every place back along it
+    slip = LineString([(-5, 5), (11, 5)]).buffer(2.0, cap_style="flat")
+    surfaces = shapely.union_all([line.buffer(3.5, cap_style="flat"), slip])
+    first = rules._beside(line, 5.0, True, 7.0, 1.0, 1.0)
+    assert first is not None and first[:2] == pytest.approx((5.0, 4.5))
+    x, y, way = rules._beside_clear(line, 5.0, True, 7.0, 1.0, 1.0, surfaces)  # type: ignore[misc]
+    assert (x, way) == (pytest.approx(5.0), (1.0, 0.0))
+    assert y == pytest.approx(7.5)  # the first place 0.5 m beyond the slip road's far edge
+    assert shapely.distance(surfaces, Point(x, y)) >= 0.5 - 1e-9
+    # with roads everywhere it is still left out
+    assert rules._beside_clear(line, 5.0, True, 7.0, 1.0, 1.0, box(-50, -50, 50, 50)) is None
