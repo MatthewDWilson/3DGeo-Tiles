@@ -417,6 +417,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "pandanus_models.py",
         "malaysia_models.py",
         "grass_models.py",
+        "shrub_models.py",
     }
     # ADR 0095: the far season codes re-run seasonal products only
     assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
@@ -478,6 +479,7 @@ def test_detail_models_are_data() -> None:
             or grouped
             or by_shape
             or m.get("variant_of")
+            or m.get("low_of")
         ), m["name"]
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
@@ -1342,7 +1344,8 @@ def test_flower_needs_its_part_and_a_blossom_window(tmp_path: Path) -> None:
     assert grass <= inst.FLOWER_KINDS
     profiles = inst.flower_profiles()
     assert profiles["cassia_fistula"] == "cassia-fistula"
-    assert all(v.startswith("grass-") for k, v in profiles.items() if k != "cassia_fistula")
+    small = {k: v for k, v in profiles.items() if k != "cassia_fistula"}
+    assert all(v.startswith(("grass-", "shrub-")) for v in small.values())
     flower_mats = {k for k in inst.MATERIALS if k.startswith(inst.FLOWER_PREFIX)}
     assert flower_mats == {inst.FLOWER_PREFIX + k for k in shipped}
     flower_tex = [k for k in inst.texture_files().files if k.startswith(inst.FLOWER_PREFIX)]
