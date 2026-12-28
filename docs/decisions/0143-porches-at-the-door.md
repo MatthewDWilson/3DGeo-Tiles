@@ -1,6 +1,6 @@
 # ADR 0143: porches, verandas, canopies and arcades at the door
 
-- **Status:** proposed (workstream H, facade detail, third part; stacked on ADR 0139)
+- **Status:** accepted (workstream H, facade detail, third part; the owner approved the merge on hub #65, 28 December 2026, with porches held to the entrance area)
 - **Date:** 28 December 2026
 
 ## Context

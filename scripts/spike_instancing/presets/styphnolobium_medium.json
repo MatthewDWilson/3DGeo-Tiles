@@ -1,0 +1,79 @@
+{
+  "_note": "Japanese pagoda tree, mature street or park tree (Styphnolobium japonicum, syn. Sophora japonica, at about 15 m): EZ-Tree 'Oak Medium' (deciduous growth mode) with a short, stout trunk (clear stem about 0.17 of the height, DBH about 0.028 x H = 0.42 m at 15 m), 9 large ascending-spreading limbs at 52 degrees from about a quarter of the height, 6 branches per limb and 5 twigs per branch, a slight upward force, and 5 spray cards per twig (each card a leafy shoot of four pinnate leaves, size 2.8 = 0.70 m at 15 m): a broad, rounded dome about as wide as tall (H : crown width 1.08), widest at about half the height, fine-textured and fairly dense (genus batch, top-100 batch A). Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 52,
+      "2": 50,
+      "3": 45
+    },
+    "children": {
+      "0": 9,
+      "1": 6,
+      "2": 5
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.015
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.12
+    },
+    "length": {
+      "0": 26,
+      "1": 22,
+      "2": 8,
+      "3": 4
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.26,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.05,
+      "1": -0.05,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 2.8,
+    "angle": 50,
+    "start": 0.1,
+    "sizeVariance": 0.3
+  }
+}

@@ -448,6 +448,10 @@ for (const arg of presets) {
     const files = {};
     for (const a of ['position', 'normal', 'uv']) {
       const arr = Float32Array.from(g.attributes[a].array);
+      // glTF puts v = 0 at the image's top row; three.js (flipY) at its bottom. EZ-Tree's leaf
+      // quad has v = 0 at the stem, and the leaf textures have the stem at the bottom, so the
+      // leaves part is written as 1 - v (tree library 1.32.0; before, leaves drew upside down).
+      if (part === 'leaves' && a === 'uv') for (let k = 1; k < arr.length; k += 2) arr[k] = 1 - arr[k];
       const f = `${name}.${part}.${a}.bin`;
       writeFileSync(join(outDir, f), Buffer.from(arr.buffer));
       files[a] = f;

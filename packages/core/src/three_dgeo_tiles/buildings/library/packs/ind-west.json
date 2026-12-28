@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "ind-west",
- "version": "0.1.2",
+ "version": "0.2.0",
  "region": "ind-west",
  "name": "West India: Gujarat and Maharashtra",
  "description": "Gujarat, Maharashtra and Dadra and Nagar Haveli and Daman and Diu: plastered brick houses under flat concrete roofs, Mangalore-tiled houses on the Konkan coast, chawls, dense informal rows and Ahmedabad's pols, the most shared and informal dwellings in India, and Mumbai's residential towers.",
@@ -3922,5 +3922,117 @@
     }
    }
   ]
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "temple-south-asia",
+   "match": {
+    "building": [
+     "temple",
+     "shrine"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "temple-south-asia",
+    "label": "South Asian Hindu temple",
+    "weight": 1.0,
+    "eras": "600-now",
+    "note": "Whitewash, cream and painted stucco or granite, with flat-roofed halls (mandapam); the towers (gopuram, shikhara) come from the LiDAR shape, not the look. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours from the Commons photo check of the generic look (refs lm-temple), the readings for this region, with judgement.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ece8df",
+       "weight": 0.35
+      },
+      {
+       "colour": "#bfae92",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d2c47e",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a948a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6488a4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a35a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 5.0,
+     "width": 0.2,
+     "height": 0.3,
+     "sill_m": 1.5,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3628",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c08a2e",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "plain_clay_tile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9c8c8a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ece8df",
+       "weight": 0.3
+      },
+      {
+       "colour": "#94664a",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   }
+  }
+ ]
 }

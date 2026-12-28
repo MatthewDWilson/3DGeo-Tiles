@@ -73,7 +73,13 @@ A road split from one way inherits that way's tags on each part.
 
 **Where the mapped lane count does not fit the measured width** (four lanes on a 6 m road), the width is kept, the lanes are not drawn too narrow, and the mismatch is counted in QA.
 
-**This part follows in a second pull request,** after the parking strips (ADR 0129, PR #233) are merged, because it changes the code they add. The first pull request adds the source and the two tables.
+The fields are set only where the style has parking strips on, because the strip rule is all that reads them. A product without strips is unchanged by the source.
+
+A mapped lane count that would need lanes narrower than 2.5 m is the mismatch: it is set aside and counted as `lanes_too_many`.
+
+**On a road with a strip,** `reconstruction_method` says "kerbside parking strip where OpenStreetMap maps parking, width by rule" where a side with a strip has mapped parking, and "by rule" otherwise. A road that read a lane count or a parking tag lists `osm.way_tags` in its `licence_refs`.
+
+**This part is a second pull request,** after the parking strips (ADR 0129, PR #233) and the source (PR #234), because it changes the code they add. It waits for the owner's look, because it changes the markings of products that have strips on and a lock with the source.
 
 ### QA
 
@@ -111,6 +117,22 @@ Spike on 26 December 2026 against the main Overpass instance, for the Kaiapoi bo
 - **Default or opt-in is the owner's decision** (see the pull request). The source is listed in no shipped profile until he decides.
 - **Tags can disagree with the Overture geometry** where a way was edited after the Overture release. The QA counts say how often.
 
+## Considered later: QLever (27 December 2026)
+
+The owner asked on hub #41 whether QLever (a SPARQL engine from the University of Freiburg, Apache 2.0, with a public copy of the whole of OpenStreetMap at `https://qlever.dev/osm-planet`) is useful.
+
+- **Tried:** all railway stations worldwide, 104,319, in 1.6 seconds; roads with a lane count and their geometry in a few blocks of Christchurch in 1.0 second. No key or account.
+- **Used for analysis only:** worldwide and per-country tag counts, finding test sites, and survey statistics for style packs. Overpass times out on these.
+- **Not a build source:**
+  - **No dated query.** The public copy is rebuilt weekly from the planet file, can be up to two weeks old, and cannot be asked for an earlier date, so the replay this ADR depends on is not possible.
+  - **Service level.** A university research service with no guarantee; its notes give a timeout of at least 600 seconds and ask heavy users to run their own copy.
+  - **Running our own copy of the planet** needs about 60 GB of memory, 1.5 TB of disk and 20 hours, against 36 GB on the development workstation.
+- **Before it could become a second adapter** (the Phase 2 agent's points):
+  - a way to pin a snapshot by date or hash;
+  - the terms of the hosted endpoint, read in full;
+  - the size of a country-sized index;
+  - a cached response that holds geometry and tags only, with no contributor metadata.
+
 ## Results
 
 Christchurch 500 m, built on 27 December 2026 from a lock with the source added (`3dgeo-tiles sources add osm.way_tags`). The product passes QA and the validator (0 errors, 0 warnings).
@@ -133,3 +155,18 @@ Christchurch 500 m, built on 27 December 2026 from a lock with the source added 
 - A way is returned for the nodes it has inside the query box, so a way that only crosses the edge of the area was missed. The box is now 100 m wider than the halo (`pad_m`).
 
 **Not done here:** the comparison of a whole product with and without the source, layer by layer. The two builds on the workstation reused stage outputs cached by different versions of the code, so their difference says nothing. The claim rests on the unchanged fingerprint and on the tests.
+
+### The transport stage reading the tags (second pull request)
+
+Christchurch 500 m, strips on, built without the source and with it. Validator: 0 errors, 0 warnings.
+
+| | Roads with strips | Length with strips | Too narrow |
+|---|---|---|---|
+| By rule only | 4 | 690 m | 0 m |
+| With mapped tags | 3 | 570 m | 120 m |
+
+- **One street lost its strips:** 120 m whose mapped lane count leaves less than 2 m a side.
+- **Tags read:** 427 of 437 roads and paths found their way. 51 took a mapped lane count, and 1 a parking tag on each side.
+- **Lane counts set aside:** 7, where the count would need lanes narrower than 2.5 m. All are on streets that were not measured, so their width is the class width.
+- **Credit:** 28 roads inside the area list `osm.way_tags` in `licence_refs`.
+- **Not seen at this site:** a strip removed or kept by a mapped parking tag. Only one road has one. The rule is covered by unit tests.

@@ -1,6 +1,6 @@
 # ADR 0137: Crenellated parapets on flat roof parts
 
-- **Status:** proposed (the first part of facade detail, ADR 0115 step 4; the field and its limits were agreed in ADR 0133; the merge waits for the owner's look, because it adds geometry to the buildings of products that match a landmark look with a parapet).
+- **Status:** accepted (the first part of facade detail, ADR 0115 step 4; the field and its limits were agreed in ADR 0133; the owner approved the merge on hub #65, 28 December 2026).
 - **Date:** 27 December 2026
 - **Workstream:** H (street-level realism)
 
@@ -75,6 +75,8 @@ Draw the parapet as extra wall triangles when the near building tile is written.
 | Extra triangles | 22,654 |
 | Buildings layer | 1,527 KB to 1,908 KB (+381 KB, which also holds the change of look) |
 | Buildings stage time | 77.5 s to 78.2 s |
+
+**A caveat on the sizes (added 28 December 2026):** the two builds compared here ran the building reconstruction separately, and roofer is not bit-reproducible (ADR 0016). Two runs of the same inputs differed by about 18 kB in one tile when measured later. So the byte figures are approximate to a few per cent of the difference; the counts of buildings and triangles, and the validator results, are exact.
 
 - **Cost:** about 17 KB per 1,000 triangles in the compressed tiles, so a building at the cap costs under 70 KB.
 - **Close views inspected** (5 buildings, from the street and from 34 m; `docs/evidence/street-realism/parapets/pairs.jpg`):

@@ -1,6 +1,6 @@
 # ADR 0139: Balconies on the street front
 
-- **Status:** proposed (the second part of facade detail, ADR 0115 step 4; the fields were agreed in the ADR 0115 amendment of 27 December 2026; the merge waits for the owner's look, because it adds visible detail to the buildings of every product that names a style pack).
+- **Status:** accepted (the second part of facade detail, ADR 0115 step 4; the fields were agreed in the ADR 0115 amendment of 27 December 2026; the owner approved the merge on hub #65, 28 December 2026).
 - **Date:** 27 December 2026
 - **Workstream:** H (street-level realism)
 
@@ -115,6 +115,8 @@ Christchurch, the 500 m central square (142 buildings), built twice with the sam
 | Largest buildings tile, bytes | 407,736 | 439,824 (+7.9%) |
 | Buildings stage, seconds | 71.0 | 70.9 |
 | Validator | 0 errors, 0 warnings | 0 errors, 0 warnings |
+
+**A caveat on the sizes (added 28 December 2026):** the two builds compared here ran the building reconstruction separately, and roofer is not bit-reproducible (ADR 0016). Two runs of the same inputs differed by about 18 kB in one tile when measured later. So the byte figures are approximate to a few per cent of the difference; the counts of buildings and triangles, and the validator results, are exact.
 
 - The cap holds: no building is over 2,000 triangles, and towers fall back to one full-width balcony a storey.
 - The largest tile grows by 32 KB, so the cap of 2,000 stays as it is.

@@ -47,7 +47,7 @@ Nothing in the pipeline assumes a country (ADR 0079). Every source profile names
        --style styles/canterbury.json --output build/
    pixi run 3dgeo-tiles serve build/riccarton
    ```
-   - **Style:** styles are opt-in. Without `--style` you get `styles/default.json`; the regional ones are listed in `styles/`.
+   - **Style:** styles are opt-in. Without `--style` you get `styles/default.json`; the regional ones are listed in `styles/`. A style can also name a regional building style pack; see `docs/ADD-A-STYLE-PACK.md`.
    - **Repeat a build:** pass `--lock $THREEDGEO_DATA_DIR/work/riccarton/resolve/source_lock.json` to `acquire` and `build`.
 
 ## B. A new area in a supported region

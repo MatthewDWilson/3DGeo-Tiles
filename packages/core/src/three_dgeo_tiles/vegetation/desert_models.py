@@ -220,6 +220,6 @@ def ocotillo(seed: int = 13) -> Model:
             n = np.cross(s, UP)
             n = n / (vm.norm(n) or 1.0)
             b.add("leaves_fine", quad, np.tile(n, (4, 1)),
-                  np.array([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]),
+                  np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]]),  # base at the bottom
                   np.array([[0, 1, 2], [0, 2, 3]]))  # fmt: skip
     return b.model("ocotillo", f"three_dgeo_tiles.vegetation.desert_models.ocotillo(seed={seed})")

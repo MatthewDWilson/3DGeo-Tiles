@@ -124,9 +124,35 @@ class FurnitureStage:
     algorithm_version = "1"
     writes_tileset = True
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
+    #: ADR 0134: the bays of the kerbside parking strips, where the transport stage
+    #: drew any. Counted in the fingerprint by content, and only when it exists.
+    optional_upstream_outputs: Mapping[str, str] = {"transport": "parking_bays"}
     lock_roles: tuple[str, ...] = ("infrastructure",)
     config_key = "furniture"
     style_sections: tuple[str, ...] = (SECTION, "road")
+
+    def side_tables_wanted(self, ctx: BuildContext) -> bool:
+        """Whether this build reads the kerbside bays: only with the style's
+        ``furniture.parked_cars.kerbside`` (ADR 0134)."""
+        if not enabled(ctx):
+            return False
+        cars_spec = style_of(ctx).section(SECTION).get("parked_cars") or {}
+        return cars_spec.get("kerbside") is not None
+
+    @staticmethod
+    def _kerbside_bays(transport: StageResult | None) -> list[cars.Bay]:
+        """The bays of the kerbside parking strips the transport stage drew (ADR 0134);
+        none where it drew no strips."""
+        if transport is None or "parking_bays" not in transport.outputs:
+            return []
+        import pyarrow.parquet as pq
+
+        t = pq.read_table(transport.dir / transport.outputs["parking_bays"]["file"]).to_pydict()
+        rects = shapely.from_wkb(t["geometry"])
+        return [
+            (str(key), rect, cars.KERBSIDE, (float(fx), float(fy)))
+            for key, rect, fx, fy in zip(t["bay"], rects, t["facing_x"], t["facing_y"], strict=True)
+        ]
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
         """The model library, only when the style asks for furniture."""
@@ -231,15 +257,14 @@ class FurnitureStage:
         car_kinds: dict[str, str] = {}
         car_spec = spec.get("parked_cars")
         if car_spec:  # ADR 0116
-            placed, car_kinds = cars.parked_cars(
-                cars.bays(
-                    *self._car_parks(feats, halo, cars.bay_spec(car_spec)["obstacle_m"]),
-                    car_spec,
-                    car_spec.get("bays", "mapped") == "mapped_and_generated",
-                ),
+            all_bays = cars.bays(
+                *self._car_parks(feats, halo, cars.bay_spec(car_spec)["obstacle_m"]),
                 car_spec,
-                aoi,
+                car_spec.get("bays", "mapped") == "mapped_and_generated",
             )
+            if car_spec.get("kerbside") is not None:  # ADR 0134
+                all_bays += self._kerbside_bays(upstream.get("transport"))
+            placed, car_kinds = cars.parked_cars(all_bays, car_spec, aoi)
             items += placed
         # Wires between the mapped poles that are placed (ADR 0123). A pole that carries
         # wires turns its cross-arm across the line.

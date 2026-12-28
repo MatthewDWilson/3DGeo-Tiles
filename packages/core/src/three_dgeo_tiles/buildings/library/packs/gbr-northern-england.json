@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "gbr-northern-england",
- "version": "0.2.0",
+ "version": "0.2.1",
  "region": "gbr-northern-england",
  "name": "Northern England",
  "description": "North East, North West and Yorkshire and the Humber: long red-brick by-law terraces under Welsh slate, soot-darkened gritstone terraces and mills in the Pennine towns, brick and pebbledash semis, stone farmsteads with stone-slate roofs.",
@@ -2162,7 +2162,8 @@
      "castle"
     ],
     "historic": [
-     "castle"
+     "castle",
+     "city_gate"
     ]
    },
    "exclude": {

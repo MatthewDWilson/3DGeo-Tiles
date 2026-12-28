@@ -143,7 +143,55 @@ def test_without_the_source_nothing_is_written_and_the_fingerprint_is_unchanged(
         return SimpleNamespace(source_id=doc["source_id"], role=role, model_dump=lambda mode: doc)
 
     plain = SimpleNamespace(lock=SimpleNamespace(entries=[entry("buildings"), entry("transport")]))
-    before = tuple(r for r in FeaturesStage.lock_roles if r != "osm_tags")
+    before = tuple(r for r in FeaturesStage.lock_roles if not r.startswith("osm_"))
     assert _lock_inputs(plain, FeaturesStage.lock_roles) == _lock_inputs(plain, before)
     locked = SimpleNamespace(lock=SimpleNamespace(entries=[*plain.lock.entries, entry("osm_tags")]))
     assert len(_lock_inputs(locked, FeaturesStage.lock_roles)) == 3
+
+
+def test_boundary_pieces_merge_cells_with_the_same_codes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from three_dgeo_tiles.features.stage import _boundary_table
+
+    monkeypatch.setenv("THREEDGEO_REGION", "nz")
+    crs.set_region("nz")
+    box = [172.60, -43.40, 172.70, -43.30]
+    # two meridians cut the box into three cells; the outer two are the same country
+    ways = [{"type": "w", "id": i, "geometry": [[x, -44.0], [x, -43.0]]}
+            for i, x in ((1, 172.63), (2, 172.66))]  # fmt: skip
+    aa = [{"id": 1, "admin_level": "2", "iso3166_1": "AA"}]
+    bb = [{"id": 2, "admin_level": "2", "iso3166_1": "BB"},
+          {"id": 3, "admin_level": "4", "iso3166_2": "BB-X"},
+          {"id": 4, "admin_level": "5", "gss": "E47000014"},
+          {"id": 5, "admin_level": "6", "iso3166_2": "BB-X-1", "gss": "E06000057"}]  # fmt: skip
+    answers = [{"point": [172.61, -43.35], "areas": aa}, {"point": [172.64, -43.35], "areas": bb},
+               {"point": [172.69, -43.35], "areas": aa}]  # fmt: skip
+    rows = osm.boundary_rows(ways, answers, box)
+    cols = ("piece_id", "iso3166_1", "iso3166_2", "iso3166_2_local", "gss")
+    assert [tuple(r[k] for k in cols) for r in rows] == [
+        (0, "BB", "BB-X", "BB-X-1", "E06000057"), (1, "AA", None, None, None)]  # fmt: skip
+    assert rows[1]["geometry"].geom_type == "MultiPolygon"
+    assert osm.boundary_rows([], [{"point": [172.65, -43.35], "areas": []}], box)[0][
+        "iso3166_1"] is None  # at sea: one piece, the box, without codes  # fmt: skip
+
+    for kind, elements in (("boundaries", ways), ("cells", answers)):
+        (tmp_path / f"{kind}.json").write_bytes(
+            overpass.dumps({"kind": kind, "elements": elements})
+        )
+    entry = SimpleNamespace(
+        assets=[SimpleNamespace(id=k, path=f"{k}.json") for k in ("boundaries", "cells")],
+        query={"date": "2026-01-01T00:00:00Z", "bbox_crs84": box, "cells_left_out": 0},
+    )
+    ws = SimpleNamespace(path=tmp_path / "ws")
+    ws.path.mkdir()
+    out = _boundary_table(_ctx(tmp_path, entry), ws)["osm_boundaries"]
+    assert out["count"] == 2 and out["codes"][0] == ["BB", "BB-X", "BB-X-1", "E06000057"]
+    t = gpd.read_parquet(ws.path / "osm_boundaries.parquet")
+    assert list(t.columns) == [
+        "piece_id", "iso3166_1", "iso3166_2", "iso3166_2_local", "gss", "geometry"]  # fmt: skip
+    assert t.crs.to_epsg() == 2193 and t.iso3166_2.isna().tolist() == [False, True]
+    first = (ws.path / "osm_boundaries.parquet").read_bytes()
+    _boundary_table(_ctx(tmp_path, entry), ws)
+    assert (ws.path / "osm_boundaries.parquet").read_bytes() == first  # deterministic
+    assert _boundary_table(_ctx(tmp_path, None), ws) == {}
