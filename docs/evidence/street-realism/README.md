@@ -264,6 +264,13 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Balconies, without and with](balconies/pairs.jpg)
 
+## Eaves soffit and fascia (ADR 0147; 28 December 2026)
+
+- `eaves/pairs.jpg`: six views of template houses at the Basel tripoint (`--style auto`, global sources). Left the roof overhang alone (the Phase 2 agent's PR #276), right with soffit and fascia.
+- Products: built by the Phase 2 agent on the development workstation on 28 December 2026, from `eaves-overhang` and from `h19-eaves-soffit`. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Eaves, before and after](eaves/pairs.jpg)
+
 ## Porches (ADR 0143)
 
 - `porches/pairs.jpg`: four views at Christchurch 500 m in the Canterbury pack, without (left) and with (right) the porch renderer, with porches held to the entrance area. Row 1 is a veranda (12 m), rows 2 to 4 canopies over the door.

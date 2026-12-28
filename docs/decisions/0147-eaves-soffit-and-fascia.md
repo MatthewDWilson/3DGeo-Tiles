@@ -28,7 +28,7 @@ Phase 2 agent draws the roof strips and records the overhang; workstream H close
    shift (0.25). Plain, at the facade texture's blank spot, in the wall primitive.
 5. **Drawing only**, in textured near tiles. The mesh, the table and the city model
    are unchanged. Far tiles show the roof strips alone.
-6. **Fingerprint:** builds with a style pack gain `eaves` (version, board depth, trim
+6. **Fingerprint:** builds with a style pack gain `eaves` (version 2, board depth, trim
    default). Default products have no templates and are unchanged.
 7. **QA:** `eaves` in the buildings QA: buildings, soffit and fascia triangles.
 
@@ -50,7 +50,26 @@ as many fascia triangles (a gable: 12 and 16).
 
 ## Results
 
-RESULTS_PLACEHOLDER
+Basel tripoint (`aois/basel-tripoint.geojson`, global sources, `--style auto`), built by
+the Phase 2 agent on the development workstation on 28 December 2026 from this branch
+and from its own #276 (the overhang alone); rendered here through the real viewer.
+
+| | |
+|---|---|
+| Buildings (all) | 2,013 |
+| Buildings with a soffit and fascia | 561 |
+| Soffit triangles | 4,836 |
+| Fascia triangles | 6,692 |
+| Buildings layer | 7.15 MB to 7.39 MB (+3.4%) |
+| Validator | 0 errors, 0 warnings |
+
+- **Picture:** `docs/evidence/street-realism/eaves/pairs.jpg`. Left the overhang
+  alone, right with soffit and fascia. From the street the bare overhang hardly
+  shows: its underside is not drawn, so the roof seems to stop at the wall. With the
+  soffit and the bargeboard the roof edge has depth and reads as an overhang.
+- **A first build drew nothing:** the record was read under the table's name
+  (`reconstruction_params`); in the stage it is the row's `roofer` value. Fixed, with
+  a test for both, and the version went to 2 so that no build from before is reused.
 
 ## Limits
 

@@ -741,6 +741,14 @@ The companion document for building styles is `reference/building-styles/FINDING
   - How many balconies a building has follows one rule; the packs' free-text `kind` is not read.
   - The triangle cap was measured on a 500 m square of central Auckland: 23 buildings got balconies, 56 storeys fell back to the full-width form, the largest building used 1,820 of 2,000 triangles, and the largest tile grew 7.9%.
 
+### Eaves soffit and fascia (ADR 0147)
+
+- **What it does:** a template building's roof overhang gets an underside (soffit) and an edge board (fascia; a bargeboard on a gable), in the trim tone.
+- **Finding (Basel, `--style auto`):** the overhang alone hardly shows from the street, because its underside is not drawn. With the soffit and the board the roof edge has depth. 561 of 2,013 buildings; 11,528 triangles; buildings layer +3.4%.
+- **Limitation:** templates only; measured roofs have no overhang.
+- **Limitation:** the colour is the default trim tone off the wall colour, not a look's own trim colour.
+- **Limitation:** near tiles only; no gutters.
+
 ### Porches at the door (ADR 0143)
 
 - **What it does:** where a style pack's look names a canopy, porch, veranda or arcade, the building gets one on its door face: a flat slab, on posts or piers except for a canopy.
