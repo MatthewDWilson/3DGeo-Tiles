@@ -231,17 +231,20 @@ class GroundcoverStage:
         lows: dict[str, str] = {}
         shrub_groups: list[place.Tufts] = []
         thinned_shrubs = 0
+        crowded = 0
         if scfg is not None:  # shrubs (ADR 0135 amendment): their own list and budgets
             shrubs = shrub_entries()
             lows = low_versions(shrubs)
+            radius = {n: float(m["size_m"]["radius"]) for n, m in shrubs.items()}
             shrub_groups = place.place_shrubs(
                 zones,
                 scfg,
                 lambda name: style.seed(f"groundcover/{name}"),
-                {n: float(m["size_m"]["radius"]) for n, m in shrubs.items()},
+                radius,
                 {n for n, m in shrubs.items() if m.get("size") == "tall"} | place.SHRUBS_KEEP_CLEAR,
                 tall_keep_out,
             )
+            shrub_groups, crowded = place.spread_shrubs(shrub_groups, radius, scfg["spread"])
         placed = sum(len(g) for g in groups)
         placed_shrubs = sum(len(g) for g in shrub_groups)
         if not placed and not placed_shrubs:
@@ -362,7 +365,8 @@ class GroundcoverStage:
         seasonal = self._seasonal(ctx)
         # at a fixed leaf-off date a deciduous shrub shows its bare parts; never a tint
         bare = (
-            {n for n in used if n in shrubs and shrubs[n].get("evergreen") is False}
+            # the library leaves ``evergreen`` out for a deciduous model
+            {n for n in used if n in shrubs and not shrubs[n].get("evergreen")}
             if self._leaf_off(ctx)
             else set()
         )
@@ -510,6 +514,7 @@ class GroundcoverStage:
                 {
                     "shrubs": {
                         "placed_before_thinning": placed_shrubs,
+                        "dropped_as_crowded": crowded,
                         "drawn": int(
                             sum(n for k, n in counts.items() if k.split("/")[1] in shrubs)
                         ),

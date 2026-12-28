@@ -80,7 +80,8 @@ def settings(spec: Mapping[str, Any]) -> dict[str, Any]:
         if shrubs is None
         else {
             "by_land": {k: [dict(e) for e in v] for k, v in (shrubs.get("by_land") or {}).items()},
-            "max_per_tile": int(shrubs.get("max_per_tile", 40)),
+            "max_per_tile": int(shrubs.get("max_per_tile", 80)),
+            "spread": float(shrubs.get("spread", 0.8)),
             "max_per_site": int(shrubs.get("max_per_site", 8_000)),
             "max_triangles_per_tile": int(shrubs.get("max_triangles_per_tile", 30_000)),
             "scale": tuple(float(v) for v in shrubs.get("scale", (0.85, 1.15))),
@@ -236,6 +237,47 @@ def place_shrubs(
             if len(t):
                 out.append(t)
     return out
+
+
+def spread_shrubs(
+    groups: Sequence[Tufts], radius: Mapping[str, float], share: float
+) -> tuple[list[Tufts], int]:
+    """The shrubs without those that stand inside a neighbour, and how many went.
+
+    Entries are scattered each on its own lattice, so in a bed many shrubs would stand
+    deep in one another. Of two shrubs closer than ``share`` times their two radii
+    added together (each at its own scale), the one with the higher ``order`` goes.
+    They are taken in ``order``, so a shrub that has gone removes no other."""
+    n = sum(len(g) for g in groups)
+    if n < 2 or share <= 0:
+        return list(groups), 0
+    x = np.concatenate([g.x for g in groups])
+    y = np.concatenate([g.y for g in groups])
+    r = np.concatenate([g.scale * float(radius[g.model]) for g in groups])
+    order = np.concatenate([g.order for g in groups])
+    # ties in ``order`` (never expected) fall back on the place, so the result is fixed
+    rank = np.empty(n, dtype=np.int64)
+    rank[np.lexsort((y, x, order))] = np.arange(n)
+    pts = shapely.points(x, y)
+    a, b = shapely.STRtree(pts).query(pts, predicate="dwithin", distance=2 * share * float(r.max()))
+    close = (a != b) & (np.hypot(x[a] - x[b], y[a] - y[b]) < share * (r[a] + r[b]))
+    near: dict[int, list[int]] = {}
+    for i, j in zip(a[close].tolist(), b[close].tolist(), strict=True):
+        near.setdefault(i, []).append(j)
+    gone = np.zeros(n, dtype=bool)
+    for i in np.argsort(rank).tolist():
+        if gone[i]:
+            continue
+        for j in near.get(i, ()):
+            if rank[j] > rank[i]:
+                gone[j] = True
+    out, at = [], 0
+    for g in groups:
+        keep = ~gone[at : at + len(g)]
+        at += len(g)
+        if keep.any():
+            out.append(g.take(keep))
+    return out, int(gone.sum())
 
 
 def thin_site(groups: Sequence[Tufts], max_per_site: int) -> tuple[list[Tufts], int]:

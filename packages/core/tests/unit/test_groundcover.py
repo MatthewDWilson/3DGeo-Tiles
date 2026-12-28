@@ -230,7 +230,11 @@ def test_shrub_models_and_their_low_versions() -> None:
 def test_shrub_settings_are_absent_without_the_key() -> None:
     assert place.settings({"tufts": {"by_land": {}}})["shrubs"] is None
     cfg = place.settings({"tufts": {"by_land": {}}, "shrubs": {"by_land": {"park": [shrub()]}}})
-    assert cfg["shrubs"]["max_per_tile"] == 40 and cfg["shrubs"]["max_per_site"] == 8000
+    assert (
+        cfg["shrubs"]["max_per_tile"] == 80
+        and cfg["shrubs"]["spread"] == 0.8
+        and cfg["shrubs"]["max_per_site"] == 8000
+    )
     assert cfg["shrubs"]["max_triangles_per_tile"] == 30000
     assert cfg["shrubs"]["far_share"] == 0.15 and cfg["shrubs"]["scale"] == (0.85, 1.15)
     # the tuft settings are the same with or without shrubs
@@ -327,3 +331,44 @@ def test_the_fingerprint_has_shrubs_only_with_the_key() -> None:
     assert one["shrubs"]["placement"] == place.SHRUBS_VERSION
     # the library's entries of the models named are in it: another model, another hash
     assert one["shrubs"]["entries"] != two["shrubs"]["entries"]
+
+
+def test_shrubs_do_not_stand_inside_one_another() -> None:
+    """The flora agent's finding: entries are scattered independently, so in a bed more
+    than a third of shrubs stood deep inside a neighbour."""
+    known = shrub_entries()
+    radius = {n: float(m["size_m"]["radius"]) for n, m in known.items()}
+    cfg = place.settings(
+        {
+            "tufts": {"by_land": {}},
+            "shrubs": {
+                "by_land": {
+                    "garden": [
+                        shrub(model="hebe_box", spacing_m=1.2, weight=0.35, clump="group"),
+                        shrub(model="hydrangea", spacing_m=1.7, weight=0.25, clump="group"),
+                        shrub(model="lavender", spacing_m=0.8, weight=0.3, clump="group"),
+                    ]
+                }
+            },
+        }
+    )["shrubs"]
+    groups = place.place_shrubs({"garden": SQUARE}, cfg, hash_of, radius, set(), shapely.Polygon())
+    spread, gone = place.spread_shrubs(groups, radius, 0.8)
+    before, after = sum(len(g) for g in groups), sum(len(g) for g in spread)
+    assert gone == before - after and 0 < gone < before and after > 100
+
+    def worst(gs: list[place.Tufts]) -> float:
+        x = np.concatenate([g.x for g in gs])
+        y = np.concatenate([g.y for g in gs])
+        r = np.concatenate([g.scale * radius[g.model] for g in gs])
+        d = np.hypot(x[:, None] - x[None, :], y[:, None] - y[None, :]) / (r[:, None] + r[None, :])
+        np.fill_diagonal(d, 9.0)
+        return float(d.min())
+
+    assert worst(groups) < 0.5 and worst(spread) >= 0.8 - 1e-9
+    # the same shrubs stay whatever order the entries come in; 0 turns the rule off
+    again, _ = place.spread_shrubs(groups[::-1], radius, 0.8)
+    assert sorted(np.concatenate([g.x for g in again]).tolist()) == sorted(
+        np.concatenate([g.x for g in spread]).tolist()
+    )
+    assert place.spread_shrubs(groups, radius, 0.0) == (groups, 0)
