@@ -22,6 +22,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     atomic_output,
 )
+from three_dgeo_tiles.prepare import vertical
 from three_dgeo_tiles.prepare.dsm import lidar_dsm, ndvi_raster, ndwi_raster
 from three_dgeo_tiles.prepare.gdalenv import data_sources
 from three_dgeo_tiles.prepare.lidar import (
@@ -40,6 +41,31 @@ class NodataError(StageError):
     """An elevation raster has too much nodata inside the AOI (plan §6.2)."""
 
 
+def observed_footprint(mask: Path) -> Any:
+    """The observed cells of a ``*_observed.tif`` mask as one (multi)polygon in the
+    build's CRS (ADR 0145), with holes smaller than 100 m² filled."""
+    import rasterio
+    from rasterio.features import shapes
+
+    with rasterio.open(mask) as m:
+        a = m.read(1)
+        polys = [
+            shapely.geometry.shape(g)
+            for g, v in shapes(a, mask=a == 1, transform=m.transform)
+            if v == 1
+        ]
+    fp = shapely.union_all(polys) if polys else shapely.Polygon()
+    return shapely.make_valid(fp.buffer(5.0).buffer(-5.0)) if not fp.is_empty else fp
+
+
+def write_footprint(fp: Any, dest_dir: Path) -> dict[str, Any]:
+    """Write the observed footprint (WKT) for the stages after prepare (ADR 0145)."""
+    name = "observed_footprint.wkt"
+    with atomic_output(dest_dir / name) as tmp:
+        tmp.write_text(shapely.to_wkt(fp, rounding_precision=3) + "\n", encoding="utf-8")
+    return {"file": name, "area_m2": round(float(fp.area), 1)}
+
+
 def height_mosaic(
     entries: Sequence[Any],
     ctx: BuildContext,
@@ -55,7 +81,6 @@ def height_mosaic(
     import numpy as np
     import rasterio
 
-    from three_dgeo_tiles.prepare import vertical
     from three_dgeo_tiles.prepare.mosaic import blend
     from three_dgeo_tiles.prepare.rasters import NODATA
 
@@ -235,27 +260,51 @@ class PrepareStage:
         out["footprints"] = ws.step("footprints", make_footprints)
 
         # 4. LiDAR tiles in parallel; each finished tile is a resumable step.
-        lidar = ctx.entry_by_role("lidar")
-        assert lidar is not None
+        lidars = ctx.entries_by_role("lidar")
         (ws.path / "lidar").mkdir(exist_ok=True)
+        # ADR 0145: with an observed source and the modelled fallback, the modelled points
+        # are kept only outside the observed DEM's data (its footprint)
+        observed_fp = None
+        if len(lidars) > 1:
+            mask = out["dem"].get("observed_mask")
+            if mask is None:
+                raise StageError(
+                    "an observed and a modelled LiDAR source need an observed and a modelled "
+                    "DEM too, for the footprint between them (ADR 0145)"
+                )
+            observed_fp = observed_footprint(ws.path / mask)
+            out["observed_footprint"] = write_footprint(observed_fp, ws.path)
         jobs: dict[str, dict[str, Any]] = {}
-        for src, member in lidar_inputs(lidar, data_sources(lidar, ctx.cache_root)):
-            if src.startswith("/vsicurl/"):
-                raise StageError(f"LiDAR tile not in the cache (run acquire): {src}")
-            tile = laz_name(Path(member or src).name)
-            jobs[f"lidar/{tile}"] = {
-                "src": src,
-                "member": member,
-                "dest": str(ws.path / "lidar" / tile),
-                # Tiles without a CRS in the header (swisstopo LAS 1.2, ADR 0040) get the
-                # source's; NZ tiles carry theirs and are read as before.
-                "srs": assigned_srs(lidar),
-                "crop_wkt": halo.wkt,
-                "aoi_wkt": ctx.aoi.nztm.wkt,
-                "dem": str(ws.path / out["dem"]["file"]),
-                "footprints": str(ws.path / out["footprints"]["file"]),
-                "reclass": rc,
-            }
+        for lidar in lidars:
+            crop = halo
+            if observed_fp is not None and (lidar.version or {}).get("modelled") is True:
+                crop = halo.difference(observed_fp)
+            src_srs = vertical.source_srs(lidar)
+            reproject = probe = None
+            if src_srs is not None:
+                reproject = [src_srs, crs.region().processing_crs]
+                c = ctx.aoi.nztm.centroid
+                probe = list(vertical.source_point(src_srs, c.x, c.y))
+            for src, member in lidar_inputs(lidar, data_sources(lidar, ctx.cache_root)):
+                if src.startswith("/vsicurl/"):
+                    raise StageError(f"LiDAR tile not in the cache (run acquire): {src}")
+                tile = laz_name(Path(member or src).name)
+                if f"lidar/{tile}" in jobs:
+                    raise StageError(f"two LiDAR sources have a tile named {tile}")
+                jobs[f"lidar/{tile}"] = {
+                    "src": src,
+                    "member": member,
+                    "dest": str(ws.path / "lidar" / tile),
+                    # Tiles without a CRS in the header (swisstopo LAS 1.2, ADR 0040) get
+                    # the source's; NZ tiles carry theirs and are read as before.
+                    "srs": assigned_srs(lidar),
+                    "crop_wkt": crop.wkt,
+                    "aoi_wkt": ctx.aoi.nztm.wkt,
+                    "dem": str(ws.path / out["dem"]["file"]),
+                    "footprints": str(ws.path / out["footprints"]["file"]),
+                    "reclass": rc,
+                    **({"reproject": reproject, "probe_xy": probe} if reproject else {}),
+                }
         results = ws.parallel_steps(jobs, reclassify_tile, ctx.workers)
         tiles = [results[s] for s in sorted(results)]
         hist = {

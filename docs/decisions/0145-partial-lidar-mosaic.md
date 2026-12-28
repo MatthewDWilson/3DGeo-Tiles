@@ -44,9 +44,10 @@ country's data.
      order. A cell takes the first source with data, and across a seam strip
      (`prepare.seam_blend_m`, 50 m) the two are blended linearly by distance from
      the footprint edge, so the ground does not step.
-   - **Points:** the national tiles are used inside their footprint. The modelled
-     points are kept only outside it, by more than half the strip, so no ground
-     surface is counted twice.
+   - **Points:** the national tiles are used where they have points, reprojected
+     into the build's CRS and datum (`filters.reprojection`, probed in each worker).
+     The modelled points are kept only outside the observed footprint, which is the
+     observed DEM's data, so no surface is counted twice.
 5. **Per feature, by where it stands.** A building or tree is "observed" when its
    footprint lies inside an observed source's footprint, and "modelled" otherwise:
    - observed buildings go through roofer as now;

@@ -52,3 +52,37 @@ def test_a_cell_with_neither_stays_nodata() -> None:
     fb[0, 0] = 1.0
     out, _, _ = blend(obs, fb, ND, 1.0, 10.0)
     assert out[0, 0] == 1.0 and out[2, 2] == ND
+
+
+def test_points_from_another_datum_are_reprojected_before_the_crop() -> None:
+    from three_dgeo_tiles.prepare.lidar import pipeline_stages
+
+    job = {
+        "src": "t.laz", "dest": "o.laz", "crop_wkt": "POLYGON((0 0,1 0,1 1,0 0))",
+        "dem": "d.tif", "footprints": "", "srs": "EPSG:2056+5728",
+        "reclass": {"from_classes": [1], "hag_min_m": 2.0},
+        "reproject": ["EPSG:2056+5728", "EPSG:32632+3855"],
+    }  # fmt: skip
+    types = [s["type"] for s in pipeline_stages(job, "")]
+    assert types[:3] == ["readers.las", "filters.reprojection", "filters.crop"]
+    del job["reproject"]
+    assert "filters.reprojection" not in [s["type"] for s in pipeline_stages(job, "")]
+
+
+def test_the_observed_footprint_follows_the_mask(tmp_path: object) -> None:
+    from pathlib import Path
+
+    import rasterio
+    from rasterio.transform import from_origin
+
+    from three_dgeo_tiles.prepare.stage import observed_footprint
+
+    path = Path(str(tmp_path)) / "m_observed.tif"
+    m = _half((40, 100)).astype(np.uint8)
+    prof = {"driver": "GTiff", "width": 100, "height": 40, "count": 1, "dtype": "uint8",
+            "transform": from_origin(1000.0, 2000.0, 1.0, 1.0), "crs": "EPSG:32632"}  # fmt: skip
+    with rasterio.open(path, "w", **prof) as w:
+        w.write(m, 1)
+    fp = observed_footprint(path)
+    assert fp.area == pytest.approx(50 * 40, rel=0.01)
+    assert fp.bounds == pytest.approx((1000.0, 1960.0, 1050.0, 2000.0), abs=0.01)
