@@ -467,3 +467,38 @@ def test_style_schema_checks_gates_and_no_style_sets_them() -> None:
         doc["furniture"]["gates"] = bad
         with pytest.raises(jsonschema.ValidationError):
             jsonschema.validate(doc, schema)
+
+
+def test_a_sign_or_signal_near_a_junction_never_stands_in_the_crossing_road() -> None:
+    """The review agent's finding (#305): a sign is set back from its own road only, so
+    near a junction it could land in the road that crosses it. It moves back along its
+    own road until it is clear, keeping its side and its facing."""
+    streets = _signal_streets()
+    tall = box(-10, -300, 510, 100)
+    # the south arm (6 m wide) meets the east-west road (8 m wide, so its south edge is
+    # at y = -4); drivers on it go north, and their side (left) is west: x = 246.4
+    surfaces = shapely.union_all([g.buffer(w / 2, cap_style="flat") for _, _, w, g in streets])
+    stop = _rec("s1", "stop", 250, -1.0)  # mapped 1 m from the junction: in the main road
+    (plain,) = rules.sign_items([stop], SIGNS, tall, streets)
+    assert (plain.x, plain.y) == pytest.approx((246.4, -1.0)) and surfaces.contains(
+        Point(plain.x, plain.y)
+    )
+    (moved,) = rules.sign_items([stop], SIGNS, tall, streets, surfaces=surfaces)
+    assert moved.x == pytest.approx(246.4) and moved.facing == plain.facing
+    assert -5.0 <= moved.y <= -4.3 and surfaces.distance(Point(moved.x, moved.y)) >= 0.3 - 1e-9
+    # a sign already clear stays where it was
+    clear = _rec("s2", "stop", 250, -30.0)
+    assert rules.sign_items([clear], SIGNS, tall, streets, surfaces=surfaces) == rules.sign_items(
+        [clear], SIGNS, tall, streets
+    )
+    # a signal with a direction, the same
+    sig = _rec("t1", "traffic_signals", 250, -2.0, direction="forward")
+    (before,) = rules.signal_items([sig], SIGNALS, tall, streets, "traffic_signal")
+    (after,) = rules.signal_items(
+        [sig], SIGNALS, tall, streets, "traffic_signal", surfaces=surfaces
+    )
+    assert surfaces.contains(Point(before.x, before.y))
+    assert after.x == pytest.approx(before.x) and after.facing == before.facing
+    assert after.y < -4.2 and surfaces.distance(Point(after.x, after.y)) >= 0.25 - 1e-9
+    # nowhere clear within reach (the whole area is carriageway): left out
+    assert rules.sign_items([stop], SIGNS, tall, streets, surfaces=tall) == []

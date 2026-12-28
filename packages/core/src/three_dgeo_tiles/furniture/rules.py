@@ -184,10 +184,62 @@ def mapped_items(
 
 #: Version of the sign placement (ADR 0121). It enters the furniture fingerprint only
 #: where a style sets ``furniture.signs``.
-SIGNS_VERSION = "1"
+SIGNS_VERSION = "2"  # 2: never in another street's carriageway
 
 #: A mapped sign further than this from every street centreline is left out (m).
 SIGN_SNAP_M = 2.0
+
+#: A sign or signal whose place beside its road is in another street's carriageway
+#: (near a junction) moves back along its own road in steps of this (m), at most
+#: :data:`CLEAR_BACK_M`; with no clear place it is left out.
+CLEAR_STEP_M = 0.5
+CLEAR_BACK_M = 20.0
+
+
+def _beside(
+    line: BaseGeometry, d: float, forward: bool, width: float, setback: float, keep: float
+) -> tuple[float, float, tuple[float, float]] | None:
+    """The place beside ``line`` at distance ``d`` along it for the drivers going
+    ``forward`` (or backward) along it, and the way they travel."""
+    q = line.interpolate(d)
+    a = line.interpolate(max(d - 0.5, 0.0))
+    b = line.interpolate(min(d + 0.5, line.length))
+    along = _unit(b.x - a.x, b.y - a.y)
+    if along is None:
+        return None
+    tx, ty = along if forward else (-along[0], -along[1])
+    off = keep * (width / 2 + setback)  # the left of (tx, ty) is (-ty, tx)
+    return float(q.x - ty * off), float(q.y + tx * off), (tx, ty)
+
+
+def _beside_clear(
+    line: BaseGeometry, d: float, forward: bool, width: float, setback: float, keep: float,
+    surfaces: BaseGeometry | None,
+) -> tuple[float, float, tuple[float, float]] | None:  # fmt: skip
+    """:func:`_beside`, moved back along ``line`` (against the way those drivers
+    travel, so away from the junction ahead of them) until it is at least half the
+    setback from every carriageway of ``surfaces``; None where no place within
+    :data:`CLEAR_BACK_M` is clear. The side and the facing stay those of the road at
+    the place found."""
+    place = _beside(line, d, forward, width, setback, keep)
+    if surfaces is None or place is None:
+        return place
+    clear = setback / 2  # from every carriageway; its own road's is ``setback`` away
+
+    def blocked(p: tuple[float, float, tuple[float, float]]) -> bool:
+        return bool(shapely.distance(surfaces, shapely.Point(p[0], p[1])) < clear)
+
+    if not blocked(place):
+        return place
+    length = float(line.length)
+    for k in range(1, int(CLEAR_BACK_M / CLEAR_STEP_M) + 1):
+        dk = d - k * CLEAR_STEP_M if forward else d + k * CLEAR_STEP_M
+        if not 0.0 <= dk <= length:
+            break
+        place = _beside(line, dk, forward, width, setback, keep)
+        if place is not None and not blocked(place):
+            return place
+    return None
 
 
 def sign_items(
@@ -196,6 +248,7 @@ def sign_items(
     within: BaseGeometry,
     streets: Sequence[tuple[str, str, float, BaseGeometry]],
     traffic_side: str = "left",
+    surfaces: BaseGeometry | None = None,
 ) -> list[Item]:
     """Give-way and stop signs (``spec`` is the style's ``furniture.signs``).
 
@@ -206,8 +259,13 @@ def sign_items(
     - **Which drivers:** the ``direction`` tag, ``forward`` or ``backward`` along the
       mapped line. Without it, the drivers heading for the nearer end of the street
       part, which is the junction.
+    - **Never in a road:** near a junction the place beside the sign's own road can
+      be in the carriageway of the road that crosses it (``surfaces``, the union of
+      the street carriageways). The sign then moves back along its own road until it
+      is clear (:func:`_beside_clear`).
     - **Left out:** a point more than :data:`SIGN_SNAP_M` from every street of
-      ``streets``, or whose place beside the road is outside ``within``.
+      ``streets``, or whose place beside the road is outside ``within``, or with no
+      clear place.
     """
     classes: Mapping[str, Any] = spec["classes"]
     keep = 1.0 if traffic_side == "left" else -1.0
@@ -227,19 +285,12 @@ def sign_items(
         if line.distance(geom) > SIGN_SNAP_M:
             continue
         d = float(line.project(geom))
-        q = line.interpolate(d)
-        a = line.interpolate(max(d - 0.5, 0.0))
-        b = line.interpolate(min(d + 0.5, line.length))
-        along = _unit(b.x - a.x, b.y - a.y)
-        if along is None:
-            continue
         tag = str(_tags(rec).get("direction", "")).strip().lower()
         forward = tag == "forward" or (tag != "backward" and d > line.length / 2)
-        tx, ty = along if forward else (-along[0], -along[1])  # the way those drivers go
-        off = keep * (width / 2 + setback)  # the left of (tx, ty) is (-ty, tx)
-        x, y = q.x - ty * off, q.y + tx * off
-        if not shapely.contains_xy(within, x, y):
+        place = _beside_clear(line, d, forward, width, setback, keep, surfaces)
+        if place is None or not shapely.contains_xy(within, place[0], place[1]):
             continue
+        x, y, (tx, ty) = place  # (tx, ty): the way those drivers go
         out.append(
             Item(
                 feature_id=f"furniture:overture:{rec['id']}",
@@ -354,26 +405,10 @@ def gate_items(
 
 #: Version of the signal placement (ADR 0122). It enters the furniture fingerprint only
 #: where a style sets ``furniture.signals``.
-SIGNALS_VERSION = "1"
+SIGNALS_VERSION = "2"  # 2: never in another street's carriageway
 
 #: A street part ends at a junction signal when its end is within this of the point (m).
 SIGNAL_NODE_M = 3.0
-
-
-def _beside(
-    line: BaseGeometry, d: float, forward: bool, width: float, setback: float, keep: float
-) -> tuple[float, float, tuple[float, float]] | None:
-    """The place beside ``line`` at distance ``d`` along it for the drivers going
-    ``forward`` (or backward) along it, and the way they travel."""
-    q = line.interpolate(d)
-    a = line.interpolate(max(d - 0.5, 0.0))
-    b = line.interpolate(min(d + 0.5, line.length))
-    along = _unit(b.x - a.x, b.y - a.y)
-    if along is None:
-        return None
-    tx, ty = along if forward else (-along[0], -along[1])
-    off = keep * (width / 2 + setback)  # the left of (tx, ty) is (-ty, tx)
-    return float(q.x - ty * off), float(q.y + tx * off), (tx, ty)
 
 
 def signal_items(
@@ -383,6 +418,7 @@ def signal_items(
     streets: Sequence[tuple[str, str, float, BaseGeometry]],
     model: str,
     traffic_side: str = "left",
+    surfaces: BaseGeometry | None = None,
 ) -> list[Item]:
     """Traffic signals (``spec`` is the style's ``furniture.signals``; ``model`` the
     signal model of the region's country).
@@ -397,8 +433,10 @@ def signal_items(
       part that ends there, ``stop_back_m`` before the widest other street's edge, for
       the drivers arriving. A point that is on a street but at no junction (a signal
       crossing) gets a pole for each way.
+    - **Never in a road:** a pole whose place is in a carriageway of ``surfaces``
+      moves back along its own road until it is clear (:func:`_beside_clear`).
     - **Left out:** a point more than :data:`SIGN_SNAP_M` from every street of
-      ``streets``, and a pole whose place is outside ``within``.
+      ``streets``, and a pole whose place is outside ``within`` or never clear.
     """
     keep = 1.0 if traffic_side == "left" else -1.0
     setback = float(spec["setback_m"])
@@ -445,7 +483,7 @@ def signal_items(
                 spots += [(i, d, True), (i, d, False)]
         for n, (j, dj, forward) in enumerate(spots):
             rid, _, width, line = streets[j]
-            place = _beside(line, dj, forward, width, setback, keep)
+            place = _beside_clear(line, dj, forward, width, setback, keep, surfaces)
             if place is None or not shapely.contains_xy(within, place[0], place[1]):
                 continue
             fid = f"furniture:overture:{rec['id']}"

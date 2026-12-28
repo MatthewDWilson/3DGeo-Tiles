@@ -213,7 +213,7 @@ class FurnitureStage:
             items += [
                 it
                 for it in rules.sign_items(
-                    records, sign_spec, aoi, lines, crs.region().traffic_side
+                    records, sign_spec, aoi, lines, crs.region().traffic_side, streets
                 )
                 if it.feature_id not in taken
             ]
@@ -226,7 +226,7 @@ class FurnitureStage:
             items += [
                 it
                 for it in rules.signal_items(
-                    records, signal_spec, aoi, lines, model, crs.region().traffic_side
+                    records, signal_spec, aoi, lines, model, crs.region().traffic_side, streets
                 )
                 if it.feature_id not in taken
             ]
