@@ -1,0 +1,40 @@
+# A 200 m square of Kaiapoi, New Zealand, from the test fixture's files: no download.
+# Used by docs/GETTING-STARTED.md. Copy the files first:
+#   cp -r packages/core/tests/fixtures/kaiapoi_small "${THREEDGEO_DATA_DIR:-$HOME/3dgeo-data}/"
+# Each source keeps its id, licence and attribution. Only the place it is read from changes.
+id: kaiapoi-small
+description: The kaiapoi_small test fixture, read from local files
+aoi_id: kaiapoi-small
+region: nz
+halo_m: 50
+sources:
+  - opentopography.nz20_cant2
+  - linz.elevation.dem_1m
+  - linz.elevation.dsm_1m
+  - linz.imagery.waimakariri_2025_0.04m
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - proj.nzgeoid2016
+overrides:
+  opentopography.nz20_cant2:
+    adapter: local_file
+    params: {paths: ["${THREEDGEO_DATA_DIR}/kaiapoi_small/lidar.laz"], version: fixture}
+  linz.elevation.dem_1m:
+    adapter: local_file
+    params: {paths: ["${THREEDGEO_DATA_DIR}/kaiapoi_small/dem_1m.tif"], version: fixture}
+  linz.elevation.dsm_1m:
+    adapter: local_file
+    params: {paths: ["${THREEDGEO_DATA_DIR}/kaiapoi_small/dsm_1m.tif"], version: fixture}
+  linz.imagery.waimakariri_2025_0.04m:
+    adapter: local_file
+    params: {paths: ["${THREEDGEO_DATA_DIR}/kaiapoi_small/ortho_0.16m.tif"], version: fixture}
+  overture.buildings:
+    adapter: local_file
+    params: {paths: ["${THREEDGEO_DATA_DIR}/kaiapoi_small/overture_buildings.parquet"], version: fixture}
+  overture.transportation:
+    adapter: local_file
+    params: {paths: ["${THREEDGEO_DATA_DIR}/kaiapoi_small/overture_segments.parquet"], version: fixture}
+  overture.water:
+    adapter: local_file
+    params: {paths: ["${THREEDGEO_DATA_DIR}/kaiapoi_small/overture_water.parquet"], version: fixture}

@@ -128,7 +128,7 @@ def test_profiles_are_consistent() -> None:
             assert len(bl["colour"]) == 7 and bl["colour"].startswith("#"), pid
             # tree blossom lasts weeks; grass heads stand for months as seed heads (the
             # M12 agent's target forms, 27 Dec 2026: 150-270 days)
-            longest = 300 if pid.startswith("grass-") else 120
+            longest = 300 if pid.startswith(("grass-", "shrub-")) else 120
             assert 0 < bl["strength"] <= 1 and 0 < bl["end"] - bl["start"] < longest, pid
         for c in p["colours"]:
             assert len(c) == 7 and c.startswith("#"), (pid, c)
@@ -696,9 +696,9 @@ def test_a_flower_model_codes_a_tree_without_an_autumn(monkeypatch: pytest.Monke
 
     # the shipped library (library 1.23.0): the golden shower tree's racemes
     assert stage.FLOWER_PROFILES["cassia_fistula"] == "cassia-fistula"
-    # the rest are grass tufts (heads on a flower node, grass-<id> profiles)
+    # the rest are small plants (heads and flowers on a flower node, their own profiles)
     rest = {k: v for k, v in stage.FLOWER_PROFILES.items() if k != "cassia_fistula"}
-    assert all(v.startswith("grass-") for v in rest.values())
+    assert all(v.startswith(("grass-", "shrub-")) for v in rest.values())
     monkeypatch.setattr(stage, "FLOWER_PROFILES", {"a": "ulmus", "b": "cassia-fistula"})
     assert stage._evergreen_flower_profile(["x", "a", "b"]) == "cassia-fistula"
     assert stage._evergreen_flower_profile(["a", "x"]) is None

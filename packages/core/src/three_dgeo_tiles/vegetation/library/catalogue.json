@@ -12005,6 +12005,1555 @@
     "https://www.inaturalist.org/observations/93672773"
    ],
    "added_in": "1.36.0"
+  },
+  "deergrass": {
+   "genus": "Muhlenbergia",
+   "species": [
+    "Muhlenbergia rigens"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('deergrass')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_deergrass.png",
+    "flower_deergrass.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://yavapaiplants.extension.arizona.edu/muhlenbergia-rigens",
+    "https://www.smmflowers.org/bloom/ANF-descriptions/Muhlenbergia_rigens_UCLA_SantaMonicas.pdf"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 919,
+   "height_m": 0.9
+  },
+  "kikuyu": {
+   "genus": "Cenchrus",
+   "species": [
+    "Cenchrus clandestinus"
+   ],
+   "family": "Poaceae",
+   "form": "grass_mat",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('kikuyu')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_kikuyu.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://floraseries.landcareresearch.co.nz/taxa/431b04f5-ad07-4f1d-aa27-8ea866ed1f08"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 920,
+   "height_m": 0.25
+  },
+  "paspalum": {
+   "genus": "Paspalum",
+   "species": [
+    "Paspalum dilatatum"
+   ],
+   "family": "Poaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "Oceania",
+    "North America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('paspalum')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_paspalum.png",
+    "flower_paspalum.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://floraseries.landcareresearch.co.nz/taxa/e5dd758b-853d-4d55-9515-a5ed82334460"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 921,
+   "height_m": 0.3
+  },
+  "pingao": {
+   "genus": "Ficinia",
+   "species": [
+    "Ficinia spiralis"
+   ],
+   "family": "Cyperaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('pingao')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_pingao.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.nzpcn.org.nz/flora/species/ficinia-spiralis/",
+    "https://coastalrestorationtrust.org.nz/site/assets/files/1633/7.3_pingao_-_ecology.pdf"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 915,
+   "height_m": 0.6
+  },
+  "pingao_flowering": {
+   "genus": "Ficinia",
+   "species": [
+    "Ficinia spiralis"
+   ],
+   "family": "Cyperaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('pingao_flowering')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_pingao.png",
+    "flower_pingao.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.nzpcn.org.nz/flora/species/ficinia-spiralis/",
+    "https://coastalrestorationtrust.org.nz/site/assets/files/1633/7.3_pingao_-_ecology.pdf"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 916,
+   "height_m": 0.6
+  },
+  "spinifex": {
+   "genus": "Spinifex",
+   "species": [
+    "Spinifex sericeus"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('spinifex')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_spinifex.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.coastalrestorationtrust.org.nz/site/assets/files/1064/7.1_spinifex_ecology_2011.pdf",
+    "https://floraseries.landcareresearch.co.nz/taxa/451885ae-17fe-4daa-8fc3-5c6fe9045abf"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 917,
+   "height_m": 0.4
+  },
+  "spinifex_flowering": {
+   "genus": "Spinifex",
+   "species": [
+    "Spinifex sericeus"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('spinifex_flowering')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_spinifex.png",
+    "flower_spinifex.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.coastalrestorationtrust.org.nz/site/assets/files/1064/7.1_spinifex_ecology_2011.pdf",
+    "https://floraseries.landcareresearch.co.nz/taxa/451885ae-17fe-4daa-8fc3-5c6fe9045abf"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 918,
+   "height_m": 0.4
+  },
+  "agave_americana": {
+   "genus": "Agave",
+   "species": [
+    "Agave americana"
+   ],
+   "family": "Asparagaceae",
+   "form": "succulent_rosette",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.rosette('agave_americana')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_agave_americana.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1004,
+   "height_m": 1.2
+  },
+  "agave_attenuata": {
+   "genus": "Agave",
+   "species": [
+    "Agave attenuata"
+   ],
+   "family": "Asparagaceae",
+   "form": "succulent_rosette",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.rosette('agave_attenuata')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_agave_attenuata.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1003,
+   "height_m": 0.62
+  },
+  "aloe_maculata": {
+   "genus": "Aloe",
+   "species": [
+    "Aloe maculata"
+   ],
+   "family": "Asphodelaceae",
+   "form": "succulent_rosette",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.rosette('aloe_maculata')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_aloe_maculata.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1005,
+   "height_m": 0.25
+  },
+  "bougainvillea": {
+   "genus": "Bougainvillea",
+   "species": [
+    "Bougainvillea glabra",
+    "Bougainvillea spectabilis",
+    "Bougainvillea buttiana"
+   ],
+   "family": "Nyctaginaceae",
+   "form": "arching_mound",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "North America",
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('bougainvillea')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_bougainvillea.png",
+    "flower_bougainvillea.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1001,
+   "height_m": 1.6
+  },
+  "hibiscus": {
+   "genus": "Hibiscus",
+   "species": [
+    "Hibiscus rosa-sinensis"
+   ],
+   "family": "Malvaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hibiscus')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hibiscus.png",
+    "flower_hibiscus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1002,
+   "height_m": 2.2
+  },
+  "oleander": {
+   "genus": "Nerium",
+   "species": [
+    "Nerium oleander"
+   ],
+   "family": "Apocynaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('oleander')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_oleander.png",
+    "flower_oleander.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1000,
+   "height_m": 2.6
+  },
+  "hydrangea": {
+   "genus": "Hydrangea",
+   "species": [
+    "Hydrangea macrophylla"
+   ],
+   "family": "Hydrangeaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hydrangea')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hydrangea.png",
+    "flower_hydrangea.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1008,
+   "height_m": 1.3
+  },
+  "hydrangea_paniculata": {
+   "genus": "Hydrangea",
+   "species": [
+    "Hydrangea paniculata"
+   ],
+   "family": "Hydrangeaceae",
+   "form": "vase_shrub",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Europe",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hydrangea_paniculata')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hydrangea_paniculata.png",
+    "flower_hydrangea_paniculata.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1009,
+   "height_m": 1.8
+  },
+  "lavender": {
+   "genus": "Lavandula",
+   "species": [
+    "Lavandula angustifolia"
+   ],
+   "family": "Lamiaceae",
+   "form": "cushion",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('lavender')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_lavender.png",
+    "flower_lavender.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1010,
+   "height_m": 0.32
+  },
+  "lavender_large": {
+   "genus": "Lavandula",
+   "species": [
+    "Lavandula intermedia"
+   ],
+   "family": "Lamiaceae",
+   "form": "cushion",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('lavender_large')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_lavender.png",
+    "flower_lavender_large.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1011,
+   "height_m": 0.45
+  },
+  "rose_bush": {
+   "genus": "Rosa",
+   "species": [
+    "Rosa"
+   ],
+   "family": "Rosaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('rose_bush')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_rose_bush.png",
+    "flower_rose_bush.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1006,
+   "height_m": 1.0
+  },
+  "rose_rugosa": {
+   "genus": "Rosa",
+   "species": [
+    "Rosa rugosa"
+   ],
+   "family": "Rosaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Asia",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('rose_rugosa')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_rose_rugosa.png",
+    "flower_rose_rugosa.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1007,
+   "height_m": 1.4
+  },
+  "viburnum_opulus": {
+   "genus": "Viburnum",
+   "species": [
+    "Viburnum opulus"
+   ],
+   "family": "Viburnaceae",
+   "form": "arching_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('viburnum_opulus')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_viburnum_opulus.png",
+    "flower_viburnum_opulus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1013,
+   "height_m": 2.8
+  },
+  "viburnum_tinus": {
+   "genus": "Viburnum",
+   "species": [
+    "Viburnum tinus"
+   ],
+   "family": "Viburnaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('viburnum_tinus')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_viburnum_tinus.png",
+    "flower_viburnum_tinus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.2
+  },
+  "agave_americana_low": {
+   "genus": "Agave",
+   "species": [
+    "Agave americana"
+   ],
+   "family": "Asparagaceae",
+   "form": "succulent_rosette",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.rosette('agave_americana', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_agave_americana.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1004,
+   "height_m": 1.2
+  },
+  "agave_attenuata_low": {
+   "genus": "Agave",
+   "species": [
+    "Agave attenuata"
+   ],
+   "family": "Asparagaceae",
+   "form": "succulent_rosette",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.rosette('agave_attenuata', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_agave_attenuata.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1003,
+   "height_m": 0.62
+  },
+  "aloe_maculata_low": {
+   "genus": "Aloe",
+   "species": [
+    "Aloe maculata"
+   ],
+   "family": "Asphodelaceae",
+   "form": "succulent_rosette",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.rosette('aloe_maculata', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_aloe_maculata.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1005,
+   "height_m": 0.25
+  },
+  "bougainvillea_low": {
+   "genus": "Bougainvillea",
+   "species": [
+    "Bougainvillea glabra",
+    "Bougainvillea spectabilis",
+    "Bougainvillea buttiana"
+   ],
+   "family": "Nyctaginaceae",
+   "form": "arching_mound",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "North America",
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('bougainvillea', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_bougainvillea.png",
+    "flower_bougainvillea.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1001,
+   "height_m": 1.6
+  },
+  "hibiscus_low": {
+   "genus": "Hibiscus",
+   "species": [
+    "Hibiscus rosa-sinensis"
+   ],
+   "family": "Malvaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hibiscus', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hibiscus.png",
+    "flower_hibiscus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1002,
+   "height_m": 2.2
+  },
+  "hydrangea_low": {
+   "genus": "Hydrangea",
+   "species": [
+    "Hydrangea macrophylla"
+   ],
+   "family": "Hydrangeaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hydrangea', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hydrangea.png",
+    "flower_hydrangea.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1008,
+   "height_m": 1.3
+  },
+  "hydrangea_paniculata_low": {
+   "genus": "Hydrangea",
+   "species": [
+    "Hydrangea paniculata"
+   ],
+   "family": "Hydrangeaceae",
+   "form": "vase_shrub",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Europe",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hydrangea_paniculata', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hydrangea_paniculata.png",
+    "flower_hydrangea_paniculata.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1009,
+   "height_m": 1.8
+  },
+  "oleander_low": {
+   "genus": "Nerium",
+   "species": [
+    "Nerium oleander"
+   ],
+   "family": "Apocynaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('oleander', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_oleander.png",
+    "flower_oleander.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1000,
+   "height_m": 2.6
+  },
+  "rose_bush_low": {
+   "genus": "Rosa",
+   "species": [
+    "Rosa"
+   ],
+   "family": "Rosaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('rose_bush', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_rose_bush.png",
+    "flower_rose_bush.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1006,
+   "height_m": 1.0
+  },
+  "rose_rugosa_low": {
+   "genus": "Rosa",
+   "species": [
+    "Rosa rugosa"
+   ],
+   "family": "Rosaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Asia",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('rose_rugosa', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_rose_rugosa.png",
+    "flower_rose_rugosa.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1007,
+   "height_m": 1.4
+  },
+  "viburnum_opulus_low": {
+   "genus": "Viburnum",
+   "species": [
+    "Viburnum opulus"
+   ],
+   "family": "Viburnaceae",
+   "form": "arching_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('viburnum_opulus', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_viburnum_opulus.png",
+    "flower_viburnum_opulus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1013,
+   "height_m": 2.8
+  },
+  "viburnum_tinus_low": {
+   "genus": "Viburnum",
+   "species": [
+    "Viburnum tinus"
+   ],
+   "family": "Viburnaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('viburnum_tinus', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_viburnum_tinus.png",
+    "flower_viburnum_tinus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.2
+  },
+  "pittosporum_kohuhu": {
+   "genus": "Pittosporum",
+   "species": [
+    "Pittosporum tenuifolium"
+   ],
+   "family": "Pittosporaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('pittosporum_kohuhu')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_pittosporum_kohuhu.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.4
+  },
+  "pittosporum_kohuhu_low": {
+   "genus": "Pittosporum",
+   "species": [
+    "Pittosporum tenuifolium"
+   ],
+   "family": "Pittosporaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('pittosporum_kohuhu', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_pittosporum_kohuhu.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.4
+  },
+  "pittosporum_ball": {
+   "genus": "Pittosporum",
+   "species": [
+    "Pittosporum tenuifolium"
+   ],
+   "family": "Pittosporaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('pittosporum_ball')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_pittosporum_ball.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 0.75
+  },
+  "pittosporum_tobira": {
+   "genus": "Pittosporum",
+   "species": [
+    "Pittosporum tobira"
+   ],
+   "family": "Pittosporaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('pittosporum_tobira')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_pittosporum_tobira.png",
+    "flower_pittosporum_tobira.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.6
+  },
+  "pittosporum_tobira_low": {
+   "genus": "Pittosporum",
+   "species": [
+    "Pittosporum tobira"
+   ],
+   "family": "Pittosporaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('pittosporum_tobira', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_pittosporum_tobira.png",
+    "flower_pittosporum_tobira.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.6
+  },
+  "hebe": {
+   "genus": "Veronica",
+   "species": [
+    "Veronica speciosa",
+    "Veronica franciscana"
+   ],
+   "family": "Plantaginaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hebe')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hebe.png",
+    "flower_hebe.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.0
+  },
+  "hebe_low": {
+   "genus": "Veronica",
+   "species": [
+    "Veronica speciosa",
+    "Veronica franciscana"
+   ],
+   "family": "Plantaginaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hebe', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hebe.png",
+    "flower_hebe.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.0
+  },
+  "hebe_box": {
+   "genus": "Veronica",
+   "species": [
+    "Veronica topiaria",
+    "Veronica albicans",
+    "Veronica odora"
+   ],
+   "family": "Plantaginaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hebe_box')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hebe_box.png",
+    "flower_hebe_box.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 0.65
+  },
+  "hebe_box_low": {
+   "genus": "Veronica",
+   "species": [
+    "Veronica topiaria",
+    "Veronica albicans",
+    "Veronica odora"
+   ],
+   "family": "Plantaginaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hebe_box', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hebe_box.png",
+    "flower_hebe_box.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 0.65
+  },
+  "buxus": {
+   "genus": "Buxus",
+   "species": [
+    "Buxus sempervirens"
+   ],
+   "family": "Buxaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('buxus')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_buxus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.5
+  },
+  "buxus_low": {
+   "genus": "Buxus",
+   "species": [
+    "Buxus sempervirens"
+   ],
+   "family": "Buxaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('buxus', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_buxus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.5
+  },
+  "buxus_ball": {
+   "genus": "Buxus",
+   "species": [
+    "Buxus sempervirens"
+   ],
+   "family": "Buxaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('buxus_ball')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_buxus_ball.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 0.5
+  },
+  "photinia": {
+   "genus": "Photinia",
+   "species": [
+    "Photinia fraseri"
+   ],
+   "family": "Rosaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('photinia')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_photinia.png",
+    "flower_photinia.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.4
+  },
+  "photinia_low": {
+   "genus": "Photinia",
+   "species": [
+    "Photinia fraseri"
+   ],
+   "family": "Rosaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('photinia', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_photinia.png",
+    "flower_photinia.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.38.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.4
   }
  },
  "ohia": {
