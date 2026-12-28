@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.220.0] — 2026-12-28
+
+- Pack templates on deep footprints keep their form with a lower pitch: the roof rises at most 6 m above the eaves, a fitted pitch under 5° becomes a flat roof (farm buildings keep 5°), and `roof_pitch_fitted` records it (ADR 0115 amendment; found in the Basel `--style auto` test, agreed with workstream I).
+
 ## [0.219.0] — 2026-12-28
 
 - `--style auto` and `--style auto-naturalearth`: each building takes the style pack of the country, region or county it stands in, by OpenStreetMap boundaries (ADR 0142) or Natural Earth admin-1 (new public-domain source `naturalearth.admin1_10m`); the choice and its codes are recorded per building, and acquire adds the boundary source (P2-57, ADR 0144; owner, hub #41). New global-sources test site where Switzerland, France and Germany meet: region `ch-utm32`, profile `ch-basel-tripoint`.
