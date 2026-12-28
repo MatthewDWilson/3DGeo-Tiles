@@ -264,6 +264,19 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Balconies, without and with](balconies/pairs.jpg)
 
+## Plinth band (ADR 0148; 28 December 2026)
+
+- `plinth/pairs.jpg`: four views in central Christchurch with the Uruguay style pack. Left main (0.229.0), right with the plinth band of each building's look.
+- Products: built on the development workstation on 28 December 2026 from `origin/main` and from the branch `h21-plinth`, same style file. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Plinth band, before and after](plinth/pairs.jpg)
+## Eaves soffit and fascia (ADR 0147; 28 December 2026)
+
+- `eaves/pairs.jpg`: six views of template houses at the Basel tripoint (`--style auto`, global sources). Left the roof overhang alone (the Phase 2 agent's PR #276), right with soffit and fascia.
+- Products: built by the Phase 2 agent on the development workstation on 28 December 2026, from `eaves-overhang` and from `h19-eaves-soffit`. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Eaves, before and after](eaves/pairs.jpg)
+
 ## Gable ends (ADR 0146; 28 December 2026)
 
 - `gables/pairs.jpg`: five views at Kaiapoi in the Canterbury pack, with the rule off (left) and on (right), as reworked on 28 December 2026 so that no window is above the eaves. Rows 1 and 2 are large buildings, row 3 a two-storey gable end, rows 4 and 5 houses.

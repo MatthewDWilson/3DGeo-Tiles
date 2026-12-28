@@ -2,9 +2,40 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.234.0] — 2026-12-28 (provisional; renumbered at merge)
+## [0.241.0] — 2026-12-29 (provisional; renumbered at merge)
 
 - Gable ends without window rows above the eaves (workstream H, ADR 0146; asked for by the Phase 2 agent after the Basel test): with a style pack, the wall above the eaves of a gable end is plain in the textured near tiles, so a large gable no longer reads as a stepped pyramid and a house's gable no longer shows a piece of window in its apex. Each wall face has its own eaves, and no window row reaches above them; a steep gable that is more than half the wall's height keeps its windows (the owner's direction). Drawing only; default products are unchanged. Builds with a pack rebuild the buildings stage once.
+
+## [0.240.0] — 2026-12-29
+
+- Fix: a DEM or DSM made from several source tiles kept only the first tile (a regression in 0.233.0, partial LiDAR). `gdalwarp -of VRT` reads only its first source, so a full Kaiapoi build stopped with 73.75% nodata, and a site whose first tile covered almost all the AOI would have kept a strip of nodata. The tiles are now mosaicked (`gdal.BuildVRT`) before the warp. The prepare stage's algorithm version goes to 4, so a prepare made by 0.233.0–0.238.0 is not reused. Found by the workstream H agent.
+
+## [0.239.0] — 2026-12-29
+
+- Soffit and fascia under a template roof's overhang (workstream H, ADR 0147; with the Phase 2 agent's overhang, ADR 0115 amendment): in textured near tiles each overhang is closed from below by a raked soffit and gets a 0.18 m fascia, or a bargeboard on a verge, in the trim tone. Basel: 561 of 2,013 buildings, 11,528 triangles, buildings layer +3.4%. Drawing only; default products have no templates and are unchanged. Builds with a style pack rebuild the buildings stage once.
+
+## [0.238.0] — 2026-12-29
+
+- Tree library 1.36.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch C): brush box (*Lophostemon*), southern beech (*Nothofagus*, evergreen and deciduous), arrayán (*Luma*), maitén (*Maytenus*), Persian ironwood (*Parrotia*) and quillay (*Quillaja*), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.26.0 adds their name fixes (and the she-oaks', whose models wait for the fine-needle form) and the deciduous southern beeches.
+
+## [0.237.0] — 2026-12-28
+
+- Roof overhangs on template buildings (ADR 0115 amendment; owner, hub #65, 28 Dec 12:02Z). A template building's roof now reaches past its walls by its look's `roof.eaves_m`, at most a third of the building's depth, drawn as roof-plane strips at the eaves and verges. There is none at a party wall (an edge whose middle half comes within 0.5 m of another footprint) and none on flat or sawtooth roofs. `reconstruction_params.template` records `overhang_m` and each edge's kind (eaves, verge, party, none). Drawing only: the city model is unchanged. Builds with a style pack rebuild the buildings stage once (template version 3). Basel (`--style auto`): 1,115 templates, median overhang 0.3 m.
+
+## [0.236.0] — 2026-12-29
+
+- Plinth band (workstream H, ADR 0148; asked for by the workstream I agent): a style look's `base` is now drawn, as a band of its own colour along the foot of each wall, under the windows, stopping at the door and skipping party walls. The colour is recorded per building in `style_choices` (`base`), drawn from the look's palette on its own stream. Drawing only, in textured near tiles; default products are unchanged. Builds with a style pack rebuild the buildings stage once.
+
+## [0.235.0] — 2026-12-29
+
+- Plain parapets, first trial pack (workstream I; ADR 0138 step 3). Building style library 0.41.0:
+  - `nzl-canterbury` 0.4.0 gives a share of six shop and apartment looks' template buildings a plain parapet: brick shops 90%, rendered shops 80%, precast retail boxes 70%, block shops 60%, rendered blocks 50%, brick walk-ups 40%, 0.6–1.2 m high.
+  - Set on the pack's `use` entries, so national and shared looks and other packs are unchanged.
+  - Only builds with this pack change, and only buildings without LiDAR.
+
+## [0.234.0] — 2026-12-29
+
+- Plain parapets on class looks (ADR 0138 step 2; owner, hub #65, 28 Dec 11:59Z). Building style library 0.40.0: a look's `parapet.form` may be `plain`, a low wall above a flat roof's edge with a 5 cm coping in the look's trim tone (procgen's renderer, 0.229.0); `parapet.share` (0–1) gives the share of buildings with the look that get one, drawn from a new `<feature_id>/pack-parapet` stream, and a `use` entry may override the shared look's parapet key by key. Plain parapets are drawn on template buildings only, never on LiDAR-measured roofs or official 3D buildings, whose measured height already includes any parapet. No pack uses them yet (styles' trial is #281), so no product changes.
 
 ## [0.233.0] — 2026-12-29
 

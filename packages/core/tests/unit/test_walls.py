@@ -546,7 +546,7 @@ def test_the_near_tile_writer_cuts_gables_and_reports_them(
         qa: list[dict] = []
         tx = stage.Texturing(
             wall.material, plain_roof, 3.0, 3.0, groups, {}, wall.blank,
-            {**w.DEFAULTS, "gable_plain": on}, qa,
+            {**w.DEFAULTS, "gable_plain": on}, gables=qa,
         )  # fmt: skip
         out = tmp_path / f"t{int(on)}.glb"
         stage._textured_tile_glb(out, [(row, mesh, (120, 120, 120, 255))], None, None, tx)  # type: ignore[arg-type]
