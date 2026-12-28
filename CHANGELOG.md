@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.240.0] — 2026-12-28
 
-- Fix: a style version bump now rebuilds the stages that hash only their own style sections (barriers, furniture, groundcover). Their fingerprint left out the profile's `id`, `version` and `global_seed`, which every seeded draw and the recorded `style_profile` use, so a bump left them "up to date" with the old `style_profile` in their rows (found and reproduced by the docs agent). `Style.section_sha256` now always includes the three. Those stages rebuild once. Also: `doctor` reports a missing or stopped Docker as WARN, not FAIL, since builds don't use it.
+- Fix: a style version bump now rebuilds the stages that hash only their own style sections (barriers, furniture, groundcover). Their fingerprint left out the profile's `id`, `version` and `global_seed`, which every seeded draw and the recorded `style_profile` use, so a bump left them "up to date" with the old `style_profile` in their rows (found and reproduced by the docs agent). `Style.section_sha256` includes the three for every section-hashed stage except the terrain (`style_seeded = False`: it is seeded by `ground.seed` and records no style profile, so a version bump keeps it). Barriers, furniture and groundcover rebuild once. Also: `doctor` reports a missing or stopped Docker as WARN, not FAIL, since builds don't use it.
 
 ## [0.238.0] — 2026-12-29
 

@@ -426,3 +426,14 @@ def test_a_section_hash_moves_with_the_profiles_id_version_and_seed() -> None:
     assert Style({**base, "x": 1}, "t").section_sha256(("groundcover",)) == h
     for k, v in (("version", "1.0.1"), ("global_seed", 2), ("id", "t")):
         assert Style({**base, k: v}, "t").section_sha256(("groundcover",)) != h
+
+
+def test_an_unseeded_section_hash_ignores_the_version() -> None:
+    """The terrain (``style_seeded = False``) keeps its mesh across a style version bump."""
+    from three_dgeo_tiles.style import Style
+    from three_dgeo_tiles.terrain.stage import TerrainStage
+
+    base = {"id": "s", "version": "1.0.0", "global_seed": 1, "ground": {"seed": 3}}
+    h = Style(base, "t").section_sha256(("ground",), seeded=False)
+    assert Style({**base, "version": "1.0.1"}, "t").section_sha256(("ground",), seeded=False) == h
+    assert TerrainStage.style_seeded is False
