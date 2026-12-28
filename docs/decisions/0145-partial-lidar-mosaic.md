@@ -1,0 +1,87 @@
+# ADR 0145: partial LiDAR, a national source where it covers and the global fallback elsewhere
+
+- **Status:** proposed (Phase 2; the owner, hub #65, 28 December 2026: "implement it as an interim before we test the catalogue")
+- **Date:** 28 December 2026
+
+## Context
+
+A build takes one source per height role (`dem`, `dsm`, `lidar`), and that source must
+cover the AOI (`entry_by_role` raises on two; the coverage gate drops a source that
+covers too little). A site where national LiDAR covers only part of the area, such as
+the Basel test site of ADR 0144 (swissSURFACE3D in Basel-Stadt, nothing national in
+Huningue or Weil), must today use global sources everywhere. The owner asked (hub #65,
+01:12Z):
+
+> the fallback should be Swiss lidar plus fallback to global elsewhere, with a defined
+> vertical datum as the sources are likely different. This would also handle cases where
+> the catalogue is missing sources.
+
+Heights are also never converted today: every source is read as if it were in the
+region's vertical datum, which holds for every site so far because each used one
+country's data.
+
+## Decision
+
+1. **Several sources per height role, in order.** A profile may list more than one
+   source for `dem`, `dsm` and `lidar`. The order in the profile is the priority (the
+   first is used wherever it has data), and the lock records it (`priority`). The last
+   is the fallback and must cover the AOI. In practice: a national source, then the
+   modelled global surface (ADR 0097).
+2. **Each source's real footprint.** At resolve, every height source records the union
+   of the tiles it found (from its tile index or STAC items) as `footprint` in the lock,
+   in CRS84. The coverage gate measures that footprint, and a partial source is kept
+   whenever a later source covers the rest.
+3. **One vertical datum per build.** The region names it (`vertical_crs`). A source
+   whose `vertical_crs` differs is converted with PROJ (the compound CRS of the source
+   to that of the region, with the grids in `$THREEDGEO_DATA_DIR/proj`):
+   - rasters through `gdal.Warp` with compound source and target CRS;
+   - points through PDAL's `filters.reprojection` with the same pair.
+
+   A conversion that PROJ can only do without its grid (a "ballpark" operation) stops
+   the build. The manifest records, per source, the datum and the operation used.
+   Checked for Basel: LN02 (EPSG:5728) to EGM2008 (EPSG:3855) via CHGeo2004 gives
+   −0.50 m near the Rhine.
+4. **The mosaic.**
+   - **DEM and DSM:** each source is warped onto the build's grid in its priority
+     order. A cell takes the first source with data, and across a seam strip
+     (`prepare.seam_blend_m`, 50 m) the two are blended linearly by distance from
+     the footprint edge, so the ground does not step.
+   - **Points:** the national tiles are used inside their footprint. The modelled
+     points are kept only outside it, by more than half the strip, so no ground
+     surface is counted twice.
+5. **Per feature, by where it stands.** A building or tree is "observed" when its
+   footprint lies inside an observed source's footprint, and "modelled" otherwise:
+   - observed buildings go through roofer as now;
+   - modelled buildings take the `unobserved` path (with a pack, its template;
+     ADR 0115);
+   - `height_source` (`lidar…` or `model`) and the provenance (ADR 0108) follow the
+     same split, replacing today's lock-wide `is_modelled`.
+
+   A building across the seam goes by the larger share of its footprint.
+6. **QA at the seam.** The prepare stage samples both DEMs along the footprint edge
+   inside the AOI and reports the median and the 95th-percentile difference. A median
+   step over 1 m fails the build as a probable datum error, unless the profile raises
+   `prepare.seam_max_step_m` with a stated reason.
+7. **The catalogue later.** `--official-sources` (ADR 0141) will write such multi-source
+   profiles by itself. Until then they are written by hand, and Basel is the first.
+
+## Basel, the test
+
+The `ch-basel-tripoint` profile adds `swisstopo.swisssurface3d` (points), with
+`swisstopo.swissalti3d` and `swisstopo.swisssurface3d_raster`, ahead of the modelled
+sources. Region `ch-utm32` stays (EGM2008), so the Swiss heights are converted. The
+expected results:
+- Basel-Stadt's buildings become roofer LoD2;
+- Huningue and Weil keep their pack templates;
+- the seam step is under 1 m after the conversion.
+
+## Consequences
+
+- `entry_by_role` gains a form that returns the ordered list. The stages that read one
+  height source (prepare, terrain, buildings, vegetation) read the mosaic instead,
+  which is still one raster and one set of tiles.
+- Sites with one source are unchanged: one source, its own datum, no seam. Their
+  fingerprints stay the same unless a conversion now applies, and none does, since each
+  existing region uses its sources' datum.
+- The swisstopo adapters must resolve in a UTM region as well as in LV95: they search
+  by CRS84 box already, and the conversion handles the rest.
