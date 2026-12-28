@@ -11649,7 +11649,7 @@
     "Allocasuarina littoralis",
     "Allocasuarina luehmannii"
    ],
-   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides casuarina_small.json",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides casuarina_small.json",
    "references": [
     "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Allocasuarina~verticillata",
     "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3066",

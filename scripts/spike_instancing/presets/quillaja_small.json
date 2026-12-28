@@ -1,5 +1,5 @@
 {
- "_note": "Quillay (Quillaja saponaria), a young street or garden tree, about 5 m: the quillaja_medium recipe with a longer clear stem (trunk length 8, limbs from 30%), 9 steeper limbs (38 deg) with 7 branches each, for an upright oval crown (leaf-extent W/H 0.85, core 0.55), as in young planted trees (McConnell Arboretum photo). 6 crown-edge foliage cards per twig at 1.5 units (0.65 m at 5 m; leaves drawn about 2.3 cm). Seed 12345: 8,676 triangles (2,628 + 6,048); corrected side-view cover 0.96 (row envelope), 0.70 (+-0.5 m hull). Top-100 batch C, ADR 0111.",
+ "_note": "Quillay (Quillaja saponaria), a young street or garden tree, about 5 m: the earlier quillaja recipe with a longer clear stem (trunk length 8, limbs from 30%), 9 steeper limbs (38 deg) with 7 branches each and 4 twigs per branch, for an upright oval crown (leaf-extent W/H 0.74, core 0.52), as in young planted trees (McConnell Arboretum photo). 9 shoot cards per twig at 0.75 units, spread 55 deg (0.35 m at 5 m; leaves drawn about 5.0 cm). Seed 12345: 11,700 triangles (2,628 + 9,072); corrected side-view cover 0.92 (row envelope), 0.65 (+-0.5 m hull). Top-100 batch C, ADR 0111.",
  "type": "evergreen",
  "branch": {
   "levels": 3,
@@ -64,10 +64,10 @@
   }
  },
  "leaves": {
-  "count": 6,
-  "size": 1.5,
+  "count": 9,
+  "size": 0.75,
   "start": 0.0,
-  "angle": 35,
+  "angle": 55,
   "sizeVariance": 0.3
  }
 }
