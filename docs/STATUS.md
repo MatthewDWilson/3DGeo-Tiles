@@ -694,8 +694,8 @@ The owner approved a separate agent for plants under about 3 m on agent hub #65 
 - **Known limits:**
   - The deciduous shrubs (roses, hydrangeas, guelder rose) stay green in winter. They have no autumn colour or bare form yet.
   - The season slider cuts flower windows that reach more than 127 days from the solstice: 7 new profiles, and 4 already released (pampas, marram, little bluestem, toetoe). The data is right; the fix is in `viewer/season.js`, in its own PR.
-  - The first fifteen tufts show thin dashes above their tips in Cesium (branch `flora-tuft-tips`; the owner sees before and after pictures first).
-- **Next:** those two fixes, winter forms for the deciduous shrubs, and leaf textures for the hedges in the barriers stage. The workstream H agent places the shrubs.
+- **Tip dashes gone (library 1.39.0, 29 December 2026):** the first fifteen tufts' cards stop 2% short of the image's top. Only texture coordinates change. The owner approved it from before and after pictures (hub #65, 28 December 19:17 UTC).
+- **Next:** the slider fix, winter forms for the deciduous shrubs, and leaf textures for the hedges in the barriers stage. The workstream H agent places the shrubs.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.
