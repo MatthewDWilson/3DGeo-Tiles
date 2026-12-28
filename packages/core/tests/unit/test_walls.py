@@ -302,7 +302,8 @@ def test_a_tall_part_beside_a_low_wing_keeps_its_storeys() -> None:
     # and a gable on the wing alone leaves the tall part whole
     wing_gable = np.array([[[6.0, 0, 6.0], [14.0, 0, 6.0], [10.0, 0, 9.0]]])
     both = np.concatenate([front, wing_gable])
-    cut, src, gable = w.split_gables(both, 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    # (the gable's edge at 6 m is in the wall beside a window: 14 m is five 2.8 m bays)
+    cut, src, gable = w.split_gables(both, 0.0, 3.0, 3.0, window_span=(0.25, 0.75), cfg=GABLE_ON)
     assert gable[src == 4].all() and not gable[src < 4].any()
     tall = cut[src < 2]
     assert tall[..., 2].max() == 12.0 and len(tall) == 2
@@ -389,18 +390,78 @@ def test_a_steep_gable_that_is_most_of_the_height_keeps_its_windows() -> None:
     assert w.split_gables(walls, 0.0, 3.0, 3.0, cfg=cfg)[2].any()
 
 
-def test_only_triangles_in_the_gables_stretch_are_cut() -> None:
-    """A face with a gable over part of it: the triangles beside the gable are left
-    whole, so the cut adds no triangles there."""
-    # one plane x = 20: a 6 m wall 16 m long, with a gable over its first 8 m
-    flat = np.array([[20.0, y, z] for y, z in ((8.0, 0.0), (16.0, 0.0), (16.0, 6.0), (8.0, 6.0))])
-    beside = np.stack([flat[[0, 1, 2]], flat[[0, 2, 3]]])
-    walls = np.concatenate([_wall(0, 0, 20, 0, 0, 6.0), _gable_end(5.0, top=9.0), beside])
+def _beside(y0: float, y1: float, top: float = 6.0) -> np.ndarray:
+    """A flat-topped stretch of the plane x = 20, beside the gable end."""
+    q = np.array([[20.0, y, z] for y, z in ((y0, 0.0), (y1, 0.0), (y1, top), (y0, top))])
+    return np.stack([q[[0, 1, 2]], q[[0, 2, 3]]])
+
+
+def test_only_triangles_in_the_gables_plain_area_are_cut() -> None:
+    """A face with a gable over part of it, ending on a bay line: the triangles beside
+    the gable are left whole, so the cut adds no triangles there."""
+    # 18 m in one plane (six 3 m bays), a gable over its first 9 m
+    walls = np.concatenate(
+        [_wall(0, 0, 20, 0, 0, 6.0), _gable_end(5.0, top=9.0, width=9.0), _beside(9.0, 18.0)]
+    )
     _, src, gable = w.split_gables(walls, 0.0, 3.0, 3.0, cfg=GABLE_ON)
     n = len(walls)
     assert (np.bincount(src, minlength=n)[[n - 2, n - 1]] == 1).all()  # not cut
     assert not gable[np.isin(src, [n - 2, n - 1])].any()
     assert gable.any()
+
+
+def test_no_window_is_cut_at_the_side_of_a_gable() -> None:
+    """The review agent's finding on #275: where a gable covers part of a wall, the
+    plain area ended at the gable's edge, through a window. It ends upright, at the
+    edge where that is in the wall between two windows, else on the next bay line."""
+    # 16 m in one plane: five 3.2 m bays, lines at 3.2, 6.4, 9.6, 12.8; a gable over
+    # the first 8 m, so its edge is in the middle of the third bay
+    walls = np.concatenate(
+        [_wall(0, 0, 20, 0, 0, 6.0), _gable_end(5.0, top=9.0), _beside(8.0, 16.0)]
+    )
+    n = len(walls)
+
+    def plain(**kw) -> np.ndarray:
+        cut, src, gable = w.split_gables(walls, 0.0, 3.0, 3.0, cfg=GABLE_ON, **kw)
+        # the whole wall is still there, piece by piece
+        area = np.linalg.norm(np.cross(cut[:, 1] - cut[:, 0], cut[:, 2] - cut[:, 0]), axis=1)
+        whole = np.linalg.norm(
+            np.cross(walls[:, 1] - walls[:, 0], walls[:, 2] - walls[:, 0]), axis=1
+        )
+        assert np.bincount(src, weights=area, minlength=n) == pytest.approx(whole)
+        return cut[gable]
+
+    # a window in the middle 40% of the bay: the edge would cut it, so out to 9.6 m
+    p = plain(window_span=(0.3, 0.7))
+    assert p[..., 1].max() == pytest.approx(9.6) and p[..., 2].min() == pytest.approx(3.0)
+    beside = p[p[..., 1].min(axis=1) >= 8.0 - 1e-9]
+    assert len(beside) and beside[..., 2].max() == pytest.approx(6.0)
+    # glazing from side to side: always a bay line
+    assert plain()[..., 1].max() == pytest.approx(9.6)
+    # a narrow window that the edge misses: the plain area ends at the gable's edge
+    walls = np.concatenate(
+        [_wall(0, 0, 20, 0, 0, 6.0), _gable_end(5.0, top=9.0, width=7.0), _beside(7.0, 16.0)]
+    )
+    p = plain(window_span=(0.3, 0.7))  # 7 m is 0.19 of the way into the third bay
+    assert p[..., 1].max() == pytest.approx(7.0)
+    assert w.window_span("punched", 0.4) == pytest.approx((0.24, 0.76))
+    assert w.window_span("glazed", 0.6) == (0.0, 1.0)
+
+
+def test_cut_triangle_keeps_winding_and_area() -> None:
+    tri = np.array([[0.0, 0.0, 0.0], [4.0, 0.0, 0.0], [0.0, 0.0, 4.0]])
+    lo, hi = w.cut_triangle(tri, tri[:, 0], 1.0)  # an upright cut at x = 1
+    assert len(lo) == 2 and len(hi) == 1
+
+    def normal(t: np.ndarray) -> np.ndarray:
+        return np.cross(t[1] - t[0], t[2] - t[0])
+
+    assert all(normal(t)[1] < 0 for t in lo + hi) and normal(tri)[1] < 0
+    assert sum(abs(normal(t)[1]) for t in lo + hi) == pytest.approx(abs(normal(tri)[1]))
+    assert max(t[:, 0].max() for t in lo) == pytest.approx(1.0)
+    # wholly on one side: back whole
+    lo, hi = w.cut_triangle(tri, tri[:, 0], 9.0)
+    assert len(lo) == 1 and not hi
 
 
 def test_the_near_tile_writer_cuts_gables_and_reports_them(

@@ -747,6 +747,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Finding (Kaiapoi, Canterbury pack):** 3,202 of 4,642 buildings have a gable end that changed; 48,100 m² of wall became plain. On houses the piece of window in the apex is gone. On large buildings the rows that shrank towards the ridge are gone.
 - **Finding:** cutting exactly at the eaves left slit windows where the eaves fell inside a window row. The cut now goes on a storey line.
 - **Finding (the owner's review):** moving the cut up to the next storey line kept rows whose windows reached above the eaves, on 1,752 buildings. The cut is now at or below the eaves, so no window is above them. This leaves a large plain area on a gable end, which the owner judged realistic.
+- **Finding (the review agent's check):** where a gable covers only part of a wall, the plain area ended at the gable's edge and sliced a window there (570 walls at Kaiapoi). It now ends upright beside a window or on a bay line.
 - **Finding:** a steep gable that is more than half the wall's height holds real storeys. It keeps its windows (189 of 16,024 gables at Kaiapoi).
 - **Limitation:** the cuts add about 19% to the wall triangles. A wall under a single slope is plain above its low end.
 - **Limitation:** default products are unchanged; the rule is on only with a style pack.

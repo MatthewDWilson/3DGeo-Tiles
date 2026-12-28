@@ -40,8 +40,13 @@ With a style pack, the wall above the eaves of a gable end is plain.
      (`gable_keep_min_pitch_deg`), the gable holds real storeys and is left as it
      was. The owner set the exception and agreed the pitch (hub #65, 12:17 UTC). The
      pitch keeps wide, low sheds out: their roof can be most of the height too.
+   - **No window is cut at the side of a gable** (the review agent's finding on the
+     pull request: 570 walls at Kaiapoi had a window sliced where a gable covers only
+     part of a wall). The plain area ends upright: at the gable's edge where that
+     falls in the wall between two windows, and otherwise on the next bay line
+     outwards. Which part of a bay a window takes comes from the facade texture.
 3. **Wall triangles that cross the cut are split there** when the near tile is
-   written; only triangles inside the gable's stretch of wall are cut. The pieces above it, inside the gable's stretch of wall, take the facade
+   written; only triangles that reach into a gable's plain area are cut. The pieces above it, inside the gable's stretch of wall, take the facade
    texture's plain spot, as party walls do.
 4. **Drawing only.** The building's mesh, its table row and the city model are
    unchanged. Far tiles are unchanged.
