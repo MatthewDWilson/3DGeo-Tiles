@@ -1348,7 +1348,9 @@ def _eaves_parts(
     building's record (``reconstruction_params.template``: ``overhang_m`` and
     ``overhang_kinds`` per rectangle edge), as the city model rebuilds the solid.
     Drawing only, in the trim tone of the wall colour."""
-    raw = row.get("reconstruction_params")
+    # in the stage the record is the row's ``roofer`` value (written to the companion
+    # as ``reconstruction_params``); a row read back from the table has the JSON text
+    raw = row.get("roofer") or row.get("reconstruction_params")
     params = json.loads(raw) if isinstance(raw, str) and raw else (raw or {})
     t = params.get("template") if isinstance(params, Mapping) else None
     amounts = [float(v) for v in (t or {}).get("overhang_m") or ()]

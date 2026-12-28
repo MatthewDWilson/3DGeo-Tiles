@@ -98,5 +98,9 @@ def test_the_stage_rebuilds_the_overhang_from_the_record_and_draws_in_the_trim_t
     assert pos[:, 2].max() <= 12.0 + 5.0 + 3.0 * np.tan(np.radians(30.0)) + 1e-6
     trim = looks_colour.shifted([120 / 255, 100 / 255, 80 / 255], looks_colour.TRIM_DEFAULT)
     assert (col == [*(round(255 * v) for v in trim), 255]).all()
+    # in the stage the record is on the row as ``roofer``, a mapping: the same drawing
+    live = {k: v for k, v in row.items() if k != "reconstruction_params"}
+    live["roofer"] = {"template": template}
+    assert np.array_equal(stage._eaves_parts(live, None, None)[0], pos)  # type: ignore[arg-type, index]
     # an official model draws nothing
     assert stage._eaves_parts({**row, "_official": True}, None, None) is None  # type: ignore[arg-type]
