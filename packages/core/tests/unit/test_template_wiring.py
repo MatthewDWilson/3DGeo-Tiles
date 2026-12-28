@@ -229,3 +229,37 @@ def test_a_class_with_a_higher_ridge_cap_keeps_its_steep_roof(tmp_path: Path) ->
     assert json.loads(capped[1]["style_choices"])["roof_pitch_fitted"] is True
     sc = json.loads(kept[1]["style_choices"])
     assert "roof_pitch_fitted" not in sc and sc["roof_pitch_deg"] == pytest.approx(40.0)
+
+
+def _looked(fp: Polygon, look: str = "fji-corrugated-iron-house") -> dict[str, Any]:
+    row = _row(fp)
+    sc = {**json.loads(row["style_choices"]), "look": look}
+    return {**row, "style_choices": json.dumps(sc)}
+
+
+def test_the_roof_overhangs_by_the_looks_eaves_except_at_a_party_wall(tmp_path: Path) -> None:
+    """ADR 0115 amendment: eaves and verges past the walls; the solid stays closed."""
+    style = _style(tmp_path)
+    fp = _box(12.0, 8.0)
+    made = pack_template(style, NO_LIDAR, _looked(fp), 10.0, None, "no_building")
+    assert made is not None
+    mesh, values = made
+    t = values["roofer"]["template"]
+    assert t["overhang_kinds"] == ["eaves", "verge", "eaves", "verge"]
+    assert t["overhang_m"] == [0.4, 0.4, 0.4, 0.4]  # the look's roof.eaves_m
+    xs = mesh.xyz[:, 0]
+    assert xs.max() - xs.min() == pytest.approx(12.8, abs=1e-6)
+    roof = mesh.xyz[mesh.tris[mesh.kind == ROOF]]
+    assert roof[..., 2].min() < 10.0 + 6.0  # the eaves drop below the wall top (6 m eaves)
+    # a neighbour against the east wall: no overhang there
+    east = _box(6.0, 8.0, x=1009.0)
+    party = pack_template(style, NO_LIDAR, _looked(fp), 10.0, None, "no_building", east)
+    assert party is not None
+    pt = party[1]["roofer"]["template"]
+    assert pt["overhang_kinds"][1] == "party" and pt["overhang_m"][1] == 0.0
+    assert party[0].xyz[:, 0].max() == pytest.approx(1006.0, abs=1e-6)
+    # a look without eaves (0.0) adds nothing
+    none = pack_template(
+        style, NO_LIDAR, _looked(fp, "fji-town-shop-with-awning"), 10.0, None, "no_building"
+    )
+    assert none is not None and none[1]["roofer"]["template"]["overhang_kinds"] == ["none"] * 4
