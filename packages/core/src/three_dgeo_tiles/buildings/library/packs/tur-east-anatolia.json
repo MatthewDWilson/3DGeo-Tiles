@@ -80,22 +80,16 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.5,
-      "clay_pantile": 0.3,
-      "concrete_slab": 0.2
+      "concrete_slab": 1.0
      },
      "fallback_palette": [
       {
-       "colour": "#c98a5a",
+       "colour": "#8a7a5a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#9a8a6a",
        "weight": 0.4
-      },
-      {
-       "colour": "#b5683c",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b8b4aa",
-       "weight": 0.25
       }
      ],
      "eaves_m": 0.5
@@ -108,8 +102,7 @@
      "storeys": 2,
      "width_m": 10.0,
      "depth_m": 8.0,
-     "roof_form": "hip",
-     "pitch_deg": 20
+     "roof_form": "flat"
     },
     "porch": {
      "kind": "stoop",
@@ -831,25 +824,34 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.6,
-      "concrete_slab": 0.3,
-      "corrugated_metal": 0.1
+      "corrugated_metal": 0.45,
+      "concrete_slab": 0.35,
+      "clay_pantile": 0.1,
+      "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#b5683c",
-       "weight": 0.45
+       "colour": "#9ea3a6",
+       "weight": 0.3
       },
       {
-       "colour": "#c98a5a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#9c4a34",
+       "colour": "#8c7a62",
        "weight": 0.2
       },
       {
+       "colour": "#9b3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4f6b4a",
+       "weight": 0.1
+      },
+      {
        "colour": "#a8a59c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b5683c",
        "weight": 0.1
       }
      ],
@@ -938,22 +940,16 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.5,
-      "concrete_slab": 0.35,
-      "clay_pantile": 0.15
+      "concrete_slab": 1.0
      },
      "fallback_palette": [
       {
-       "colour": "#c98a5a",
+       "colour": "#8a7a5a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#9a8a6a",
        "weight": 0.4
-      },
-      {
-       "colour": "#b5683c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#d5cfc2",
-       "weight": 0.3
       }
      ],
      "eaves_m": 0.3
@@ -966,8 +962,7 @@
      "storeys": 2,
      "width_m": 8.0,
      "depth_m": 11.0,
-     "roof_form": "hip",
-     "pitch_deg": 20
+     "roof_form": "flat"
     }
    },
    {
@@ -1041,26 +1036,35 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.5,
-      "corrugated_metal": 0.35,
-      "fibre_cement": 0.15
+      "corrugated_metal": 0.45,
+      "concrete_slab": 0.35,
+      "clay_pantile": 0.1,
+      "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#b5683c",
-       "weight": 0.4
+       "colour": "#9ea3a6",
+       "weight": 0.3
       },
       {
-       "colour": "#9c4a34",
+       "colour": "#8c7a62",
        "weight": 0.2
+      },
+      {
+       "colour": "#9b3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4f6b4a",
+       "weight": 0.1
       },
       {
        "colour": "#a8a59c",
-       "weight": 0.2
+       "weight": 0.1
       },
       {
-       "colour": "#b8bcbd",
-       "weight": 0.2
+       "colour": "#b5683c",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.3
@@ -1149,21 +1153,35 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.7,
-      "clay_pantile": 0.3
+      "corrugated_metal": 0.45,
+      "concrete_slab": 0.35,
+      "clay_pantile": 0.1,
+      "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#c98a5a",
-       "weight": 0.4
+       "colour": "#9ea3a6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c7a62",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9b3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4f6b4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
       },
       {
        "colour": "#b5683c",
-       "weight": 0.35
-      },
-      {
-       "colour": "#9c4a34",
-       "weight": 0.25
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.9
@@ -1247,24 +1265,34 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.85,
-      "concrete_tile": 0.15
+      "corrugated_metal": 0.45,
+      "concrete_slab": 0.35,
+      "clay_pantile": 0.1,
+      "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#b5683c",
-       "weight": 0.45
+       "colour": "#9ea3a6",
+       "weight": 0.3
       },
       {
-       "colour": "#c98a5a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#9c4a34",
+       "colour": "#8c7a62",
        "weight": 0.2
       },
       {
+       "colour": "#9b3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4f6b4a",
+       "weight": 0.1
+      },
+      {
        "colour": "#a8a59c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b5683c",
        "weight": 0.1
       }
      ],
@@ -1358,21 +1386,35 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.6,
-      "membrane": 0.4
+      "corrugated_metal": 0.45,
+      "concrete_slab": 0.35,
+      "clay_pantile": 0.1,
+      "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
+       "colour": "#9ea3a6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c7a62",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9b3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4f6b4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      },
+      {
        "colour": "#b5683c",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9c4a34",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6b6e70",
-       "weight": 0.35
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.4
@@ -2923,22 +2965,16 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.4,
-      "corrugated_metal": 0.35,
-      "concrete_slab": 0.25
+      "concrete_slab": 1.0
      },
      "fallback_palette": [
       {
-       "colour": "#c98a5a",
-       "weight": 0.35
+       "colour": "#8a7a5a",
+       "weight": 0.6
       },
       {
-       "colour": "#b8bcbd",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a8a59c",
-       "weight": 0.35
+       "colour": "#9a8a6a",
+       "weight": 0.4
       }
      ],
      "eaves_m": 0.3
@@ -2947,8 +2983,7 @@
      "storeys": 1,
      "width_m": 12.0,
      "depth_m": 6.0,
-     "roof_form": "gable",
-     "pitch_deg": 18
+     "roof_form": "flat"
     }
    },
    {

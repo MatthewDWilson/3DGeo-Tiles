@@ -844,26 +844,35 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.6,
-      "concrete_slab": 0.3,
-      "corrugated_metal": 0.1
+      "clay_pantile": 0.55,
+      "corrugated_metal": 0.2,
+      "pressed_metal_tile": 0.15,
+      "concrete_slab": 0.1
      },
      "fallback_palette": [
       {
        "colour": "#b5683c",
-       "weight": 0.45
+       "weight": 0.3
       },
       {
-       "colour": "#c98a5a",
+       "colour": "#a33b2c",
        "weight": 0.25
       },
       {
-       "colour": "#9c4a34",
+       "colour": "#9ea3a6",
        "weight": 0.2
       },
       {
-       "colour": "#a8a59c",
+       "colour": "#4f6f4a",
        "weight": 0.1
+      },
+      {
+       "colour": "#6b3a2a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6a8f",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.5
@@ -951,26 +960,35 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.5,
-      "corrugated_metal": 0.35,
-      "fibre_cement": 0.15
+      "clay_pantile": 0.55,
+      "corrugated_metal": 0.2,
+      "pressed_metal_tile": 0.15,
+      "concrete_slab": 0.1
      },
      "fallback_palette": [
       {
        "colour": "#b5683c",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
-       "colour": "#9c4a34",
+       "colour": "#a33b2c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9ea3a6",
        "weight": 0.2
       },
       {
-       "colour": "#a8a59c",
-       "weight": 0.2
+       "colour": "#4f6f4a",
+       "weight": 0.1
       },
       {
-       "colour": "#b8bcbd",
-       "weight": 0.2
+       "colour": "#6b3a2a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6a8f",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.3
@@ -1162,21 +1180,35 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.7,
-      "clay_pantile": 0.3
+      "clay_pantile": 0.55,
+      "corrugated_metal": 0.2,
+      "pressed_metal_tile": 0.15,
+      "concrete_slab": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#c98a5a",
-       "weight": 0.4
-      },
-      {
        "colour": "#b5683c",
-       "weight": 0.35
+       "weight": 0.3
       },
       {
-       "colour": "#9c4a34",
+       "colour": "#a33b2c",
        "weight": 0.25
+      },
+      {
+       "colour": "#9ea3a6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4f6f4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6b3a2a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6a8f",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.9
@@ -1260,25 +1292,35 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.85,
-      "concrete_tile": 0.15
+      "clay_pantile": 0.55,
+      "corrugated_metal": 0.2,
+      "pressed_metal_tile": 0.15,
+      "concrete_slab": 0.1
      },
      "fallback_palette": [
       {
        "colour": "#b5683c",
-       "weight": 0.45
+       "weight": 0.3
       },
       {
-       "colour": "#c98a5a",
+       "colour": "#a33b2c",
        "weight": 0.25
       },
       {
-       "colour": "#9c4a34",
+       "colour": "#9ea3a6",
        "weight": 0.2
       },
       {
-       "colour": "#a8a59c",
+       "colour": "#4f6f4a",
        "weight": 0.1
+      },
+      {
+       "colour": "#6b3a2a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6a8f",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.6
@@ -1371,21 +1413,35 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.6,
-      "membrane": 0.4
+      "clay_pantile": 0.55,
+      "corrugated_metal": 0.2,
+      "pressed_metal_tile": 0.15,
+      "concrete_slab": 0.1
      },
      "fallback_palette": [
       {
        "colour": "#b5683c",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
-       "colour": "#9c4a34",
+       "colour": "#a33b2c",
        "weight": 0.25
       },
       {
-       "colour": "#6b6e70",
-       "weight": 0.35
+       "colour": "#9ea3a6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4f6f4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6b3a2a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6a8f",
+       "weight": 0.05
       }
      ],
      "eaves_m": 0.4

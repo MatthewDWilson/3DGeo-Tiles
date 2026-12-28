@@ -172,22 +172,16 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.5,
-      "clay_pantile": 0.3,
-      "concrete_slab": 0.2
+      "concrete_slab": 1.0
      },
      "fallback_palette": [
       {
-       "colour": "#c98a5a",
+       "colour": "#b8a88a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#a89878",
        "weight": 0.4
-      },
-      {
-       "colour": "#b5683c",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b8b4aa",
-       "weight": 0.25
       }
      ],
      "eaves_m": 0.5
@@ -200,8 +194,7 @@
      "storeys": 2,
      "width_m": 10.0,
      "depth_m": 8.0,
-     "roof_form": "hip",
-     "pitch_deg": 20
+     "roof_form": "flat"
     },
     "porch": {
      "kind": "stoop",
@@ -317,8 +310,7 @@
      "storeys": 1,
      "width_m": 11.0,
      "depth_m": 8.0,
-     "roof_form": "hip",
-     "pitch_deg": 20,
+     "roof_form": "flat",
      "plan": "L",
      "wing_m": [
       4.0,
@@ -443,8 +435,7 @@
      "storeys": 2,
      "width_m": 10.0,
      "depth_m": 10.0,
-     "roof_form": "hip",
-     "pitch_deg": 22
+     "roof_form": "flat"
     },
     "porch": {
      "kind": "porch",
@@ -564,8 +555,7 @@
      "storeys": 2,
      "width_m": 11.0,
      "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 25,
+     "roof_form": "flat",
      "plan": "L",
      "wing_m": [
       5.0,
@@ -837,22 +827,16 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.5,
-      "concrete_slab": 0.35,
-      "clay_pantile": 0.15
+      "concrete_slab": 1.0
      },
      "fallback_palette": [
       {
-       "colour": "#c98a5a",
+       "colour": "#b8a88a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#a89878",
        "weight": 0.4
-      },
-      {
-       "colour": "#b5683c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#d5cfc2",
-       "weight": 0.3
       }
      ],
      "eaves_m": 0.3
@@ -865,8 +849,7 @@
      "storeys": 2,
      "width_m": 8.0,
      "depth_m": 11.0,
-     "roof_form": "hip",
-     "pitch_deg": 20
+     "roof_form": "flat"
     }
    },
    {
@@ -940,26 +923,34 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.6,
-      "concrete_slab": 0.3,
-      "corrugated_metal": 0.1
+      "concrete_slab": 0.8,
+      "corrugated_metal": 0.15,
+      "clay_pantile": 0.05
      },
      "fallback_palette": [
       {
+       "colour": "#a19d94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2b8a6",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b89c78",
+       "weight": 0.08
+      },
+      {
+       "colour": "#9aa0a3",
+       "weight": 0.12
+      },
+      {
        "colour": "#b5683c",
-       "weight": 0.45
+       "weight": 0.12
       },
       {
-       "colour": "#c98a5a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#9c4a34",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a8a59c",
-       "weight": 0.1
+       "colour": "#7a4a3a",
+       "weight": 0.06
       }
      ],
      "eaves_m": 0.5
@@ -972,8 +963,7 @@
      "storeys": 3,
      "width_m": 8.0,
      "depth_m": 13.0,
-     "roof_form": "hip",
-     "pitch_deg": 22
+     "roof_form": "flat"
     }
    },
    {
@@ -1047,26 +1037,34 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.5,
-      "corrugated_metal": 0.35,
-      "fibre_cement": 0.15
+      "concrete_slab": 0.8,
+      "corrugated_metal": 0.15,
+      "clay_pantile": 0.05
      },
      "fallback_palette": [
       {
+       "colour": "#a19d94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2b8a6",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b89c78",
+       "weight": 0.08
+      },
+      {
+       "colour": "#9aa0a3",
+       "weight": 0.12
+      },
+      {
        "colour": "#b5683c",
-       "weight": 0.4
+       "weight": 0.12
       },
       {
-       "colour": "#9c4a34",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a8a59c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b8bcbd",
-       "weight": 0.2
+       "colour": "#7a4a3a",
+       "weight": 0.06
       }
      ],
      "eaves_m": 0.3
@@ -1075,8 +1073,7 @@
      "storeys": 1,
      "width_m": 8.0,
      "depth_m": 8.0,
-     "roof_form": "hip",
-     "pitch_deg": 18
+     "roof_form": "flat"
     },
     "porch": {
      "kind": "stoop",
@@ -1155,21 +1152,34 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.7,
-      "clay_pantile": 0.3
+      "concrete_slab": 0.8,
+      "corrugated_metal": 0.15,
+      "clay_pantile": 0.05
      },
      "fallback_palette": [
       {
-       "colour": "#c98a5a",
-       "weight": 0.4
+       "colour": "#a19d94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2b8a6",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b89c78",
+       "weight": 0.08
+      },
+      {
+       "colour": "#9aa0a3",
+       "weight": 0.12
       },
       {
        "colour": "#b5683c",
-       "weight": 0.35
+       "weight": 0.12
       },
       {
-       "colour": "#9c4a34",
-       "weight": 0.25
+       "colour": "#7a4a3a",
+       "weight": 0.06
       }
      ],
      "eaves_m": 0.9
@@ -1178,8 +1188,7 @@
      "storeys": 2,
      "width_m": 8.0,
      "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 22
+     "roof_form": "flat"
     }
    },
    {
@@ -1253,25 +1262,34 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.85,
-      "concrete_tile": 0.15
+      "concrete_slab": 0.8,
+      "corrugated_metal": 0.15,
+      "clay_pantile": 0.05
      },
      "fallback_palette": [
       {
+       "colour": "#a19d94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2b8a6",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b89c78",
+       "weight": 0.08
+      },
+      {
+       "colour": "#9aa0a3",
+       "weight": 0.12
+      },
+      {
        "colour": "#b5683c",
-       "weight": 0.45
+       "weight": 0.12
       },
       {
-       "colour": "#c98a5a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#9c4a34",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a8a59c",
-       "weight": 0.1
+       "colour": "#7a4a3a",
+       "weight": 0.06
       }
      ],
      "eaves_m": 0.6
@@ -1284,8 +1302,7 @@
      "storeys": 2,
      "width_m": 14.0,
      "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 25
+     "roof_form": "flat"
     },
     "porch": {
      "kind": "porch",
@@ -1452,21 +1469,34 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.6,
-      "membrane": 0.4
+      "concrete_slab": 0.8,
+      "corrugated_metal": 0.15,
+      "clay_pantile": 0.05
      },
      "fallback_palette": [
       {
+       "colour": "#a19d94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2b8a6",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b89c78",
+       "weight": 0.08
+      },
+      {
+       "colour": "#9aa0a3",
+       "weight": 0.12
+      },
+      {
        "colour": "#b5683c",
-       "weight": 0.4
+       "weight": 0.12
       },
       {
-       "colour": "#9c4a34",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6b6e70",
-       "weight": 0.35
+       "colour": "#7a4a3a",
+       "weight": 0.06
       }
      ],
      "eaves_m": 0.4
@@ -1479,8 +1509,7 @@
      "storeys": 3,
      "width_m": 6.5,
      "depth_m": 10.0,
-     "roof_form": "hip",
-     "pitch_deg": 22
+     "roof_form": "flat"
     },
     "porch": {
      "kind": "canopy",
@@ -2932,22 +2961,16 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.4,
-      "corrugated_metal": 0.35,
-      "concrete_slab": 0.25
+      "concrete_slab": 1.0
      },
      "fallback_palette": [
       {
-       "colour": "#c98a5a",
-       "weight": 0.35
+       "colour": "#b8a88a",
+       "weight": 0.6
       },
       {
-       "colour": "#b8bcbd",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a8a59c",
-       "weight": 0.35
+       "colour": "#a89878",
+       "weight": 0.4
       }
      ],
      "eaves_m": 0.3
@@ -2956,8 +2979,7 @@
      "storeys": 1,
      "width_m": 12.0,
      "depth_m": 6.0,
-     "roof_form": "gable",
-     "pitch_deg": 18
+     "roof_form": "flat"
     }
    },
    {
