@@ -1,0 +1,81 @@
+# ADR 0149: the plant library in its own repository, and each model's version, hash and credit in the product
+
+- **Status:** proposed (Phase 2; the owner, hub #65, 28 December 2026, 18:21Z: "Regarding the ADR and contract: agreed, please go ahead"). The exact product fields below change the output contract (plan §5.4–5.6) and wait for the owner's approval of this ADR before they are built.
+- **Date:** 29 December 2026
+
+## Context
+
+The tree and plant library has 345 models plus about 30 small plants on the way. Of these, 265 are exported from EZ-Tree, about 243 MB in all. Today they are read from a folder on the builder's machine (`models_dir`), and only someone who has those files can build a product with detailed trees or the season slider. The library's version changed 32 times in one week.
+
+The owner decided (hub #65, 28 December):
+- the library moves to its own repository, **`MatthewDWilson/3DGeo-Flora`**;
+- its models are fetched on demand, not checked out with this repository;
+- every model carries a version number through to the tile, "important for provenance checking";
+- the models are released on Zenodo at 1.0.
+
+**What a product records today:**
+- **Trees:** `style_choices.detail_model` names the model. The library has one version (`LIBRARY_VERSION`, for example 1.37.0) and the models have none. The vegetation stage's fingerprint hashes every model file, so the work folder can prove which files were used, but the product cannot.
+- **Buildings:** `style_choices` names the pack and look, but not the pack's version. With `--style auto`, the build parameters record the sha256 of the whole style lock.
+
+## Decision
+
+### 1. The library repository (`3DGeo-Flora`)
+- **Git holds the text:**
+  - the catalogue (`models.json`, `taxa.json`);
+  - the settings each model is made from;
+  - the credits and licences;
+  - the changelog;
+  - the library's own checks.
+- **Release assets hold the model files.** One archive per model and model version, for example `oak_medium-1.2.0.zip`, holding its `.json`, `.glb` and textures. A library release lists every model with its version and sha256 (`library-lock.json`) and adds assets only for models that changed.
+- **Model versions.** Every catalogue entry gains a `version` (SemVer):
+  - a change to the model's bytes bumps it;
+  - a change to catalogue fields that don't change the bytes (taxa, shapes) does not.
+  - The library's own version stays as the version of the catalogue as a whole.
+- **Licences** (the owner chooses; recommendation on hub #65):
+  - models and textures CC BY 4.0, and code AGPL-3.0-or-later;
+  - each entry carries `licence` and `credit`, so a model with a different licence is marked rather than blocking the rest;
+  - REUSE layout (`LICENSES/`, `REUSE.toml`).
+  - **What the library holds** (m12, hub #65, 29 December): nothing is CC BY-SA, NC or ND.
+
+    | What | Count | Licence |
+    |---|---|---|
+    | Exported models (EZ-Tree) | 264 | MIT |
+    | Generated models | 64 | CC BY 4.0 |
+    | ʻōhiʻa (glTF) | 1 | CC0 |
+    | Texture sources | 309 | 87 public domain, 50 CC0, 172 CC BY 2.0 to 4.0 |
+
+  - **Two things must travel with every release:** each texture source's credit (from `texture_sources.json`), and EZ-Tree's MIT notice.
+- **Ownership:** m12 runs the repository and its releases. flora adds small plants there. impl owns the importer, the schema and this repository's side.
+
+### 2. This repository pins a library version
+- **`vegetation/library/flora.lock.json`** (checked in) gives the library version, the release's address, and for each model its version, sha256 and asset name. Upgrading it is its own PR, as with the roofer checksum.
+- **`acquire` fetches** missing models into `$THREEDGEO_DATA_DIR/libraries/flora/<model>/<version>/` and checks each file against the lock. A file is never overwritten in place: a new version is a new folder.
+- **`build` stays offline.** It reads models from that cache, and stops with a clear message naming `acquire` if a model it needs is missing or its hash does not match. `models_dir` stays as an override for library development.
+- **Until the first library release,** the lock can point at a local folder, so nothing breaks while the repository is being set up. The early release zip (a GitHub release of the current models, owner, hub #65) works the same way: unzip it and point `models_dir` at it.
+
+### 3. What the product records (output contract)
+- **Trees and plants:** the companion and property table gain two columns, next to `style_choices.detail_model`:
+  - `model_version`, for example `1.2.0`;
+  - `model_sha256`, the sha256 of the model's `.json`, which itself lists the hashes of its parts.
+
+  An empty string means no library model (canopy surface, generic crowns). In the GLB, each instanced model's mesh name carries the version, for example `oak_medium@1.2.0`.
+- **Manifest:** a new `models` list, one entry per model used: `name`, `version`, `sha256`, `licence`, `credit`. It is sorted by name, with no timestamps.
+- **`ATTRIBUTION.md` and `attribution.json`** list every model used, with its credit and licence. CC BY requires this. They also list the credit of every texture source those models use (from `texture_sources.json`, as today), and include EZ-Tree's MIT notice when an exported model is used.
+- **Buildings:** each building's `style_choices` gains `pack_version`, next to the pack and look it already names. Packs stay in this repository (styles, hub #65: about 16 MB of text, tested with the code that reads them). If they ever move out, they use the same lock-and-fetch mechanism.
+
+### 4. Only the models a site uses
+- Today every product with detailed trees copies the whole library. After steps 1–3, the vegetation stage writes only the models its trees use. Generated models are made on demand as now.
+- **Fingerprint:** the vegetation stage keeps the lock's entries for the models it can choose from in its fingerprint, not every file of the library. A new model in the library rebuilds only sites that could use it.
+- This is the largest part, so it lands last, as its own PR with before-and-after product sizes.
+
+## Order
+1. **The early release zip:** m12, after the licence check. No code.
+2. **This ADR,** approved by the owner. Then the catalogue `version`, `licence` and `credit` fields (m12) and the product fields of section 3 (impl), with a determinism re-run.
+3. **The lock and `acquire` fetching** (impl), once `3DGeo-Flora` has its first release.
+4. **Only the models a site uses** (impl).
+
+## Consequences
+- Builds need one `acquire` with network access to fill the cache; after that they are offline and repeatable from the lock.
+- A tile can be traced to the exact bytes of every model in it: the version for people, the hash for checking.
+- The product gains two companion columns, one manifest list and one `style_choices` key. Old products remain valid; readers treat a missing column as unknown.
+- Library development no longer bumps this repository's version for every model. Only a lock upgrade does.
