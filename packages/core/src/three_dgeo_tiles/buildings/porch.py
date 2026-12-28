@@ -22,7 +22,7 @@ from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 
 #: Bump when the drawing changes, so the buildings fingerprint moves (ADR 0143).
-PORCH_VERSION = "5"  # 5: at most 0.9 m over the door, posts in an even row clear of it
+PORCH_VERSION = "6"  # 6: centred on the door, an even number of posts, height from the door
 
 #: The kinds that are drawn. ``recessed`` needs a cut into the wall and ``stoop`` a
 #: raised door; neither is drawn.
@@ -35,6 +35,9 @@ WIDTH_SHARE = {"canopy": 0.0, "porch": 0.0, "veranda": 1.0, "arcade": 1.0}
 MAX_DEPTH_M = {"canopy": 6.0, "porch": 4.0, "veranda": 4.0, "arcade": 6.0}
 #: The least width: a door and 0.6 m to each side (m).
 MIN_WIDTH_M = 2.2
+#: A canopy, porch or veranda reaches at least this far past each side of its door (m),
+#: where the face has the room: a double door gets a wider one.
+BESIDE_DOOR_M = 0.6
 #: The widest of each kind (m), whatever share the look asks for: a canopy or porch
 #: covers the entrance area, a veranda a house front, and only an arcade runs the whole
 #: face (the owner's direction on hub #65, 28 December 2026).
@@ -85,6 +88,8 @@ def porch_triangles(
     keep_clear: BaseGeometry | None = None,
     door_height_m: float | None = None,
     door_width_m: float | None = None,
+    door_s: float | None = None,
+    door_ground_m: float | None = None,
     cfg: Mapping[str, Any],
 ) -> tuple[FloatArray, npt.NDArray[np.uint8], dict[str, Any]]:
     """Triangles (k, 3, 3), wound outwards, of the porch that ``spec`` (``kind``, and
@@ -98,8 +103,14 @@ def porch_triangles(
     shallower, and removes it only if the smallest still touches. ``door_height_m`` is
     the drawn door's height (:data:`DOOR_HEIGHT_M` without one): a canopy or porch sits
     :data:`OVER_DOOR_M` above it, and never above the ground storey's head.
-    ``door_width_m`` is its width: no post stands in front of the door or within
-    :data:`POST_CLEAR_M` of its sides.
+    ``door_width_m`` is its width, ``door_s`` its middle along the face (the door
+    edge's middle without one) and ``door_ground_m`` its foot (``base`` without one).
+
+    **Centred on the door.** The porch reaches equally far to each side of the door's
+    middle, so near an end of the face it is narrower. A porch or veranda stands on an
+    even number of evenly spaced posts, so the door is in the exact middle of the
+    centre gap, which is at least the door and :data:`POST_CLEAR_M` each side wide. An
+    arcade runs the whole face; its piers are spaced out from the door the same way.
     """
     kind = str(spec.get("kind"))
     stats: dict[str, Any] = {
@@ -129,7 +140,8 @@ def porch_triangles(
     top = min(base + storey, face.top) - HEAD_GAP_M
     if kind in ENTRANCE_KINDS:
         door_h = DOOR_HEIGHT_M if door_height_m is None else float(door_height_m)
-        top = min(top, base + door_h + OVER_DOOR_M + SLAB_M)
+        foot = base if door_ground_m is None else float(door_ground_m)
+        top = min(top, foot + door_h + OVER_DOOR_M + SLAB_M)
     if top - SLAB_M - base < MIN_CLEAR_M:
         return none("too low")
     depth = min(float(spec.get("depth_m", DEPTH_M[kind])), MAX_DEPTH_M[kind])
@@ -140,20 +152,33 @@ def porch_triangles(
     width = min(max(asked, MIN_WIDTH_M), face.length)
     if depth <= 0 or width < MIN_WIDTH_M - 1e-9:
         return none("too narrow")
-    # Centred on the door, moved along to stay on the face.
-    ds = (door_edge[0] + door_edge[2]) / 2 * face.along[0] + (
-        door_edge[1] + door_edge[3]
-    ) / 2 * face.along[1]
+    # Centred on the door: it reaches equally far to each side of the door's middle.
+    ds = door_s
+    if ds is None:
+        ds = (door_edge[0] + door_edge[2]) / 2 * face.along[0] + (
+            door_edge[1] + door_edge[3]
+        ) / 2 * face.along[1]
+    door_w = DOOR_WIDTH_M if door_width_m is None else float(door_width_m)
+    arcade = kind == "arcade"
+    thick = PIER_M if arcade else POST_M
+    # The least drawn: the door and its clear way, and the posts outside that.
+    least = door_w + 2 * POST_CLEAR_M + (0.0 if kind == "canopy" else 2 * (OVERSAIL_M + thick))
+    if not arcade:
+        width = max(width, min(door_w + 2 * BESIDE_DOOR_M, MAX_WIDTH_M[kind]))
+        width = min(width, 2 * min(ds - face.lo, face.hi - ds))
+        if width < least - 1e-9:
+            return none("too narrow")
     # The asked size first; where a neighbour is in the way, a narrower porch over the
     # door, then a shallower one. The first that is clear is drawn.
     blocked = keep_clear is not None and not keep_clear.is_empty
+    least = min(width, max(MIN_WIDTH_M, least))
     sizes = [
         (w, d)
         for d in dict.fromkeys(max(depth * f, min(depth, MIN_DEPTH_M)) for f in FIT_DEPTHS)
-        for w in dict.fromkeys(max(width * f, MIN_WIDTH_M) for f in FIT_WIDTHS)
+        for w in dict.fromkeys(max(width * f, least) for f in FIT_WIDTHS)
     ]
     for width, depth in sizes:
-        s0 = min(max(ds - width / 2, face.lo), face.hi - width)
+        s0 = min(max(ds - width / 2, face.lo), face.hi - width) if arcade else ds - width / 2
         s1 = s0 + width
         if not blocked or not balcony_mod._plan(face, s0, s1, depth).intersects(keep_clear):
             break
@@ -165,30 +190,31 @@ def porch_triangles(
     parts = [SLAB] * len(tris)
     posts = 0
     if kind != "canopy":
-        thick = PIER_M if kind == "arcade" else POST_M
         a, b = s0 + OVERSAIL_M, s1 - OVERSAIL_M - thick
-        count = min(MAX_POSTS, max(2, round((b - a) / POST_SPACING_M) + 1))
-        # Posts keep clear of the door. First choice: an even row, with one post more or
-        # fewer, that leaves the door between two posts. Failing that, a post that would
-        # stand in the way moves to the nearer side, and two that then meet become one.
-        half = (DOOR_WIDTH_M if door_width_m is None else float(door_width_m)) / 2 + POST_CLEAR_M
-        d0, d1 = ds - half - thick, ds + half
-        for n in (count, count + 1, count - 1, count + 2, count - 2):
-            if 2 <= n <= MAX_POSTS and not any(
-                d0 < a + (b - a) * k / (n - 1) < d1 for k in range(n)
-            ):
-                count = n
-                break
+        gap_min = door_w + 2 * POST_CLEAR_M + thick  # between the starts of two posts
         places: list[float] = []
-        for k in range(count):
-            s = a + (b - a) * k / (count - 1)
-            if d0 < s < d1:
-                s = d0 if s - d0 <= d1 - s else d1
-                s = min(max(s, a), b)
-                if d0 < s < d1:  # no room on that side
-                    continue
-            if not places or s - places[-1] > thick:
-                places.append(s)
+        if arcade:
+            # piers spaced out from the door's middle, the door in the middle of a gap
+            step = max(POST_SPACING_M, gap_min)
+            k = 0
+            while True:
+                left, right = ds - thick / 2 - (k + 0.5) * step, ds - thick / 2 + (k + 0.5) * step
+                got = [p for p in (left, right) if a - 1e-9 <= p <= b + 1e-9]
+                if not got or len(places) + len(got) > MAX_POSTS:
+                    break
+                places += got
+                k += 1
+            for end in (a, b):  # the slab's ends stand on piers too, unless one is near
+                if len(places) < MAX_POSTS and all(abs(end - p) > step / 2 for p in places):
+                    places.append(end)
+            places.sort()
+        else:
+            # an even number, evenly spaced over a span centred on the door
+            n = 2 * max(1, round(((b - a) / POST_SPACING_M + 1) / 2))
+            n = min(n, MAX_POSTS - MAX_POSTS % 2)
+            while n > 2 and (b - a) / (n - 1) < gap_min:
+                n -= 2
+            places = [a + (b - a) * k / (n - 1) for k in range(n)]
         posts = len(places)
         for s in places:
             post = balcony_mod._prism(

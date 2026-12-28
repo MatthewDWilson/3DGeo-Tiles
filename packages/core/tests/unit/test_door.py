@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""The door on its fitted wall face, with a plain surround (ADR 0143 amendment)."""
+"""The door in a window bay of its fitted wall face (ADR 0143 amendment)."""
 
 from __future__ import annotations
 
@@ -27,12 +27,9 @@ def _box(length: float, depth: float, height: float, y: float = 0.0) -> np.ndarr
     )
 
 
-def _make(walls: np.ndarray, at: float, edge_y: float = 0.0, **kw: float):
-    args = {"ground": 0.0, "width": 1.0, "height": 2.1, "offset": 0.05, **kw}
-    return door.door_on_face(
-        walls, 0.0, 3.0, 3.0, (at - 0.5, edge_y, at + 0.5, edge_y),
-        args["ground"], args["width"], args["height"], args["offset"], cfg=w.DEFAULTS,
-    )  # fmt: skip
+def _place(walls: np.ndarray, at: float, edge_y: float = 0.0, pattern: str = "punched"):
+    fit = door.fit_of(walls, 0.0, 3.0, 3.0, w.DEFAULTS)
+    return door.place(fit, (at - 0.5, edge_y, at + 0.5, edge_y), 1.0, pattern)
 
 
 def _faces_out(tris: np.ndarray) -> bool:
@@ -40,57 +37,90 @@ def _faces_out(tris: np.ndarray) -> bool:
     return bool((n[:, 1] < 0).all())  # the front faces -y
 
 
+def test_the_door_stands_in_the_middle_of_the_bay_that_holds_the_edges_middle() -> None:
+    # a 12 m face has four 3 m bays; the edge's middle at 6.4 m is in the third
+    p = _place(_box(12.0, 7.0, 6.0), at=6.4)
+    assert p is not None and not p.glass
+    assert (p.bay0, p.bay1) == pytest.approx((6.0, 9.0))
+    assert p.centre == pytest.approx(7.5) and p.width == pytest.approx(1.0)
+    # wherever in the bay the edge's middle falls, the door is in the bay's middle
+    for at in (6.01, 7.5, 8.99):
+        assert _place(_box(12.0, 7.0, 6.0), at=at).centre == pytest.approx(7.5)
+    # past the face's end: the end bay
+    assert _place(_box(12.0, 7.0, 6.0), at=0.0).centre == pytest.approx(1.5)
+
+
 def test_the_door_stands_on_the_wall_not_on_the_footprint_edge() -> None:
     # the measured wall is 0.4 m behind the mapped edge (y = 0)
-    got = _make(_box(12.0, 7.0, 6.0, y=0.4), at=6.0)
-    assert got is not None
-    leaf, surround = got
-    assert leaf.shape == (2, 3, 3) and surround.shape == (2, 3, 3)
-    proud = door.SURROUND_PROUD_M + door.DOOR_PROUD_M
-    assert leaf[..., 1] == pytest.approx(0.4 - proud)  # proud of the wall, not at y = 0
-    assert surround[..., 1] == pytest.approx(0.4 - door.SURROUND_PROUD_M)
-    assert _faces_out(leaf) and _faces_out(surround)
-    assert leaf[..., 0].min() == pytest.approx(5.5) and leaf[..., 0].max() == pytest.approx(6.5)
+    p = _place(_box(12.0, 7.0, 6.0, y=0.4), at=6.4)
+    leaf, part = door.door_triangles(p, 0.0, 2.1, 0.05)
+    assert leaf.shape == (2, 3, 3) and (part == 0).all() and _faces_out(leaf)
+    assert leaf[..., 1] == pytest.approx(0.4 - door.PANEL_PROUD_M - door.DOOR_PROUD_M)
+    assert leaf[..., 0].min() == pytest.approx(7.0) and leaf[..., 0].max() == pytest.approx(8.0)
     assert leaf[..., 2].min() == 0.0 and leaf[..., 2].max() == pytest.approx(2.1)
+    # on sloping ground the door starts at its own foot
+    leaf, _ = door.door_triangles(p, 0.6, 2.1, 0.05)
+    assert leaf[..., 2].min() == pytest.approx(0.6) and leaf[..., 2].max() == pytest.approx(2.7)
 
 
-def test_the_surround_covers_the_wall_beside_and_above_the_door() -> None:
-    leaf, surround = _make(_box(12.0, 7.0, 6.0), at=6.0)  # type: ignore[misc]
-    assert surround[..., 0].min() == pytest.approx(5.5 - door.SURROUND_SIDE_M)
-    assert surround[..., 0].max() == pytest.approx(6.5 + door.SURROUND_SIDE_M)
-    assert surround[..., 2].max() == pytest.approx(2.1 + door.SURROUND_TOP_M)
-    assert surround[..., 2].min() == 0.0
-    # the door is in front of its surround
-    assert leaf[..., 1].max() < surround[..., 1].min()
-    # on a low wall the surround stops at the wall's top
-    _, low = _make(_box(12.0, 7.0, 2.3), at=6.0, height=2.1)  # type: ignore[misc]
-    assert low[..., 2].max() == pytest.approx(2.3)
+def test_the_doors_bay_is_plain_wall_for_the_ground_storey_only() -> None:
+    p = _place(_box(12.0, 7.0, 6.0), at=6.4)
+    panel, uv = door.bay_panel(p, 0.6, 0.0, 3.0)
+    assert panel.shape == (2, 3, 3) and uv.shape == (2, 3, 2) and _faces_out(panel)
+    # the whole bay, from the wall's base to the head of the ground storey
+    assert panel[..., 0].min() == pytest.approx(6.0) and panel[..., 0].max() == pytest.approx(9.0)
+    assert panel[..., 2].min() == 0.0 and panel[..., 2].max() == pytest.approx(3.0)
+    # behind the door, in front of the wall
+    leaf, _ = door.door_triangles(p, 0.6, 2.1, 0.05)
+    assert leaf[..., 1].max() < panel[..., 1].min() < 0.0
+    # the wall's own texture, from the part of the storey below the window sill
+    # (the mesh's v is the texture's negated)
+    assert uv[..., 0].min() == pytest.approx(0.0) and uv[..., 0].max() == pytest.approx(1.0)
+    assert uv[..., 1].max() == pytest.approx(0.0)
+    assert uv[..., 1].min() == pytest.approx(-door.PLAIN_V) and door.PLAIN_V < 0.27
+    # on a low wall the panel stops at the wall's top
+    low, _ = door.bay_panel(_place(_box(12.0, 7.0, 2.4), at=6.4), 0.0, 0.0, 3.0)
+    assert low[..., 2].max() == pytest.approx(2.4)
 
 
-def test_the_door_and_surround_stay_on_the_face() -> None:
-    leaf, surround = _make(_box(12.0, 7.0, 6.0), at=0.2)  # type: ignore[misc]
-    assert leaf[..., 0].min() == pytest.approx(door.END_GAP_M)
-    assert surround[..., 0].min() == pytest.approx(0.0)
-    # a door on sloping ground: the surround reaches down to the wall's base
-    leaf, surround = _make(_box(12.0, 7.0, 6.0), at=6.0, ground=0.6)  # type: ignore[misc]
-    assert leaf[..., 2].min() == pytest.approx(0.6) and surround[..., 2].min() == 0.0
+def test_a_glazed_front_gets_a_glass_double_door() -> None:
+    p = _place(_box(12.0, 7.0, 6.0), at=6.4, pattern="glazed")
+    assert p is not None and p.glass
+    assert p.centre == pytest.approx(7.5) and p.width == pytest.approx(door.DOUBLE_WIDTH_M)
+    tris, part = door.door_triangles(p, 0.0, 2.1, 0.05)
+    assert tris.shape == (6, 3, 3) and part.tolist() == [0, 0, 0, 0, 1, 1]
+    assert _faces_out(tris)
+    glass, frame = tris[part == 0], tris[part == 1]
+    assert frame[..., 0].min() == pytest.approx(6.6) and frame[..., 0].max() == pytest.approx(8.4)
+    assert frame[..., 2].max() == pytest.approx(door.DOUBLE_HEIGHT_M)
+    # two leaves, each a pane inside its frame, meeting on the bay's middle mullion
+    left, right = glass[:2], glass[2:]
+    f = door.LEAF_FRAME_M
+    assert left[..., 0].min() == pytest.approx(6.6 + f)
+    assert left[..., 0].max() == pytest.approx(7.5 - f)
+    assert right[..., 0].min() == pytest.approx(7.5 + f)
+    assert right[..., 0].max() == pytest.approx(8.4 - f)
+    assert glass[..., 2].min() == pytest.approx(f)
+    assert glass[..., 1].max() < frame[..., 1].min()  # the glass in front of its frame
 
 
-def test_no_face_no_door_here() -> None:
+def test_glass_and_frame_take_the_glazings_tones() -> None:
+    glass, frame = door.glass_colours((200, 200, 200, 255), 0.6)
+    assert frame == (172, 172, 172, 255)  # the mullions: 0.86 of the wall colour
+    assert glass[3] == 255 and glass[0] < glass[1] < glass[2] < frame[0]  # dark, cool
+    assert glass[1] == round(200 * (1 - 0.9 * 0.6))
+
+
+def test_a_narrow_bay_makes_the_door_narrower() -> None:
+    # a 1.6 m face: one bay; a double door cannot be 1.8 m there
+    walls = _box(1.6, 7.0, 6.0)
+    p = _place(walls, at=0.8, pattern="glazed")
+    assert p is not None and p.width == pytest.approx(1.6 - 2 * door.BAY_GAP_M)
+    assert p.centre == pytest.approx(0.8)
+
+
+def test_no_face_or_no_bay_no_door_here() -> None:
     # the edge is 2 m from any wall: the caller keeps the footprint-edge door
-    assert _make(_box(12.0, 7.0, 6.0, y=2.0), at=6.0) is None
-    assert (
-        door.door_on_face(
-            np.zeros((0, 3, 3)),
-            0.0,
-            3.0,
-            3.0,
-            (5.5, 0, 6.5, 0),
-            0.0,
-            1.0,
-            2.1,
-            0.05,
-            cfg=w.DEFAULTS,
-        )
-        is None
-    )
+    assert _place(_box(12.0, 7.0, 6.0, y=2.0), at=6.0) is None
+    assert door.place(None, (5.5, 0.0, 6.5, 0.0), 1.0) is None
+    assert door.fit_of(np.zeros((0, 3, 3)), 0.0, 3.0, 3.0, w.DEFAULTS) is None

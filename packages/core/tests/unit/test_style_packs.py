@@ -220,7 +220,7 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
     }
     assert style.pack_has_porch  # ADR 0143: likewise for porches
     assert extra.pop("porch") == {
-        "version": "5",
+        "version": "6",
         "reach_m": 6.5,
         "overlap_m": 0.3,
         "trim_default": 0.25,
