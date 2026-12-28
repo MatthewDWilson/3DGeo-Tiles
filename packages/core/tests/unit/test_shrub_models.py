@@ -115,12 +115,26 @@ def test_drawn_cards() -> None:
     for fname, make in sorted(sm.TEXTURES.items()):
         a = np.asarray(Image.open(BytesIO(make())).convert("RGBA"))[..., 3] > 127
         sp = fname.removeprefix("leaf_shrub_").removesuffix(".png")
-        if sp in sm.ROSETTES or sp.startswith("core"):
+        if sp in sm.ROSETTES or sp.startswith(("core", "stem_")):
             assert a.all(), fname
+            continue
+        if sp.startswith("twigs_"):  # thin, but thick enough to be seen
+            assert 0.02 < a.mean() < 0.3 and a[-1, 200:312].any(), fname
             continue
         assert 0.1 < a.mean() < 0.85, fname
         if sp in sm.SHRUBS and not sm.TWIGS[sp].mosaic:
             assert a[-1, 200:312].any()  # the stem reaches the foot of the card
+
+
+def test_deciduous_shrubs_have_a_winter_form() -> None:
+    """A shrub whose profile drops its leaves keeps bare twigs that are no ``leaves`` part,
+    in the full and the low model; an evergreen has none."""
+    for name in sm.SHRUBS:
+        pid = f"shrub-{name.replace('_', '-')}"
+        deciduous = pid in ph.profile_ids() and ph.profile(pid)["habit"] == "deciduous"
+        for n in (name, f"{name}_low") if name in sm.LOW else (name,):
+            parts = {q.name for q in sm.MODELS[n]().parts}
+            assert (f"twigs_shrub_{name}" in parts) == deciduous, n
 
 
 # -- sizes and low versions (ADR 0132, second amendment) -----------------------------------

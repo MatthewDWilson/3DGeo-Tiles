@@ -88,6 +88,12 @@ class ShrubForm:
     backs: bool = False
     #: Clipped: the cards lie along the crown's surface instead of standing out of it.
     clipped: bool = False
+    #: Cards of bare twigs (a deciduous shrub only): they stay when the ``leaves`` parts
+    #: fall, so the winter bush is more than its few stems. In leaf the crown hides them.
+    wood: int = 0
+    #: How far out they reach, as a share of the crown's radius. Dead flower heads stay
+    #: inside the core, so that they do not show in summer.
+    wood_reach: tuple[float, float] = (0.72, 0.88)
 
 
 @dataclass(frozen=True)
@@ -135,24 +141,27 @@ SHRUBS: dict[str, ShrubForm] = {
         1.0, 0.85, (0.55, 0.8, 1.0, 1.0, 0.8, 0.45), 0.26, 6, 0.012,
         cards=64, card_m=(0.32, 0.26), card_el=(10.0, 62.0), rough=0.2,
         flowers=40, flower_m=(0.095, 0.095), flower_from=0.45, head="funnel", core=0.0, backs=True,
+        wood=12,
     ),
     # Rosa rugosa: a dense suckering dome, single flowers sitting in the leaves
     "rose_rugosa": ShrubForm(
         1.4, 1.6, (0.86, 1.0, 1.0, 0.9, 0.7, 0.35), 0.05, 12, 0.009,
         cards=170, card_m=(0.29, 0.25), card_el=(5.0, 62.0), rough=0.12,
-        flowers=26, flower_m=(0.085, 0.085), flower_from=0.25, head="funnel",
+        flowers=26, flower_m=(0.085, 0.085), flower_from=0.25, head="funnel", wood=18,
     ),
     # mophead hydrangea (Hydrangea macrophylla): big flat leaves, a head on each shoot
     "hydrangea": ShrubForm(
         1.3, 1.5, (0.8, 0.98, 1.0, 0.92, 0.72, 0.4), 0.06, 13, 0.008,
         cards=110, card_m=(0.34, 0.34), card_el=(0.0, 48.0), rough=0.08,
-        flowers=32, flower_m=(0.19, 0.12), flower_from=0.35, head="dome",
+        flowers=32, flower_m=(0.19, 0.12), flower_from=0.35, head="dome", wood=16,
+        wood_reach=(0.46, 0.6),
     ),
     # panicle hydrangea (H. paniculata): a vase, blunt white cones at the shoot ends
     "hydrangea_paniculata": ShrubForm(
         1.8, 1.7, (0.45, 0.72, 0.95, 1.0, 0.86, 0.5), 0.16, 7, 0.013,
         cards=120, card_m=(0.36, 0.27), card_el=(8.0, 62.0), rough=0.16,
-        flowers=26, flower_m=(0.27, 0.20), flower_from=0.4, head="cross", core=0.5,
+        flowers=26, flower_m=(0.27, 0.20), flower_from=0.4, head="cross", core=0.5, wood=14,
+        wood_reach=(0.36, 0.5),
     ),
     # lavender: a grey-green cushion, bare stems, then a haze of violet
     "lavender": ShrubForm(
@@ -175,7 +184,7 @@ SHRUBS: dict[str, ShrubForm] = {
     "viburnum_opulus": ShrubForm(
         2.8, 2.6, (0.5, 0.78, 0.98, 1.0, 0.85, 0.45), 0.08, 11, 0.018,
         cards=190, card_m=(0.40, 0.36), card_el=(-12.0, 55.0), rough=0.15,
-        flowers=90, flower_m=(0.10, 0.10), flower_from=0.25, head="cross", core=0.55,
+        flowers=90, flower_m=(0.10, 0.10), flower_from=0.25, head="cross", core=0.55, wood=20,
     ),
     # kohuhu (Pittosporum tenuifolium): an upright oval, small wavy pale leaves, dark twigs
     "pittosporum_kohuhu": ShrubForm(
@@ -404,7 +413,8 @@ def low_shrub(f: ShrubForm) -> ShrubForm:
     flowers = min(f.flowers, {"button": 20, "cross": 20}.get(head, 24))
     bloom = min(1.8, math.sqrt(f.flowers / flowers)) if flowers else 1.0
     # what the core (56 triangles), the two stems (32) and the flowers leave of 300
-    spare = 210 - flowers * {"button": 6, "cross": 4}.get(head, 2)
+    wood = min(f.wood, 8)
+    spare = 210 - flowers * {"button": 6, "cross": 4}.get(head, 2) - 2 * wood
     cards = min(round(f.cards * 0.45), spare // 2)
     grow = min(1.7, math.sqrt(f.cards / cards))
     return replace(
@@ -420,6 +430,7 @@ def low_shrub(f: ShrubForm) -> ShrubForm:
         flowers=flowers,
         flower_m=(f.flower_m[0] * bloom, f.flower_m[1] * bloom),
         head=head,
+        wood=wood,
     )
 
 
@@ -453,7 +464,23 @@ def shrub(name: str, low: bool = False) -> Model:
         start = _out(az) * f.width_m * 0.05 * rng.uniform(0.3, 1.0)
         mid = start + (end - start) * 0.5 - _out(az) * f.width_m * 0.05
         r = f.stem_radius_m * rng.uniform(0.75, 1.1)
-        b.tube("bark", np.array([start, mid, end]), np.array([r, r * 0.8, r * 0.35]), 4)
+        b.tube(
+            STEM_OF.get(name, "bark"),
+            np.array([start, mid, end]),
+            np.array([r, r * 0.8, r * 0.35]),
+            4,
+        )
+
+    twigs = np.random.default_rng([SEEDS[name], 41])  # its own draws: the rest stays as it was
+    for k in range(f.wood):  # fans of bare twigs, from low in the bush to inside its outline
+        az = k * _GOLDEN + twigs.uniform(-0.3, 0.3)
+        t = 0.30 + 0.58 * ((k * 0.618) % 1.0)
+        foot = _out(az) * f.width_m * 0.07 + UP * f.height_m * twigs.uniform(0.04, 0.2)
+        tip = _out(az) * _radius(f, t) * twigs.uniform(*f.wood_reach) + UP * (y0 + crown * t * 0.97)
+        length = float(vm.norm(tip - foot))
+        face = _unit(_out(az + twigs.uniform(-0.9, 0.9)) + UP * 0.2)
+        size = (length, length * 0.8)
+        _card(b, f"twigs_shrub_{name}", foot, tip - foot, face, size, _unit(_out(az) + UP * 0.6))
 
     def set_card(t: float, az: float, depth: float) -> tuple[F, F, F]:
         """A twig card whose tip is at ``depth`` of the crown's radius: tip, direction and
@@ -911,6 +938,89 @@ def _twig_card(sp: str, size: int = 512) -> bytes:
     return _finish(im, size, size)
 
 
+#: Bare twigs in winter: stem and twig colour, forks on the main stem, and what a twig
+#: ends in: ``""`` nothing, ``dome`` or ``cone`` a dead flower head, in its two browns.
+WOOD: dict[str, tuple[str, str, int, str, str, str]] = {
+    "rose_bush": ("#6b6440", "#66763f", 4, "", "", ""),
+    "rose_rugosa": ("#6e5a48", "#8a6f58", 6, "", "", ""),
+    "hydrangea": ("#a58a67", "#a58a67", 4, "dome", "#a98a63", "#7a5f42"),
+    "hydrangea_paniculata": ("#7d6b5c", "#8d7a68", 5, "cone", "#b8966b", "#8a6c4a"),
+    "viburnum_opulus": ("#8e8576", "#8a7258", 7, "", "", ""),
+}
+
+
+#: Shrubs whose stems are pale: the shared bark is a dark brown.
+STEM_OF: dict[str, str] = {
+    n: "stems_shrub_pale" for n in ("hydrangea", "hydrangea_paniculata", "viburnum_opulus")
+}
+
+
+def _pale_stem() -> bytes:
+    """Tan bark with fine lengthwise streaks."""
+    from three_dgeo_tiles.vegetation.instancing import _png
+
+    rng = np.random.default_rng([SEEDS["hydrangea"], 47])
+    streak = rng.uniform(0.82, 1.12, size=(1, 64, 1)) * rng.uniform(0.94, 1.06, size=(64, 1, 1))
+    rgb = np.clip(np.array(_rgb("#9a8468"), dtype=float) * streak, 0, 255)
+    alpha = np.full((64, 64, 1), 255.0)
+    return _png(np.concatenate([rgb, alpha], axis=2).astype(np.uint8))
+
+
+@cache
+def _wood_card(sp: str, size: int = 512) -> bytes:
+    """A bare branch of ``sp``: a stem that forks, twigs that fork again. The thinnest line
+    is about 6 texels, or it would be lost at a few metres."""
+    from PIL import Image, ImageDraw
+
+    stem, twig, forks, head, light, dark = WOOD[sp]
+    rng = np.random.default_rng([SEEDS[sp], 43])
+    s = size * 2
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    ends: list[tuple[float, float, float]] = []
+
+    def branch(x: float, y: float, a: float, length: float, width: float, deep: int) -> None:
+        n = forks if deep == 0 else 2
+        colour, g = _rgb(stem if deep == 0 else twig), rng.uniform(0.85, 1.12)
+        side = 1.0 if rng.uniform() < 0.5 else -1.0
+        for i in range(n):  # one piece to each fork, turning a little at each
+            step = length / n
+            x1, y1 = x + math.sin(a) * step * s, y - math.cos(a) * step * s
+            w = width * (1.0 - 0.5 * i / n)
+            d.line([(x, y), (x1, y1)], fill=_shade(colour, g), width=max(11, int(w * s)))
+            x, y = x1, y1
+            if deep < 2 and i < n - 1:
+                turn = side * math.radians(rng.uniform(24.0, 44.0))
+                short = length * (0.62 - 0.36 * i / n) if deep == 0 else length * 0.5
+                branch(x, y, a + turn, short, w * 0.6, deep + 1)
+                side = -side
+            a += math.radians(rng.uniform(-9.0, 9.0))
+        if deep < 2:
+            ends.append((x, y, a))
+
+    branch(s / 2, float(s), 0.0, 0.86, 0.02, 0)
+    if head:
+        for x, y, a in ends:
+            rx, ry = (0.075, 0.05) if head == "dome" else (0.05, 0.085)
+            for _ in range(70):
+                q, b = math.sqrt(rng.uniform()), rng.uniform(0, 2 * math.pi)
+                u, v = q * math.cos(b) * rx * s, q * math.sin(b) * ry * s
+                if head == "cone":  # narrower towards the tip
+                    u *= 0.75 - 0.45 * math.sin(b) * q
+                px, py = (
+                    x + u * math.cos(a) + v * math.sin(a),
+                    y + u * math.sin(a) - v * math.cos(a),
+                )
+                f = rng.uniform(0.010, 0.016) * s
+                c = _rgb(light if rng.uniform() < 0.65 else dark)
+                d.ellipse([px - f, py - f, px + f, py + f], fill=_shade(c, rng.uniform(0.85, 1.1)))
+    return _finish(im, size, size)
+
+
+def _wood(sp: str) -> Callable[[], bytes]:
+    return lambda: _wood_card(sp)
+
+
 def _finish(im: Image, w: int, h: int) -> bytes:
     """The drawing at its final size with a hard alpha cut."""
     from PIL import Image as PImage
@@ -1326,6 +1436,24 @@ MATERIALS |= {
     f"leaves_shrub_{c}": {"texture": f"leaf_shrub_{c}.png", "alpha": False, "color": [1, 1, 1, 1]}
     for c in ("core", "core_box", "core_bright", "core_grey", "core_light")
 }
+
+MATERIALS |= {
+    f"twigs_shrub_{sp}": {
+        "texture": f"twigs_shrub_{sp}.png",
+        "alpha": True,
+        "double_sided": False,
+        "color": [1, 1, 1, 1],
+    }
+    for sp in WOOD
+} | {
+    "stems_shrub_pale": {
+        "texture": "stem_shrub_pale.png",
+        "alpha": False,
+        "color": [1, 1, 1, 1],
+    }
+}
+TEXTURES |= {"stem_shrub_pale.png": _pale_stem}
+TEXTURES |= {f"twigs_shrub_{sp}.png": _wood(sp) for sp in WOOD}
 
 MODELS: dict[str, Callable[[], Model]] = {name: _make(name) for name in SEEDS} | {
     f"{name}_low": _make(name, low=True) for name in LOW

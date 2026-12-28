@@ -1880,14 +1880,17 @@
   "shrub-hydrangea": {
    "genus": "",
    "group": "Hydrangea macrophylla flowers",
-   "habit": "evergreen",
-   "colours": [],
-   "leafout": null,
-   "colour_start": null,
-   "peak": null,
-   "fall_end": null,
-   "colour_words": "",
-   "colour_source": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C9B04A",
+    "#A89A4E"
+   ],
+   "leafout": -7,
+   "colour_start": -4,
+   "peak": 6,
+   "fall_end": 16,
+   "colour_words": "yellow, often poor",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
    "sources": [
     "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
    ],
@@ -1901,19 +1904,22 @@
     "words": "blue mophead heads (pink on lime soils)",
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
-   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES; leafless 10 Nov to 31 Mar in the north (report)"
   },
   "shrub-hydrangea-paniculata": {
    "genus": "",
    "group": "Hydrangea paniculata flowers",
-   "habit": "evergreen",
-   "colours": [],
-   "leafout": null,
-   "colour_start": null,
-   "peak": null,
-   "fall_end": null,
-   "colour_words": "",
-   "colour_source": "",
+   "habit": "deciduous",
+   "colours": [
+    "#D6B54C",
+    "#C9A03E"
+   ],
+   "leafout": -7,
+   "colour_start": -6,
+   "peak": 4,
+   "fall_end": 16,
+   "colour_words": "yellow",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
    "sources": [
     "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
    ],
@@ -1927,7 +1933,7 @@
     "words": "blunt cream cones at the shoot ends",
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
-   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES; leafless 10 Nov to 31 Mar in the north (report)"
   },
   "shrub-lavender": {
    "genus": "",
@@ -1984,14 +1990,17 @@
   "shrub-rose-bush": {
    "genus": "",
    "group": "Rosa flowers",
-   "habit": "evergreen",
-   "colours": [],
-   "leafout": null,
-   "colour_start": null,
-   "peak": null,
-   "fall_end": null,
-   "colour_words": "",
-   "colour_source": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B98A35",
+    "#8F7A3A"
+   ],
+   "leafout": -10,
+   "colour_start": -4,
+   "peak": 10,
+   "fall_end": 28,
+   "colour_words": "patchy ochre; many leaves drop green or brown",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
    "sources": [
     "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
    ],
@@ -2005,19 +2014,22 @@
     "words": "clusters of full pink roses in flushes",
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
-   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES"
   },
   "shrub-rose-rugosa": {
    "genus": "",
    "group": "Rosa rugosa flowers",
-   "habit": "evergreen",
-   "colours": [],
-   "leafout": null,
-   "colour_start": null,
-   "peak": null,
-   "fall_end": null,
-   "colour_words": "",
-   "colour_source": "",
+   "habit": "deciduous",
+   "colours": [
+    "#D9A32E",
+    "#C4622A"
+   ],
+   "leafout": -5,
+   "colour_start": -8,
+   "peak": 2,
+   "fall_end": 18,
+   "colour_words": "yellow to orange-red",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
    "sources": [
     "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
    ],
@@ -2031,19 +2043,23 @@
     "words": "single magenta flowers with yellow stamens",
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
-   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES"
   },
   "shrub-viburnum-opulus": {
    "genus": "",
    "group": "Viburnum opulus flowers",
-   "habit": "evergreen",
-   "colours": [],
-   "leafout": null,
-   "colour_start": null,
-   "peak": null,
-   "fall_end": null,
-   "colour_words": "",
-   "colour_source": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C98A3A",
+    "#A5402F",
+    "#7A3040"
+   ],
+   "leafout": -5,
+   "colour_start": -12,
+   "peak": 0,
+   "fall_end": 14,
+   "colour_words": "yellow to red-purple, uneven",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
    "sources": [
     "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
    ],
@@ -2057,7 +2073,7 @@
     "words": "white snowball heads",
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
-   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES"
   },
   "shrub-viburnum-tinus": {
    "genus": "",
