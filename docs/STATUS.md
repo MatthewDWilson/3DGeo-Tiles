@@ -689,7 +689,8 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
 The owner approved a separate agent for plants under about 3 m on agent hub #65 (28 December 2026, 13:51 and 13:53 UTC): shrubs, hedge plants, grasses and ground cover for close views. The M12 agent keeps the trees and the library's taxa; the Phase 2 agent owns the library schema; the workstream H agent owns placement on open ground (ADR 0135).
 
 - **Model kinds (ADR 0132 amendment):** library models have a `kind`, and a tree can only be drawn as a small plant where `taxa.json` `plants` says so. No product changes: 5,222 names resolve as before, and the vegetation files of the `kaiapoi_small` fixture are byte-identical to main's with instancing off (9 files) and on (1,052 files). `_stage.json` differs only in timings, memory and, with instancing on, the library fingerprint.
-- **Next:** five grasses (pīngao, spinifex, deergrass, kikuyu, paspalum), then shrubs and hedges.
+- **Built, not released (branch `flora-shrubs`, 29 December 2026; ADR 0132, second amendment):** five grasses (7 models, 12–64 triangles) and 22 shrubs (296–1,180 triangles), 18 of them with a low version of at most 300 triangles. Every model records its real height and footprint radius (`size_m`), and the library check enforces the rules. Unit tests, lint and types pass. Two library tests fail until the models are locked into a library version.
+- **Next:** gallery pictures through Cesium, shown to the owner with the triangle counts; then the lock and the PRs. Leaf textures for the hedges in the barriers stage follow.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.

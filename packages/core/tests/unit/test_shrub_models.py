@@ -13,6 +13,7 @@ from PIL import Image
 from three_dgeo_tiles.vegetation import instancing as inst
 from three_dgeo_tiles.vegetation import phenology as ph
 from three_dgeo_tiles.vegetation import shrub_models as sm
+from three_dgeo_tiles.vegetation import taxa
 
 NAMES = sorted(sm.SEEDS)
 BOTH = sorted(sm.MODELS)  # with the low versions
@@ -114,7 +115,7 @@ def test_drawn_cards() -> None:
             assert a.all(), fname
             continue
         assert 0.1 < a.mean() < 0.85, fname
-        if sp in sm.SHRUBS:
+        if sp in sm.SHRUBS and not sm.TWIGS[sp].mosaic:
             assert a[-1, 200:312].any()  # the stem reaches the foot of the card
 
 
@@ -177,3 +178,50 @@ def test_the_small_plant_check_finds_each_fault() -> None:
     assert "already has the low version" in faults(a, low, {**low, "name": "c"})
     assert "size_m needs" in faults({**a, "size_m": {"height": 1.0}})
     assert "for small plants" in faults({**a, "kind": "tree"})
+
+
+# -- evergreen garden and hedge shrubs -----------------------------------------------------
+
+
+@pytest.mark.parametrize("name", ["buxus_ball", "pittosporum_ball"])
+def test_a_clipped_ball_is_smooth(models: dict[str, inst.Model], name: str) -> None:
+    """The cards lie along the surface: their middles keep to the outline, and each is
+    within 40 degrees of flat on it. A ball needs no low version."""
+    f, m = sm.SHRUBS[name], models[name]
+    leaves = next(p for p in m.parts if p.name == f"leaves_shrub_{name}")
+    k = f.height_m / inst.REF_HEIGHT_M
+    quads = leaves.positions.reshape(-1, 4, 3).astype(np.float64) * k
+    outer = quads[: round(len(quads) * (1 - f.inner))]
+    mid = outer.mean(axis=1)
+    y0 = f.height_m * f.foot
+    crown = f.height_m - y0 - 0.4 * f.card_m[0]
+    want = [sm._radius(f, (y - y0) / crown) for y in mid[:, 1]]
+    high = mid[:, 1] > 0.15 * f.height_m  # the lowest cards lie on the ground
+    off = np.abs(np.hypot(mid[:, 0], mid[:, 2]) - want)[high]
+    assert np.percentile(off, 90) < 0.12 * f.width_m
+    assert name not in sm.LOW and m.triangles <= inst.LOW_MODEL_TRIANGLES
+
+
+def test_photinia_red_shoots_stand_up_in_spring_only(models: dict[str, inst.Model]) -> None:
+    """The red is a seasonal part of its own, not a tint: red and green show together."""
+    m = models["photinia"]
+    red = next(p for p in m.parts if p.name == "flower_photinia")
+    quads = red.positions.reshape(-1, 4, 3)
+    up = quads[:, 2:].mean(axis=1)[:, 1] - quads[:, :2].mean(axis=1)[:, 1]
+    assert (up > 0).all()
+    entry = ENTRIES["photinia"]
+    assert entry["evergreen"] and entry["flower"]["profile"] == "shrub-photinia"
+    tex = np.asarray(Image.open(BytesIO(sm.TEXTURES["flower_photinia.png"]())).convert("RGBA"))
+    r, g, b = tex[tex[..., 3] > 0][:, :3].astype(float).mean(axis=0)
+    assert r > 1.8 * g and r > 1.8 * b
+
+
+def test_the_hedge_shrubs_leave_the_tree_models_their_species() -> None:
+    """A *Pittosporum* record in a tree inventory is still drawn as ``pittosporum_small``:
+    the shrubs list the species, but taxa.json ``plants`` does not name them (a record has
+    no reliable height to tell the two apart). A style names them."""
+    trees = taxa.model_index(list(ENTRIES.values()))
+    for name in ("pittosporum_kohuhu", "pittosporum_tobira"):
+        (species,) = ENTRIES[name]["species"]
+        assert trees[species] == "pittosporum_small"
+    assert not set(taxa.load_table().plants.values()) & set(sm.MODELS)

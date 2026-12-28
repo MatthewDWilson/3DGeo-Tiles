@@ -47,7 +47,11 @@ The owner approved five grasses and asked for shrubs and hedge plants (hub #65, 
 - **Shrubs (`shrub_models.py`, kind `shrub`):**
   - *card shrubs*: leafy twig cards on a crown profile round a dark leafy core, lit as one rounded body. Oleander, bougainvillea, hibiscus, bush rose, *Rosa rugosa*, two hydrangeas, two lavenders and two viburnums (11 models, 296–1,060 triangles);
   - *rosettes*: solid leaves with a thickness and a channel. *Agave attenuata*, *Agave americana* and *Aloe maculata* (3 models, 448–1,180 triangles).
-- **Low versions:** twelve of the shrubs are over 300 triangles and have a `<name>_low` model (126–288 triangles): the same plant, textures and season, with fewer and larger cards. `models.json` ties it to the full one with `low_of`.
+  - *evergreen garden and hedge shrubs*, card shrubs too (8 models, 296–836 triangles): kohuhu, its dwarf ball, tobira, a broad-leaved and a box-leaved hebe, box, a clipped box ball and red robin.
+    - The two balls are *clipped*: their cards lie along the surface and carry a mosaic of leaves instead of a twig.
+    - Red robin's young red shoots are a seasonal part (`flower_photinia`), because red and green leaves show together, which a tint cannot do. A profile has one window, so its white flowers and the smaller flush after summer trimming are left out.
+    - Hebes are listed under *Veronica*, their accepted name. The bare genus gets no model, since it also holds the small speedwells.
+- **Low versions:** eighteen of the shrubs are over 300 triangles and have a `<name>_low` model (138–298 triangles): the same plant, textures and season, with fewer and larger cards. `models.json` ties it to the full one with `low_of`.
   - *Why not the automatic twin* (`instancing.mid_model`, ADR 0101): that twin is a plain rounded crown on a trunk (58 triangles), meant for a tree seen from hundreds of metres. A garden shrub is seen from the footpath. Compared side by side, the twin loses the flowers, the leaves and the whole outline of a rosette. The twins are unchanged, and still serve the mid-range level.
   - *How it is chosen:* a style or a taxon names only the full model. The placement picks the low one by distance or budget.
 - **Sizes in `models.json`:** every small plant has `size_m`, its real height and its footprint radius in metres, for spacing. A test holds it to the built model: the height within 8% (the outline is noisy), the radius within 1 cm. Shrubs over 1 m also have `"size": "tall"`, with its present meaning.

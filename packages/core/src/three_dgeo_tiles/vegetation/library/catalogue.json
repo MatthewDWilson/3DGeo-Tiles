@@ -13097,6 +13097,463 @@
    "status": "own",
    "seed": 1012,
    "height_m": 2.2
+  },
+  "pittosporum_kohuhu": {
+   "genus": "Pittosporum",
+   "species": [
+    "Pittosporum tenuifolium"
+   ],
+   "family": "Pittosporaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('pittosporum_kohuhu')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_pittosporum_kohuhu.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.4
+  },
+  "pittosporum_kohuhu_low": {
+   "genus": "Pittosporum",
+   "species": [
+    "Pittosporum tenuifolium"
+   ],
+   "family": "Pittosporaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('pittosporum_kohuhu', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_pittosporum_kohuhu.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.4
+  },
+  "pittosporum_ball": {
+   "genus": "Pittosporum",
+   "species": [
+    "Pittosporum tenuifolium"
+   ],
+   "family": "Pittosporaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('pittosporum_ball')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_pittosporum_ball.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 0.75
+  },
+  "pittosporum_tobira": {
+   "genus": "Pittosporum",
+   "species": [
+    "Pittosporum tobira"
+   ],
+   "family": "Pittosporaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('pittosporum_tobira')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_pittosporum_tobira.png",
+    "flower_pittosporum_tobira.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.6
+  },
+  "pittosporum_tobira_low": {
+   "genus": "Pittosporum",
+   "species": [
+    "Pittosporum tobira"
+   ],
+   "family": "Pittosporaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('pittosporum_tobira', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_pittosporum_tobira.png",
+    "flower_pittosporum_tobira.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.6
+  },
+  "hebe": {
+   "genus": "Veronica",
+   "species": [
+    "Veronica speciosa",
+    "Veronica franciscana"
+   ],
+   "family": "Plantaginaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hebe')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hebe.png",
+    "flower_hebe.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.0
+  },
+  "hebe_low": {
+   "genus": "Veronica",
+   "species": [
+    "Veronica speciosa",
+    "Veronica franciscana"
+   ],
+   "family": "Plantaginaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hebe', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hebe.png",
+    "flower_hebe.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.0
+  },
+  "hebe_box": {
+   "genus": "Veronica",
+   "species": [
+    "Veronica topiaria",
+    "Veronica albicans",
+    "Veronica odora"
+   ],
+   "family": "Plantaginaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hebe_box')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hebe_box.png",
+    "flower_hebe_box.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 0.65
+  },
+  "hebe_box_low": {
+   "genus": "Veronica",
+   "species": [
+    "Veronica topiaria",
+    "Veronica albicans",
+    "Veronica odora"
+   ],
+   "family": "Plantaginaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hebe_box', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hebe_box.png",
+    "flower_hebe_box.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 0.65
+  },
+  "buxus": {
+   "genus": "Buxus",
+   "species": [
+    "Buxus sempervirens"
+   ],
+   "family": "Buxaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('buxus')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_buxus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.5
+  },
+  "buxus_low": {
+   "genus": "Buxus",
+   "species": [
+    "Buxus sempervirens"
+   ],
+   "family": "Buxaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('buxus', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_buxus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 1.5
+  },
+  "buxus_ball": {
+   "genus": "Buxus",
+   "species": [
+    "Buxus sempervirens"
+   ],
+   "family": "Buxaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('buxus_ball')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_buxus_ball.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 0.5
+  },
+  "photinia": {
+   "genus": "Photinia",
+   "species": [
+    "Photinia fraseri"
+   ],
+   "family": "Rosaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('photinia')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_photinia.png",
+    "flower_photinia.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.4
+  },
+  "photinia_low": {
+   "genus": "Photinia",
+   "species": [
+    "Photinia fraseri"
+   ],
+   "family": "Rosaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('photinia', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_photinia.png",
+    "flower_photinia.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.4
   }
  },
  "ohia": {

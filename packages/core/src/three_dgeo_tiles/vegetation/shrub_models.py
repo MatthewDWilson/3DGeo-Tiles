@@ -76,11 +76,14 @@ class ShrubForm:
     #: flower bent into a shallow funnel; ``dome``, a flattened dome (a hydrangea head);
     #: ``button``, the same as a cheap cone; ``cap``, a flat cluster facing out and up;
     #: ``cross``, two crossed cards along the twig (a cone or a ball); ``fan``, bundles of
-    #: flower stems standing out of the whole mound (lavender).
+    #: flower stems standing out of the whole mound (lavender); ``shoot``, one card standing
+    #: up from the twig's tip (red young shoots, flower spikes).
     head: str = "card"
     #: Radius of the dark leafy core, as a share of the crown's: it stops the view through
     #: the middle. 0: none (an open bush).
     core: float = 0.66
+    #: Clipped: the cards lie along the crown's surface instead of standing out of it.
+    clipped: bool = False
 
 
 @dataclass(frozen=True)
@@ -170,6 +173,52 @@ SHRUBS: dict[str, ShrubForm] = {
         cards=190, card_m=(0.40, 0.36), card_el=(-12.0, 55.0), rough=0.15,
         flowers=90, flower_m=(0.10, 0.10), flower_from=0.25, head="cross", core=0.55,
     ),
+    # kohuhu (Pittosporum tenuifolium): an upright oval, small wavy pale leaves, dark twigs
+    "pittosporum_kohuhu": ShrubForm(
+        2.4, 1.6, (0.6, 0.86, 1.0, 0.98, 0.78, 0.4), 0.06, 4, 0.02,
+        cards=260, card_m=(0.35, 0.31), card_el=(18.0, 66.0), inner=0.3, rough=0.13,
+    ),
+    # its dwarf ball ('Golf Ball'): a neat, bright green globe
+    "pittosporum_ball": ShrubForm(
+        0.75, 0.7, (0.62, 0.9, 1.0, 0.98, 0.84, 0.5), 0.02, 3, 0.012,
+        cards=96, card_m=(0.22, 0.21), card_el=(10.0, 70.0), inner=0.08, rough=0.03,
+        core=0.86, clipped=True,
+    ),
+    # tobira (Pittosporum tobira): a low wide mound of whorled, spoon-shaped, glossy leaves
+    "pittosporum_tobira": ShrubForm(
+        1.6, 2.1, (0.86, 1.0, 1.0, 0.92, 0.72, 0.36), 0.02, 6, 0.022,
+        cards=200, card_m=(0.33, 0.33), card_el=(8.0, 62.0), inner=0.3, rough=0.09,
+        flowers=60, flower_m=(0.085, 0.085), flower_from=0.25, head="cap", core=0.72,
+    ),
+    # broad-leaved hebe (Veronica x franciscana and kin): a loose dome, two-toned spikes
+    "hebe": ShrubForm(
+        1.0, 1.25, (0.82, 1.0, 1.0, 0.92, 0.72, 0.36), 0.04, 6, 0.012,
+        cards=140, card_m=(0.24, 0.21), card_el=(18.0, 74.0), rough=0.1,
+        flowers=54, flower_m=(0.11, 0.05), flower_from=0.3, head="shoot",
+    ),
+    # box-leaved hebe (V. topiaria): a tight blue-grey dome, small white heads
+    "hebe_box": ShrubForm(
+        0.65, 0.95, (0.9, 1.0, 0.98, 0.88, 0.68, 0.32), 0.0, 5, 0.01,
+        cards=170, card_m=(0.18, 0.165), card_el=(20.0, 78.0), inner=0.2, rough=0.05,
+        flowers=44, flower_m=(0.075, 0.075), flower_from=0.3, head="cap", core=0.8,
+    ),
+    # box (Buxus sempervirens), unclipped: broadly rounded, dense, small dark leaves
+    "buxus": ShrubForm(
+        1.5, 1.6, (0.82, 0.98, 1.0, 0.95, 0.76, 0.38), 0.01, 6, 0.014,
+        cards=260, card_m=(0.26, 0.24), card_el=(12.0, 70.0), inner=0.3, rough=0.1, core=0.74,
+    ),
+    # a clipped box ball, 0.5 m across
+    "buxus_ball": ShrubForm(
+        0.5, 0.45, (0.58, 0.88, 1.0, 0.99, 0.85, 0.5), 0.01, 3, 0.008,
+        cards=96, card_m=(0.15, 0.145), card_el=(10.0, 70.0), inner=0.08, rough=0.02,
+        core=0.88, clipped=True,
+    ),
+    # red robin (Photinia x fraseri): an upright oval; red young shoots stand up from it
+    "photinia": ShrubForm(
+        2.4, 1.9, (0.6, 0.86, 1.0, 0.98, 0.8, 0.42), 0.07, 5, 0.022,
+        cards=200, card_m=(0.38, 0.32), card_el=(8.0, 60.0), rough=0.12,
+        flowers=150, flower_m=(0.30, 0.29), flower_from=0.2, head="shoot",
+    ),
 }  # fmt: skip
 
 ROSETTES: dict[str, RosetteForm] = {
@@ -207,6 +256,14 @@ SEEDS: dict[str, int] = {
     "lavender_large": 1011,
     "viburnum_tinus": 1012,
     "viburnum_opulus": 1013,
+    "pittosporum_kohuhu": 1014,
+    "pittosporum_ball": 1015,
+    "pittosporum_tobira": 1016,
+    "hebe": 1017,
+    "hebe_box": 1018,
+    "buxus": 1019,
+    "buxus_ball": 1020,
+    "photinia": 1021,
 }
 
 
@@ -293,9 +350,13 @@ def _dome(b: Builder, mat: str, base: F, d: F, size: tuple[float, float], turn: 
     b.add(mat, np.array(pos), np.array(nrm), np.array(uv), np.array(tris))
 
 
-def _core(b: Builder, mat: str, f: ShrubForm, y0: float, crown: float) -> None:
-    """The dark leafy core: the crown's own profile, drawn in, seven sides."""
+def _core(b: Builder, mat: str, f: ShrubForm, y0: float, crown: float, leaf_m: float) -> None:
+    """The dark leafy core: the crown's own profile, drawn in, seven sides. Its skin
+    repeats so that a leaf on it is about ``leaf_m`` long, as on the twig cards."""
     sides, rows = 7, 4
+    tile = leaf_m / _SKIN_LEAF  # the size of one repeat (m)
+    around = max(2, round(math.pi * f.width_m * f.core / tile))
+    up = max(1.0, crown * 0.9 / tile)
     pos, nrm, uv = [], [], []
     for i in range(rows + 1):
         t = 0.02 + 0.9 * i / rows
@@ -304,7 +365,7 @@ def _core(b: Builder, mat: str, f: ShrubForm, y0: float, crown: float) -> None:
             a = 2 * math.pi * k / sides
             pos.append(_out(a) * r + UP * (y0 + crown * t))
             nrm.append(_unit(_out(a) + UP * (t - 0.3)))
-            uv.append([2.0 * k / sides, 2.0 * (1 - t)])
+            uv.append([around * k / sides, up * (1 - t)])
     tris = []
     for i in range(rows):
         for k in range(sides):
@@ -313,20 +374,26 @@ def _core(b: Builder, mat: str, f: ShrubForm, y0: float, crown: float) -> None:
     b.add(mat, np.array(pos), np.array(nrm), np.array(uv), np.array(tris))
 
 
+#: Length of a leaf on the core's skin, as a share of the skin (:func:`_core_skin`).
+_SKIN_LEAF = 0.1
 #: The models with a low version (``<name>_low``, at most ``instancing.LOW_MODEL_TRIANGLES``);
 #: the lavenders are under that already.
-LOW: tuple[str, ...] = tuple(n for n in SEEDS if n not in ("lavender", "lavender_large"))
+LOW: tuple[str, ...] = tuple(
+    n for n in SEEDS if n not in ("lavender", "lavender_large", "pittosporum_ball", "buxus_ball")
+)
 
 
 def low_shrub(f: ShrubForm) -> ShrubForm:
-    """The cheap version of a form: a third of the twig cards, nearly all on the outside and
+    """The cheap version of a form: under half of the twig cards, nearly all on the outside and
     each larger by as much as keeps the crown covered; two stems; fewer, larger flowers. A
     round head keeps its roundness (``button``, ``cross``); the rest are one flat card."""
-    head = {"card": "card", "dome": "button", "cross": "cross"}.get(f.head, "cap")
-    cards = min(60 if head == "cross" else 66, round(f.cards * 0.36))
-    grow = min(1.7, math.sqrt(f.cards / cards))
+    head = {"dome": "button", "funnel": "cap"}.get(f.head, f.head)
     flowers = min(f.flowers, {"button": 20, "cross": 20}.get(head, 24))
     bloom = min(1.8, math.sqrt(f.flowers / flowers)) if flowers else 1.0
+    # what the core (56 triangles), the two stems (32) and the flowers leave of 300
+    spare = 210 - flowers * {"button": 6, "cross": 4}.get(head, 2)
+    cards = min(round(f.cards * 0.45), spare // 2)
+    grow = min(1.7, math.sqrt(f.cards / cards))
     return replace(
         f,
         # a wider card stands further out of the crown
@@ -358,9 +425,13 @@ def shrub(name: str, low: bool = False) -> Model:
     leaf, flower = f"leaves_shrub_{LEAF_OF.get(name, name)}", f"flower_{name}"
     y0 = f.height_m * f.foot
     crown = f.height_m - y0
+    if f.clipped:  # the top cards lie on the crown and reach above it
+        crown -= 0.4 * f.card_m[0]
     heart = UP * (y0 + crown * 0.45)
     if f.core:
-        _core(b, f"leaves_shrub_{CORE_OF.get(name, 'core')}", f, y0, crown)
+        tw = TWIGS[LEAF_OF.get(name, name)]
+        leaf_m = sum(tw.leaf_len) / 2 * SHRUBS[name].card_m[0] * (0.4 if tw.leaflets else 1.0)
+        _core(b, f"leaves_shrub_{CORE_OF.get(name, 'core')}", f, y0, crown, max(leaf_m, 0.03))
 
     for k in range(f.stems):  # from the ground to about 0.7 of the crown
         az = k * _GOLDEN + rng.uniform(-0.3, 0.3)
@@ -385,6 +456,12 @@ def shrub(name: str, low: bool = False) -> Model:
         # rolled off the outward direction, so that no two neighbours are parallel
         face = _unit(_out(az + rng.uniform(-0.6, 0.6)) + UP * rng.uniform(0.1, 0.7))
         length = f.card_m[0] * rng.uniform(0.85, 1.15)
+        if f.clipped:  # flat on the surface, its middle on the crown's outline
+            up = _unit(_cross(_cross(normal, UP), normal) + normal * 0.12)
+            sway = _unit(_cross(normal, UP) + np.array([1e-6, 0.0, 0.0]))
+            along = _unit(up + sway * rng.uniform(-0.9, 0.9))
+            face = _unit(normal + _out(rng.uniform(0, 2 * math.pi)) * 0.22)
+            tip = tip + along * length / 2
         foot = tip - along * length
         foot[1] = max(foot[1], 0.0)
         _card(b, leaf, foot, along, face, (length, f.card_m[1] * rng.uniform(0.9, 1.1)), normal)
@@ -456,6 +533,13 @@ def shrub(name: str, low: bool = False) -> Model:
             turn = rng.uniform(0.0, 1.0)
             if f.head == "funnel":
                 _funnel(b, flower, at + normal * 0.02, d, size[0], turn)
+            elif f.head == "shoot":
+                rise = _unit(UP + normal * 0.45 + _out(rng.uniform(0, 2 * math.pi)) * 0.15)
+                foot = at - rise * size[0] * 0.2 + normal * 0.02
+                foot[1] = max(foot[1], 0.02)
+                face = _unit(normal + _out(rng.uniform(0, 2 * math.pi)) * 0.6 + UP * 0.05)
+                lit = _unit(normal + _unit(_cross(rise, _cross(face, rise))) * 0.8)
+                _card(b, flower, foot, rise, face, size, lit)
             elif f.head == "button":
                 up = _unit(d + UP * 0.35)
                 _funnel(b, flower, at + up * size[1], up, size[0], turn, rim=-size[1] / size[0])
@@ -582,6 +666,8 @@ class Twig:
     #: Leaflets of a feather-like compound leaf (roses), or 0; lobes of a maple-like leaf.
     leaflets: int = 0
     lobes: int = 0
+    #: A clipped surface: this many leaves lying every way in a round patch, no twig. 0: none.
+    mosaic: int = 0
     #: How wide the side twigs open, in degrees.
     open: tuple[float, float] = (26.0, 42.0)
 
@@ -637,11 +723,57 @@ TWIGS: dict[str, Twig] = {
         (("#4c7034", 4), ("#3f5f2b", 2), ("#648a46", 2), ("#86a84e", 0.6)),
         "#8ca072", "#8a7258", sides=3, gloss=0.12, lobes=3,
     ),
+    "pittosporum_kohuhu": Twig(
+        (0.13, 0.19), 0.44, 0.5, 1, 15, (62.0, 34.0),
+        (("#7f9a5a", 4), ("#6b8a4a", 2), ("#95ab70", 2), ("#b3c47e", 0.6)),
+        "#b7c48e", "#2e2622", sides=6, gloss=0.22,
+    ),
+    "pittosporum_ball": Twig(
+        (0.13, 0.18), 0.44, 0.5, 1, 13, (66.0, 40.0),
+        (("#7d9c4c", 4), ("#6a8a3e", 2), ("#98b460", 2), ("#b3c47e", 0.8)),
+        "#bccb8c", "#3a3026", mosaic=240, gloss=0.22,
+    ),
+    "pittosporum_tobira": Twig(
+        (0.20, 0.27), 0.44, 0.68, 4, 5, (84.0, 34.0),
+        (("#4f631c", 4), ("#3f5214", 2), ("#66792a", 2), ("#9fb556", 0.5)),
+        "#a8b46a", "#6f665a", sides=4, gloss=0.35, open=(34.0, 58.0),
+    ),
+    "hebe": Twig(
+        (0.22, 0.30), 0.36, 0.5, 2, 7, (66.0, 28.0),
+        (("#44602f", 4), ("#385226", 2), ("#587840", 2), ("#6f8a45", 0.8)),
+        "#8a9c6b", "#6b5a3e", sides=4, gloss=0.25,
+    ),
+    "hebe_box": Twig(
+        (0.12, 0.16), 0.5, 0.5, 2, 13, (58.0, 30.0),
+        (("#8a9c86", 4), ("#788b76", 2), ("#9bab97", 2), ("#a7b79a", 0.8)),
+        "#aab8a4", "#7b7160", sides=7, gloss=0.08, open=(14.0, 48.0),
+    ),
+    "buxus": Twig(
+        (0.10, 0.14), 0.54, 0.48, 2, 13, (62.0, 34.0),
+        (("#3f5a2e", 4), ("#33492a", 2), ("#55723a", 2), ("#8fae4a", 0.4)),
+        "#7d9150", "#8d8064", sides=8, gloss=0.3, open=(18.0, 56.0),
+    ),
+    "buxus_ball": Twig(
+        (0.12, 0.155), 0.54, 0.48, 2, 10, (66.0, 40.0),
+        (("#45632f", 4), ("#385029", 2), ("#5c7a3c", 2), ("#8fae4a", 0.8)),
+        "#7d9150", "#8d8064", mosaic=260, gloss=0.3,
+    ),
+    "photinia": Twig(
+        (0.22, 0.29), 0.42, 0.54, 1, 10, (66.0, 32.0),
+        (("#4a6937", 4), ("#38532a", 3), ("#5d7f48", 2), ("#7a5a35", 0.3)),
+        "#93aa78", "#6e5f50", sides=3, gloss=0.35,
+    ),
 }  # fmt: skip
 
 
 #: Shrubs whose core is not the green one.
-CORE_OF: dict[str, str] = {"lavender": "core_grey", "lavender_large": "core_grey"}
+CORE_OF: dict[str, str] = {
+    "hebe_box": "core_grey",
+    "lavender": "core_grey",
+    "lavender_large": "core_grey",
+    "pittosporum_ball": "core_light",
+    "pittosporum_kohuhu": "core_light",
+}
 #: Shrubs that wear another one's leaf card.
 LEAF_OF: dict[str, str] = {"lavender_large": "lavender"}
 
@@ -743,6 +875,18 @@ def _twig_card(sp: str, size: int = 512) -> bytes:
         g = depth * 1.08
         _draw_leaf(d, x1, y1, a, tw.leaf_len[0] * 0.8 * k * s, tw, _pick(rng, tw.colours), g)
 
+    if tw.mosaic:
+        for k in range(tw.mosaic):  # from the rim in and from the shade out
+            q = k / (tw.mosaic - 1)
+            r = 0.40 * s * math.sqrt(rng.uniform(0.0, 1.0)) * (1.0 - 0.15 * q)
+            b = rng.uniform(0, 2 * math.pi)
+            # pointing outwards at the rim, every way in the middle
+            a = b + rng.uniform(-1.0, 1.0) * (1.0 + 2.2 * (1.0 - r / (0.40 * s)))
+            ln = rng.uniform(*tw.leaf_len) * s
+            x = s / 2 + math.sin(b) * r - math.sin(a) * ln / 2
+            y = s / 2 - math.cos(b) * r + math.cos(a) * ln / 2
+            _draw_leaf(d, x, y, a, ln, tw, _pick(rng, tw.colours), 0.62 + 0.46 * q)
+        return _finish(im, size, size)
     for i in range(tw.sides):  # behind the main stem, darker
         t = 0.08 + 0.5 * i / max(1, tw.sides)
         a = (1.0 if i % 2 else -1.0) * math.radians(rng.uniform(*tw.open))
@@ -902,6 +1046,56 @@ def _rose_flowers() -> bytes:
 
 
 @cache
+def _photinia_shoots() -> bytes:
+    """Red young shoots standing up side by side: narrow, half-folded, glossy leaves."""
+    from PIL import Image, ImageDraw
+
+    rng = np.random.default_rng([SEEDS["photinia"], 22])
+    s = 512
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    reds = ("#8c2a28", "#8c2a28", "#701c19", "#a03c3a", "#7f3a28")
+    for x0, x1, top in ((0.44, 0.17, 0.42), (0.56, 0.84, 0.46), (0.5, 0.5, 0.30)):
+        foot, end = (x0 * s, float(s)), (x1 * s, top * s)
+        lean = math.atan2(end[0] - foot[0], foot[1] - end[1])
+        d.line([foot, end], fill=_shade(_rgb("#8a2f28"), 1.0), width=9)
+        for k in range(9):  # the lower leaves open wide, the upper ones stand up
+            t = 0.35 + 0.65 * k / 8
+            x, y = foot[0] + (end[0] - foot[0]) * t, foot[1] + (end[1] - foot[1]) * t
+            sign = 1.0 if k % 2 else -1.0
+            a = lean * 0.6 + sign * math.radians(52.0 - 40.0 * k / 8 + rng.uniform(-6, 6))
+            ln = s * rng.uniform(0.21, 0.27) * (1.0 - 0.15 * k / 8)
+            red, g = _rgb(reds[int(rng.integers(0, len(reds)))]), rng.uniform(0.88, 1.1)
+            _petal(d, x, y, a, ln, ln * 0.30, 0.5, _shade(red, g))
+            _petal(d, x, y, a + 0.07 * sign, ln * 0.97, ln * 0.12, 0.5, _shade(red, g * 1.3))
+    return _finish(im, 256, 256)
+
+
+@cache
+def _hebe_spike() -> bytes:
+    """One flower spike: violet at the tip, faded to nearly white where it opened first."""
+    from PIL import Image, ImageDraw
+
+    rng = np.random.default_rng([SEEDS["hebe"], 22])
+    w, h = 256, 512
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.line([(w / 2, h), (w / 2, h * 0.1)], fill=_shade(_rgb("#6f7a4a"), 1.0), width=12)
+    old, new = np.array(_rgb("#a996cc")), np.array(_rgb("#553c92"))
+    for k in range(26):
+        t = k / 25  # 0 at the foot of the spike
+        y = h * (0.80 - 0.74 * t)
+        half = w * 0.33 * (1.0 - 0.72 * t**1.5) * min(1.0, 0.6 + 3 * t)
+        c = old + (new - old) * min(1.0, 1.5 * t)
+        rgb = (int(c[0]), int(c[1]), int(c[2]))
+        for i in range(5):
+            x = w / 2 + half * (i / 2 - 1.0) * rng.uniform(0.85, 1.0)
+            q = w * rng.uniform(0.07, 0.10) * (1.0 - 0.3 * t)
+            d.ellipse([x - q, y - q, x + q, y + q], fill=_shade(rgb, rng.uniform(0.84, 1.1)))
+    return _finish(im, 128, 256)
+
+
+@cache
 def _lavender_flowers(sp: str) -> bytes:
     """A bundle of thin stems, bare below, each with a violet spike at its top."""
     from PIL import Image, ImageDraw
@@ -1016,6 +1210,31 @@ TEXTURES: dict[str, Callable[[], bytes]] = (
     | {f"leaf_shrub_{sp}.png": _skin_of(sp) for sp in ROSETTES}
     | {
         "leaf_shrub_core.png": lambda: _core_skin((30, 42, 22), (62, 86, 44)),
+        "leaf_shrub_core_light.png": lambda: _core_skin((48, 60, 32), (96, 118, 66)),
+        "flower_photinia.png": _photinia_shoots,
+        "flower_hebe.png": _hebe_spike,
+        "flower_hebe_box.png": lambda: _cluster(
+            "hebe_box",
+            ("#f4f1ec", "#f4f1ec", "#e6e2dc"),
+            4,
+            34,
+            0.40,
+            (0.075, 0.095),
+            (0.8, 0.62),
+            "#c9b6bd",
+            0.2,
+        ),
+        "flower_pittosporum_tobira.png": lambda: _cluster(
+            "pittosporum_tobira",
+            ("#f0eed9", "#f0eed9", "#d9d196"),
+            5,
+            20,
+            0.36,
+            (0.12, 0.145),
+            (0.6, 0.64),
+            "#cfc987",
+            0.18,
+        ),
         "leaf_shrub_core_grey.png": lambda: _core_skin((62, 70, 54), (118, 133, 103)),
         "flower_rose_bush.png": _rose_flowers,
         "flower_rose_rugosa.png": lambda: _cluster(
@@ -1081,7 +1300,7 @@ def _make(name: str, low: bool = False) -> Callable[[], Model]:
 
 MATERIALS |= {
     f"leaves_shrub_{c}": {"texture": f"leaf_shrub_{c}.png", "alpha": False, "color": [1, 1, 1, 1]}
-    for c in ("core", "core_grey")
+    for c in ("core", "core_grey", "core_light")
 }
 
 MODELS: dict[str, Callable[[], Model]] = {name: _make(name) for name in SEEDS} | {
