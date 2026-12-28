@@ -18,6 +18,8 @@ import pytest
 from three_dgeo_tiles import style as style_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import packs
+from three_dgeo_tiles.buildings.parapet import MAX_TRIANGLES as PARAPET_MAX_TRIANGLES
+from three_dgeo_tiles.buildings.parapet import PARAPET_VERSION
 from three_dgeo_tiles.buildings.stage import (
     ROOF_NORMAL_PX,
     TEMPLATE_MAX_OVERHANG,
@@ -217,6 +219,9 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
             "max_overhang": TEMPLATE_MAX_OVERHANG,
             "min_rectangularity": MIN_RECTANGULARITY,
         },
+        # ADR 0137: the library's generic castle look (ADR 0136) has a parapet, and it
+        # can apply under any pack
+        "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},
     }
     other = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-otago-southland"}), "b.json"))
     assert other.pack_sha256 != style.pack_sha256

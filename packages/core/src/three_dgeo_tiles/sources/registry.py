@@ -129,6 +129,30 @@ def acquire_sources(
     return lock.model_copy(update={"entries": out})
 
 
+def resolve_and_acquire(
+    profile: Profile, descs: list[SourceDescriptor], ctx: Context
+) -> ResolveResult:
+    """A new lock: resolve, then acquire. An optional source that resolves but then fails
+    to download (an HTTP 504, a timeout) is left out of the lock with a warning, as one
+    that fails to resolve already is; a required source still stops the run. Acquiring
+    an existing lock (:func:`acquire_sources`) stays strict: the lock pins the product."""
+    res = resolve_sources(profile, descs, ctx)
+    by_id = {d.id: d for d in descs}
+    skipped = dict(res.skipped)
+    kept = []
+    for entry in res.lock.entries:
+        one = res.lock.model_copy(update={"entries": [entry]})
+        try:
+            kept.extend(acquire_sources(one, by_id, ctx).entries)
+        except Exception as exc:
+            if by_id[entry.source_id].required:
+                raise
+            reason = redact(f"{type(exc).__name__}: {exc}")
+            log.warning("optional source skipped", source=entry.source_id, reason=reason)
+            skipped[entry.source_id] = reason
+    return ResolveResult(res.lock.model_copy(update={"entries": kept}), skipped)
+
+
 def add_sources(
     lock: SourceLock,
     profile: Profile,

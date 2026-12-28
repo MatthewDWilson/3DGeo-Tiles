@@ -1,5 +1,55 @@
 # Building style library: changelog
 
+## 0.36.0 — 2026-12-28
+
+- **`geography.json` 0.1.0** (P2-57, `--style auto`): where each of the 214 packs applies, generated from the survey tables by `scripts/catalogue/building_geography.py`.
+  - Regional packs list their ISO 3166-2 subdivisions.
+  - England's five packs list GSS codes instead of the shared `GB-ENG`: their ONS regions and every county, unitary and district authority in them, 2019 and 2025 codes both (`tables/GBR-gss.csv`, from the ONS lookups; Open Government Licence v3, credited in `LICENCE.md`). OSM carries them as `ref:gss` on county and district boundaries.
+  - Country packs list only their ISO 3166-1 code.
+  - `aus-arid-interior` is `auto: false`, reached only by name.
+- The library check rejects a subdivision or country claimed by two packs, a code outside the pack's country, and a pack missing from the file. The file is in the lock but not in `pack_sha256`, so builds that name their pack are unchanged.
+
+## 0.35.0 — 2026-12-28
+
+- More landmark looks, as the owner asked on hub #41 (27 December; ADR 0136 amendment):
+  - **`landmarks.json` 0.3.0:**
+    - `japanese-castle` (castle_type shiro): white plaster, black boarding, grey tile tiers;
+    - `country-house` (castle_type chateau or mansion): pale stone, render and brick under slate or tile, mansard.
+  - **Temples and mosques split through country packs,** each pack's entry winning over the generic look:
+    - East Asian temples: China (country and six regions), Japan, Korea, Taiwan, Viet Nam;
+    - Theravada: Thailand, Myanmar, Laos, Cambodia, Sri Lanka;
+    - South Asian: India (country and seven regions), Nepal;
+    - Himalayan: Tibet, Indian Himalaya;
+    - Ottoman mosques: Türkiye, Bosnia and Herzegovina, Albania, North Macedonia, Bulgaria;
+    - tiered-roof mosques: Indonesia, Malaysia;
+    - Sahel earth mosques: Mali, Burkina Faso.
+  - **`church-greek`** in the Greece pack: Cycladic white under blue roofs, with mainland stone, brick and red tile as the smaller share.
+- 38 packs gain `landmark_looks`, and their minor versions go up. Temple and mosque colours come from the Commons readings of the generic check for each region; the other four new looks are judgement.
+
+## 0.34.0 — 2026-12-27
+
+- Generic landmark looks (ADR 0136), as the owner asked on hub #41 (27 December): `landmarks.json` 0.1.0 gives one look per type of building, the same in every country, tried after a pack's own `landmark_looks`. Eight entries, by OSM tag:
+  - **castle:** `historic=castle` or `city_gate`, or `building=castle`, but never ruins, mottes, earthworks, ringworks, country houses (stately, manor, palace, chateau, mansion) or Japanese castles (`shiro`, white plaster under tile, which the grey masonry look does not fit). Grey and buff stone, few small windows, and a crenellated parapet.
+  - **church:** `building` church, chapel or cathedral. Stone, brick and pale render, tall narrow windows, and a steep slate, tile or metal roof.
+  - **mosque:** white, cream and sand render, with flat roofs in pale, green or grey.
+  - **temple:** temple or shrine. Red, ochre and pale walls, dark tiled roofs and deep eaves.
+  - **stadium:** stadium or grandstand. Grey and white concrete and ribbon openings.
+  - **glasshouse:** greenhouse or glasshouse. Glass walls, with a pale metal roof, since the library has no glass roof material.
+  - **silo:** silo or storage tank. Galvanised steel and concrete, with no windows.
+  - **hangar:** grey, green and white metal cladding and wide roller doors.
+- Photo check (owner-approved, hub #41, 27 December): 299 Commons photos, several countries per look, with no refusals (`docs/reference/building-styles/photos/LM-<LOOK>.md`). The cell-grid readings went in at half share, and seven looks changed (`landmarks.json` 0.2.0). The castle did not change, because only 9 photos were usable.
+  - **church:** more white and cream render, less brick; red clay roofs lead, and grey metal joins them.
+  - **mosque:** mud brick and colour accents join the walls; lead-grey and teal domes join the green.
+  - **temple:** whitewash is now the commonest wall; grey, brown and gold roofs.
+  - **glasshouse:** darker grey-green walls, because glass seen from outside shows the plants and shade inside.
+  - **silo:** warmer, lighter concrete greys (concrete elevators outnumber steel bins about two to one).
+  - **hangar:** darker military green, plus khaki cladding.
+  - **stadium:** small changes.
+  - **Too varied for one look,** in the photos: temples (East Asian, South Asian and Theravada) and mosque roofs (Ottoman, tiered tile, Sahel earth). Splitting them is left for later.
+- They apply only when a pack is chosen, and match nothing until a lock has the OSM tags source (ADR 0131). Only the look changes, never the LiDAR geometry.
+- `gbr-northern-england` 0.2.1: its `fortified-masonry` entry also matches `historic=city_gate`, so Carlisle Castle's gatehouses take the red sandstone. Found by matching the real OSM areas of the castle.
+- `landmarks.json` enters every pack's hash, so every pack's sha256 in `library.lock` changes. No pack file changes.
+
 ## 0.33.0 — 2026-12-27
 
 - First landmark look (ADR 0133). `gbr-northern-england` 0.2.0 gains `fortified-masonry`, the opt-in castle look the owner chose for Carlisle Castle (hub #24, option B):
