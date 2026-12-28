@@ -34,3 +34,22 @@ The library now also takes shrubs, hedge plants and ground cover (the owner on h
 - **Other small plants are placed by kind,** by a placement that asks for them (ADR 0135).
 
 **Checked:** every name in the taxa table and the model lists, its bare genus, an unknown species of its genus, and a fastigiate cultivar of each (5,222 names) resolves exactly as before. With the kinds set but no `plants` table, the tufts' names resolve to nothing, so the table is what keeps the behaviour.
+
+## Second amendment, 29 December 2026: five more grasses, and garden shrubs
+
+The owner approved five grasses and asked for shrubs and hedge plants (hub #65, 28 December 2026). The small-plants agent (`flora`) builds them from its own sourced reports.
+
+- **Grasses (`grass_models.py`):** pīngao, spinifex, deergrass, kikuyu and paspalum, with `_flowering` variants of pīngao and spinifex (7 models, 12–64 triangles). New in the generator:
+  - a `mat` layout, for a creeping grass with no separate tufts;
+  - `burst` heads (three cards at right angles), for female spinifex;
+  - `head_lean_deg`, for leaning stalks.
+- **Seeds:** a later model takes its number from a table. The first fifteen keep theirs, so adding a model never changes another.
+- **Shrubs (`shrub_models.py`, kind `shrub`):**
+  - *card shrubs*: leafy twig cards on a crown profile round a dark leafy core, lit as one rounded body. Oleander, bougainvillea, hibiscus, bush rose, *Rosa rugosa*, two hydrangeas, two lavenders and two viburnums (11 models, 296–1,060 triangles);
+  - *rosettes*: solid leaves with a thickness and a channel. *Agave attenuata*, *Agave americana* and *Aloe maculata* (3 models, 448–1,180 triangles).
+- **Drawn cards:** the leaf, flower and head cards of both sets are drawn by the generator, in each species' own leaf shape and colours. They need no photo and no credit. A photo card can still replace one later.
+- **Colour:** the drawn cards carry the plant's own colour. A placement that tints them (ADR 0135 does not) would lose it, above all for pīngao.
+- **Flowers:** `flower_<id>` parts with a `grass-<id>` or `shrub-<id>` profile each. The windows are the reports' northern days counted from the summer solstice. Many exact days, sizes and colours are the reports' estimates, marked so there. Shrub windows may run to 300 days, like the grass heads.
+- **`plants` table:** seven names for the new grasses. No shrub has an entry, for the reason given above.
+- **Not included:** the creeping runners of pīngao, spinifex and kikuyu, which need a placement along a patch's edge; climbing plants, which need a wall.
+
