@@ -6273,6 +6273,307 @@
     100,
     88
    ]
+  },
+  {
+   "file": "leaf_larix.png",
+   "kind": "needle",
+   "description": "European larch (Larix decidua), Calderstones Park, Liverpool (iNaturalist research grade, 28 Apr 2023): a fresh spring long shoot with about ten short-shoot tufts of soft needles, sunlit against a dark shaded background; border key (dark background), rotated 270 deg (90 deg clockwise) so the shoot's stem is at the bottom; the crop stops before the blurred background branches on the photo's right, so the stem side (card bottom) and a lower tuft (card left) meet the crop edge; about 90 specks under 30 texels (about 300 texels) stay",
+   "title": "iNaturalist photo 271945156",
+   "crop": [
+    0.06,
+    0.08,
+    0.64,
+    0.97
+   ],
+   "rotate": 270,
+   "background": "border",
+   "page": "https://www.inaturalist.org/observations/157279920",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/271945156/original.jpeg",
+   "sha1": "433b9c78e39371497b9b4f7b1d237e1bfc377616",
+   "width": 2048,
+   "height": 1365,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Stephen James McWilliam",
+   "source": "iNaturalist",
+   "observation": "https://www.inaturalist.org/observations/157279920",
+   "observer": "steve_mcwilliam",
+   "photo_id": 271945156,
+   "quality_grade": "research",
+   "attribution": "no rights reserved",
+   "sha1_note": "computed on download (28 Dec 2026); iNaturalist publishes no checksum; licence read from the photo record (license_code cc0) via /v1/observations/157279920"
+  },
+  {
+   "file": "bark_larix.png",
+   "kind": "bark",
+   "description": "European larch (Larix decidua) trunk, cultivated park tree: grey-brown scaly plates over reddish-brown fissures; crop of the trunk only (no grass); toned slightly warmer toward the 'gray-brown to reddish-brown' of the descriptions (mean colour an ESTIMATE; raw crop mean about 124, 122, 116)",
+   "title": "European Larch (Larix decidua) bark detail.jpg",
+   "crop": [
+    0.18,
+    0.03,
+    0.82,
+    0.97
+   ],
+   "tile": "separable",
+   "page": "https://commons.wikimedia.org/wiki/File:European_Larch_(Larix_decidua)_bark_detail.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/European_Larch_%28Larix_decidua%29_bark_detail.jpg",
+   "sha1": "042ed20f3b70bdc8ab543ce2f874c93df38feaba",
+   "width": 2816,
+   "height": 2112,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "MONGO",
+   "mean_colour": [
+    125,
+    113,
+    102
+   ]
+  },
+  {
+   "file": "leaf_metasequoia.png",
+   "kind": "needle",
+   "description": "Dawn redwood (Metasequoia glyptostroboides): a dense spray of fresh, sunlit, flat, feathery deciduous branchlets (about 20, comb-like rows of soft linear needles) on a long shoot, photographed against a dark shaded background; border key (dark background), rotated 180 deg so the shoot's stem is at the bottom; the crop leaves out the grey rock and the shaded branchlets at the photo's right, so the stem-side branchlets (card bottom left) are cut by the crop edge; about 330 dim specks under 30 texels (about 1,000 texels, shaded needles) stay",
+   "title": "Metasequoia glyptostroboides B.jpg",
+   "crop": [
+    0.09,
+    0.0,
+    0.84,
+    0.97
+   ],
+   "rotate": 180,
+   "background": "border",
+   "page": "https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_B.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Metasequoia_glyptostroboides_B.jpg",
+   "sha1": "0f9350a747f9c77276a2d928e20590c9c506cf0d",
+   "width": 2226,
+   "height": 1914,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Wouter Hagens"
+  },
+  {
+   "file": "bark_metasequoia.png",
+   "kind": "bark",
+   "description": "Dawn redwood (Metasequoia glyptostroboides) trunk, Ljubljana Botanical Garden (Commons category 'Metasequoia glyptostroboides (bark)'): orange-brown bark peeling in long, narrow, fibrous vertical strips; crop without the greyer, greener left strip; toned slightly redder toward the 'reddish-brown' and 'pale orange-brown' of the descriptions (mean colour an ESTIMATE; raw crop mean about 149, 128, 96)",
+   "title": "Botanični vrt (3990163501).jpg",
+   "crop": [
+    0.22,
+    0.08,
+    0.95,
+    0.63
+   ],
+   "tile": "separable",
+   "page": "https://commons.wikimedia.org/wiki/File:Botani%C4%8Dni_vrt_(3990163501).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Botani%C4%8Dni_vrt_%283990163501%29.jpg",
+   "sha1": "6631b077bb601b1b54c18a2596f713da661ecbb8",
+   "width": 2448,
+   "height": 3264,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Darij & Ana",
+   "mean_colour": [
+    148,
+    108,
+    82
+   ]
+  },
+  {
+   "file": "leaf_paulownia.png",
+   "kind": "cutout",
+   "description": "Princess tree (Paulownia tomentosa, as P. imperialis), one whole broad-ovate leaf with a cordate base and entire margin, from the hand-coloured lithograph in Siebold and Zuccarini, Flora Japonica plate 10 (the lower-left leaf of the flowering shoot). Crop: that leaf only, rotated 180 degrees so the leaf base and the petiole stub are at the bottom of the card. Background: green key (the plate's green leaf on cream paper; the brown stem, grey dissection figures and paper drop out), min_area 3000 removes stray fragments, fill_holes with hole_max 4000 closes the pale highlights inside the blade. The leaf blade spans about 0.62 of the card.",
+   "title": "Paulowni imperialis SZ10.jpg",
+   "crop": [
+    0.205,
+    0.585,
+    0.392,
+    0.728
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Paulowni_imperialis_SZ10.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Paulowni_imperialis_SZ10.jpg",
+   "sha1": "678f0b6e2a064471e5379f91136c4efe972ca81c",
+   "width": 1642,
+   "height": 2244,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Philipp Franz von Siebold and Joseph Gerhard Zuccarini, Flora Japonica, vol. 1, plate 10 (1835-1841)",
+   "background": "green",
+   "rotate": 180,
+   "green_key": 0.04,
+   "min_area": 3000,
+   "fill_holes": true,
+   "hole_max": 4000
+  },
+  {
+   "file": "bark_paulownia.png",
+   "kind": "bark",
+   "description": "Princess tree (Paulownia tomentosa), the trunk of a mature tree in the United States: grey-brown bark with shallow, interlacing flat ridges and narrow fissures, straight-on, bark only. Crop: the shaded centre of the trunk, below a crossing twig and inside the lit left edge; separable tiling. mean_colour [104,96,86] (ESTIMATE, greyish brown per NC State Extension 'thin and greyish brown', 'light brown, light grey') removes the photo's slight mauve cast (crop mean 98,89,92).",
+   "title": "Paulownia tomentosa bark.jpg",
+   "crop": [
+    0.32,
+    0.25,
+    0.74,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Paulownia_tomentosa_bark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Paulownia_tomentosa_bark.jpg",
+   "sha1": "105caf0a6165e29407f0dce1ec12984528175fbd",
+   "width": 2048,
+   "height": 1536,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Alex Abair (iNaturalist user 434305)",
+   "tile": "separable",
+   "mean_colour": [
+    104,
+    96,
+    86
+   ]
+  },
+  {
+   "file": "leaf_pterocarya.png",
+   "kind": "cutout",
+   "description": "Wingnut (Pterocarya stenoptera, Chinese wingnut; the genus's leaf form), a pressed and dried shoot photographed on plain grey-white paper: a stout stem bearing three pinnate leaves of many narrow, finely toothed leaflets (Ohio, iNaturalist observation 308042858, research grade). Crop: the left 80% of the frame (the herbarium label on the right is excluded), rotated 270 degrees (90 clockwise) so the stem enters at the bottom of the card; background: the crop's border (the paper). A few leaflet tips touch the frame's top and left edges (now the card's right and bottom-left edges), and a faint scatter of paper texels (about 450 texels in 200 specks, 0.5% of the leaf area) survives where the paper is brightest. Leaflets span about 0.15 of the card. The leaves are brown (dried); leaf colour comes from the palette.",
+   "title": "iNaturalist photo 586722978 (observation 308042858, Pterocarya stenoptera)",
+   "crop": [
+    0.0,
+    0.0,
+    0.8,
+    1.0
+   ],
+   "rotate": 270,
+   "page": "https://www.inaturalist.org/observations/308042858",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/586722978/original.jpg",
+   "sha1": "d92f9d0b4992ff39f0080cd95403fb2f38f39d4f",
+   "width": 2048,
+   "height": 1536,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "bunnymom20 (iNaturalist), no rights reserved",
+   "background": "border"
+  },
+  {
+   "file": "bark_pterocarya.png",
+   "kind": "bark",
+   "description": "Caucasian wingnut (Pterocarya fraxinifolia), the trunk of a mature park tree in Krefeld, Germany (iNaturalist observation 111208304, research grade): deeply fissured, interlacing, diagonally twisted ridges, straight-on, bark only. Crop: the lower-left trunk, inside the lit left edge and left of the ivy; separable tiling. mean_colour [92,89,84] (ESTIMATE of 'grey-black' (TSO) / 'dark grey' (Ebben)) darkens the sunlit, beige-grey photo (crop mean 153,143,130).",
+   "title": "iNaturalist photo 187743784 (observation 111208304, Pterocarya fraxinifolia)",
+   "crop": [
+    0.15,
+    0.5,
+    0.6,
+    0.88
+   ],
+   "page": "https://www.inaturalist.org/observations/111208304",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/187743784/original.jpg",
+   "sha1": "263b6864d8e009853eb8ebdf089c3dfbe365b831",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Sascha Haberkorn (iNaturalist saschahaberkorn), no rights reserved",
+   "tile": "separable",
+   "mean_colour": [
+    92,
+    89,
+    84
+   ]
+  },
+  {
+   "file": "leaf_azadirachta.png",
+   "kind": "cutout",
+   "description": "Neem (Azadirachta indica), a leafy shoot tip against clear blue sky, Hyderabad, Telangana, India (14 Nov 2026; iNaturalist research grade, 3 identifications): a young reddish twig carrying a crowd of pinnate leaves, their long, narrow, falcate, toothed leaflets drooping from slender rachises, as neem leaves cluster at the shoot ends. Plain-sheet key (the sky is the bright sheet); twig and rachises are kept. Crop: the upper shoot, above the photographer's caption at the lower right; leaves at the left and bottom edges are cut by the frame (the shoot base). Replaces the single-leaf card (fill 0.065) with a shoot card (fill 0.39).",
+   "title": "iNaturalist photo 763370938",
+   "crop": [
+    0.28,
+    0.03,
+    1.0,
+    0.6
+   ],
+   "page": "https://www.inaturalist.org/observations/414649589",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/763370938/original.jpg",
+   "sha1": "6a1db7b4f70e6762797fb390e8bbdd2bd59688d8",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Mitul and Vijul Singh (mitvij)",
+   "source": "iNaturalist",
+   "observation": "https://www.inaturalist.org/observations/414649589",
+   "observer": "mitvij",
+   "photo_id": 763370938,
+   "quality_grade": "research",
+   "attribution": "(c) Mitul and Vijul Singh, some rights reserved (CC BY)",
+   "sha1_note": "computed on download (28 Dec 2026); iNaturalist publishes no checksum; licence read from the photo record (license_code cc-by) via /v1/observations/414649589"
+  },
+  {
+   "file": "bark_azadirachta.png",
+   "kind": "bark",
+   "description": "Neem (Azadirachta indica), mature trunk, Sargachi, Murshidabad, West Bengal (23 March 2013): grey-brown bark deeply fissured into long vertical flaking ridges, with a little reddish inner bark showing in the furrows (the species: 'dark grey outside and reddish on the inside, deeply fissured and flaking in old trees'). Crop: the lower trunk, below a branch scar, bark only. Separable tiling.",
+   "title": "Azadirachta indica - Trunk - Sargachi - Murshidabad 2013-03-23 7271.JPG",
+   "crop": [
+    0.12,
+    0.6,
+    0.8,
+    0.98
+   ],
+   "tile": "separable",
+   "page": "https://commons.wikimedia.org/wiki/File:Azadirachta_indica_-_Trunk_-_Sargachi_-_Murshidabad_2013-03-23_7271.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Azadirachta_indica_-_Trunk_-_Sargachi_-_Murshidabad_2013-03-23_7271.JPG",
+   "sha1": "6896e25adb92561946b6340882eaceaf3e272d74",
+   "width": 2848,
+   "height": 4288,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Biswarup Ganguly"
+  },
+  {
+   "file": "leaf_tipuana.png",
+   "kind": "cutout",
+   "description": "Tipu tree (Tipuana tipu), a backlit shoot spray against clear blue sky, Brasília, Brazil (planted tree, 19 Aug 2026, new spring flush): a twig with six to eight young pinnate leaves radiating from it, each with oblong, round-tipped leaflets on a slender rachis; one connected cutout (twig, rachises and leaflets). The plain sky is keyed from the crop border. Leaflets are about 0.12 of the card (median 55-60 texels of 512). Crop: the centre of the spray; the leaf tips at the left and bottom are cut by the frame, and one out-of-focus leaf mass is kept at the upper right. Replaces the single-leaf card (fill 0.22) with a spray card (fill 0.35).",
+   "title": "iNaturalist photo 719651747",
+   "crop": [
+    0.12,
+    0.16,
+    0.58,
+    0.78
+   ],
+   "background": "border",
+   "page": "https://www.inaturalist.org/observations/392674532",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/719651747/original.jpg",
+   "sha1": "4b8f75e751c8a0c0ff9caf078eb51bb59edac36d",
+   "width": 1920,
+   "height": 1280,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Wallace Carneiro Almeida (wallacedalmeida)",
+   "source": "iNaturalist",
+   "observation": "https://www.inaturalist.org/observations/392674532",
+   "observer": "wallacedalmeida",
+   "photo_id": 719651747,
+   "quality_grade": "casual",
+   "quality_note": "casual only because the observation is marked not wild (a planted tree); one identification (the observer's). The leaves and the buds in the same observation's other photos match Tipuana tipu.",
+   "attribution": "(c) Wallace Carneiro Almeida, some rights reserved (CC BY)",
+   "sha1_note": "computed on download (28 Dec 2026); iNaturalist publishes no checksum; licence read from the photo record (license_code cc-by) via /v1/observations/392674532"
+  },
+  {
+   "file": "bark_tipuana.png",
+   "kind": "bark",
+   "description": "Tipu tree (Tipuana tipu), mature trunk in the Jardim Municipal, Funchal, Madeira, in even overcast light: grey-brown bark with a reddish-brown cast, broken by long vertical fissures into narrow flaking ridges (the species: 'red-brown; trunk fissured and flaking with age', ICRAF; 'deep vertical fissures', Botany Brisbane). Crop: the centre of the leaning trunk at about 1-2 m, bark only. Separable tiling.",
+   "title": "Tipuana tipu trunk Jardim Municipal Funchal.jpg",
+   "crop": [
+    0.5,
+    0.25,
+    0.74,
+    0.45
+   ],
+   "tile": "separable",
+   "page": "https://commons.wikimedia.org/wiki/File:Tipuana_tipu_trunk_Jardim_Municipal_Funchal.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tipuana_tipu_trunk_Jardim_Municipal_Funchal.jpg",
+   "sha1": "4f4aa0bc3adfdfdd5a0bdd55d465588dcbb8b183",
+   "width": 2252,
+   "height": 4000,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "CamaraDeLobos"
   }
  ]
 }

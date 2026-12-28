@@ -1,7 +1,7 @@
 {
  "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
- "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon). Added in 1.22.0 (OSM tree-tag survey, QLever osm-planet snapshot to 2026-12-26; owner, hub #41): crown forms for 21 tagged genera that resolved to nothing, and genus fixes for synonyms (Cerasus, Aria, Cormus, Camphora) and common names mapped as genus tags (Pear, Apple, Oak, Linde and others). Changed in 1.23.0 (with the genus-model step, ADR 0091 amendment): Agathis to tall_emergent (kauri are broad-leaved emergents, not cones), Vachellia to umbrella_spreading (mostly savanna umbrella thorns; the American V. farnesiana and V. constricta keep desert_broadleaf as species rules), and a Hesperocyparis entry as Cupressus. Changed in 1.24.0 (top-100 batch A): Koelreuteria small_round -> broad_round (mature trees 9-13 m, about as wide as tall), and name fixes for the six new genera (synonyms checked against the GBIF backbone).",
- "version": "1.24.0",
+ "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon). Added in 1.22.0 (OSM tree-tag survey, QLever osm-planet snapshot to 2026-12-26; owner, hub #41): crown forms for 21 tagged genera that resolved to nothing, and genus fixes for synonyms (Cerasus, Aria, Cormus, Camphora) and common names mapped as genus tags (Pear, Apple, Oak, Linde and others). Changed in 1.23.0 (with the genus-model step, ADR 0091 amendment): Agathis to tall_emergent (kauri are broad-leaved emergents, not cones), Vachellia to umbrella_spreading (mostly savanna umbrella thorns; the American V. farnesiana and V. constricta keep desert_broadleaf as species rules), and a Hesperocyparis entry as Cupressus. Changed in 1.24.0 (top-100 batch A): Koelreuteria small_round -> broad_round (mature trees 9-13 m, about as wide as tall), and name fixes for the six new genera (synonyms checked against the GBIF backbone). Changed in 1.25.0 (top-100 batch B): Tipuana leaf E (semi-evergreen; a short spring leaf drop is a phenology profile, not a bare winter), and name fixes for Larix, Metasequoia, Paulownia, Pterocarya, Azadirachta and Tipuana (synonyms checked against the GBIF backbone; Larix europaea DC. is an old name for L. decidua).",
+ "version": "1.25.0",
  "forms": {
   "araucaria_tiered": {
    "description": "Symmetric conifer with horizontal whorled tiers",
@@ -1890,7 +1890,7 @@
   },
   "Tipuana": {
    "form": "broad_round",
-   "leaf": "D"
+   "leaf": "E"
   },
   "Toronia": {
    "form": "small_multistem",
@@ -2248,7 +2248,8 @@
   "Coconut": "Cocos",
   "Koelreutaria": "Koelreuteria",
   "Cinnamomun": "Cinnamomum",
-  "Cinnamonum": "Cinnamomum"
+  "Cinnamonum": "Cinnamomum",
+  "Azadiracta": "Azadirachta"
  },
  "species_fixes": {
   "Abies banksiana": "Pinus banksiana",
@@ -2678,6 +2679,29 @@
   "Chamaecyparis psifera": "Chamaecyparis pisifera",
   "Chamaecyparis squarrosa": "Chamaecyparis pisifera",
   "Chamaecyparis lawsonia": "Chamaecyparis lawsoniana",
-  "Chamaecyparis funebris": "Cupressus funebris"
+  "Chamaecyparis funebris": "Cupressus funebris",
+  "Larix leptolepis": "Larix kaempferi",
+  "Larix eurolepsis": "Larix eurolepis",
+  "Larix russica": "Larix sibirica",
+  "Larix europaea": "Larix decidua",
+  "Larix dahurica": "Larix gmelinii",
+  "Metasequoia glyplostroboides": "Metasequoia glyptostroboides",
+  "Metasequoia glypotostroboides": "Metasequoia glyptostroboides",
+  "Metasequoia glyptostoboides": "Metasequoia glyptostroboides",
+  "Metasequoia glyptostrobioides": "Metasequoia glyptostroboides",
+  "Metasequoia glyptostroboide": "Metasequoia glyptostroboides",
+  "Paulownia imperialis": "Paulownia tomentosa",
+  "Paulownia fortunie": "Paulownia fortunei",
+  "Pterocarya caucasica": "Pterocarya fraxinifolia",
+  "Pterocarya frassinifolia": "Pterocarya fraxinifolia",
+  "Pterocarya stepnotera": "Pterocarya stenoptera",
+  "Pterocarya rehderana": "Pterocarya rehderiana",
+  "Melia azadirachta": "Azadirachta indica",
+  "Antelaea azadirachta": "Azadirachta indica",
+  "Tipuana speciosa": "Tipuana tipu",
+  "Machaerium tipa": "Tipuana tipu",
+  "Azadirachta indika": "Azadirachta indica",
+  "Tipuana tipa": "Tipuana tipu",
+  "Tipuana tippu": "Tipuana tipu"
  }
 }

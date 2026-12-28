@@ -165,5 +165,5 @@ def test_fingerprint_flag_covers_pack_and_generic_landmarks(
     pack = {"landmark_looks": own, "generic_landmarks": generic}
     monkeypatch.setattr(style_mod, "building_pack", lambda pid, sha: pack)
     flag = style_mod.Style.pack_has_parapet.func
-    assert flag(SimpleNamespace(pack_id="tst", pack_sha256="x")) is want
-    assert flag(SimpleNamespace(pack_id=None, pack_sha256=None)) is False
+    assert flag(SimpleNamespace(pack_id="tst", pack_sha256="x", pack_auto=False)) is want
+    assert flag(SimpleNamespace(pack_id=None, pack_sha256=None, pack_auto=False)) is False

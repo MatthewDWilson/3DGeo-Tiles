@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "grc-country",
- "version": "0.4.0",
+ "version": "0.5.0",
  "region": "grc-country",
  "name": "Greece",
  "description": "Greece as a whole: single- and two-storey rendered houses under low tiled roofs or flat slab roofs, small concrete-frame apartment buildings of three to five flats, the city polykatoikia with continuous balconies (often on pilotis), neoclassical town houses, stone village houses and whitewashed island houses.",
@@ -3469,24 +3469,24 @@
    },
    "look": {
     "id": "church-greek",
-    "label": "Greek Orthodox church",
+    "label": "Greek Orthodox church, mainland Byzantine",
     "weight": 1.0,
     "eras": "1000-now",
-    "note": "Cycladic whitewash under bright blue domes and roofs, with the stone, brick and red tile of mainland Byzantine churches as the smaller share. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours are judgement.",
+    "note": "Stone courses framed by brick, or render, under red clay tile and the odd grey lead dome, as on the mainland and the larger islands. The white and blue island church is the grc-south-aegean pack's (hub #41, 27 December 2026). Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours are judgement.",
     "wall": {
-     "material": "render_smooth",
+     "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#f2f0ea",
-       "weight": 0.6
-      },
-      {
        "colour": "#b8a88c",
-       "weight": 0.25
+       "weight": 0.45
       },
       {
        "colour": "#a0523c",
-       "weight": 0.15
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8cfbe",
+       "weight": 0.25
       }
      ]
     },
@@ -3510,33 +3510,33 @@
     "door": {
      "palette": [
       {
-       "colour": "#2f5fa8",
-       "weight": 0.5
+       "colour": "#4a3628",
+       "weight": 0.7
       },
       {
-       "colour": "#4a3628",
-       "weight": 0.5
+       "colour": "#6b4a30",
+       "weight": 0.3
       }
      ]
     },
     "roof": {
      "materials": {
-      "plain_clay_tile": 0.4,
-      "standing_seam": 0.4,
-      "concrete_slab": 0.2
+      "clay_barrel_tile": 0.6,
+      "plain_clay_tile": 0.3,
+      "standing_seam": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#2f5fa8",
+       "colour": "#9a5a44",
        "weight": 0.55
       },
       {
-       "colour": "#9a5a44",
-       "weight": 0.35
+       "colour": "#b5552e",
+       "weight": 0.3
       },
       {
        "colour": "#8a8c8e",
-       "weight": 0.1
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.2

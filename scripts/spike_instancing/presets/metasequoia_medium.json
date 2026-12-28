@@ -1,0 +1,53 @@
+{
+ "_note": "Metasequoia medium (dawn redwood, M. glyptostroboides, mature park/street tree, about 25 m): EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. Reworked after the integrator's gallery review (thin, gappy spire with a visible trunk): a dense, narrow, feathery cone. Straight trunk (gnarliness 0) from a thick base (radius 0.6, flared foot), trunk sections 6 / segments 6; 120 level-1 branches (sections 3 / segments 3) of 3.8 m, slightly ascending (80 deg), from 3% of the height, length falling with height (evergreen rule); 36 leaves per branch from the branch base (start 0), leaf angle 70. Leaf card = a dense spray of about 20 branchlets (Hagens photo), 0.42 m = +50% over the true 0.28 m spray. 19,512 triangles; H 25.2 m; extent width 7.3 m (H/W 3.43); corrected side cover 0.90 (fine 0.01 m raster, card alpha >= 0.5, row envelope). Variant r7 in work/ov.",
+ "branch": {
+  "levels": 1,
+  "length": {
+   "0": 25,
+   "1": 3.8
+  },
+  "radius": {
+   "0": 0.6,
+   "1": 0.3
+  },
+  "angle": {
+   "1": 80
+  },
+  "children": {
+   "0": 120
+  },
+  "start": {
+   "1": 0.03
+  },
+  "taper": {
+   "0": 0.9
+  },
+  "gnarliness": {
+   "0": 0.0,
+   "1": 0.04
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.0
+  },
+  "sections": {
+   "0": 6,
+   "1": 3
+  },
+  "segments": {
+   "0": 6,
+   "1": 3
+  }
+ },
+ "leaves": {
+  "count": 36,
+  "size": 0.42,
+  "angle": 70,
+  "start": 0.0,
+  "sizeVariance": 0.3
+ }
+}
