@@ -167,3 +167,54 @@ def test_fingerprint_flag_covers_pack_and_generic_landmarks(
     flag = style_mod.Style.pack_has_parapet.func
     assert flag(SimpleNamespace(pack_id="tst", pack_sha256="x", pack_auto=False)) is want
     assert flag(SimpleNamespace(pack_id=None, pack_sha256=None, pack_auto=False)) is False
+
+
+def test_plain_form_is_an_upstand_with_a_coping_on_every_run() -> None:
+    """ADR 0138: no merlons whatever the run length; the coping's triangles come last,
+    5 cm thick and 5 cm out past each face, and the whole is still ``height_m`` high."""
+    mesh = block(20.0, 10.0, 6.0)
+    spec = {"form": "plain", "height_m": 0.9, "thickness_m": 0.3}
+    tris, st = pp.parapet_triangles(mesh, box(0, 0, 20, 10), spec)
+    assert st["runs"] == st["plain"] == 4 and st["merlons"] == 0 and not st["capped"]
+    assert st["triangles"] == len(tris) == 4 * pp.COPED_TRIANGLES
+    assert st["coping_triangles"] == 4 * 10
+    wall, cap = tris[: -st["coping_triangles"]], tris[-st["coping_triangles"] :]
+    assert wall[..., 2].min() == pytest.approx(6.0)
+    assert wall[..., 2].max() == pytest.approx(6.9 - pp.COPING_M)
+    assert cap[..., 2].min() == pytest.approx(6.9 - pp.COPING_M)
+    assert cap[..., 2].max() == pytest.approx(6.9)
+    # the coping oversails the wall line by 5 cm; the upstand does not
+    assert wall[..., 0].min() == pytest.approx(0.0) and wall[..., 1].min() == pytest.approx(0.0)
+    assert cap[..., 0].min() == pytest.approx(-pp.COPING_M)
+    assert cap[..., 1].max() == pytest.approx(10.0 + pp.COPING_M)
+    # every face looks away from the middle of its own box
+    for part in (wall.reshape(4, -1, 3, 3), cap.reshape(4, -1, 3, 3)):
+        for b in part:
+            c = b.reshape(-1, 3).mean(axis=0)
+            n = np.cross(b[:, 1] - b[:, 0], b[:, 2] - b[:, 0])
+            assert (np.einsum("ij,ij->i", n, b.mean(axis=1) - c) > 0).all()
+    # deterministic
+    again, _ = pp.parapet_triangles(mesh, box(0, 0, 20, 10), spec)
+    assert np.array_equal(tris, again)
+
+
+def test_plain_form_over_the_cap_loses_copings_then_short_runs(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    mesh = block(20.0, 10.0, 6.0)
+    spec = {"form": "plain"}
+    monkeypatch.setattr(pp, "MAX_TRIANGLES", 4 * pp.COPED_TRIANGLES - 1)
+    tris, st = pp.parapet_triangles(mesh, box(0, 0, 20, 10), spec)
+    assert st["capped"] and st["coping_triangles"] == 0 and st["runs"] == 4
+    assert len(tris) == 4 * pp.PLAIN_TRIANGLES
+    monkeypatch.setattr(pp, "MAX_TRIANGLES", 2 * pp.PLAIN_TRIANGLES)
+    tris, st = pp.parapet_triangles(mesh, box(0, 0, 20, 10), spec)
+    assert st["runs"] == 2 and st["length_m"] == 40.0  # the two long sides
+
+
+def test_crenellated_output_is_unchanged_by_the_plain_form() -> None:
+    mesh = block(20.0, 10.0, 6.0)
+    tris, st = pp.parapet_triangles(mesh, box(0, 0, 20, 10), {"form": "crenellated"})
+    assert "coping_triangles" not in st and st["merlons"] > 0
+    assert tris[..., 0].min() == pytest.approx(0.0)  # nothing oversails
+    assert pp.PARAPET_VERSION == "2"
