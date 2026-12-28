@@ -12033,7 +12033,7 @@
     "https://yavapaiplants.extension.arizona.edu/muhlenbergia-rigens",
     "https://www.smmflowers.org/bloom/ANF-descriptions/Muhlenbergia_rigens_UCLA_SantaMonicas.pdf"
    ],
-   "added_in": "1.40.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 919,
    "height_m": 0.9
@@ -12065,7 +12065,7 @@
     "docs/decisions/0132-grass-tufts.md",
     "https://floraseries.landcareresearch.co.nz/taxa/431b04f5-ad07-4f1d-aa27-8ea866ed1f08"
    ],
-   "added_in": "1.40.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 920,
    "height_m": 0.25
@@ -12099,7 +12099,7 @@
     "docs/decisions/0132-grass-tufts.md",
     "https://floraseries.landcareresearch.co.nz/taxa/e5dd758b-853d-4d55-9515-a5ed82334460"
    ],
-   "added_in": "1.40.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 921,
    "height_m": 0.3
@@ -12130,7 +12130,7 @@
     "https://www.nzpcn.org.nz/flora/species/ficinia-spiralis/",
     "https://coastalrestorationtrust.org.nz/site/assets/files/1633/7.3_pingao_-_ecology.pdf"
    ],
-   "added_in": "1.40.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 915,
    "height_m": 0.6
@@ -12162,7 +12162,7 @@
     "https://www.nzpcn.org.nz/flora/species/ficinia-spiralis/",
     "https://coastalrestorationtrust.org.nz/site/assets/files/1633/7.3_pingao_-_ecology.pdf"
    ],
-   "added_in": "1.40.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 916,
    "height_m": 0.6
@@ -12193,7 +12193,7 @@
     "https://www.coastalrestorationtrust.org.nz/site/assets/files/1064/7.1_spinifex_ecology_2011.pdf",
     "https://floraseries.landcareresearch.co.nz/taxa/451885ae-17fe-4daa-8fc3-5c6fe9045abf"
    ],
-   "added_in": "1.40.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 917,
    "height_m": 0.4
@@ -12225,7 +12225,7 @@
     "https://www.coastalrestorationtrust.org.nz/site/assets/files/1064/7.1_spinifex_ecology_2011.pdf",
     "https://floraseries.landcareresearch.co.nz/taxa/451885ae-17fe-4daa-8fc3-5c6fe9045abf"
    ],
-   "added_in": "1.40.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 918,
    "height_m": 0.4
@@ -12256,7 +12256,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1004,
    "height_m": 1.2
@@ -12287,7 +12287,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1003,
    "height_m": 0.62
@@ -12318,7 +12318,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1005,
    "height_m": 0.25
@@ -12354,7 +12354,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1001,
    "height_m": 1.6
@@ -12387,7 +12387,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1002,
    "height_m": 2.2
@@ -12421,7 +12421,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1000,
    "height_m": 2.6
@@ -12456,7 +12456,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1008,
    "height_m": 1.3
@@ -12490,7 +12490,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1009,
    "height_m": 1.8
@@ -12523,7 +12523,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1010,
    "height_m": 0.32
@@ -12556,7 +12556,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1011,
    "height_m": 0.45
@@ -12591,7 +12591,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1006,
    "height_m": 1.0
@@ -12626,7 +12626,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1007,
    "height_m": 1.4
@@ -12660,7 +12660,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1013,
    "height_m": 2.8
@@ -12692,7 +12692,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 2.2
@@ -12723,7 +12723,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1004,
    "height_m": 1.2
@@ -12754,7 +12754,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1003,
    "height_m": 0.62
@@ -12785,7 +12785,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1005,
    "height_m": 0.25
@@ -12821,7 +12821,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1001,
    "height_m": 1.6
@@ -12854,7 +12854,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1002,
    "height_m": 2.2
@@ -12889,7 +12889,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1008,
    "height_m": 1.3
@@ -12923,7 +12923,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1009,
    "height_m": 1.8
@@ -12957,7 +12957,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1000,
    "height_m": 2.6
@@ -12992,7 +12992,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1006,
    "height_m": 1.0
@@ -13027,7 +13027,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1007,
    "height_m": 1.4
@@ -13061,7 +13061,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1013,
    "height_m": 2.8
@@ -13093,7 +13093,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 2.2
@@ -13124,7 +13124,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 2.4
@@ -13155,7 +13155,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 2.4
@@ -13186,7 +13186,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 0.75
@@ -13220,7 +13220,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 1.6
@@ -13254,7 +13254,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 1.6
@@ -13287,7 +13287,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 1.0
@@ -13320,7 +13320,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 1.0
@@ -13354,7 +13354,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 0.65
@@ -13388,7 +13388,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 0.65
@@ -13420,7 +13420,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 1.5
@@ -13452,7 +13452,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 1.5
@@ -13484,7 +13484,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 0.5
@@ -13517,7 +13517,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 2.4
@@ -13550,7 +13550,7 @@
    "references": [
     "docs/decisions/0132-grass-tufts.md"
    ],
-   "added_in": "1.41.0",
+   "added_in": "1.38.0",
    "status": "own",
    "seed": 1012,
    "height_m": 2.4

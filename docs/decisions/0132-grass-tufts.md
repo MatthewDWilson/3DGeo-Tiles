@@ -64,6 +64,7 @@ The owner approved five grasses and asked for shrubs and hedge plants (hub #65, 
   - *Prints above the plant:* textures repeat, so a card's opaque foot shows at its very tip. The new cards stop 2% short. The first fifteen tufts are locked without this.
   - *Lost stalks:* a stalk needs to be about 10 texels wide to survive at a few metres.
 - **Flowers:** `flower_<id>` parts with a `grass-<id>` or `shrub-<id>` profile each. The windows are the reports' northern days counted from the summer solstice. Many exact days, sizes and colours are the reports' estimates, marked so there. Shrub windows may run to 300 days, like the grass heads.
+- **Leaves and seasons:** the leaves do not change yet, so the deciduous shrubs (the two roses, the two hydrangeas and guelder rose) stay green in winter. The owner asked about out-of-season forms when approving the set (hub #65); they are the next step.
 - **`plants` table:** seven names for the new grasses. No shrub has an entry, for the reason given above.
 - **Not included:** the creeping runners of pīngao, spinifex and kikuyu, which need a placement along a patch's edge; climbing plants, which need a wall.
 
