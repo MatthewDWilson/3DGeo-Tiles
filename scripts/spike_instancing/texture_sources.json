@@ -6576,54 +6576,6 @@
    "author": "CamaraDeLobos"
   },
   {
-   "file": "leaf_casuarina.png",
-   "kind": "needle",
-   "description": "Drooping she-oak (Allocasuarina verticillata): a hanging curtain of many long, fine, jointed green branchlets (the photosynthetic 'leaves'; tooth whorls show as small rings at the joints), photographed by flash at night against a black background (Mount Ainslie, ACT); border key (dark background); rotated 180 deg so the twig the strands hang from is at the bottom of the card (stem at the bottom, as every library leaf): on a hanging branchlet the strands run down from it; the crop leaves out the observer's sleeve at the left; the strand tips that run past the photo's lower edge end on the card's top edge",
-   "title": "iNaturalist photo 280875806 (observation 162438579)",
-   "crop": [
-    0.18,
-    0.0,
-    0.92,
-    1.0
-   ],
-   "rotate": 180,
-   "background": "border",
-   "page": "https://www.inaturalist.org/observations/162438579",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/280875806/original.jpeg",
-   "sha1": "fe4fe40e380f93a4050da8fc1007d13eab55360e",
-   "width": 2048,
-   "height": 1365,
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0",
-   "author": "Thomas Mesaglio"
-  },
-  {
-   "file": "bark_casuarina.png",
-   "kind": "bark",
-   "description": "River she-oak (Casuarina cunninghamiana) trunk, Nymboida National Park, NSW (author's caption: 'dark grey fissured bark'): grey, finely fissured, scaly bark; crop of the sunlit centre of the trunk, without the foliage on the left and the mossy shaded right edge; toned slightly warmer toward the 'grey-brown' of PlantNET and Trees and Shrubs Online (mean colour an ESTIMATE; raw crop mean about 144, 139, 137)",
-   "title": "Casuarina cunninghamiana bark (16031625567).jpg",
-   "crop": [
-    0.29,
-    0.0,
-    0.66,
-    1.0
-   ],
-   "tile": "separable",
-   "mean_colour": [
-    128,
-    120,
-    112
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Casuarina_cunninghamiana_bark_(16031625567).jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Casuarina_cunninghamiana_bark_%2816031625567%29.jpg",
-   "sha1": "4be698c693057910515f5eea3874050d0bf1f87a",
-   "width": 3968,
-   "height": 2232,
-   "licence": "CC BY 2.0",
-   "licence_url": "https://creativecommons.org/licenses/by/2.0",
-   "author": "John Tann from Sydney, Australia"
-  },
-  {
    "file": "leaf_lophostemon.png",
    "kind": "cutout",
    "description": "Brush box (Lophostemon confertus): a false whorl of five to six broad-elliptic, leathery leaves radiating from one shoot tip, sunlit, photographed from above against shaded mixed foliage (St Mary, Queensland); green key 0.12 keeps only the bright sunlit leaves, small holes up to 400 texels filled, specks under 3,000 texels removed; no rotation (the hub sits in the lower half, the shoot below it is hidden by leaves); the lower leaves are cut by the bottom and right crop edges and two leaves at the right keep ragged notches where the key met shaded foliage",

@@ -610,9 +610,9 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
         "khaya_senegalensis",
         "shorea_robusta",
     }  # 1.21.0
-    # 1.36.0: southern beech (evergreen and deciduous) and she-oak (river and drooping)
-    # are species models with no shared group
-    genus |= {"nothofagus_medium", "nothofagus_small", "casuarina_medium", "casuarina_small"}
+    # 1.36.0: southern beech (evergreen and deciduous) are species models with no
+    # shared group
+    genus |= {"nothofagus_medium", "nothofagus_small"}
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
