@@ -1,5 +1,20 @@
 # Building style library: changelog
 
+## 0.40.0 — 2026-12-28
+
+- **Plain parapets, first trial pack** (ADR 0138): `nzl-canterbury` 0.4.0 gives six shop and apartment looks a plain parapet on a share of their template buildings.
+
+  | Look | Share | Height | Thickness |
+  |---|---|---|---|
+  | brick shops | 0.9 | 1.2 m | 0.3 m |
+  | rendered shops | 0.8 | 1.0 m | 0.25 m |
+  | precast retail boxes | 0.7 | 0.9 m | 0.2 m |
+  | concrete-block shops | 0.6 | 0.6 m | 0.2 m |
+  | rendered blocks | 0.5 | 0.6 m | 0.2 m |
+  | brick walk-ups | 0.4 | 0.6 m | 0.25 m |
+
+  The values are the compiler's judgement from photographs of central Christchurch and Canterbury towns. They are set on the pack's `use` entries, so the national and shared looks (and other packs) are unchanged.
+
 ## 0.38.0 — 2026-12-28
 
 - `no_lidar.<class>.max_ridge_rise_m` (optional, 2–25 m): how high a template roof of the class may rise above its eaves before its pitch is lowered to fit (ADR 0115 ridge cap, 6 m when absent). For regions whose deep buildings keep steep roofs; workstream I fills it from the survey.
