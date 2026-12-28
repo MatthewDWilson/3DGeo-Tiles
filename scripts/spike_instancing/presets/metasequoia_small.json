@@ -1,0 +1,53 @@
+{
+ "_note": "Metasequoia small (a young dawn redwood, about 9 m): EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. A regular, dense young cone furnished to the ground (start 0.03): 70 slightly ascending branches (80 deg) of 2.2 m, straight trunk. Card 0.26 m (-7% against the true 0.28 m spray of the new leaf texture; overrides unchanged by the medium rework). 11,888 triangles; H 9.2 m; extent width 4.2 m (H/W 2.2); side-view cover 0.89 (0.05 m px). Variant ms1 in work/ov.",
+ "branch": {
+  "levels": 1,
+  "length": {
+   "0": 9,
+   "1": 2.2
+  },
+  "radius": {
+   "0": 0.2,
+   "1": 0.3
+  },
+  "angle": {
+   "1": 80
+  },
+  "children": {
+   "0": 70
+  },
+  "start": {
+   "1": 0.03
+  },
+  "taper": {
+   "0": 0.9
+  },
+  "gnarliness": {
+   "0": 0.0,
+   "1": 0.04
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.0
+  },
+  "sections": {
+   "0": 8,
+   "1": 4
+  },
+  "segments": {
+   "0": 8,
+   "1": 3
+  }
+ },
+ "leaves": {
+  "count": 36,
+  "size": 0.26,
+  "angle": 55,
+  "start": 0.05,
+  "sizeVariance": 0.3
+ }
+}

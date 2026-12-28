@@ -1,6 +1,6 @@
 {
  "files": {
-  "VERSION": "f1a49cdeb0cce1d8c2d7cde8b8ae660a88ddd2fe44f9e8c2aac95b5d4dad6105",
+  "VERSION": "8ca1b0be262e3278f47eb53b592f649318b926a5ce9d6a4ceca65ce4e8be8629",
   "geography.json": "cc5374955cbeea74b01308713725379162911f85c7f96e95d6c3ef91958642b9",
   "landmarks.json": "09507b85c55268557f7fa1662a65ddd1bf843494acde9e6cd8bd49821d623d00",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
@@ -232,5 +232,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.37.0"
+ "version": "0.38.0"
 }

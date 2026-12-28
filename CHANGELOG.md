@@ -6,6 +6,15 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Gable ends without window rows above the eaves (workstream H, ADR 0146; asked for by the Phase 2 agent after the Basel test): with a style pack, the wall above the eaves of a gable end is plain in the textured near tiles, so a large gable no longer reads as a stepped pyramid and a house's gable no longer shows a piece of window in its apex. Each wall face has its own eaves, and the cut goes on a storey line. Drawing only; default products are unchanged. Builds with a pack rebuild the buildings stage once.
 
+## [0.227.0] — 2026-12-28
+
+- Style library 0.38.0: optional `no_lidar.<class>.max_ridge_rise_m` raises the ridge cap for a class whose deep buildings keep steep roofs, such as Black Forest and Emmental farmhouses (ADR 0115 ridge cap; workstream I fills it from the survey).
+- `--style auto` builds now carry the balcony and parapet renderers in the buildings fingerprint, as they do the porch one (ADR 0144): any pack may be chosen, so a change to either now rebuilds them.
+
+## [0.226.0] — 2026-12-28
+
+- Tree library 1.35.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch B): *Larix* (larch), *Metasequoia* (dawn redwood), *Paulownia*, *Pterocarya* (wingnut), *Azadirachta* (neem) and *Tipuana* (tipu tree), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.25.0 adds their name fixes.
+
 ## [0.225.0] — 2026-12-28
 
 - A Greek islands building style pack (workstream I; the owner asked on hub #41 and #65). Building style library 0.37.0:
