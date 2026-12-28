@@ -102,7 +102,7 @@ There are two ways to make one:
    ```bash
    pixi run python scripts/spike_instancing/make_textures.py <textures-dir>
    ```
-   It downloads every photograph in the list once, into `$THREEDGEO_DATA_DIR/sources/textures/`. Don't copy a PNG into the folder by hand: the build refuses a file that isn't in the folder's `textures.json`.
+   The first run downloads every photograph in the list, about 300, at one a second, into `$THREEDGEO_DATA_DIR/sources/textures/`. Don't copy a PNG into the folder by hand: the build refuses a file that isn't in the folder's `textures.json`.
 4. **Check how it looks.** No test covers these two, so reviewers do:
    - leaf cards are at most 50% larger than the real leaves, measured from the ruler on the herbarium sheet;
    - seen from the side, the crown covers at least 85% of its outline, or 78% for a species whose crown is known to be open.
@@ -139,18 +139,29 @@ Then run the tests `test_tree_library.py`, `test_taxa.py` and `test_instancing.p
 
 **Say what kind of plant it is.** In `models.json`, give it `"kind"`: `shrub`, `grass` or `groundcover`. Without one it counts as a tree, and trees could then be drawn as your plant. If a city's tree records should be drawn as it, also add its species or genus to `plants` in `taxa.json`. The name must be in the model's own `species` list too, or the library check fails. Don't do that for a genus that is often a street tree, such as *Pittosporum* ([ADR 0132](decisions/0132-grass-tufts.md), amendment).
 
-**A shrub** is otherwise made like a tree, so follow the section above and give it the size `shrub` in `catalogue.json`.
+Small plants are written in Python, and their leaf and flower pictures are usually drawn in code too. There are two generators, both in `core/vegetation/`:
 
-**Grass, tussock, flax and other tufts** are generated from flat cards:
+| | Grasses and tufts | Shrubs, agaves and aloes |
+|---|---|---|
+| **File** | `grass_models.py` | `shrub_models.py` |
+| **Shape** | An entry in `FORMS`: its layout (`crossed`, `star`, `fan`, or `mat` for creeping grass), height, width, number of cards and lean | A leafy shrub: an entry in `SHRUBS`. An agave or aloe: an entry in `ROSETTES` |
+| **Leaves** | Drawn in the plant's own colours: an entry in `BLADES` | An entry in `TWIGS`, for a leafy shrub |
+| **Seed** | The next free number in `_LATER_SEEDS` | The next free number in `SEEDS` |
 
-1. **Add the plant** to `FORMS` in `core/vegetation/grass_models.py`: its layout (`crossed`, `star` or `fan`), height, width, number of cards and lean. Give its leaf colour in `LEAF_RGB`. If only some plants carry flower heads, add a second form called `<name>_flowering`.
-2. **Give it a fixed seed.** `SEEDS` numbers the forms in alphabetical order. A new name would shift the seeds of all those after it, and so change models that are already locked. Keep yours out of that numbering, and give it the next free number by hand.
-3. **Register it** under `grass_models` in `FORM_MODULES` in `core/vegetation/instancing.py`.
-4. **Describe it** in `models.json`. Copy an entry such as `tussock_silver`, which has the kind `grass`. A flowering form has `variant_of` and an empty `species` list.
-5. **Update the library's version, changelog and lock,** as for trees.
-6. **Run the tests** `test_grass_models.py`, `test_groundcover.py`, `test_taxa.py` and `test_tree_library.py`.
+1. **Add the entries** in the table. Never change a number that another plant already has, because that changes a locked model.
+2. **Register the name** under `grass_models` or `shrub_models` in `FORM_MODULES` in `core/vegetation/instancing.py`.
+3. **Flowers or seed heads that show only in season** are a part called `flower_<name>`. Add the name to `FLOWER_KINDS` in `instancing.py`, and a `grass-<name>` or `shrub-<name>` profile with a `blossom` window to `phenology_profiles.json`. If only some grass plants carry heads, add a second form called `<name>_flowering`.
+4. **Describe it** in `models.json` and `catalogue.json`. The easiest way is to copy a similar plant, such as `spinifex` or `photinia`.
+   - `size_m` is required: the real `height` and footprint `radius` in metres.
+   - Add `"size": "tall"` for a shrub over 1 m, or a grass that stands above head height.
+   - A flowering form has `variant_of` and an empty `species` list.
+5. **Make a low version of a shrub over 300 triangles.** The generator makes `<name>_low` for every shrub that isn't named as an exception in `LOW`. If yours has 300 triangles or fewer, add it to the exceptions. Otherwise register the low version as well, and describe it with `low_of` and an empty `species` list. It may have at most 300 triangles.
+6. **Update the library's version, changelog and lock,** as for trees.
+7. **Run the tests** `test_grass_models.py`, `test_shrub_models.py`, `test_phenology.py`, `test_groundcover.py`, `test_taxa.py` and `test_tree_library.py`.
 
-**To see it in a build,** use a style with a `groundcover` section that names the plant for a kind of land. No shipped style has one. [ADR 0135](decisions/0135-grass-tufts-on-open-ground.md) and `styles/schema.json` describe the section. Name the plain form there; `flowering_share` brings in the flowering one.
+**Look at it in the real viewer,** not only in a drawing. Dark leaf backs and stalks that vanish at a distance show up only there.
+
+**To see it in a build,** use a style with a `groundcover` section that names the plant for a kind of land. No shipped style has one. [ADR 0135](decisions/0135-grass-tufts-on-open-ground.md) and `styles/schema.json` describe the section. Name the plain form there; `flowering_share` brings in the flowering one. Shrubs aren't placed in any build yet.
 
 ## Street furniture
 
