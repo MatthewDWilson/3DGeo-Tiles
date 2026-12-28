@@ -1464,22 +1464,32 @@ def _textured_tile_glb(
                 continue
             k = int(sel.sum())
             d = parts[name]
-            d["pos"].append(p[sel].reshape(-1, 3))
-            d["nrm"].append(np.repeat(n[sel], 3, axis=0))
+            pos, nrm, wq, gable = p[sel], n[sel], q[sel], None
+            base = float(mesh.xyz[:, 2].min())
+            if name == wall_key and tx.walls_cfg is not None and tx.walls_cfg["gable_plain"]:
+                # ADR 0146: walls cut at the eaves of a gable end, drawing only
+                wq, src, gable = walls_mod.split_gables(
+                    wq, base, wall.bay_m, wall.storey_m, cfg=tx.walls_cfg
+                )
+                if len(wq) != k:
+                    world = wq.reshape(-1, 3) + np.array([*origin, 0.0])
+                    pos = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)
+                    nrm, k = nrm[src], len(wq)
+            d["pos"].append(pos.reshape(-1, 3))
+            d["nrm"].append(np.repeat(nrm, 3, axis=0))
             d["fid"].append(np.full(3 * k, i, dtype=np.int64))
             if name == wall_key:
                 rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA)
-                base = float(mesh.xyz[:, 2].min())
                 if tx.walls_cfg is not None:  # ADR 0078: whole bays and storeys, plain party walls
                     party = row.get("_party")
                     if party is not None:
                         party = shapely.affinity.translate(party, -origin[0], -origin[1])
                     uv, _ = walls_mod.fitted_wall_uv(
-                        q[sel], base, wall.bay_m, wall.storey_m,
-                        party=party, blank=wall.blank, cfg=tx.walls_cfg,
+                        wq, base, wall.bay_m, wall.storey_m,
+                        party=party, blank=wall.blank, gable=gable, cfg=tx.walls_cfg,
                     )  # fmt: skip
                 else:
-                    uv = _wall_uv(q[sel], base, wall.bay_m, wall.storey_m)
+                    uv = _wall_uv(wq, base, wall.bay_m, wall.storey_m)
                 d["uv"].append(uv.reshape(-1, 2))
             elif roof_tex is not None:
                 rgb = np.minimum(np.rint(np.asarray(roof[:3]) / roof_tex.mean), 255)
@@ -1915,6 +1925,7 @@ class BuildingsStage:
                 "max_overhang": TEMPLATE_MAX_OVERHANG,
                 "min_rectangularity": tpl_mod.MIN_RECTANGULARITY,
             }
+            extra["gable"] = walls_mod.GABLE_VERSION  # ADR 0146: gable ends, with a pack
             if style.pack_has_porch:  # ADR 0143: only where a look of the pack has one
                 extra["porch"] = {
                     "version": porch_mod.PORCH_VERSION,
@@ -2375,7 +2386,12 @@ class BuildingsStage:
         roof_tex = roof_textures(bstyle.get("roof_texture"), float(bstyle["roof_roughness"]))
         roof_plain = MaterialSpec("buildings-roofs", roughness=float(bstyle["roof_roughness"]))
         # ADR 0078: facades fitted to the walls, with plain party walls (near LOD only).
-        walls_cfg: dict[str, Any] | None = {**walls_mod.DEFAULTS, **(cfg.get("walls") or {})}
+        # ADR 0146: gable ends without window rows, with a style pack (opt-in)
+        walls_cfg: dict[str, Any] | None = {
+            **walls_mod.DEFAULTS,
+            "gable_plain": style.pack_id is not None or style.pack_auto,
+            **(cfg.get("walls") or {}),
+        }
         if textured and walls_cfg is not None and walls_cfg["fit"]:
             shared = walls_mod.party_lines(
                 [r["geometry"] for r in records], float(walls_cfg["party_tol_m"])

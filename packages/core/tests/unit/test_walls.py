@@ -229,3 +229,106 @@ def test_spans_describe_the_faces_the_uv_fits() -> None:
     assert narrow is not None and [f.bays for f in narrow.faces] == [0]
     assert w.fitted_wall_spans(np.array([[[0.0, 0, 0], [3, 0, 0], [0, 3, 0.2]]]), 0, 3, 3) is None
     assert w.fitted_wall_spans(np.zeros((0, 3, 3)), 0, 3, 3) is None
+
+
+# ------------------------------------------------------------------ gable ends (ADR 0146)
+
+GABLE_ON = {**w.DEFAULTS, "gable_plain": True}
+
+
+def _gable_house(length: float = 10.0, depth: float = 8.0, eaves: float = 6.0, ridge: float = 10.0):
+    """A box with a gable on each end wall (x = 0 and x = length). Each gable end is a
+    pentagon cut in a fan from its ridge point, so its triangles cross the eaves."""
+
+    def end(x: float, flip: bool) -> np.ndarray:
+        ring = [(0.0, 0.0), (depth, 0.0), (depth, eaves), (depth / 2, ridge), (0.0, eaves)]
+        pts = np.array([[x, y, z] for y, z in ring])
+        tris = np.stack([pts[[3, i, (i + 1) % 5]] for i in (4, 0, 1)])
+        return tris[:, ::-1] if flip else tris
+
+    return np.concatenate(
+        [
+            _wall(0, 0, length, 0, 0, eaves),
+            end(length, False),
+            _wall(length, depth, 0, depth, 0, eaves),
+            end(0.0, True),
+        ]
+    )
+
+
+def test_gable_ends_are_cut_at_their_eaves_and_plain_above() -> None:
+    tri = _gable_house()
+    cut, src, gable = w.split_gables(tri, 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    # the two side walls are untouched; each gable end's three triangles are cut
+    assert (src[:2] == [0, 1]).all() and not gable[src < 2].any()
+    assert len(cut) > len(tri) and gable.any()
+    # every piece is wholly below or wholly above the eaves, and marked by which
+    z = cut[..., 2]
+    assert ((z.max(axis=1) <= 6.0 + 1e-9) | (z.min(axis=1) >= 6.0 - 1e-9)).all()
+    assert (gable == (z.min(axis=1) >= 6.0 - 1e-9) & (z.max(axis=1) > 6.0 + 1e-9)).all()
+
+    # nothing is lost or turned: the same area, facing the same way
+    def area_normal(t: np.ndarray) -> np.ndarray:
+        return np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]) / 2
+
+    for i in range(len(tri)):
+        assert area_normal(cut[src == i]).sum(axis=0) == pytest.approx(
+            area_normal(tri[i : i + 1])[0]
+        )
+    # the texture: plain above the eaves, two whole storeys below
+    blank = (0.5, -0.25)
+    uv, counts = w.fitted_wall_uv(cut, 0.0, 3.0, 3.0, blank=blank, gable=gable, cfg=GABLE_ON)
+    assert counts["plain_gable"] == int(gable.sum())
+    assert (uv[gable] == blank).all()
+    assert uv[~gable][..., 1].min() == pytest.approx(-2.0)
+
+
+def test_without_the_option_nothing_changes() -> None:
+    tri = _gable_house()
+    cut, src, gable = w.split_gables(_box(10.0, 8.0, 6.0), 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    assert len(cut) == 8 and (src == np.arange(8)).all() and not gable.any()  # no gable
+    before, _ = w.fitted_wall_uv(tri, 0.0, 3.0, 3.0)
+    again, counts = w.fitted_wall_uv(tri, 0.0, 3.0, 3.0, gable=None)
+    assert (before == again).all() and "plain_gable" not in counts
+    assert w.DEFAULTS["gable_plain"] is False
+
+
+def test_a_tall_part_beside_a_low_wing_keeps_its_storeys() -> None:
+    """One wall plane with a 12 m part beside a 6 m wing: the step is vertical, so it
+    is no gable, and the tall part's upper storeys keep their windows."""
+    front = np.concatenate([_wall(0, 0, 6, 0, 0, 12.0), _wall(6, 0, 14, 0, 0, 6.0)])
+    cut, src, gable = w.split_gables(front, 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    assert len(cut) == len(front) and not gable.any()
+    # and a gable on the wing alone leaves the tall part whole
+    wing_gable = np.array([[[6.0, 0, 6.0], [14.0, 0, 6.0], [10.0, 0, 9.0]]])
+    both = np.concatenate([front, wing_gable])
+    cut, src, gable = w.split_gables(both, 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    assert gable[src == 4].all() and not gable[src < 4].any()
+    tall = cut[src < 2]
+    assert tall[..., 2].max() == 12.0 and len(tall) == 2
+
+
+def test_a_sloping_base_and_a_shallow_top_are_not_gables() -> None:
+    # ground that falls 2 m along the wall, under a level top
+    wall = np.array(
+        [
+            [[0.0, 0, 0.0], [10.0, 0, -2.0], [10.0, 0, 6.0]],
+            [[0.0, 0, 0.0], [10.0, 0, 6.0], [0.0, 0, 6.0]],
+        ]
+    )
+    assert not w.split_gables(wall, -2.0, 3.0, 3.0, cfg=GABLE_ON)[2].any()
+    # a top that rises 0.3 m over 10 m (a measured roof's noise)
+    wall = np.array(
+        [
+            [[0.0, 0, 0.0], [10.0, 0, 0.0], [10.0, 0, 6.3]],
+            [[0.0, 0, 0.0], [10.0, 0, 6.3], [0.0, 0, 6.0]],
+        ]
+    )
+    assert not w.split_gables(wall, 0.0, 3.0, 3.0, cfg=GABLE_ON)[2].any()
+
+
+def test_split_gables_is_deterministic() -> None:
+    tri = _gable_house()
+    a = w.split_gables(tri, 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    b = w.split_gables(tri.copy(), 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    assert all((x == y).all() for x, y in zip(a, b, strict=True))
