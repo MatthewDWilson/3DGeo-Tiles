@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.221.0] — 2026-12-28
+## [0.225.0] — 2026-12-28
 
 - A Greek islands building style pack (workstream I; the owner asked on hub #41 and #65). Building style library 0.37.0:
   - **New pack `grc-south-aegean`** (GR-L, the Cyclades and the Dodecanese). Whitewashed flat-roofed houses with coloured joinery, stone houses, the colour-washed Dodecanese towns, white shops and rooms-to-let, and a white church with a blue dome.
@@ -11,6 +11,26 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
   - **Selection:** `--style auto` gives island buildings the island pack.
 
   Opt-in, so products without a pack don't change.
+
+## [0.224.0] — 2026-12-28
+
+- Porches at the door (ADR 0143): where a style pack's look names a canopy, porch, veranda or arcade, buildings get one on the door face in the textured near tiles, made smaller where a neighbour is in the way. A canopy or porch keeps to the entrance area (at most 4.5 m wide and 60% of its face) and a veranda to 12 m, whatever share the look asks for; only an arcade runs the whole face (the owner's direction, hub #65). Only with a pack that has such a look; no shipped default changes. The gallery's trim colour helpers move to `buildings/looks_colour.py` so the product uses the same rule.
+
+## [0.223.0] — 2026-12-28
+
+- Parked cars reshaped (workstream H, ADR 0140, furniture library 0.7.0; the owner asked for less boxy, still generic cars on hub #41 on 27 December 2026): the 30 car models gain a sloped bonnet, a chamfered nose, tail and roof edge, windows between painted pillars, and eight-sided wheels in dark arches. Sizes, colours and the two materials are unchanged; 182 or 186 triangles a car, from 70. Products with furniture rebuild the furniture stage.
+
+## [0.222.0] — 2026-12-28
+
+- Balconies on the street front (workstream H, ADR 0139; the second part of facade detail): a building whose look has a `balcony.share` draws, on its own stream, whether it has balconies, and they are drawn on the door's wall face, one to a window bay on each upper storey (one over the door on a house), open or enclosed. Near textured tiles only; the mesh, the companion table and the city model are unchanged. The buildings fingerprint gains `balcony` only for a pack with such a look, so products that name a pack rebuild once; no shipped style names one.
+
+## [0.221.0] — 2026-12-28
+
+- Crenellated parapets (workstream H, ADR 0137; the first part of facade detail): a landmark look's `parapet` (ADR 0133) is drawn as battlements along the level outer wall tops of flat roof parts, in the near building tiles, in the wall colour. At most 4,000 extra triangles a building. Drawing only: the building's mesh, height, companion row and city model are unchanged. The buildings fingerprint changes only for a pack whose landmark looks have a parapet; no shipped style names a pack.
+
+## [0.220.0] — 2026-12-28
+
+- Pack templates on deep footprints keep their form with a lower pitch: the roof rises at most 6 m above the eaves, a fitted pitch under 5° becomes a flat roof (farm buildings keep 5°), and `roof_pitch_fitted` records it (ADR 0115 amendment; found in the Basel `--style auto` test, agreed with workstream I).
 
 ## [0.219.0] — 2026-12-28
 

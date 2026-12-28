@@ -234,3 +234,25 @@ The buildings stage now uses the step-3 functions (`buildings.stage.pack_templat
 - **The city model:** it rebuilds each template from the footprint and `reconstruction_params` exactly as the stage placed it, and writes it as one closed LoD2 Solid: the floor, then one surface per wall and roof triangle. The fixture test runs val3dity on it.
 - **The fingerprint:** with a pack, the buildings stage's fingerprint gains `building_templates` (the wiring version, the overhang cap and the rectangularity floor), so a change to them rebuilds the affected sites. Without a pack, the fingerprint and the products are unchanged, and the algorithm version is unchanged.
 - **Measured on the Kaiapoi fixture** with `nzl-canterbury`'s `detached_house` entry: 10 of 41 footprints become pitched templates. The others are L-shaped or irregular, or drew a flat roof. Splitting L-shaped footprints into rectangles is possible later work.
+
+## Amendment, 28 December 2026: the ridge cap
+
+Found in the Basel `--style auto` test (ADR 0144): a 1,666 m² shop footprint, about 40 m
+deep, took its pack's 38° gable over the whole depth, so its roof rose about 15 m above
+6 m walls. Agreed with workstream I:
+
+- **The cap:** a template keeps its pack's form and pitch while the roof rises at most
+  6 m above the eaves (half the short side × tan pitch; the whole short side for a
+  shed). Beyond that the pitch is lowered until the rise is exactly 6 m: the Basel shop
+  gets about 17°.
+- **Flat below 5°:** when the lowered pitch would be under 5°, the building is a flat
+  block, as for a large shed. Farm buildings (`farm_building`) keep 5° instead: a barn
+  is pitched however large.
+- **Recorded:** `roof_pitch_fitted: true` in `style_choices`, `roof_pitch_deg` the pitch
+  used, and the method says "lowered from N° to fit". `reconstruction_params` holds the
+  pitch used, so the city model rebuilds the same solid.
+- **One rule everywhere,** in the stage (`templates.MAX_RIDGE_RISE_M`,
+  `MIN_FITTED_PITCH_DEG`, `KEEP_PITCHED`). A pack field (`no_lidar.<class>.max_ridge_rise_m`)
+  can be added if a survey shows a region needs another number (Alpine barns).
+- **Fingerprint:** the template wiring version goes from 1 to 2, so builds with a pack
+  rebuild their buildings.
