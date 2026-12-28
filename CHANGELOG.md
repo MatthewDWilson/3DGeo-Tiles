@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.228.0] — 2026-12-28 (provisional; renumbered at merge)
+
+- Parapet renderer: the plain form of ADR 0138 (workstream H). A look's `parapet.form: plain` draws every level wall top as a full-height upstand with a coping, a 5 cm slab standing 5 cm out past each face; the coping's triangles come last so the stage can colour them as trim. Over the triangle cap the copings go first, then the shortest runs. Crenellated parapets are unchanged. Nothing draws the plain form until the stage accepts it (the Phase 2 agent's step 2), so no product's content changes; builds with a style pack rebuild the buildings stage once (`PARAPET_VERSION` 2).
+
 ## [0.227.0] — 2026-12-28
 
 - Style library 0.38.0: optional `no_lidar.<class>.max_ridge_rise_m` raises the ridge cap for a class whose deep buildings keep steep roofs, such as Black Forest and Emmental farmhouses (ADR 0115 ridge cap; workstream I fills it from the survey).
