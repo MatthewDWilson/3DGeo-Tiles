@@ -950,6 +950,8 @@ class WallTexture:
     #: The part of a bay's width the texture's window takes (ADR 0146): the plain area
     #: of a gable ends beside a window, not across one.
     window_span: tuple[float, float] = (0.0, 1.0)
+    #: How far up a storey the texture's windows start (ADR 0146).
+    window_sill: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -1093,7 +1095,8 @@ def wall_textures(
             str(p.get("pattern", "punched")), float(p["window"]), float(p.get("window_h", 0.5))
         )
         span = walls_mod.window_span(str(p.get("pattern", "punched")), float(p["window"]))
-        return WallTexture(mat, float(p["bay_m"]), float(p["storey_m"]), blank, head, span)
+        sill = walls_mod.window_sill(str(p.get("pattern", "punched")), float(p["window"]))
+        return WallTexture(mat, float(p["bay_m"]), float(p["storey_m"]), blank, head, span, sill)
 
     base = {k: v for k, v in ft.items() if k not in ("by_group", "variants")}
     groups: dict[str, WallTexture] = {}
@@ -1483,6 +1486,7 @@ def _textured_tile_glb(
                 wq, src, gable = walls_mod.split_gables(
                     wq, base, wall.bay_m, wall.storey_m,
                     window_head=wall.window_head, window_span=wall.window_span,
+                    window_sill=wall.window_sill,
                     cfg=tx.walls_cfg,
                 )  # fmt: skip
                 if len(wq) != k:

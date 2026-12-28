@@ -448,6 +448,52 @@ def test_no_window_is_cut_at_the_side_of_a_gable() -> None:
     assert w.window_span("glazed", 0.6) == (0.0, 1.0)
 
 
+def test_triangles_that_would_show_no_window_are_left_whole() -> None:
+    """The review agent's count on #275: most of the triangles the cut added changed no
+    window. A triangle whose part in the plain area holds no window stays whole."""
+    side = _wall(0, 0, 20, 0, 0, 6.0)
+    # a 12 m gable end (four 3 m bays, eaves 5 m), drawn as its outline's fan from the
+    # apex, and a narrow strip of the same plane in the wall between two windows
+    # (2.8 m to 3.2 m: the windows are the middle 40% of each bay)
+    strip = np.array([[20.0, y, z] for y, z in ((2.8, 0.0), (3.2, 0.0), (3.2, 4.0), (2.8, 4.0))])
+    strip = np.stack([strip[[0, 1, 2]], strip[[0, 2, 3]]])
+    end = _gable_end(5.0, top=8.0, width=12.0)
+    kw = {"window_span": (0.3, 0.7), "window_sill": 0.27, "window_head": 0.83, "cfg": GABLE_ON}
+    walls = np.concatenate([side, end, strip])
+    n = len(walls)
+    _, src, gable = w.split_gables(walls, 0.0, 3.0, 3.0, **kw)
+    # the strip reaches above the cut at 3 m, but no window is there: whole, textured
+    assert (np.bincount(src, minlength=n)[[n - 2, n - 1]] == 1).all()
+    assert not gable[np.isin(src, [n - 2, n - 1])].any()
+    assert gable.any()  # the gable end itself is cut and plain
+    # without the windows' extents every triangle that reaches the plain area is cut
+    _, src2, _ = w.split_gables(walls, 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    assert len(src2) > len(src)
+
+
+def test_a_triangle_wholly_in_the_plain_area_is_plain_uncut_and_hairlines_are_cut() -> None:
+    side = _wall(0, 0, 20, 0, 0, 6.0)
+    # a gable end drawn as a rectangle to its eaves (on the storey line at 6 m) and one
+    # triangle above: that triangle is wholly above the cut, so one piece, plain
+    top = np.array([[[20.0, 0.0, 6.0], [20.0, 8.0, 6.0], [20.0, 4.0, 9.0]]])
+    walls = np.concatenate([side, _beside(0.0, 8.0), top])
+    cut, src, gable = w.split_gables(walls, 0.0, 3.0, 3.0, window_span=(0.3, 0.7), cfg=GABLE_ON)
+    apex = len(walls) - 1
+    assert len(cut) == len(walls)  # nothing is cut
+    assert gable[src == apex].all() and gable.sum() == 1
+    # a hairline along the roof edge (measured walls have them) that runs from below
+    # the cut to above it holds next to no window, and is cut all the same
+    hair = np.array([[[20.0, 0.0, 2.0], [20.0, 4.0, 8.99], [20.0, 4.0, 9.0]]])
+    assert w._thin(hair[0][:, 1], hair[0][:, 2])
+    end5 = _gable_end(5.0, top=9.0)
+    walls = np.concatenate([side, end5, hair])
+    kw = {"window_span": (0.3, 0.7), "window_sill": 0.27, "window_head": 0.83, "cfg": GABLE_ON}
+    cut, src, gable = w.split_gables(walls, 0.0, 3.0, 3.0, **kw)
+    h = len(walls) - 1
+    assert gable[src == h].any() and not gable[src == h].all()
+    assert cut[(src == h) & gable][..., 2].min() == pytest.approx(3.0)
+
+
 def test_cut_triangle_keeps_winding_and_area() -> None:
     tri = np.array([[0.0, 0.0, 0.0], [4.0, 0.0, 0.0], [0.0, 0.0, 4.0]])
     lo, hi = w.cut_triangle(tri, tri[:, 0], 1.0)  # an upright cut at x = 1

@@ -46,7 +46,12 @@ With a style pack, the wall above the eaves of a gable end is plain.
      falls in the wall between two windows, and otherwise on the next bay line
      outwards. Which part of a bay a window takes comes from the facade texture.
 3. **Wall triangles that cross the cut are split there** when the near tile is
-   written; only triangles that reach into a gable's plain area are cut. The pieces above it, inside the gable's stretch of wall, take the facade
+   written. Only triangles that would show a window in the plain area are cut: a
+   triangle wholly inside it is plain as it is, and one whose part there holds under
+   0.001 m² of window stays whole with its texture, since it shows wall either way.
+   Hairline triangles along roof edges are always cut. Cutting every triangle that
+   reaches a plain area would add 42% to Kaiapoi's wall triangles instead of 18% (the
+   review agent's count and suggestion). The pieces above it, inside the gable's stretch of wall, take the facade
    texture's plain spot, as party walls do.
 4. **Drawing only.** The building's mesh, its table row and the city model are
    unchanged. Far tiles are unchanged.
