@@ -1260,9 +1260,11 @@ def _porch_parts(
     anchor: Anchor,
     transformer: Any,
     stats: list[dict[str, Any]] | None,
+    door: Mapping[str, Any] | None = None,
 ) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
     """ENU positions, normals and colours of the building's porch (ADR 0143), or None;
-    as :func:`_balcony_parts`, with the slab and the posts each in its recorded colour."""
+    as :func:`_balcony_parts`, with the slab and the posts each in its recorded colour.
+    ``door`` is the style's door, whose height sets how high a canopy or porch sits."""
     spec = porch_spec(row)
     if stats is None or spec is None or row.get("_official"):
         return None
@@ -1275,6 +1277,7 @@ def _porch_parts(
     tris, part, st = porch_mod.porch_triangles(
         walls, base, wall.bay_m, wall.storey_m, edge, spec,
         keep_clear=clear, cfg=cfg or walls_mod.DEFAULTS,
+        door_height_m=float(door["height_m"]) if door and "height_m" in door else None,
     )  # fmt: skip
     stats.append({"feature_id": row["feature_id"], **st})
     if not len(tris):
@@ -1511,7 +1514,7 @@ def _textured_tile_glb(
             d["col"].append(ba[2])
         po = _porch_parts(
             row, q[~is_roof], origin, float(mesh.xyz[:, 2].min()), wall, tx.walls_cfg,
-            anchor, transformer, porches,
+            anchor, transformer, porches, door,
         )  # fmt: skip
         if po is not None:
             d = parts[wall_key]

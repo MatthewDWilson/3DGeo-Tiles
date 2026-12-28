@@ -22,7 +22,7 @@ from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 
 #: Bump when the drawing changes, so the buildings fingerprint moves (ADR 0143).
-PORCH_VERSION = "3"
+PORCH_VERSION = "4"
 
 #: The kinds that are drawn. ``recessed`` needs a cut into the wall and ``stoop`` a
 #: raised door; neither is drawn.
@@ -43,6 +43,11 @@ MAX_WIDTH_M = {"canopy": 4.5, "porch": 4.5, "veranda": 12.0, "arcade": float("in
 MAX_ENTRANCE_SHARE = 0.6
 #: The kinds held to the entrance area.
 ENTRANCE_KINDS = ("canopy", "porch")
+#: A canopy or porch sits this far above the door's head (m) where the ground storey is
+#: taller, so that it shelters the door and does not hang at the first floor.
+OVER_DOOR_M = 0.3
+#: The door's height where the style draws none (m).
+DOOR_HEIGHT_M = 2.1
 #: Where a neighbour is in the way: the shares of the asked width and depth tried in
 #: turn (each width at full depth first), and the least depth drawn (m).
 FIT_WIDTHS = (1.0, 0.5, 0.0)
@@ -75,6 +80,7 @@ def porch_triangles(
     spec: Mapping[str, Any],
     *,
     keep_clear: BaseGeometry | None = None,
+    door_height_m: float | None = None,
     cfg: Mapping[str, Any],
 ) -> tuple[FloatArray, npt.NDArray[np.uint8], dict[str, Any]]:
     """Triangles (k, 3, 3), wound outwards, of the porch that ``spec`` (``kind``, and
@@ -85,7 +91,9 @@ def porch_triangles(
     ``base``, ``bay_m`` and ``storey_m`` are those of the facade fit. ``door_edge``
     gives the face and the place along it; without one nothing is drawn. ``keep_clear``
     (other footprints, say) makes a porch whose outline would touch it narrower, then
-    shallower, and removes it only if the smallest still touches.
+    shallower, and removes it only if the smallest still touches. ``door_height_m`` is
+    the drawn door's height (:data:`DOOR_HEIGHT_M` without one): a canopy or porch sits
+    :data:`OVER_DOOR_M` above it, and never above the ground storey's head.
     """
     kind = str(spec.get("kind"))
     stats: dict[str, Any] = {
@@ -113,6 +121,9 @@ def porch_triangles(
         return none("no front face")
     storey = fit.eaves_m / fit.storeys
     top = min(base + storey, face.top) - HEAD_GAP_M
+    if kind in ENTRANCE_KINDS:
+        door_h = DOOR_HEIGHT_M if door_height_m is None else float(door_height_m)
+        top = min(top, base + door_h + OVER_DOOR_M + SLAB_M)
     if top - SLAB_M - base < MIN_CLEAR_M:
         return none("too low")
     depth = min(float(spec.get("depth_m", DEPTH_M[kind])), MAX_DEPTH_M[kind])
