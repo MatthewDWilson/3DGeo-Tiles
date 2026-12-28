@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.249.0] — 2026-12-29
+
+- Fix: the season slider shows long flowering seasons in full. It could not hold a window that starts or ends more than 127 days from the solstice, so pampas, toetoe, marram, little bluestem and several of the new shrubs lost their flowers or seed heads too early. Only the viewer changes: existing products need no rebuild.
+
 ## [0.245.0] — 2026-12-29
 
 - Tree library 1.38.0, the first small plants beyond the grass tufts (ADR 0132, second amendment; owner, hub #65): 7 grass models (pīngao, spinifex, deergrass, kikuyu, paspalum), 22 garden shrubs, hedge plants and succulents, and 18 low versions of the larger shrubs. All are generated in code, at real sizes, with flowers and seed heads shown only in season. No shrub appears in a product until a placement asks for it. An inventory record of one of the new grasses is now drawn as its tuft (taxa 1.29.0). The existing models are unchanged.
