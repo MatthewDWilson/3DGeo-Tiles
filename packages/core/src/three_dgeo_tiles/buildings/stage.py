@@ -971,6 +971,8 @@ class Texturing:
     blank: tuple[float, float] | None = None  # of the shared facade texture (ADR 0078)
     #: ``buildings.walls`` (ADR 0078): fit the facade to the walls; None = metres.
     walls_cfg: Mapping[str, Any] | None = None
+    #: Gains one QA entry per building with a gable end cut at its eaves (ADR 0146).
+    gables: list[dict[str, Any]] | None = None
 
     def wall_for(self, group: str | None, variant: int | None = None) -> tuple[str, WallTexture]:
         """(primitive key, texture) of a building's walls: its group's variant (issue
@@ -1471,9 +1473,22 @@ def _textured_tile_glb(
                 wq, src, gable = walls_mod.split_gables(
                     wq, base, wall.bay_m, wall.storey_m, cfg=tx.walls_cfg
                 )
-                if len(wq) != k:
+                if gable.any():
                     world = wq.reshape(-1, 3) + np.array([*origin, 0.0])
                     pos = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)
+                    if tx.gables is not None:
+                        up = wq[gable]
+                        area = np.linalg.norm(
+                            np.cross(up[:, 1] - up[:, 0], up[:, 2] - up[:, 0]), axis=1
+                        )
+                        tx.gables.append(
+                            {
+                                "feature_id": row["feature_id"],
+                                "plain_triangles": int(gable.sum()),
+                                "plain_m2": round(float(area.sum()) / 2, 2),
+                                "triangles_added": len(wq) - k,
+                            }
+                        )
                     nrm, k = nrm[src], len(wq)
             d["pos"].append(pos.reshape(-1, 3))
             d["nrm"].append(np.repeat(nrm, 3, axis=0))
@@ -2402,13 +2417,17 @@ class BuildingsStage:
         else:
             walls_cfg = None
 
+        gable_qa: list[dict[str, Any]] | None = (
+            [] if walls_cfg is not None and walls_cfg["gable_plain"] else None
+        )
+
         def texturing(cell: Cell) -> Texturing | None:
             if wall_tex is None or cell.level != leaf:
                 return None
             wall, groups = wall_tex
             return Texturing(
                 wall.material, roof_plain, wall.bay_m, wall.storey_m, groups, roof_tex,
-                wall.blank, walls_cfg,
+                wall.blank, walls_cfg, gable_qa,
             )  # fmt: skip
 
         # ADR 0137: parapets are drawn in the near tiles only, and only where a look asks.
@@ -2509,6 +2528,14 @@ class BuildingsStage:
                 "triangles": sum(e["triangles"] for e in porch_qa),
                 "triangles_max": max((e["triangles"] for e in porch_qa), default=0),
                 "by_building": sorted(porch_qa, key=lambda e: e["feature_id"]),
+            }
+        if gable_qa is not None:  # ADR 0146
+            qa["gables"] = {
+                "buildings": len(gable_qa),
+                "plain_triangles": sum(e["plain_triangles"] for e in gable_qa),
+                "plain_m2": round(sum(e["plain_m2"] for e in gable_qa), 1),
+                "triangles_added": sum(e["triangles_added"] for e in gable_qa),
+                "by_building": sorted(gable_qa, key=lambda e: e["feature_id"]),
             }
         if balcony_qa is not None:
             no_balcony: dict[str, int] = {}
