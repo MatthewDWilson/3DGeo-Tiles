@@ -151,11 +151,11 @@ def classify(genera: list[str]) -> dict[str, tuple[str, str]]:
     shapes = {m["name"]: tuple(m["shapes"]) for m in models}
     by_arch: dict[str, list[str]] = collections.defaultdict(list)
     for m in models:
-        if m.get("by_shape", True) and not m.get("state"):
+        if m.get("by_shape", True) and not m.get("state") and taxa.model_kind(m) == "tree":
             for s in m["shapes"]:
                 by_arch[s].append(m["name"])
     own: dict[str, set[str]] = collections.defaultdict(set)
-    for key, name in index.items():
+    for key, name in [*index.items(), *table.plants.items()]:
         own[key.split()[0]].add(name)
     out = {}
     for g in genera:

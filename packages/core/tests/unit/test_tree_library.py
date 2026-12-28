@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 
@@ -158,6 +159,17 @@ def test_library_build_reports_lock_and_budget_problems() -> None:
     assert any(e.startswith("cabbage_tree: 9000 triangles") for e in errors)
     assert any(w.startswith("fan_palm: 7500 triangles") for w in warnings)
     assert lb._ver("1.10.0") > lb._ver("1.5.0")
+
+
+def test_library_build_checks_the_plants_table(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A renamed small-plant model fails the build check (ADR 0132 amendment)."""
+    lb = _library_build()
+    built = {"version": "1", "files": {}, "models": {}}
+    args = (built, {"version": "1", "files": {}}, _json("catalogue.json"))
+    assert not [e for e in lb.problems(*args)[0] if e.startswith("plants")]
+    table = dataclasses.replace(taxa.load_table(), plants={"Phormium": "flax"})
+    monkeypatch.setattr(taxa, "load_table", lambda: table)
+    assert "plants 'Phormium': no model 'flax' in models.json" in lb.problems(*args)[0]
 
 
 def test_leaf_and_bark_kinds_from_models_json() -> None:
