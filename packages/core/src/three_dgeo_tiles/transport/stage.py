@@ -552,7 +552,11 @@ class TransportStage:
         if road.get("footpath"):  # ADR 0112
             extra["road_footpath"] = FOOTPATH_VERSION
         if (road.get("markings") or {}).get("parking"):  # ADR 0129, 0134
-            extra["parking"] = parking_mod.PARKING_VERSION
+            # the bus stops come from the infrastructure source
+            extra["parking"] = {
+                "version": parking_mod.PARKING_VERSION,
+                "lock": _lock_inputs(ctx, ("infrastructure",)),
+            }
         return extra
 
     def run(
@@ -690,7 +694,7 @@ class TransportStage:
         bays: list[tuple[str, str, BaseGeometry, tuple[float, float]]] = []
         marks = self._markings(
             rows, cfg, halo, crossing_points, crossing_stats, sides, parking_stats, strip_fids,
-            bays,
+            bays, self._stop_points(ctx, halo) if parking_on else (),
         )  # fmt: skip
         bays_out: dict[str, Any] = {}
         if parking_on:  # ADR 0134: where a parked car may stand, for the furniture stage
@@ -973,6 +977,23 @@ class TransportStage:
         }
 
     @staticmethod
+    def _stop_points(ctx: BuildContext, halo: BaseGeometry) -> list[tuple[float, float]]:
+        """The mapped bus stops, which a parking strip keeps clear of; none where the
+        lock has no infrastructure source."""
+        entry = ctx.entry_by_role("infrastructure", required=False)
+        if entry is None:
+            return []
+        pts = [
+            (float(rec["geometry"].x), float(rec["geometry"].y))
+            for rec in ov.read_records(ctx.asset_file(entry))
+            if rec.get("class") == "bus_stop"
+            and rec.get("geometry") is not None
+            and rec["geometry"].geom_type == "Point"
+            and halo.contains(rec["geometry"])
+        ]
+        return sorted(pts)
+
+    @staticmethod
     def _crossing_points(
         ctx: BuildContext, cfg: Mapping[str, Any], halo: BaseGeometry
     ) -> list[tuple[str, float, float, str]]:
@@ -996,6 +1017,7 @@ class TransportStage:
         parking_stats: dict[str, Any] | None = None,
         strip_fids: set[str] | None = None,
         bays: list[tuple[str, str, BaseGeometry, tuple[float, float]]] | None = None,
+        stops: Sequence[tuple[float, float]] = (),
     ) -> dict[str, str]:
         """WKB of each road's marking polygons (ADR 0032); roads without any are left out.
         ``sides``: the measured gutter offsets of the measured streets, for the parking
@@ -1030,7 +1052,7 @@ class TransportStage:
                 crossing_stats["polygons"] = sum(len(v) for v in cross.values())
         clear = shapely.union_all([a for v in areas.values() for a in v]) if areas else None
         strips = TransportStage._parking_strips(
-            rows, roads, cfg, mouths, sides, parking_stats, areas, bays
+            rows, roads, cfg, mouths, sides, parking_stats, areas, bays, stops
         )
         if strip_fids is not None:
             strip_fids.update(strips)
@@ -1063,12 +1085,15 @@ class TransportStage:
         stats: dict[str, Any] | None,
         crossings: Mapping[str, Sequence[BaseGeometry]] | None = None,
         bays: list[tuple[str, str, BaseGeometry, tuple[float, float]]] | None = None,
+        stops: Sequence[tuple[float, float]] = (),
     ) -> dict[str, tuple[tuple[float, float], list[BaseGeometry]]]:
         """``road id -> ((strip width left, right), marking polygons)`` of the kerbside
         parking strips (ADR 0129): on the at-grade marked streets that were measured, by
         rule; a side without a strip has width 0. Empty unless the style has
         ``road.markings.parking``. A strip stops ``end_clear_m`` either side of a
-        marked crossing on its road (``crossings``: the crossing rectangles by road id).
+        marked crossing on its road (``crossings``: the crossing rectangles by road id),
+        ``corner_clear_m`` from the carriageway of a marked street that joins it, and
+        ``stop_clear_m`` either way from a bus stop at its kerb (``stops``).
 
         ``stats`` gets the number of roads with strips, the road length by outcome, and
         ``lopsided_share``: of the length that would get strips (drawn plus lopsided),
@@ -1085,6 +1110,9 @@ class TransportStage:
             c for c, scheme in sorted(spec["by_class"].items()) if scheme != "divided"
         ]
         at_junction = parking_mod.junction_ends({r.fid: r.line for r in roads})
+        road_tree = shapely.STRtree([r.line for r in roads]) if roads else None
+        stop_pts = shapely.points(np.asarray(stops, dtype=np.float64).reshape(-1, 2))
+        stop_tree = shapely.STRtree(stop_pts) if len(stop_pts) else None
         out: dict[str, tuple[tuple[float, float], list[BaseGeometry]]] = {}
         length: dict[str, float] = {}
         for r in roads:
@@ -1102,6 +1130,19 @@ class TransportStage:
                 shapely.buffer(a, float(s["end_clear_m"]), cap_style="flat", join_style="mitre")
                 for a in (crossings or {}).get(r.fid, ())
             ]
+            near = r.line.buffer(r.width / 2 + parking_mod.STOP_REACH_M)
+            others = [
+                (roads[int(j)].line, roads[int(j)].width)
+                for j in sorted(road_tree.query(r.line, predicate="dwithin", distance=1.0))
+                if roads[int(j)].fid != r.fid
+            ] if road_tree is not None else []  # fmt: skip
+            at_kerb = [
+                (float(stop_pts[int(j)].x), float(stop_pts[int(j)].y))
+                for j in sorted(stop_tree.query(near, predicate="intersects"))
+            ] if stop_tree is not None else []  # fmt: skip
+            clear = parking_mod.keep_clear(r.line, r.width, others, at_kerb, s, at_junction[r.fid])
+            if clear is not None:
+                keep_out.append(clear)
             polys = parking_mod.strip_marks(
                 r.line,
                 r.width,

@@ -32,6 +32,8 @@ DEFAULTS: dict[str, Any] = {
     "min_strip_m": 2.0,  # room needed on each side beside the lanes
     "max_side_diff_m": 1.0,  # the two gutters may differ by this about the centreline
     "end_clear_m": 6.0,  # no strip this close to a junction
+    "corner_clear_m": 6.0,  # nor this close to the carriageway of a street that joins
+    "stop_clear_m": 6.0,  # nor this far either way along the kerb from a bus stop
     "line": "dashed",  # the line between lane and strip: dashed or solid
     "dash_m": 1.0,
     "gap_m": 1.0,
@@ -42,7 +44,10 @@ DEFAULTS: dict[str, Any] = {
 NO_PARKING = frozenset({"no", "separate"})
 #: Bump when the strips or what the stage writes for them change, so that cached
 #: transport layers of products with strips are rebuilt. 2: the bays table (ADR 0134).
-PARKING_VERSION = "2"
+#: 3: clear of joining streets and of bus stops.
+PARKING_VERSION = "3"
+#: A bus stop further than this beyond the road edge is not at this road's kerb (m).
+STOP_REACH_M = 5.0
 #: Mapped values that say a side has it.
 HAS_PARKING = frozenset({"lane", "street_side", "yes", "on_kerb", "half_on_kerb"})
 #: Road ends closer than this meet at a node (m), as in ``markings``.
@@ -126,6 +131,82 @@ def junction_ends(lines: Mapping[str, BaseGeometry]) -> dict[str, tuple[bool, bo
             flags.append(not (len(near) == 1 and len(ends) == 1))
         out[fid] = (flags[0], flags[1])
     return out
+
+
+def keep_clear(
+    line: BaseGeometry,
+    width: float,
+    others: Sequence[tuple[BaseGeometry, float]],
+    stops: Sequence[tuple[float, float]],
+    s: Mapping[str, Any],
+    at_junction: tuple[bool, bool] = (True, True),
+) -> BaseGeometry | None:
+    """Where the strips of one road line may not run, beyond its own end clearance:
+    None, or polygons for the ``mouths`` of :func:`strip_marks` and :func:`strip_bays`.
+
+    - **A street that joins** (``others``: centreline and carriageway width of the
+      other marked streets): the strip keeps ``corner_clear_m`` from that street's
+      carriageway, measured along this road. A street that ends on this road part-way
+      clears its own side only; one that crosses it, or meets it at an end that is a
+      junction, clears both sides. A plain continuation at an end clears nothing.
+    - **A bus stop** (``stops``, points) within :data:`STOP_REACH_M` of the road edge:
+      the strip on the stop's side keeps ``stop_clear_m`` either way along the road."""
+    length = float(line.length)
+    reach = width / 2 + 1.0
+    corner, stop_clear = float(s["corner_clear_m"]), float(s["stop_clear_m"])
+    bands: list[BaseGeometry] = []
+
+    def band(d0: float, d1: float, side: int) -> None:
+        d0, d1 = max(d0, 0.0), min(d1, length)
+        if d1 - d0 <= 0:
+            return
+        seg = substring(line, d0, d1)
+        if side == 0:
+            bands.append(shapely.buffer(seg, reach, cap_style="flat"))
+        else:  # a positive single-sided distance is the left of the line
+            bands.append(shapely.buffer(seg, side * reach, cap_style="flat", single_sided=True))
+
+    def side_of(d: float, x: float, y: float) -> int:
+        a = line.interpolate(max(d - 0.5, 0.0))
+        b = line.interpolate(min(d + 0.5, length))
+        q = line.interpolate(d)
+        return 1 if (b.x - a.x) * (y - q.y) - (b.y - a.y) * (x - q.x) > 0 else -1
+
+    for other, other_width in others:
+        if other.distance(line) > NODE_TOL_M:
+            continue
+        half = other_width / 2 + corner
+        n = len(other.coords)
+        met = False
+        for k, far_k in ((0, min(1, n - 1)), (n - 1, max(n - 2, 0))):
+            p = shapely.Point(other.coords[k])
+            if p.distance(line) > NODE_TOL_M:
+                continue
+            met = True
+            d = float(line.project(p))
+            if d <= NODE_TOL_M or d >= length - NODE_TOL_M:
+                if at_junction[0 if d <= NODE_TOL_M else 1]:
+                    band(d - half, d + half, 0)
+            else:
+                band(d - half, d + half, side_of(d, *other.coords[far_k][:2]))
+        if not met:  # it passes through one of this road's ends, or crosses the road
+            pts = [
+                shapely.Point(c)
+                for c in (line.coords[0], line.coords[-1])
+                if shapely.Point(c).distance(other) <= NODE_TOL_M
+            ]
+            x = shapely.intersection(line, other)
+            pts += [g for g in getattr(x, "geoms", [x]) if g.geom_type == "Point"]
+            for p in pts:
+                d = float(line.project(p))
+                band(d - half, d + half, 0)
+    for x, y in stops:
+        p = shapely.Point(x, y)
+        if p.distance(line) > width / 2 + STOP_REACH_M:
+            continue
+        d = float(line.project(p))
+        band(d - stop_clear, d + stop_clear, side_of(d, x, y))
+    return shapely.union_all(bands) if bands else None
 
 
 def _parts(geom: BaseGeometry) -> list[BaseGeometry]:

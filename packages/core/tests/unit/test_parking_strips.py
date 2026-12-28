@@ -240,3 +240,69 @@ def test_strips_stop_either_side_of_a_marked_crossing() -> None:
     clear = sh.box(48 - 6 + 0.1, -6.5, 52 + 6 - 0.1, 6.5)
     assert plain.intersects(crossing) and not cut.intersects(clear)
     assert cut.area < plain.area  # the bays are set out again in each part
+
+
+def test_strips_keep_clear_of_a_joining_street_and_of_a_bus_stop() -> None:
+    """The review agent's finding (#305): strips and their bays ran up to the mouth of
+    a side street that joins part-way along, and past bus stops."""
+    s = parking.settings(True)
+    side = LineString([(50, 0), (50, 80)])  # joins from the north (the left), 7 m wide
+    clear = parking.keep_clear(LINE, 13.0, [(side, 7.0)], [], s)
+    assert clear is not None
+    # the left strip is clear from 6 m before the side street's edge to 6 m after it
+    x0, y0, x1, y1 = clear.bounds
+    assert (round(x0, 6), round(x1, 6)) == (40.5, 59.5) and y0 >= -1e-9 and y1 >= 6.5
+    kw: dict[str, Any] = {"at_junction": (True, True), "mouths": clear}
+    bays = parking.strip_bays(LINE, 13.0, 2.2, (True, True), s, **kw)
+    left = [r for k, r, _ in bays if k[0] == "L"]
+    right = [r for k, r, _ in bays if k[0] == "R"]
+    assert len(right) == 14 and 0 < len(left) < 14
+    for r in left:
+        assert r.bounds[2] <= 40.5 + 1e-6 or r.bounds[0] >= 59.5 - 1e-6
+    marks = shapely.union_all(
+        parking.strip_marks(LINE, 13.0, 2.2, (True, False), s, bays=True, line_width=0.1,
+                            kerb_inset=0.3, **kw)
+    )  # fmt: skip
+    assert not marks.intersects(shapely.box(40.6, 0, 59.4, 7))
+    # a street that crosses clears both sides; a plain continuation clears nothing
+    cross = LineString([(50, -80), (50, 80)])
+    both = parking.keep_clear(LINE, 13.0, [(cross, 7.0)], [], s)
+    assert both is not None and both.bounds[1] < -6 and both.bounds[3] > 6
+    on = LineString([(100, 0), (200, 0)])
+    assert parking.keep_clear(LINE, 13.0, [(on, 13.0)], [], s, (True, False)) is None
+    # at an end that is a junction: 6 m from the joining street's edge, not from the node
+    end = LineString([(100, -80), (100, 80)])
+    at_end = parking.keep_clear(LINE, 13.0, [(end, 10.0)], [], s)
+    assert at_end is not None and round(at_end.bounds[0], 6) == 89.0
+    # a bus stop at the right kerb: 6 m either way, that side only; a far one: nothing
+    stop = parking.keep_clear(LINE, 13.0, [], [(30.0, -8.0)], s)
+    assert stop is not None and stop.bounds[3] <= 1e-9
+    assert (round(stop.bounds[0], 6), round(stop.bounds[2], 6)) == (24.0, 36.0)
+    assert parking.keep_clear(LINE, 13.0, [], [(30.0, -30.0)], s) is None
+    # the keys are settings: 0 turns a clearance off
+    off = {**s, "corner_clear_m": 0.0, "stop_clear_m": 0.0}
+    narrow = parking.keep_clear(LINE, 13.0, [(side, 7.0)], [(30.0, -8.0)], off)
+    assert narrow is not None and (narrow.bounds[0], narrow.bounds[2]) == (46.5, 53.5)
+
+
+def test_the_stage_clears_strips_at_a_side_street_and_a_bus_stop() -> None:
+    from three_dgeo_tiles.transport.markings import Road
+
+    cfg = {"markings": {**SPEC, "parking": True}}
+    rows = {"r1": {"class": "tertiary"}, "r2": {"class": "residential"}}
+    rs = [Road("r1", LINE, 13.0, 0), Road("r2", LineString([(50, 0), (50, 80)]), 7.0, 1)]
+    sides = {"r1": (6.5, 6.5)}
+
+    def run(stops: Any = ()) -> list:
+        bays: list = []
+        TransportStage._parking_strips(rows, rs, cfg, {}, sides, None, None, bays, stops)
+        return bays
+
+    alone: list = []
+    TransportStage._parking_strips(rows, rs[:1], cfg, {}, sides, None, None, alone)
+    with_side = run()
+    assert len(alone) == 28 and len(with_side) < 28
+    assert all(not b[2].intersects(shapely.box(40.6, 0, 59.4, 7)) for b in with_side)
+    with_stop = run([(30.0, -8.0)])
+    assert len(with_stop) < len(with_side)
+    assert all(b[2].distance(shapely.Point(30.0, -8.0)) >= 6.0 for b in with_stop)

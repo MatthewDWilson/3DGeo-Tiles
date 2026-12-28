@@ -48,6 +48,7 @@ A street gets strips when all of these hold:
 - **The strip line:** a line `strip_m` (2.2 m) in from each road edge, dashed by default (1 m marks, 1 m gaps), or solid.
 - **Bays:** on the busier classes (`bay_classes`: tertiary and above), a mark across the strip every `bay_m` (6 m). Residential streets get the line only. In reality most have no marking at all, and the line is there to make the two traffic lanes read.
 - **Crossings:** a strip stops `end_clear_m` either side of a marked crossing on its road (ADR 0119).
+- **Joining streets and bus stops (added 29 December 2026, after the review agent's issue #305):** a strip also keeps `corner_clear_m` (6 m) from the carriageway of a marked street that joins its road, measured along the road with the width the transport stage draws that street at. A street that ends on the road part-way clears its own side; one that crosses, or meets an end that is a junction, clears both. A strip keeps `stop_clear_m` (6 m) either way along the kerb from a mapped bus stop on its side. The bays for parked cars (ADR 0134) are set out in what is left, so the paint and the cars stop at the same place.
 - **Junctions:** a strip stops `end_clear_m` (6 m) before an end of the road that is a junction, and is cut at the mouths of joining roads, as edge lines are. An end that only continues into the next mapped piece of the same road is not a junction.
 - **Lane lines:** an arterial's lane lines are set out on the width left between the strips, so a 15 m secondary street reads as two lanes and two strips, not four lanes.
 
