@@ -392,5 +392,5 @@ def test_greek_churches_mainland_and_islands() -> None:
     mainland = packs.load_pack("grc-country")["landmark_looks"][0]["look"]
     islands = packs.load_pack("grc-south-aegean")["landmark_looks"][0]["look"]
     assert mainland["roof"]["fallback_palette"][0]["colour"] == "#9a5a44"
-    assert islands["roof"]["fallback_palette"][0]["colour"] == "#2f5fa8"
-    assert islands["wall"]["palette"][0]["colour"] == "#f6f5f0"
+    assert islands["roof"]["fallback_palette"][0]["colour"] == "#1a5bb5"
+    assert islands["wall"]["palette"][0]["colour"] == "#f4f2ec"

@@ -113,7 +113,7 @@ The ISO unit GR-L, the Cyclades and the Dodecanese: 235,705 buildings, 5.5% of G
 - shutter and balcony shares;
 - every colour.
 
-No source on the materials of Rhodes Old Town or Lindos was opened. Survey notes, with the full census extraction, were written by a software agent and checked by the compiler.
+No source on the materials of Rhodes Old Town or Lindos was opened. Colours were then checked against 40 Commons photographs of Naxos, Santorini, Symi and Lindos ([photos/GRC-SA.md](photos/GRC-SA.md)); Rhodes town, Kos and Mykonos were not covered. Survey notes, with the full census extraction, were written by a software agent and checked by the compiler.
 
 ## Sources
 

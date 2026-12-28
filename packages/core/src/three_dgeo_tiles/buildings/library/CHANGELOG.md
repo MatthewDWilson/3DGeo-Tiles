@@ -11,6 +11,7 @@
     - the tiled minority of Andros, Kea, Symi and Kastellorizo;
     - small white blocks, white shops and rooms-to-let;
     - `church-cycladic`: whitewashed walls under blue or white domes.
+  - **Colours** checked against 40 Commons photographs of Naxos, Santorini, Symi and Lindos (`docs/reference/building-styles/photos/GRC-SA.md`): neutral whites, deeper blues, pale ochre and apricot Dodecanese renders, weathered tiles, buff Dodecanese flat roofs.
 - **`grc-country` 0.5.0:** its church becomes the mainland Byzantine look (stone and brick under red tile). The white and blue church moves to the island pack.
 - `geography.json` 0.1.0 is regenerated, and `grc-south-aegean` claims GR-L.
 
