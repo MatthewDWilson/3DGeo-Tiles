@@ -61,7 +61,7 @@ The owner approved five grasses and asked for shrubs and hedge plants (hub #65, 
 - **Seen in Cesium first:** the rough drawings hid four faults, all fixed before the owner saw the models.
   - *Dark backs:* the viewer lights the back of a double-sided card nearly black. Shrub leaf cards are single-sided, as the tufts' are. A comparison on three shrubs showed no gain from back twins, so only the bush rose, which has no core, has them.
   - *Dark grasses:* a drawn grass card's mean brightness now matches its reported colours, which were read off photos and already include the plant's own shade.
-  - *Prints above the plant:* textures repeat, so a card's opaque foot shows at its very tip. The new cards stop 2% short. The first fifteen tufts are locked without this.
+  - *Prints above the plant:* textures repeat, so a card's opaque foot shows at its very tip. The new cards stop 2% short. The first fifteen tufts showed it too, and have the same fix since library 1.39.0 (`docs/evidence/small-plants/tufts-tips.png`).
   - *Lost stalks:* a stalk needs to be about 10 texels wide to survive at a few metres.
 - **Flowers:** `flower_<id>` parts with a `grass-<id>` or `shrub-<id>` profile each. The windows are the reports' northern days counted from the summer solstice. Many exact days, sizes and colours are the reports' estimates, marked so there. Shrub windows may run to 300 days, like the grass heads.
 - **Leaves and seasons:** the leaves do not change yet, so the deciduous shrubs (the two roses, the two hydrangeas and guelder rose) stay green in winter. The owner asked about out-of-season forms when approving the set (hub #65); they are the next step.

@@ -2,6 +2,10 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.39.0]
+
+- **No more dashes above the first fifteen grass tufts** (owner, hub #65, 28 Dec 2026, from before and after pictures). Textures repeat, so a card that reached the very top of its image showed the image's opaque foot as thin dashes in the air above the plant. These cards now stop 2% short, as the newer grasses' already did. Only the texture coordinates of the 15 models change: their shapes, normals, triangles and textures do not.
+
 ## [1.38.0]
 
 - **Small plants: grasses, garden shrubs and succulents** (owner, hub #65, 28 Dec 2026: "Yes, they are to go in the library"). 47 generated models by the small-plants agent (`flora`), from its own sourced reports. Leaves, flowers and seed heads are drawn in code, so there is no photo and no credit. ADR 0132, second amendment.
