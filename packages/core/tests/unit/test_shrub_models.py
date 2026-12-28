@@ -86,6 +86,10 @@ def test_crown_normals_point_out_and_up(models: dict[str, inst.Model], name: str
         front = np.arange(len(p)) // 4 % 2 == 0
         assert (n[~front][:, 1] > 0).mean() > 0.8  # lit from above, not from inside
         p, n = p[front], n[front]
+    elif name in sm.SHRUBS and sm.SHRUBS[name].back_from < 1.0:  # the twins come last
+        fronts = 4 * sm.SHRUBS[name].cards
+        assert len(p) > fronts and (n[fronts:][:, 1] > 0).mean() > 0.8
+        p, n = p[:fronts], n[:fronts]
     far = np.hypot(p[:, 0], p[:, 2]) > 0.5 * np.hypot(p[:, 0], p[:, 2]).max()
     assert ((p[far][:, [0, 2]] * n[far][:, [0, 2]]).sum(axis=1) > 0).mean() > 0.9
 

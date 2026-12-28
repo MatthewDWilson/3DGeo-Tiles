@@ -94,10 +94,18 @@ class ShrubForm:
     #: How far out they reach, as a share of the crown's radius. Dead flower heads stay
     #: inside the core, so that they do not show in summer.
     wood_reach: tuple[float, float] = (0.72, 0.88)
+    #: How high they reach, as a share of the crown.
+    wood_top: float = 0.88
     #: How far each flower is drawn in from its twig's tip towards the heart of the crown, as
     #: a share of that distance: a leaf card that faces away from the viewer is not drawn, and
     #: a flower at its tip would hang in the air.
     flower_in: float = 0.0
+    #: Outer cards above this share of the crown get a back twin (:func:`_card`). Without one
+    #: a card on the far side is not drawn, and the crown of a bush standing alone is thin
+    #: against the sky. 1: none.
+    back_from: float = 1.0
+    #: Unevenness of the core, as a share of its radius: a smooth one shows as a barrel.
+    core_rough: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -152,20 +160,23 @@ SHRUBS: dict[str, ShrubForm] = {
         1.4, 1.6, (0.86, 1.0, 1.0, 0.9, 0.7, 0.35), 0.05, 12, 0.009,
         cards=170, card_m=(0.29, 0.25), card_el=(5.0, 62.0), rough=0.12,
         flowers=26, flower_m=(0.085, 0.085), flower_from=0.25, head="funnel", wood=18,
+        back_from=0.5, core_rough=0.16, core=0.6, flower_in=0.04,
     ),
     # mophead hydrangea (Hydrangea macrophylla): big flat leaves, a head on each shoot
     "hydrangea": ShrubForm(
         1.3, 1.5, (0.8, 0.98, 1.0, 0.92, 0.72, 0.4), 0.06, 13, 0.008,
         cards=110, card_m=(0.34, 0.34), card_el=(0.0, 48.0), rough=0.08,
         flowers=32, flower_m=(0.19, 0.12), flower_from=0.35, head="dome", wood=16,
-        wood_reach=(0.46, 0.6),
+        wood_reach=(0.3, 0.46), wood_top=0.66, back_from=0.45, core_rough=0.16,
+        core=0.62, flower_in=0.04,
     ),
     # panicle hydrangea (H. paniculata): a vase, blunt white cones at the shoot ends
     "hydrangea_paniculata": ShrubForm(
         1.8, 1.7, (0.45, 0.72, 0.95, 1.0, 0.86, 0.5), 0.16, 7, 0.013,
         cards=120, card_m=(0.36, 0.27), card_el=(8.0, 62.0), rough=0.16,
-        flowers=26, flower_m=(0.27, 0.20), flower_from=0.4, head="cross", core=0.56, wood=14,
-        wood_reach=(0.38, 0.54), flower_in=0.06,
+        flowers=26, flower_m=(0.27, 0.20), flower_from=0.4, head="cross", core=0.52, wood=14,
+        wood_reach=(0.24, 0.38), wood_top=0.62, flower_in=0.06,
+        back_from=0.4, core_rough=0.16,
     ),
     # lavender: a grey-green cushion, bare stems, then a haze of violet
     "lavender": ShrubForm(
@@ -188,8 +199,8 @@ SHRUBS: dict[str, ShrubForm] = {
     "viburnum_opulus": ShrubForm(
         2.8, 2.6, (0.5, 0.78, 0.98, 1.0, 0.85, 0.45), 0.08, 11, 0.018,
         cards=190, card_m=(0.40, 0.36), card_el=(-12.0, 55.0), rough=0.15,
-        flowers=90, flower_m=(0.10, 0.10), flower_from=0.25, head="cross", core=0.72, wood=20,
-        wood_reach=(0.76, 0.9), flower_in=0.13,
+        flowers=90, flower_m=(0.10, 0.10), flower_from=0.25, head="cross", core=0.62, wood=20,
+        flower_in=0.1, back_from=0.4, core_rough=0.18,
     ),
     # kohuhu (Pittosporum tenuifolium): an upright oval, small wavy pale leaves, dark twigs
     "pittosporum_kohuhu": ShrubForm(
@@ -311,7 +322,7 @@ def _radius(f: ShrubForm, t: float) -> float:
 
 
 def _card(b: Builder, mat: str, foot: F, along: F, face: F, size: tuple[float, float],
-          normal: F, back: bool = False) -> None:  # fmt: skip
+          normal: F, back: bool = False, front: bool = True) -> None:  # fmt: skip
     """One quad from ``foot`` along ``along``, turned as far towards ``face`` as it can be,
     lit with ``normal``. The viewer lights the back of a double-sided card with its normal
     turned away, nearly black, so leaf cards are single-sided, and one that may be seen from
@@ -322,14 +333,15 @@ def _card(b: Builder, mat: str, foot: F, along: F, face: F, size: tuple[float, f
     tip = foot + a * size[0]
     pos = np.array([foot - h, foot + h, tip + h, tip - h])
     pos[:, 1] = np.maximum(pos[:, 1], 0.0)  # a card lies on the ground, never under it
-    n = np.tile(_unit(normal), (4, 1))
-    b.add(mat, pos, n, _CARD_UV.copy(), _CARD_TRIS.copy())
+    if front:
+        n = np.tile(_unit(normal), (4, 1))
+        b.add(mat, pos, n, _CARD_UV.copy(), _CARD_TRIS.copy())
     if back:
-        front = _unit(_cross(side, a))
+        ahead = _unit(_cross(side, a))
         lit = _unit(normal) * 0.4 + UP * 0.6
-        lit = lit - front * (float(vm.dot(lit, front)) + 0.25)  # on the back's own side
+        lit = lit - ahead * (float(vm.dot(lit, ahead)) + 0.25)  # on the back's own side
         n = np.tile(_unit(lit), (4, 1))
-        b.add(mat, pos - front * 0.004, n, _CARD_UV.copy(), _CARD_TRIS[:, ::-1].copy())
+        b.add(mat, pos - ahead * 0.004, n, _CARD_UV.copy(), _CARD_TRIS[:, ::-1].copy())
 
 
 def _funnel(b: Builder, mat: str, centre: F, d: F, size: float, turn: float,
@@ -385,12 +397,14 @@ def _core(b: Builder, mat: str, f: ShrubForm, y0: float, crown: float, leaf_m: f
     up = max(1.0, crown * 0.9 / tile)
     tall = min(1.0, 0.25 + 0.75 * f.core / 0.66)  # a thinner core is lower too
     pos, nrm, uv = [], [], []
+    bumps = np.random.default_rng([round(f.width_m * 1000), 53]).uniform(-1, 1, (rows + 1, sides))
     for i in range(rows + 1):
         t = (0.02, 0.32, 0.60, 0.80, 0.90)[i]  # closer towards the top, for a round one
         r = _radius(f, t) * f.core * (0.02 if i == rows else 1.0)  # closed at the top
         for k in range(sides + 1):
             a = 2 * math.pi * k / sides
-            pos.append(_out(a) * r + UP * (y0 + crown * t * tall))
+            bump = 1.0 + f.core_rough * float(bumps[i, k % sides])
+            pos.append(_out(a) * r * bump + UP * (y0 + crown * t * tall))
             nrm.append(_unit(_out(a) + UP * (t - 0.3)))
             uv.append([around * k / sides, up * (1 - t)])
     tris = []
@@ -431,6 +445,8 @@ def low_shrub(f: ShrubForm) -> ShrubForm:
         cards=cards,
         card_m=(f.card_m[0] * grow, f.card_m[1] * grow),
         inner=0.12,
+        back_from=1.0,  # no triangles to spare
+        core=f.core * (0.88 if f.core_rough else 1.0),  # so less of the core shows
         canes=0,
         flowers=flowers,
         flower_m=(f.flower_m[0] * bloom, f.flower_m[1] * bloom),
@@ -479,7 +495,7 @@ def shrub(name: str, low: bool = False) -> Model:
     twigs = np.random.default_rng([SEEDS[name], 41])  # its own draws: the rest stays as it was
     for k in range(f.wood):  # fans of bare twigs, from low in the bush to inside its outline
         az = k * _GOLDEN + twigs.uniform(-0.3, 0.3)
-        t = 0.30 + 0.58 * ((k * 0.618) % 1.0)
+        t = 0.30 + (f.wood_top - 0.30) * ((k * 0.618) % 1.0)
         foot = _out(az) * f.width_m * 0.07 + UP * f.height_m * twigs.uniform(0.04, 0.2)
         tip = _out(az) * _radius(f, t) * twigs.uniform(*f.wood_reach) + UP * (y0 + crown * t * 0.97)
         length = float(vm.norm(tip - foot))
@@ -487,9 +503,11 @@ def shrub(name: str, low: bool = False) -> Model:
         size = (length, length * 0.8)
         _card(b, f"twigs_shrub_{name}", foot, tip - foot, face, size, _unit(_out(az) + UP * 0.6))
 
-    def set_card(t: float, az: float, depth: float) -> tuple[F, F, F]:
+    twins: list[tuple[F, F, F, tuple[float, float], F]] = []
+
+    def set_card(t: float, az: float, depth: float, twin: bool = False) -> tuple[F, F, F]:
         """A twig card whose tip is at ``depth`` of the crown's radius: tip, direction and
-        crown normal."""
+        crown normal. ``twin``: it gets a back, added after all the cards."""
         el = math.radians(f.card_el[0] + (f.card_el[1] - f.card_el[0]) * t)
         el += math.radians(rng.uniform(-14.0, 14.0))
         # a twig leaves the crown at a slant: one pointing straight at the viewer would
@@ -511,6 +529,8 @@ def shrub(name: str, low: bool = False) -> Model:
         foot[1] = max(foot[1], 0.0)
         size = (length, f.card_m[1] * rng.uniform(0.9, 1.1))
         _card(b, leaf, foot, along, face, size, normal, f.backs)
+        if twin:
+            twins.append((foot, along, face, size, normal))
         return tip, along, normal
 
     n_in = int(f.cards * f.inner)
@@ -534,11 +554,13 @@ def shrub(name: str, low: bool = False) -> Model:
     for k in range(n_out):
         t = height_of((k + 0.5) / n_out)
         depth = 1.0 + rng.uniform(-f.rough, f.rough)
-        tip, along, normal = set_card(t, k * _GOLDEN, depth)
+        tip, along, normal = set_card(t, k * _GOLDEN, depth, t > f.back_from)
         tips.append((t, tip, along, normal))
     for k in range(n_in):
         depth = rng.uniform(f.core + 0.12, max(f.core + 0.16, 0.86))
         set_card(height_of((k + 0.5) / n_in) * 0.92, k * _GOLDEN + 1.0, depth)
+    for foot, along, face, size, normal in twins:
+        _card(b, leaf, foot, along, face, size, normal, back=True, front=False)
     for k in range(f.canes):  # long shoots: two or three cards end to end, falling over
         az = k * _GOLDEN + rng.uniform(-0.4, 0.4)
         t = rng.uniform(0.45, 0.95)

@@ -242,7 +242,9 @@
         }
       }
       float fine = meta.b > 127.5 ? 16.0 : 4.0;  // pieces per metre
-      vec3 cell = floor(fsInput.attributes.positionMC * fine) + jit;
+      vec3 piece = fsInput.attributes.positionMC * fine;
+      if (fine > 4.0) piece += 0.45 * sin(piece.yzx * 2.3);  // no straight edges up close
+      vec3 cell = floor(piece) + jit;
       float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
       if (bnode > 0.5) {
         // the card keeps its own colour; it shows where the hash falls under the weight
