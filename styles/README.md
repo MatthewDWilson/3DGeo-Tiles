@@ -2,6 +2,25 @@
 
 Style profile schema and profiles (plan §5.10).
 
+A style says how generated things look: colours, windows, road surfaces, tree forms and fences. Choose one with `build --style <file>`. [ADD-A-LOCATION.md](../docs/ADD-A-LOCATION.md#choose-a-style) explains the choices, including `--style auto`, which needs no file.
+
+| File | For | Notes |
+|---|---|---|
+| `default.json` | Anywhere | Used when you give no `--style` |
+| `canterbury.json` | Canterbury, New Zealand | Colours measured over Kaiapoi |
+| `switzerland.json` | Switzerland | |
+| `luxembourg.json` | Luxembourg | Colours measured over Luxembourg City |
+| `sonoran.json` | Arizona | Desert trees; adobe areas by rule |
+| `eastern-ontario.json` | Ottawa | Seasons for the time slider |
+| `amazon.json` | The Brazilian Amazon | Tree forms and species of upland forest |
+
+All but the default are provisional.
+
+**To write your own,** copy one of these and change it. A style file is complete in itself: it isn't laid over the default, so every required section must be there. `schema.json` lists all the keys and what they accept.
+
+More about some of the files:
+
+
 - `default.json`: the generic default (M9). It makes no regional claims.
 - `canterbury.json`: a **provisional** Canterbury profile (M10 item 8, ADR 0027).
   - **Measured:** roof fallback, road surface, tree crown and water colours, taken from the open LINZ ortho and LiDAR over the Kaiapoi AOI.
