@@ -87,7 +87,8 @@ amendment):
   the band runs up to 8 cm (a door frame) from each side of it. The 0.5 m clearance
   of the first version is kept only for a door that stays on the mapped edge.
 - **A door on a wall without window bays** (a front under about 1.5 m, or a blank
-  one) had no gap at all: the band crossed the door on 3 of 1,231 Kaiapoi houses.
+  one) had no gap at all: the band reached into the door's opening on 12 of 1,287
+  Kaiapoi houses with a band and a door (the review agent's count on the tiles).
   The gap is now found on the nearest wall face to the door edge, with or without
   bays.
 - `PLINTH_VERSION` "2": builds with a style pack whose looks have a base rebuild
