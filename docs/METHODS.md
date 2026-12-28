@@ -2753,7 +2753,7 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 | citymodel | terrain, buildings, water | 2 | no |
 | tiles | terrain, buildings, transport, water, vegetation, barriers, citymodel; furniture and groundcover when they wrote a layer | 9 | whole profile (it is copied into the product) |
 
-The versions are those of 0.244.0. The code is authoritative (`algorithm_version` in each `stage.py`).
+The versions are those of 0.246.0. The code is authoritative (`algorithm_version` in each `stage.py`).
 
 A stage that lists sections also takes the style's `id`, `version` and `global_seed` into its fingerprint, because its random draws depend on them. Terrain doesn't: it is seeded by `ground.seed`, so a new style version keeps it.
 

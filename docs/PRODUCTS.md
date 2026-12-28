@@ -2,7 +2,7 @@
 
 This page is for anyone who receives a 3DGeo-Tiles product, or writes software that reads one. It describes every file, every column of the feature table, and the keys inside the JSON columns.
 
-It describes what the code writes at version 0.244.0. The binding contract is the [implementation plan](IMPLEMENTATION-PLAN.md), §5.4 to §5.6. [Differences from the contract](#differences-from-the-contract) are listed at the end. Older products may lack some fields.
+It describes what the code writes at version 0.246.0. The binding contract is the [implementation plan](IMPLEMENTATION-PLAN.md), §5.4 to §5.6. [Differences from the contract](#differences-from-the-contract) are listed at the end. Older products may lack some fields.
 
 **On this page:** [the folder](#the-folder) · [the tiles](#the-tiles) · [the feature table](#the-feature-table) · [values](#values) · [`style_choices`](#style_choices) · [`reconstruction_params`](#reconstruction_params) · [manifest, credits and lock](#manifest-credits-and-lock) · [the QA report](#the-qa-report)
 
@@ -370,7 +370,7 @@ A blocked product is still written, but `latest.json` keeps naming the previous 
 
 ## Differences from the contract
 
-These are the places where the code at 0.244.0 differs from plan §5.4 to §5.6, or goes further than it says. Readers of the plan should know them.
+These are the places where the code at 0.246.0 differs from plan §5.4 to §5.6, or goes further than it says. Readers of the plan should know them.
 
 | Contract | Code |
 |---|---|
