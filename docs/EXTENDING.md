@@ -152,7 +152,7 @@ Small plants are written in Python, and their leaf and flower pictures are usual
 2. **Register the name** under `grass_models` or `shrub_models` in `FORM_MODULES` in `core/vegetation/instancing.py`.
 3. **Flowers or seed heads that show only in season** are a part called `flower_<name>`. It needs four things:
    - its name in `FLOWER_KINDS` in `instancing.py`;
-   - its picture, `flower_<name>.png`, in the generator's `TEXTURES`. A grass's heads can also be drawn from a colour in `HEAD_RGB`;
+   - its picture, `flower_<name>.png`: an entry in `TEXTURES` for a shrub, or in `_HEAD_CARDS` for a grass. `HEAD_RGB` is only for grass heads that show all year;
    - a `grass-<name>` or `shrub-<name>` profile with a `blossom` window, in `phenology_profiles.json`;
    - a `flower` entry in `models.json`, such as `"flower": {"part": "flower_photinia", "profile": "shrub-photinia"}`. Without it, the flowers never show in a build.
 
