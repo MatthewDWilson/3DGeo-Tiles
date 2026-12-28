@@ -279,8 +279,8 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ## Gable ends (ADR 0146; 28 December 2026)
 
-- `gables/pairs.jpg`: five views at Kaiapoi in the Canterbury pack, with the rule off (left) and on (right), as reworked on 28 December 2026 so that no window is above the eaves. Rows 1 and 2 are large buildings, row 3 a two-storey gable end, rows 4 and 5 houses.
-- Products: built on the development workstation on 28 December 2026 from the branch `h18-gable-windows`, the left one with `buildings.walls.gable_plain: false` in a copy of the pipeline config. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+- `gables/pairs.jpg`: five views at Kaiapoi in the Canterbury pack, with the rule off (left) and on (right), as built on 29 December 2026: no window is above the eaves, and the edges beside each cut are split so the walls do not crack. Rows 1 and 2 are large buildings, row 3 a two-storey gable end, rows 4 and 5 houses.
+- Products: built on the development workstation on 29 December 2026 from the branch `h18-gable-windows`, the left one with `buildings.walls.gable_plain: false` in a copy of the pipeline config. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
 
 ![Gable ends, before and after](gables/pairs.jpg)
 
