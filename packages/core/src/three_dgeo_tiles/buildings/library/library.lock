@@ -1,7 +1,7 @@
 {
  "files": {
-  "VERSION": "6c17554dba43398fe2fba3e3c6fa2dac4695faa18b6e61aa72342cdc56fe7852",
-  "geography.json": "23c2e0198a998ab7c6be988ed6d8d8b1f000008eebbaeb22e2a6609c7bd1f7c0",
+  "VERSION": "45cf252eabfb9874cf77978f8074fddb21798cd05a2ba646116b3999024fd35d",
+  "geography.json": "31d524fa2214d9a4f22ec9980eeffd2d8a1011c80de46e7fa2db3891cf03f970",
   "landmarks.json": "09507b85c55268557f7fa1662a65ddd1bf843494acde9e6cd8bd49821d623d00",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
@@ -140,7 +140,21 @@
   "packs/irq-country.json": "2c273559e2c449a9ef434598c0118a740962a318a2c3d26fca36c542547eeb6e",
   "packs/isl-country.json": "5e28e81f4ad194b208c2c7586f1d24d04ecf6ace5cdd3caf876707cb67353ebc",
   "packs/isr-country.json": "097f3d01aa68e08647d7118e48fe4ec3451233183d98191dc050187ef3edffc1",
+  "packs/ita-adriatic-centre.json": "de689fd94bb1baca9eabd814c952a4ab472b42e11daaf74270855c082c0073fe",
+  "packs/ita-apulia.json": "c31c6d37d1af8a36d1bf2b7dc0ebeb97dee45236071bda18992b88848b80a582",
+  "packs/ita-calabria-basilicata.json": "1cb79da66a392e88c1d48a6538bdcbf668b100191cfa4f780888d65eb84f957c",
+  "packs/ita-campania.json": "0fc23cdc8c66fade2db7871f4c064bd9f754ac9b00f0319c5f800241813fdf28",
   "packs/ita-country.json": "16e499cc9766a99fc8531eb928ddde86bff220d62456a0594f3febc8ffe71381",
+  "packs/ita-emilia-romagna.json": "76de721b4696a57172f60d6903c780515599b8e4aa6f24f32a1ada0912881117",
+  "packs/ita-lazio.json": "d810ad5dd935963678fc87f3cbe59d7e7bb2e79dbad6758c47200b3b3a0550b1",
+  "packs/ita-liguria.json": "af5016f2a1caac9ec9b8c815517e0958d10fb93118d77413d024025fe55f2c2e",
+  "packs/ita-lombardy.json": "dea231f8b4c3c3302cd4b1f3c6a2de10f4b88d8bb8a9ad3194c487c619b4de43",
+  "packs/ita-piedmont-aosta.json": "891f05ad04b446c2b4ccc9a33138c5542d37cdc64033adabca2a275d5679fbf2",
+  "packs/ita-sardinia.json": "ab7718d1a90878134aa8633b120a9d8d8bc05a3813ed5c42cc82284a772661bd",
+  "packs/ita-sicily.json": "73df121c63f6226960989536c24a7efc86bca3259187f8f43330e358aa857d0a",
+  "packs/ita-trentino-alto-adige.json": "5d703604b04351748946072d811769e8fba8671f3d1ffc6e04e83849677e4b28",
+  "packs/ita-tuscany-umbria.json": "4b301a9334946a2d7f9a2ea01c42932b060966fd05aeb88ce4a81d0c4635089e",
+  "packs/ita-veneto-friuli.json": "e30186ebb5883003795466021b6a630ffe8b2a72a6fd4229781b44119211f6f9",
   "packs/jam-country.json": "590180b55333c8596bc31b1a020d1bbb215d1f3f30f0d40ddfc46b787dfc73eb",
   "packs/jor-country.json": "3f8726998db9743102f10843bf316e5f46ba1643e50c7161f10842b45399dd55",
   "packs/jpn-country.json": "39a6599c8b48d15dd3258078881785af333517381fa134a9812cc14c890e8b89",
@@ -241,5 +255,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.42.0"
+ "version": "0.43.0"
 }
