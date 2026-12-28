@@ -128,8 +128,10 @@ def _sum_hist(results: Sequence[Mapping[str, Any]], key: str) -> dict[str, int]:
 class PrepareStage:
     name = "prepare"
     # 2: LiDAR in PDAL streaming mode (same points, in source order; ADR 0028);
-    # 3: LiDAR tiles as named zip members and windowed JPEG 2000 ortho (ADR 0042)
-    algorithm_version = "3"
+    # 3: LiDAR tiles as named zip members and windowed JPEG 2000 ortho (ADR 0042);
+    # 4: a DEM or DSM from several tiles is mosaicked before the warp (0.233.0 kept only
+    #    the first tile; a prepare from that version is not reused)
+    algorithm_version = "4"
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("dem", "dsm", "imagery", "lidar", "buildings")
     config_key = "prepare"
