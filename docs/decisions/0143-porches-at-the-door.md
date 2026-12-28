@@ -114,7 +114,7 @@ through the real viewer, left 0.224.0, right corrected):
   surround; one has no wall face at its door edge and keeps the old placement.
 - **Porches:** the same 49 (46 canopies, 3 verandas), 12 posts, 586 triangles. No
   post stands in front of a door (row 5 of the picture).
-- **Validator:** 0 errors, 0 warnings. Buildings layer 1.585 MB to 1.591 MB
+- **Validator:** 0 errors, 0 warnings. Buildings layer 1.585 MB to 1.590 MB
   (approximate, ADR 0016).
 - **Seen in the pictures:** no window shows behind a door; the door stands on its
   wall; a canopy sits just above the surround. Windows beside the surround are cut
