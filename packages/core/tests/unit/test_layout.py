@@ -52,6 +52,14 @@ def test_street_surfaces_skip_minor_rail_and_structures() -> None:
     assert not shapely.contains_xy(u, 75, 100)  # bridge range left out
 
 
+def test_street_surfaces_can_include_a_minor_class() -> None:
+    """Trees keep off living streets (review #305), though the layout leaves them out."""
+    rows = [_road("living_street", shapely.LineString([(0, 0), (100, 0)]))]
+    assert street_surfaces(rows, {"living_street": 5.0}, 6.0).is_empty
+    u = street_surfaces(rows, {"living_street": 5.0}, 6.0, also=frozenset({"living_street"}))
+    assert u.area == pytest.approx(500)
+
+
 def test_street_share_of_footprints() -> None:
     streets = shapely.box(0, -4, 100, 4)
     on = shapely.box(10, -4, 20, 4)  # all on the street
