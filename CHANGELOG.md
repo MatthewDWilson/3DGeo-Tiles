@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.240.0] — 2026-12-28
+
+- Fix: a style version bump now rebuilds the stages that hash only their own style sections (barriers, furniture, groundcover). Their fingerprint left out the profile's `id`, `version` and `global_seed`, which every seeded draw and the recorded `style_profile` use, so a bump left them "up to date" with the old `style_profile` in their rows (found and reproduced by the docs agent). `Style.section_sha256` now always includes the three. Those stages rebuild once. Also: `doctor` reports a missing or stopped Docker as WARN, not FAIL, since builds don't use it.
+
 ## [0.238.0] — 2026-12-29
 
 - Tree library 1.36.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch C): brush box (*Lophostemon*), southern beech (*Nothofagus*, evergreen and deciduous), arrayán (*Luma*), maitén (*Maytenus*), Persian ironwood (*Parrotia*) and quillay (*Quillaja*), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.26.0 adds their name fixes (and the she-oaks', whose models wait for the fine-needle form) and the deciduous southern beeches.

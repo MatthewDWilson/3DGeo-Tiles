@@ -414,3 +414,15 @@ def test_regional_styles_take_the_facade_group_from_the_archetype() -> None:
     for name in ("switzerland.json", "canterbury.json"):
         style = load_style(default_style_path().parent / name)
         assert style.facade_group("other", ("tower", 0.95, "register")) == "commercial"
+
+
+def test_a_section_hash_moves_with_the_profiles_id_version_and_seed() -> None:
+    """Stages that hash only their sections still draw from Style.seed, which uses the
+    profile's ref and global_seed: a version bump must change their fingerprint."""
+    from three_dgeo_tiles.style import Style
+
+    base = {"id": "s", "version": "1.0.0", "global_seed": 1, "groundcover": {"a": 1}, "x": 0}
+    h = Style(base, "t").section_sha256(("groundcover",))
+    assert Style({**base, "x": 1}, "t").section_sha256(("groundcover",)) == h
+    for k, v in (("version", "1.0.1"), ("global_seed", 2), ("id", "t")):
+        assert Style({**base, k: v}, "t").section_sha256(("groundcover",)) != h

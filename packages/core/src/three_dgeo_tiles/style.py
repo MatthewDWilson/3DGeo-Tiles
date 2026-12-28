@@ -150,8 +150,10 @@ class Style:
 
     def section_sha256(self, keys: tuple[str, ...]) -> str:
         """Hash of only these top-level sections (a stage that reads only them is not
-        rebuilt when the rest of the profile changes)."""
-        part = {k: self.doc.get(k) for k in sorted(keys)}
+        rebuilt when the rest of the profile changes). The profile's ``id``, ``version``
+        and ``global_seed`` are always included: :meth:`seed` and the recorded
+        ``style_profile`` (:attr:`ref`) depend on them, so a version bump must rebuild."""
+        part = {k: self.doc.get(k) for k in sorted({*keys, "id", "version", "global_seed"})}
         return hashlib.sha256(canonical(part).encode()).hexdigest()
 
     def seed(self, feature_id: str) -> int:
