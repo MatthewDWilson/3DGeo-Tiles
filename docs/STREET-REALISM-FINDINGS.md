@@ -749,6 +749,13 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Limitation:** flat colour; the base's material is not drawn. On sloping ground the band is partly buried uphill.
 
 - **Plain parapets (ADR 0138, merged 0.229.0):** the parapet renderer draws a plain upstand with a 5 cm coping in the trim tone; nothing uses it until the stage change (the Phase 2 agent's PR #280) and a pack ask for it.
+### Eaves soffit and fascia (ADR 0147)
+
+- **What it does:** a template building's roof overhang gets an underside (soffit) and an edge board (fascia; a bargeboard on a gable), in the trim tone.
+- **Finding (Basel, `--style auto`):** the overhang alone hardly shows from the street, because its underside is not drawn. With the soffit and the board the roof edge has depth. 561 of 2,013 buildings; 11,528 triangles; buildings layer +3.4%.
+- **Limitation:** templates only; measured roofs have no overhang.
+- **Limitation:** the colour is the default trim tone off the wall colour, not a look's own trim colour.
+- **Limitation:** near tiles only; no gutters.
 
 ### Porches at the door (ADR 0143)
 
