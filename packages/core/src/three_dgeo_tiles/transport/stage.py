@@ -1092,8 +1092,11 @@ class TransportStage:
         rule; a side without a strip has width 0. Empty unless the style has
         ``road.markings.parking``. A strip stops ``end_clear_m`` either side of a
         marked crossing on its road (``crossings``: the crossing rectangles by road id),
-        ``corner_clear_m`` from the carriageway of a marked street that joins it, and
-        ``stop_clear_m`` either way from a bus stop at its kerb (``stops``).
+        ``corner_clear_m`` from the carriageway of a street that joins it (any at-grade
+        road of ``rows`` whose class is not in ``corner_skip_classes``, marked or not,
+        at the width the stage draws it), and ``stop_clear_m`` either way from a bus
+        stop at its kerb (``stops``). ``stats`` also gets ``cleared_m``: the road
+        length these two rules keep clear.
 
         ``stats`` gets the number of roads with strips, the road length by outcome, and
         ``lopsided_share``: of the length that would get strips (drawn plus lopsided),
@@ -1110,7 +1113,26 @@ class TransportStage:
             c for c, scheme in sorted(spec["by_class"].items()) if scheme != "divided"
         ]
         at_junction = parking_mod.junction_ends({r.fid: r.line for r in roads})
-        road_tree = shapely.STRtree([r.line for r in roads]) if roads else None
+        skip = set(s["corner_skip_classes"])
+        marked = {r.fid: r for r in roads}
+        streets = [(r.fid, r.line, r.width) for r in roads]
+        streets += [
+            (fid, part, width_for(rec, cfg))
+            for fid, rec in sorted(rows.items())
+            if fid not in marked
+            and rec.get("geometry") is not None
+            and rec.get("subtype") in (None, "road")
+            and rec.get("class") not in skip
+            and rec.get("is_bridge") is not True
+            and rec.get("is_tunnel") is not True
+            for part in getattr(rec["geometry"], "geoms", [rec["geometry"]])
+            if part.geom_type == "LineString"
+        ]
+        road_tree = shapely.STRtree([g for _, g, _ in streets]) if streets else None
+        # an end where an unmarked street joins is a junction too
+        ends_all = parking_mod.junction_ends({f"{k:08d}": g for k, (_, g, _) in enumerate(streets)})
+        end_flags = {r.fid: ends_all[f"{k:08d}"] for k, r in enumerate(roads)}
+        cleared = 0.0
         stop_pts = shapely.points(np.asarray(stops, dtype=np.float64).reshape(-1, 2))
         stop_tree = shapely.STRtree(stop_pts) if len(stop_pts) else None
         out: dict[str, tuple[tuple[float, float], list[BaseGeometry]]] = {}
@@ -1130,19 +1152,20 @@ class TransportStage:
                 shapely.buffer(a, float(s["end_clear_m"]), cap_style="flat", join_style="mitre")
                 for a in (crossings or {}).get(r.fid, ())
             ]
-            near = r.line.buffer(r.width / 2 + parking_mod.STOP_REACH_M)
+            near = r.line.buffer(r.width / 2 + float(s["stop_reach_m"]))
             others = [
-                (roads[int(j)].line, roads[int(j)].width)
+                (streets[int(j)][1], streets[int(j)][2])
                 for j in sorted(road_tree.query(r.line, predicate="dwithin", distance=1.0))
-                if roads[int(j)].fid != r.fid
+                if streets[int(j)][0] != r.fid
             ] if road_tree is not None else []  # fmt: skip
             at_kerb = [
                 (float(stop_pts[int(j)].x), float(stop_pts[int(j)].y))
                 for j in sorted(stop_tree.query(near, predicate="intersects"))
             ] if stop_tree is not None else []  # fmt: skip
-            clear = parking_mod.keep_clear(r.line, r.width, others, at_kerb, s, at_junction[r.fid])
+            clear = parking_mod.keep_clear(r.line, r.width, others, at_kerb, s, end_flags[r.fid])
             if clear is not None:
                 keep_out.append(clear)
+                cleared += float(shapely.intersection(r.line, clear).length)
             polys = parking_mod.strip_marks(
                 r.line,
                 r.width,
@@ -1176,6 +1199,7 @@ class TransportStage:
             stats.update(
                 {
                     "roads": len(out),
+                    "cleared_m": round(cleared, 1),
                     "length_m": {k: round(v, 1) for k, v in sorted(length.items())},
                     "lopsided_share": round(
                         length.get(parking_mod.LOPSIDED, 0.0)

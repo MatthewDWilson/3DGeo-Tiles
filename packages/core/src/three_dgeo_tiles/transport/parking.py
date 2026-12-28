@@ -34,6 +34,19 @@ DEFAULTS: dict[str, Any] = {
     "end_clear_m": 6.0,  # no strip this close to a junction
     "corner_clear_m": 6.0,  # nor this close to the carriageway of a street that joins
     "stop_clear_m": 6.0,  # nor this far either way along the kerb from a bus stop
+    "stop_reach_m": 5.0,  # a bus stop further than this beyond the road edge is not at its kerb
+    # ways that are not streets: joining one clears nothing
+    "corner_skip_classes": [
+        "service",
+        "track",
+        "path",
+        "footway",
+        "driveway",
+        "steps",
+        "cycleway",
+        "pedestrian",
+        "bridleway",
+    ],
     "line": "dashed",  # the line between lane and strip: dashed or solid
     "dash_m": 1.0,
     "gap_m": 1.0,
@@ -46,8 +59,6 @@ NO_PARKING = frozenset({"no", "separate"})
 #: transport layers of products with strips are rebuilt. 2: the bays table (ADR 0134).
 #: 3: clear of joining streets and of bus stops.
 PARKING_VERSION = "3"
-#: A bus stop further than this beyond the road edge is not at this road's kerb (m).
-STOP_REACH_M = 5.0
 #: Mapped values that say a side has it.
 HAS_PARKING = frozenset({"lane", "street_side", "yes", "on_kerb", "half_on_kerb"})
 #: Road ends closer than this meet at a node (m), as in ``markings``.
@@ -145,11 +156,11 @@ def keep_clear(
     None, or polygons for the ``mouths`` of :func:`strip_marks` and :func:`strip_bays`.
 
     - **A street that joins** (``others``: centreline and carriageway width of the
-      other marked streets): the strip keeps ``corner_clear_m`` from that street's
+      other streets, marked or not): the strip keeps ``corner_clear_m`` from that street's
       carriageway, measured along this road. A street that ends on this road part-way
       clears its own side only; one that crosses it, or meets it at an end that is a
       junction, clears both sides. A plain continuation at an end clears nothing.
-    - **A bus stop** (``stops``, points) within :data:`STOP_REACH_M` of the road edge:
+    - **A bus stop** (``stops``, points) within ``stop_reach_m`` of the road edge:
       the strip on the stop's side keeps ``stop_clear_m`` either way along the road."""
     length = float(line.length)
     reach = width / 2 + 1.0
@@ -202,7 +213,7 @@ def keep_clear(
                 band(d - half, d + half, 0)
     for x, y in stops:
         p = shapely.Point(x, y)
-        if p.distance(line) > width / 2 + STOP_REACH_M:
+        if p.distance(line) > width / 2 + float(s["stop_reach_m"]):
             continue
         d = float(line.project(p))
         band(d - stop_clear, d + stop_clear, side_of(d, x, y))

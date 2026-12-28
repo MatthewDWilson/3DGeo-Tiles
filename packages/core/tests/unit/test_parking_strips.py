@@ -306,3 +306,34 @@ def test_the_stage_clears_strips_at_a_side_street_and_a_bus_stop() -> None:
     with_stop = run([(30.0, -8.0)])
     assert len(with_stop) < len(with_side)
     assert all(b[2].distance(shapely.Point(30.0, -8.0)) >= 6.0 for b in with_stop)
+
+
+def test_an_unmarked_side_street_clears_the_strip_and_a_driveway_does_not() -> None:
+    """The Phase 2 agent's review: the joining street is often of a class that gets no
+    markings, so it is taken from every at-grade road, not from the marked ones."""
+    from three_dgeo_tiles.transport.markings import Road
+
+    cfg = {**ROAD, "markings": {**SPEC, "parking": True}}
+    side = LineString([(50, 0), (50, 80)])
+    sides = {"r1": (6.5, 6.5)}
+
+    def run(cls: str, **rec: Any) -> tuple[list, dict]:
+        rows = {
+            "r1": {"class": "tertiary", "geometry": LINE},
+            "x": {"class": cls, "geometry": side, **rec},
+        }
+        bays: list = []
+        stats: dict[str, Any] = {}
+        TransportStage._parking_strips(
+            rows, [Road("r1", LINE, 13.0, 0)], cfg, {}, sides, stats, None, bays
+        )
+        return bays, stats
+
+    assert "living_street" not in SPEC["by_class"]  # a class with no markings
+    street, stats = run("living_street", width_m=6.0)
+    assert 0 < len(street) < 28 and stats["cleared_m"] == 18.0  # 6 + 6 + 6 m
+    assert all(not b[2].intersects(shapely.box(41.1, 0, 58.9, 7)) for b in street)
+    for cls in ("service", "footway", "driveway", "track", "path"):
+        plain, stats = run(cls)
+        assert len(plain) == 28 and stats["cleared_m"] == 0.0, cls
+    assert len(run("living_street", is_bridge=True)[0]) == 28
