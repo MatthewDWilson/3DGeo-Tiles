@@ -204,7 +204,7 @@ def test_a_deep_footprint_gets_a_lower_pitch_and_says_so(tmp_path: Path) -> None
     nl = {"detached_house": {**HOUSE, "roof_forms": {"gable": 1.0}, "pitch_deg": [40.0, 40.0]}}
     made = pack_template(style, nl, _row(_box(60.0, 40.0)), 0.0, None, "no_building")
     assert made is not None
-    mesh, values = made
+    _mesh, values = made
     sc = json.loads(values["style_choices"])
     assert sc["roof_pitch_fitted"] is True and sc["roof_form"] == "gable"
     assert sc["roof_pitch_deg"] == pytest.approx(math.degrees(math.atan(6.0 / 20.0)), abs=1e-3)
