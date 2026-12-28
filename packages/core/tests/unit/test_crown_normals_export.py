@@ -12,6 +12,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from three_dgeo_tiles.vegetation import needles
+from three_dgeo_tiles.vegetation.instancing import MODEL_LICENCE, Model, Part
+
 SCRIPT = Path(__file__).resolve().parents[4] / "scripts" / "spike_instancing" / "crown_normals.mjs"
 NODE = shutil.which("node")
 
@@ -66,3 +69,14 @@ def test_exporter_rejects_a_blend_outside_0_to_1(tmp_path: Path) -> None:
     pos, nrm = _sphere()
     with pytest.raises(subprocess.CalledProcessError):
         _node(tmp_path, pos, nrm, 1.5)
+
+
+@pytest.mark.parametrize("blend", [1.0, 0.5, 0.0])
+def test_the_rule_here_is_needles_crown_normals(blend: float) -> None:
+    """``_rule`` (what the exporter is checked against) is the generated forms' rule, so the
+    two export paths cannot drift apart."""
+    pos, nrm = _sphere()
+    leaves = Part("leaves_needle", pos, nrm, np.zeros((200, 2), np.float32),
+                  np.arange(198, dtype=np.uint32))  # fmt: skip
+    out = needles.crown_normals(Model("sphere", (leaves,), MODEL_LICENCE, "test"), blend)
+    assert np.allclose(out.parts[0].normals, _rule(pos, nrm, blend), atol=1e-6)
