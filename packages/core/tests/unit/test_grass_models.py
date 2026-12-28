@@ -96,8 +96,9 @@ def test_cards_stand_upright_in_gltf(name: str) -> None:
         tip_y = quads[:, 2:, 1].mean(axis=1)
         assert (vs[:, :2] > vs[:, 2:].max(axis=1, keepdims=True)).all(), (name, p.name)
         assert (tip_y >= base_y - 1e-6).all(), (name, p.name)  # no card points down
-        tip = gm.TIP_INSET if gm.SPECIES[name] in gm.BLADES else 0.0  # the drawn cards
-        assert vs.max() == pytest.approx(1.0) and vs.min() == pytest.approx(tip)
+        # the tip stops just short of 0: textures repeat, so at 0 the image's opaque foot
+        # shows as dashes above the tuft
+        assert vs.max() == pytest.approx(1.0) and vs.min() == pytest.approx(gm.TIP_INSET)
 
 
 def test_fallback_blades_rise_from_the_bottom_of_the_image() -> None:
@@ -235,10 +236,9 @@ def test_a_drawn_card_is_as_bright_as_its_reported_colours(sp: str) -> None:
     assert got == pytest.approx(want, rel=0.04)
 
 
-def test_only_the_later_tufts_stop_short_of_the_card_tip() -> None:
-    """Textures repeat: at v = 0 the viewer blends in the card's opaque foot. The first
-    fifteen tufts are locked as they are."""
+def test_every_tuft_stops_short_of_the_card_tip() -> None:
+    """All of them, on every part (hub #65, 28 Dec 2026): the first fifteen reached the tip
+    until library 1.39.0, and showed dashes above the plant in Cesium."""
     for name in NAMES:
-        low = min(float(p.uvs[:, 1].min()) for p in gm.tuft(name).parts)
-        later = gm.SPECIES[name] in gm.BLADES
-        assert low == pytest.approx(gm.TIP_INSET if later else 0.0, abs=1e-6), name
+        for p in gm.tuft(name).parts:
+            assert float(p.uvs[:, 1].min()) == pytest.approx(gm.TIP_INSET), (name, p.name)
