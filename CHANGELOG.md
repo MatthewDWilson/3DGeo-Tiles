@@ -12,6 +12,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
   Opt-in, so products without a pack don't change.
 
+## [0.219.0] — 2026-12-28
+
+- `--style auto` and `--style auto-naturalearth`: each building takes the style pack of the country, region or county it stands in, by OpenStreetMap boundaries (ADR 0142) or Natural Earth admin-1 (new public-domain source `naturalearth.admin1_10m`); the choice and its codes are recorded per building, and acquire adds the boundary source (P2-57, ADR 0144; owner, hub #41). New global-sources test site where Switzerland, France and Germany meet: region `ch-utm32`, profile `ch-basel-tripoint`.
+
 ## [0.218.0] — 2026-12-28
 
 - Country, subdivision and county codes of an area from OpenStreetMap, for choosing a regional style where none is named (ADR 0142; asked for by the owner on hub #41, P2-57). A new optional source `osm.boundaries` (role `osm_boundaries`, the `overpass` adapter, in no shipped profile) fetches only the boundary lines inside the area at the lock's pinned date, cuts the area into cells, and asks Overpass which country and subdivision each cell lies in (that answer is as at the fetch: Overpass does not date it). The features stage writes `osm_boundaries.parquet` (`piece_id`, `iso3166_1`, `iso3166_2`, `iso3166_2_local`, `gss`, geometry). Nothing changes in a build without the source. Checked live on Basel (three countries, four pieces), an Italian enclave in Switzerland, the England and Scotland border and Christchurch.

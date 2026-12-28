@@ -60,6 +60,7 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
         "building_register",  # ADR 0076
         "osm_tags",  # ADR 0131/0133: landmark looks match on OpenStreetMap tags
         "osm_boundaries",  # ADR 0142: the regional style is chosen by these codes
+        "admin_boundaries",  # ADR 0144: --style auto places buildings by Natural Earth
     ),
     # ADR 0131: lane counts and kerbside parking read from OpenStreetMap tags.
     "transport": ("transport", "dem", "geoid", "osm_tags"),

@@ -74,16 +74,18 @@ OutOpt = Annotated[
 ]
 
 
-def _context(aoi_path: Path, profile_path: Path, aoi_id: str | None = None) -> tuple[Any, Any, Any]:
+def _context(
+    aoi_path: Path, profile_path: Path, aoi_id: str | None = None, style: str | None = None
+) -> tuple[Any, Any, Any]:
     from three_dgeo_tiles import crs
     from three_dgeo_tiles.aoi import load_aoi
     from three_dgeo_tiles.config import data_dir
     from three_dgeo_tiles.sources.base import Context
-    from three_dgeo_tiles.sources.config import resolve_profile
+    from three_dgeo_tiles.sources.config import resolve_profile, style_sources
     from three_dgeo_tiles.sources.http import HttpClient
 
     _read_profile(profile_path)  # a clear usage error before resolving
-    profile, descs = resolve_profile(profile_path)
+    profile, descs = resolve_profile(profile_path, extra=style_sources(style))
     if aoi_id is not None:
         profile = profile.model_copy(update={"aoi_id": _slug(aoi_id)})
     crs.set_region(profile.region)  # before the AOI is projected (ADR 0039)
@@ -186,6 +188,16 @@ def acquire(
             "AOI's existing lock; every other entry stays as locked.",
         ),
     ] = None,
+    style: Annotated[
+        str | None,
+        typer.Option(
+            "--style",
+            help=(
+                "The style the build will use: auto adds the OSM boundaries source, "
+                "auto-naturalearth the Natural Earth one (ADR 0144)."
+            ),
+        ),
+    ] = None,
 ) -> None:
     """Download and verify source data for an AOI into the raw cache.
 
@@ -204,7 +216,7 @@ def acquire(
         write_outputs,
     )
 
-    prof, descs, ctx = _context(aoi, profile, aoi_id)
+    prof, descs, ctx = _context(aoi, profile, aoi_id, style)
     by_id = {d.id: d for d in descs}
     if only:
         unknown = sorted(set(only) - set(by_id))
@@ -277,7 +289,14 @@ def build(
         ),
     ] = None,
     style: Annotated[
-        Path | None, typer.Option("--style", help="Style profile (default styles/default.json).")
+        Path | None,
+        typer.Option(
+            "--style",
+            help=(
+                "Style profile (default styles/default.json); auto: a building style pack "
+                "per building by OSM boundaries, auto-naturalearth: by Natural Earth."
+            ),
+        ),
     ] = None,
     output: Annotated[
         Path, typer.Option("--output", help="Publish root: <output>/<aoi_id>/<fp16>/.")
