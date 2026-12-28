@@ -1037,18 +1037,19 @@ The `-roofer` variants of both profiles leave the official source out, for compa
 
 All three rules operate on the per-building records after the roofer batches.
 
-**Unobserved footprints** (`buildings.unobserved`; [ADR 0016](decisions/0016-m6-buildings-roofer.md) item 14, [ADR 0042](decisions/0042-luxembourg-official-buildings.md)). Two reasons:
+**Unobserved footprints** (`buildings.unobserved`; [ADR 0016](decisions/0016-m6-buildings-roofer.md) item 14, [ADR 0042](decisions/0042-luxembourg-official-buildings.md)). Three reasons:
 
 - `no_building`: the building ended as our LoD1, its height came from the DSM (so fewer than 10 class-6 points), and that height is below `max_height_m`. The building was demolished, not yet built at capture time, or never existed.
 - `dsm_conflict`: a roofer LoD2.2 roof whose per-building median |roof − DSM| (section 5.10) exceeds `dsm_conflict_m` (tree canopy, a bridge, a building site). Off when `dsm_conflict_m` is null.
+- `modelled_surface`: the building was measured only on a modelled surface (`height_source` `model`), and `mode` is `procedural`. A 30 m surface model can't show a building, so what it measures there is terrain noise or trees. In the other modes the measured value is kept.
 
-Each reason has its own action: `mode` for `no_building`, `conflict_mode` for `dsm_conflict`, each one of:
+The action is `conflict_mode` for `dsm_conflict`, and `mode` for the other two. Each is one of:
 
 - `drop`: left out of the tiles and the companion;
 - `flag`: kept with `height_source` `not_observed` and `reconstruction_method` prefixed `not_observed (<reason>): `;
-- `procedural`: replaced by an LoD1 block of the footprint, from its base to the median `height_m` of all observed buildings (not `not_observed`, including official ones) whose centroid lies within `procedural_radius_m` of the footprint's centroid. If none is that close, all observed buildings are used; with none at all, 6 m. Recorded as `height_source` `procedural`, `synthetic_appearance` 1, with the count and radius in `reconstruction_method`. With a building style pack, the building is instead drawn as a typical one, often with a pitched roof (`buildings/templates.py`, ADR 0115).
+- `procedural`: replaced by an LoD1 block of the footprint, from its base to the median `height_m` of all observed buildings (including official ones, but not those with `height_source` `not_observed` or `model`) whose centroid lies within `procedural_radius_m` of the footprint's centroid. If none is that close, all observed buildings are used; with none at all, 6 m. Recorded as `height_source` `procedural`, `synthetic_appearance` 1, with the count and radius in `reconstruction_method`. With a building style pack, the building is instead drawn as a typical one, often with a pitched roof (`buildings/templates.py`, ADR 0115).
 
-Every affected `feature_id` is listed in `buildings_qa.json` → `unobserved`, with counts by reason. Roofs left out or replaced are removed from the roofer roof-vs-DSM sample.
+Every affected `feature_id` is listed in `buildings_qa.json` → `unobserved`, with counts by reason. `heights` gives the median height of all buildings and the share under 2.5 m: a low median is a sign of heights taken from noise. Roofs left out or replaced are removed from the roofer roof-vs-DSM sample.
 
 **Newer footprint record** (`buildings.newer_footprint`; [ADR 0045](decisions/0045-review-fixes-from-50.md), dev PR 39 "the latest source wins"). `capture_end` is the latest `capture_end` date published in the lock for the LiDAR, DEM and DSM sources (the LINZ STAC collections publish one); without it the rule is off. A footprint record wins when its latest `sources[].update_time` is after `capture_end` and its `height` is at least `min_ratio` times the measured `height_m` (measured floored at 0.1 m). The building becomes an LoD1 extrusion from its base to the record's height, with `height_source` `overture` and both dates in `reconstruction_method`. A lower record height never wins: tags that miss upper floors are common.
 
@@ -1056,7 +1057,7 @@ Every affected `feature_id` is listed in `buildings_qa.json` → `unobserved`, w
 
 | Parameter (`config/pipeline.yml`) | Value | Meaning / reason |
 |---|---|---|
-| `unobserved.mode` | `drop` | Action for `no_building` |
+| `unobserved.mode` | `drop` | Action for `no_building` and `modelled_surface` |
 | `unobserved.max_height_m` | 1.0 m | DSM height below which a LoD1 footprint has no building |
 | `unobserved.dsm_conflict_m` | null (off); 2.0 m in `lu-luxembourg` and `lu-luxembourg-roofer` | In NZ and Zurich most such roofs are tall or complex buildings roofer models poorly, not missing buildings ([ADR 0042](decisions/0042-luxembourg-official-buildings.md)) |
 | `unobserved.conflict_mode` | `flag` | Action for `dsm_conflict` |
@@ -1262,7 +1263,7 @@ Written to `work/buildings/<fp16>/`:
 - `three_dgeo_tiles/buildings/stage.py:roof_height_at`: highest roof triangle above points (QA, roof height at the representative point).
 - `three_dgeo_tiles/buildings/stage.py:outline_samples`: outline points every 1 m.
 - `three_dgeo_tiles/buildings/stage.py:TerrainAt`: L3 terrain heights at points, with an LRU cache of cell meshes.
-- `three_dgeo_tiles/buildings/stage.py:unobserved_reason`, `is_unobserved`, `procedural_height`: unobserved footprint rules.
+- `three_dgeo_tiles/buildings/stage.py:unobserved_reason`, `is_unobserved`, `modelled_unobserved`, `procedural_height`: unobserved footprint rules.
 - `three_dgeo_tiles/buildings/stage.py:lidar_capture_end`, `newer_footprint_height`: the newer-record rule.
 - `three_dgeo_tiles/buildings/stage.py:official_in_aoi`, `official_record`, `_official_specs`: official buildings near the AOI by priority, their records, and their GLB primitives with the per-tile atlas.
 - `three_dgeo_tiles/buildings/stage.py:facade_variants`, `wall_textures`, `roof_textures`, `_wall_uv`: facade and roof textures and wall UVs.
