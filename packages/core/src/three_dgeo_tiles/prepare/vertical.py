@@ -15,9 +15,9 @@ point, which the caller compares with what GDAL or PDAL produced.
 
 from __future__ import annotations
 
-import os
 import sys
 import warnings
+from pathlib import Path
 from typing import Any
 
 from three_dgeo_tiles import crs
@@ -37,8 +37,8 @@ def use_grids() -> None:
 
     from three_dgeo_tiles.config import proj_grid_dir
 
-    base = os.path.join(sys.prefix, "share", "proj")
-    osr.SetPROJSearchPaths([str(proj_grid_dir().expanduser()), base])
+    base = Path(sys.prefix) / "share" / "proj"
+    osr.SetPROJSearchPaths([str(proj_grid_dir().expanduser()), str(base)])
 
 
 def source_srs(entry: Any) -> str | None:

@@ -22,15 +22,13 @@ country's data.
 
 ## Decision
 
-1. **Several sources per height role, in order.** A profile may list more than one
-   source for `dem`, `dsm` and `lidar`. The order in the profile is the priority (the
-   first is used wherever it has data), and the lock records it (`priority`). The last
-   is the fallback and must cover the AOI. In practice: a national source, then the
-   modelled global surface (ADR 0097).
-2. **Each source's real footprint.** At resolve, every height source records the union
-   of the tiles it found (from its tile index or STAC items) as `footprint` in the lock,
-   in CRS84. The coverage gate measures that footprint, and a partial source is kept
-   whenever a later source covers the rest.
+1. **Several sources per height role, in order.** A profile may list an observed
+   source and a modelled one (ADR 0097) for `dem`, `dsm` and `lidar`. The observed one
+   is used wherever it has data, and the modelled one is the fallback, which must cover
+   the AOI.
+2. **Each source's real footprint,** taken from its data in the prepare stage (see the
+   spikes). The profile lowers a partial source's `min_coverage` (Basel's swisstopo
+   entries), and the fallback must cover the AOI.
 3. **One vertical datum per build.** The region names it (`vertical_crs`). A source
    whose `vertical_crs` differs is converted with PROJ (the compound CRS of the source
    to that of the region, with the grids in `$THREEDGEO_DATA_DIR/proj`):
@@ -64,6 +62,23 @@ country's data.
    `prepare.seam_max_step_m` with a stated reason.
 7. **The catalogue later.** `--official-sources` (ADR 0141) will write such multi-source
    profiles by itself. Until then they are written by hand, and Basel is the first.
+
+## Spikes (28 December 2026)
+
+- **GDAL drops the vertical step without the grid on its path.** A 250 m raster in
+  LV95 + LN02, warped to UTM 32N + EGM2008, came out at 250.000 m with only pyproj's
+  search path set, and at 249.495 m after `osr.SetPROJSearchPaths` named our grid
+  directory. PDAL's `filters.reprojection` behaves the same (249.497 m with the path).
+  So each converting process sets the path (`prepare.vertical.use_grids`), and the
+  result is compared with pyproj's grid shift at a point (`check_shift`, 2 cm
+  tolerance).
+- **The prepare stage never reprojected points.** Every LiDAR source so far was in its
+  region's CRS. The Swiss tiles are in LV95, so the pipeline gains
+  `filters.reprojection` before the crop.
+- **Source order without a lock change:** observed sources come before modelled ones
+  (`version.modelled`, ADR 0097). Each footprint is taken from the data itself: the
+  valid cells of a warped raster, and the bounds of the point tiles. The lock stays as
+  it is.
 
 ## Basel, the test
 
