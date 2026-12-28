@@ -45,7 +45,7 @@ import json
 import math
 import os
 import shutil
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -261,6 +261,7 @@ def load_exported(
     base: str = "lowest",
     fruit_part: str | None = None,
     flower_part: str | None = None,
+    foliage_normals: Mapping[str, Any] | None = None,
 ) -> Model:
     """A model in the spike layout (``<name>.json`` and its ``.bin`` files), written by
     ``eztree_export.mjs`` or ``convert_gltf_tree.py``. ``base`` is the ``models.json``
@@ -273,6 +274,7 @@ def load_exported(
     ``flower_<kind>`` part (§5.4 amendment, hub #47, 25 Dec 2026) loads the same way,
     after the fruit; ``flower_part`` (the ``models.json`` ``flower.part``) must be one."""
     meta = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+    check_foliage_normals(name, foliage_normals, meta.get("foliage_normals"))
     parts = []
     bark = "bark" if bark_kind == "broadleaf" else f"bark_{bark_kind}"
     fruit = sorted(k for k in meta["parts"] if k.startswith(FRUIT_PREFIX))
@@ -314,6 +316,62 @@ def load_exported(
         licence=licence,
         source=f"{meta['generator']} preset {meta['preset']!r} seed {meta['seed']}",
     )
+
+
+#: ``models.json`` ``foliage_normals`` modes (hub #65, needle forms): ``crown`` points
+#: the leaf normals away from the crown centre (:func:`needles.crown_normals`).
+FOLIAGE_NORMAL_MODES = ("crown",)
+
+
+def check_foliage_normals(
+    name: str, entry: Mapping[str, Any] | None, meta: Mapping[str, Any] | None
+) -> None:
+    """An exported model's ``models.json`` ``foliage_normals`` and its export's own record
+    must agree: the exporter bakes the normals in and records ``applied: true`` with the
+    same mode and blend, so the build never applies them twice. Raises ValueError."""
+    want = None if not entry else (str(entry["mode"]), float(entry.get("blend", 1.0)))
+    got = None
+    if meta and meta.get("applied"):
+        got = (str(meta.get("mode")), float(meta.get("blend", 1.0)))
+    if want is not None and want[0] not in FOLIAGE_NORMAL_MODES:
+        raise ValueError(
+            f"{name}: foliage_normals mode {want[0]!r} not one of {FOLIAGE_NORMAL_MODES}"
+        )
+    if want != got:
+        raise ValueError(f"{name}: models.json foliage_normals {want} but the export records {got}")
+
+
+def build_model(
+    entry: Mapping[str, Any],
+    models_dir: Path | None,
+    generated: Mapping[str, Callable[[], Model]],
+) -> Model:
+    """The model of one ``models.json`` entry: an export from ``models_dir`` (its foliage
+    normals already baked in, checked against the entry) or a generated form, to which
+    the entry's ``foliage_normals`` is applied here."""
+    name = str(entry["name"])
+    fn = entry.get("foliage_normals")
+    if entry["source"] == "exported":
+        if models_dir is None:
+            raise ValueError(f"{name}: an exported model needs models_dir")
+        return load_exported(
+            models_dir,
+            name,
+            entry["leaf"],
+            entry.get("bark", "broadleaf"),
+            entry.get("base", "lowest"),
+            fruit_part=fruit_part_of(entry),
+            flower_part=flower_part_of(entry),
+            foliage_normals=fn,
+        )
+    m = generated[name]()
+    if fn:
+        from three_dgeo_tiles.vegetation import needles
+
+        if fn["mode"] not in FOLIAGE_NORMAL_MODES:
+            raise ValueError(f"{name}: foliage_normals mode {fn['mode']!r} not known")
+        m = needles.crown_normals(m, blend=float(fn.get("blend", 1.0)))
+    return m
 
 
 def cabbage_tree(seed: int = 7) -> Model:
