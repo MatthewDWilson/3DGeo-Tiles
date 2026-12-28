@@ -78,3 +78,27 @@ def height_source(observed: str, modelled: bool) -> str:
     """``observed`` (e.g. ``lidar_percentile``), or ``model`` when the heights it names
     came from a modelled source (P2-23, ADR 0108)."""
     return "model" if modelled and observed in OBSERVED_HEIGHT_SOURCES else observed
+
+
+def observed_footprint(prepare: Any) -> Any:
+    """The prepare stage's observed footprint (ADR 0145: where the national survey
+    has data, with the modelled fallback outside), prepared for point tests; ``None``
+    for a build with one source per height role."""
+    out = getattr(prepare, "outputs", {}).get("observed_footprint")
+    if out is None:
+        return None
+    import shapely
+
+    fp = shapely.from_wkt((prepare.dir / out["file"]).read_text(encoding="utf-8"))
+    shapely.prepare(fp)
+    return fp
+
+
+def modelled_at(footprint: Any, lock: Any, role: str, x: float, y: float) -> bool:
+    """Whether heights at ``(x, y)`` came from a modelled source: outside the observed
+    footprint when there is one (ADR 0145), else whether the lock's source is modelled."""
+    if footprint is None:
+        return is_modelled(lock, role)
+    import shapely
+
+    return not bool(shapely.contains_xy(footprint, x, y))
