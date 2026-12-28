@@ -405,7 +405,7 @@ def procedural_height(
 #: mapped footprint (into a neighbour or the road); above it the building stays a block.
 TEMPLATE_MAX_OVERHANG = 0.08
 #: Version of the template wiring below; in the fingerprint only when a style names a pack.
-TEMPLATE_VERSION = "1"
+TEMPLATE_VERSION = "2"  # 2: the ridge cap (tpl_mod.fitted_pitch)
 
 
 def template_mesh(t: tpl_mod.Template) -> TriMesh:
@@ -475,6 +475,17 @@ def pack_template(
         over = fit.overhang(fp)
         if over > TEMPLATE_MAX_OVERHANG:
             flat_why = f"overhang {over:.2f}"
+    pitch, pitch_fitted = draw.pitch_deg, False
+    if flat_why is None and fit is not None:
+        # a deep footprint keeps the form with a lower pitch, a very deep one goes flat
+        fitted, pitch_fitted = tpl_mod.fitted_pitch(fit, draw.form, draw.pitch_deg, key)
+        if fitted is None:
+            flat_why = (
+                f"a {tpl_mod.MAX_RIDGE_RISE_M:g} m roof would be under "
+                f"{tpl_mod.MIN_FITTED_PITCH_DEG:g}°"
+            )
+        else:
+            pitch = fitted
     height_from = (
         "the neighbours' median height" if neighbour_m is not None
         else f"{draw.storeys} storeys of {draw.storey_m:g} m"
@@ -482,6 +493,8 @@ def pack_template(
     pack = f"pack {style.pack_id}, no_lidar.{key}"
     form = draw.form if flat_why is None else "flat"
     choices = {**sc, "storeys": draw.storeys, "roof_form": form}
+    if pitch_fitted:
+        choices["roof_pitch_fitted"] = True
     if flat_why is not None:
         eaves = tpl_mod.template_eaves(draw, neighbour_m, 0.0)
         mesh = extrude(fp, base, base + eaves)
@@ -495,18 +508,19 @@ def pack_template(
         }
     else:
         assert fit is not None
-        rise = tpl_mod.roof_rise(fit, draw.form, draw.pitch_deg)
+        rise = tpl_mod.roof_rise(fit, draw.form, pitch)
         eaves = tpl_mod.template_eaves(draw, neighbour_m, rise)
-        t = tpl_mod.placed_solid(fit, base, eaves, draw.form, draw.pitch_deg)
+        t = tpl_mod.placed_solid(fit, base, eaves, draw.form, pitch)
         mesh = template_mesh(t)
         top = t.height_m
-        choices["roof_pitch_deg"] = round(draw.pitch_deg, 3)
+        choices["roof_pitch_deg"] = round(pitch, 3)
         # exactly what the city model needs to rebuild this solid (citymodel.objects)
-        params = {"form": draw.form, "pitch_deg": draw.pitch_deg, "eaves_m": eaves}
+        params = {"form": draw.form, "pitch_deg": pitch, "eaves_m": eaves}
+        lowered = f", lowered from {draw.pitch_deg:.0f}° to fit" if pitch_fitted else ""
         values = {
             "lod": "LoD2",
             "reconstruction_method": (
-                f"procedural template: {draw.form} {draw.pitch_deg:.0f}° on the footprint's "
+                f"procedural template: {draw.form} {pitch:.0f}°{lowered} on the footprint's "
                 f"rectangle; height from {height_from} ({pack}; {why})"
             ),
             # the companion writes this as reconstruction_params: the parameters used,
