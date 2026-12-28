@@ -462,6 +462,16 @@ def unobserved_reason(rec: Mapping[str, Any], unobs: Mapping[str, Any]) -> str |
     return None
 
 
+def modelled_unobserved(rec: Mapping[str, Any], unobs: Mapping[str, Any]) -> bool:
+    """Whether a building measured only on a modelled surface (``height_source`` "model",
+    ADR 0097 and 0108) counts as not observed. A 30 m surface model and canopy heights
+    can't show a building: what they measure is terrain noise or trees, which made most
+    buildings at a no-LiDAR site under 2.5 m tall (docs, 29 December 2026). Only with
+    ``mode: procedural``, where the pack's storeys or real neighbours give a better
+    height; under ``drop`` the measured value is kept rather than losing the building."""
+    return unobs["mode"] == "procedural" and rec.get("height_source") == "model"
+
+
 def procedural_height(
     fp: BaseGeometry, observed: list[tuple[float, float, float]], radius_m: float
 ) -> tuple[float, int]:
@@ -2103,7 +2113,9 @@ class BuildingsStage:
     # 23: archetypes (ADR 0075)
     # 24: the building register (ADR 0076)
     # 25: roof texture rule matched with the archetype (ADR 0077)
-    algorithm_version = "26"  # 26: facades fitted to the walls (ADR 0078)
+    # 26: facades fitted to the walls (ADR 0078); 27: modelled heights not observed
+    # under mode procedural, nor neighbours
+    algorithm_version = "27"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -2473,10 +2485,12 @@ class BuildingsStage:
             for i, rec in enumerate(res["records"]):
                 row = {**base_rows[rec["feature_id"]], **rec}
                 reason = unobserved_reason(row, unobs)
+                if reason is None and modelled_unobserved(row, unobs):
+                    reason = "modelled_surface"
                 mode = None
                 if reason is not None:
                     left_out.add(i)
-                    mode = unobs["mode"] if reason == "no_building" else unobs["conflict_mode"]
+                    mode = unobs["conflict_mode"] if reason == "dsm_conflict" else unobs["mode"]
                     unobserved.append(row["feature_id"])
                     unobserved_why[row["feature_id"]] = reason
                     if mode == "drop":
@@ -2559,10 +2573,12 @@ class BuildingsStage:
         # as the observed buildings around it (#54).
         if pending_procedural:
             radius = float(unobs.get("procedural_radius_m", 150.0))
+            # a height measured on a modelled surface is not a neighbour's height (it is
+            # terrain noise or canopy: docs, 29 December 2026)
             observed = [
                 (r["geometry"].centroid.x, r["geometry"].centroid.y, float(r["height_m"]))
                 for r in records
-                if r["height_source"] != "not_observed" and r.get("height_m")
+                if r["height_source"] not in ("not_observed", "model") and r.get("height_m")
             ]
             # every footprint of the build, for the party walls of templates
             fp_rows = [r for r in records] + [r for r, _ in pending_procedural]
@@ -2831,8 +2847,14 @@ class BuildingsStage:
             "action": {
                 "no_building": unobs["mode"],
                 "dsm_conflict": unobs["conflict_mode"],
+                "modelled_surface": unobs["mode"],
             },
             "feature_ids": sorted(unobserved),
+        }
+        heights = np.asarray([float(r["height_m"]) for r in records if r.get("height_m")])
+        qa["heights"] = {  # a low median flags heights taken from noise (modelled surfaces)
+            "median_m": round(float(np.median(heights)), 2) if len(heights) else None,
+            "share_under_2_5m": round(float((heights < 2.5).mean()), 3) if len(heights) else None,
         }
         if textured:
             patterns: dict[str, int] = {}
