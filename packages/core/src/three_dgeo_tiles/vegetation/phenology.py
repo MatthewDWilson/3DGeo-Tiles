@@ -601,7 +601,12 @@ def viewer_table(s: Site, flowers: bool = False) -> dict[str, Any]:
     tileset): the site's dates, the code layout, and every profile in code order.
     ``flowers``: some tree of the product has a flower node, so the code layout lists
     ``flower_flag`` (absent otherwise, so other products stay as they were). The flower
-    node reads the profiles' blossom windows, which every row already carries."""
+    node reads the profiles' blossom windows, which every row already carries.
+
+    A window's ``start`` and ``end`` are signed days from its base and may lie anywhere in
+    the year. ``viewer/season.js`` (``profileTexture``, row 7) packs them as days 0-364,
+    each a low byte (red, green) and a high bit in the alpha: 252 from the blossom base or
+    128 from the solstice, plus 1 (start) and 2 (end). Change both together."""
     rows = []
     for pid in profile_ids():
         p = profile(pid)

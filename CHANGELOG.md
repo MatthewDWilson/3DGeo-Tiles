@@ -2,6 +2,21 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.248.0] — 2026-12-29
+
+- Eight Japanese regional building style packs (workstream I). Building style library 0.44.0:
+  - All 47 prefectures in eight packs, 258 new looks, from the `jpn-country` looks recoloured, re-roofed and reweighted per region plus the regions' own looks.
+  - Storeys, structure and age from the 2023 Housing and Land Survey; stock roof and wall materials and colours are judgement, not yet checked against photographs.
+  - `--style auto` now picks them by prefecture. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.247.1] — 2026-12-29
+
+- Fix: the season slider shows long flowering seasons in full. It could not hold a window that starts or ends more than 127 days from the solstice, so pampas, toetoe, marram, little bluestem and several of the new shrubs lost their flowers or seed heads too early. Only the viewer changes: existing products need no rebuild.
+
+## [0.247.0] — 2026-12-29
+
+- Fix: thin dark dashes no longer float above the first fifteen grass tufts in the viewer (tree library 1.39.0). Only their texture coordinates change. A product shows the fix once it is rebuilt.
+
 ## [0.246.1] — 2026-12-29
 
 - Documentation, second batch. New pages: what is in a product (`docs/PRODUCTS.md`), how the pipeline works (`docs/ARCHITECTURE.md`), and how to add a data source, tree, small plant or street furniture (`docs/EXTENDING.md`). Rewritten: building your own area (`docs/ADD-A-LOCATION.md`), with steps for no LiDAR and partial LiDAR. Corrected: `docs/METHODS.md`, with new sections on context, street furniture and ground cover, the style pack guide and eight smaller pages. No code or output changes.
