@@ -9,6 +9,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
   - The detached/row-house split, storeys, roof forms and most colours are judgement, not yet checked against photographs.
   - `--style auto` now picks them by state. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
 
+## [0.248.1] — 2026-12-29
+
+- Documentation: where to download the tree models that the season slider needs, and how to check them (`docs/seasons.md`). With them, anyone can now also lock the tree library after adding a model (`docs/EXTENDING.md`). No code or output changes.
+
 ## [0.248.0] — 2026-12-29
 
 - Eight Japanese regional building style packs (workstream I). Building style library 0.44.0:
