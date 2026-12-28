@@ -2,6 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.225.0] — 2026-12-28
+
+- A Greek islands building style pack (workstream I; the owner asked on hub #41 and #65). Building style library 0.37.0:
+  - **New pack `grc-south-aegean`** (GR-L, the Cyclades and the Dodecanese). Whitewashed flat-roofed houses with coloured joinery, stone houses, the colour-washed Dodecanese towns, white shops and rooms-to-let, and a white church with a blue dome.
+  - **Survey:** a new region, from ELSTAT 2021 census rows: flat roofs on 87% of buildings against 39% nationally, and white limewash required by the 1989 decree.
+  - **Greece pack:** its church becomes the mainland Byzantine look.
+  - **Selection:** `--style auto` gives island buildings the island pack.
+
+  Opt-in, so products without a pack don't change.
+
 ## [0.224.0] — 2026-12-28
 
 - Porches at the door (ADR 0143): where a style pack's look names a canopy, porch, veranda or arcade, buildings get one on the door face in the textured near tiles, made smaller where a neighbour is in the way. A canopy or porch keeps to the entrance area (at most 4.5 m wide and 60% of its face) and a veranda to 12 m, whatever share the look asks for; only an arcade runs the whole face (the owner's direction, hub #65). Only with a pack that has such a look; no shipped default changes. The gallery's trim colour helpers move to `buildings/looks_colour.py` so the product uses the same rule.
