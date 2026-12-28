@@ -49,7 +49,7 @@ pixi run doctor
 13 checks: 0 failed, 0 pending (later milestone).
 ```
 
-`geoid` and `roofer` must be `OK` before you build. A `docker` failure doesn't stop a build: the pipeline doesn't use Docker. The `citymodel-tools` warning matters only if you want the CityJSON output ([CITYMODEL.md](CITYMODEL.md)).
+`geoid` and `roofer` must be `OK` before you build. Docker is optional: builds don't use it, so you can ignore a `docker` message. The `citymodel-tools` warning matters only if you want the CityJSON output ([CITYMODEL.md](CITYMODEL.md)).
 
 ## 2. Get the sample data ready
 
