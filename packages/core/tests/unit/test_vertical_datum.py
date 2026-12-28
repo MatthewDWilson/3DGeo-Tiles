@@ -68,3 +68,10 @@ def test_gdal_and_pdal_apply_the_shift_with_the_grids_on_their_path(
 def test_a_dropped_vertical_step_is_caught(basel: None) -> None:
     with pytest.raises(vertical.DatumError, match="not applied"):
         vertical.check_shift("EPSG:2056+5728", 2611400.0, 1268100.0, 250.0, 250.0)
+
+
+def test_the_gdal_probe_passes_with_grids(basel: None) -> None:
+    vertical.use_grids()
+    x, y = vertical.source_point("EPSG:2056+5728", 393937.0, 5271663.0)
+    assert 2_600_000 < x < 2_620_000 and 1_260_000 < y < 1_280_000
+    assert -0.6 < vertical.verify_gdal("EPSG:2056+5728", x, y) < -0.4

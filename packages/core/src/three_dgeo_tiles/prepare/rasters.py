@@ -34,18 +34,27 @@ def aligned_bounds(
 
 
 def warp_elevation(
-    sources: list[str], dest: Path, bounds: tuple[float, float, float, float], res: float
+    sources: list[str],
+    dest: Path,
+    bounds: tuple[float, float, float, float],
+    res: float,
+    src_srs: str | None = None,
 ) -> None:
     """Mosaic and warp ``sources`` onto the aligned grid as an LZW float32 COG.
 
     Sources are read as in the region's horizontal CRS with nodata -9999 (some carry
     compound or no CRS), unless the first one is in another projected CRS: then its
     own CRS and nodata are used (NRCan HRDEM, EPSG:3979, nodata -32767; ADR 0093).
+    ``src_srs`` (ADR 0145) names the source's compound CRS when its datum differs from
+    the build's; the caller has put the grids on PROJ's path (``vertical.use_grids``).
     """
+    given = src_srs
     src_srs, src_nodata = crs.horizontal_crs(), NODATA
     foreign = _foreign_source(sources[0]) if sources else None
     if foreign is not None:
         src_srs, src_nodata = foreign
+    if given is not None:  # ADR 0145: a compound CRS to convert from, datum included
+        src_srs = given
     opts = gdal.WarpOptions(
         format="COG",
         outputBounds=bounds,

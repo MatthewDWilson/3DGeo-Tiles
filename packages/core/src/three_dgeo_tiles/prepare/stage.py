@@ -40,6 +40,59 @@ class NodataError(StageError):
     """An elevation raster has too much nodata inside the AOI (plan §6.2)."""
 
 
+def height_mosaic(
+    entries: Sequence[Any],
+    ctx: BuildContext,
+    dest: Path,
+    bounds: tuple[float, float, float, float],
+    res: float,
+    seam_m: float,
+) -> dict[str, Any]:
+    """Warp a height role's sources onto the grid in the build's datum and write
+    ``dest``. One source: as before (converted only if its datum differs). An observed
+    source and the modelled fallback: the observed one over the fallback, blended at the
+    seam (ADR 0145); the observed cells are written as ``<dest>_observed.tif`` (1/0)."""
+    import numpy as np
+    import rasterio
+
+    from three_dgeo_tiles.prepare import vertical
+    from three_dgeo_tiles.prepare.mosaic import blend
+    from three_dgeo_tiles.prepare.rasters import NODATA
+
+    info: dict[str, Any] = {"sources": [e.source_id for e in entries]}
+    paths = []
+    for k, entry in enumerate(entries):
+        src_srs = vertical.source_srs(entry)
+        if src_srs is not None:
+            vertical.use_grids()
+            c = ctx.aoi.nztm.centroid
+            shift = vertical.verify_gdal(src_srs, *vertical.source_point(src_srs, c.x, c.y))
+            info.setdefault("converted", {})[entry.source_id] = {
+                "from": src_srs, "to": crs.region().processing_crs,
+                "shift_at_aoi_centre_m": round(shift, 3),
+            }  # fmt: skip
+        path = dest if len(entries) == 1 else dest.with_name(f"{dest.stem}_{k}.tif")
+        with atomic_output(path) as tmp:
+            warp_elevation(data_sources(entry, ctx.cache_root), tmp, bounds, res, src_srs)
+        paths.append(path)
+    if len(entries) == 1:
+        return info
+    with rasterio.open(paths[0]) as a, rasterio.open(paths[1]) as b:
+        profile = b.profile
+        obs, fb = a.read(1).astype(np.float64), b.read(1).astype(np.float64)
+    out, ov, stats = blend(obs, fb, NODATA, res, seam_m)
+    gt = {**profile, "driver": "GTiff"}
+    with atomic_output(dest) as tmp, rasterio.open(tmp, "w", **gt) as w:
+        w.write(out.astype(np.float32), 1)
+    mask = dest.with_name(f"{dest.stem}_observed.tif")
+    mp = {**gt, "dtype": "uint8", "nodata": None}
+    with atomic_output(mask) as tmp, rasterio.open(tmp, "w", **mp) as w:
+        w.write(ov.astype(np.uint8), 1)
+    for p in paths:
+        p.unlink()
+    return {**info, "seam": {"blend_m": seam_m, **stats}, "observed_mask": mask.name}
+
+
 def _sum_hist(results: Sequence[Mapping[str, Any]], key: str) -> dict[str, int]:
     total: Counter[str] = Counter()
     for r in results:
@@ -66,27 +119,35 @@ class PrepareStage:
         # 1. DEM and DSM on the aligned grid; nodata check inside the AOI.
         grid_bounds = aligned_bounds(halo.bounds, cfg["raster_pad_m"], cfg["dem_res_m"])
         for role, name in (("dem", "dem_1m.tif"), ("dsm", "dsm_1m.tif")):
-            entry = ctx.entry_by_role(role, required=role == "dem")
-            if entry is None:
+            entries = ctx.entries_by_role(role, required=role == "dem")
+            if not entries:
                 continue
 
-            def make_raster(entry: Any = entry, name: str = name) -> dict[str, Any]:
+            def make_raster(entries: Any = entries, name: str = name) -> dict[str, Any]:
                 dest = ws.path / name
-                with atomic_output(dest) as tmp:
-                    warp_elevation(
-                        data_sources(entry, ctx.cache_root),
-                        tmp,
-                        grid_bounds,
-                        cfg["dem_res_m"],
-                    )
+                info = height_mosaic(
+                    entries, ctx, dest, grid_bounds, cfg["dem_res_m"],
+                    float(cfg.get("seam_blend_m", 50.0)),
+                )  # fmt: skip
                 share = nodata_share(dest, ctx.aoi.nztm)
-                return {"file": name, "bounds": list(grid_bounds), "nodata_share_aoi": share}
+                return {
+                    "file": name, "bounds": list(grid_bounds), "nodata_share_aoi": share,
+                    **info,
+                }  # fmt: skip
 
             res = ws.step(role, make_raster)
             if res["nodata_share_aoi"] > cfg["nodata_max_share"]:
                 raise NodataError(
                     f"{role}: nodata covers {res['nodata_share_aoi']:.2%} of the AOI "
                     f"(limit {cfg['nodata_max_share']:.2%})"
+                )
+            step = res.get("seam", {}).get("seam_step_median_m")
+            limit = float(cfg.get("seam_max_step_m", 1.0))
+            if step is not None and step > limit:
+                raise StageError(
+                    f"{role}: the observed and modelled heights differ by {step:.2f} m "
+                    f"(median) along the seam, over {limit:g} m: probably a vertical datum "
+                    "error (ADR 0145)"
                 )
             out[role] = res
 

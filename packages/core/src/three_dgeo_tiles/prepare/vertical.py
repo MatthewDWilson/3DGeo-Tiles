@@ -84,3 +84,39 @@ def check_shift(src_srs: str, x: float, y: float, z: float, got_z: float) -> flo
             f"{want:+.3f} m; the vertical step was not applied"
         )
     return want
+
+
+def source_point(src_srs: str, x: float, y: float) -> tuple[float, float]:
+    """A point in the build's CRS expressed in ``src_srs``'s horizontal CRS."""
+    from pyproj import Transformer
+
+    h = src_srs.split("+")[0]
+    t = Transformer.from_crs(crs.region().horizontal_crs, h, always_xy=True)
+    sx, sy = t.transform(x, y)
+    return float(sx), float(sy)
+
+
+def verify_gdal(src_srs: str, x: float, y: float, z: float = 100.0) -> float:
+    """Warp a one-cell raster at ``(x, y)`` (in ``src_srs``) through GDAL as the real
+    rasters will be, and check its height against PROJ's grid shift; returns the shift.
+    Call after :func:`use_grids`, in the process that warps."""
+    import tempfile
+
+    import numpy as np
+    from osgeo import gdal
+
+    with tempfile.TemporaryDirectory() as d:
+        src = str(Path(d) / "probe.tif")
+        ds = gdal.GetDriverByName("GTiff").Create(src, 3, 3, 1, gdal.GDT_Float32)
+        ds.SetGeoTransform((x - 15.0, 10.0, 0.0, y + 15.0, 0.0, -10.0))
+        ds.GetRasterBand(1).WriteArray(np.full((3, 3), z, np.float32))
+        ds = None
+        out = gdal.Warp(
+            str(Path(d) / "out.tif"), src, srcSRS=src_srs,
+            dstSRS=crs.region().processing_crs, xRes=10.0, yRes=10.0,
+            dstNodata=-9999.0,
+        )  # fmt: skip
+        a = out.GetRasterBand(1).ReadAsArray()
+        out = None
+    got = float(np.median(a[a != -9999.0]))
+    return check_shift(src_srs, x, y, z, got)
