@@ -210,6 +210,13 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
         "reach_m": 2.0,
         "overlap_m": 0.3,
     }
+    assert style.pack_has_porch  # ADR 0143: likewise for porches
+    assert extra.pop("porch") == {
+        "version": "3",
+        "reach_m": 6.5,
+        "overlap_m": 0.3,
+        "trim_default": 0.25,
+    }
     assert extra == {
         "building_pack": {"id": "nzl-canterbury", "sha256": packs.pack_sha256("nzl-canterbury")},
         "building_templates": {  # ADR 0115 step 3
@@ -736,3 +743,42 @@ def test_balcony_fingerprint_flag(synth: SimpleNamespace, monkeypatch: pytest.Mo
     pack["generic_landmarks"] = [{"id": "g", "look": {"balcony": {"share": 0.4}}}]
     again = load_style(_write(synth.tmp, _pin_doc(pack={"id": PACK_ID}), "pack3.json"))
     assert again.pack_has_balcony is True
+
+
+def test_porch_is_recorded_without_a_draw(
+    synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR 0143: every building of a look with a drawn kind of ``porch`` records it, with
+    no draw, so every other choice is as it was; ``stoop`` and ``recessed`` are not
+    recorded, and the fingerprint flag follows."""
+    house = ("detached_house", 0.9, "land_use")
+    fids = [f"bldg:test:{i}" for i in range(60)]
+
+    def run(pack: dict[str, Any]) -> list[dict[str, Any]]:
+        monkeypatch.setitem(style_mod._PACKS, (PACK_ID, SYNTH_SHA), pack)
+        return [
+            appearance(synth.pack, f, "residential", (9, 9, 9, 255), False, None, house)[2]
+            for f in fids
+        ]
+
+    before = run(SYNTH_PACK)
+    assert not any("porch" in c for c in before) and synth.pack.pack_has_porch is False
+
+    def with_porch(spec: dict[str, Any]) -> dict[str, Any]:
+        pack = copy.deepcopy(SYNTH_PACK)
+        pack["looks"]["detached_house"][0]["porch"] = spec  # the villa
+        return pack
+
+    got = run(with_porch({"kind": "veranda", "depth_m": 1.8, "width_share": 1.0}))
+    villas = [c for c in got if c["look"] == "villa"]
+    assert villas and all(c["porch"]["kind"] == "veranda" for c in villas)
+    assert all(c["porch"]["depth_m"] == 1.8 and c["porch"]["width_share"] == 1.0 for c in villas)
+    assert all(len(c["porch"]["slab"]) == 7 and len(c["porch"]["post"]) == 7 for c in villas)
+    assert not any("porch" in c for c in got if c["look"] != "villa")
+    assert [{k: v for k, v in c.items() if k != "porch"} for c in got] == before
+    assert not any("porch" in c for c in run(with_porch({"kind": "stoop"})))
+    fresh = load_style(_write(synth.tmp, _pin_doc(pack={"id": PACK_ID}), "porch.json"))
+    assert fresh.pack_has_porch is False  # a stoop is not drawn
+    monkeypatch.setitem(style_mod._PACKS, (PACK_ID, SYNTH_SHA), with_porch({"kind": "canopy"}))
+    again = load_style(_write(synth.tmp, _pin_doc(pack={"id": PACK_ID}), "porch2.json"))
+    assert again.pack_has_porch is True

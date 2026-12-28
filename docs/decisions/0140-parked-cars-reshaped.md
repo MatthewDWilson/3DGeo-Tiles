@@ -1,6 +1,6 @@
 # ADR 0140: Parked cars reshaped
 
-- **Status:** proposed (the merge waits for the owner's look at pictures, because it changes a model that products show).
+- **Status:** accepted (the owner approved the merge on hub #65, 28 December 2026, after looking at the pictures).
 - **Date:** 28 December 2026
 - **Workstream:** H (street-level realism)
 - **Related:** ADR 0116 (parked cars), ADR 0112 (the furniture library), ADR 0134 (cars at the kerb)

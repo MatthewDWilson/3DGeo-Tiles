@@ -1,6 +1,6 @@
 # ADR 0137: Crenellated parapets on flat roof parts
 
-- **Status:** proposed (the first part of facade detail, ADR 0115 step 4; the field and its limits were agreed in ADR 0133; the merge waits for the owner's look, because it adds geometry to the buildings of products that match a landmark look with a parapet).
+- **Status:** accepted (the first part of facade detail, ADR 0115 step 4; the field and its limits were agreed in ADR 0133; the owner approved the merge on hub #65, 28 December 2026).
 - **Date:** 27 December 2026
 - **Workstream:** H (street-level realism)
 

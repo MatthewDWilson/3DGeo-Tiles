@@ -277,6 +277,25 @@ class Style:
         return bool(pack.get("landmark_looks") or pack.get("generic_landmarks"))
 
     @functools.cached_property
+    def pack_has_porch(self) -> bool:
+        """Whether any look of the style's pack, or any landmark look that could apply,
+        has a porch of a kind that is drawn, so that the porch renderer's version enters
+        the buildings fingerprint only then (ADR 0143). Always true under ``--style
+        auto``, where any pack may be chosen."""
+        from three_dgeo_tiles.buildings.porch import KINDS
+
+        if self.pack_auto:  # ADR 0144: any pack of the library may be chosen
+            return True
+        pid = self.pack_id
+        if pid is None:
+            return False
+        pack = building_pack(pid, self.pack_sha256)
+        looks = [lk for group in (pack.get("looks") or {}).values() for lk in group]
+        for key in ("landmark_looks", "generic_landmarks"):
+            looks += [e.get("look") or {} for e in pack.get(key) or ()]
+        return any((lk.get("porch") or {}).get("kind") in KINDS for lk in looks)
+
+    @functools.cached_property
     def pack_has_balcony(self) -> bool:
         """Whether any look of the style's pack, or any landmark look that could apply,
         has balconies (a ``balcony.share`` above 0), so that the balcony renderer's

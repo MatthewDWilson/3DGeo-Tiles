@@ -1,6 +1,6 @@
 # ADR 0139: Balconies on the street front
 
-- **Status:** proposed (the second part of facade detail, ADR 0115 step 4; the fields were agreed in the ADR 0115 amendment of 27 December 2026; the merge waits for the owner's look, because it adds visible detail to the buildings of every product that names a style pack).
+- **Status:** accepted (the second part of facade detail, ADR 0115 step 4; the fields were agreed in the ADR 0115 amendment of 27 December 2026; the owner approved the merge on hub #65, 28 December 2026).
 - **Date:** 27 December 2026
 - **Workstream:** H (street-level realism)
 

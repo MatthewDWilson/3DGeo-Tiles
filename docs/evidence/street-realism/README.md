@@ -264,6 +264,13 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Balconies, without and with](balconies/pairs.jpg)
 
+## Porches (ADR 0143)
+
+- `porches/pairs.jpg`: four views at Christchurch 500 m in the Canterbury pack, without (left) and with (right) the porch renderer, with porches held to the entrance area. Row 1 is a veranda (12 m), rows 2 to 4 canopies over the door.
+- Products: built on the development workstation on 28 December 2026 from the branches `h12-balconies` (without) and `h14-porches` (with), rendered through the real viewer with `scripts/evaluate/street_views.py` from sampled ground heights.
+
+![Porches, without and with](porches/pairs.jpg)
+
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 
 - `groundcover/pairs.jpg`: five views, each without and with tufts. Kaiapoi (a river edge, grassland, and scrub from 8 m), Christchurch 500 m (a river edge) and Porirua (a wetland).
