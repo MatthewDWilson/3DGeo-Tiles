@@ -2625,6 +2625,13 @@ class BuildingsStage:
                     records.append(row)
                     continue
                 block = extrude(fp, base, base + height)
+                how = (
+                    f"median height of {n_used} observed buildings within {radius:g} m"
+                    if near
+                    else f"site median of {n_used} observed buildings, none within {radius:g} m"
+                    if n_used
+                    else f"{height:g} m default, no observed building"
+                )
                 row.update(
                     {
                         "height_source": "procedural",
@@ -2632,10 +2639,7 @@ class BuildingsStage:
                         "height_m": round(height, 3),
                         "roof_elev_max_m": round(base + height, 3),
                         "synthetic_appearance": 1,
-                        "reconstruction_method": (
-                            f"procedural: median height of {n_used} observed buildings within "
-                            f"{radius:g} m ({unobserved_why[row['feature_id']]})"
-                        ),
+                        "reconstruction_method": f"procedural: {how} ({why})",
                     }
                 )
                 by_l3.setdefault(row["l3"], []).append((row, block, roof))
