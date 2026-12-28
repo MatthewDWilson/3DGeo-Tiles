@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.249.0] — 2026-12-29
+
+- Tree library 1.40.0: fuller crowns for zelkova, pagoda tree, golden rain tree, Lawson cypress, camphor laurel and avocado. They have new herbarium leaf cards (CC0) drawn at most 50% over true size, and more cards per twig within the same budgets. Crown cover rises to 0.86–0.93 on nine models, and to 0.76–0.80 on the zelkova, camphor and avocado mediums. `library_build.py` now applies `foliage_normals` like the stage.
+
 ## [0.248.0] — 2026-12-29
 
 - Eight Japanese regional building style packs (workstream I). Building style library 0.44.0:

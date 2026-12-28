@@ -2,6 +2,30 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.40.0]
+
+- **Batch A rework: fuller crowns for the six genera of 27 December.** Their leaf cards were too sparse or too small, so the crowns read as twigs. The rework has new cards, more cards per twig and fewer triangles in the finest branches. Shapes and budgets are unchanged.
+  - **Cards:**
+    - *Zelkova*: Naturalis L.3986576, CC0, a vigorous leafy shoot, alpha fill 0.34.
+    - *Koelreuteria*: RBGE E01358452, CC0.
+    - *Styphnolobium*: the existing sheet refit to the card (`fit: bottom`).
+    - Each card is drawn at most 50% over the leaves' true size, measured from the sheet's ruler.
+  - **Cover** (row envelope, target 0.85), medium / small:
+
+    | Genus | Medium | Small |
+    |---|---|---|
+    | *Koelreuteria* | 0.87 | 0.93 |
+    | *Chamaecyparis* | 0.88 | 0.91 (unchanged) |
+    | *Styphnolobium* | 0.87 | 0.89 |
+    | *Zelkova* | 0.76 (was 0.42) | 0.92 |
+    | *Cinnamomum* | 0.80 | 0.86 |
+    | *Persea* | 0.76 | 0.87 |
+
+    The three mediums below 0.85 are the best reached within the budget and the card limit.
+- `make_textures.py`: cards can be fitted to the frame (`fit: bottom`), and the minimum blob area can be set for herbarium sheets (`min_area`).
+- `library_build.py` builds each model with `build_model`, as the vegetation stage does, so a `foliage_normals` entry is applied and checked there too. The output is unchanged.
+- **Small fixes:** the ʻōhiʻa catalogue entry moves inside `models`, where the checks see it. Six texture licences read "CC0 1.0" like the rest.
+
 ## [1.39.0]
 
 - **No more dashes above the first fifteen grass tufts** (owner, hub #65, 28 Dec 2026, from before and after pictures). Textures repeat, so a card that reached the very top of its image showed the image's opaque foot as thin dashes in the air above the plant. These cards now stop 2% short, as the newer grasses' already did. Only the texture coordinates of the 15 models change: their shapes, normals, triangles and textures do not.

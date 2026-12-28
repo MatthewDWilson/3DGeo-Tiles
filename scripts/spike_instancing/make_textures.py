@@ -232,7 +232,9 @@ def needle(
         sub_a = alpha[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
         k = SIZE / max(sub_a.shape)
         size = (max(1, round(sub_a.shape[1] * k)), max(1, round(sub_a.shape[0] * k)))
-        rgb_im = Image.fromarray(sub_rgb.astype(np.uint8), "RGB").resize(size, Image.Resampling.LANCZOS)
+        rgb_im = Image.fromarray(sub_rgb.astype(np.uint8), "RGB").resize(
+            size, Image.Resampling.LANCZOS
+        )
         a_im = Image.fromarray(sub_a, "L").resize(size, Image.Resampling.LANCZOS)
         rgb = np.asarray(rgb_im, dtype=np.float64) / 255
         alpha = np.where(np.asarray(a_im) >= 128, 255, 0).astype(np.uint8)
