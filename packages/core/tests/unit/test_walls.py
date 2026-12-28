@@ -375,7 +375,8 @@ def test_a_steep_gable_that_is_most_of_the_height_keeps_its_windows() -> None:
     side = _wall(0, 0, 20, 0, 0, 3.0)
     # eaves at 3 m of 10 m, 60 degrees: mostly roof and steep, so left as it was
     walls = np.concatenate([side, _gable_end(3.0, top=10.0)])
-    cut, src, gable = w.split_gables(walls, 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    # (a texture without windows: nothing to keep whole, so nothing is touched)
+    cut, src, gable = w.split_gables(walls, 0.0, 3.0, 3.0, window_head=0.0, cfg=GABLE_ON)
     assert not gable.any() and len(cut) == len(walls) and (src == np.arange(len(walls))).all()
     # the same share at a low pitch (a wide shed): plain above the eaves
     low = np.concatenate([side, _gable_end(3.0, top=10.0, width=40.0)])  # 19 degrees
@@ -385,7 +386,7 @@ def test_a_steep_gable_that_is_most_of_the_height_keeps_its_windows() -> None:
     assert w.split_gables(tall, 0.0, 3.0, 3.0, cfg=GABLE_ON)[2].any()
     # both are settings
     cfg = {**GABLE_ON, "gable_keep_min_pitch_deg": 10.0}
-    assert not w.split_gables(low, 0.0, 3.0, 3.0, cfg=cfg)[2].any()
+    assert not w.split_gables(low, 0.0, 3.0, 3.0, window_head=0.0, cfg=cfg)[2].any()
     cfg = {**GABLE_ON, "gable_keep_roof_share": 0.9}
     assert w.split_gables(walls, 0.0, 3.0, 3.0, cfg=cfg)[2].any()
 
@@ -557,3 +558,48 @@ def test_the_near_tile_writer_cuts_gables_and_reports_them(
     assert entry["feature_id"] == "b1" and entry["triangles_added"] > 0
     # two gable ends, each 8 m wide and 4 m high
     assert entry["plain_m2"] == pytest.approx(32.0)
+
+
+def test_a_kept_gable_loses_the_windows_its_roof_would_cut() -> None:
+    """The review agent's finding on #275: on a steep gable that keeps its rows, the
+    roof line cut most windows into triangles. A window stays only if the whole of it
+    is under the roof; the others are plain, a bay wide and a storey high."""
+    side = _wall(0, 0, 20, 0, 0, 3.0)
+    # 8 m wide (three bays of 2.67 m), eaves at 3 m, peak at 10 m: z = 3 + 1.75 y
+    walls = np.concatenate([side, _gable_end(3.0, top=10.0)])
+    span, sill, head = (0.3, 0.7), 0.27, 0.83
+    cut, _, plain = w.split_gables(
+        walls, 0.0, 3.0, 3.0, window_head=head, window_span=span, window_sill=sill, cfg=GABLE_ON
+    )
+    end = np.isclose(cut[..., 0], 20.0).all(axis=1)
+    assert plain.any() and not plain[~end].any()
+    bay = 8.0 / 3
+    y, z = cut[plain][..., 1].mean(axis=1), cut[plain][..., 2].mean(axis=1)
+    middle = (y > bay) & (y < 2 * bay)
+    # the outer bays are plain above the eaves; the middle bay only above 9 m, where the
+    # peak would cut the top row's window
+    assert (cut[plain][..., 2].min(axis=1) >= 3.0 - 1e-9).all()
+    assert (z[middle] > 9.0).all() and (~middle).any() and middle.any()
+
+    def kind_at(py: float, pz: float) -> bool:
+        for t, p in zip(cut[end], plain[end], strict=True):
+            a, b, c = t[:, 1:]
+            d = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+            u = ((py - a[0]) * (c[1] - a[1]) - (pz - a[1]) * (c[0] - a[0])) / d
+            v = ((b[0] - a[0]) * (pz - a[1]) - (b[1] - a[1]) * (py - a[0])) / d
+            if u >= -1e-9 and v >= -1e-9 and u + v <= 1 + 1e-9:
+                return bool(p)
+        raise AssertionError((py, pz))
+
+    # the middle bay's windows in rows 2 and 3 are whole under the roof: kept
+    assert not kind_at(4.0, 4.5) and not kind_at(4.0, 7.5)
+    # the ground storey, below the eaves, is untouched in every bay
+    assert not kind_at(1.3, 1.5) and not kind_at(6.7, 1.5)
+    # an outer bay's window in row 2 would be cut by the roof: plain
+    assert kind_at(1.9, 3.5) and kind_at(6.1, 3.5)
+
+    # the area is unchanged
+    def area(t: np.ndarray) -> float:
+        return float(np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1).sum())
+
+    assert area(cut) == pytest.approx(area(walls))

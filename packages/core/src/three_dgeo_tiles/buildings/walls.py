@@ -52,7 +52,7 @@ DEFAULTS: Mapping[str, Any] = {
 
 #: Bump when :func:`split_gables` or the gable rule of :func:`fitted_wall_uv` changes,
 #: so the buildings fingerprint moves (ADR 0146).
-GABLE_VERSION = "4"  # 3: no window above the eaves or cut at a gable's side
+GABLE_VERSION = "5"  # 3: no window above the eaves or cut at a gable's side
 
 
 def blank_uv(pattern: str, window: float, window_h: float = 0.5) -> tuple[float, float]:
@@ -371,17 +371,17 @@ def _windows(
 
 
 def _window_area(
-    ts: FloatArray, tz: FloatArray, area: tuple[float, float, float],
+    ts: FloatArray, tz: FloatArray, area: tuple[float, float, float, float],
     along: list[tuple[float, float]], up: list[tuple[float, float]],
 ) -> float:  # fmt: skip
     """The window area (m²) of one wall triangle, given by its corners along the wall
-    ``ts`` and in height ``tz``, inside the plain ``area`` (s_lo, s_hi, z_cut and up);
+    ``ts`` and in height ``tz``, inside the plain ``area`` (s_lo, s_hi, z_lo, z_hi);
     ``along`` and ``up`` are the windows' extents there (:func:`_windows`)."""
     if not along or not up:
         return 0.0
-    a2, b2, zc = area
+    a2, b2, zc, zt = area
     part = shapely.Polygon(np.stack([ts, tz], axis=-1)).intersection(
-        shapely.box(a2, zc, b2, float(tz.max()) + 1.0)
+        shapely.box(a2, zc, b2, min(zt, float(tz.max()) + 1.0))
     )
     if part.is_empty:
         return 0.0
@@ -437,7 +437,9 @@ def split_gables(
       the row stay and the cut go on the next line up.
     - **Steep, tall gables keep their windows.** Where the roof is more than
       ``gable_keep_roof_share`` of the face's height at a pitch of at least
-      ``gable_keep_min_pitch_deg``, the gable holds real storeys and is left as it was.
+      ``gable_keep_min_pitch_deg``, the gable holds real storeys and keeps its rows.
+      There a window stays only if the whole of it, frame included, is under the roof
+      line; one that the roof would cut is made plain, a bay wide and a storey high.
     - **No window is cut at the side of a gable.** Where a gable covers part of a face,
       the plain area ends upright at the gable's edge if that is in the wall between
       two windows, and otherwise at the next bay line outwards (``window_span``: the
@@ -455,11 +457,43 @@ def split_gables(
     fit, s, z = _fit(tri, base, bay_m, storey_m, cfg)
     if fit is None:
         return same
-    # per triangle: the plain areas that reach it, as (s_lo, s_hi, z_cut, along-wall axis)
-    zone_of: dict[int, list[tuple[float, float, float, tuple[float, float]]]] = {}
+    # per triangle: the plain areas that reach it, as (s_lo, s_hi, z_lo, z_hi, along-wall
+    # axis); a gable's plain area has no top (inf), a cut attic window's is its storey
+    zone_of: dict[int, list[tuple[float, float, float, float, tuple[float, float]]]] = {}
     all_plain: set[int] = set()  # triangles wholly in a plain area
     keep_share = float(cfg["gable_keep_roof_share"])
     keep_slope = math.tan(math.radians(float(cfg["gable_keep_min_pitch_deg"])))
+    rows_of = (window_sill, window_head)
+    storey = 1 / fit.v_scale
+
+    def mark(face: WallFace, a2: float, b2: float, zc: float, zt: float) -> None:
+        """Note the triangles of ``face`` that the plain area reaches."""
+        bay = face.length / face.bays
+        for i in face.triangles:
+            s0, s1 = max(float(s[i].min()), a2), min(float(s[i].max()), b2)
+            lo_i, top_i = max(float(z[i].min()), zc), min(float(z[i].max()), zt)
+            if s1 - s0 <= 1e-6 or top_i - lo_i <= 1e-6:
+                continue
+            # (a zone's ends are on the 0.1 mm grid of :func:`_gable_zones`)
+            if (
+                float(s[i].min()) >= a2 - 2e-4
+                and float(s[i].max()) <= b2 + 2e-4
+                and float(z[i].min()) >= zc - 1e-6
+                and float(z[i].max()) <= zt + 1e-6
+            ):  # wholly in the plain area: plain as it is, at no cost
+                all_plain.add(int(i))
+                continue
+            # wall either way where no window would show: leave the triangle whole
+            shown = _window_area(
+                s[i], z[i], (a2, b2, zc, zt),
+                _windows(s0, s1, bay, face.lo, window_span),
+                _windows(lo_i, top_i, storey, base, rows_of),
+            )  # fmt: skip
+            # (a hairline triangle holds next to no window but draws a line through
+            # the ones beside it, so it is always cut)
+            if shown >= GABLE_MIN_WINDOW_M2 or _thin(s[i], z[i]):
+                zone_of.setdefault(int(i), []).append((a2, b2, zc, zt, face.along))
+
     for face in fit.faces:
         sel = face.triangles
         for a, b, z0, slope in _gable_zones(s[sel], z[sel], cfg) if face.bays else ():
@@ -468,7 +502,30 @@ def split_gables(
                 continue
             top = float(z[inside].max())
             if slope >= keep_slope and top - z0 > keep_share * (top - base):
-                continue  # mostly roof, and steep: storeys in the roof keep their windows
+                # mostly roof, and steep: storeys in the roof keep their windows, but
+                # only those that are whole under the roof line
+                if window_head - window_sill <= 1e-9:
+                    continue
+                polys = shapely.polygons(np.stack([s[sel], z[sel]], axis=-1))
+                outline = shapely.union_all(
+                    shapely.make_valid(shapely.set_precision(polys, 1e-4))
+                ).buffer(0.01)
+                bay = face.length / face.bays
+                first = max(math.floor((a - face.lo) / bay + 1e-9), 0)
+                last = min(math.ceil((b - face.lo) / bay - 1e-9), face.bays)
+                row0 = math.floor((z0 - base) / storey + 1e-6)
+                for n in range(first, last):
+                    b0 = face.lo + n * bay
+                    w0, w1 = b0 + window_span[0] * bay, b0 + window_span[1] * bay
+                    for row in range(row0, math.ceil((top - base) / storey - 1e-6)):
+                        r0 = base + row * storey
+                        pane = shapely.box(
+                            w0, r0 + window_sill * storey, w1, r0 + window_head * storey
+                        )
+                        if pane.bounds[3] <= z0 + 1e-6 or outline.covers(pane):
+                            continue  # below the eaves, or whole under the roof
+                        mark(face, b0, b0 + bay, r0, r0 + storey)
+                continue
             # on a storey line of the facade fit: a cut through a window row leaves slits
             rows = (z0 - base) * fit.v_scale
             whole = math.floor(rows + 1e-6)
@@ -479,31 +536,7 @@ def split_gables(
             # upright ends that cut no window either
             a2 = _clear_of_windows(a, face, window_span, up=False)
             b2 = _clear_of_windows(b, face, window_span, up=True)
-            bay = face.length / face.bays
-            rows_of = (window_sill, window_head)
-            for i in sel:
-                s0, s1 = max(float(s[i].min()), a2), min(float(s[i].max()), b2)
-                top_i = float(z[i].max())
-                if s1 - s0 <= 1e-6 or top_i - zc <= 1e-6:
-                    continue
-                # (a zone's ends are on the 0.1 mm grid of :func:`_gable_zones`)
-                if (
-                    float(s[i].min()) >= a2 - 2e-4
-                    and float(s[i].max()) <= b2 + 2e-4
-                    and float(z[i].min()) >= zc - 1e-6
-                ):  # wholly in the plain area: plain as it is, at no cost
-                    all_plain.add(int(i))
-                    continue
-                # wall either way where no window would show: leave the triangle whole
-                shown = _window_area(
-                    s[i], z[i], (a2, b2, zc),
-                    _windows(s0, s1, bay, face.lo, window_span),
-                    _windows(max(float(z[i].min()), zc), top_i, 1 / fit.v_scale, base, rows_of),
-                )  # fmt: skip
-                # (a hairline triangle holds next to no window but draws a line through
-                # the ones beside it, so it is always cut)
-                if shown >= GABLE_MIN_WINDOW_M2 or _thin(s[i], z[i]):
-                    zone_of.setdefault(int(i), []).append((a2, b2, zc, face.along))
+            mark(face, a2, b2, zc, math.inf)
     if not zone_of and not all_plain:
         return same
 
@@ -521,7 +554,7 @@ def split_gables(
             attic.append(i in all_plain)
             continue
         pieces: list[tuple[FloatArray, bool]] = [(tri[i], False)]
-        for a2, b2, zc, (ax, ay) in zones:
+        for a2, b2, zc, zt, (ax, ay) in zones:
             cut: list[tuple[FloatArray, bool]] = []
             for piece, plain in pieces:
                 if plain:
@@ -529,7 +562,15 @@ def split_gables(
                     continue
                 below, above = _cut(piece, zc)
                 cut += [(p, False) for p in below]
-                for up in above:  # above the cut: plain between the upright ends
+                tops: list[FloatArray] = []
+                if math.isfinite(zt):  # a cut attic window: plain up to its storey's head
+                    for up in above:
+                        under, over = _cut(up, zt)
+                        tops += under
+                        cut += [(p, False) for p in over]
+                else:
+                    tops = above
+                for up in tops:  # above the cut: plain between the upright ends
                     left, rest = cut_triangle(up, up[:, 0] * ax + up[:, 1] * ay, a2)
                     cut += [(p, False) for p in left]
                     for r in rest:

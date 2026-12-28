@@ -40,6 +40,13 @@ With a style pack, the wall above the eaves of a gable end is plain.
      (`gable_keep_min_pitch_deg`), the gable holds real storeys and is left as it
      was. The owner set the exception and agreed the pitch (hub #65, 12:17 UTC). The
      pitch keeps wide, low sheds out: their roof can be most of the height too.
+   - **On a kept gable, only whole windows stay** (the review agent's finding from
+     its Basel pictures: the roof line cut most attic windows into triangles, with a
+     dark tip at some peaks; at Kaiapoi 495 window boxes were cut on the 189 kept
+     gables). A window above the eaves stays only if the whole of it, frame
+     included, is under the roof line. One that the roof would cut is made plain, a
+     bay wide and a storey high. At Kaiapoi none is cut afterwards, 237 stay whole,
+     and the rule adds about 4,500 wall triangles (2.5% of the walls).
    - **No window is cut at the side of a gable** (the review agent's finding on the
      pull request: 570 walls at Kaiapoi had a window sliced where a gable covers only
      part of a wall). The plain area ends upright: at the gable's edge where that
