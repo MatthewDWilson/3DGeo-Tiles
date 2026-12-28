@@ -126,3 +126,81 @@ def test_no_face_or_no_bay_no_door_here() -> None:
     assert _place(_box(12.0, 7.0, 6.0, y=2.0), at=6.0) is None
     assert door.place(None, (5.5, 0.0, 6.5, 0.0), 1.0) is None
     assert door.fit_of(np.zeros((0, 3, 3)), 0.0, 3.0, 3.0, w.DEFAULTS) is None
+
+
+def _stepped(length: float, low: float, high: float, step_at: float) -> np.ndarray:
+    """A front (y = 0) whose top is ``low`` up to ``step_at`` and ``high`` beyond, with
+    the other three walls of a box ``high`` tall."""
+    return np.concatenate(
+        [
+            _wall(0, 0, step_at, 0, 0, low),
+            _wall(step_at, 0, length, 0, 0, high),
+            _wall(length, 0, length, 7.0, 0, high),
+            _wall(length, 7.0, 0, 7.0, 0, high),
+            _wall(0, 7.0, 0, 0, 0, high),
+        ]
+    )
+
+
+def test_the_door_moves_to_a_bay_where_it_is_on_the_wall() -> None:
+    """The review agent's finding on #271: a measured wall can be low or stepped, and
+    the face's extent is only its outline's box. The door must stand on the wall."""
+    # a 12 m front, 1.5 m high for its first 6 m and 6 m high beyond: four 3 m bays
+    walls = _stepped(12.0, 1.5, 6.0, 6.0)
+    fit = door.fit_of(walls, 0.0, 3.0, 3.0, w.DEFAULTS)
+    edge = (4.0, 0.0, 5.0, 0.0)  # its middle is in the second bay, on the low part
+    assert door.place(fit, edge, 1.0).centre == pytest.approx(4.5)  # the box alone
+    p = door.place(fit, edge, 1.0, walls=walls, ground=0.0, height=2.1)
+    assert p is not None and p.centre == pytest.approx(7.5)  # the nearest bay that fits
+    # a door taller than any part of the wall: none, and the caller keeps the old place
+    low = _stepped(12.0, 1.5, 1.8, 6.0)
+    fit = door.fit_of(low, 0.0, 3.0, 3.0, w.DEFAULTS)
+    assert door.place(fit, edge, 1.0, walls=low, ground=0.0, height=2.1) is None
+    # on a flat-topped wall nothing changes
+    box = _box(12.0, 7.0, 6.0)
+    fit = door.fit_of(box, 0.0, 3.0, 3.0, w.DEFAULTS)
+    assert door.place(fit, edge, 1.0, walls=box, ground=0.0, height=2.1).centre == pytest.approx(
+        4.5
+    )
+
+
+def test_the_plain_bay_keeps_to_the_walls_own_shape() -> None:
+    # a 9 m front under a single slope: 1.2 m high at one end, 5 m at the other
+    ring = [(0.0, 0.0), (9.0, 0.0), (9.0, 5.0), (0.0, 1.2)]
+    pts = np.array([[x, 0.0, z] for x, z in ring])
+    front = np.stack([pts[[0, 1, 2]], pts[[0, 2, 3]]])
+    walls = np.concatenate([front, _box(9.0, 7.0, 5.0)[2:]])
+    fit = door.fit_of(walls, 0.0, 3.0, 3.0, w.DEFAULTS)
+
+    def roof(x: np.ndarray) -> np.ndarray:
+        return 1.2 + 3.8 / 9.0 * x
+
+    # the door's own bay (0 to 3 m) is too low for it: the next one
+    p = door.place(fit, (0.5, 0.0, 1.5, 0.0), 1.0, walls=walls, ground=0.0, height=2.1)
+    assert p is not None and (p.bay0, p.bay1) == pytest.approx((3.0, 6.0))
+    panel, uv = door.bay_panel(p, 0.0, 0.0, 3.0, walls=walls, door_top=2.1)
+    assert len(panel) and len(uv) == len(panel) and _faces_out(panel)
+    # every corner is on the wall, and the bay is covered from side to side
+    x, z = panel[..., 0].ravel(), panel[..., 2].ravel()
+    assert (z <= roof(x) + 1e-6).all() and z.max() == pytest.approx(3.0)
+    assert x.min() == pytest.approx(3.0) and x.max() == pytest.approx(6.0)
+    assert panel[..., 1] == pytest.approx(-door.PANEL_PROUD_M)
+    # a rectangle would have reached past the roof line at the bay's low side
+    rect, _ = door.bay_panel(p, 0.0, 0.0, 3.0, door_top=2.1)
+    assert rect[..., 2].max() == pytest.approx(3.0)
+    assert rect[..., 2].max() > roof(np.array([3.0]))[0]
+
+    def area(t: np.ndarray) -> float:
+        return (
+            float(np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1).sum()) / 2
+        )
+
+    assert area(panel) < area(rect)
+    # the texture coordinates stay in the bay's cell, below the window
+    assert uv[..., 0].min() >= -1e-9 and uv[..., 0].max() <= 1 + 1e-9
+    assert uv[..., 1].min() >= -door.PLAIN_V - 1e-9 and uv[..., 1].max() <= 1e-9
+    # the plain bay reaches above a door that is taller than the fit's ground storey
+    box = _box(9.0, 7.0, 6.0)
+    p = door.place(door.fit_of(box, 0.0, 3.0, 3.0, w.DEFAULTS), (4.0, 0.0, 5.0, 0.0), 1.0)
+    tall, _ = door.bay_panel(p, 0.0, 0.0, 1.8, walls=box, door_top=2.1)
+    assert tall[..., 2].max() == pytest.approx(2.1 + door.PANEL_OVER_DOOR_M)

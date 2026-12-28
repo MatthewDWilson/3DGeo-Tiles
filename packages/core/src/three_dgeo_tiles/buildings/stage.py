@@ -1243,9 +1243,12 @@ def _door_place(
         return None
     local = (edge[0] - origin[0], edge[1] - origin[1], edge[2] - origin[0], edge[3] - origin[1])
     fit = door_mod.fit_of(walls, base, wall.bay_m, wall.storey_m, cfg)
-    place = door_mod.place(fit, local, float(door["width_m"]), wall.pattern)
+    place = door_mod.place(
+        fit, local, float(door["width_m"]), wall.pattern,
+        walls=walls, ground=ground, height=float(door["height_m"]),
+    )  # fmt: skip
     if fit is None or place is None:
-        note("no bay at the door edge")
+        note("no bay where the door is on the wall")
         return None
     note(None, glass=place.glass)
     return place, ground, base + fit.eaves_m / fit.storeys
@@ -1264,6 +1267,7 @@ def _door_on_wall_parts(
     row: Mapping[str, Any],
     door: Mapping[str, Any],
     placed: tuple[door_mod.Placement, float, float],
+    walls: FloatArray,
     origin: FloatArray,
     base: float,
     wall: WallTexture,
@@ -1290,8 +1294,12 @@ def _door_on_wall_parts(
     col = np.repeat(palette[part], 3, axis=0)
     panel = None
     if wall.pattern in door_mod.PLAIN_BAY_PATTERNS:
-        ptris, puv = door_mod.bay_panel(place, ground, base, storey_top)
-        panel = (*_to_enu(ptris, origin, anchor, transformer), puv.reshape(-1, 2))
+        ptris, puv = door_mod.bay_panel(
+            place, ground, base, storey_top,
+            walls=walls, door_top=ground + float(door["height_m"]),
+        )  # fmt: skip
+        if len(ptris):
+            panel = (*_to_enu(ptris, origin, anchor, transformer), puv.reshape(-1, 2))
     return (pos, nrm, col), panel
 
 
@@ -1637,7 +1645,7 @@ def _textured_tile_glb(
             dp = _door_parts(row, door, anchor, transformer)
         else:
             dp, panel = _door_on_wall_parts(
-                row, door, placed, origin, wbase, wall, anchor, transformer
+                row, door, placed, q[~is_roof], origin, wbase, wall, anchor, transformer
             )
             if panel is not None:  # the door's bay as plain wall, in the wall's texture
                 d = parts[wall_key]

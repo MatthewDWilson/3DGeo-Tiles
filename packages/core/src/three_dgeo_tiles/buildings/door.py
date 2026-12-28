@@ -24,12 +24,13 @@ from typing import Any
 
 import numpy as np
 import numpy.typing as npt
+import shapely
 
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 
 #: Bump when the drawing changes, so the buildings fingerprint moves.
-DOOR_VERSION = "4"  # 3: the door in a bay, replacing its window; glass double doors
+DOOR_VERSION = "5"  # 5: the door and its plain bay keep to the wall's own shape
 
 #: The bay's plain wall stands this far proud of the wall (m); the door at least this
 #: far in front of that, so that neither flickers against the facade at a distance.
@@ -48,6 +49,11 @@ GLASS_PROUD_M = 0.01
 #: The plain wall of a punched bay takes the facade texture below this share of the
 #: storey, where the texture has no window (its sill starts at 0.27).
 PLAIN_V = 0.25
+#: The plain wall of a punched bay reaches at least this far above the door's head
+#: (m), where the door is taller than the ground storey of the facade fit.
+PANEL_OVER_DOOR_M = 0.15
+#: The door stands where at least this share of it is on the wall.
+ON_WALL_SHARE = 0.97
 #: Facade patterns whose door bay is redrawn as plain wall, and whose door is glass.
 PLAIN_BAY_PATTERNS = frozenset({"punched"})
 GLASS_PATTERNS = frozenset({"glazed"})
@@ -76,16 +82,35 @@ class Placement:
         return self.s1 - self.s0
 
 
+def _face_outline(face: walls_mod.WallFace, walls: FloatArray) -> Any:
+    """The wall of ``face`` as a shape along the wall and in height, from its triangles
+    among ``walls``."""
+    tri = walls[face.triangles]
+    along = tri[..., 0] * face.along[0] + tri[..., 1] * face.along[1]
+    polys = shapely.polygons(np.stack([along, tri[..., 2]], axis=-1))
+    return shapely.union_all(shapely.make_valid(shapely.set_precision(polys, 1e-4)))
+
+
 def place(
     fit: walls_mod.WallFit | None,
     door_edge: tuple[float, float, float, float],
     width: float,
     pattern: str = "punched",
+    *,
+    walls: FloatArray | None = None,
+    ground: float | None = None,
+    height: float | None = None,
 ) -> Placement | None:
     """The door's place on the fitted face that ``door_edge`` lies on: the middle of
     the window bay that holds the edge's middle. None where no face has bays there.
     On a glazed facade the door is a double door :data:`DOUBLE_WIDTH_M` wide; either
-    is made narrower to fit its bay."""
+    is made narrower to fit its bay.
+
+    With ``walls`` (the triangles the fit was made from), ``ground`` (the door's foot)
+    and ``height``, the door must also stand on the wall itself: a measured wall can
+    be low, stepped or sloping at the top, and the face's extent is only its outline's
+    box. Where the door would stick out of the wall in its own bay, the nearest bay
+    of the face where it fits is taken, and None is returned if there is none."""
     face = None if fit is None else balcony_mod.front_face(fit, door_edge)
     if face is None or not face.bays:
         return None
@@ -93,14 +118,27 @@ def place(
     mid = (door_edge[0] + door_edge[2]) / 2 * face.along[0] + (
         door_edge[1] + door_edge[3]
     ) / 2 * face.along[1]
-    i = min(max(int((mid - face.lo) // bay), 0), face.bays - 1)
-    b0 = face.lo + i * bay
+    first = min(max(int((mid - face.lo) // bay), 0), face.bays - 1)
     glass = pattern in GLASS_PATTERNS
     w = min(DOUBLE_WIDTH_M if glass else width, bay - 2 * BAY_GAP_M)
     if w <= 0:
         return None
-    c = b0 + bay / 2
-    return Placement(face, c - w / 2, c + w / 2, b0, b0 + bay, glass)
+
+    def at(i: int) -> Placement:
+        b0 = face.lo + i * bay
+        c = b0 + bay / 2
+        return Placement(face, c - w / 2, c + w / 2, b0, b0 + bay, glass)
+
+    if walls is None or ground is None or height is None:
+        return at(first)
+    outline = _face_outline(face, walls)
+    tall = DOUBLE_HEIGHT_M if glass else height
+    for i in sorted(range(face.bays), key=lambda i: (abs(i - first), i)):
+        p = at(i)
+        leaf = shapely.box(p.s0, ground, p.s1, ground + tall)
+        if outline.intersection(leaf).area >= ON_WALL_SHARE * leaf.area:
+            return p
+    return None
 
 
 def _quad(face: walls_mod.WallFace, s0: float, s1: float, d: float, z0: float, z1: float) -> Any:
@@ -130,15 +168,53 @@ def door_triangles(
 
 
 def bay_panel(
-    p: Placement, ground: float, base: float, storey_top: float
+    p: Placement,
+    ground: float,
+    base: float,
+    storey_top: float,
+    *,
+    walls: FloatArray | None = None,
+    door_top: float | None = None,
 ) -> tuple[FloatArray, FloatArray]:
-    """The door's bay drawn again as plain wall (2, 3, 3), from the lower of ``ground``
+    """The door's bay drawn again as plain wall (k, 3, 3), from the lower of ``ground``
     and ``base`` to ``storey_top`` (the head of the ground storey), and its texture
-    coordinates (2, 3, 2): the bay's own cell of the facade texture, squeezed into the
-    part below the window (:data:`PLAIN_V`), so it carries the wall's own render."""
-    z0, z1 = min(ground, base), min(storey_top, p.face.top)
-    tris = np.asarray(_quad(p.face, p.bay0, p.bay1, PANEL_PROUD_M, z0, z1), dtype=float)
-    tris = tris.reshape(-1, 3, 3)
+    coordinates (k, 3, 2): the bay's own cell of the facade texture, squeezed into the
+    part below the window (:data:`PLAIN_V`), so it carries the wall's own render.
+
+    With ``walls`` (the triangles the fit was made from) the plain wall is the face's
+    own triangles cut to the bay, so it never reaches past a low, stepped or sloping
+    wall top; without, it is the bay's rectangle up to the face's highest point. With
+    ``door_top`` it reaches at least :data:`PANEL_OVER_DOOR_M` above the door's head,
+    for a door taller than the fit's ground storey."""
+    z0, z1 = min(ground, base), storey_top
+    if door_top is not None:
+        z1 = max(z1, door_top + PANEL_OVER_DOOR_M)
+    z1 = min(z1, p.face.top)
+    if walls is None:
+        tris = np.asarray(_quad(p.face, p.bay0, p.bay1, PANEL_PROUD_M, z0, z1), dtype=float)
+        tris = tris.reshape(-1, 3, 3)
+    else:
+        f = p.face
+        bay = shapely.box(p.bay0, z0, p.bay1, z1)
+        o = f.offset + PANEL_PROUD_M
+        pieces: list[list[tuple[float, float, float]]] = []
+        for tri in walls[f.triangles]:
+            ts = tri[:, 0] * f.along[0] + tri[:, 1] * f.along[1]
+            part = shapely.Polygon(np.stack([ts, tri[:, 2]], axis=-1)).intersection(bay)
+            for poly in shapely.get_parts(part):
+                if poly.geom_type != "Polygon" or poly.area < 1e-6:
+                    continue
+                ring = np.asarray(shapely.geometry.polygon.orient(poly, 1.0).exterior.coords)[:-1]
+                pts = [
+                    (s * f.along[0] + o * f.normal[0], s * f.along[1] + o * f.normal[1], z)
+                    for s, z in ring
+                ]
+                pieces += [[pts[0], pts[k], pts[k + 1]] for k in range(1, len(pts) - 1)]
+        tris = np.asarray(pieces, dtype=float).reshape(-1, 3, 3)
+        if len(tris):  # wound outwards, as the wall is
+            n = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+            back = n[:, 0] * f.normal[0] + n[:, 1] * f.normal[1] < 0
+            tris[back] = tris[back][:, ::-1]
     s = tris[..., 0] * p.face.along[0] + tris[..., 1] * p.face.along[1]
     uv = np.zeros((len(tris), 3, 2))
     uv[..., 0] = (s - p.bay0) / (p.bay1 - p.bay0)

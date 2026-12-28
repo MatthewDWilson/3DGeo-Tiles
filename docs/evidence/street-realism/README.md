@@ -271,7 +271,7 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Porches, without and with](porches/pairs.jpg)
 
-- `porches/doors-corrected.jpg`: the owner's corrections (ADR 0143 amendment). Left 0.224.0; right corrected, built from the branch `h17-canopy-height` on 28 December 2026. Rows 1 to 4 are canopies, row 5 a veranda. Same site, pack and viewpoints; validator 0 errors, 0 warnings.
+- `porches/doors-corrected.jpg`: the owner's corrections (ADR 0143 amendment). Left 0.224.0; right corrected, built from the branch `h17-canopy-height` on 28 December 2026. ROWS_PLACEHOLDER Same site and pack, seen from in front of each door; validator 0 errors, 0 warnings.
 
 ![Doors and porches, before and after](porches/doors-corrected.jpg)
 
