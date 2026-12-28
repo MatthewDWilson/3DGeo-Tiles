@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.242.1] — 2026-12-29
+
+- Documentation: ADR 0138 (plain parapets on class looks) marked accepted and shipped, with the trial pack's values and the Basel trial build. No code or output changes.
+
 ## [0.242.0] — 2026-12-29
 
 - Kinds of library model (ADR 0132 amendment; owner, hub #65): each model in `models.json` may say it is a shrub, a grass or a ground cover, and a tree record is drawn as one of those only where the new `plants` table in `taxa.json` (1.28.0) names it. Groundwork for the small-plant models: every name resolves as before, and no product changes. The library check rejects a `plants` entry with a missing, tree or unlisted model. No library model changes.
