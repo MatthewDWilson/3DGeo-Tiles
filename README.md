@@ -67,6 +67,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 
 | Path | Purpose |
 |---|---|
+| [`docs/PRODUCTS.md`](docs/PRODUCTS.md) | What is in a product: every file, column and value |
 | `docs/METHODS.md` | Methods, parameters and the code that implements them |
 | `docs/ADD-A-LOCATION.md` | How to build for your own area |
 | `docs/catalogue/` | What a product contains, layer by layer, with example renders (buildings, vegetation) |
