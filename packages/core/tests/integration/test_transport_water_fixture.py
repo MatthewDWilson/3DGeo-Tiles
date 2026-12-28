@@ -207,9 +207,12 @@ def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: 
     res = default_pipeline().run(ctx)
     rebuilt = {n for n, r in res.items() if not r.skipped}
     # citymodel (ADR 0054) follows its upstream stages, but is off by default: a no-op.
-    # context (ADR 0072) reads the transport and water companions.
+    # context (ADR 0072) reads the transport and water companions. barriers, furniture
+    # and groundcover hash only their own style sections, plus the style's id, version
+    # and global seed, which their placement uses (0.243.0): a new id and seed rerun them.
     assert rebuilt == {
-        "transport", "water", "context", "buildings", "vegetation", "citymodel", "tiles"
+        "transport", "water", "context", "buildings", "vegetation", "citymodel", "tiles",
+        "barriers", "furniture", "groundcover",
     }  # fmt: skip
     assert res["citymodel"].outputs["enabled"] is False
     for name in ("prepare", "features", "terrain"):

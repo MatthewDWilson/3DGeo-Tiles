@@ -2,6 +2,10 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.37.0]
+
+- Taxa 1.27.0: genus fixes for 25 names that OpenStreetMap trees carry in the `genus` tag but that are not genera, found by extending the QLever tag survey (26 Dec 2026) to the 300 most-tagged values. Common names: Mango, Birch, Linden, Basswood, Ash, Elm, Walnut, Chestnut, Beech, Fir, Cottonwood, Poplar, Mulberry and Mullberry, German *Apfel*, French *Chêne*, Portuguese *Coqueiro* and *Jambalão*, and Pindo. Misspellings: *Thuya*, *Cypressus*. Segregate genera, mapped to the library's genus: *Hesperotropsis* to *Hesperocyparis*, *Hedlundia* and *Scandosorbus* to *Sorbus*, *Macromeles* to *Malus*. About 3,900 tagged trees that resolved to nothing now get their genus's model or form. Ambiguous names (Cedar, *Kastanie*, *Palmera*) are left alone. No model changes.
+
 ## [1.36.0]
 
 - **Top-100 genera, batch C** (owner, hub #41: models for the 100 genera most tagged on OpenStreetMap trees). Six more genera that had no model, each with a medium and a small EZ-Tree model (seed 12345), species-true textures and a sourced form report. Side-view leaf cover is the corrected measure (1 cm pixels at true height, texels with alpha ≥ 0.5, row envelope). Several are Santiago de Chile street trees. The she-oaks (*Casuarina* and *Allocasuarina*) were left out after the gallery review: flat branchlet cards read as slabs, so they wait for the fine-needle form (owner, hub #65, 28 Dec 2026); their name fixes are in taxa 1.26.0. OSM tag counts are from the QLever survey (26 Dec 2026).

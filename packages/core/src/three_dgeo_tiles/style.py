@@ -148,10 +148,15 @@ class Style:
     def sha256(self) -> str:
         return hashlib.sha256(canonical(self.doc).encode()).hexdigest()
 
-    def section_sha256(self, keys: tuple[str, ...]) -> str:
+    def section_sha256(self, keys: tuple[str, ...], seeded: bool = True) -> str:
         """Hash of only these top-level sections (a stage that reads only them is not
-        rebuilt when the rest of the profile changes)."""
-        part = {k: self.doc.get(k) for k in sorted(keys)}
+        rebuilt when the rest of the profile changes). With ``seeded`` (the default) the
+        profile's ``id``, ``version`` and ``global_seed`` are included too: :meth:`seed`
+        and the recorded ``style_profile`` (:attr:`ref`) depend on them, so a version
+        bump must rebuild a stage that draws from them. A stage that uses neither (the
+        terrain, seeded by ``ground.seed``) passes ``seeded=False``."""
+        extra = {"id", "version", "global_seed"} if seeded else set()
+        part = {k: self.doc.get(k) for k in sorted({*keys, *extra})}
         return hashlib.sha256(canonical(part).encode()).hexdigest()
 
     def seed(self, feature_id: str) -> int:
