@@ -2,12 +2,20 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.245.0] — 2026-12-29
+## [0.246.0] — 2026-12-29
 
 - Fourteen Italian regional building style packs (workstream I). Building style library 0.43.0:
   - All twenty regions in fourteen packs, 439 new looks, from the `ita-country` looks recoloured and reweighted per region plus the regions' own looks.
   - Storeys, structure and age from the Istat 2011 census for each region; finishes, roofs and colours are judgement, not yet checked against photographs.
   - `--style auto` now picks them by ISO 3166-2 region. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.245.0] — 2026-12-29
+
+- Tree library 1.38.0, the first small plants beyond the grass tufts (ADR 0132, second amendment; owner, hub #65): 7 grass models (pīngao, spinifex, deergrass, kikuyu, paspalum), 22 garden shrubs, hedge plants and succulents, and 18 low versions of the larger shrubs. All are generated in code, at real sizes, with flowers and seed heads shown only in season. No shrub appears in a product until a placement asks for it. An inventory record of one of the new grasses is now drawn as its tuft (taxa 1.29.0). The existing models are unchanged.
+
+## [0.244.1] — 2026-12-29
+
+- Documentation: a getting started guide (`docs/GETTING-STARTED.md`), run from start to finish on the Kaiapoi sample, with a source profile that reads the sample files; and an index of the decision records by topic (`docs/decisions/README.md`). No code changes.
 
 ## [0.244.0] — 2026-12-29
 
