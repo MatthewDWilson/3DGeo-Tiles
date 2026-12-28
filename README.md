@@ -76,6 +76,8 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the pipeline works: stages, caching, seeds, and where the code is |
 | `docs/METHODS.md` | Methods, parameters and the code that implements them |
 | `docs/ADD-A-LOCATION.md` | How to build for your own area |
+| [`docs/EXTENDING.md`](docs/EXTENDING.md) | How to add a data source, tree, small plant or street furniture |
+| [`docs/ADD-A-STYLE-PACK.md`](docs/ADD-A-STYLE-PACK.md) | How to add a building style pack |
 | `docs/catalogue/` | What a product contains, layer by layer, with example renders (buildings, vegetation) |
 | `docs/reference/` | Data availability reference: open LiDAR, imagery and 3D buildings by country, and existing 3D building datasets and landmark models, with licences (corrections welcome) |
 | `docs/API.md` | Standalone service API |

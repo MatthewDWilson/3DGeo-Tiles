@@ -2,7 +2,7 @@
 
 A **style pack** says what the buildings of one region typically look like: wall and roof materials and colours, windows, doors, porches, balconies, sizes, and landmark looks for churches, castles and the like. The pipeline uses it to give each generated building a plausible look (ADR 0115). This guide is for anyone who wants a pack for their own region, or wants to improve one.
 
-The library already holds 214 packs: regional packs for 12 countries and country-wide packs for 128 more (`packages/core/src/three_dgeo_tiles/buildings/library/packs/`). Start from the nearest one.
+The library already holds regional packs for some countries and country-wide packs for many more (`packages/core/src/three_dgeo_tiles/buildings/library/packs/`). Start from the nearest one.
 
 | Case | What you write | Effort |
 |---|---|---|
@@ -14,7 +14,11 @@ The library already holds 214 packs: regional packs for 12 countries and country
 A pack is a **prior**, not a measurement. Every building still gets a generated facade. Where the orthophoto shows a roof's colour, that colour wins over the pack's.
 
 ## A. Use an existing pack
-Packs are opt-in: a build uses one only through a style chosen with `--style` (ADR 0079). Copy a style from `styles/` and name the pack in its `building` section:
+Packs are opt-in (ADR 0079). There are two ways to use them.
+
+**Let the build choose:** with `--style auto`, each building takes the pack for the place it stands in. Give the option to both `acquire` and `build`; see [ADD-A-LOCATION.md](ADD-A-LOCATION.md#choose-a-style).
+
+**Name one pack for the whole site.** Copy a style from `styles/` and name the pack in its `building` section:
 
 ```json
 "building": {
@@ -45,21 +49,27 @@ Then build with `--style path/to/my-style.json`. The pack id is the file name in
    - `units`: the codes, separated by `;`;
    - `distinct_because`: what sets the region apart, in one sentence;
    - `source_ids`: the sources behind it.
-2. **Copy the country pack** to `packs/<region_id>.json`, and set `id`, `region`, `name` and `description`.
-3. **Change what differs** from the country: usually the wall and roof materials and colours of houses, the share of each look, and the `no_lidar` storeys and roof forms.
+2. **Describe its buildings:** one row for each building class in `<ISO3>-classes.csv`, in the same folder. Then bring the joined tables (`regions.csv`, `classes.csv` and `sources.csv`) up to date:
+   ```bash
+   pixi run python scripts/catalogue/building_styles_join.py
+   ```
+   It reports any row that is missing or wrong.
+3. **Copy the country pack** (`<iso3>-country.json`) to `packs/<region_id>.json`. If the country has only regional packs, copy the nearest of those. Set `id`, `region`, `name` and `description`.
+4. **Change what differs** from the country: usually the wall and roof materials and colours of houses, the share of each look, and the `no_lidar` storeys and roof forms.
    - **Steep, deep roofs:** template roofs on buildings without LiDAR rise at most 6 m above the eaves before their pitch is lowered. Where your region's deep buildings really keep steep roofs, such as Black Forest farmhouses, set `no_lidar.<class>.max_ridge_rise_m` (2–25 m) and say why in `evidence.note`.
    - **Eaves:** give every look `roof.eaves_m`, the overhang in metres: 0 for flat roofs, about 1.2–1.4 m for Alpine chalets.
-4. **Keep the eight classes:**
+5. **Keep the eight classes:**
    - `detached_house`, `attached_house`, `apartment_block`;
    - `shop_office_lowrise`, `commercial_midrise`, `tower`;
    - `industrial_shed`, `farm_building`.
 
-   Each class needs at least one look. Five to seven per class is the aim, three to seven for towers. Buildings that are the same everywhere, such as curtain-wall towers and steel sheds, can take a shared look: `{"use": "intl-steel-portal-shed", "weight": 0.3}` (see `shared.json`).
-5. Add the region's looks to `catalogue/<region_id>.json`: a sentence per look and what stands behind it.
-6. Regenerate `geography.json`, which says where each pack applies, from the survey tables: `pixi run python scripts/catalogue/building_geography.py`. The check in **Checks** fails if two packs claim the same subdivision.
+   Each class needs five to seven looks, and towers three to seven. At least one house must have a plan that isn't a plain rectangle. The tests check both. Buildings that are the same everywhere, such as curtain-wall towers and steel sheds, can take a shared look: `{"use": "intl-steel-portal-shed", "weight": 0.3}` (see `shared.json`).
+   In `no_lidar`, also keep the entry for `outbuilding`.
+6. Add every look to `catalogue/<region_id>.json`: a sentence per look and what stands behind it.
+7. Regenerate `geography.json`, which says where each pack applies: `pixi run python scripts/catalogue/building_geography.py`. The tests fail if two packs claim the same subdivision. A pack that follows climate and not boundaries goes in `NOT_AUTO` in that script, and England's regions use GSS codes (`REGIONS`).
 
 ## D. A new country
-Write the survey page first: `docs/reference/building-styles/<ISO3>.md` and its tables (`<ISO3>-regions.csv`, `<ISO3>-classes.csv`, `<ISO3>-sources.csv`). The folder's `README.md` gives the method, and any existing country shows the form. Then write `<iso3>-country.json` as in C.
+Write the survey page first: `docs/reference/building-styles/<ISO3>.md` and its tables (`<ISO3>-regions.csv`, `<ISO3>-classes.csv`, `<ISO3>-sources.csv`). The folder's `README.md` gives the method, and any existing country shows the form. Then write `<iso3>-country.json` as in C. If the country isn't in `ALPHA2` in `scripts/catalogue/building_geography.py`, add it there first, or the script stops with a `KeyError`.
 
 ## Landmark looks
 A pack may give churches, castles, mosques and other landmarks their own look by OpenStreetMap tag, in `landmark_looks` (ADR 0133). A pack's entry overrides the library's generic one (`landmarks.json`, ADR 0136). For example, the Greece pack's `church-greek` overrides the generic church. Each entry has:
@@ -79,11 +89,13 @@ L=packages/core/src/three_dgeo_tiles/buildings/library
 $EDITOR $L/VERSION $L/CHANGELOG.md
 # 2. validate every pack against the schema and the cross-checks, and rewrite the lock
 pixi run python -m three_dgeo_tiles.buildings.packs --write-lock
-# 3. the pack tests
-pixi run pytest -q packages/core/tests/unit/test_style_packs.py packages/core/tests/unit/test_landmarks.py
+# 3. the pack tests (several minutes)
+T=packages/core/tests/unit
+pixi run pytest -q -n 4 $T/test_building_packs.py $T/test_building_style_survey.py \
+    $T/test_style_packs.py $T/test_landmarks.py $T/test_style_geography.py
 ```
 
-Step 2 stops with a message naming the pack, look and field if something is wrong, for example a weight sum that isn't 1, an unknown material, or a duplicate look id.
+Step 2 stops with a message naming the pack, look and field if something is wrong, for example a weight sum that isn't 1, an unknown material, or a duplicate look id. Step 3 checks more, such as the number of looks in each class and the survey tables. Write the lock again if you change anything after step 2.
 
 ## Look at the result
 - **Palette sheet:** every colour of every look, one row per look:
@@ -102,7 +114,7 @@ Step 2 stops with a message naming the pack, look and field if something is wron
 
 ## Send it as a pull request
 1. Fork the repository and make a branch.
-2. Commit the pack, its catalogue file, the library `VERSION`, `CHANGELOG.md` and `library.lock`, and any survey changes.
+2. Commit the pack, its catalogue file, `geography.json`, the library `VERSION`, `CHANGELOG.md` and `library.lock`, and the survey page and tables, including the joined ones.
 3. Open a pull request with:
    - which region and why;
    - what changed;
