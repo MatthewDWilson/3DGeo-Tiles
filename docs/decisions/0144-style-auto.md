@@ -41,7 +41,9 @@ the area from OpenStreetMap (ADR 0142, #261).
    2. ISO 3166-2 subdivision;
    3. the local ISO 3166-2 code (a French department, an Italian province);
    4. the country's pack;
-   5. none: the generic looks.
+   5. none: no pack. The building keeps the style's own generic appearance, as without
+      a pack, and records `pack_by: generic` with no `pack` or `look`. A landmark there
+      gets no landmark look either, since those come from a pack.
 
    A pack with `auto: false` in `geography.json` is never chosen. Two packs claiming the
    same code is an error in the library.
@@ -84,7 +86,9 @@ its walls. Limiting pitched templates by depth is a follow-up, not part of this 
 ## Consequences
 
 - An auto product mixes packs. Each building says which one it used.
-- A building outside every piece (a cell left out under ADR 0142's limit) gets the
-  generic looks with `pack_by: none`.
+- A building outside every piece (a cell left out under ADR 0142's limit) has no pack.
+  It keeps the style's generic appearance and records `pack_by: generic` (clarified
+  29 December 2026: "the generic looks" meant the style's own appearance, not the shared
+  `intl-*` looks of `shared.json`, which packs reference).
 - With Natural Earth, a building within a few hundred metres of a border can take the
   neighbour's pack.

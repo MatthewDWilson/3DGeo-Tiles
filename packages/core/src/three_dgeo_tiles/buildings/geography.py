@@ -8,7 +8,7 @@ is reached only by naming it. A building's codes come from the boundary pieces i
 representative point falls in (the OSM boundaries table, ADR 0142, or Natural Earth).
 
 The order: a GSS code, then the ISO 3166-2 subdivision, then the more local ISO 3166-2
-code, then the country's pack; a building matching none takes the shared generic looks.
+code, then the country's pack; a building matching none has no pack and keeps the style's generic appearance.
 """
 
 from __future__ import annotations
@@ -72,7 +72,7 @@ def choose(
     gss: str | None = None,
 ) -> tuple[str | None, str]:
     """``(pack id, pack_by)`` for a building's codes; ``(None, "generic")`` when none
-    matches, so the building takes the shared generic looks."""
+    matches: no pack, so the building keeps the style's generic appearance."""
     if gss and gss in index.gss:
         return index.gss[gss], "gss"
     if iso3166_2 and iso3166_2 in index.subdivision:
