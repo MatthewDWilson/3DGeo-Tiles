@@ -27,13 +27,13 @@ The owner decided (hub #65, 28 December):
   - the changelog;
   - the library's own checks.
 - **Release assets hold the files:**
-  - one archive per model and model version, for example `oak_medium-1.2.0.zip`, holding its `.json` and `.glb` parts;
+  - one archive per model and model version, for example `oak_medium-1.2.0.zip`, holding its `.json` and the `.bin` parts it lists;
   - one asset per texture, named by its sha256, shared by every model that uses it;
   - the catalogue itself (`models.json`, `taxa.json`) as an asset of each release.
 
   A library release lists every model, texture and catalogue asset with its version, sha256 and full download address (`library-lock.json`). It adds assets only for files that changed.
 - **A model's digest** (`model_sha256`) is the sha256 of a canonical JSON document (sorted keys, no whitespace) listing:
-  - the sha256 of every file the model draws with: its `.json`, its `.glb` parts, and every texture it uses (leaf and bark cards, blossom cards, flowers);
+  - the sha256 of every file the model draws with: its `.json`, the `.bin` parts it lists, and every texture it uses (leaf and bark cards, blossom cards, flowers);
   - its catalogue fields that change what is drawn: `leaf`, `bark`, `blossom_card`, `crown_palette`, `flower`, `foliage_normals`. The schema names this list, and a test checks that every catalogue field is either in it or marked as not drawn.
 
   For generated models, the files are the generator's output, built deterministically at release time. So a change to a generator's code shows up in the digest too.
