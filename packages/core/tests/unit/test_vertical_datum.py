@@ -75,3 +75,25 @@ def test_the_gdal_probe_passes_with_grids(basel: None) -> None:
     x, y = vertical.source_point("EPSG:2056+5728", 393937.0, 5271663.0)
     assert 2_600_000 < x < 2_620_000 and 1_260_000 < y < 1_280_000
     assert -0.6 < vertical.verify_gdal("EPSG:2056+5728", x, y) < -0.4
+
+
+def test_a_source_in_the_build_datum_keeps_its_heights_with_the_grids_on(
+    basel: None, tmp_path: Path
+) -> None:
+    """The Basel seam stop (ADR 0145): with the grids on PROJ's path, a 2D source warped
+    to the compound CRS lost the geoid height (-49 m). Same-datum sources stay as they are."""
+    from osgeo import gdal
+
+    from three_dgeo_tiles.prepare.rasters import warp_elevation
+
+    vertical.use_grids()
+    src = tmp_path / "glo.tif"
+    ds = gdal.GetDriverByName("GTiff").Create(str(src), 50, 50, 1, gdal.GDT_Float32)
+    ds.SetGeoTransform((394000, 10, 0, 5272500, 0, -10))  # UTM 32N at Basel
+    ds.GetRasterBand(1).WriteArray(np.full((50, 50), 250.0, np.float32))
+    ds = None
+    out = tmp_path / "out.tif"
+    warp_elevation([str(src)], out, (394100.0, 5272100.0, 394400.0, 5272400.0), 10.0)
+    got = gdal.Open(str(out))
+    a = got.GetRasterBand(1).ReadAsArray()
+    assert float(np.median(a[a > 0])) == pytest.approx(250.0, abs=0.01)

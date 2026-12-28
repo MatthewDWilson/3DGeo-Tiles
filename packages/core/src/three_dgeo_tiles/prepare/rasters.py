@@ -53,15 +53,20 @@ def warp_elevation(
     foreign = _foreign_source(sources[0]) if sources else None
     if foreign is not None:
         src_srs, src_nodata = foreign
+    # Only a source named in another datum is converted vertically (ADR 0145). Others
+    # are warped to the horizontal CRS alone: a 2D source to the compound CRS reads as
+    # ellipsoidal heights once PROJ finds the geoid grid, and loses the geoid height
+    # (Basel: -49 m after the Swiss conversion had put the grids on PROJ's path).
+    dst_srs = crs.horizontal_crs()
     if given is not None:  # ADR 0145: a compound CRS to convert from, datum included
-        src_srs = given
+        src_srs, dst_srs = given, crs.region().processing_crs
     opts = gdal.WarpOptions(
         format="COG",
         outputBounds=bounds,
         xRes=res,
         yRes=res,
         srcSRS=src_srs,
-        dstSRS=crs.region().processing_crs,
+        dstSRS=dst_srs,
         outputType=gdal.GDT_Float32,
         resampleAlg="bilinear",
         srcNodata=src_nodata,
