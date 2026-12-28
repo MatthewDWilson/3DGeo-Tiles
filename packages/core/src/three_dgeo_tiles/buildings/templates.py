@@ -20,7 +20,7 @@ runs along the longer side. Triangles are wound anticlockwise seen from outside.
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -476,3 +476,123 @@ def placed_solid(
     return Template(
         place(t.walls), place(t.roof), ground_m + t.eaves_m, ground_m + t.height_m, t.form
     )
+
+
+#: Rectangle edges in :meth:`RectFit.corners` order: local south, east, north, west.
+EDGES = ("s", "e", "n", "w")
+#: An overhang is at most this share of the rectangle's depth (ADR 0115 amendment).
+MAX_OVERHANG_SHARE = 1.0 / 3.0
+#: Forms drawn without an overhang: a flat roof, and sawtooth glazing.
+NO_OVERHANG_FORMS = frozenset({"flat", "sawtooth"})
+
+
+@dataclass(frozen=True)
+class Overhang:
+    """A template roof's overhang (ADR 0115 amendment): ``strips``, the extra roof
+    triangles past the walls (k, 3, 3), wound to face up and out; ``overhang_m`` and
+    ``kinds`` per rectangle edge in :data:`EDGES` order. A kind is ``eaves`` (the roof's
+    low edge), ``verge`` (a sloping edge over a gable), ``party`` (against a neighbour,
+    no overhang) or ``none`` (a flat roof, or no roof edge there)."""
+
+    strips: FloatArray
+    overhang_m: tuple[float, float, float, float]
+    kinds: tuple[str, str, str, str]
+
+
+def _on_edges(v: Any, hx: float, hy: float, tol: float = 1e-9) -> set[int]:
+    out = set()
+    if abs(v[1] + hy) < tol:
+        out.add(0)
+    if abs(v[0] - hx) < tol:
+        out.add(1)
+    if abs(v[1] - hy) < tol:
+        out.add(2)
+    if abs(v[0] + hx) < tol:
+        out.add(3)
+    return out
+
+
+def overhang(
+    t: Template,
+    width_m: float,
+    depth_m: float,
+    eaves_overhang_m: float,
+    party: Sequence[bool] = (False, False, False, False),
+) -> Overhang:
+    """The overhang of a template ``t`` built by :func:`template` on ``width_m`` by
+    ``depth_m`` (local coordinates, ``width_m >= depth_m``): every roof plane is carried
+    ``eaves_overhang_m`` past each wall it meets, at most a third of the depth, and not
+    past an edge marked in ``party``. Each strip lies in its roof plane, so the eaves
+    drop below the wall top, and a verge stays at the gable's slope. Corner points are
+    shared between strips of one plane, and planes meeting at a hip agree there when
+    their overhangs and pitches are equal."""
+    hx, hy, e = width_m / 2.0, depth_m / 2.0, t.eaves_m
+    o = min(max(float(eaves_overhang_m), 0.0), MAX_OVERHANG_SHARE * depth_m)
+    if t.form in NO_OVERHANG_FORMS or o <= 0.0:
+        kinds = tuple("party" if p else "none" for p in party)
+        return Overhang(np.zeros((0, 3, 3)), (0.0, 0.0, 0.0, 0.0), kinds)  # type: ignore[arg-type]
+    per = [0.0 if p else o for p in party]
+    seen: dict[int, set[str]] = {k: set() for k in range(4)}
+    strips: list[list[Any]] = []
+    for tri in t.roof:
+        p0, p1, p2 = (np.asarray(v, dtype=np.float64) for v in tri)
+        n = np.cross(p1 - p0, p2 - p0)
+        if n[2] <= 1e-12:  # not a roof plane facing up
+            continue
+
+        def moved(v: Any, n: Any = n, p0: Any = p0) -> tuple[float, float, float]:
+            x, y = float(v[0]), float(v[1])
+            on = _on_edges(v, hx, hy)
+            x += (per[1] if 1 in on else 0.0) - (per[3] if 3 in on else 0.0)
+            y += (per[2] if 2 in on else 0.0) - (per[0] if 0 in on else 0.0)
+            z = p0[2] - (n[0] * (x - p0[0]) + n[1] * (y - p0[1])) / n[2]
+            return (x, y, float(z))
+
+        for a, b in ((p0, p1), (p1, p2), (p2, p0)):
+            common = _on_edges(a, hx, hy) & _on_edges(b, hx, hy)
+            if not common or np.hypot(*(b - a)[:2]) < 1e-9:
+                continue
+            k = min(common)
+            kind = "eaves" if abs(a[2] - e) < 1e-9 and abs(b[2] - e) < 1e-9 else "verge"
+            seen[k].add(kind)
+            if per[k] <= 0.0:
+                continue
+            ta, tb = tuple(map(float, a)), tuple(map(float, b))
+            ma, mb = moved(a), moved(b)
+            strips += [[tb, ta, ma], [tb, ma, mb]]
+    kinds_l: list[str] = []
+    for k in range(4):
+        if party[k]:
+            kinds_l.append("party")
+        elif "eaves" in seen[k]:
+            kinds_l.append("eaves")
+        elif "verge" in seen[k]:
+            kinds_l.append("verge")
+        else:
+            kinds_l.append("none")
+    amounts = tuple(per[k] if kinds_l[k] in ("eaves", "verge") else 0.0 for k in range(4))
+    arr = np.asarray(strips, dtype=np.float64) if strips else np.zeros((0, 3, 3))
+    return Overhang(arr, amounts, tuple(kinds_l))  # type: ignore[arg-type]
+
+
+def placed_overhang(
+    fit: RectFit,
+    ground_m: float,
+    eaves_m: float,
+    form: str,
+    pitch_deg: float,
+    eaves_overhang_m: float,
+    party: Sequence[bool] = (False, False, False, False),
+) -> Overhang:
+    """:func:`overhang` for the template :func:`placed_solid` builds on ``fit``, with
+    the strips in the same place."""
+    t = template(fit.width_m, fit.depth_m, eaves_m, form, pitch_deg if form != "flat" else 25.0)
+    ov = overhang(t, fit.width_m, fit.depth_m, eaves_overhang_m, party)
+    if not len(ov.strips):
+        return ov
+    c, s = math.cos(fit.angle), math.sin(fit.angle)
+    out = ov.strips.copy()
+    out[..., 0] = fit.cx + c * ov.strips[..., 0] - s * ov.strips[..., 1]
+    out[..., 1] = fit.cy + s * ov.strips[..., 0] + c * ov.strips[..., 1]
+    out[..., 2] = ground_m + ov.strips[..., 2]
+    return Overhang(out, ov.overhang_m, ov.kinds)
