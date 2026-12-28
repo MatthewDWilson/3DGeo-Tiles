@@ -479,14 +479,34 @@ def procedural_height(
 #: mapped footprint (into a neighbour or the road); above it the building stays a block.
 TEMPLATE_MAX_OVERHANG = 0.08
 #: Version of the template wiring below; in the fingerprint only when a style names a pack.
-TEMPLATE_VERSION = "2"  # 2: the ridge cap (tpl_mod.fitted_pitch)
+TEMPLATE_VERSION = "3"  # 2: the ridge cap (tpl_mod.fitted_pitch); 3: the eaves overhang
 
 
-def template_mesh(t: tpl_mod.Template) -> TriMesh:
-    """A placed template's walls and roof as one mesh (no floor, like :func:`extrude`)."""
-    tris = np.concatenate([t.walls, t.roof]).reshape(-1, 3)
-    kind = np.asarray([WALL] * len(t.walls) + [ROOF] * len(t.roof))
+def template_mesh(t: tpl_mod.Template, strips: FloatArray | None = None) -> TriMesh:
+    """A placed template's walls and roof as one mesh (no floor, like :func:`extrude`),
+    with its overhang ``strips`` drawn as roof (ADR 0115 amendment)."""
+    roof = t.roof if strips is None or not len(strips) else np.concatenate([t.roof, strips])
+    tris = np.concatenate([t.walls, roof]).reshape(-1, 3)
+    kind = np.asarray([WALL] * len(t.walls) + [ROOF] * len(roof))
     return TriMesh(tris.astype(np.float64), np.arange(len(tris)).reshape(-1, 3), kind)
+
+
+#: A rectangle edge whose middle comes this close to another footprint is a party wall.
+PARTY_WALL_M = 0.5
+
+
+def party_edges(fit: tpl_mod.RectFit, others: BaseGeometry | None) -> tuple[bool, ...]:
+    """Which of the rectangle's edges (s, e, n, w) are party walls: the middle half of
+    the edge comes within :data:`PARTY_WALL_M` of ``others``."""
+    if others is None or others.is_empty:
+        return (False, False, False, False)
+    c = fit.corners()
+    out = []
+    for k in range(4):
+        a, b = c[k], c[(k + 1) % 4]
+        mid = shapely.LineString([a + 0.25 * (b - a), a + 0.75 * (b - a)])
+        out.append(bool(mid.distance(others) <= PARTY_WALL_M))
+    return tuple(out)
 
 
 def _look_of(style: Style, sc: Mapping[str, Any]) -> Mapping[str, Any] | None:
@@ -500,6 +520,12 @@ def _look_of(style: Style, sc: Mapping[str, Any]) -> Mapping[str, Any] | None:
             if lk.get("id") == look_id:
                 return dict(lk)
     return None
+
+
+def look_eaves_m(style: Style, sc: Mapping[str, Any]) -> float:
+    """The eaves overhang (m) of the look recorded in ``sc`` (``roof.eaves_m``), or 0."""
+    look = _look_of(style, sc)
+    return float(((look or {}).get("roof") or {}).get("eaves_m", 0.0))
 
 
 def template_parapet(style: Style, sc: Mapping[str, Any], fid: str) -> dict[str, Any] | None:
@@ -531,6 +557,7 @@ def pack_template(
     base: float,
     neighbour_m: float | None,
     why: str,
+    others: BaseGeometry | None = None,
 ) -> tuple[TriMesh, dict[str, Any]] | None:
     """An unobserved footprint as its pack's typical building (ADR 0115 step 3), or None
     when the pack's ``no_lidar`` has no entry for it (the caller keeps today's block).
@@ -551,9 +578,15 @@ def pack_template(
       :data:`templates.MIN_RECTANGULARITY` of its rectangle, or the rectangle would
       stand more than :data:`TEMPLATE_MAX_OVERHANG` outside it.
 
+    - **Overhang:** a pitched template's roof is carried past its walls by its look's
+      ``roof.eaves_m`` (:func:`templates.overhang`), except along a wall that touches
+      ``others`` (the neighbouring footprints: a party wall). The strips are drawn with
+      the roof; the solid, and so the city model, stays the walls' (ADR 0115 amendment).
+
     Returns the mesh and the record's new values; a template's ``roofer`` value (written
     to the companion as ``reconstruction_params``) becomes ``{"template": {form,
-    pitch_deg, eaves_m}}``, which the city model rebuilds the solid from."""
+    pitch_deg, eaves_m, overhang_m, overhang_kinds}}``: the city model rebuilds the solid
+    from the first three, and the facade detail reads the overhang per rectangle edge."""
     sc = json.loads(row["style_choices"]) if row.get("style_choices") else {}
     name, conf = sc.get("archetype"), sc.get("archetype_confidence")
     threshold = style.pack_min_confidence
@@ -621,11 +654,20 @@ def pack_template(
         rise = tpl_mod.roof_rise(fit, draw.form, pitch)
         eaves = tpl_mod.template_eaves(draw, neighbour_m, rise)
         t = tpl_mod.placed_solid(fit, base, eaves, draw.form, pitch)
-        mesh = template_mesh(t)
+        party = party_edges(fit, others)
+        ov = tpl_mod.placed_overhang(
+            fit, base, eaves, draw.form, pitch, look_eaves_m(style, sc), party
+        )
+        mesh = template_mesh(t, ov.strips)
         top = t.height_m
         choices["roof_pitch_deg"] = round(pitch, 3)
-        # exactly what the city model needs to rebuild this solid (citymodel.objects)
-        params = {"form": draw.form, "pitch_deg": pitch, "eaves_m": eaves}
+        # exactly what the city model needs to rebuild this solid (citymodel.objects),
+        # and the overhang per rectangle edge (s, e, n, w) for the facade detail
+        params = {
+            "form": draw.form, "pitch_deg": pitch, "eaves_m": eaves,
+            "overhang_m": [round(v, 3) for v in ov.overhang_m],
+            "overhang_kinds": list(ov.kinds),
+        }  # fmt: skip
         lowered = f", lowered from {draw.pitch_deg:.0f}° to fit" if pitch_fitted else ""
         values = {
             "lod": "LoD2",
@@ -2459,6 +2501,11 @@ class BuildingsStage:
                 for r in records
                 if r["height_source"] != "not_observed" and r.get("height_m")
             ]
+            # every footprint of the build, for the party walls of templates
+            fp_rows = [r for r in records] + [r for r, _ in pending_procedural]
+            fp_geoms = np.asarray([r["geometry"] for r in fp_rows], dtype=object)
+            fp_ids = [r["feature_id"] for r in fp_rows]
+            fp_tree = shapely.STRtree(fp_geoms)
             for row, roof in pending_procedural:
                 fp = row["geometry"]
                 # ADR 0115 step 3: with a pack, its typical building for that class; under
@@ -2476,8 +2523,18 @@ class BuildingsStage:
                 # weaker evidence than the pack's storeys
                 c = fp.centroid
                 near = any(math.hypot(x - c.x, y - c.y) <= radius for x, y, _ in observed)
+                others = None
+                if no_lidar:  # ADR 0115 amendment: party walls get no overhang
+                    near_fp = [
+                        fp_geoms[int(j)]
+                        for j in fp_tree.query(fp, predicate="dwithin", distance=2.0)
+                        if fp_ids[int(j)] != row["feature_id"]
+                    ]
+                    others = shapely.union_all(near_fp) if near_fp else None
                 made = (
-                    pack_template(r_style, no_lidar, row, base, height if near else None, why)
+                    pack_template(
+                        r_style, no_lidar, row, base, height if near else None, why, others
+                    )
                     if no_lidar
                     else None
                 )
