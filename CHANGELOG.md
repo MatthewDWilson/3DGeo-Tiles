@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.240.0] — 2026-12-29
+
+- Fix: a DEM or DSM made from several source tiles kept only the first tile (a regression in 0.233.0, partial LiDAR). `gdalwarp -of VRT` reads only its first source, so a full Kaiapoi build stopped with 73.75% nodata, and a site whose first tile covered almost all the AOI would have kept a strip of nodata. The tiles are now mosaicked (`gdal.BuildVRT`) before the warp. The prepare stage's algorithm version goes to 4, so a prepare made by 0.233.0–0.238.0 is not reused. Found by the workstream H agent.
+
 ## [0.239.0] — 2026-12-29
 
 - Soffit and fascia under a template roof's overhang (workstream H, ADR 0147; with the Phase 2 agent's overhang, ADR 0115 amendment): in textured near tiles each overhang is closed from below by a raked soffit and gets a 0.18 m fascia, or a bargeboard on a verge, in the trim tone. Basel: 561 of 2,013 buildings, 11,528 triangles, buildings layer +3.4%. Drawing only; default products have no templates and are unchanged. Builds with a style pack rebuild the buildings stage once.

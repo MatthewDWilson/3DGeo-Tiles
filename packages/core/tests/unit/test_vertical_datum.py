@@ -97,3 +97,27 @@ def test_a_source_in_the_build_datum_keeps_its_heights_with_the_grids_on(
     got = gdal.Open(str(out))
     a = got.GetRasterBand(1).ReadAsArray()
     assert float(np.median(a[a > 0])) == pytest.approx(250.0, abs=0.01)
+
+
+def test_several_source_tiles_are_all_warped(basel: None, tmp_path: Path) -> None:
+    """gdalwarp -of VRT reads only its first source: a DEM from two tiles lost the
+    second (Kaiapoi: 73.75% nodata after 0.233.0). Both halves must arrive."""
+    from osgeo import gdal
+
+    from three_dgeo_tiles.prepare.rasters import warp_elevation
+
+    paths = []
+    for k, (x0, z) in enumerate([(394000, 100.0), (394250, 200.0)]):
+        p = tmp_path / f"t{k}.tif"
+        ds = gdal.GetDriverByName("GTiff").Create(str(p), 25, 50, 1, gdal.GDT_Float32)
+        ds.SetGeoTransform((x0, 10, 0, 5272500, 0, -10))
+        ds.GetRasterBand(1).WriteArray(np.full((50, 25), z, np.float32))
+        ds = None
+        paths.append(str(p))
+    out = tmp_path / "out.tif"
+    warp_elevation(paths, out, (394100.0, 5272100.0, 394400.0, 5272400.0), 10.0)
+    got = gdal.Open(str(out))
+    a = got.GetRasterBand(1).ReadAsArray()
+    assert (a > 0).all()
+    assert float(a[:, 0].mean()) == pytest.approx(100.0, abs=0.5)
+    assert float(a[:, -1].mean()) == pytest.approx(200.0, abs=0.5)
