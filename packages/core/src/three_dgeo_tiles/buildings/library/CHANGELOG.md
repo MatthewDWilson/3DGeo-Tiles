@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.44.0 — 2026-12-29
+
+- **Eight Japanese regional packs** covering all 47 prefectures (opt-in through `--style`, or chosen by `--style auto` from the ISO 3166-2 prefecture code), all 0.1.0, 258 new looks: `jpn-hokkaido`, `jpn-tohoku`, `jpn-kanto`, `jpn-chubu`, `jpn-kinki`, `jpn-chugoku-shikoku`, `jpn-kyushu` and `jpn-okinawa`. Each copies the `jpn-country` looks under regional ids in the region's palettes, moves tile roofs to metal where new roofs are mostly metal (Hokkaido, Tohoku, the highlands), reweights them from the 2023 Housing and Land Survey and adds the region's own looks: Hokkaido's snow-holding flat roofs and gambrel barns, Tohoku's L-plan farmhouses, Tokyo's three-storey houses, Hokuriku's black-glazed tile and the gassho farmhouses, Kyoto machiya, red Sekishu tile, Kyushu's single-storey hipped houses, Okinawa's flat-roofed concrete and red-tile houses. Survey: JPN.md "Regional packs". Material shares of the stock and most colours are judgement, not yet checked against photographs. `jpn-country` is unchanged.
+
 ## 0.41.0 — 2026-12-29
 
 - **Plain parapets, first trial pack** (ADR 0138): `nzl-canterbury` 0.4.0 gives six shop and apartment looks a plain parapet on a share of their template buildings.

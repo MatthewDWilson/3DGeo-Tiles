@@ -1,7 +1,7 @@
 {
  "files": {
-  "VERSION": "b9e1ffbf82a85d39b478e2687066db201e7cf26be2629a20db4f11cc534a67d3",
-  "geography.json": "cc5374955cbeea74b01308713725379162911f85c7f96e95d6c3ef91958642b9",
+  "VERSION": "2e67466499d10d356b662dee575193faed47851ad2cd230d762d2d5b4231118f",
+  "geography.json": "17225428efa5459e91264f7e6cb79dc72f37cd4f64b27004bff5e3704f2f3af8",
   "landmarks.json": "09507b85c55268557f7fa1662a65ddd1bf843494acde9e6cd8bd49821d623d00",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
@@ -134,7 +134,15 @@
   "packs/ita-country.json": "16e499cc9766a99fc8531eb928ddde86bff220d62456a0594f3febc8ffe71381",
   "packs/jam-country.json": "590180b55333c8596bc31b1a020d1bbb215d1f3f30f0d40ddfc46b787dfc73eb",
   "packs/jor-country.json": "3f8726998db9743102f10843bf316e5f46ba1643e50c7161f10842b45399dd55",
+  "packs/jpn-chubu.json": "e3d78a4b456f4eddce6d22da5993d9a9a82580ad42eff8d44d89a8890ca857b0",
+  "packs/jpn-chugoku-shikoku.json": "832efb95aa25a067e7bab47a1c2131c5d5a7ce9cce21f2d6fb2b08288fac2d42",
   "packs/jpn-country.json": "39a6599c8b48d15dd3258078881785af333517381fa134a9812cc14c890e8b89",
+  "packs/jpn-hokkaido.json": "1146a20c1acd92fa1a4716a284f7718d2726f009d5ff254fc0f878ad3b940074",
+  "packs/jpn-kanto.json": "d2b2cbac3ee9c5e5bba75d7ebbc920a28a3dbe24b3fd2c7bcd5b84c16cf1a253",
+  "packs/jpn-kinki.json": "fe91a41a939c620e0c7d1af19799b53eb984b5480135582ea121bcbc97a2dc1a",
+  "packs/jpn-kyushu.json": "2fd69943239d256b69c8074eacabc5c76a8f4d03287f5a947c1ebf3d248f3704",
+  "packs/jpn-okinawa.json": "5b2d7e48bc92adfb3b033757f1c90c9cfccafb5fa0f1c419fb3809bc963511c5",
+  "packs/jpn-tohoku.json": "9777dfa9c4d2ffc31082e3a64b96d02df7422af399bed5003d2f185c2f197aab",
   "packs/kaz-country.json": "d83932a6d5d01452fe1d9a9b08c05711cd42a523ea8882abf6d92160d6f4b617",
   "packs/ken-country.json": "971a5961f33df5e953e659c5b1e35142b13b5b24b5aae476b4b8f0dd98c35c12",
   "packs/kgz-country.json": "63d63d9263513959ff58ac4e04bcc80548f849cdb3775766b75b2e9af8c7073d",
@@ -232,5 +240,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.41.0"
+ "version": "0.44.0"
 }
