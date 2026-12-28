@@ -106,9 +106,11 @@ def test_a_glazed_front_gets_a_glass_double_door() -> None:
 
 def test_glass_and_frame_take_the_glazings_tones() -> None:
     glass, frame = door.glass_colours((200, 200, 200, 255), 0.6)
-    assert frame == (172, 172, 172, 255)  # the mullions: 0.86 of the wall colour
+    # the texture's values as linear light, since the door has no texture of its own
+    assert frame == (round(200 * door._linear(0.86)),) * 3 + (255,)
+    assert glass[1] == round(200 * door._linear(1 - 0.9 * 0.6))
     assert glass[3] == 255 and glass[0] < glass[1] < glass[2] < frame[0]  # dark, cool
-    assert glass[1] == round(200 * (1 - 0.9 * 0.6))
+    assert door._linear(1.0) == pytest.approx(1.0) and door._linear(0.0) == 0.0
 
 
 def test_a_narrow_bay_makes_the_door_narrower() -> None:

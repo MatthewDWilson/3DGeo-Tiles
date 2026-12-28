@@ -29,7 +29,7 @@ from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 
 #: Bump when the drawing changes, so the buildings fingerprint moves.
-DOOR_VERSION = "3"  # 3: the door in a bay, replacing its window; glass double doors
+DOOR_VERSION = "4"  # 3: the door in a bay, replacing its window; glass double doors
 
 #: The bay's plain wall stands this far proud of the wall (m); the door at least this
 #: far in front of that, so that neither flickers against the facade at a distance.
@@ -147,18 +147,28 @@ def bay_panel(
     return tris, uv
 
 
+def _linear(v: float) -> float:
+    """An sRGB value (0 to 1) as linear light."""
+    return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+
+
 def glass_colours(
     wall_rgba: Any, contrast: float
 ) -> tuple[tuple[int, int, int, int], tuple[int, int, int, int]]:
-    """The glass and frame colours of a glass door on a wall of ``wall_rgba``: the
-    facade texture's pane (brightness ``1 - contrast``, slightly cool) and mullion
-    (:data:`FRAME_BRIGHTNESS`) times the wall colour, as the texture is drawn."""
+    """The glass and frame colours of a glass door on a wall of ``wall_rgba``, to match
+    the glazing beside it: the wall colour times the facade texture's pane (brightness
+    ``1 - 0.9 * contrast``, slightly cool) and mullion (:data:`FRAME_BRIGHTNESS`).
+
+    The wall is drawn as its vertex colour times the texture, and a glTF texture is
+    sRGB while a vertex colour is linear. The door has no texture, so the texture's
+    values are made linear here before they multiply the wall colour."""
     r, g, b = (float(v) for v in wall_rgba[:3])
     k = 1.0 - 0.9 * float(contrast)
     glass = tuple(
-        round(min(c * k * t, 255.0)) for c, t in zip((r, g, b), (0.95, 1.0, 1.08), strict=True)
+        round(c * _linear(min(k * t, 1.0)))
+        for c, t in zip((r, g, b), (0.95, 1.0, 1.08), strict=True)
     )
-    frame = tuple(round(c * FRAME_BRIGHTNESS) for c in (r, g, b))
+    frame = tuple(round(c * _linear(FRAME_BRIGHTNESS)) for c in (r, g, b))
     return (*glass, 255), (*frame, 255)  # type: ignore[return-value]
 
 
