@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.222.0] — 2026-12-28
+
+- Balconies on the street front (workstream H, ADR 0139; the second part of facade detail): a building whose look has a `balcony.share` draws, on its own stream, whether it has balconies, and they are drawn on the door's wall face, one to a window bay on each upper storey (one over the door on a house), open or enclosed. Near textured tiles only; the mesh, the companion table and the city model are unchanged. The buildings fingerprint gains `balcony` only for a pack with such a look, so products that name a pack rebuild once; no shipped style names one.
+
 ## [0.221.0] — 2026-12-28
 
 - Crenellated parapets (workstream H, ADR 0137; the first part of facade detail): a landmark look's `parapet` (ADR 0133) is drawn as battlements along the level outer wall tops of flat roof parts, in the near building tiles, in the wall colour. At most 4,000 extra triangles a building. Drawing only: the building's mesh, height, companion row and city model are unchanged. The buildings fingerprint changes only for a pack whose landmark looks have a parapet; no shipped style names a pack.

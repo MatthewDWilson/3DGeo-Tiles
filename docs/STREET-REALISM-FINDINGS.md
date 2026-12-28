@@ -722,6 +722,18 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Measure first:** the facade renderer gets the same before and after views and size table before any normal map is proposed to the owner.
 - **What the packs ask of the renderer** is listed in the building styles findings, `reference/building-styles/FINDINGS.md`, section 5: the contrasting base band, balconies, cladding patterns, a stone material generator, Sana'a's gypsum tracery, and the owner's two window rules (no window above the line where the roof slope begins unless it is whole, and no window against the front door). Those items are this workstream's to build.
 
+### Balconies (ADR 0139)
+
+- **What it does:** a building whose look has a `balcony.share` draws once whether it has balconies. They go on the door's wall face, on the upper storeys, one to a window bay (a house gets one over the door). Open ones are a slab with a solid rail; enclosed ones are a closed box. Near, textured tiles only; the mesh and the city model are unchanged.
+- **Measured** (Christchurch 500 m in the Malta pack, a stress test): 43 of 142 buildings drew balconies and 18 got them (280 single, 17 full-width storeys); 7,650 triangles; the buildings layer grew 8.2%. In the Canterbury pack only 1 building got them.
+- **Limits:**
+  - The door's face is not always the main front, so some balconies sit on an end wall.
+  - A balcony may hang over a road or footpath; only other footprints are kept clear.
+  - Buildings without a door, one-storey buildings and untextured styles get none.
+  - The rail is a solid panel: no balusters, glass, corbels or loggias.
+  - How many balconies a building has follows one rule; the packs' free-text `kind` is not read.
+  - The triangle cap was measured on a 500 m square of central Auckland: 23 buildings got balconies, 56 storeys fell back to the full-width form, the largest building used 1,820 of 2,000 triangles, and the largest tile grew 7.9%.
+
 ## Cross-cutting limitations
 
 - **Everything but the measured street widths is opt-in and in no shipped style.** Each piece is switched on by a style key, and no shipped style file sets any of them. Measured street widths are on by default at the owner's direction. Whether any option becomes a default is for the review of workstream H. A default product is unchanged by the opt-in pieces.
