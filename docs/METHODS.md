@@ -22,18 +22,18 @@ The command `3dgeo-tiles acquire` resolves the sources for an AOI and a source p
 | 3 | `terrain` | Terrain meshes per quadtree level with ground textures |
 | 4 | `transport` | Draped road, path and rail surfaces, bridge decks and markings |
 | 5 | `water` | Water surfaces, channels and dry beds |
-| 6 | `context` | Labels for neighbourhoods and land, read by buildings and vegetation. Not a layer |
+| 6 | `context` | Labels for neighbourhoods and land, read by buildings and vegetation. Not a layer (section 14) |
 | 7 | `buildings` | LoD2.2, LoD1 and official 3D buildings, with textures |
 | 8 | `vegetation` | Individual trees and canopy patches |
 | 9 | `barriers` | Fences, hedges and walls |
-| 10 | `furniture` | Street furniture, only when the style has a `furniture` section |
-| 11 | `groundcover` | Grass tufts, only when the style has a `groundcover` section |
+| 10 | `furniture` | Street furniture, only when the style has a `furniture` section (section 15) |
+| 11 | `groundcover` | Grass tufts, only when the style has a `groundcover` section (section 16) |
 | 12 | `citymodel` | CityJSON and CityGML, only on request (section 13) |
 | 13 | `tiles` | `tileset.json` hierarchy, GLB content, metadata, companion layer |
 
 QA and publishing then run on the result (section 11). Each stage is a pure function of its inputs and its configuration. A stage reruns only when its fingerprint changes (section 12). [ARCHITECTURE.md](ARCHITECTURE.md) gives a shorter account of the stages, caching and seeds.
 
-**Not described here yet:** the `context`, `furniture` and `groundcover` stages, building style packs beyond their first step, and most options added since ADR 0100. Until they are, see the [decision index](decisions/README.md).
+**Not described here yet:** building style packs beyond their first step, and many of the options added since ADR 0100. Until they are, see the [decision index](decisions/README.md).
 
 Each site has a source profile in `config/sources/profiles/`, and most have their area in `aois/`. [ADD-A-LOCATION.md](ADD-A-LOCATION.md) explains how to add one.
 
@@ -52,6 +52,9 @@ Each site has a source profile in `config/sources/profiles/`, and most have thei
 11. [QA and publishing](#11-qa-and-publishing)
 12. [Cross-cutting: coordinates, stage runner, styles](#12-cross-cutting-coordinates-stage-runner-styles)
 13. [City model (CityJSON, opt-in)](#13-city-model-cityjson-opt-in)
+14. [Context](#14-context)
+15. [Street furniture](#15-street-furniture)
+16. [Ground cover](#16-ground-cover)
 
 ## Third-party tools
 
@@ -2977,3 +2980,95 @@ Every file is checked with val3dity. Each building gets `lod22_valid` and `lod12
 Scripts:
 - `scripts/install_citymodel_tools.sh` installs the QA tools;
 - `scripts/citydb_roundtrip.sh` does the 3DCityDB round trip.
+
+## 14. Context
+
+### Method
+The `context` stage labels the kind of place that each part of the AOI is ([ADR 0055](decisions/0055-context-layer.md)). Buildings and vegetation use the labels to choose looks and tree types. It draws nothing itself.
+
+1. **Units.** The AOI is divided twice: into 100 m cells aligned with the tiling grid, and into street blocks. The blocks are what remains when the AOI is cut along the street centrelines, without paths and tracks. Blocks under 500 m² are left out.
+2. **Metrics.** Each unit is measured from the footprints, the prepared DEM and DSM, roads, water and mapped land use: for example building coverage, median height, median footprint area and canopy cover. Building heights come from the DEM and DSM, because the buildings aren't built yet at this point ([ADR 0071](decisions/0071-context-before-buildings.md)).
+3. **Optional grids.** Where the profile has them, the stage also reads WorldCover land cover (ADR 0057), Local Climate Zones and forest type. The Local Climate Zones serve as a comparison, reported as `lcz_agreement`.
+4. **Labels.** Each label has a score from 0 to 1, made from sloping limits, so that a unit near a limit is a mixture and doesn't jump from one label to another. The scores are divided by their sum. If they are all very small, the unit is `unknown`.
+
+The labels are `compact_highrise`, `compact_midrise`, `compact_lowrise`, `open_midrise`, `open_lowrise`, `large_lowrise`, `sparse_built`, `green_open`, `woodland`, `agricultural`, `scrub_bare`, `water` and `paved_open`.
+
+A building or tree takes the label of the block that it stands in, or else of its cell (`context/lookup.py:labels_at`).
+
+### Parameters
+`config/pipeline.yml` → `context`:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `cell_m` | 100.0 | Size of the cells |
+| `block_min_area_m2` | 500.0 | Smallest street block |
+
+The limits behind the scores are constants in `context/labels.py`.
+
+### Outputs
+All are in the stage's work folder, not in the product: `context_cells` and `context_blocks` (GeoParquet and GeoPackage) with the metrics, the mixture (`p_<label>`), `label`, `label_2` and `confidence`; `context_report.md`; `context_sheet.png` with maps; and `context_qa.json`. `3dgeo-tiles analyze-context` runs the stages up to this one and copies the results out.
+
+### Limitations
+- The labels are this project's own. They resemble Local Climate Zones, but they are not the same.
+- They are only as good as the footprints and land use of the map data.
+
+## 15. Street furniture
+
+### Method
+The `furniture` stage runs only when the style has a `furniture` section ([ADR 0112](decisions/0112-street-furniture-and-kerbs.md)). No shipped style has one. Each part below is also a separate choice in that section.
+
+| Part | Placed | ADR |
+|---|---|---|
+| Mapped objects: lamps, poles, benches, bollards, bins, bus stops and more | Where OpenStreetMap has them, through Overture | 0112 |
+| `signs`: give-way and stop signs | Beside the road at the mapped point, facing the drivers | 0121 |
+| `signals`: traffic signals | One pole for each approach, with the model used in that country | 0122 |
+| `gates` | At mapped gates, across the path or road | 0125 |
+| `rule_lamps` | **By rule**, along streets with no mapped lamp nearby | 0112 |
+| `parked_cars` | **By rule**, in a share of the car-park bays and, as an option, in kerbside strips | 0116, 0134 |
+| `wires` | Between mapped poles that are joined by a mapped line | 0123 |
+
+- **Position.** An object mapped on the carriageway is moved to its edge. If that is further than `max_move_m`, it is dropped. Objects stand on the drawn terrain.
+- **Direction.** The mapped direction, if there is one. Otherwise an object faces the nearest street.
+- **Side of the road** comes from the region's `traffic_side`.
+- **Models** are plain shapes with flat colours, made in code (`furniture/models.py`) and stored once in the layer. The tiles place them with `EXT_mesh_gpu_instancing`. Some objects have a national version, chosen by the region's country (ADR 0124).
+- **Repeatable.** Each random choice depends only on the object's or the bay's id.
+
+[`styles/README.md`](../styles/README.md) explains every key.
+
+### Outputs
+One GLB for each L3 cell, the models in `assets/furniture/<version>/`, rows in the companion table, and `furniture_qa.json`. `reconstruction_method` begins with `mapped` or `rule` for each object.
+
+### Limitations
+- Mapped objects are only as complete as OpenStreetMap, which varies widely.
+- Objects placed by rule are plausible, not real. No parked car is an observation.
+- Wires are drawn only between two poles that are both mapped and placed. Lines on towers are left out.
+
+## 16. Ground cover
+
+### Method
+The `groundcover` stage places grass, tussock and similar tufts for close views, only when the style has a `groundcover` section ([ADR 0135](decisions/0135-grass-tufts-on-open-ground.md)). No shipped style has one.
+
+1. **Where.** The style lists plant models for each class of land, and for `water_edge`, a strip beside water. The tufts are placed in the mapped land of those classes, clear of buildings, streets, paths and water.
+2. **Placing.** Each plant has its own lattice with the spacing that the style gives, starting at the origin of the map projection. A hash of the lattice cell decides whether a tuft stands there, where in the cell, how it is turned and how big it is. So a tuft's place doesn't depend on the tile or the AOI. `clump` sets the pattern: `single`, `grid`, `drift` or `group`.
+3. **Tall plants** such as toetoe and harakeke are kept away from carriageways and junctions.
+4. **Limits.** The numbers of tufts and triangles in a tile, and of tufts in the product, are capped. Where there are too many, the tufts are thinned.
+5. **Levels.** An L3 tile holds the tall plants and a small share of the others. The rest are in L5 tiles, 64 m wide, which load only near the viewer.
+
+### Parameters
+In the style, under `groundcover.tufts`:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `by_land` | required | For each class of land: `model`, `spacing_m`, `weight` and `clump` |
+| `flowering_share` | none | Share of a plant's tufts that are drawn in flower |
+| `max_per_tile`, `max_per_site`, `max_triangles_per_tile` | 400, 60,000, 12,000 | Limits |
+| `clear_m`, `tall_clear_m`, `junction_clear_m` | 0.4, 1.5, 12 | Clear distances in metres |
+| `water_edge_m` | 3 | Width of the strip beside water |
+| `far_share` | 0.1 | Share of low tufts in the L3 tile |
+| `scale` | 0.8 to 1.2 | Smallest and largest size against the model |
+
+### Outputs
+GLBs at L3 and L5, the models used in `assets/groundcover/<version>/`, and `groundcover_qa.json`. The companion table has one row for each combination of tile, land class and model, with its tufts as a multipoint.
+
+### Limitations
+Every tuft is placed by rule. None is an observation, and the mapped land class may be coarse or out of date.
