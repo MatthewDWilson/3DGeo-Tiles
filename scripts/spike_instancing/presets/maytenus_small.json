@@ -1,0 +1,73 @@
+{
+ "_note": "Mait\u00e9n (Maytenus boaria), a young tree, about 5 m: the maytenus_medium recipe (EZ-Tree 'Ash Medium', evergreen growth mode) with a longer clear stem (trunk length 40, limbs from 35% of it, crown base about 0.3 H), 9 limbs at 30 deg with 4 branches each and 3 shorter hanging branchlets (length 16) per branch, and a thinner trunk (radius 0.9 at this scale; about 0.2 m at the base at 5 m): a compact oval crown on a short clear stem with pendulous branchlets at the rim (leaf-extent W/H 0.58 core, 0.90 overall). 16 shoot-spray cards per branchlet at 4.9 units (about 0.63 m at 5 m, leaves drawn about 3.4 cm). Seed 12345: 10,788 triangles (3,876 + 6,912); corrected side-view cover 0.92 (row envelope), 0.66 (+-0.5 m hull). Top-100 batch C, ADR 0111.",
+ "type": "evergreen",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 40,
+   "1": 26,
+   "2": 20,
+   "3": 16
+  },
+  "start": {
+   "1": 0.35,
+   "2": 0.25,
+   "3": 0.15
+  },
+  "angle": {
+   "1": 30,
+   "2": 45,
+   "3": 20
+  },
+  "children": {
+   "0": 9,
+   "1": 4,
+   "2": 3
+  },
+  "radius": {
+   "0": 0.9,
+   "1": 1.0,
+   "2": 0.6,
+   "3": 0.5
+  },
+  "gnarliness": {
+   "0": 0.04,
+   "1": 0.1,
+   "2": 0.15,
+   "3": 0.05
+  },
+  "taper": {
+   "0": 0.7,
+   "1": 0.7,
+   "2": 0.7,
+   "3": 0.7
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": -1,
+    "z": 0
+   },
+   "strength": 0.06
+  },
+  "sections": {
+   "0": 5,
+   "1": 5,
+   "2": 4,
+   "3": 4
+  },
+  "segments": {
+   "0": 6,
+   "1": 4,
+   "2": 3,
+   "3": 3
+  }
+ },
+ "leaves": {
+  "size": 4.9,
+  "count": 16,
+  "start": 0.1,
+  "angle": 25,
+  "sizeVariance": 0.3
+ }
+}
