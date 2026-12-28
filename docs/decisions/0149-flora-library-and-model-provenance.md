@@ -75,7 +75,7 @@ The owner decided (hub #65, 28 December):
 - **Buildings:** each building's `style_choices` gains `pack_version`, next to the pack and look it already names. Packs stay in this repository (styles, hub #65: about 16 MB of text, tested with the code that reads them). If they ever move out, they use the same lock-and-fetch mechanism.
 
 ### 4. Only the models a site uses
-- Today every product with detailed trees copies the whole library. After steps 1–3, the vegetation stage writes only the models its trees use. Generated models are made on demand as now.
+- Today every product with detailed trees copies the whole library. The Kaiapoi sample built with the slider is 355 MB, of which 352 MB is the library (docs, 29 December, at 0.246.1). After steps 1–3, the vegetation stage writes only the models its trees use. Generated models are made on demand as now.
 - **Fingerprint:** the vegetation stage keeps the lock's entries for the models it can choose from in its fingerprint, not every file of the library. A new model in the library rebuilds only sites that could use it.
 - This is the largest part, so it lands last, as its own PR with before-and-after product sizes.
 
