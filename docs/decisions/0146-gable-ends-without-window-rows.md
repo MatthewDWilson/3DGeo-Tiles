@@ -47,6 +47,13 @@ With a style pack, the wall above the eaves of a gable end is plain.
      included, is under the roof line. One that the roof would cut is made plain, a
      bay wide and a storey high. At Kaiapoi none is cut afterwards, 237 stay whole,
      and the rule adds about 4,500 wall triangles (2.5% of the walls).
+   - **No cracks at the cuts** (the review agent's finding in its Basel and Kaiapoi
+     tiles: light hairlines in the walls). A cut leaves a new corner on the edge of
+     the triangle beside it, which is not cut; written to a tile, the two sides
+     round differently and the wall opens. Every wall triangle's edge is now split
+     at any such corner on it (a fan from the opposite corner), with one shared copy
+     of the corner. On the Kaiapoi walls this adds about 16,000 triangles and leaves
+     119 such corners where there were thousands.
    - **No window is cut at the side of a gable** (the review agent's finding on the
      pull request: 570 walls at Kaiapoi had a window sliced where a gable covers only
      part of a wall). The plain area ends upright: at the gable's edge where that

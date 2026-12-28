@@ -231,7 +231,7 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
         # ADR 0137: the library's generic castle look (ADR 0136) has a parapet, and it
         # can apply under any pack
         "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},
-        "gable": "5",  # ADR 0146: gable ends without window rows, with a pack
+        "gable": "6",  # ADR 0146: gable ends without window rows, with a pack
     }
     other = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-otago-southland"}), "b.json"))
     assert other.pack_sha256 != style.pack_sha256

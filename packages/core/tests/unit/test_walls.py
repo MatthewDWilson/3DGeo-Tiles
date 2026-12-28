@@ -406,7 +406,9 @@ def test_only_triangles_in_the_gables_plain_area_are_cut() -> None:
     )
     _, src, gable = w.split_gables(walls, 0.0, 3.0, 3.0, cfg=GABLE_ON)
     n = len(walls)
-    assert (np.bincount(src, minlength=n)[[n - 2, n - 1]] == 1).all()  # not cut
+    # not cut for the gable: at most an edge split at the corner the cut leaves on it
+    assert (np.bincount(src, minlength=n)[[n - 2, n - 1]] <= 2).all()
+    assert not gable[np.isin(src, [n - 2, n - 1])].any()
     assert not gable[np.isin(src, [n - 2, n - 1])].any()
     assert gable.any()
 
@@ -603,3 +605,52 @@ def test_a_kept_gable_loses_the_windows_its_roof_would_cut() -> None:
         return float(np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1).sum())
 
     assert area(cut) == pytest.approx(area(walls))
+
+
+def _open_junctions(tris: np.ndarray) -> int:
+    """Corners that lie strictly inside another triangle's edge (T-junctions)."""
+    pts = np.unique(tris.reshape(-1, 3).round(6), axis=0)
+    n = 0
+    for t in tris:
+        for e in range(3):
+            a, b = t[e], t[(e + 1) % 3]
+            ab = b - a
+            length = np.linalg.norm(ab)
+            u = (pts - a) @ ab / length**2
+            off = np.linalg.norm(pts - a - np.outer(u, ab), axis=1)
+            n += int(((off < 1e-6) & (u > 1e-4 / length) & (u < 1 - 1e-4 / length)).sum())
+    return n
+
+
+def test_cut_gables_leave_no_corner_inside_a_neighbours_edge() -> None:
+    """The review agent's finding on #275: a cut triangle beside an uncut one left a
+    corner on the uncut edge; written to a tile the two sides round differently and
+    the wall shows hairline cracks. Every such edge is split at the corner."""
+    side = _wall(0, 0, 20, 0, 0, 6.0)
+    span, sill, head = (0.3, 0.7), 0.27, 0.83
+    cases = [
+        np.concatenate([side, _gable_end(5.0, top=9.0)]),  # plain above the eaves
+        np.concatenate(
+            [_wall(0, 0, 20, 0, 0, 3.0), _gable_end(3.0, top=10.0)]
+        ),  # kept, attic cells
+        np.concatenate(
+            [side, _gable_end(5.0, top=9.0), _beside(8.0, 14.0)]
+        ),  # a gable on part of a wall
+    ]
+    for walls in cases:
+        before = _open_junctions(walls)  # (the wall beside the gable meets it mid-edge)
+        cut, src, plain = w.split_gables(
+            walls, 0.0, 3.0, 3.0, window_head=head, window_span=span, window_sill=sill, cfg=GABLE_ON
+        )
+        assert len(cut) > len(walls) and plain.any()
+        assert _open_junctions(cut) <= before
+
+        # nothing lost or turned over
+        def area(t: np.ndarray) -> np.ndarray:
+            return np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+
+        assert np.linalg.norm(area(cut), axis=1).sum() == pytest.approx(
+            np.linalg.norm(area(walls), axis=1).sum()
+        )
+        n0 = area(walls)[src]
+        assert (np.einsum("ij,ij->i", area(cut), n0) > 0).all()

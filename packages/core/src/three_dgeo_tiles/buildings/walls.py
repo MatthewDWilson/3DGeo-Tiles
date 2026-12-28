@@ -52,7 +52,7 @@ DEFAULTS: Mapping[str, Any] = {
 
 #: Bump when :func:`split_gables` or the gable rule of :func:`fitted_wall_uv` changes,
 #: so the buildings fingerprint moves (ADR 0146).
-GABLE_VERSION = "5"  # 3: no window above the eaves or cut at a gable's side
+GABLE_VERSION = "6"  # 3: no window above the eaves or cut at a gable's side
 
 
 def blank_uv(pattern: str, window: float, window_h: float = 0.5) -> tuple[float, float]:
@@ -584,7 +584,85 @@ def split_gables(
             out.append(piece)
             src.append(i)
             attic.append(plain)
+    # A cut leaves new corners on the edges of the triangles beside it, which are not
+    # cut (or cut elsewhere). Left so, the two sides round differently when the tile is
+    # written and the wall opens in hairline cracks: split those edges at the corners.
+    cut_from = {i for i, n in zip(*np.unique(src, return_counts=True), strict=True) if n > 1}
+    seen: dict[tuple[float, float, float], FloatArray] = {}
+    for piece, i in zip(out, src, strict=True):
+        if i in cut_from:
+            for p in piece:
+                seen.setdefault(
+                    (round(float(p[0]), 5), round(float(p[1]), 5), round(float(p[2]), 5)), p
+                )
+    for i in cut_from:  # the corners of the triangles that were cut are not new
+        for p in tri[i]:
+            seen.pop((round(float(p[0]), 5), round(float(p[1]), 5), round(float(p[2]), 5)), None)
+    if seen:
+        corners = np.stack(list(seen.values()))
+        lo, hi = corners.min(axis=0) - 1e-3, corners.max(axis=0) + 1e-3
+        out2: list[FloatArray] = []
+        src2: list[int] = []
+        attic2: list[bool] = []
+        for piece, i, plain in zip(out, src, attic, strict=True):
+            if (piece.max(axis=0) < lo).any() or (piece.min(axis=0) > hi).any():
+                parts = [piece]
+            else:
+                # one shared copy of each corner, so both sides round alike
+                snapped = np.stack(
+                    [
+                        seen.get(
+                            (round(float(p[0]), 5), round(float(p[1]), 5), round(float(p[2]), 5)), p
+                        )
+                        for p in piece
+                    ]
+                )
+                parts = _on_edges(snapped, corners)
+            out2 += parts
+            src2 += [i] * len(parts)
+            attic2 += [plain] * len(parts)
+        out, src, attic = out2, src2, attic2
     return np.stack(out), np.asarray(src, dtype=np.int64), np.asarray(attic, dtype=bool)
+
+
+#: A corner within this distance (m) of another triangle's edge, and at least as far
+#: from its ends, is on that edge.
+JUNCTION_TOL_M = 1e-4
+
+
+def _on_edges(tri: FloatArray, corners: FloatArray) -> list[FloatArray]:
+    """One triangle (3, 3) split so that no point of ``corners`` (n, 3) lies strictly
+    inside one of its edges: a fan from the opposite corner at each such point, with
+    the winding of ``tri``."""
+    if not len(corners):
+        return [tri]
+    twice = float(np.linalg.norm(np.cross(tri[1] - tri[0], tri[2] - tri[0])))
+    longest = max(float(np.linalg.norm(tri[(e + 1) % 3] - tri[e])) for e in range(3))
+    if longest <= 2 * JUNCTION_TOL_M or twice / longest <= 2 * JUNCTION_TOL_M:
+        return [tri]  # a sliver thinner than the tolerance: every corner is "on" its edges
+    # (its own corners are not on its edges)
+    own = np.linalg.norm(corners[:, None, :] - tri[None, :, :], axis=2).min(axis=1)
+    corners = corners[own > JUNCTION_TOL_M]
+    for e in range(3):
+        a, b, c = tri[e], tri[(e + 1) % 3], tri[(e + 2) % 3]
+        ab = b - a
+        length = float(np.linalg.norm(ab))
+        if length <= 2 * JUNCTION_TOL_M:
+            continue
+        t = (corners - a) @ ab / length**2
+        off = np.linalg.norm(corners - a - np.outer(t, ab), axis=1)
+        end = JUNCTION_TOL_M / length
+        on = np.flatnonzero((off < JUNCTION_TOL_M) & (t > end) & (t < 1 - end))
+        if not len(on):
+            continue
+        order = on[np.argsort(t[on], kind="stable")]
+        chain = [a, *corners[order], b]
+        out: list[FloatArray] = []
+        for p, q in itertools.pairwise(chain):
+            if float(np.linalg.norm(q - p)) > JUNCTION_TOL_M:
+                out += _on_edges(np.stack([c, p, q]), corners)
+        return out
+    return [tri]
 
 
 def fitted_wall_uv(
