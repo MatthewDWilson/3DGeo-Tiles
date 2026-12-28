@@ -2,6 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.229.0] — 2026-12-28
+
+- The building gallery draws porches and balconies as the products do (workstream I). It now uses the limits of procgen's `buildings/porch.py` and `buildings/balcony.py` (ADR 0141 and 0139) instead of its own rules:
+  - canopies and porches at most 4.5 m and 60% of the front, verandas at most 12 m, arcades the whole front;
+  - the products' depths, slab, post spacing and oversail;
+  - one balcony over the door on a house, and one per bay on every upper floor of a block;
+  - open and enclosed sizes from the balcony module.
+
+  Gallery only, so products are unchanged.
+
 ## [0.225.0] — 2026-12-28
 
 - A Greek islands building style pack (workstream I; the owner asked on hub #41 and #65). Building style library 0.37.0:

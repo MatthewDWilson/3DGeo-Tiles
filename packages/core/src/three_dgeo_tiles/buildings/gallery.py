@@ -31,7 +31,9 @@ import numpy.typing as npt
 from PIL import Image
 
 from three_dgeo_tiles import __version__, textures
+from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import packs as packs_mod
+from three_dgeo_tiles.buildings import porch as porch_mod
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings import templates as tp
 from three_dgeo_tiles.buildings import walls as walls_mod
@@ -513,11 +515,20 @@ def pack_glb(
         if porch:
             kind = str(porch["kind"])
             pd = float(porch.get("depth_m", PORCH_DEPTH_M[kind]))
-            share = float(porch.get("width_share", 1.0 if kind in ("veranda", "arcade") else 0.0))
-            pw = max((x1 - x0) * share, door_w + 1.2)
-            pw = min(pw, x1 - x0)
+            if kind in porch_mod.KINDS:  # the products' limits (ADR 0141 and its amendment)
+                pd = min(pd, porch_mod.MAX_DEPTH_M[kind])
+                share = float(porch.get("width_share", porch_mod.WIDTH_SHARE[kind]))
+                if kind in porch_mod.ENTRANCE_KINDS:
+                    share = min(share, porch_mod.MAX_ENTRANCE_SHARE)
+                asked = min((x1 - x0) * share, porch_mod.MAX_WIDTH_M[kind])
+                pw = min(max(asked, porch_mod.MIN_WIDTH_M), x1 - x0)
+            else:  # stoop and recessed: the gallery's own
+                share = float(porch.get("width_share", 0.0))
+                pw = min(max((x1 - x0) * share, door_w + 1.2), x1 - x0)
             px0, px1 = max(x0, xc - pw / 2), min(x1, xc + pw / 2)
-            top = min(storey, eaves) - 0.15
+            if px1 - px0 < pw - 1e-9:  # keep the full width against an end of the front
+                px0, px1 = (x0, x0 + pw) if px0 == x0 else (x1 - pw, x1)
+            top = min(storey, eaves) - porch_mod.HEAD_GAP_M
             if kind == "recessed":
                 add(_face(px0, px1, front - 0.02, 0, top), shifted(wall_rgb, -0.3))
             elif kind == "stoop":
@@ -526,34 +537,68 @@ def pack_glb(
                 add(tp.box(px0, px1, front - pd - 0.6, front - pd - 0.3, 0, 0.15), STEP)
             else:
                 slab = rgb_of(roof_colour) if kind in ("porch", "veranda") else trim
-                add(tp.box(px0 - 0.1, px1 + 0.1, front - pd, front, top, top + 0.14), slab)
+                o = porch_mod.OVERSAIL_M
+                add(tp.box(px0 - o, px1 + o, front - pd, front, top, top + porch_mod.SLAB_M), slab)
                 if kind != "canopy":
-                    posts = max(2, round((px1 - px0) / 3.2) + 1)
+                    posts = min(
+                        porch_mod.MAX_POSTS,
+                        max(2, round((px1 - px0) / porch_mod.POST_SPACING_M) + 1),
+                    )
+                    h = porch_mod.POST_M / 2
                     for k in range(posts):
                         x = px0 + (px1 - px0) * k / (posts - 1)
-                        add(tp.box(x - 0.06, x + 0.06, front - pd, front - pd + 0.12, 0, top), trim)
+                        add(tp.box(x - h, x + h, front - pd, front - pd + 2 * h, 0, top), trim)
         balcony = look.get("balcony")
         if balcony and float(balcony.get("share", 0)) > 0 and int(t["storeys"]) > 1:
+            # As the products draw it (ADR 0139): a house (few bays, one or two upper
+            # storeys) gets one balcony over the door on the first upper floor; a block
+            # gets one on every bay of every upper floor. ``share`` is the share of the
+            # look's buildings with balconies, so the one building drawn here has them.
+            bm = balcony_mod
             bays = max(1, round((x1 - x0) / float(w["bay_m"])))
             bay = (x1 - x0) / bays
-            every = max(1, round(1 / float(balcony["share"])))
+            uppers = list(range(1, int(t["storeys"])))
+            house = bays <= bm.HOUSE_MAX_BAYS and len(uppers) <= bm.HOUSE_MAX_UPPER_STOREYS
+            enclosed = str(balcony.get("form", "open")) == "enclosed"
+            if enclosed:
+                bw = min(bm.ENCLOSED_WIDTH_BAYS * bay, bm.ENCLOSED_MAX_WIDTH_M, bay)
+                bd = bm.ENCLOSED_DEPTH_M
+            else:
+                bw = bm.OPEN_WIDTH_BAYS * bay
+                bd = bm.OPEN_DEPTH_HOUSE_M if house else bm.OPEN_DEPTH_BLOCK_M
+            if house:
+                k = min(bays - 1, max(0, int((xc - x0) // bay)))
+                spots = [(uppers[0], x0 + bay * (k + 0.5))]
+            else:
+                spots = [(f, x0 + bay * (k + 0.5)) for f in uppers for k in range(bays)]
             rail = shifted(wall_rgb, -0.3 if sum(wall_rgb) > 1.2 else 0.3)
-            for floor in range(1, int(t["storeys"])):
-                for k in range(bays):
-                    if (k + floor) % every:
-                        continue
-                    bx = x0 + bay * (k + 0.5)
-                    z = floor * storey
-                    add(
-                        tp.box(bx - bay * 0.4, bx + bay * 0.4, front - 1.2, front, z - 0.12, z),
-                        STEP,
-                    )
+            for floor, bx in spots:
+                z = floor * storey
+                if enclosed:
                     add(
                         tp.box(
-                            bx - bay * 0.4, bx + bay * 0.4, front - 1.2, front - 1.14, z, z + 1.0
+                            bx - bw / 2,
+                            bx + bw / 2,
+                            front - bd,
+                            front,
+                            z,
+                            z + storey - bm.ENCLOSED_HEAD_GAP_M,
                         ),
                         rail,
                     )
+                    continue
+                add(tp.box(bx - bw / 2, bx + bw / 2, front - bd, front, z - bm.SLAB_M, z), STEP)
+                add(
+                    tp.box(
+                        bx - bw / 2,
+                        bx + bw / 2,
+                        front - bd,
+                        front - bd + bm.RAIL_THICK_M,
+                        z,
+                        z + bm.RAIL_M,
+                    ),
+                    rail,
+                )
         drawn.append(
             {
                 **slot,
