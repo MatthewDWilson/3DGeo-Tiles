@@ -16,7 +16,7 @@ import numpy.typing as npt
 
 FloatArray = npt.NDArray[np.float64]
 
-EAVES_VERSION = "1"
+EAVES_VERSION = "2"  # 2: the record is read from the row as the stage holds it
 
 #: The fascia's depth, and so the soffit's drop below the roof strip (m).
 FASCIA_M = 0.18

@@ -225,7 +225,7 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
             "min_rectangularity": MIN_RECTANGULARITY,
         },
         # ADR 0147: soffit and fascia under a template's overhang
-        "eaves": {"version": "1", "fascia_m": 0.18, "trim_default": 0.25},
+        "eaves": {"version": "2", "fascia_m": 0.18, "trim_default": 0.25},
         # ADR 0137: the library's generic castle look (ADR 0136) has a parapet, and it
         # can apply under any pack
         "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},
