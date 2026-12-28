@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.228.0] — 2026-12-28 (provisional; renumbered at merge)
 
-- Gable ends without window rows above the eaves (workstream H, ADR 0146; asked for by the Phase 2 agent after the Basel test): with a style pack, the wall above the eaves of a gable end is plain in the textured near tiles, so a large gable no longer reads as a stepped pyramid and a house's gable no longer shows a piece of window in its apex. Each wall face has its own eaves, and the cut goes on a storey line. Drawing only; default products are unchanged. Builds with a pack rebuild the buildings stage once.
+- Gable ends without window rows above the eaves (workstream H, ADR 0146; asked for by the Phase 2 agent after the Basel test): with a style pack, the wall above the eaves of a gable end is plain in the textured near tiles, so a large gable no longer reads as a stepped pyramid and a house's gable no longer shows a piece of window in its apex. Each wall face has its own eaves, and no window row reaches above them; a steep gable that is more than half the wall's height keeps its windows (the owner's direction). Drawing only; default products are unchanged. Builds with a pack rebuild the buildings stage once.
 
 ## [0.227.0] — 2026-12-28
 

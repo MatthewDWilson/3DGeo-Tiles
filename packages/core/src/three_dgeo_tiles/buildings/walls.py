@@ -41,8 +41,8 @@ DEFAULTS: Mapping[str, Any] = {
     "gable_min_rise_m": 0.5,  # a sloping top edge rises at least this ...
     "gable_min_slope_deg": 10.0,  # ... at an angle between this ...
     "gable_max_slope_deg": 80.0,  # ... and this
-    # The cut goes on a storey line, so no window row is cut through: down to the line
-    # below where the eaves are within this share of a storey above it, else up.
+    # The cut goes on the storey line at or below the eaves, so no window row is cut
+    # through and none reaches above the eaves.
     # A gable keeps its windows where the roof is most of the wall's height and steep
     # (the owner's direction, hub #65, 28 December 2026): the roof's share of the
     # face's height above this, at a pitch of at least this.

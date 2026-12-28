@@ -23,11 +23,25 @@ With a style pack, the wall above the eaves of a gable end is plain.
    its eaves are the run's lowest end. A level top, a vertical step and a sloping
    base are not gables. So a tall part beside a low wing in one wall plane keeps its
    upper storeys.
-2. **The cut goes on a storey line of the facade fit.** Where the gable's eaves are
-   within a quarter of a storey above a line, the cut is that line; otherwise the next
-   line up. A cut through a window row would leave slits (the first try did).
+2. **No window above the eaves** (the owner's direction, hub #65, 28 December 2026).
+   The cut goes on a storey line of the facade fit, because a cut through a window
+   row leaves slits (the first try did). It is the line at or below the gable's eaves,
+   so a row whose windows would reach above the eaves is plain as well. Only where
+   the eaves are above that row's windows does the row stay, and the cut goes on the
+   next line up. How far up a storey the windows reach comes from the facade texture
+   in use (0.83 of the storey for the default window).
+   - The first rule moved the cut up whenever the eaves were more than a quarter of a
+     storey above a line. That kept a row whose windows reached above the eaves on
+     1,752 of Kaiapoi's buildings (the review agent's count).
+   - **A fairly large plain area is intended:** the owner's words are "this would
+     leave a fairly large area without windows, and that is realistic".
+   - **Steep, tall gables keep their windows.** Where the roof is more than half of
+     the face's height (`gable_keep_roof_share`) at a pitch of at least 35 degrees
+     (`gable_keep_min_pitch_deg`), the gable holds real storeys and is left as it
+     was. The owner set the exception and agreed the pitch (hub #65, 12:17 UTC). The
+     pitch keeps wide, low sheds out: their roof can be most of the height too.
 3. **Wall triangles that cross the cut are split there** when the near tile is
-   written. The pieces above it, inside the gable's stretch of wall, take the facade
+   written; only triangles inside the gable's stretch of wall are cut. The pieces above it, inside the gable's stretch of wall, take the facade
    texture's plain spot, as party walls do.
 4. **Drawing only.** The building's mesh, its table row and the city model are
    unchanged. Far tiles are unchanged.
@@ -59,23 +73,27 @@ on. Validator: 0 errors, 0 warnings in both.
 
 | | |
 |---|---|
-| Buildings with a gable end made plain | 3,154 of 4,642 |
-| Wall made plain | 31,324 m² |
-| Wall triangles added by the cuts | 55,335 |
-| Buildings layer | 21.0 MB to 23.1 MB (approximate: see below) |
+| Buildings with a gable end made plain | 3,202 of 4,642 |
+| Wall made plain | 48,100 m² |
+| Wall triangles added by the cuts | 51,795 |
+| Buildings layer | 21.0 MB to 22.9 MB (about +9%; approximate: see below) |
 
 - **Picture:** `docs/evidence/street-realism/gables/pairs.jpg`, through the real
   viewer. Rows 1 and 2 are large buildings, row 3 a two-storey gable end, rows 4 and 5
-  houses. On houses the piece of window in the apex is gone. On the large buildings
-  the shrinking rows are gone and the top full row stays.
+  houses. No window is left above the eaves: on the two-storey gable end the whole
+  upper part is plain, and on houses the piece of window in the apex is gone.
+- **The review agent's check on the same meshes:** 5,009 m² of window above a gable's
+  eaves with the walls uncut, none with this rule; the exception keeps 189 of 16,024
+  gables, almost all of them steep.
+- **Cost:** the cuts add about 19% to the wall triangles. Drawing the plain part of
+  each gable with fewer triangles is left as a follow-up.
 - **Sizes are approximate.** The two builds ran the building reconstruction
   separately, and roofer is not bit-reproducible (ADR 0016).
 
 ## Limits
 
-- **The top row can still be clipped by the roof at its ends** (row 3): the cut is one
-  level line, and a row that fits in the middle of a gable end runs into the slope at
-  the sides.
+- **A gable kept by the exception** still shows its rows cut by the roof slope at
+  their ends, as before this decision.
 - **A wall under a single slope** (a lean-to, a mono-pitch) is plain above its low end,
   so the high end can lose a storey of windows.
 - **A triangle that spans a gable and a neighbouring part of the same face** is judged
