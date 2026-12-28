@@ -63,6 +63,21 @@ def test_catalogue_is_valid() -> None:
     assert inst.check_catalogue(_json("catalogue.json"), names, states) == []
 
 
+def test_every_small_plant_is_catalogued() -> None:
+    """With the textures it draws: the first fifteen tufts had no entry until library
+    1.41.0, so the catalogue and budget checks passed them over."""
+    cat = _json("catalogue.json")["models"]
+    files = _json("library.lock")["files"]
+    for m in _json("models.json")["models"]:
+        if m.get("kind", "tree") == "tree":
+            continue
+        entry = cat[m["name"]]
+        assert entry["textures"] and set(entry["textures"]) <= set(files), m["name"]
+        base = m.get("low_of") or m.get("variant_of")
+        if base:
+            assert entry["species"] == cat[base]["species"], m["name"]
+
+
 def test_state_models_may_leave_genus_out() -> None:
     entry = {
         "form": "dead_snag",
