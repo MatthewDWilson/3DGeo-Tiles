@@ -577,6 +577,11 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Measured (strips only against `kerbside: 0.6`, validator 0 errors, 0 warnings):** 72, 894 and 311 cars at the kerb at Christchurch 500 m, Kaiapoi and Porirua. Furniture layer 462 KB to 608 KB, 2.5 MB to 3.6 MB and 4.1 MB to 4.3 MB.
   - **Close views inspected:** cars stand in the strips, parallel to the kerb, clear of the traffic lanes, the junctions and the zebra crossing. The direction each car faces is covered by a unit test, not judged from the views.
   - **Tests:** 7 unit tests.
+- **Crenellated parapets (ADR 0137; facade detail, first part; 0.221.0; the owner approved the merge on hub #65, 28 December 2026).** A landmark look's `parapet` (ADR 0133) is drawn as battlements along the level outer wall tops of flat roof parts: an upstand with whole merlons fitted to each run. Near tiles only, in the wall colour, with no new material. The mesh, the heights and the city model are unchanged.
+  - **Tried on real roofs:** no castle site is built, so a temporary test entry gave the castle look to 39 mapped offices, hotels and churches at Christchurch 500 m. 37 drew a parapet: 1,600 merlons on 3,627 m of wall top, 22,654 triangles, +381 KB in the buildings layer. Validator 0 errors, 0 warnings.
+  - **Close views inspected:** merlons are whole, evenly spaced and flush with the wall; none carries a window. Roofs with many small parts look busy.
+  - **Fingerprint:** changes only for a pack whose landmark looks have a parapet.
+  - **Tests:** 11 unit tests; 335 related unit tests pass.
 - **Grass tufts on open ground (ADR 0135; `groundcover` in the style; the owner asked for grasses for very close views on hub #47; he approved the merge and the level 3 and level 5 tiles on 27 December 2026).** A new opt-in stage and layer place the tree library's tuft models (ADR 0132) in the land classes a style lists and beside water.
   - **Species are the style's choice.** The evidence styles follow the M12 agent's table for each site.
   - **Detail in two steps:** a level-3 tile holds the tall clumps and a tenth of the rest; tiles two levels finer (64 m) hold the others and load within about 120 m. This is new in the output contract (plan §5.2 and §5.3), so it is put to the owner with the merge.

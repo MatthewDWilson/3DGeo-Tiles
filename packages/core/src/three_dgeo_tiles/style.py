@@ -277,6 +277,19 @@ class Style:
         return bool(pack.get("landmark_looks") or pack.get("generic_landmarks"))
 
     @functools.cached_property
+    def pack_has_parapet(self) -> bool:
+        """Whether any landmark look that could apply carries a ``parapet`` (ADR 0133):
+        the style pack's own ``landmark_looks`` or the library's generic ones (ADR
+        0136). The parapet renderer's version enters the buildings fingerprint only
+        then (ADR 0137)."""
+        pid = self.pack_id
+        if pid is None:
+            return False
+        pack = building_pack(pid, self.pack_sha256)
+        entries = [*(pack.get("landmark_looks") or ()), *(pack.get("generic_landmarks") or ())]
+        return any((e.get("look") or {}).get("parapet") for e in entries)
+
+    @functools.cached_property
     def pack_sha256(self) -> str | None:
         """The pack's content hash for the buildings fingerprint (its file, the materials
         and the shared looks it draws on; ADR 0115 section 6), or None without a pack.
