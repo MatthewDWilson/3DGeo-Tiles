@@ -26,7 +26,7 @@ from three_dgeo_tiles.buildings.cityjson import ROOF, TriMesh
 FloatArray = npt.NDArray[np.float64]
 
 #: Changes when the geometry drawn for the same input changes (buildings fingerprint).
-PARAPET_VERSION = "1"
+PARAPET_VERSION = "2"  # 2: the plain form with a coping (ADR 0138)
 #: At most this many extra triangles per building (ADR 0133).
 MAX_TRIANGLES = 4000
 #: The upstand below the gaps, as a share of the parapet's height.
@@ -45,6 +45,11 @@ RUN_STEP_M = 0.05
 SNAP_M = 0.001
 #: Triangles of a plain upstand (outer, inner, top and two ends).
 PLAIN_TRIANGLES = 10
+#: The coping of the plain form (ADR 0138): a slab this thick on the upstand, standing
+#: this far out past each of its faces (m). Fixed; there is no field.
+COPING_M = 0.05
+#: Triangles of a run of the plain form: the upstand without its top, and the coping.
+COPED_TRIANGLES = 8 + 10
 
 DEFAULTS: dict[str, float] = {
     "height_m": 1.2,
@@ -207,10 +212,20 @@ def join_runs(edges: list[Run]) -> list[Run]:
 
 
 def _box(
-    run: Run, s0: float, s1: float, z0: float, z1: float, thick: float, *, ends: bool, top: bool
+    run: Run,
+    s0: float,
+    s1: float,
+    z0: float,
+    z1: float,
+    thick: float,
+    *,
+    ends: bool,
+    top: bool,
+    out: float = 0.0,
 ) -> list[list[tuple[float, float, float]]]:
     """Triangles (wound outwards) of a box along ``run`` from ``s0`` to ``s1`` metres,
-    between heights ``z0`` and ``z1``, ``thick`` deep on the roof side. No bottom."""
+    between heights ``z0`` and ``z1``, ``thick`` deep on the roof side and ``out``
+    further on each side (a coping). No bottom."""
     length = run.length
     ux, uy = (run.b[0] - run.a[0]) / length, (run.b[1] - run.a[1]) / length
     ix, iy = run.inward
@@ -221,14 +236,16 @@ def _box(
     # Is (along, inward, up) right-handed? If not, flip every face.
     right = ux * iy - uy * ix > 0
     quads = [
-        (p(s0, 0, z0), p(s1, 0, z0), p(s1, 0, z1), p(s0, 0, z1)),  # outer face
-        (p(s1, thick, z0), p(s0, thick, z0), p(s0, thick, z1), p(s1, thick, z1)),  # inner
-    ]
+        (p(s0, -out, z0), p(s1, -out, z0), p(s1, -out, z1), p(s0, -out, z1)),  # outer face
+        (p(s1, thick + out, z0), p(s0, thick + out, z0), p(s0, thick + out, z1),
+         p(s1, thick + out, z1)),  # inner
+    ]  # fmt: skip
+    w0, w1 = -out, thick + out
     if top:
-        quads.append((p(s0, 0, z1), p(s1, 0, z1), p(s1, thick, z1), p(s0, thick, z1)))
+        quads.append((p(s0, w0, z1), p(s1, w0, z1), p(s1, w1, z1), p(s0, w1, z1)))
     if ends:
-        quads.append((p(s0, thick, z0), p(s0, 0, z0), p(s0, 0, z1), p(s0, thick, z1)))
-        quads.append((p(s1, 0, z0), p(s1, thick, z0), p(s1, thick, z1), p(s1, 0, z1)))
+        quads.append((p(s0, w1, z0), p(s0, w0, z0), p(s0, w0, z1), p(s0, w1, z1)))
+        quads.append((p(s1, w0, z0), p(s1, w1, z0), p(s1, w1, z1), p(s1, w0, z1)))
     tris = []
     for q in quads:
         a, b, c, d = q if right else (q[0], q[3], q[2], q[1])
@@ -274,6 +291,22 @@ def run_triangles(
     return tris
 
 
+def coped_triangles(
+    run: Run, cfg: Mapping[str, float], *, coping: bool = True
+) -> tuple[list[list[tuple[float, float, float]]], list[list[tuple[float, float, float]]]]:
+    """A run of the plain form (ADR 0138): the upstand's triangles and the coping's.
+    The coping is a slab :data:`COPING_M` thick, the top of the ``height_m``, standing
+    :data:`COPING_M` out past the upstand's faces. Without ``coping``, the plain upstand
+    of :func:`run_triangles`."""
+    if not coping:
+        return run_triangles(run, cfg, plain=True), []
+    length, h, thick = run.length, cfg["height_m"], cfg["thickness_m"]
+    under = run.z + h - COPING_M
+    upstand = _box(run, 0.0, length, run.z, under, thick, ends=True, top=False)
+    cap = _box(run, 0.0, length, under, run.z + h, thick, ends=True, top=True, out=COPING_M)
+    return upstand, cap
+
+
 def parapet_triangles(
     mesh: TriMesh,
     outline: BaseGeometry,
@@ -285,6 +318,11 @@ def parapet_triangles(
 
     Beyond :data:`MAX_TRIANGLES` every run is drawn as a plain upstand, longest first,
     for as many as fit.
+
+    ``spec["form"] == "plain"`` (ADR 0138) draws every run as a full-height upstand
+    with a coping. The coping's triangles are the last ``coping_triangles`` (in the
+    counts) of the result, for the caller to colour as trim. Beyond the cap the copings
+    go first, then the shortest runs.
     """
     cfg = settings(spec)
     runs = join_runs(roof_edges(mesh, outline, cfg["max_roof_slope_deg"], party))
@@ -292,6 +330,24 @@ def parapet_triangles(
     stats: dict[str, Any] = {"runs": len(runs), "merlons": 0, "plain": 0, "capped": False}
     if not runs:
         return np.zeros((0, 3, 3)), {**stats, "length_m": 0.0, "triangles": 0}
+    if spec.get("form") == "plain":
+        coping = COPED_TRIANGLES * len(runs) <= MAX_TRIANGLES
+        if not coping and PLAIN_TRIANGLES * len(runs) > MAX_TRIANGLES:
+            order = sorted(range(len(runs)), key=lambda i: (-runs[i].length, i))
+            keep = set(order[: MAX_TRIANGLES // PLAIN_TRIANGLES])
+            runs = [r for i, r in enumerate(runs) if i in keep]
+        walls: list[list[tuple[float, float, float]]] = []
+        caps: list[list[tuple[float, float, float]]] = []
+        for r in runs:
+            up, cap = coped_triangles(r, cfg, coping=coping)
+            walls += up
+            caps += cap
+        stats.update(
+            runs=len(runs), plain=len(runs), capped=not coping,
+            length_m=round(sum(r.length for r in runs), 2),
+            triangles=len(walls) + len(caps), coping_triangles=len(caps),
+        )  # fmt: skip
+        return np.asarray(walls + caps, dtype=float).reshape(-1, 3, 3), stats
     counts = [merlon_count(r.length, cfg["merlon_m"], cfg["gap_m"]) for r in runs]
     plain = sum(crenellated_triangles(c) for c in counts) > MAX_TRIANGLES
     if plain:
