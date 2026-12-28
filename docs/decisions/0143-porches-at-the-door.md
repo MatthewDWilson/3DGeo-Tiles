@@ -66,12 +66,30 @@ branch (with, the entrance limits of point 6 included). Validator: 0 errors, 0 w
   viewer from sampled ground heights. Row 1 is a veranda on posts, held to 12 m; rows 2 to 4
   are canopies over the door.
 
+## Amendment, 28 December 2026: a canopy or porch sits over the door
+
+The first version hung every kind 0.15 m under the ground storey's head. On a tall
+ground storey the canopy then sat well above the door (row 4 of the first picture;
+the workstream I agent suggested the rule below, and the owner was told of the weak
+point on hub #65).
+
+- **Rule:** a canopy or porch has its underside 0.3 m above the door's head, and is
+  never higher than before (the storey head still limits it). The door's height is
+  the style's `door.height_m`, or 2.1 m where the style draws no door.
+- **Verandas and arcades are unchanged:** they keep to the storey head.
+- **PORCH_VERSION "4".** Builds with a pack whose looks have a porch rebuild the
+  buildings stage once.
+- **Result (Christchurch 500 m, Canterbury pack):** the same 49 porches, 586
+  triangles; validator 0 errors, 0 warnings. Picture:
+  `docs/evidence/street-realism/porches/canopy-height.jpg` (left 0.224.0, right this
+  rule; rows 1 to 3 canopies, row 4 a veranda, unchanged).
+
 ## Limits
 
 - **Half the buildings get nothing** in a dense centre, for the reason above. A door
   on a free wall would fix it, and door placement is not part of this work.
-- **A canopy can sit well above the door** where the ground storey is tall (row 4 of
-  the picture): it hangs under the storey head, not over the door head.
+- **The door's height is the style's,** one value for every building, so a canopy can
+  be a little high or low over a door that would really be taller or shorter.
 - A veranda can run up to a neighbour's wall at its end (row 3).
 - No balustrade, steps or roof pitch: the slab is flat.
 - `stoop` and `recessed` are recorded but not drawn.

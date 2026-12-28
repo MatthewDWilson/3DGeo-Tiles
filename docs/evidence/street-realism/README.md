@@ -271,6 +271,10 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Porches, without and with](porches/pairs.jpg)
 
+- `porches/canopy-height.jpg`: the canopy height rule (ADR 0143 amendment). Left 0.224.0, with canopies at the first floor; right with canopies 0.3 m over the door. Rows 1 to 3 are canopies; row 4 is a veranda, which does not change. Same site, pack and viewpoints.
+
+![Canopy height, before and after](porches/canopy-height.jpg)
+
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 
 - `groundcover/pairs.jpg`: five views, each without and with tufts. Kaiapoi (a river edge, grassland, and scrub from 8 m), Christchurch 500 m (a river edge) and Porirua (a wetland).
