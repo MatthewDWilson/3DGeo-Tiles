@@ -202,9 +202,9 @@ SHRUBS: dict[str, ShrubForm] = {
     # snowball tree (Viburnum opulus 'Roseum'): arching stems, white balls in pairs
     "viburnum_opulus": ShrubForm(
         2.8, 2.6, (0.5, 0.78, 0.98, 1.0, 0.85, 0.45), 0.08, 11, 0.018,
-        cards=190, card_m=(0.40, 0.36), card_el=(-12.0, 55.0), rough=0.15,
-        flowers=90, flower_m=(0.10, 0.10), flower_from=0.25, head="cross", core=0.62, wood=20,
-        flower_in=0.1, back_from=0.4, core_rough=0.18,
+        cards=210, card_m=(0.40, 0.36), card_el=(-12.0, 55.0), rough=0.15,
+        flowers=90, flower_m=(0.10, 0.10), flower_from=0.25, head="cross", core=0.54, wood=20,
+        flower_in=0.06, back_from=0.15, core_rough=0.18,
     ),
     # kohuhu (Pittosporum tenuifolium): an upright oval, small wavy pale leaves, dark twigs
     "pittosporum_kohuhu": ShrubForm(
