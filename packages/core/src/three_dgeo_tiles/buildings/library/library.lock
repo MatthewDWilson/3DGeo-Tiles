@@ -1,6 +1,6 @@
 {
  "files": {
-  "VERSION": "3019bdb106d042ba1f7cf88d1dd844530076d5ff49f6b88e48316a3e1e05d9da",
+  "VERSION": "b9e1ffbf82a85d39b478e2687066db201e7cf26be2629a20db4f11cc534a67d3",
   "geography.json": "cc5374955cbeea74b01308713725379162911f85c7f96e95d6c3ef91958642b9",
   "landmarks.json": "09507b85c55268557f7fa1662a65ddd1bf843494acde9e6cd8bd49821d623d00",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
@@ -170,7 +170,7 @@
   "packs/nor-country.json": "6d17a89e3acf2d9cf69592edda24151c090059c9410c4d1c64c2fe95a4f907a7",
   "packs/npl-country.json": "07e2a9254b79e73f7ab9fda9b168720896f44ce8301a65a915d447a530f96b47",
   "packs/nzl-auckland.json": "1f65ec182133517c594412ddc61ba81a37cf770324855bf698a81cffe4a45ff4",
-  "packs/nzl-canterbury.json": "9c1a2cc3b99f212e14bc3172e1150bfb19ff0e7fcdac7257363f59dcc739cc8c",
+  "packs/nzl-canterbury.json": "b9bf087732efd15d24b2c9c67213c0192766dcf56a839dd8cb064d215af2af79",
   "packs/nzl-otago-southland.json": "4242991d8007684b6d31ee545522849b88a6e0f162ede10874e699f1cf1011b7",
   "packs/nzl-provincial-north.json": "edae05b6513f600529330e8418d52ab2a9e72d1186881ea623521a1e08b1535e",
   "packs/nzl-wellington.json": "d2296b511273f87d08efe2776d6041423e3a72e7f0e7801965647fb6d28eb42b",
@@ -232,5 +232,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.40.0"
+ "version": "0.41.0"
 }

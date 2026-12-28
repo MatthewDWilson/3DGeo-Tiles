@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.235.0] — 2026-12-29
+
+- Plain parapets, first trial pack (workstream I; ADR 0138 step 3). Building style library 0.41.0:
+  - `nzl-canterbury` 0.4.0 gives a share of six shop and apartment looks' template buildings a plain parapet: brick shops 90%, rendered shops 80%, precast retail boxes 70%, block shops 60%, rendered blocks 50%, brick walk-ups 40%, 0.6–1.2 m high.
+  - Set on the pack's `use` entries, so national and shared looks and other packs are unchanged.
+  - Only builds with this pack change, and only buildings without LiDAR.
+
 ## [0.234.0] — 2026-12-29
 
 - Plain parapets on class looks (ADR 0138 step 2; owner, hub #65, 28 Dec 11:59Z). Building style library 0.40.0: a look's `parapet.form` may be `plain`, a low wall above a flat roof's edge with a 5 cm coping in the look's trim tone (procgen's renderer, 0.229.0); `parapet.share` (0–1) gives the share of buildings with the look that get one, drawn from a new `<feature_id>/pack-parapet` stream, and a `use` entry may override the shared look's parapet key by key. Plain parapets are drawn on template buildings only, never on LiDAR-measured roofs or official 3D buildings, whose measured height already includes any parapet. No pack uses them yet (styles' trial is #281), so no product changes.
