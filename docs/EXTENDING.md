@@ -150,10 +150,16 @@ Small plants are written in Python, and their leaf and flower pictures are usual
 
 1. **Add the entries** in the table. Never change a number that another plant already has, because that changes a locked model.
 2. **Register the name** under `grass_models` or `shrub_models` in `FORM_MODULES` in `core/vegetation/instancing.py`.
-3. **Flowers or seed heads that show only in season** are a part called `flower_<name>`. Add the name to `FLOWER_KINDS` in `instancing.py`, and a `grass-<name>` or `shrub-<name>` profile with a `blossom` window to `phenology_profiles.json`. If only some grass plants carry heads, add a second form called `<name>_flowering`.
+3. **Flowers or seed heads that show only in season** are a part called `flower_<name>`. It needs four things:
+   - its name in `FLOWER_KINDS` in `instancing.py`;
+   - its picture, `flower_<name>.png`, in the generator's `TEXTURES`. A grass's heads can also be drawn from a colour in `HEAD_RGB`;
+   - a `grass-<name>` or `shrub-<name>` profile with a `blossom` window, in `phenology_profiles.json`;
+   - a `flower` entry in `models.json`, such as `"flower": {"part": "flower_photinia", "profile": "shrub-photinia"}`. Without it, the flowers never show in a build.
+
+   If only some grass plants carry heads, add a second form called `<name>_flowering`. Its part and profile use the plain plant's name: `spinifex_flowering` has `flower_spinifex` and `grass-spinifex`.
 4. **Describe it** in `models.json` and `catalogue.json`. The easiest way is to copy a similar plant, such as `spinifex` or `photinia`.
    - `size_m` is required: the real `height` and footprint `radius` in metres.
-   - Add `"size": "tall"` for a shrub over 1 m, or a grass that stands above head height.
+   - Add `"size": "tall"` for a shrub over 1 m, or a grass of about 1.8 m or more. It marks plants to keep back from streets and junctions.
    - A flowering form has `variant_of` and an empty `species` list.
 5. **Make a low version of a shrub over 300 triangles.** The generator makes `<name>_low` for every shrub that isn't named as an exception in `LOW`. If yours has 300 triangles or fewer, add it to the exceptions. Otherwise register the low version as well, and describe it with `low_of` and an empty `species` list. It may have at most 300 triangles.
 6. **Update the library's version, changelog and lock,** as for trees.
