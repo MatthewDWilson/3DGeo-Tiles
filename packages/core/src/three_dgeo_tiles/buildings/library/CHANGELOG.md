@@ -1,6 +1,6 @@
 # Building style library: changelog
 
-## 0.40.0 — 2026-12-28
+## 0.41.0 — 2026-12-29
 
 - **Plain parapets, first trial pack** (ADR 0138): `nzl-canterbury` 0.4.0 gives six shop and apartment looks a plain parapet on a share of their template buildings.
 
@@ -14,6 +14,21 @@
   | brick walk-ups | 0.4 | 0.6 m | 0.25 m |
 
   The values are the compiler's judgement from photographs of central Christchurch and Canterbury towns. They are set on the pack's `use` entries, so the national and shared looks (and other packs) are unchanged.
+
+## 0.40.0 — 2026-12-29
+
+- **Plain parapets on class looks** (ADR 0138 step 2; `pack.schema.json`): `parapet.form` gains `plain` (a low upstand with a 5 cm coping in the look's trim tone; `merlon_m` and `gap_m` are not allowed with it), `parapet.share` (0–1, default 1) gives the share of buildings with the look that get it, drawn from `<feature_id>/pack-parapet`, and a `use` entry may override the shared look's `parapet` key by key, as `roof`. Plain parapets are drawn on template buildings only. No pack uses them yet.
+
+## 0.39.0 — 2026-12-28
+
+- **Ridge rise for unobserved buildings** (`no_lidar.<class>.max_ridge_rise_m`, the field of 0.38.0), so deep farmhouses keep their steep roofs under the 6 m default cap (hub #65, 28 December):
+  - `deu-southwest` 0.2.0: farm buildings 10 m and houses 8 m, for Black Forest farmhouses at 45–50° over 16–18 m;
+  - `che-mittelland` 0.2.0: farm buildings 9 m, for Bernese and Emmental farmhouses at 42–45° over 16 m or more.
+
+  The values are the compiler's, from the survey's pitches and the looks' typical sizes. `che-prealps` keeps the default, because its farmhouses (about 10–12 m at 38–40°) stay under 6 m.
+- **`roof.eaves_m` on the last five looks without it,** so every look has an overhang for the coming eaves drawing:
+  - 0 on three flat roofs: `can-prairies` office block and grain terminal, `deu-berlin` block-edge office;
+  - 0.3 m on two sheds: `can-prairies` arched machine shed, `deu-north` brick workshop hall.
 
 ## 0.38.0 — 2026-12-28
 
@@ -138,6 +153,7 @@
   - Centre: mud house under country tile.
   - South: laterite tile house and painted concrete house.
 - Not expressible yet: earth roofs, bamboo walls, laterite (tinted stone stands in), curved chala roofs, stilts.
+
 ## 0.28.0 — 2026-12-27
 
 - Seven regional packs for China (the owner approved regional packs for China and India only, hub #41, 26 December): `chn-north-east`, `chn-north`, `chn-north-west`, `chn-yangtze`, `chn-south-coast`, `chn-south-west` and `chn-tibet`, from the regional survey `docs/reference/building-styles/CHN-REGIONAL.md`.

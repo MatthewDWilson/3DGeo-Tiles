@@ -1,6 +1,6 @@
 {
  "files": {
-  "VERSION": "3019bdb106d042ba1f7cf88d1dd844530076d5ff49f6b88e48316a3e1e05d9da",
+  "VERSION": "b9e1ffbf82a85d39b478e2687066db201e7cf26be2629a20db4f11cc534a67d3",
   "geography.json": "cc5374955cbeea74b01308713725379162911f85c7f96e95d6c3ef91958642b9",
   "landmarks.json": "09507b85c55268557f7fa1662a65ddd1bf843494acde9e6cd8bd49821d623d00",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
@@ -48,11 +48,11 @@
   "packs/can-british-columbia.json": "140a85772f5d65d009b71e8ce00bda3c838dd38194574d4220f1e54c0bbeb376",
   "packs/can-north.json": "ccadcc5355df9a388689d48bb3b8624691187f7b84b01f6c35a75356abf6bc22",
   "packs/can-ontario.json": "48181aa32372f4af13baf299af5119a9f9bdcfb74922c5fcb5a5819c3bd1b797",
-  "packs/can-prairies.json": "a17804d29b2dec9667b1e1616abb3baf0b322ac74608c1fb5338a9608e04a9f4",
+  "packs/can-prairies.json": "131ee8fda99bb090344b41df02ce368f31bb52102fffd21eb72a958db0c447cf",
   "packs/can-quebec.json": "bb2410dc5b501ccdb8bcf3616f07c55b4e42051b22df9a48f385a3a3194da642",
   "packs/che-graubunden.json": "fb5d64113f732906b47fdcfe3a2e67f9da38119f5056758e692a576efbab88df",
   "packs/che-jura.json": "9e7e52c83db22e4ef98f0bd69627689277580a1bf8222ddf2ad89c9bbc2cf139",
-  "packs/che-mittelland.json": "5f55fb896cfd287034d4eb1aec18688d5e3d0eb5ae3fc2638b8609b8ec27b2fa",
+  "packs/che-mittelland.json": "34caf0ebcacbd1c6b09d1f10ebe07a8525caba9eb8aea9a8e0996c6deccb852f",
   "packs/che-prealps.json": "6a28776c4db7eeea6699b32133f2a55ac8c9595f479a6328a3e9a4c51d03c467",
   "packs/che-romandie.json": "5690849689f2cbe8e6826a41d6081a2475cb8d53cdcbd5f55f4840cd28d54b86",
   "packs/che-ticino.json": "fe7ab0fa3c8231945590d5f7a046d7a7ebb2f5ccb9d865cd5736750a357b3bda",
@@ -75,12 +75,12 @@
   "packs/cyp-country.json": "08770a0fea52895000e1d0ed9c5daf6b96046ccce9dfa46fd870ba057e43fa4c",
   "packs/cze-country.json": "94d244722bf5c93166a6c7e2265d588fe6c30ac42261c84bfa8c17e9c0ae47a4",
   "packs/deu-bavaria.json": "20d05fc57eb0c274711c06bd32649cc70e625861475b0d4309154a1f4494b8c2",
-  "packs/deu-berlin.json": "6498fcb5b6822d0b7c60895f7fcffb2469557149851e63ef810bd1b4f7792b15",
+  "packs/deu-berlin.json": "546579ad1ae7794d9386b82861a49aaf26c81c64b830f2248110d351a8a9140c",
   "packs/deu-central-west.json": "82f5046d29ea02090b9c6b746bfd3760193aebfb6fa3f1fb2fcf066ce3e1e8de",
   "packs/deu-east.json": "8e18c0f70690c5ddf4b6fcbcdb69fc7c6fad59132dfdac8f0146c4ca94a898ec",
-  "packs/deu-north.json": "ffc07eae59076d18ec4fce729fc06aa79f3118bda688c2c2b0cc8029800d0f53",
+  "packs/deu-north.json": "3d754027c6880ae269964a3ba6708eb77c7a1677ca6080bb873bf9523f313039",
   "packs/deu-rhine-ruhr.json": "6ae8fe4e8cf749ae050951fc8385d715dc3b0897817f0eb68fae0a3b11f4dc36",
-  "packs/deu-southwest.json": "247b76e5c2c97a02409ef8652c278609a3977f395cbb3e030281e3a53bb4661a",
+  "packs/deu-southwest.json": "75b60aa8d267d512775b9766767b9e2345459c6428eb1f56e9d2fce180156c66",
   "packs/dnk-country.json": "ccdd8bb32ae79d0fa09384afa0dde04e1904c0aa62df781dbe0bac08ef285f80",
   "packs/dom-country.json": "2162984c9505faad0c23798d9f5f1dbf1a488375051b1ae9880b223d2c6b2bd9",
   "packs/dza-country.json": "6cabf481e352262252f39e8962f8b8469242d5508b9a3cf4936537a1f22cbb55",
@@ -232,5 +232,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.40.0"
+ "version": "0.41.0"
 }

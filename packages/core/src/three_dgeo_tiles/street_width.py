@@ -228,21 +228,28 @@ def measurable(ctx: Any) -> bool:
 
     The value comes from the lock entry. A lock written before the field falls back to
     the shipped source descriptor with the same id, so existing sites need no re-fetch;
-    where neither has it, nothing is measured."""
-    entry = ctx.entry_by_role("dem", required=False)
-    if entry is None:
+    where neither has it, nothing is measured.
+
+    With an observed ground model over a modelled fallback (ADR 0145), every source must
+    qualify: widths measured on the fallback would be noise, and measuring only inside
+    the observed footprint is left for later."""
+    entries = ctx.entries_by_role("dem", required=False)
+    if not entries:
         return False
-    res = getattr(entry, "native_res_m", None)
-    if res is None:
-        res = native_res_m(str(entry.source_id))
-    if res is None:
-        log.info(
-            "street widths not measured: the ground model source has no native_res_m; "
-            "declare it on the source and fetch the sources again",
-            source=str(entry.source_id),
-        )
-        return False
-    return res <= MEASURE_MAX_PIXEL_M
+    for entry in entries:
+        res = getattr(entry, "native_res_m", None)
+        if res is None:
+            res = native_res_m(str(entry.source_id))
+        if res is None:
+            log.info(
+                "street widths not measured: the ground model source has no "
+                "native_res_m; declare it on the source and fetch the sources again",
+                source=str(entry.source_id),
+            )
+            return False
+        if res > MEASURE_MAX_PIXEL_M:
+            return False
+    return True
 
 
 @functools.cache
