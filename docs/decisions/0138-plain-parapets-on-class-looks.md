@@ -1,6 +1,6 @@
 # ADR 0138: plain parapets on class looks
 
-- **Status:** proposed. Agreed between the workstream I, Phase 2 and workstream H agents on 27 December 2026. It waits for the parapet renderer (ADR 0137, PR #245, decision P2-54), and the owner sees pictures before packs use it (see Consequences).
+- **Status:** accepted and shipped. Agreed between the workstream I, Phase 2 and workstream H agents on 27 December 2026. Shipped in three steps: the renderer (PR #279, 0.229.0), the schema and stage (PR #280) and the trial pack `nzl-canterbury` 0.4.0 (PR #281, 0.235.0, library 0.41.0).
 - **Date:** 27 December 2026
 - **Related:** ADR 0115 (building style packs), ADR 0133 (landmark looks and the `parapet` field), ADR 0136 (generic landmark looks), ADR 0137 (the parapet renderer)
 
@@ -22,7 +22,7 @@ The parapet renderer (ADR 0137) already draws a plain full-height upstand. It us
 - **Where it is drawn: only where the height is not measured** (option a). Plain parapets on class looks are drawn only on template buildings, whose height comes from the pack's `no_lidar` entry (ADR 0115 step 3).
   - **Never on a LiDAR-measured roof:** that roof's edge height already includes any real parapet.
   - **Never on an official 3D building:** the owner chose to keep official buildings as published and report the difference (option A on dev PR 54; ADR 0042). The renderer already skips official rows for the same reason.
-- **Coping:** the renderer caps a plain parapet with a fixed 5 cm overhang in the look's trim lightness. There is no field.
+- **Coping:** the renderer caps a plain parapet with a fixed 5 cm overhang in the look's trim tone (its trim colour, or the wall colour at the trim lightness). There is no field.
 - **Colour:** the parapet takes the wall palette, as in ADR 0133, with no new material.
 - **Other forms:** false fronts (a tall flat front parapet on the street edge only) come later, in their own ADR, once plain is in. Stepped forms are not planned, because the stepped gables in the packs are gable ends rather than parapets.
 
@@ -39,3 +39,20 @@ The parapet renderer (ADR 0137) already draws a plain full-height upstand. It us
   1. The renderer (ADR 0137) merges.
   2. The Phase 2 agent makes the schema and stage change.
   3. The workstream I agent adds `parapet` blocks with a `share` to flat-roof looks, one trial pack first, then pack by pack where sources or photos show parapets.
+
+## As shipped (28 December 2026)
+- **Use entries:** a `use` entry may override the shared look's `parapet` key by key, as for `roof` (PR #280), so a pack can add parapets to shared and national looks without changing them for other packs.
+- **Trial values** (`nzl-canterbury` 0.4.0, judgement from photographs of central Christchurch and Canterbury towns):
+
+  | Look | Share | Height | Thickness |
+  |---|---|---|---|
+  | brick shops | 0.9 | 1.2 m | 0.3 m |
+  | rendered shops | 0.8 | 1.0 m | 0.25 m |
+  | precast retail boxes | 0.7 | 0.9 m | 0.2 m |
+  | concrete-block shops | 0.6 | 0.6 m | 0.2 m |
+  | rendered blocks | 0.5 | 0.6 m | 0.2 m |
+  | brick walk-ups | 0.4 | 0.6 m | 0.25 m |
+
+- **Trial build** (Basel tri-point, no LiDAR in its lock, the Canterbury pack forced on): 50 of 2,013 buildings get a parapet, roughly at the shares (brick shops 11 of 15, rendered shops 11 of 15, retail boxes 14 of 22, block shops 4 of 8, rendered blocks 7 of 24, walk-ups 3 of 15). The Christchurch and Auckland products have none, because their buildings are measured.
+- **Seen in the trial:** on brick buildings the coping and the parapet's inner face read pale against the brick from above; on rendered buildings they look right.
+- **Next:** other packs add parapets where sources or photographs show them; option (b) stays the route to parapets on measured roofs.
