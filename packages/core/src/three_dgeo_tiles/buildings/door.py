@@ -133,9 +133,12 @@ def place(
         return at(first)
     outline = _face_outline(face, walls)
     tall = DOUBLE_HEIGHT_M if glass else height
+    # from the wall's foot where the ground at the door is below it (a modelled
+    # building's base can stand above the terrain), or no bay could ever pass
+    foot = min(max(ground, outline.bounds[1]), ground + tall / 2)
     for i in sorted(range(face.bays), key=lambda i: (abs(i - first), i)):
         p = at(i)
-        leaf = shapely.box(p.s0, ground, p.s1, ground + tall)
+        leaf = shapely.box(p.s0, foot, p.s1, ground + tall)
         if outline.intersection(leaf).area >= ON_WALL_SHARE * leaf.area:
             return p
     return None

@@ -156,6 +156,10 @@ def test_the_door_moves_to_a_bay_where_it_is_on_the_wall() -> None:
     low = _stepped(12.0, 1.5, 1.8, 6.0)
     fit = door.fit_of(low, 0.0, 3.0, 3.0, w.DEFAULTS)
     assert door.place(fit, edge, 1.0, walls=low, ground=0.0, height=2.1) is None
+    # ground at the door below the wall's foot (the review agent's case): still placed
+    fit = door.fit_of(walls, 0.0, 3.0, 3.0, w.DEFAULTS)
+    p = door.place(fit, edge, 1.0, walls=walls, ground=-0.3, height=2.1)
+    assert p is not None and p.centre == pytest.approx(7.5)
     # on a flat-topped wall nothing changes
     box = _box(12.0, 7.0, 6.0)
     fit = door.fit_of(box, 0.0, 3.0, 3.0, w.DEFAULTS)
