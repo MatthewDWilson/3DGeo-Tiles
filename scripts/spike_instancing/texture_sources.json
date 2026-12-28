@@ -6170,29 +6170,28 @@
   {
    "file": "leaf_zelkova.png",
    "kind": "cutout",
-   "description": "Japanese zelkova (Zelkova serrata), herbarium sheet RBGE E00576473 (Flora of Japan; Kochi Prefecture, Agawa-gun, Ino Town, Nagasawa-damu, mixed broadleaved forest on a steep south-facing slope, 24 Sep 2006; RBGE Southern Japan Expedition 105; label: 'Tree to 8m'): one wild pressed shoot of serrate, pointed oval leaves on a grey zigzag twig, with fruiting side shoots and a few autumn-browned leaves. Sheet key on the cream paper (background border); the label's text, which the crop reaches at the bottom right, is dropped as specks (min_area). Crop: the whole shoot, stem at the bottom. Replaces the 1.34.0 photo crop, which had straight edges on three sides.",
-   "title": "RBGE herbarium specimen E00576473",
+   "description": "Japanese zelkova (Zelkova serrata), herbarium sheet Naturalis L.3986576 (Netherlands, Purmerend, B. Hendrikx, 29 Oct 2016): a vigorous leafy shoot, denser than a flowering twig. The crop keeps the three leafy stems above the label; the sheet's cm scale reads 35 px/cm, so the cut-out subject is 38 cm tall and the card's side is 0.38 m.",
+   "title": "Zelkova serrata, Naturalis Biodiversity Center L.3986576",
    "crop": [
     0.03,
-    0.19,
-    0.8,
-    0.93
+    0.006,
+    0.98,
+    0.7
    ],
    "background": "border",
    "min_area": 400,
    "fit": "bottom",
-   "page": "https://data.rbge.org.uk/herb/E00576473",
-   "url": "https://iiif.rbge.org.uk/herb/iiif/E00576473/full/1600,/0/default.jpg",
-   "sha1": "0779848a10fc6989e0c7827fd3c089fa809d3386",
-   "width": 2897,
-   "height": 4096,
+   "page": "https://www.gbif.org/occurrence/2626723319",
+   "url": "https://medialib.naturalis.nl/file/id/L.3986576/format/large",
+   "sha1": "6650a28116ad9ea0db6d431f5a425ac87f58080f",
+   "width": 1063,
+   "height": 1920,
    "licence": "CC0 1.0",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
-   "author": "Royal Botanic Garden Edinburgh",
-   "source": "GBIF occurrence 575023202 (RBGE herbarium)",
-   "gbif_occurrence": "https://www.gbif.org/occurrence/575023202",
-   "attribution": "Royal Botanic Garden Edinburgh, specimen E00576473 (CC0)",
-   "sha1_note": "computed on download (29 Dec 2026); the IIIF server returned 2,897 x 4,096 for the '1600,' request; licence read from the GBIF occurrence's media entry (CC0). The ruler on the sheet is printed 'copyright reserved'; it is outside the crop."
+   "author": "Naturalis Biodiversity Center",
+   "source": "GBIF occurrence 2626723319 (Naturalis herbarium L)",
+   "gbif_occurrence": "https://www.gbif.org/occurrence/2626723319",
+   "attribution": "Naturalis Biodiversity Center, specimen L.3986576 (CC0)"
   },
   {
    "file": "bark_zelkova.png",
