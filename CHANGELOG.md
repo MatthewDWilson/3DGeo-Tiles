@@ -2,6 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.228.0] — 2026-12-28
+
+- Steep farmhouse roofs and complete eaves (workstream I; hub #65). Building style library 0.39.0:
+  - **Roof height:** Black Forest (`deu-southwest`) and Bernese and Emmental (`che-mittelland`) farm buildings may rise 10 m and 9 m above the eaves before their pitch is lowered, and Black Forest houses 8 m, so their 42–50° roofs survive on deep footprints;
+  - **Eaves:** the last five looks without an overhang value get one;
+  - **Docs:** `docs/ADD-A-STYLE-PACK.md` explains both fields.
+
+  Only buildings without LiDAR, built with these packs, change.
+
 ## [0.227.0] — 2026-12-28
 
 - Style library 0.38.0: optional `no_lidar.<class>.max_ridge_rise_m` raises the ridge cap for a class whose deep buildings keep steep roofs, such as Black Forest and Emmental farmhouses (ADR 0115 ridge cap; workstream I fills it from the survey).
