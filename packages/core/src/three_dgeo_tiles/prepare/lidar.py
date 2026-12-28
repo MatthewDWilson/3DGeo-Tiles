@@ -21,6 +21,7 @@ import json
 import shutil
 import zipfile
 from collections import Counter
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -99,8 +100,11 @@ def pipeline_stages(job: dict[str, Any], footprints: str | None = None) -> list[
     reader: dict[str, Any] = {"type": "readers.las", "filename": job["src"]}
     if job.get("srs"):
         reader["override_srs"] = job["srs"]
-    stages = [
-        reader,
+    stages: list[dict[str, Any]] = [reader]
+    if job.get("reproject"):  # ADR 0145: a source in another CRS or vertical datum
+        src, dst = job["reproject"]
+        stages.append({"type": "filters.reprojection", "in_srs": src, "out_srs": dst})
+    stages += [
         {"type": "filters.crop", "polygon": job["crop_wkt"]},
         {"type": "filters.ferry", "dimensions": f"Classification => {ORIG}"},
         {"type": "filters.hag_dem", "raster": job["dem"]},
@@ -131,7 +135,14 @@ def tile_footprints(job: dict[str, Any], dest: Path) -> str:
     """Write the footprints near the tile to ``dest``; return its path, or "" if none."""
     info = pdal.Pipeline(json.dumps([{"type": "readers.las", "filename": job["src"]}])).quickinfo
     b = info["readers.las"]["bounds"]
-    gdf = gpd.read_file(job["footprints"], bbox=(b["minx"], b["miny"], b["maxx"], b["maxy"]))
+    box = (b["minx"], b["miny"], b["maxx"], b["maxy"])
+    if job.get("reproject"):  # the tile's bounds in the build's CRS (ADR 0145)
+        from pyproj import Transformer
+
+        src, dst = job["reproject"]
+        t = Transformer.from_crs(src.split("+")[0], dst.split("+")[0], always_xy=True)
+        box = t.transform_bounds(*box)
+    gdf = gpd.read_file(job["footprints"], bbox=box)
     if gdf.empty:
         return ""
     gdf.to_file(dest, driver="FlatGeobuf", SPATIAL_INDEX="NO")
@@ -171,6 +182,20 @@ class _Stats:
         }
 
 
+def verify_pdal(src_srs: str, dst_srs: str, xy: Sequence[float]) -> None:
+    """In this worker, put the grids on PROJ's path and check that PDAL applies the
+    vertical step at ``xy`` (in ``src_srs``) as PROJ's grid does (ADR 0145)."""
+    from three_dgeo_tiles.prepare import vertical
+
+    vertical.use_grids()
+    a = np.zeros(1, dtype=[("X", "f8"), ("Y", "f8"), ("Z", "f8")])
+    a["X"], a["Y"], a["Z"] = xy[0], xy[1], 100.0
+    stage = {"type": "filters.reprojection", "in_srs": src_srs, "out_srs": dst_srs}
+    p = pdal.Pipeline(json.dumps([stage]), arrays=[a])
+    p.execute()
+    vertical.check_shift(src_srs, float(xy[0]), float(xy[1]), 100.0, float(p.arrays[0]["Z"][0]))
+
+
 def reclassify_tile(job: dict[str, Any]) -> dict[str, Any]:
     """Run one tile; return point counts and class histograms (all and inside the AOI)."""
     sub = Path(job["dest"] + ".footprints.fgb")
@@ -180,6 +205,8 @@ def reclassify_tile(job: dict[str, Any]) -> dict[str, Any]:
     )
     if job["src"].endswith(".zip"):
         job = {**job, "src": str(_unzipped(job["src"], unzipped, member))}
+    if job.get("reproject"):
+        verify_pdal(job["reproject"][0], job["reproject"][1], job["probe_xy"])
     stats = _Stats(job["aoi_wkt"])
     try:
         p = pdal.Pipeline(json.dumps(pipeline_stages(job, tile_footprints(job, sub))))
