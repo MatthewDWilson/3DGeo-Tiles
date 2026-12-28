@@ -151,13 +151,18 @@ def needle(
     hole_max: int = 0,
     yellow: float | None = None,
     mean_colour: list[int] | None = None,
+    fit: str | None = None,
 ) -> bytes:
     """A leaf or needle cutout. ``border``: the background is the crop's edge colour (use
     it for a scan on pure white, where the sheet estimate finds nothing). ``contrast`` < 1
     tones a dark, high-contrast scan down toward its mean before it is made neutral.
     ``green`` (entry ``"background": "green"``, ``green_key``): fresh foliage against a
     mixed, blurred, non-green background: a texel is leaf where green exceeds red by more
-    than ``green`` and blue by half of it; specks are removed by a 3 px median."""
+    than ``green`` and blue by half of it; specks are removed by a 3 px median.
+    ``min_area`` with the sheet or ``border`` key drops specks such as a herbarium label's
+    text. ``fit`` ``bottom``: the cutout is cropped to its subject, scaled (up if need be)
+    to fill the card, and set on the card's bottom edge, where the spray's stem meets the
+    twig; by default it is centred at the crop's own scale."""
     im.thumbnail((SIZE, SIZE), Image.Resampling.LANCZOS)
     rgb = np.asarray(im, dtype=np.float64) / 255
     if border:  # a leaf on a dark or coloured background: the crop's edge texels
@@ -204,6 +209,13 @@ def needle(
                 sizes = np.bincount(lab.ravel())
                 sizes[0] = 0
                 mask = sizes[lab] >= min_area
+    if min_area and green is None and yellow is None:  # opt-in: e.g. a herbarium label's text
+        from scipy.ndimage import label
+
+        lab, _ = label(mask)
+        sizes = np.bincount(lab.ravel())
+        sizes[0] = 0
+        mask = sizes[lab] >= min_area
     alpha = mask.astype(np.uint8) * 255
     if not alpha.any() or alpha.all():
         raise SystemExit("leaf cutout found no leaf (or no background): set background or crop")
@@ -214,8 +226,23 @@ def needle(
         mean = rgb[alpha > 0].mean(axis=0)
         rgb = np.clip(rgb * (np.asarray(mean_colour) / 255) / np.maximum(mean, 1e-6), 0, 1)
     canvas = np.zeros((SIZE, SIZE, 4), dtype=np.uint8)
-    h, w = alpha.shape
-    y0, x0 = (SIZE - h) // 2, (SIZE - w) // 2
+    if fit == "bottom":  # opt-in: subject only, filling the card, on its bottom edge
+        ys, xs = np.nonzero(alpha)
+        sub_rgb = np.round(rgb[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1] * 255)
+        sub_a = alpha[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
+        k = SIZE / max(sub_a.shape)
+        size = (max(1, round(sub_a.shape[1] * k)), max(1, round(sub_a.shape[0] * k)))
+        rgb_im = Image.fromarray(sub_rgb.astype(np.uint8), "RGB").resize(size, Image.Resampling.LANCZOS)
+        a_im = Image.fromarray(sub_a, "L").resize(size, Image.Resampling.LANCZOS)
+        rgb = np.asarray(rgb_im, dtype=np.float64) / 255
+        alpha = np.where(np.asarray(a_im) >= 128, 255, 0).astype(np.uint8)
+        h, w = alpha.shape
+        y0, x0 = SIZE - h, (SIZE - w) // 2
+    elif fit is not None:
+        raise SystemExit(f"unknown fit {fit!r}")
+    else:
+        h, w = alpha.shape
+        y0, x0 = (SIZE - h) // 2, (SIZE - w) // 2
     canvas[y0 : y0 + h, x0 : x0 + w, :3] = np.round(rgb * 255).astype(np.uint8)
     canvas[y0 : y0 + h, x0 : x0 + w, 3] = alpha
     canvas[canvas[..., 3] == 0, :3] = 0
@@ -305,6 +332,7 @@ def main() -> None:
                 hole_max=t.get("hole_max", 0),
                 yellow=t.get("yellow_key", 0.3) if t.get("background") == "foliage" else None,
                 mean_colour=t.get("mean_colour") if t["kind"] == "flower" else None,
+                fit=t.get("fit"),
             )
         elif t["kind"] == "card":  # a grass head or stalk card, colour kept
             blob = card(
@@ -336,6 +364,7 @@ def main() -> None:
             + (", fill_holes" if t.get("fill_holes") else "")
             + (f", min_area {t['min_area']}" if t.get("min_area") else "")
             + (f", hole_max {t['hole_max']}" if t.get("hole_max") else "")
+            + (f", fit {t['fit']}" if t.get("fit") else "")
             + (f", green key {t.get('green_key', 0.04)}" if t.get("background") == "green" else "")
             + (", separable tiling" if t.get("tile") == "separable" else "")
             + (f", card {t['size']} {t.get('anchor', 'top')}" if t["kind"] == "card" else "")
