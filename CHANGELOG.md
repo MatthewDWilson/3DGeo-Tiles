@@ -5,6 +5,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.236.0] — 2026-12-29
 
 - Tree library 1.36.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch C): brush box (*Lophostemon*), southern beech (*Nothofagus*, evergreen and deciduous), arrayán (*Luma*), maitén (*Maytenus*), Persian ironwood (*Parrotia*) and quillay (*Quillaja*), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.26.0 adds their name fixes (and the she-oaks', whose models wait for the fine-needle form) and the deciduous southern beeches.
+- Plinth band (workstream H, ADR 0148; asked for by the workstream I agent): a style look's `base` is now drawn, as a band of its own colour along the foot of each wall, under the windows, stopping at the door and skipping party walls. The colour is recorded per building in `style_choices` (`base`), drawn from the look's palette on its own stream. Drawing only, in textured near tiles; default products are unchanged. Builds with a style pack rebuild the buildings stage once.
 
 ## [0.235.0] — 2026-12-29
 
