@@ -372,3 +372,19 @@ def test_shrubs_do_not_stand_inside_one_another() -> None:
         np.concatenate([g.x for g in spread]).tolist()
     )
     assert place.spread_shrubs(groups, radius, 0.0) == (groups, 0)
+
+
+def test_plants_keep_clear_of_a_road_and_a_stream_at_their_real_widths() -> None:
+    """The review agent's issue #318: tufts stood in service roads and living streets
+    (cleared at a fixed 1.2 m each side) and in streams drawn wider than 2 m."""
+    from three_dgeo_tiles.groundcover.stage import PATH_HALF_M, road_half_m, stream_half_m
+
+    widths = {"service": 4.0, "living_street": 5.5, "footway": 1.8}
+    assert road_half_m({"class": "service", "width_m": None}, widths, 6.0) == 2.0
+    assert road_half_m({"class": "living_street", "width_m": float("nan")}, widths, 6.0) == 2.75
+    assert road_half_m({"class": "living_street", "width_m": 7.0}, widths, 6.0) == 3.5  # measured
+    assert road_half_m({"class": "footway"}, widths, 6.0) == PATH_HALF_M  # never less
+    assert road_half_m({"class": "unknown"}, widths, 6.0) == 3.0
+    channel = {"stream": 3.0, "river": 8.0, "ditch": 1.5, "default": 2.0}
+    assert stream_half_m("stream", channel) == 1.5 and stream_half_m("river", channel) == 4.0
+    assert stream_half_m("ditch", channel) == 1.0 and stream_half_m(None, channel) == 1.0

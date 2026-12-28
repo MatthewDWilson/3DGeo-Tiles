@@ -21,7 +21,7 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 
 #: Bump when placement changes, so that cached layers are rebuilt.
-PLACEMENT_VERSION = "1"
+PLACEMENT_VERSION = "2"  # 2: clear of each road's real width and each stream's drawn width
 #: Bump when the placement of shrubs changes. It enters the fingerprint only where a
 #: style sets ``groundcover.shrubs``.
 SHRUBS_VERSION = "1"

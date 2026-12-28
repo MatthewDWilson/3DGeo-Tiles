@@ -60,6 +60,7 @@ from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import grass_models, phenology, shrub_models
 from three_dgeo_tiles.vegetation import instancing as inst
 from three_dgeo_tiles.vegetation import season as season_mod
+from three_dgeo_tiles.water.stage import channel_width
 
 log = get_logger(__name__)
 
@@ -69,8 +70,31 @@ LIBRARY_ID = "groundcover"
 #: Kept clear around a building, and half the width cleared along a path.
 BUILDING_CLEAR_M = 0.5
 PATH_HALF_M = 1.2
-#: Streams and drains mapped as lines: half the width taken as water.
+#: Streams and drains mapped as lines: the least half width taken as water.
 STREAM_HALF_M = 1.0
+
+
+def road_half_m(row: Mapping[str, Any], widths: Mapping[str, float], default_w: float) -> float:
+    """Half the width kept clear along a road or path: its own width (measured or
+    mapped), else its class's, and never less than :data:`PATH_HALF_M`. Service roads
+    and living streets are not in the street surfaces, so this is what keeps plants
+    off them (the review agent's issue #318)."""
+    w = row.get("width_m")
+    if w is None or not np.isfinite(float(w)) or float(w) <= 0:
+        w = widths.get(str(row.get("class")), default_w)
+    return max(PATH_HALF_M, float(w) / 2)
+
+
+def channel_widths(config: Mapping[str, Any]) -> dict[str, float]:
+    """The water stage's channel widths by class (``water.channel_width_m``)."""
+    w = (config.get("water") or {}).get("channel_width_m") or {"default": 2 * STREAM_HALF_M}
+    return {str(k): float(v) for k, v in sorted(w.items())}
+
+
+def stream_half_m(cls: Any, channel_widths: Mapping[str, float]) -> float:
+    """Half the width of a water line as the water stage draws it (its class's channel
+    width), and never less than :data:`STREAM_HALF_M`."""
+    return max(STREAM_HALF_M, channel_width(cls, channel_widths) / 2)
 
 
 def enabled(ctx: BuildContext) -> bool:
@@ -146,6 +170,8 @@ class GroundcoverStage:
         return {
             **shrubs,
             "placement": place.PLACEMENT_VERSION,
+            # plants keep clear of water lines at the width the water stage draws them
+            "channel_width_m": channel_widths(ctx.config),
             "library": inst.LIBRARY_ID,
             "library_version": inst.LIBRARY_VERSION,
             # the generated tufts and their cards: a change to their code rebuilds
@@ -208,8 +234,10 @@ class GroundcoverStage:
         )
         widths, default_w = road["width_by_class"], float(road["default_width_m"])
         streets = street_surfaces(transport, widths, default_w, clip=aoi.buffer(30.0))
-        water = self._water(feats, aoi)
-        blocked = self._blocked(feats, transport, streets, water, aoi, cfg["clear_m"])
+        water = self._water(feats, aoi, channel_widths(ctx.config))
+        blocked = self._blocked(
+            feats, transport, streets, water, aoi, cfg["clear_m"], widths, default_w
+        )
         zones = self._zones(feats, aoi, cfg, water, blocked)
         tall = {n for n, m in entries.items() if m.get("size") == "tall"}
         nodes = place.junctions([t["geometry"] for t in transport if t["geometry"].intersects(aoi)])
@@ -560,7 +588,9 @@ class GroundcoverStage:
         }
 
     @staticmethod
-    def _water(feats: StageResult, aoi: BaseGeometry) -> BaseGeometry:
+    def _water(
+        feats: StageResult, aoi: BaseGeometry, channel_widths: Mapping[str, float]
+    ) -> BaseGeometry:
         """Water as an area: the mapped polygons, and the mapped lines given a width."""
         if "water" not in feats.outputs:
             return shapely.Polygon()
@@ -571,7 +601,9 @@ class GroundcoverStage:
             if not g.intersects(halo):
                 continue
             g = shapely.clip_by_rect(g, *halo.bounds)
-            parts.append(g if g.geom_type.endswith("Polygon") else g.buffer(STREAM_HALF_M))
+            if not g.geom_type.endswith("Polygon"):
+                g = g.buffer(stream_half_m(w.get("class"), channel_widths))
+            parts.append(g)
         return shapely.union_all(parts) if parts else shapely.Polygon()
 
     @staticmethod
@@ -582,6 +614,8 @@ class GroundcoverStage:
         water: BaseGeometry,
         aoi: BaseGeometry,
         clear_m: float,
+        widths: Mapping[str, float],
+        default_w: float,
     ) -> BaseGeometry:
         """Where no tuft stands: buildings, streets, every other road and path, and
         water, each with a margin."""
@@ -592,8 +626,9 @@ class GroundcoverStage:
                 parts.append(b["geometry"].buffer(BUILDING_CLEAR_M))
         for t in transport:
             if t["geometry"].intersects(halo):
+                half = road_half_m(t, widths, default_w)
                 parts.append(
-                    shapely.clip_by_rect(t["geometry"], *halo.bounds).buffer(PATH_HALF_M + clear_m)
+                    shapely.clip_by_rect(t["geometry"], *halo.bounds).buffer(half + clear_m)
                 )
         return shapely.union_all(parts)
 
