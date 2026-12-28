@@ -240,7 +240,8 @@
             "satellite_series",
             "building_register",
             "canopy_height_grid",
-            "osm_tags"
+            "osm_tags",
+            "osm_boundaries"
           ],
           "title": "Role",
           "type": "string"

@@ -2,9 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.218.0] — 2026-12-28
+## [0.219.0] — 2026-12-28
 
 - Tree library 1.35.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch B): *Larix* (larch), *Metasequoia* (dawn redwood), *Paulownia*, *Pterocarya* (wingnut), *Azadirachta* (neem) and *Tipuana* (tipu tree), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.25.0 adds their name fixes.
+
+## [0.218.0] — 2026-12-28
+
+- Country, subdivision and county codes of an area from OpenStreetMap, for choosing a regional style where none is named (ADR 0142; asked for by the owner on hub #41, P2-57). A new optional source `osm.boundaries` (role `osm_boundaries`, the `overpass` adapter, in no shipped profile) fetches only the boundary lines inside the area at the lock's pinned date, cuts the area into cells, and asks Overpass which country and subdivision each cell lies in (that answer is as at the fetch: Overpass does not date it). The features stage writes `osm_boundaries.parquet` (`piece_id`, `iso3166_1`, `iso3166_2`, `iso3166_2_local`, `gss`, geometry). Nothing changes in a build without the source. Checked live on Basel (three countries, four pieces), an Italian enclave in Switzerland, the England and Scotland border and Christchurch.
 
 ## [0.217.0] — 2026-12-28
 
