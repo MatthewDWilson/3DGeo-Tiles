@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.218.0] — 2026-12-28
 
-- Tree library 1.35.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch B): *Larix* (larch), *Metasequoia* (dawn redwood), *Paulownia*, *Pterocarya* (wingnut), *Azadirachta* (neem) and *Tipuana* (tipu tree), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.25.0 adds their name fixes; `make_textures.py` gains two opt-in cutout options.
+- Tree library 1.35.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch B): *Larix* (larch), *Metasequoia* (dawn redwood), *Paulownia*, *Pterocarya* (wingnut), *Azadirachta* (neem) and *Tipuana* (tipu tree), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.25.0 adds their name fixes.
 
 ## [0.217.0] — 2026-12-28
 

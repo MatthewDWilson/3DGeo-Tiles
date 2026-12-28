@@ -1,5 +1,5 @@
 {
- "_note": "Larix small (a young larch, about 8 m, any species): EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. A regular, narrow cone furnished nearly to the ground (start 0.05): 60 downswept branches (100 deg) of 2.4 m with a barely upturned tip (force 0.001), straight trunk. Card 0.25 m (+14% over the true 0.22 m shoot). 11,136 triangles; H 8.35 m; extent width 4.4 m (H/W 1.91; 2-98% 2.9); side-view cover 0.88 (0.05 m px). Variant s1 in work/ov.",
+ "_note": "Larix small (a young larch, about 8 m, any species): EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. A regular, narrow cone furnished nearly to the ground (start 0.05): 60 downswept branches (100 deg) of 2.4 m with a barely upturned tip (force 0.001), straight trunk. Card 0.25 m (+14% over the true 0.22 m spray; overrides unchanged, re-exported with the new leaf card). 11,136 triangles; H 8.35 m; extent width 4.4 m (H/W 1.91; 2-98% 2.9); side-view cover 0.88 (0.05 m px). Variant s1 in work/ov.",
  "branch": {
   "levels": 1,
   "length": {

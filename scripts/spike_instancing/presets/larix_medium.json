@@ -1,5 +1,5 @@
 {
- "_note": "Larix medium (European larch, L. decidua, mature park/street tree, about 22 m; also L. sibirica, L. laricina, L. kaempferi and hybrids): EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. One branch level: a straight single trunk (gnarliness 0), 80 widely spaced, downswept branches (105 deg from the trunk) from 12% of the height whose thin tips turn up under a weak upward force (0.002) - the 'downswept branches that turn upward near their tips' of the Gymnosperm Database; branch length 5.5 falling with height (EZ-Tree evergreen rule) for a narrow, open pyramid. Leaf card = a K\u00f6hler long shoot with about 7 short-shoot needle tufts, 0.32 m (+45% over the true 0.22 m shoot of about four tuft diameters, within the +50% allowance) to reach cover 0.83. Trunk sections 8 / segments 6, branch sections 4 / segments 3: triangles go to the cards. 18,656 triangles; H 22.2 m; extent width 9.2 m (H/W 2.43); side-view cover 0.83 (0.1 m px). Variant l6 in work/ov.",
+ "_note": "Larix medium (European larch, L. decidua, mature park/street tree, about 22 m; also L. sibirica, L. laricina, L. kaempferi and hybrids): EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. Reworked after the integrator's review (gappy in the gallery; corrected cover 0.65): one branch level, a straight trunk (gnarliness 0; sections 6 / segments 6), 90 widely spaced, downswept level-1 branches (105 deg; sections 3 / segments 3) of 5.5 m from 12% of the height, thin tips turned up by a weak upward force (0.002), branch length falling with height (evergreen rule): an open, tiered pyramid. 50 leaf cards per branch from the branch base (start 0), leaf angle 65. Leaf card = a CC0 iNaturalist photo of a spring long shoot with about ten needle tufts (alpha 39%), 0.33 m = +50% over the true 0.22 m. 19,692 triangles; H 22.1 m; extent width 9.0 m (H/W 2.47); corrected side cover 0.78 (cover2.py). Variant k6 in work/ov.",
  "branch": {
   "levels": 1,
   "length": {
@@ -14,7 +14,7 @@
    "1": 105
   },
   "children": {
-   "0": 80
+   "0": 90
   },
   "start": {
    "1": 0.12
@@ -32,8 +32,8 @@
    "strength": 0.002
   },
   "sections": {
-   "0": 8,
-   "1": 4
+   "0": 6,
+   "1": 3
   },
   "segments": {
    "0": 6,
@@ -41,10 +41,10 @@
   }
  },
  "leaves": {
-  "count": 52,
-  "size": 0.32,
-  "angle": 50,
-  "start": 0.08,
+  "count": 50,
+  "size": 0.33,
+  "angle": 65,
+  "start": 0.0,
   "sizeVariance": 0.3
  }
 }

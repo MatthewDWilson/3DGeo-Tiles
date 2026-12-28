@@ -151,7 +151,6 @@ def needle(
     hole_max: int = 0,
     yellow: float | None = None,
     mean_colour: list[int] | None = None,
-    gb_key: float | None = None,
 ) -> bytes:
     """A leaf or needle cutout. ``border``: the background is the crop's edge colour (use
     it for a scan on pure white, where the sheet estimate finds nothing). ``contrast`` < 1
@@ -173,19 +172,6 @@ def needle(
         from scipy.ndimage import binary_fill_holes
 
         mask = binary_fill_holes(mask)
-    if gb_key is not None:
-        # Opt-in: keep only texels whose green exceeds blue by more than gb_key: drops grey
-        # wall stains (g - b ~0.06) but keeps green leaflets and an olive rachis (~0.15).
-        mask = mask & (rgb[..., 1] - rgb[..., 2] > gb_key)
-    if min_area and green is None and yellow is None:
-        # Opt-in: in the sheet or border mode, drop specks (wall stains, dust) smaller than
-        # min_area texels; earlier cards without min_area are unchanged (neem, batch B).
-        from scipy.ndimage import label
-
-        lab, _ = label(mask)
-        sizes = np.bincount(lab.ravel())
-        sizes[0] = 0
-        mask = sizes[lab] >= min_area
     if yellow is not None:  # yellow flowers against foliage and sky (``"background": "foliage"``)
         r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
         key = (r - b > yellow) & (r > 0.45) & (r - g > -0.08)
@@ -319,7 +305,6 @@ def main() -> None:
                 hole_max=t.get("hole_max", 0),
                 yellow=t.get("yellow_key", 0.3) if t.get("background") == "foliage" else None,
                 mean_colour=t.get("mean_colour") if t["kind"] == "flower" else None,
-                gb_key=t.get("gb_key"),
             )
         elif t["kind"] == "card":  # a grass head or stalk card, colour kept
             blob = card(
@@ -350,7 +335,6 @@ def main() -> None:
             + (f", contrast {t['contrast']}" if "contrast" in t else "")
             + (", fill_holes" if t.get("fill_holes") else "")
             + (f", min_area {t['min_area']}" if t.get("min_area") else "")
-            + (f", gb_key {t['gb_key']}" if t.get("gb_key") is not None else "")
             + (f", hole_max {t['hole_max']}" if t.get("hole_max") else "")
             + (f", green key {t.get('green_key', 0.04)}" if t.get("background") == "green" else "")
             + (", separable tiling" if t.get("tile") == "separable" else "")

@@ -1,5 +1,5 @@
 {
- "_note": "Metasequoia small (a young dawn redwood, about 9 m): EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. A regular, dense young cone furnished to the ground (start 0.03): 70 slightly ascending branches (80 deg) of 2.2 m, straight trunk. Card 0.26 m (+8% over the true 0.24 m shoot). 11,888 triangles; H 9.2 m; extent width 4.2 m (H/W 2.2); side-view cover 0.89 (0.05 m px). Variant ms1 in work/ov.",
+ "_note": "Metasequoia small (a young dawn redwood, about 9 m): EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. A regular, dense young cone furnished to the ground (start 0.03): 70 slightly ascending branches (80 deg) of 2.2 m, straight trunk. Card 0.26 m (-7% against the true 0.28 m spray of the new leaf texture; overrides unchanged by the medium rework). 11,888 triangles; H 9.2 m; extent width 4.2 m (H/W 2.2); side-view cover 0.89 (0.05 m px). Variant ms1 in work/ov.",
  "branch": {
   "levels": 1,
   "length": {
