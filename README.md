@@ -7,14 +7,18 @@ An open, reproducible pipeline that generates geolocated 3D environments as **OG
 **Status:** version 0.238.0 (`VERSIONING.md`, `CHANGELOG.md`; 0.1.0 was the first public release). The full pipeline, the CLI, the standalone service API and the viewer work, and the EDDIE v5 plugin (M12, `packages/eddie-plugin/`) builds and serves products from an EDDIE instance. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
 
 ## Quick start (WSL2 Ubuntu 24.04 or Linux x86-64)
+**New here? Follow [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md).** It builds a small real sample in under a minute, with no source data to download, and opens it in the viewer.
+
 ```bash
 pixi install              # Python 3.12, GDAL, PDAL, PROJ, Node 22 from conda-forge (pixi.lock)
-pixi run fetch-geoid --region nz   # one-off per region (nz, ch, lu, us-utm12): geoid grid -> $THREEDGEO_DATA_DIR/proj
 pixi run node-install     # pinned 3d-tiles-validator and glTF Transform
+pixi run install-roofer   # pinned roofer binary: roof reconstruction from LiDAR
+pixi run fetch-geoid --region nz   # one-off per region (config/regions/): geoid grid -> $THREEDGEO_DATA_DIR/proj
 pixi run doctor           # environment check
-pixi run lint && pixi run test && pixi run test-integration
 pixi run 3dgeo-tiles --help
 ```
+To check a change to the code: `pixi run lint && pixi run test && pixi run test-integration`.
+
 No API keys are needed. Optional keys go in `.env` (see `.env.example`).
 
 **Building somewhere else?** See **`docs/ADD-A-LOCATION.md`**. It covers four cases: an AOI inside an existing site's data, a new area in a supported country, a new country, and places without LiDAR. Nothing assumes a country: every source profile names its region (`config/regions/`: CRS, height system, geoid).
@@ -36,7 +40,7 @@ The first site, and the one the tests use, is in New Zealand. The same commands 
   - A companion GeoParquet feature layer
   - A CesiumJS viewer with feature picking
 
-Build it (needs `pixi install`, `fetch-geoid --region nz`, `node-install` and `install-roofer` first):
+Build it (after the quick start's installation):
 ```bash
 pixi run 3dgeo-tiles acquire --aoi aoi.geojson --profile config/sources/profiles/nz-poc.yml
 pixi run 3dgeo-tiles build --aoi aoi.geojson --profile config/sources/profiles/nz-poc.yml \
@@ -67,6 +71,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 
 | Path | Purpose |
 |---|---|
+| `docs/GETTING-STARTED.md` | From a fresh clone to a scene in the browser, with sample data |
 | `docs/METHODS.md` | Methods, parameters and the code that implements them |
 | `docs/ADD-A-LOCATION.md` | How to build for your own area |
 | `docs/catalogue/` | What a product contains, layer by layer, with example renders (buildings, vegetation) |
