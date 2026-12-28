@@ -942,6 +942,9 @@ class WallTexture:
     storey_m: float
     #: A texture coordinate on plain wall (ADR 0078): party walls and narrow faces.
     blank: tuple[float, float] | None = None
+    #: How far up a storey the texture's windows reach (ADR 0146): a gable end's row
+    #: is plain where its windows would reach above the eaves.
+    window_head: float = 0.83
 
 
 @dataclass(frozen=True)
@@ -1081,7 +1084,10 @@ def wall_textures(
         blank = walls_mod.blank_uv(
             str(p.get("pattern", "punched")), float(p["window"]), float(p.get("window_h", 0.5))
         )
-        return WallTexture(mat, float(p["bay_m"]), float(p["storey_m"]), blank)
+        head = walls_mod.window_head(
+            str(p.get("pattern", "punched")), float(p["window"]), float(p.get("window_h", 0.5))
+        )
+        return WallTexture(mat, float(p["bay_m"]), float(p["storey_m"]), blank, head)
 
     base = {k: v for k, v in ft.items() if k not in ("by_group", "variants")}
     groups: dict[str, WallTexture] = {}
@@ -1469,8 +1475,9 @@ def _textured_tile_glb(
             if name == wall_key and tx.walls_cfg is not None and tx.walls_cfg["gable_plain"]:
                 # ADR 0146: walls cut at the eaves of a gable end, drawing only
                 wq, src, gable = walls_mod.split_gables(
-                    wq, base, wall.bay_m, wall.storey_m, cfg=tx.walls_cfg
-                )
+                    wq, base, wall.bay_m, wall.storey_m,
+                    window_head=wall.window_head, cfg=tx.walls_cfg,
+                )  # fmt: skip
                 if len(wq) != k:
                     world = wq.reshape(-1, 3) + np.array([*origin, 0.0])
                     pos = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)

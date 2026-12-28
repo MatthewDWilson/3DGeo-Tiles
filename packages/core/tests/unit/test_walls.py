@@ -334,25 +334,73 @@ def test_split_gables_is_deterministic() -> None:
     assert all((x == y).all() for x, y in zip(a, b, strict=True))
 
 
-def test_the_cut_goes_on_a_storey_line_so_no_window_row_is_cut_through() -> None:
-    """A gable end whose own eaves (5 m) are lower than the building's (6 m, two 3 m
-    storeys): the cut goes up to the storey line at 6 m, where the eaves are well into
-    a storey, and down to the line below, where they are just above it."""
+def _gable_end(eaves: float, top: float = 10.0, width: float = 8.0) -> np.ndarray:
+    ring = [(0.0, 0.0), (width, 0.0), (width, eaves), (width / 2, top), (0.0, eaves)]
+    pts = np.array([[20.0, y, z] for y, z in ring])
+    return np.stack([pts[[3, i, (i + 1) % 5]] for i in (4, 0, 1)])
 
-    def gable_end(eaves: float) -> np.ndarray:
-        ring = [(0.0, 0.0), (8.0, 0.0), (8.0, eaves), (4.0, 10.0), (0.0, eaves)]
-        pts = np.array([[20.0, y, z] for y, z in ring])
-        return np.stack([pts[[3, i, (i + 1) % 5]] for i in (4, 0, 1)])
 
+def test_no_window_row_reaches_above_the_eaves_of_a_gable() -> None:
+    """The owner's direction (hub #65, 28 December 2026): all windows above the eaves go.
+    A gable end whose own eaves are lower than the building's (6 m, two 3 m storeys):
+    the cut goes on the storey line below the eaves, so the row whose windows would
+    reach above the eaves is plain; only where the eaves are above that row's windows
+    (0.83 of the storey) does the row stay."""
     side = _wall(0, 0, 20, 0, 0, 6.0)  # sets the building's eaves and its two storeys
-    for eaves, line in ((5.0, 6.0), (3.4, 3.0), (6.0, 6.0)):
+    for eaves, line, top in (
+        (5.0, 3.0, 9.0), (3.4, 3.0, 6.5), (6.0, 6.0, 9.0), (5.4, 3.0, 9.0), (5.6, 6.0, 9.0),
+        (2.0, 0.0, 3.9),
+    ):  # fmt: skip
         cut, _, gable = w.split_gables(
-            np.concatenate([side, gable_end(eaves)]), 0.0, 3.0, 3.0, cfg=GABLE_ON
+            np.concatenate([side, _gable_end(eaves, top=top)]), 0.0, 3.0, 3.0, cfg=GABLE_ON
         )
         z = cut[gable][..., 2]
         assert z.min() == pytest.approx(line), eaves
-        # below the line nothing is plain
-        assert not gable[cut[..., 2].max(axis=1) <= line + 1e-9].any()
+    # the head is the texture's: a taller window makes the row plain sooner
+    cut, _, gable = w.split_gables(
+        np.concatenate([side, _gable_end(5.6, top=9.0)]), 0.0, 3.0, 3.0,
+        window_head=0.95, cfg=GABLE_ON,
+    )  # fmt: skip
+    assert cut[gable][..., 2].min() == pytest.approx(3.0)
+    assert w.window_head("punched", 0.4) == pytest.approx(0.83)
+    assert w.window_head("punched", 0.4, 0.7) == pytest.approx(0.95)
+    assert w.window_head("glazed", 0.6) == pytest.approx(0.85)
+    assert w.window_head("cladding", 0.0) == 0.0 and w.window_head("stands", 0.5) == 0.0
+
+
+def test_a_steep_gable_that_is_most_of_the_height_keeps_its_windows() -> None:
+    """The owner's exception: where the roof pitch makes the gable the majority of the
+    building's height, its storeys are real and keep their windows."""
+    side = _wall(0, 0, 20, 0, 0, 3.0)
+    # eaves at 3 m of 10 m, 60 degrees: mostly roof and steep, so left as it was
+    walls = np.concatenate([side, _gable_end(3.0, top=10.0)])
+    cut, src, gable = w.split_gables(walls, 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    assert not gable.any() and len(cut) == len(walls) and (src == np.arange(len(walls))).all()
+    # the same share at a low pitch (a wide shed): plain above the eaves
+    low = np.concatenate([side, _gable_end(3.0, top=10.0, width=40.0)])  # 19 degrees
+    assert w.split_gables(low, 0.0, 3.0, 3.0, cfg=GABLE_ON)[2].any()
+    # steep, but less than half the height: plain above the eaves
+    tall = np.concatenate([_wall(0, 0, 20, 0, 0, 6.0), _gable_end(6.0, top=10.0)])
+    assert w.split_gables(tall, 0.0, 3.0, 3.0, cfg=GABLE_ON)[2].any()
+    # both are settings
+    cfg = {**GABLE_ON, "gable_keep_min_pitch_deg": 10.0}
+    assert not w.split_gables(low, 0.0, 3.0, 3.0, cfg=cfg)[2].any()
+    cfg = {**GABLE_ON, "gable_keep_roof_share": 0.9}
+    assert w.split_gables(walls, 0.0, 3.0, 3.0, cfg=cfg)[2].any()
+
+
+def test_only_triangles_in_the_gables_stretch_are_cut() -> None:
+    """A face with a gable over part of it: the triangles beside the gable are left
+    whole, so the cut adds no triangles there."""
+    # one plane x = 20: a 6 m wall 16 m long, with a gable over its first 8 m
+    flat = np.array([[20.0, y, z] for y, z in ((8.0, 0.0), (16.0, 0.0), (16.0, 6.0), (8.0, 6.0))])
+    beside = np.stack([flat[[0, 1, 2]], flat[[0, 2, 3]]])
+    walls = np.concatenate([_wall(0, 0, 20, 0, 0, 6.0), _gable_end(5.0, top=9.0), beside])
+    _, src, gable = w.split_gables(walls, 0.0, 3.0, 3.0, cfg=GABLE_ON)
+    n = len(walls)
+    assert (np.bincount(src, minlength=n)[[n - 2, n - 1]] == 1).all()  # not cut
+    assert not gable[np.isin(src, [n - 2, n - 1])].any()
+    assert gable.any()
 
 
 def test_the_near_tile_writer_cuts_gables_and_reports_them(

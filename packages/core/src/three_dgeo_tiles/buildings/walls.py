@@ -43,12 +43,16 @@ DEFAULTS: Mapping[str, Any] = {
     "gable_max_slope_deg": 80.0,  # ... and this
     # The cut goes on a storey line, so no window row is cut through: down to the line
     # below where the eaves are within this share of a storey above it, else up.
-    "gable_snap_down_share": 0.25,
+    # A gable keeps its windows where the roof is most of the wall's height and steep
+    # (the owner's direction, hub #65, 28 December 2026): the roof's share of the
+    # face's height above this, at a pitch of at least this.
+    "gable_keep_roof_share": 0.5,
+    "gable_keep_min_pitch_deg": 35.0,
 }
 
 #: Bump when :func:`split_gables` or the gable rule of :func:`fitted_wall_uv` changes,
 #: so the buildings fingerprint moves (ADR 0146).
-GABLE_VERSION = "1"
+GABLE_VERSION = "2"  # 2: no window above the eaves; steep tall gables keep theirs
 
 
 def blank_uv(pattern: str, window: float, window_h: float = 0.5) -> tuple[float, float]:
@@ -224,9 +228,10 @@ def fitted_wall_spans(
 
 def _gable_zones(
     s: FloatArray, z: FloatArray, cfg: Mapping[str, Any]
-) -> list[tuple[float, float, float]]:
-    """The gables of one wall face, as ``(s_lo, s_hi, z_eaves)``: the stretch of the
-    face under a run of sloping top edges, and the height of the run's lowest end.
+) -> list[tuple[float, float, float, float]]:
+    """The gables of one wall face, as ``(s_lo, s_hi, z_eaves, slope)``: the stretch of
+    the face under a run of sloping top edges, the height of the run's lowest end, and
+    the steepest edge's rise over run.
 
     ``s`` and ``z`` (k, 3) are the face's triangles along the wall and in height. A top
     edge is one on the outline of the face with wall below it. Vertical steps (a tall
@@ -237,7 +242,7 @@ def _gable_zones(
     min_rise = float(cfg["gable_min_rise_m"])
     lo_t = math.tan(math.radians(float(cfg["gable_min_slope_deg"])))
     hi_t = math.tan(math.radians(float(cfg["gable_max_slope_deg"])))
-    edges: list[tuple[float, float, float]] = []  # s_lo, s_hi, lowest z
+    edges: list[tuple[float, float, float, float]] = []  # s_lo, s_hi, lowest z, slope
     for part in shapely.get_parts(outline):
         if part.geom_type != "Polygon" or part.is_empty:
             continue
@@ -249,22 +254,36 @@ def _gable_zones(
             sm, zm = (s0 + s1) / 2, (z0 + z1) / 2
             if not part.contains(shapely.Point(sm, zm - 0.05)):
                 continue  # a sloping base (ground), not a top
-            edges.append((min(s0, s1), max(s0, s1), min(z0, z1)))
+            edges.append((min(s0, s1), max(s0, s1), min(z0, z1), dz / ds))
     # Edges that follow one another along the wall are one gable (both slopes, or one
     # slope in several pieces).
-    zones: list[tuple[float, float, float]] = []
-    for a, b, zl in sorted(edges):
+    zones: list[tuple[float, float, float, float]] = []
+    for a, b, zl, sl in sorted(edges):
         if zones and a <= zones[-1][1] + 1e-3:
             p = zones[-1]
-            zones[-1] = (p[0], max(p[1], b), min(p[2], zl))
+            zones[-1] = (p[0], max(p[1], b), min(p[2], zl), max(p[3], sl))
         else:
-            zones.append((a, b, zl))
+            zones.append((a, b, zl, sl))
     out = []
-    for a, b, zl in zones:
+    for a, b, zl, sl in zones:
         sel = (s.min(axis=1) < b - 1e-6) & (s.max(axis=1) > a + 1e-6)
         if sel.any() and float(z[sel].max()) - zl >= min_rise:
-            out.append((float(a), float(b), float(zl)))
+            out.append((float(a), float(b), float(zl), float(sl)))
     return out
+
+
+def window_head(pattern: str, window: float, window_h: float = 0.5) -> float:
+    """How far up a storey the windows of a facade texture reach, frame included, as a
+    share of the storey; 0 for a texture without windows."""
+    if pattern == "punched":
+        return min(0.30 + window_h, 0.92) + 0.03
+    if pattern == "glazed":
+        return 0.55 + window / 2
+    if pattern == "cladding":
+        return 0.90 if window > 0 else 0.0
+    if pattern == "stands":
+        return 0.0
+    raise ValueError(f"unknown facade pattern {pattern!r}")
 
 
 def _cut(tri: FloatArray, zc: float) -> tuple[list[FloatArray], list[FloatArray]]:
@@ -295,17 +314,26 @@ def split_gables(
     bay_m: float,
     storey_m: float,
     *,
+    window_head: float = 0.83,
     cfg: Mapping[str, Any] = DEFAULTS,
 ) -> tuple[FloatArray, npt.NDArray[np.int64], npt.NDArray[np.bool_]]:
     """A building's wall triangles ``tri`` (k, 3, 3) with those that cross the eaves of
     a gable end cut at that height (ADR 0146): the triangles (m, 3, 3), the index of the
     triangle each came from (m,), and whether each lies in a gable, above its eaves (m,).
 
-    The eaves are each face's own (:func:`_gable_zones`), not the building's, moved to
-    the nearest storey line of the facade fit so that no window row is cut through
-    (``gable_snap_down_share``). Pieces
-    keep the order and winding of their triangles, so the result is deterministic. A
-    building without a gable comes back as it was."""
+    The eaves are each face's own (:func:`_gable_zones`), not the building's.
+
+    - **No window above the eaves.** The cut goes on a storey line of the facade fit,
+      so no window row is cut through: the line at or below the eaves, so that a row
+      whose windows would reach above the eaves is plain too. Only where the eaves are
+      above that row's windows (``window_head``, the share of a storey they reach) does
+      the row stay and the cut go on the next line up.
+    - **Steep, tall gables keep their windows.** Where the roof is more than
+      ``gable_keep_roof_share`` of the face's height at a pitch of at least
+      ``gable_keep_min_pitch_deg``, the gable holds real storeys and is left as it was.
+    - Only triangles that lie in a gable's stretch are cut. Pieces keep the order and
+      winding of their triangles, so the result is deterministic. A building without a
+      gable comes back as it was."""
     k = len(tri)
     same = tri, np.arange(k, dtype=np.int64), np.zeros(k, dtype=bool)
     if not k:
@@ -314,20 +342,26 @@ def split_gables(
     if fit is None:
         return same
     zone_of: dict[int, list[tuple[float, float, float]]] = {}
-    down = float(cfg["gable_snap_down_share"])
+    keep_share = float(cfg["gable_keep_roof_share"])
+    keep_slope = math.tan(math.radians(float(cfg["gable_keep_min_pitch_deg"])))
     for face in fit.faces:
         sel = face.triangles
-        for a, b, z0 in _gable_zones(s[sel], z[sel], cfg) if face.bays else ():
+        for a, b, z0, slope in _gable_zones(s[sel], z[sel], cfg) if face.bays else ():
+            inside = [i for i in sel if a - 1e-6 <= float(s[i].mean()) <= b + 1e-6]
+            if not inside:
+                continue
+            top = float(z[inside].max())
+            if slope >= keep_slope and top - z0 > keep_share * (top - base):
+                continue  # mostly roof, and steep: storeys in the roof keep their windows
             # on a storey line of the facade fit: a cut through a window row leaves slits
             rows = (z0 - base) * fit.v_scale
             whole = math.floor(rows + 1e-6)
-            line = whole if rows - whole <= down else whole + 1
+            line = whole + 1 if rows - whole >= window_head - 1e-6 else whole
             zone = (a, b, base + line / fit.v_scale)
-            if float(z[sel].max()) - zone[2] < 1e-6:
+            if top - zone[2] < 1e-6:
                 continue  # the storey line is above this face's top
-            for i in sel:
-                if s[i].min() < zone[1] - 1e-6 and s[i].max() > zone[0] + 1e-6:
-                    zone_of.setdefault(int(i), []).append(zone)
+            for i in inside:
+                zone_of.setdefault(int(i), []).append(zone)
     if not zone_of:
         return same
     out: list[FloatArray] = []
@@ -340,15 +374,14 @@ def split_gables(
             src.append(i)
             attic.append(False)
             continue
-        a, b, zc = zones[0]  # one gable a triangle, the first along the wall
+        _, _, zc = zones[0]  # one gable a triangle, the first along the wall
         below, above = _cut(tri[i], zc)
-        mid = float(s[i].mean())
         for piece, up in [(p, False) for p in below] + [(p, True) for p in above]:
             if np.linalg.norm(np.cross(piece[1] - piece[0], piece[2] - piece[0])) < 1e-9:
                 continue
             out.append(piece)
             src.append(i)
-            attic.append(up and a - 1e-6 <= mid <= b + 1e-6)
+            attic.append(up)
     return np.stack(out), np.asarray(src, dtype=np.int64), np.asarray(attic, dtype=bool)
 
 
