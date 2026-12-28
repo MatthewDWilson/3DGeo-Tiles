@@ -22,7 +22,7 @@ from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 
 #: Bump when the drawing changes, so the buildings fingerprint moves (ADR 0143).
-PORCH_VERSION = "4"  # 4: over the door, posts clear of it
+PORCH_VERSION = "5"  # 5: at most 0.9 m over the door, posts in an even row clear of it
 
 #: The kinds that are drawn. ``recessed`` needs a cut into the wall and ``stoop`` a
 #: raised door; neither is drawn.

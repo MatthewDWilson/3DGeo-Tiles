@@ -100,7 +100,7 @@ in the door drawing, and every shipped style, the default included, draws doors 
 facade texture. The buildings fingerprint gains `door` (the renderer's version) for
 such styles, so every product's buildings stage rebuilds once and its near building
 tiles change. The owner asked for the fix in general terms, and it was put to him as
-a change to all products before the merge. Points 3 and 4 are `PORCH_VERSION` "4" and
+a change to all products before the merge. Points 3 and 4 are `PORCH_VERSION` "5" and
 reach only builds with a style pack that has porches.
 
 **Not changed:** the far tiles, the untextured writer, where the door is along its wall

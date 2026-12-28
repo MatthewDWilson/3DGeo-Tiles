@@ -74,7 +74,7 @@ def test_veranda_runs_the_face_on_posts_to_the_ground() -> None:
     assert posts[..., 1].min() == pytest.approx(-(porch.DEPTH_M["veranda"] - porch.OVERSAIL_M))
     assert posts[..., 0].min() == pytest.approx(porch.OVERSAIL_M)
     assert posts[..., 0].max() == pytest.approx(12.0 - porch.OVERSAIL_M)
-    widths = posts[..., 0].reshape(5, -1)
+    widths = posts[..., 0].reshape(6, -1)
     assert np.allclose(widths.max(axis=1) - widths.min(axis=1), porch.POST_M)
 
 
@@ -162,7 +162,7 @@ def test_a_neighbour_in_the_way_makes_the_porch_narrower_then_shallower() -> Non
     full = porch.DEPTH_M["veranda"]
     _, _, st = _make({"kind": "veranda"}, keep_clear=box(-5.0, -9.0, 50.0, -(full * 0.7)))
     assert st["fitted"] and st["width_m"] == 12.0 and st["depth_m"] == pytest.approx(full * 0.6)
-    assert porch.PORCH_VERSION == "4"
+    assert porch.PORCH_VERSION == "5"
 
 
 @pytest.mark.parametrize(
@@ -235,7 +235,7 @@ def test_the_stage_draws_it_in_the_two_recorded_colours(monkeypatch) -> None:
     assert stage._porch_parts(row, *args, None) is None and stats == []  # far tiles
     pos, nrm, col = stage._porch_parts(row, *args, stats)
     assert len(pos) == len(nrm) == len(col) == 3 * (10 + 6 * 8)
-    assert stats[0]["feature_id"] == "building:1" and stats[0]["posts"] == 5
+    assert stats[0]["feature_id"] == "building:1" and stats[0]["posts"] == 6
     assert (col[:30] == [0xA0, 0x20, 0x20, 255]).all()  # the slab
     assert (col[30:] == [0xC0, 0xC0, 0xC0, 255]).all()  # the posts
     assert pos[:, 0].min() == pytest.approx(1000.0) and pos[:, 1].max() == pytest.approx(2000.0)
