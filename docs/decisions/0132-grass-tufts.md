@@ -22,3 +22,15 @@ Close views of verges, dunes, tussock land and gardens show bare ground where re
 - The library gains 15 models and their cards (library 1.27.0). Seasonal products gain eight phenology profiles. Adding profiles shifts the profile code order, as every profile addition does.
 - The M12 agent's photo cards replace the generated fallback cards: drawn leaf cards stay (no photo gives a clean whole-clump cut-out), and photo heads are cut out where they stand against sky.
 - Generic lawn grass for urban use (tropical and temperate) is planned separately. The owner asked that it be left out of any vegetation-model release (hub #47, 22:58 UTC 26 December 2026).
+
+## Amendment, 29 December 2026: what a model is for (`kind`)
+
+The library now also takes shrubs, hedge plants and ground cover (the owner on hub #65, 13:51 and 13:53 UTC 28 December 2026: a separate agent for small plants). These share names with street trees: a *Pittosporum*, *Photinia* or *Viburnum* is a shrub in one garden and a small tree in the next. Without a rule, an inventory tree could be drawn as a hedge plant.
+
+- **`kind` (new optional key in `models.json`):** `tree` (the default), `shrub`, `grass` or `groundcover`. An unknown value is an error. The 15 tufts of this ADR are `grass`.
+- **A tree is drawn as a tree model.** The indexes a tree is resolved through (`taxa.model_index` by default, and the stage's `DETAIL_MODELS`) hold only models of kind `tree`. A small plant is therefore outside every route: by crown shape, species, genus, a genus's other models, or size group. A tree model and a shrub model may list the same species.
+- **The one exception is explicit:** the new `plants` table in `taxa.json` names, for a species or a bare genus, the small-plant model that an inventory record of it is drawn as. It holds the 30 names the tufts already listed, so a flax or toetoe in an inventory is drawn as its tuft, as decided above. A name in it must be one that the model itself lists, and not one with a tree model or a species rule. The library check (`taxa.check_plants`, run by `scripts/library_build.py` and a unit test) fails on an entry that breaks this, names a missing or a tree model, or is not in the resolver's name form. The table is read after the tree models' names and before the genus forms.
+- **Genera that are often street trees get no entry** (*Pittosporum*, *Photinia*, *Viburnum*, *Nerium*). If one is wanted later, it needs a height guard first: the small-plant model only when the record's height is within the model's `height_m`.
+- **Other small plants are placed by kind,** by a placement that asks for them (ADR 0135).
+
+**Checked:** every name in the taxa table and the model lists, its bare genus, an unknown species of its genus, and a fastigiate cultivar of each (5,222 names) resolves exactly as before. With the kinds set but no `plants` table, the tufts' names resolve to nothing, so the table is what keeps the behaviour.

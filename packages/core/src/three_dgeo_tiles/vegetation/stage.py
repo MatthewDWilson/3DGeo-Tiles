@@ -715,10 +715,11 @@ TREE_MODELS: list[dict[str, Any]] = json.loads(MODELS_PATH.read_text(encoding="u
 #: The detail models that stand in for each archetype (crown shape), in file order.
 #: Archetypes not listed keep their merged mesh in the detail tiles. Models with
 #: ``"by_shape": false`` are in the library but not here: only species input (a later
-#: ADR) selects them (ADR 0090).
+#: ADR) selects them (ADR 0090). Nor are the small plants (``kind`` other than "tree"):
+#: no tree is ever drawn as one.
 DETAIL_MODELS: dict[str, list[str]] = {}
 for _m in TREE_MODELS:
-    if _m.get("by_shape", True):
+    if _m.get("by_shape", True) and taxa.model_kind(_m) == "tree":
         for _shape in _m["shapes"]:
             DETAIL_MODELS.setdefault(_shape, []).append(_m["name"])
 
