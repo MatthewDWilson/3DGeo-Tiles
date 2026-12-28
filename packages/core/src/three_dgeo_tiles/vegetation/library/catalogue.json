@@ -11582,6 +11582,503 @@
     "https://commons.wikimedia.org/wiki/File:Tipuana_Tipu_(Pride_Of_Bolivia,_Rosewood)_(28608469140).jpg"
    ],
    "added_in": "1.35.0"
+  },
+  "casuarina_medium": {
+   "genus": "Casuarina",
+   "family": "Casuarinaceae",
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_casuarina.png",
+    "leaf_casuarina.png"
+   ],
+   "status": "own",
+   "form": "conical_conifer",
+   "size": "medium",
+   "regions": [
+    "Oceania",
+    "South America",
+    "Europe"
+   ],
+   "species": [
+    "Casuarina",
+    "Casuarina cunninghamiana",
+    "Casuarina glauca",
+    "Casuarina equisetifolia",
+    "Casuarina obesa",
+    "Allocasuarina torulosa"
+   ],
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides casuarina_medium.json",
+   "references": [
+    "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Casuarina~cunninghamiana",
+    "https://www.treesandshrubsonline.org/articles/casuarina/casuarina-cunninghamiana/",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17810",
+    "https://commons.wikimedia.org/wiki/File:Casuarina_cunninghamiana_tree.jpg",
+    "https://www.inaturalist.org/observations/192960065"
+   ],
+   "added_in": "1.36.0"
+  },
+  "casuarina_small": {
+   "genus": "Casuarina",
+   "family": "Casuarinaceae",
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_casuarina.png",
+    "leaf_casuarina.png"
+   ],
+   "status": "own",
+   "form": "weeping",
+   "size": "small",
+   "regions": [
+    "Oceania"
+   ],
+   "species": [
+    "Allocasuarina",
+    "Allocasuarina verticillata",
+    "Allocasuarina littoralis",
+    "Allocasuarina luehmannii"
+   ],
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides casuarina_small.json",
+   "references": [
+    "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Allocasuarina~verticillata",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3066",
+    "https://commons.wikimedia.org/wiki/File:Allocasuarina_verticillata_(Drooping_She-oak_-_female_tree)_silhouette,_You_Yangs,_Victoria_Australia_(4641295236).jpg"
+   ],
+   "added_in": "1.36.0"
+  },
+  "lophostemon_medium": {
+   "genus": "Lophostemon",
+   "family": "Myrtaceae",
+   "form": "broad_round",
+   "regions": [
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_lophostemon.png",
+    "leaf_lophostemon.png"
+   ],
+   "status": "own",
+   "species": [
+    "Lophostemon",
+    "Lophostemon confertus",
+    "Lophostemon suaveolens"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides lophostemon_medium.json",
+   "references": [
+    "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Lophostemon~confertus",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/141",
+    "https://commons.wikimedia.org/wiki/File:Starr-120510-5684-Lophostemon_confertus-bark-Ka_Hale_Olinda-Maui_(24511736204).jpg",
+    "https://commons.wikimedia.org/wiki/File:Tristania_Conferta_Specimen,_Botanic_Gardens(GN12372).jpg"
+   ],
+   "added_in": "1.36.0"
+  },
+  "lophostemon_small": {
+   "genus": "Lophostemon",
+   "family": "Myrtaceae",
+   "form": "broad_round",
+   "regions": [
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_lophostemon.png",
+    "leaf_lophostemon.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides lophostemon_small.json",
+   "references": [
+    "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Lophostemon~confertus",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/141"
+   ],
+   "added_in": "1.36.0"
+  },
+  "nothofagus_medium": {
+   "genus": "Nothofagus",
+   "family": "Nothofagaceae",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "species": [
+    "Nothofagus",
+    "Nothofagus dombeyi",
+    "Nothofagus betuloides",
+    "Nothofagus nitida",
+    "Nothofagus solandri",
+    "Nothofagus fusca",
+    "Nothofagus truncata",
+    "Nothofagus cliffortioides",
+    "Nothofagus menziesii",
+    "Nothofagus cunninghamii",
+    "Nothofagus moorei",
+    "Fuscospora",
+    "Fuscospora solandri",
+    "Fuscospora fusca",
+    "Fuscospora truncata",
+    "Fuscospora cliffortioides",
+    "Lophozonia",
+    "Lophozonia menziesii",
+    "Lophozonia cunninghamii",
+    "Lophozonia moorei"
+   ],
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Oceania",
+    "South America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides nothofagus_medium.json",
+   "textures": [
+    "bark_nothofagus.png",
+    "leaf_nothofagus.png"
+   ],
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/nothofagus/nothofagus-dombeyi/",
+    "https://landscapeplants.oregonstate.edu/plants/nothofagus-dombeyi",
+    "https://en.wikipedia.org/wiki/Nothofagus_dombeyi",
+    "https://commons.wikimedia.org/wiki/File:Nothofagus_dombeyi_kz01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nothofagus_dombeyi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nothofagus_dombeyi_-_Camino_Puc%C3%B3n_-_Volc%C3%A1n_Villarrica_by_Pato_Novoa.jpg"
+   ],
+   "added_in": "1.36.0"
+  },
+  "nothofagus_small": {
+   "genus": "Nothofagus",
+   "family": "Nothofagaceae",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "species": [
+    "Nothofagus antarctica",
+    "Nothofagus obliqua",
+    "Nothofagus alpina",
+    "Nothofagus nervosa",
+    "Nothofagus procera",
+    "Nothofagus pumilio",
+    "Nothofagus glauca",
+    "Nothofagus gunnii",
+    "Nothofagus alessandrii",
+    "Lophozonia obliqua",
+    "Lophozonia alpina",
+    "Lophozonia glauca",
+    "Fuscospora gunnii",
+    "Fuscospora alessandrii"
+   ],
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides nothofagus_small.json",
+   "textures": [
+    "bark_nothofagus.png",
+    "leaf_nothofagus_antarctica.png"
+   ],
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/nothofagus/nothofagus-antarctica/",
+    "https://commons.wikimedia.org/wiki/File:Nothofagus_antarctica_A.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nothofagus_antarctica_-_Flickr_-_Pato_Novoa.jpg"
+   ],
+   "added_in": "1.36.0"
+  },
+  "luma_medium": {
+   "genus": "Luma",
+   "family": "Myrtaceae",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "form": "small_multistem",
+   "season": [
+    "leaf_on"
+   ],
+   "regions": [
+    "South America"
+   ],
+   "textures": [
+    "bark_luma.png",
+    "leaf_luma.png"
+   ],
+   "species": [
+    "Luma",
+    "Luma apiculata"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides luma_medium.json",
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/luma/luma-apiculata/",
+    "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Luma_apiculata.htm",
+    "https://landscapeplants.oregonstate.edu/plants/luma-apiculata",
+    "https://commons.wikimedia.org/wiki/File:Luma_apiculata_-_Dunedin_Botanic_Garden_-_Dunedin,_NZ_-_DSC04152.jpg",
+    "https://commons.wikimedia.org/wiki/File:Luma_apiculata_-_Glendurgan_Garden_-_Cornwall,_England_-_DSC01754.jpg",
+    "https://commons.wikimedia.org/wiki/File:Luma_apiculata_-_Trebah_Garden_-_Cornwall,_England_-_DSC01674.jpg",
+    "https://commons.wikimedia.org/wiki/File:Array%C3%A1n_(Luma_apiculata)_en_el_Lago_Puelo,_Chubut.jpg"
+   ],
+   "added_in": "1.36.0"
+  },
+  "luma_small": {
+   "genus": "Luma",
+   "family": "Myrtaceae",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "form": "small_multistem",
+   "season": [
+    "leaf_on"
+   ],
+   "regions": [
+    "South America"
+   ],
+   "textures": [
+    "bark_luma.png",
+    "leaf_luma.png"
+   ],
+   "species": [
+    "Luma chequen"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides luma_small.json",
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/luma/luma-apiculata/",
+    "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Luma_apiculata.htm",
+    "https://landscapeplants.oregonstate.edu/plants/luma-apiculata"
+   ],
+   "added_in": "1.36.0"
+  },
+  "maytenus_medium": {
+   "genus": "Maytenus",
+   "family": "Celastraceae",
+   "form": "weeping",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_maytenus.png",
+    "leaf_maytenus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Maytenus",
+    "Maytenus boaria"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides maytenus_medium.json",
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/maytenus/maytenus-boaria/",
+    "https://ipm.ucanr.edu/home-and-landscape/mayten/",
+    "https://trees.stanford.edu/ENCYC/MAYbo.htm",
+    "https://www.csustan.edu/campus-tree-story-map/mayten-tree-maytenus-boaria",
+    "https://en.wikipedia.org/wiki/Maytenus_boaria",
+    "https://commons.wikimedia.org/wiki/File:Maytenus_boaria_-_Jard%C3%ADn_Bot%C3%A1nico_de_Barcelona_-_Barcelona,_Spain_-_DSC09301.JPG",
+    "https://commons.wikimedia.org/wiki/File:Maytenus_boaria_-_San_Luis_Obispo_Botanical_Garden_-_DSC05987.JPG",
+    "https://commons.wikimedia.org/wiki/File:Mait%C3%A9n.JPG"
+   ],
+   "added_in": "1.36.0"
+  },
+  "maytenus_small": {
+   "genus": "Maytenus",
+   "family": "Celastraceae",
+   "form": "weeping",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_maytenus.png",
+    "leaf_maytenus.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides maytenus_small.json",
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/maytenus/maytenus-boaria/",
+    "https://ipm.ucanr.edu/home-and-landscape/mayten/",
+    "https://trees.stanford.edu/ENCYC/MAYbo.htm",
+    "https://www.csustan.edu/campus-tree-story-map/mayten-tree-maytenus-boaria"
+   ],
+   "added_in": "1.36.0"
+  },
+  "parrotia_medium": {
+   "genus": "Parrotia",
+   "family": "Hamamelidaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_parrotia.png",
+    "leaf_parrotia.png"
+   ],
+   "status": "own",
+   "species": [
+    "Parrotia",
+    "Parrotia persica"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides parrotia_medium.json",
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/parrotia/parrotia-persica/",
+    "https://hgic.clemson.edu/factsheet/persian-parrotia/",
+    "https://commons.wikimedia.org/wiki/File:Parrotia_persica_1.jpg",
+    "https://www.inaturalist.org/observations/378215311",
+    "https://www.inaturalist.org/observations/403761777"
+   ],
+   "added_in": "1.36.0"
+  },
+  "parrotia_small": {
+   "genus": "Parrotia",
+   "family": "Hamamelidaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_parrotia.png",
+    "leaf_parrotia.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides parrotia_small.json",
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/parrotia/parrotia-persica/",
+    "https://www.rhs.org.uk/plants/54136/parrotia-persica-vanessa/details",
+    "https://hgic.clemson.edu/factsheet/persian-parrotia/",
+    "https://seattle.gov/trees/past-plantings/vanessa-persian-parrotia",
+    "https://www.inaturalist.org/observations/410642393"
+   ],
+   "_represents": "Parrotia persica 'Vanessa' (upright street cultivar); also a young tree",
+   "added_in": "1.36.0"
+  },
+  "quillaja_medium": {
+   "genus": "Quillaja",
+   "family": "Quillajaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_quillaja.png",
+    "leaf_quillaja.png"
+   ],
+   "status": "own",
+   "species": [
+    "Quillaja",
+    "Quillaja saponaria"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides quillaja_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Quillaja_saponaria",
+    "https://vitacura.cl/descargas/especies%20arboreas/Quillay.pdf",
+    "https://chileanendemics.rbge.org.uk/taxa/quillaja-saponaria-molina",
+    "https://commons.wikimedia.org/wiki/File:Quillaja_saponaria_-_McConnell_Arboretum_%26_Botanical_Gardens_-_DSC02955.JPG",
+    "https://www.inaturalist.org/observations/93672773"
+   ],
+   "added_in": "1.36.0"
+  },
+  "quillaja_small": {
+   "genus": "Quillaja",
+   "family": "Quillajaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_quillaja.png",
+    "leaf_quillaja.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides quillaja_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Quillaja_saponaria",
+    "https://vitacura.cl/descargas/especies%20arboreas/Quillay.pdf",
+    "https://chileanendemics.rbge.org.uk/taxa/quillaja-saponaria-molina",
+    "https://commons.wikimedia.org/wiki/File:Quillaja_saponaria_-_McConnell_Arboretum_%26_Botanical_Gardens_-_DSC02955.JPG",
+    "https://www.inaturalist.org/observations/93672773"
+   ],
+   "added_in": "1.36.0"
   }
  },
  "ohia": {
