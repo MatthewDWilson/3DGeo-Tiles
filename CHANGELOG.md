@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.241.0] — 2026-12-29
+## [0.243.0] — 2026-12-29
 
 - Eight Japanese regional building style packs (workstream I). Building style library 0.44.0:
   - All 47 prefectures in eight packs, 258 new looks, from the `jpn-country` looks recoloured, re-roofed and reweighted per region plus the regions' own looks.
