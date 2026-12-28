@@ -135,18 +135,21 @@ SHRUBS: dict[str, ShrubForm] = {
         2.6, 2.4, (0.45, 0.78, 0.96, 1.0, 0.86, 0.45), 0.06, 9, 0.022,
         cards=230, card_m=(0.46, 0.34), card_el=(28.0, 72.0), rough=0.16,
         flowers=60, flower_m=(0.17, 0.17), flower_from=0.4,
+        back_from=0.2, core_rough=0.16, core=0.56, flower_in=0.05,
     ),
     # bougainvillea, free-standing: a flat dome of arching canes, bracts on the outside
     "bougainvillea": ShrubForm(
         1.6, 2.6, (0.86, 1.0, 0.98, 0.86, 0.62, 0.25), 0.02, 6, 0.028,
         cards=210, card_m=(0.40, 0.30), card_el=(-18.0, 55.0), rough=0.14,
         canes=10, cane_m=(0.4, 0.8), flowers=120, flower_m=(0.30, 0.24), flower_from=0.25,
+        back_from=0.2, core_rough=0.16, core=0.58, flower_in=0.05,
     ),
     # hibiscus (Hibiscus rosa-sinensis): an upright egg, glossy leaves, single flowers
     "hibiscus": ShrubForm(
         2.2, 1.8, (0.62, 0.92, 1.0, 0.94, 0.74, 0.36), 0.08, 5, 0.024,
         cards=220, card_m=(0.36, 0.28), card_el=(0.0, 60.0), rough=0.1,
         flowers=22, flower_m=(0.14, 0.14), flower_from=0.25, head="funnel",
+        back_from=0.2, core_rough=0.16, core=0.58, flower_in=0.05,
     ),
     # bush rose, floribunda: stiff canes, an open centre, clusters at the top
     "rose_bush": ShrubForm(
@@ -193,7 +196,8 @@ SHRUBS: dict[str, ShrubForm] = {
     "viburnum_tinus": ShrubForm(
         2.2, 2.1, (0.88, 1.0, 1.0, 0.95, 0.76, 0.38), 0.02, 7, 0.02,
         cards=250, card_m=(0.32, 0.27), card_el=(5.0, 62.0), rough=0.08,
-        flowers=100, flower_m=(0.085, 0.085), flower_from=0.12, head="cap", core=0.72,
+        flowers=100, flower_m=(0.085, 0.085), flower_from=0.12, head="cap", core=0.62,
+        back_from=0.2, core_rough=0.16, flower_in=0.06,
     ),
     # snowball tree (Viburnum opulus 'Roseum'): arching stems, white balls in pairs
     "viburnum_opulus": ShrubForm(
@@ -206,6 +210,7 @@ SHRUBS: dict[str, ShrubForm] = {
     "pittosporum_kohuhu": ShrubForm(
         2.4, 1.6, (0.6, 0.86, 1.0, 0.98, 0.78, 0.4), 0.06, 4, 0.02,
         cards=260, card_m=(0.35, 0.31), card_el=(18.0, 66.0), inner=0.3, rough=0.13,
+        back_from=0.2, core_rough=0.16, core=0.58,
     ),
     # its dwarf ball ('Golf Ball'): a neat, bright green globe
     "pittosporum_ball": ShrubForm(
@@ -217,24 +222,28 @@ SHRUBS: dict[str, ShrubForm] = {
     "pittosporum_tobira": ShrubForm(
         1.6, 2.1, (0.86, 1.0, 1.0, 0.92, 0.72, 0.36), 0.02, 6, 0.022,
         cards=200, card_m=(0.33, 0.33), card_el=(8.0, 62.0), inner=0.3, rough=0.09,
-        flowers=60, flower_m=(0.085, 0.085), flower_from=0.25, head="cap", core=0.72,
+        flowers=60, flower_m=(0.085, 0.085), flower_from=0.25, head="cap", core=0.63,
+        back_from=0.2, core_rough=0.16, flower_in=0.06,
     ),
     # broad-leaved hebe (Veronica x franciscana and kin): a loose dome, two-toned spikes
     "hebe": ShrubForm(
         1.0, 1.25, (0.82, 1.0, 1.0, 0.92, 0.72, 0.36), 0.04, 6, 0.012,
         cards=140, card_m=(0.24, 0.21), card_el=(18.0, 74.0), rough=0.1,
         flowers=54, flower_m=(0.11, 0.05), flower_from=0.3, head="shoot",
+        back_from=0.2, core_rough=0.16, core=0.58, flower_in=0.04,
     ),
     # box-leaved hebe (V. topiaria): a tight blue-grey dome, small white heads
     "hebe_box": ShrubForm(
         0.65, 0.95, (0.9, 1.0, 0.98, 0.88, 0.68, 0.32), 0.0, 5, 0.01,
         cards=170, card_m=(0.18, 0.165), card_el=(20.0, 78.0), inner=0.2, rough=0.05,
-        flowers=44, flower_m=(0.075, 0.075), flower_from=0.3, head="cap", core=0.8,
+        flowers=44, flower_m=(0.075, 0.075), flower_from=0.3, head="cap", core=0.7,
+        back_from=0.2, core_rough=0.16, flower_in=0.05,
     ),
     # box (Buxus sempervirens), unclipped: broadly rounded, dense, small dark leaves
     "buxus": ShrubForm(
         1.5, 1.6, (0.82, 0.98, 1.0, 0.95, 0.76, 0.38), 0.01, 6, 0.014,
-        cards=260, card_m=(0.26, 0.24), card_el=(12.0, 70.0), inner=0.3, rough=0.1, core=0.74,
+        cards=260, card_m=(0.26, 0.24), card_el=(12.0, 70.0), inner=0.3, rough=0.1, core=0.65,
+        back_from=0.2, core_rough=0.16,
     ),
     # a clipped box ball, 0.5 m across
     "buxus_ball": ShrubForm(
@@ -247,6 +256,7 @@ SHRUBS: dict[str, ShrubForm] = {
         2.4, 1.9, (0.6, 0.86, 1.0, 0.98, 0.8, 0.42), 0.07, 5, 0.022,
         cards=200, card_m=(0.38, 0.32), card_el=(8.0, 60.0), rough=0.12,
         flowers=150, flower_m=(0.30, 0.29), flower_from=0.2, head="shoot",
+        back_from=0.2, core_rough=0.16, core=0.58, flower_in=0.05,
     ),
 }  # fmt: skip
 
