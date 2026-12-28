@@ -1080,7 +1080,9 @@ class VegetationStage:
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         bldg = upstream["buildings"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
-        lidar_src = next((e.source_id for e in ctx.lock.entries if e.role == "lidar"), None)
+        lidar_src = next(
+            iter(e.source_id for e in ctx.entries_by_role("lidar", required=False)), None
+        )
         # P2-23, ADR 0108: heights from a modelled point cloud are labelled "model"; with
         # an observed footprint (ADR 0145), by where the tree or patch stands
         observed_fp = provenance.observed_footprint(prep)
