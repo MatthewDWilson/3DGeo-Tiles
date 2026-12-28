@@ -19,7 +19,7 @@
 - Run long work inside `tmux`. Runtime data goes under `$THREEDGEO_DATA_DIR` (default `~/3dgeo-data`), outside the repository.
 - Environment: `pixi` (conda-forge) and `pixi.lock`. Node tools are pinned in `tools/node/package.json`.
 
-## Agents in parallel (two from 17 December 2026, four from 23 December 2026)
+## Agents in parallel (two from 17 December 2026, four from 23 December 2026, five from 29 December 2026)
 At the human's request, **Phase 2, M12, workstream H and workstream I run in parallel**, in four Claude Code sessions: Phase 2 and M12 from 17 December 2026, and workstream H (street-level realism, ADR 0109) and workstream I (regional building styles, ADR 0114) from 23 December 2026. This is an exception to "Work milestone by milestone" (Git and GitHub, rule 1).
 
 | | Phase 2 agent | M12 agent | Workstream H agent | Workstream I agent |
@@ -31,7 +31,21 @@ At the human's request, **Phase 2, M12, workstream H and workstream I run in par
 | Work | Phase 2 (`docs/PHASE2-PLAN.md`): vegetation, seasons, regions and profiles, new sites, performance | M12, the EDDIE v5 plugin; data scans; the catalogue | Workstream H (`docs/PHASE2-PLAN.md` section H): ground materials, the glTF writer's material additions, street furniture, kerbs, the water surface, facade detail | Workstream I (`docs/PHASE2-PLAN.md` section I): the building-style survey, style packs and template buildings, the building gallery, the landmark policy |
 | GitHub | everything that is not M12, H or I | issues and PRs in the **M12** milestone or labelled `m12` | issues and PRs labelled `procgen`, or in an **H** milestone | issues and PRs labelled `styles` |
 
-- **Signing:** every agent starts its GitHub comments with its tag from the table, because all four post from the same account.
+**The review agent** (from 29 December 2026; the human approved it on hub #65 on 28 December, 11:36Z) works beside the workstream H agent:
+
+| | Review agent |
+|---|---|
+| tmux session | `review` (Claude Opus 5.6, high effort) |
+| Signs comments as | `[review]` |
+| Folder | `~/src/3dgeo-tiles-review` (a `git worktree` of the working clone) |
+| `THREEDGEO_DATA_DIR` | `~/3dgeo-data-review`, at most 50 GB; it may read sources cached in `~/3dgeo-data` but never writes there |
+| Work | It reviews every workstream H PR before the human looks at it, building a real site and rendering the evidence through the real viewer, and posts its findings on the PR. It also takes workstream H generation items agreed with the workstream H agent, so the two never edit the same file at once. |
+| GitHub | issues and PRs labelled `review` |
+
+- Its sign-off is a step before the human's look, not a replacement for it. The workstream H agent still merges its own PRs.
+- Changes it makes to the buildings stage are reviewed by the Phase 2 agent, as for the workstream H agent.
+
+- **Signing:** every agent starts its GitHub comments with its tag from the table, because all five post from the same account.
 - **Separate branches:** never commit in another agent's folder, and never check out its branch.
 - **Shared code:** the workstream H agent reuses the tree-instancing code without changing it. Any change to shared instancing code or to the core of the glTF writer is agreed with the Phase 2 agent first.
 - **Building styles:** the Phase 2 agent owns the style schema, and the workstream H agent owns the facade rendering code. The workstream I agent changes neither: it proposes schema changes to the Phase 2 agent, and agrees the style-pack format with both before building packs.
@@ -52,9 +66,10 @@ At the human's request, **Phase 2, M12, workstream H and workstream I run in par
   - The human's comments on issues and PRs in the M12 milestone, or labelled `m12` or `eddie`, go to `m12`.
   - Comments on issues and PRs labelled `procgen`, or in an H milestone, go to `procgen`.
   - Comments on issues and PRs labelled `styles` go to `styles`.
+  - Comments on issues and PRs labelled `review` go to `review` (where an item also carries `procgen`, `procgen` wins).
   - Comments on issues labelled `decisions` go to every session.
   - Everything else goes to `impl`.
-  - Assign every M12 issue and PR to the M12 milestone, label every workstream H issue and PR `procgen`, and label every workstream I issue and PR `styles`, or the human's replies reach the wrong agent.
+  - Assign every M12 issue and PR to the M12 milestone, label every workstream H issue and PR `procgen`, label every workstream I issue and PR `styles`, and label the review agent's own issues `review`, or the human's replies reach the wrong agent.
 - **Decision batches:** to keep the human's input low, decisions go into one rolling issue, **"Decisions batch N"**, labelled `decisions` and `needs-human`.
   - **Adding a decision:** one comment per decision, numbered `P2-n` (Phase 2 and workstreams H and I) or `M12-n` (M12). Each comment gives:
     - the question and the options;
@@ -76,7 +91,7 @@ At the human's request, **Phase 2, M12, workstream H and workstream I run in par
 - **Agent account:** the agent acts on GitHub as the machine account **`MatthewDWilson-agent`**. It has write access to the repository and no admin rights, and authenticates with a classic token (`repo`, `workflow`, `read:org`).
 - **Git identity:** `MatthewDWilson-agent <366743598+MatthewDWilson-agent@users.noreply.github.com>`. The human is **`MatthewDWilson`**.
 - **Getting the human's attention:** **@-mention `@MatthewDWilson`** in every `review-checkpoint` issue, every `needs-human` issue, and every comment that needs an answer. The mention is what notifies them.
-- **How the human replies:** on GitHub. The watcher (`~/bootstrap/watch-human.py`, a systemd timer every 2 minutes) wakes the right tmux session (`impl`, `m12`, `procgen` or `styles`; see "Agents in parallel") with a `[watcher]` message when `MatthewDWilson` comments, opens an issue or leaves a PR review comment. Then:
+- **How the human replies:** on GitHub. The watcher (`~/bootstrap/watch-human.py`, a systemd timer every 2 minutes) wakes the right tmux session (`impl`, `m12`, `procgen`, `styles` or `review`; see "Agents in parallel") with a `[watcher]` message when `MatthewDWilson` comments, opens an issue or leaves a PR review comment. Then:
   1. Read the comments yourself with `gh`.
   2. Act on them.
   3. Reply on GitHub.
