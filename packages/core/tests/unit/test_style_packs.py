@@ -18,6 +18,7 @@ import pytest
 from three_dgeo_tiles import style as style_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import packs
+from three_dgeo_tiles.buildings.door import DOOR_VERSION
 from three_dgeo_tiles.buildings.parapet import MAX_TRIANGLES as PARAPET_MAX_TRIANGLES
 from three_dgeo_tiles.buildings.parapet import PARAPET_VERSION
 from three_dgeo_tiles.buildings.stage import (
@@ -181,20 +182,27 @@ def test_style_without_a_pack_is_byte_identical(tmp_path: Path) -> None:
 
 
 def test_fingerprint_without_a_pack_is_unchanged() -> None:
-    """Every shipped style (none names a pack): the buildings stage's extra fingerprint is
-    what it was before step 2, None, or the roof-relief entry alone (ADR 0118)."""
+    """Every shipped style (none names a pack): the buildings stage's extra fingerprint
+    has nothing from the packs. It holds the roof-relief entry (ADR 0118) where the style
+    has relief, and the door renderer's version where the style draws doors on a facade
+    texture: the owner asked for doors clear of the windows in every product (hub #65,
+    28 December 2026; ADR 0143 amendment)."""
     stage = BuildingsStage()
     for path in sorted(STYLES.glob("*.json")):
         if path.name == "schema.json":
             continue
         style = load_style(path)
         assert style.pack_id is None, path.name
-        extra = stage.extra_fingerprint(SimpleNamespace(style=style))  # type: ignore[arg-type]
-        if (style.section("building").get("roof_texture") or {}).get("relief"):
-            assert extra is not None and set(extra) == {"roof_normal", "roof_normal_px"}
+        extra = stage.extra_fingerprint(SimpleNamespace(style=style)) or {}  # type: ignore[arg-type]
+        building = style.section("building")
+        want = set()
+        if (building.get("roof_texture") or {}).get("relief"):
+            want |= {"roof_normal", "roof_normal_px"}
             assert extra["roof_normal_px"] == dict(ROOF_NORMAL_PX)
-        else:
-            assert extra is None, path.name
+        if building.get("door") and building.get("facade_texture"):
+            want.add("door")
+            assert extra["door"] == DOOR_VERSION
+        assert set(extra) == want, path.name
 
 
 def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None:
@@ -227,6 +235,7 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
         # ADR 0137: the library's generic castle look (ADR 0136) has a parapet, and it
         # can apply under any pack
         "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},
+        "door": DOOR_VERSION,  # the pinned style draws doors on a facade texture
     }
     other = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-otago-southland"}), "b.json"))
     assert other.pack_sha256 != style.pack_sha256

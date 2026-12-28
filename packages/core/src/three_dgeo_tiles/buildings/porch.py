@@ -22,7 +22,7 @@ from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 
 #: Bump when the drawing changes, so the buildings fingerprint moves (ADR 0143).
-PORCH_VERSION = "4"
+PORCH_VERSION = "4"  # 4: over the door, posts clear of it
 
 #: The kinds that are drawn. ``recessed`` needs a cut into the wall and ``stoop`` a
 #: raised door; neither is drawn.
@@ -45,9 +45,12 @@ MAX_ENTRANCE_SHARE = 0.6
 ENTRANCE_KINDS = ("canopy", "porch")
 #: A canopy or porch sits this far above the door's head (m) where the ground storey is
 #: taller, so that it shelters the door and does not hang at the first floor.
-OVER_DOOR_M = 0.3
-#: The door's height where the style draws none (m).
+OVER_DOOR_M = 0.6
+#: The door's height and width where the style draws none (m).
 DOOR_HEIGHT_M = 2.1
+DOOR_WIDTH_M = 1.0
+#: No post stands within this of the door's side (m), so the way in is clear.
+POST_CLEAR_M = 0.3
 #: Where a neighbour is in the way: the shares of the asked width and depth tried in
 #: turn (each width at full depth first), and the least depth drawn (m).
 FIT_WIDTHS = (1.0, 0.5, 0.0)
@@ -81,6 +84,7 @@ def porch_triangles(
     *,
     keep_clear: BaseGeometry | None = None,
     door_height_m: float | None = None,
+    door_width_m: float | None = None,
     cfg: Mapping[str, Any],
 ) -> tuple[FloatArray, npt.NDArray[np.uint8], dict[str, Any]]:
     """Triangles (k, 3, 3), wound outwards, of the porch that ``spec`` (``kind``, and
@@ -94,6 +98,8 @@ def porch_triangles(
     shallower, and removes it only if the smallest still touches. ``door_height_m`` is
     the drawn door's height (:data:`DOOR_HEIGHT_M` without one): a canopy or porch sits
     :data:`OVER_DOOR_M` above it, and never above the ground storey's head.
+    ``door_width_m`` is its width: no post stands in front of the door or within
+    :data:`POST_CLEAR_M` of its sides.
     """
     kind = str(spec.get("kind"))
     stats: dict[str, Any] = {
@@ -161,9 +167,23 @@ def porch_triangles(
     if kind != "canopy":
         thick = PIER_M if kind == "arcade" else POST_M
         a, b = s0 + OVERSAIL_M, s1 - OVERSAIL_M - thick
-        posts = min(MAX_POSTS, max(2, round((b - a) / POST_SPACING_M) + 1))
-        for k in range(posts):
-            s = a + (b - a) * k / (posts - 1)
+        count = min(MAX_POSTS, max(2, round((b - a) / POST_SPACING_M) + 1))
+        # Posts keep clear of the door: one that would stand in the way moves to the
+        # nearer side of it, and two that then meet become one.
+        half = (DOOR_WIDTH_M if door_width_m is None else float(door_width_m)) / 2 + POST_CLEAR_M
+        d0, d1 = ds - half - thick, ds + half
+        places: list[float] = []
+        for k in range(count):
+            s = a + (b - a) * k / (count - 1)
+            if d0 < s < d1:
+                s = d0 if s - d0 <= d1 - s else d1
+                s = min(max(s, a), b)
+                if d0 < s < d1:  # no room on that side
+                    continue
+            if not places or s - places[-1] > thick:
+                places.append(s)
+        posts = len(places)
+        for s in places:
             post = balcony_mod._prism(
                 face, s, s + thick, depth - OVERSAIL_M - thick, depth - OVERSAIL_M,
                 base, top - SLAB_M, "oilr",

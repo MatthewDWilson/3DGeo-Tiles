@@ -127,6 +127,24 @@ def test_a_canopy_or_porch_sits_over_the_door_and_never_above_the_storey_head() 
     assert top("arcade", 5.0) == pytest.approx(5.0 - porch.HEAD_GAP_M)
 
 
+def test_no_post_stands_in_front_of_the_door() -> None:
+    """The owner's direction (hub #65, 28 December 2026): a veranda post in front of
+    the door blocks the way in."""
+    for at in (2.0, 5.2, 6.0, 9.4):
+        tris, part, st = _make({"kind": "veranda"}, at=at)
+        posts = tris[part == porch.POST][..., 0].reshape(st["posts"], -1)
+        lo, hi = posts.min(axis=1), posts.max(axis=1)
+        clear = 0.5 + porch.POST_CLEAR_M
+        assert ((hi <= at - clear + 1e-9) | (lo >= at + clear - 1e-9)).all(), at
+        assert st["posts"] >= 4  # still a row of posts
+    # a wider door moves them further
+    tris, part, st = _make({"kind": "veranda"}, at=6.0, door_width_m=2.4)
+    posts = tris[part == porch.POST][..., 0].reshape(st["posts"], -1)
+    assert ((posts.max(axis=1) <= 6.0 - 1.5 + 1e-9) | (posts.min(axis=1) >= 6.0 + 1.5 - 1e-9)).all()
+    # the least porch keeps its two posts
+    assert _make({"kind": "porch"})[2]["posts"] == 2
+
+
 def test_arcade_has_piers_and_depth_is_capped_by_kind() -> None:
     tris, part, st = _make({"kind": "arcade", "depth_m": 9.0})
     assert st["depth_m"] == porch.MAX_DEPTH_M["arcade"] == 6.0
