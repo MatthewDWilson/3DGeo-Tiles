@@ -140,7 +140,13 @@ def test_tables_are_consistent() -> None:
     # a variant (``variant_of``, the grass tufts with heads all year) through its base
     reach |= {m["name"] for m in TREE_MODELS if m.get("variant_of") in reach}
     states = {m["name"] for m in TREE_MODELS if m.get("state")}
-    assert reach | states == names and not reach & states
+    # a small plant is never reached that way: only taxa.json ``plants`` names one, for a
+    # name the model itself lists (ADR 0132 amendment)
+    plants = {m["name"] for m in TREE_MODELS if taxa.model_kind(m) != "tree"}
+    assert reach | states | plants == names and not reach & states and not reach & plants
+    for s, name in TABLE.plants.items():
+        assert name in plants and s in BY_NAME[name]["species"], s
+        assert s not in INDEX and s not in TABLE.species, s
     for m in TREE_MODELS:  # a variant names a model, never another variant
         v = m.get("variant_of")
         assert v is None or (v in names and not BY_NAME[v].get("variant_of")), m["name"]
@@ -155,6 +161,57 @@ def test_a_name_listed_by_two_models_is_an_error() -> None:
                 {"name": "b", "species": ["Quercus robur"]},
             ]
         )
+
+
+def test_a_small_plant_is_never_a_tree_candidate() -> None:
+    """``kind``: a shrub, grass or ground cover model is outside every route a tree takes
+    to its model (species, genus, genus model, size group)."""
+    models = [
+        {"name": "t", "shapes": ["round_broadleaf"], "species": ["Ulmus minor"], "group": "u"},
+        {
+            "name": "s",
+            "kind": "shrub",
+            "shapes": ["desert_shrub"],
+            "species": ["Ulmus", "Ulmus minor", "Ulmus pumila"],
+        },
+    ]
+    shapes = {str(m["name"]): tuple(m["shapes"]) for m in models}
+    index = taxa.model_index(models)
+    assert index == {"Ulmus minor": "t"}
+    assert taxa.model_index(models, "shrub") == {
+        "Ulmus": "s", "Ulmus minor": "s", "Ulmus pumila": "s"
+    }  # fmt: skip
+    for epithet in (None, "minor", "pumila"):
+        r = taxa.resolve(
+            taxa.Taxon("Ulmus", epithet), TABLE, index, shapes, taxa.size_groups(models)
+        )
+        assert "s" not in r.models and r.model != "s", epithet
+
+
+def test_only_an_explicit_mapping_draws_a_tree_record_as_a_small_plant() -> None:
+    """ADR 0132: a flax or toetoe in a tree inventory is drawn as its tuft, because
+    taxa.json ``plants`` says so; its genus relatives are not swept along."""
+    for name, model in (
+        ("Phormium", "harakeke"),
+        ("Phormium tenax", "harakeke"),
+        ("Cortaderia selloana", "pampas"),
+        ("Cortaderia fulvida", "toetoe"),
+    ):
+        r = res(name)
+        assert (r.model, r.models, r.archetype) == (model, (model,), "desert_shrub"), name
+    assert res("Cortaderia jubata") == taxa.NONE  # no mapping, no genus fallback
+
+
+def test_an_unknown_kind_is_an_error() -> None:
+    with pytest.raises(ValueError, match="kind 'bush'"):
+        taxa.model_index([{"name": "a", "kind": "bush", "species": ["Ulmus"]}])
+
+
+def test_no_small_plant_is_drawn_by_shape() -> None:
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS
+
+    by_shape = {n for ns in DETAIL_MODELS.values() for n in ns}
+    assert all(taxa.model_kind(BY_NAME[n]) == "tree" for n in by_shape)
 
 
 # -- style species weights (ADR 0091, step 2) --------------------------------------------

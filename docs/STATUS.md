@@ -684,6 +684,13 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
 - **Next:** contact sheets of the 71 packs; national looks proposed in the pack notes; the US shares from the owner's copy of RECS (P2-36); step 2 of ADR 0115 (the `building.pack` wiring, as a P2 item on #23 first).
 - **Blocked:** nothing.
 
+## Small plants (agent `flora`; from 2026-12-29)
+
+The owner approved a separate agent for plants under about 3 m on agent hub #65 (28 December 2026, 13:51 and 13:53 UTC): shrubs, hedge plants, grasses and ground cover for close views. The M12 agent keeps the trees and the library's taxa; the Phase 2 agent owns the library schema; the workstream H agent owns placement on open ground (ADR 0135).
+
+- **Model kinds (ADR 0132 amendment):** library models have a `kind`, and a tree can only be drawn as a small plant where `taxa.json` `plants` says so. No product changes: 5,222 names resolve as before, and the vegetation files of the `kaiapoi_small` fixture are byte-identical to main's with instancing off (9 files) and on (1,052 files). `_stage.json` differs only in timings, memory and, with instancing on, the library fingerprint.
+- **Next:** five grasses (pīngao, spinifex, deergrass, kikuyu, paspalum), then shrubs and hedges.
+
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).

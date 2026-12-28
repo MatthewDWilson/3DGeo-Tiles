@@ -149,6 +149,10 @@ class TaxaTable:
     #: ``species_fixes``), applied before any lookup: a name that moved genus, such as
     #: Sophora japonica -> Styphnolobium japonicum, must not take the old genus's model.
     species_fixes: Mapping[str, str] = field(default_factory=dict)
+    #: Species or bare genus -> the small-plant model an inventory record of it is drawn
+    #: as (taxa.json ``plants``; ADR 0132 amendment). Models of a ``kind`` other than
+    #: "tree" are in no index a tree uses, so this is the only way to one.
+    plants: Mapping[str, str] = field(default_factory=dict)
 
 
 @lru_cache(maxsize=4)
@@ -162,14 +166,35 @@ def load_table(path: Path = TAXA_PATH) -> TaxaTable:
         fixes=d["genus_fixes"],
         version=str(d["version"]),
         species_fixes=d.get("species_fixes", {}),
+        plants=d.get("plants", {}),
     )
 
 
-def model_index(models: Iterable[Mapping[str, Any]]) -> dict[str, str]:
-    """Species (or bare genus) → model, from the ``species`` lists of
-    ``library/models.json``. A name listed by two models is an error."""
+#: What a library model is for (``kind`` in ``library/models.json``, "tree" when not
+#: given). A tree, measured or from an inventory, is drawn as a "tree" model, or as a
+#: small plant only where taxa.json ``plants`` names that model for its taxon (a flax in
+#: an inventory; ADR 0132 amendment). Other small plants are placed by their kind.
+MODEL_KINDS: tuple[str, ...] = ("tree", "shrub", "grass", "groundcover")
+
+
+def model_kind(m: Mapping[str, Any]) -> str:
+    """The ``kind`` of a ``library/models.json`` entry, checked."""
+    kind = str(m.get("kind", "tree"))
+    if kind not in MODEL_KINDS:
+        raise ValueError(
+            f"models.json {m.get('name')!r}: kind {kind!r} is not one of {', '.join(MODEL_KINDS)}"
+        )
+    return kind
+
+
+def model_index(models: Iterable[Mapping[str, Any]], kind: str = "tree") -> dict[str, str]:
+    """Species (or bare genus) → model, from the ``species`` lists of the models of
+    ``kind`` in ``library/models.json``. A name listed by two models of one kind is an
+    error; a tree and a shrub model may both list it (a *Pittosporum* is either)."""
     out: dict[str, str] = {}
     for m in models:
+        if model_kind(m) != kind:
+            continue
         for s in m.get("species", ()):
             t = parse(s)
             if t is None:
@@ -242,10 +267,14 @@ def resolve(
                 return by_form(form, "rule")
     if taxon.epithet and taxon.species in index:
         return by_model(index[taxon.species], "species")
+    if taxon.epithet and taxon.species in table.plants:
+        return by_model(table.plants[taxon.species], "species")
     if taxon.epithet and taxon.species in table.species:
         return by_form(str(table.species[taxon.species]["form"]), "rule")
     if taxon.genus in index:
         return by_model(index[taxon.genus], "genus")
+    if taxon.genus in table.plants:
+        return by_model(table.plants[taxon.genus], "genus")
     kin = _genus_models(index).get(taxon.genus, ())
     if kin and genus:
         form = str(genus["form"])
