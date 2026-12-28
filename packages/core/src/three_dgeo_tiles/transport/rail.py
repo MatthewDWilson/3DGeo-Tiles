@@ -137,6 +137,91 @@ def rail_profile(
     return out
 
 
+def _ramp(st: FloatArray, delta: float, at_start: bool, length: float) -> FloatArray:
+    """``delta`` at one end of a profile, falling linearly to 0 over ``length``."""
+    d = st if at_start else st[-1] - st
+    return delta * np.clip(1.0 - d / max(length, 1e-9), 0.0, 1.0)
+
+
+def join_profiles(
+    profiles: Mapping[str, list[dict[str, Any]]], cfg: Mapping[str, Any]
+) -> tuple[dict[str, list[dict[str, Any]]], dict[str, Any]]:
+    """Rail profiles that meet at a join with one height there (ADR 0024 amendment).
+
+    Each segment's profile is smoothed on its own, so where two segments meet their
+    ends can differ by metres (Basel: 4.5 m), and the beds and rails step. A part's end
+    within ``join_m`` of another part is a join:
+    - on the other part's interior (a branch at a switch), the end takes the main line's
+      height there, unless the two differ by more than ``branch_step_max_m``: that is
+      most likely a line crossing another at a different level, and is left alone;
+    - at other parts' ends only, all those ends take their mean height.
+    Each moved end is ramped back into its own profile over ``blend_m``, or longer so
+    the ramp adds at most half of ``max_grade``, and at most half the part's length (a
+    short part between two joins takes the straight line between their heights).
+    Returns the profiles (same layout) and counts for the QA."""
+    tol = float(cfg.get("join_m", 0.5))
+    blend = float(cfg.get("blend_m", 60.0))
+    grade = float(cfg["max_grade"])
+    branch_max = float(cfg.get("branch_step_max_m", 1.5))
+    parts = [(fid, i, p) for fid in sorted(profiles) for i, p in enumerate(profiles[fid])]
+    lines = [shapely.from_wkb(bytes.fromhex(p["line"])) for _, _, p in parts]
+    st = [np.asarray(p["stations"], dtype=np.float64) for _, _, p in parts]
+    zs = [np.asarray(p["z"], dtype=np.float64) for _, _, p in parts]
+    tree = shapely.STRtree(lines)
+    ends: list[tuple[int, bool]] = [(k, e) for k in range(len(parts)) for e in (True, False)]
+    pts = [shapely.Point(lines[k].coords[0 if e else -1]) for k, e in ends]
+    target: dict[tuple[int, bool], float] = {}
+    apart = 0
+    groups: dict[tuple[int, bool], list[tuple[int, bool]]] = {}
+    for (k, e), pt in zip(ends, pts, strict=True):
+        near = [int(j) for j in tree.query(pt, predicate="dwithin", distance=tol) if int(j) != k]
+        if not near:
+            continue
+        main = None
+        for j in sorted(near):
+            s = float(lines[j].project(pt))
+            if tol < s < float(lines[j].length) - tol:  # on j's interior
+                main = float(np.interp(s, st[j], zs[j]))
+                break
+        if main is not None:
+            if abs(main - float(zs[k][0 if e else -1])) <= branch_max:
+                target[(k, e)] = main
+            else:
+                apart += 1  # most likely lines at different levels crossing: left alone
+            continue
+        mates = [(j, f) for j in near for f in (True, False)
+                 if pts[ends.index((j, f))].distance(pt) <= tol]  # fmt: skip
+        groups[(k, e)] = sorted({(k, e), *mates})
+    for members in {tuple(v) for v in groups.values()}:
+        if any(m in target for m in members):
+            continue  # a branch end already joined to a main line
+        mean = float(np.mean([zs[j][0 if f else -1] for j, f in members]))
+        for m in members:
+            target[m] = mean
+    steps = []
+    moved = 0
+    for (k, e), z_to in sorted(target.items()):
+        delta = z_to - float(zs[k][0 if e else -1])
+        steps.append(abs(delta))
+        if abs(delta) < 1e-3:
+            continue
+        length = min(max(blend, 2.0 * abs(delta) / grade), float(st[k][-1]) / 2)
+        zs[k] = zs[k] + _ramp(st[k], delta, e, length)
+        moved += 1
+    out: dict[str, list[dict[str, Any]]] = {
+        fid: [dict(p) for p in v] for fid, v in profiles.items()
+    }
+    for (fid, i, _), z in zip(parts, zs, strict=True):
+        out[fid][i]["z"] = [round(float(v), 3) for v in z]
+    stats = {
+        "joins": len(target),
+        "ends_moved": moved,
+        "step_max_m": round(max(steps, default=0.0), 3),
+        "branch_ends_left_apart": apart,
+    }
+    return out, stats
+
+
 def profile_sampler(
     parts: list[dict[str, Any]], offset: float = 0.0
 ) -> Callable[[Any, Any], FloatArray]:

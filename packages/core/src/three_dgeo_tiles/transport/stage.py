@@ -115,6 +115,7 @@ from three_dgeo_tiles.transport.kerbs import (
 from three_dgeo_tiles.transport.markings import Road, junction_marks, road_markings
 from three_dgeo_tiles.transport.rail import (
     deck_profile_from_rail,
+    join_profiles,
     on_surface,
     profile_stats,
     rail_profile,
@@ -527,7 +528,9 @@ class TransportStage:
     # mouths and give-way lines (issue #31); 9: bridge ends follow the DSM where the
     # DEM dips under the abutment (#18)
     # 10: licence_refs as source IDs (#62); give-way side per region
-    algorithm_version = "11"  # 11: every style roughness used, one primitive each (issue 5)
+    # 11: every style roughness used, one primitive each (issue 5);
+    # 12: rail profiles meet at one height where segments join (ADR 0024 amendment)
+    algorithm_version = "12"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
@@ -573,7 +576,7 @@ class TransportStage:
         split = {r["feature_id"]: split_parts(r) for r in recs if skip_reason(r, cfg) is None}
         halo = ctx.aoi.halo(ctx.halo_m)
         top = grid.max_level
-        rail_profiles = self._rail_profiles(
+        rail_profiles, rail_joins = self._rail_profiles(
             [r for r in recs if r.get("subtype") == "rail" and r["feature_id"] in split],
             cfg, halo, prep,
             TerrainSampler(terrain_meshes(terr.dir, top), grid.cell_size(top)),
@@ -914,6 +917,7 @@ class TransportStage:
         qa["summary"]["bridge_decks"] = qa["bridges"]["decks_placed"]
         qa["rail"] = {
             "segments": len(rail_profiles),
+            "joins": rail_joins,
             "profile": cfg["rail"]["profile"],
             **{
                 k: max((profile_stats(p)[k] for p in rail_profiles.values()), default=0.0)
@@ -1243,7 +1247,7 @@ class TransportStage:
         halo: BaseGeometry,
         prep: StageResult,
         terrain: Callable[[Any, Any], Any],
-    ) -> dict[str, list[dict[str, Any]]]:
+    ) -> tuple[dict[str, list[dict[str, Any]]], dict[str, Any]]:
         """Rail profile of every rail segment (ADR 0024), over its line in the halo.
 
         The ground is max(DEM, rendered L3 terrain), the surface the drape keeps clear
@@ -1252,7 +1256,7 @@ class TransportStage:
         lines = {str(r["feature_id"]): shapely.intersection(r["geometry"], halo) for r in recs}
         lines = {k: v for k, v in lines.items() if not v.is_empty}
         if not lines:
-            return {}
+            return {}, {"joins": 0, "ends_moved": 0, "step_max_m": 0.0}
         _, dem = TransportStage._samplers(list(lines.values()), prep)
 
         def ground(x: Any, y: Any) -> Any:
@@ -1263,7 +1267,9 @@ class TransportStage:
             fid: rail_profile(ln, width_for(rows[fid], cfg), ground, cfg["rail"]["profile"])
             for fid, ln in sorted(lines.items())
         }
-        return {k: v for k, v in out.items() if v}
+        # ADR 0024 amendment: one height where segments meet
+        joined, stats = join_profiles({k: v for k, v in out.items() if v}, cfg["rail"]["profile"])
+        return joined, stats
 
     @staticmethod
     def _bridges(

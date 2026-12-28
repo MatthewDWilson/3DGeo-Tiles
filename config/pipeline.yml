@@ -103,6 +103,9 @@ transport:          # plan §6.7 roads; widths and colours come from the style p
       span_m: 120.0        # dips narrower than this (rivers, underpasses) are spanned
       dip_m: 0.25          # ... where the ground is this far below the closed profile
       max_grade: 0.01      # 1 %: a railway cannot change level quickly
+      join_m: 0.5          # segment ends this close to another rail part are joined (ADR 0024 amendment)
+      blend_m: 60.0        # ... and ramped back into their own profile over this, or longer (adding at most half of max_grade)
+      branch_step_max_m: 1.5  # a branch end further than this from the main line's height is a level crossing: left alone
   # Bridge decks (ADR 0020): profile from the LiDAR DSM along Overture level/is_bridge ranges.
   bridges:
     station_m: 2.0           # profile station spacing along the centreline

@@ -57,3 +57,19 @@ Before: the first version of this PR (bb4decc), whose rail decks used DSM profil
 - **Multi-track lines** are drawn as single tracks unless Overture maps each track as its own segment.
 - **Joins between rail segments:** each segment has its own profile. Where two meet, both end on the measured ground, so any step is the local ground noise (a few cm).
 - **Picking:** from far away a click lands on the bed, which has the same ID anyway.
+
+## Amendment (29 December 2026): joins between rail segments
+
+The "joins" bullet above did not hold. At Basel, 5 of the 20 points where two rail segments meet had steps of over 0.5 m, the largest 4.5 m (median 0.05 m). Each profile is closed over dips, median-filtered and held to 1 % on its own, so two profiles can end metres apart over the same ground. The owner saw this as "railways still don't join up properly" (hub #65, 28 December).
+
+After the profiles are built, `rail.join_profiles` gives every join one height:
+- **A segment end on another rail line's interior** (a branch at a switch) takes the main line's height there. The main line is not moved. If the two differ by more than `branch_step_max_m` (1.5 m), the end is most likely a line crossing at another level, and is left alone (counted in QA).
+- **Ends that meet only other ends** take their mean height.
+- **Ramp:** each moved end is ramped back into its own profile over `blend_m` (60 m), or longer so the ramp adds at most half of `max_grade`, and at most half the part's length.
+
+Config: `transport.rail.profile.join_m`, `blend_m` and `branch_step_max_m`. QA: `rail.joins` (`joins`, `ends_moved`, `step_max_m` before the join, `branch_ends_left_apart`). Transport `algorithm_version` 12.
+
+**Measured at Basel** (the profile code run on the cached prepare, without a full build):
+- the largest step after the join is 0.001 m, down from 4.5 m;
+- 131 joined ends, 105 moved;
+- 7 parts end up steeper than 2 %. Five of them are short links (21–57 m) between two joins, where a 2–3 m difference has nowhere else to go. A ramp on a short link is a better look than a 3 m wall.
