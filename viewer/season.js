@@ -33,7 +33,7 @@
   }
 
   // Profiles as an N x 10 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
-  // flags (autumn window, colour count), row 6 blossom colour (alpha: strength), row 7
+  // flags (autumn window, colour count, shrub), row 6 blossom colour (alpha: strength), row 7
   // the blossom window: start and end as days 0-364 (low bytes in red and green; blue 255:
   // tints from afar, 128: cards only; alpha 252: from the blossom base, 128: from the
   // solstice, plus 1 for the start's high bit and 2 for the end's). A window may reach
@@ -84,7 +84,8 @@
       cols.forEach((c, r) => set(i, r, [...hexRgb(c), 255]));
       set(i, 4, [b(p.colour_start), b(p.peak), b(p.fall_end), b(p.leafout)]);
       const windowed = p.colour_start != null && p.fall_end != null;
-      set(i, 5, [windowed ? 255 : 0, cols.length, 0, 255]);
+      // blue: leaves fall in 6 cm pieces (a shrub), not a tree's 25 cm ones
+      set(i, 5, [windowed ? 255 : 0, cols.length, p.id.startsWith("shrub-") ? 255 : 0, 255]);
     });
     return { typedArray: data, width: n, height: ROWS };
   }
@@ -240,7 +241,8 @@
           }
         }
       }
-      vec3 cell = floor(fsInput.attributes.positionMC * 4.0) + jit;
+      float fine = meta.b > 127.5 ? 16.0 : 4.0;  // pieces per metre
+      vec3 cell = floor(fsInput.attributes.positionMC * fine) + jit;
       float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
       if (bnode > 0.5) {
         // the card keeps its own colour; it shows where the hash falls under the weight

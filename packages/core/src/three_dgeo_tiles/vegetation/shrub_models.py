@@ -94,6 +94,10 @@ class ShrubForm:
     #: How far out they reach, as a share of the crown's radius. Dead flower heads stay
     #: inside the core, so that they do not show in summer.
     wood_reach: tuple[float, float] = (0.72, 0.88)
+    #: How far each flower is drawn in from its twig's tip towards the heart of the crown, as
+    #: a share of that distance: a leaf card that faces away from the viewer is not drawn, and
+    #: a flower at its tip would hang in the air.
+    flower_in: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -160,8 +164,8 @@ SHRUBS: dict[str, ShrubForm] = {
     "hydrangea_paniculata": ShrubForm(
         1.8, 1.7, (0.45, 0.72, 0.95, 1.0, 0.86, 0.5), 0.16, 7, 0.013,
         cards=120, card_m=(0.36, 0.27), card_el=(8.0, 62.0), rough=0.16,
-        flowers=26, flower_m=(0.27, 0.20), flower_from=0.4, head="cross", core=0.5, wood=14,
-        wood_reach=(0.36, 0.5),
+        flowers=26, flower_m=(0.27, 0.20), flower_from=0.4, head="cross", core=0.56, wood=14,
+        wood_reach=(0.38, 0.54), flower_in=0.06,
     ),
     # lavender: a grey-green cushion, bare stems, then a haze of violet
     "lavender": ShrubForm(
@@ -184,7 +188,8 @@ SHRUBS: dict[str, ShrubForm] = {
     "viburnum_opulus": ShrubForm(
         2.8, 2.6, (0.5, 0.78, 0.98, 1.0, 0.85, 0.45), 0.08, 11, 0.018,
         cards=190, card_m=(0.40, 0.36), card_el=(-12.0, 55.0), rough=0.15,
-        flowers=90, flower_m=(0.10, 0.10), flower_from=0.25, head="cross", core=0.55, wood=20,
+        flowers=90, flower_m=(0.10, 0.10), flower_from=0.25, head="cross", core=0.72, wood=20,
+        wood_reach=(0.76, 0.9), flower_in=0.13,
     ),
     # kohuhu (Pittosporum tenuifolium): an upright oval, small wavy pale leaves, dark twigs
     "pittosporum_kohuhu": ShrubForm(
@@ -569,6 +574,7 @@ def shrub(name: str, low: bool = False) -> Model:
             size = (f.flower_m[0] * g, f.flower_m[1] * g)
             # the drawn twig ends a little short of its card's tip
             at = tip - along * f.card_m[0] * 0.14
+            at = at + (heart - at) * f.flower_in
             if k >= len(spots):  # a second one on the same twig goes beside the first
                 at = at + _unit(_cross(along, normal)) * size[1] * 0.7
             d = _unit(normal + _out(rng.uniform(0, 2 * math.pi)) * 0.3)
