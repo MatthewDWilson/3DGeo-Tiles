@@ -321,7 +321,7 @@ The table describes the first eight profiles. For the others, see the comments i
 - a buffered building-footprint layer;
 - a cropped and reclassified LiDAR point cloud with height above ground.
 
-It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"3"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
+It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"4"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
 
 Each product is a named, resumable step of the stage workspace: `dem`, `dsm`, `ortho`, `footprints`, and one `lidar/<tile>` step per tile. If a build is killed, the rerun repeats only the unfinished steps.
 
@@ -356,7 +356,7 @@ Elevation sources set to `download: true` are read from the cache. Imagery COGs 
 #### Step 1: DEM and DSM
 
 1. Compute the grid extent from the halo bounds grown by `raster_pad_m` and rounded outward to multiples of `dem_res_m`. The grid is therefore aligned to integer metres in the processing CRS.
-2. Mosaic and warp all source rasters onto this grid with `gdal.Warp`:
+2. Join the source rasters into one mosaic (`gdal.BuildVRT`, when there is more than one) and warp it onto this grid with `gdal.Warp`:
    - bilinear resampling, Float32, source and destination nodata −9999;
    - source SRS set to the region's horizontal CRS;
    - destination SRS set to the region's compound processing CRS: `EPSG:2193+7839` in NZ (PROJ reads it back as EPSG:11460), `EPSG:2056+5728` in Zurich, `EPSG:2169+5774` in Luxembourg.
@@ -1093,7 +1093,7 @@ Appearance is drawn from the style profile (`styles/default.json`, unless `--sty
    - Non-vertical triangles (floors) and `fit: false` keep the metre-based coordinates of ADR 0029: `u` along the triangle's tangent in units of `bay_m`, `v` in units of `storey_m`.
 5. **Doors** (style `building.door`; default width 1.0 m, height 2.1 m, 0.05 m proud of the wall, `street_reach_m` 40 m): a door colour is drawn from `door.palette`. The door edge is chosen on the plan outline of the written mesh (roofer can leave out parts such as carports), simplified at 5 cm, among edges at least 1.6 m long. An edge faces a street if a probe along its outward normal meets a street piece within `street_reach_m`; each street faced picks its nearest edge, and the longest of those wins. Without one, the edge nearest a street within reach is used, else the longest edge. The door's bottom is the L3 terrain 0.3 m in front of the edge's midpoint (else `ground_elev_m`), its width is at most the edge length minus 0.4 m, and no door is drawn on a building lower than the door height plus 0.4 m. Doors are drawn in L3 tiles only, for roofer and LoD1 buildings, not for official or procedural ones.
 
-With a building style pack (`building.pack`, ADR 0115; §12), a covered building's facade colour, door colour and unobserved roof fallback come from a look in the pack instead, and `style_choices` records `pack`, `look` and `wall_material`. Later steps add balconies, porches, parapets, plinths, landmark looks and roof overhangs (ADRs 0133, 0136–0139, 0143, 0148), and `--style auto` chooses the pack from the building's place (ADR 0142, ADR 0144).
+With a building style pack (`building.pack`, ADR 0115; §12), a covered building's facade colour, door colour and unobserved roof fallback come from a look in the pack instead, and `style_choices` records `pack`, `look` and `wall_material`. Later steps add balconies, porches, parapets, plinths, landmark looks, and roof overhangs with their soffits and fascias (ADRs 0133, 0136–0139, 0143, 0147, 0148), and `--style auto` chooses the pack from the building's place (ADR 0142, ADR 0144).
 
 Facades of reconstructed buildings are always style-inferred, so these buildings carry `synthetic_appearance` = 1.
 
@@ -2739,7 +2739,7 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 
 | Stage | Upstream | Algorithm version | Style in fingerprint |
 |---|---|---|---|
-| prepare | – | 3 | no |
+| prepare | – | 4 | no |
 | features | – | 7 | no |
 | terrain | prepare, features | 10 | section `ground` only |
 | transport | prepare, features, terrain | 11 | whole profile |
@@ -2753,7 +2753,9 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 | citymodel | terrain, buildings, water | 2 | no |
 | tiles | terrain, buildings, transport, water, vegetation, barriers, citymodel; furniture and groundcover when they wrote a layer | 9 | whole profile (it is copied into the product) |
 
-The versions are those of 0.238.0. The code is authoritative (`algorithm_version` in each `stage.py`).
+The versions are those of 0.244.0. The code is authoritative (`algorithm_version` in each `stage.py`).
+
+A stage that lists sections also takes the style's `id`, `version` and `global_seed` into its fingerprint, because its random draws depend on them. Terrain doesn't: it is seeded by `ground.seed`, so a new style version keeps it.
 
 **Fingerprint inputs** (`fingerprint_inputs`; the fingerprint is the sha256 of the canonical JSON, with sorted keys and compact separators):
 

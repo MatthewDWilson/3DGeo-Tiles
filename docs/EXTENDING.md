@@ -122,20 +122,22 @@ For autumn colour, blossom or fruit, add a profile to `core/vegetation/phenology
 pixi run python scripts/library_build.py --models-dir <models-dir> --textures-dir <textures-dir> --update-lock
 ```
 
-**This needs every EZ-Tree model and texture in the library, not only yours.** They will be released on Zenodo with version 1.0. A single model can't be locked alone. If you are an outside contributor, do the other steps and attach your exported files to the pull request. A maintainer will run this one.
+**This needs every EZ-Tree model and texture in the library, not only yours.** They will be released in a repository of their own, `3DGeo-Flora`, and on Zenodo with version 1.0. A single model can't be locked alone. If you are an outside contributor, do the other steps and attach your exported files to the pull request. A maintainer will run this one.
 
 Then run the tests `test_tree_library.py`, `test_taxa.py` and `test_instancing.py`, and look at the tree in the [vegetation gallery](catalogue/vegetation-gallery.md).
 
 ## A small plant
 
-**A shrub** is a tree model with the size `shrub`, so follow the section above.
+**Say what kind of plant it is.** In `models.json`, give it `"kind"`: `shrub`, `grass` or `groundcover`. Without one it counts as a tree, and trees could then be drawn as your plant. If a city's tree records should be drawn as it, also add its species or genus to `plants` in `taxa.json`. Don't do that for a genus that is often a street tree, such as *Pittosporum* ([ADR 0132](decisions/0132-grass-tufts.md), amendment).
+
+**A shrub** is otherwise made like a tree, so follow the section above and give it the size `shrub` in `catalogue.json`.
 
 **Grass, tussock, flax and other tufts** are generated from flat cards:
 
 1. **Add the plant** to `FORMS` in `core/vegetation/grass_models.py`: its layout (`crossed`, `star` or `fan`), height, width, number of cards and lean. Give its leaf colour in `LEAF_RGB`. If only some plants carry flower heads, add a second form called `<name>_flowering`.
 2. **Give it a fixed seed.** `SEEDS` numbers the forms in alphabetical order. A new name would shift the seeds of all those after it, and so change models that are already locked.
 3. **Register it** under `grass_models` in `FORM_MODULES` in `core/vegetation/instancing.py`.
-4. **Describe it** in `models.json`. Copy an entry such as `tussock_silver`. A flowering form has `variant_of` and an empty `species` list.
+4. **Describe it** in `models.json`. Copy an entry such as `tussock_silver`, which has the kind `grass`. A flowering form has `variant_of` and an empty `species` list.
 5. **Update the library's version, changelog and lock,** as for trees.
 6. **Run the tests** `test_grass_models.py`, `test_groundcover.py`, `test_taxa.py` and `test_tree_library.py`.
 

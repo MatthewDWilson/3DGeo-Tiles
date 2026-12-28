@@ -100,7 +100,7 @@ For a feature that is off by default, give it a version of its own and add that 
 | The area, or data that `prepare` or `features` reads | That stage, and all that depends on it |
 | A setting in `config/pipeline.yml` | The stage with that section, and all that depends on it |
 | Any part of the style, including its version | transport, water, buildings, vegetation and tiles, and through them context and citymodel |
-| The style's version | Also barriers, furniture and groundcover, because their random choices depend on it. Up to 0.238.0 they wrongly kept their old results. |
+| The style's version | Also barriers, furniture and groundcover, because their random choices depend on it. Before 0.243.0 they wrongly kept their old results. Terrain is kept. |
 | The style's `ground` section | Also terrain, and so everything after it |
 | The style's `barrier`, `furniture` or `groundcover` section | Also that stage |
 | The style's `road` section | Also barriers, furniture and groundcover; and terrain, where street widths are measured |

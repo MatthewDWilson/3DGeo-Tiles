@@ -25,8 +25,9 @@ The switch does three things:
        models_dir: ~/tree-models      # your folder of exported models
    ```
 
-   **These model files will be released on Zenodo with version 1.0.** They are needed only
-   to *build* a product with the slider, not to view one. The build makes the models that
+   **These model files will be released** in a repository of their own, `3DGeo-Flora`, and on
+   Zenodo with version 1.0. They are needed only to *build* a product with the slider, not to
+   view one. The build makes the models that
    are written in Python by itself, but it reads the others, nearly all exported
    from EZ-Tree, from this folder. It needs all of them, whatever the site. Before the release,
    you can export them yourself from the settings in the library's `catalogue.json`
