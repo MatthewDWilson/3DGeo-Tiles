@@ -372,3 +372,34 @@ def test_authors_and_plain_names_are_unchanged() -> None:
 def test_iconic_species_resolve(name: str, model: str | None) -> None:
     """Library 1.16.0 (hub #47): the owner's iconic species, and their close relatives."""
     assert res(name).model == model
+
+
+@pytest.mark.parametrize(
+    ("name", "models"),
+    [
+        ("Fraxinus", ("ash_medium",)),  # hub #41: a bare genus takes its modelled species
+        ("Fraxinus americana", ("ash_medium",)),  # an unmodelled species of the genus
+        ("Metrosideros", ("pohutukawa_dome",)),  # the form's own list wins: not the ohia
+        ("Euterpe edulis", ("acai_palm", "euterpe_palm")),
+    ],
+)
+def test_a_genus_takes_its_modelled_species(name: str, models: tuple[str, ...]) -> None:
+    r = res(name)
+    assert (r.via, r.models) == ("genus_model", models)
+    assert all(r.archetype in SHAPES[m] for m in models)
+
+
+def test_the_genus_model_step_keeps_to_the_genus_form_archetype() -> None:
+    # taxa 1.23.0: Agathis is a tall emergent (round_broadleaf), so the kauri stands in
+    r = res("Agathis robusta")
+    assert (r.via, r.form) == ("genus_model", "tall_emergent")
+    assert "kauri_mature" in r.models
+    # a synthetic index: an unmodelled species never reaches another archetype's model
+    index = {"Fraxinus excelsior": "fan_palm"}
+    r = taxa.resolve(taxa.parse("Fraxinus ornus"), TABLE, index, SHAPES)
+    assert r.via == "form" and "fan_palm" not in r.models
+
+
+def test_genus_models_lists_only_species_entries() -> None:
+    got = taxa.genus_models({"Quercus robur": "a", "Quercus rubra": "b", "Acer": "c"})
+    assert got == {"Quercus": ("a", "b")}

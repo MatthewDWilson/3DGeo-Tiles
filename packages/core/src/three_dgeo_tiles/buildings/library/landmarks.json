@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "0.2.0",
+ "version": "0.3.0",
  "description": "Generic landmark looks by OpenStreetMap tag (ADR 0136): one look per type of building, the same in every country, tried after a style pack's own landmark_looks. Colours: judgement, with seven of the eight looks photo-checked (castle not: too few usable photos).",
  "looks": [
   {
@@ -124,6 +124,211 @@
      "merlon_m": 1.5,
      "gap_m": 0.8,
      "max_roof_slope_deg": 10
+    }
+   }
+  },
+  {
+   "id": "japanese-castle",
+   "match": {
+    "castle_type": [
+     "shiro"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "japanese-castle",
+    "label": "Japanese castle keep (shiro)",
+    "weight": 1.0,
+    "eras": "1550-1870",
+    "note": "White plaster walls with black timber boarding over a stone base, grey tile roofs in tiers with deep eaves. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours are judgement.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ecebe6",
+       "weight": 0.55
+      },
+      {
+       "colour": "#dcdad2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3e3a36",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a8378",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.4
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 4.0,
+     "width": 0.15,
+     "height": 0.2,
+     "sill_m": 1.2,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      1
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2a28",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a3628",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.85,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5f6166",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a4c50",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6f9a8a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 1.2
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 20.0,
+     "depth_m": 18.0,
+     "roof_form": "hip",
+     "pitch_deg": 35.0
+    }
+   }
+  },
+  {
+   "id": "country-house",
+   "match": {
+    "castle_type": [
+     "chateau",
+     "mansion"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "country-house",
+    "label": "Chateau or mansion",
+    "weight": 1.0,
+    "eras": "1500-1914",
+    "note": "Pale limestone, white render and brick with tall windows in regular bays, under slate or plain tile roofs, often mansard. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours are judgement.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d8cdb8",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9bba0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ece8de",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9a5a44",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a39c8e",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 4.0,
+     "width": 0.35,
+     "height": 0.55,
+     "sill_m": 0.8,
+     "frame_m": 0.08,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3628",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.6,
+      "plain_clay_tile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5e60",
+       "weight": 0.6
+      },
+      {
+       "colour": "#9a5a44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a7d80",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 30.0,
+     "depth_m": 15.0,
+     "roof_form": "mansard",
+     "pitch_deg": 60.0
     }
    }
   },

@@ -299,3 +299,30 @@ def test_draw_streams_pinned() -> None:
     assert d == tp.draw_no_lidar(SPEC, rng(20261227), rng(20261228))
     assert (d.storeys, d.storey_m, d.form) == PINNED[:3]
     assert d.pitch_deg == pytest.approx(PINNED[3], abs=1e-12)
+
+
+@pytest.mark.parametrize(
+    ("depth", "form", "key", "want", "fitted"),
+    [
+        (10.0, "gable", "", 38.0, False),  # rise 3.9 m: the pack's pitch
+        (40.0, "gable", "", math.degrees(math.atan(6.0 / 20.0)), True),  # the Weil shop: ~16.7°
+        (40.0, "hip", "", math.degrees(math.atan(6.0 / 20.0)), True),
+        (40.0, "shed", "", math.degrees(math.atan(6.0 / 40.0)), True),  # a shed runs the depth
+        (160.0, "gable", "", None, True),  # under 5°: flat
+        (160.0, "gable", "farm_building", tp.MIN_FITTED_PITCH_DEG, True),  # a barn keeps 5°
+        (40.0, "flat", "", 38.0, False),
+    ],
+)
+def test_a_deep_footprint_keeps_its_form_with_a_lower_pitch(
+    depth: float, form: str, key: str, want: float | None, fitted: bool
+) -> None:
+    fit = tp.fit_rectangle(_rect(depth * 1.5, depth, 0.0))
+    assert fit is not None
+    pitch, was = tp.fitted_pitch(fit, form, 38.0, key)
+    assert was is fitted
+    if want is None:
+        assert pitch is None
+    else:
+        assert pitch == pytest.approx(want)
+        if form != "flat":
+            assert tp.roof_rise(fit, form, pitch) <= tp.MAX_RIDGE_RISE_M + 1e-9 or key

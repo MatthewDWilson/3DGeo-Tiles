@@ -136,3 +136,19 @@ Each PR bumps the version and is reported on #38 and hub #7.
 - **Risks:**
   - Inventories are biased (CCC: 90% council trees, large private trees over-represented). The weights inherit that bias, and the evidence blocks say so.
   - A wrong genus-to-archetype rule would move trees between archetypes. The confusion table (§5.1) is the check.
+
+## Amendment, 28 December 2026: a genus's modelled species stands in for its other species
+
+The owner asked for this on hub #41 (27 December 2026), after the M12 agent's OSM tree-tag survey.
+
+**The gap:** the model index holds only the names listed in `models.json`. A tree tagged with a bare genus, or with an unmodelled species of a modelled genus, therefore skipped that genus's model and went to the genus form's general models. About 220,000 OSM trees were affected: for example, 118,000 *Fraxinus* drew oak, ash or jacaranda rather than the ash model.
+
+**The new step** sits between "genus in a model's `species` list" and "the genus's form": the models that list another species of the same genus.
+- **Archetype guard:** a model is kept only if it belongs to the genus form's archetype. A genus whose crown differs from its one modelled species therefore falls through to its form. Kauri, for example, isn't drawn for a conical *Agathis*.
+- **Curated list first:** where the form's own model list names some of these models, only those are kept. A bare *Metrosideros* therefore stays pōhutukawa rather than also drawing the Hawaiian ʻōhiʻa.
+- **Size groups:** each model brings its size group, as for a named model.
+- **Genus entry required:** a genus with no entry in `taxa.json` isn't changed by this step.
+- **Recording:** the resolution records `via: "genus_model"`.
+
+**Effect on the shipped library 1.32.0:** 29 genera take the new step, and 21 of them now draw different models than before. Among them: *Fraxinus* draws the ash; *Populus* the broad black poplar; *Artocarpus*, *Cassia*, *Kigelia* and *Pterocarpus* their own models; *Mauritia*, *Euterpe*, *Attalea* and *Ceroxylon* their palms; *Taxodium* the Montezuma cypress; *Dracaena* the dragon blood tree. Products whose trees carry those names change.
+- **Fingerprint:** products that draw tree models (instancing on) carry `taxa_resolve: 2` in the vegetation stage's fingerprint, so they rebuild once with the new order.

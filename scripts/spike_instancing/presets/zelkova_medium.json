@@ -1,0 +1,69 @@
+{
+ "_note": "Zelkova medium (Japanese zelkova, Zelkova serrata, mature street/park tree, mostly the vase cultivars 'Green Vase' and 'Village Green'; also Z. carpinifolia and Z. sinica): EZ-Tree 'Ash Medium' scaled to real metres (H about 20 units), a short trunk (3 units, clear bole about 0.19 H) splitting into nine steep limbs (19 deg from the trunk) that fan out into an elm-like vase with a broad, rounded top; level-2/3 branches at 30/42 deg with low gnarl so no thin bare tips poke out; a slight downward force arches the outer twigs. Leaf cards true scale (size 0.28: a 0.25 m spray card at 18 m, about 4-5 leaves across, drawn leaf 5-6 cm). H/W 1.41 (2-98%), 1.13 (extent). 18,844 triangles. Seed 12345.",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 3.0,
+   "1": 12.5,
+   "2": 4.0,
+   "3": 2.0
+  },
+  "start": {
+   "1": 0.35,
+   "2": 0.3,
+   "3": 0.1
+  },
+  "angle": {
+   "1": 19,
+   "2": 30,
+   "3": 42
+  },
+  "children": {
+   "0": 9,
+   "1": 4,
+   "2": 3
+  },
+  "radius": {
+   "0": 0.4
+  },
+  "gnarliness": {
+   "0": 0.02,
+   "1": 0.04,
+   "2": 0.08,
+   "3": 0.08
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": -0.01
+  },
+  "sections": {
+   "0": 6,
+   "1": 8,
+   "2": 5,
+   "3": 3
+  },
+  "segments": {
+   "0": 8,
+   "1": 5,
+   "2": 3,
+   "3": 3
+  }
+ },
+ "leaves": {
+  "count": 13,
+  "size": 0.28,
+  "sizeVariance": 0.25,
+  "angle": 50,
+  "start": 0
+ }
+}

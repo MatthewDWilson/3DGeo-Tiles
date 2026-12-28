@@ -389,6 +389,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
     base = extra()
     assert base["tree_library"]["version"] == inst.LIBRARY_VERSION
     assert base["tree_library"]["textures"] == "generated"
+    assert base["taxa_resolve"] == 2  # ADR 0091 amendment: the genus-model step
     assert extra(library={"version": "9.0.0"}) != base
     assert extra(textures_dir=str(_photo_dir(tmp_path))) != base
     (mdir / "pine_mature.p.bin").write_bytes(b"retuned")

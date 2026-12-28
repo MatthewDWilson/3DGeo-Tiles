@@ -2,9 +2,91 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.209.0] — 2026-12-28
+## [0.223.0] — 2026-12-28
 
 - Parked cars reshaped (workstream H, ADR 0140, furniture library 0.7.0; the owner asked for less boxy, still generic cars on hub #41 on 27 December 2026): the 30 car models gain a sloped bonnet, a chamfered nose, tail and roof edge, windows between painted pillars, and eight-sided wheels in dark arches. Sizes, colours and the two materials are unchanged; 182 or 186 triangles a car, from 70. Products with furniture rebuild the furniture stage.
+
+## [0.222.0] — 2026-12-28
+
+- Balconies on the street front (workstream H, ADR 0139; the second part of facade detail): a building whose look has a `balcony.share` draws, on its own stream, whether it has balconies, and they are drawn on the door's wall face, one to a window bay on each upper storey (one over the door on a house), open or enclosed. Near textured tiles only; the mesh, the companion table and the city model are unchanged. The buildings fingerprint gains `balcony` only for a pack with such a look, so products that name a pack rebuild once; no shipped style names one.
+
+## [0.221.0] — 2026-12-28
+
+- Crenellated parapets (workstream H, ADR 0137; the first part of facade detail): a landmark look's `parapet` (ADR 0133) is drawn as battlements along the level outer wall tops of flat roof parts, in the near building tiles, in the wall colour. At most 4,000 extra triangles a building. Drawing only: the building's mesh, height, companion row and city model are unchanged. The buildings fingerprint changes only for a pack whose landmark looks have a parapet; no shipped style names a pack.
+
+## [0.220.0] — 2026-12-28
+
+- Pack templates on deep footprints keep their form with a lower pitch: the roof rises at most 6 m above the eaves, a fitted pitch under 5° becomes a flat roof (farm buildings keep 5°), and `roof_pitch_fitted` records it (ADR 0115 amendment; found in the Basel `--style auto` test, agreed with workstream I).
+
+## [0.219.0] — 2026-12-28
+
+- `--style auto` and `--style auto-naturalearth`: each building takes the style pack of the country, region or county it stands in, by OpenStreetMap boundaries (ADR 0142) or Natural Earth admin-1 (new public-domain source `naturalearth.admin1_10m`); the choice and its codes are recorded per building, and acquire adds the boundary source (P2-57, ADR 0144; owner, hub #41). New global-sources test site where Switzerland, France and Germany meet: region `ch-utm32`, profile `ch-basel-tripoint`.
+
+## [0.218.0] — 2026-12-28
+
+- Country, subdivision and county codes of an area from OpenStreetMap, for choosing a regional style where none is named (ADR 0142; asked for by the owner on hub #41, P2-57). A new optional source `osm.boundaries` (role `osm_boundaries`, the `overpass` adapter, in no shipped profile) fetches only the boundary lines inside the area at the lock's pinned date, cuts the area into cells, and asks Overpass which country and subdivision each cell lies in (that answer is as at the fetch: Overpass does not date it). The features stage writes `osm_boundaries.parquet` (`piece_id`, `iso3166_1`, `iso3166_2`, `iso3166_2_local`, `gss`, geometry). Nothing changes in a build without the source. Checked live on Basel (three countries, four pieces), an Italian enclave in Switzerland, the England and Scotland border and Christchurch.
+
+## [0.217.0] — 2026-12-28
+
+- Tree library 1.34.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch A): *Styphnolobium* (pagoda tree), *Cinnamomum* (camphor laurel), *Zelkova*, *Chamaecyparis* (Lawson cypress), *Koelreuteria* (golden rain tree) and *Persea* (avocado), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.24.0 adds their name fixes.
+
+## [0.216.0] — 2026-12-28
+
+- Tree library 1.33.0 (taxa 1.23.0): *Agathis* now draws kauri rather than pines, *Vachellia* draws the umbrella thorns (the American sweet acacia keeps the desert models), and *Hesperocyparis* gets a genus entry, completing the genus-model step of 0.210.0. No model changes.
+
+## [0.215.0] — 2026-12-28
+
+- Where each building style pack applies, for `--style auto` (workstream I; P2-57, the owner's go on hub #41). Building style library 0.36.0 adds `geography.json`, generated from the survey tables by `scripts/catalogue/building_geography.py`:
+  - regional packs list their ISO 3166-2 subdivisions;
+  - England's five packs list the GSS codes of their regions and of every county and district authority in them (ONS lookups, Open Government Licence v3; `ref:gss` in OSM);
+  - country packs list their ISO 3166-1 code;
+  - `aus-arid-interior` is reached only by name.
+
+  The library check rejects a subdivision or country claimed by two packs. Nothing reads the file yet: the selection in the buildings stage is impl's part of P2-57. Products are unchanged, and pack hashes are unchanged.
+
+## [0.214.0] — 2026-12-28
+
+- Docs: ADR 0131 records the look at QLever that the owner asked for (an analysis tool, not a build source, because its public copy has no dated query); `docs/STATUS.md` records the merges of the mapped lanes (0.207.0) and the parked cars at the kerb (0.208.0). No product changes.
+
+## [0.213.0] — 2026-12-28
+
+- How to add or improve a building style pack (workstream I; asked for by the owner on hub #41): `docs/ADD-A-STYLE-PACK.md` covers using a pack through a style, improving one, a new region by ISO 3166-2 codes, a new country, landmark looks, the checks and the lock, the palette sheet and gallery, sources and licence, and sending a pull request. The library README no longer says that nothing reads it, and `docs/ADD-A-LOCATION.md` links the guide. Documentation only.
+
+## [0.212.0] — 2026-12-28
+
+- Sources: when a new lock is made (`acquire` without `--lock`, and API jobs), an optional source that resolves but then fails to download, such as with an HTTP 504 or a timeout, is left out of the lock with a warning and listed as skipped, as a source that fails to resolve already was. Before, it stopped the whole run and no lock was written (found by the workstream H agent on a new Auckland area, with `demuzere.lcz_v3`). A required source still stops the run, and acquiring an existing lock stays strict, because the lock pins the product.
+
+## [0.211.0] — 2026-12-28
+
+- Tree library 1.32.0: tree leaf cards stand the right way up in CesiumJS and other glTF viewers (texture v = 0 is the image's top row). 35 generated models (the Phase 2 agent's card, spray, frond and fan-blade builders) and all 229 exported models (the EZ-Tree exporter and the jacaranda converter, by the M12 agent) change only their leaf UVs. Grass was fixed in 1.28.0.
+
+## [0.210.0] — 2026-12-28
+
+- Tree species: a tree tagged with a bare genus, or with an unmodelled species of a modelled genus, now takes that genus's modelled species when its crown archetype matches (ADR 0091 amendment; asked for by the owner on hub #41 after the OSM tree-tag survey). Where the genus form's own model list names some of those models, only they are used, so a bare *Metrosideros* stays pōhutukawa. 29 genera take the new step, 21 of them with different models: for example, *Fraxinus* now draws the ash rather than oak, ash or jacaranda (about 118,000 OSM trees), and *Populus* draws the broad black poplar. Products that draw tree models rebuild once (`taxa_resolve: 2` in the vegetation fingerprint).
+
+## [0.209.0] — 2026-12-28
+
+- More landmark looks (workstream I, ADR 0136 amendment; asked for by the owner on hub #41), building style library 0.35.0:
+  - **Generic:** a Japanese castle look (castle_type shiro) and a chateau or mansion look.
+  - **Regional, in the country packs** (each wins over the generic look in its pack):
+    - temples: East Asian, Theravada, South Asian and Himalayan;
+    - mosques: Ottoman, tiered-roof (tajug) and Sahel earth;
+    - a Greek church in the Greece pack.
+  - 38 packs gain landmark looks. Temple and mosque colours come from the regional Commons readings; the other four looks are judgement.
+  - Only with a style pack; no product without a pack changes.
+
+## [0.208.0] — 2026-12-27
+
+- Parked cars at the kerb (workstream H, ADR 0134; asked for by the owner): the style key `furniture.parked_cars.kerbside` gives the share of the bays in the kerbside parking strips that hold a car, parallel to the kerb and facing the way traffic on that side runs. The transport stage writes the strips' bays to a side table that is not part of the product, and the furniture stage reads it, so a car always stands in a drawn strip. Opt-in: in no shipped style; without the key the furniture layer and both stages' fingerprints are unchanged.
+- **Pipeline runner:** a stage may name optional side tables of an upstream stage (`optional_upstream_outputs`). Their checksum enters its fingerprint only where the table exists and the stage says it wants it.
+
+## [0.207.0] — 2026-12-27
+
+- Roads read mapped lanes and kerbside parking (workstream H, ADR 0131, second part; asked for by the owner): where the style has parking strips on and the lock has the OpenStreetMap tags source, a road takes its mapped `lanes` count in place of the two-lane assumption, and `parking:left`, `parking:right` and `parking:both` decide each side's strip. A lane count that would need lanes narrower than 2.5 m is set aside and counted. A road that read a tag credits `osm.way_tags`. Products without strips, or from a lock without the source, are unchanged.
+
+## [0.206.0] — 2026-12-27
+
+- Refactor: `buildings.walls.fitted_wall_spans` returns the wall faces, bays and storeys that the facade fitting of ADR 0078 uses, so that balconies can be placed on the window bays (workstream H, facade detail). `fitted_wall_uv` is built on it and gives the same texture coordinates as before (tested bit for bit). No product change.
 
 ## [0.205.0] — 2026-12-28
 
@@ -78,6 +160,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.188.0] — 2026-12-27
 
 - Landmark policy (workstream I): following the owner's direction (hub #24), freedom-of-panorama questions are decided by the Wikimedia Commons table's Buildings column, which counts only exceptions that allow commercial use. Our statute readings stay as background. Venue photography and drone terms do not apply where the project takes no photographs and flies no drones. Carlisle Castle is added as a worked example: plain LoD2, plus an opt-in fortified-masonry look (ADR 0133, proposed). Documentation only.
+
 ## [0.187.0] — 2026-12-27
 
 - Grass and tussock tufts for close views (owner, hub #47, 26 Dec 2026; ADR 0132; tree library 1.27.0; phenology profiles 1.5.0): 15 library models, 6–54 triangles each, from `vegetation/grass_models.py`. Ten species: red and silver tussock, toetoe, harakeke, rough verge grass, marram, *Triodia*, pampas, little bluestem and alang-alang. Five `_flowering` variants carry heads on a share of clumps. Leaves are drawn cards that take the instance tint. Seasonal heads sit on flower nodes, with eight solstice-anchored `grass-<id>` windows (up to 300 days). All-year heads are untinted. The m12 agent supplied photo head cards: toetoe and pampas plumes, the black kōrari and bright red harakeke flowers. New optional `models.json` keys: `variant_of` and `size: "tall"`. Tufts use `desert_shrub` as their far stand-in and are never chosen by shape. Taxa listed on the tufts, such as *Phormium* and *Cortaderia*, now resolve to them in tree inventories. Placement is procgen's opt-in follow-up. Adding profiles shifts the profile code order of seasonal products.
@@ -85,6 +168,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.186.0] — 2026-12-27
 
 - Building styles (workstream I): the eight India regional packs are photo-checked against 315 Wikimedia Commons photographs (owner-approved, hub #41). Cell-grid readings go in at half share, and all eight packs change (style library 0.32.0). The largest change is blue, teal and green limewash in central India. Packs stay opt-in, so default products are unchanged.
+
 ## [0.185.0] — 2026-12-27
 
 - Pōhutukawa as a generated form (hub #47: the owner found the old model did not read as the species): `nz_models.pohutukawa_dome`, a broad dome about 1.6 times as wide as tall on three to five outward-leaning trunks, with low sweeping limbs and hanging aerial roots (about 10k triangles; form checked against sources by the M12 agent: Bergin & Hosking 2006, Allan 1961, NZPCN). Tree library 1.16.0: *Metrosideros excelsa* and *M. robusta* draw it (taxa 1.13.0); the exported `pohutukawa` (an oak preset) is retired. Products with trees get new fingerprints.
@@ -92,9 +176,11 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.184.0] — 2026-12-27
 
 - Building styles (workstream I): the seven China regional packs are photo-checked against 280 Wikimedia Commons photographs (owner-approved, hub #41). Cell-grid readings go in at half share, and six packs change (style library 0.31.0). Packs stay opt-in, so default products are unchanged.
+
 ## [0.183.0] — 2026-12-26
 
 - Overhead wires (workstream H, ADR 0123): the style key `furniture.wires` draws three sagging wires between mapped power poles, wherever two consecutive points of a mapped minor line both lie on a drawn pole; those poles turn so that the cross-arm lies across the line. The wires are a plain mesh in the furniture tile (a new `plain=` argument of the instanced tile writer; tiles without wires are byte-identical), and each span is a furniture feature. No shipped style sets the key, so products are unchanged without it. With it: Porirua gains 153 spans and 0.68 MB (+0.5%).
+
 ## [0.182.0] — 2026-12-27
 
 - Dry-season leaf-off (hub #47 iconic species; ADR 0092 amendment; phenology profiles 1.3.0): a profile may carry a `dry` window, in days from the summer solstice, during which leaf cover ramps down to its `cover` and back. It also applies at tropical sites with no autumn peak. Profiles: the baobabs (A. digitata, with the Sahel window inferred; grandidieri and its fallbacks; perrieri; gregorii) leafless; Ceiba to 0.15; Dinizia thinned to 0.7 (weak source); Swietenia macrophylla to 0.3 for 3–6 weeks (length is judgement). Sources come from the m12 agent's form reports. A tree drawn non-deciduous gets a phenology code if its profile has a dry window. The viewer's profile texture gains two rows. At sites with no peak, blossom cards now follow the blossom weight; before, they showed all year. Adding profiles shifts the profile indices, so seasonal products' codes change, as with every profile addition.
@@ -119,6 +205,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.177.0] — 2026-12-27
 
 - Building-style survey (workstream I): ADR 0130 answers the survey's eight method questions. The class tables gain three columns, `stock_basis`, `evidence_detail` and `wall_basis`, which the join script checks, filled row by row from each note (1,170, 296 and 171 of 1,498 rows). FINDINGS.md marks the regional packs, step 3 and the method questions done. Documentation and survey tables only.
+
 ## [0.176.0] — 2026-12-26
 
 - Tree library 1.25.0: a Malaysian rainforest batch of five generated forms (owner, hub #47), from the M12 agent's sourced form report: red meranti and seraya (Shorea), kapur (Dryobalanops), chengal (Neobalanocarpus) and a Hopea subcanopy tree; Anisoptera joins keruing. Taxa 1.19.0.
@@ -142,6 +229,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.171.0] — 2026-12-27
 
 - Building styles (workstream I, library 0.28.0): seven regional packs for China (north-east, north, north-west, Yangtze, south coast, south-west, Tibet), from a new regional survey (`docs/reference/building-styles/CHN-REGIONAL.md`, the 2010 census by province). The owner approved regional packs for China and India only. Opt-in; `chn-country` stays. Products unchanged unless a style names one of these packs.
+
 ## [0.170.0] — 2026-12-26
 
 - **Street widths measured from the ground model (workstream H, ADR 0128; the owner's direction on hub #41).** On a site whose ground model has a grid of 1 m or finer, each street without a mapped width is measured kerb to kerb, and every layer uses that width in place of the class width where both gutters show. On by default; `road.measured_width: false` in a style switches it off. **This changes the products of LiDAR sites:** 15% to 31% of street length is measured at the three evidence sites, and those streets are drawn a median 1.0 to 5.0 m wider. New: `native_res_m` on ground model sources and lock entries, and `layers/terrain/street_widths.parquet` in the product.
@@ -149,6 +237,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.169.0] — 2026-12-27
 
 - ADR 0115 step 3, part 1 (workstream I): template functions for unobserved buildings in `buildings/templates.py`. They fit the footprint's rectangle and give its rectangularity and overhang, draw storeys, roof form and pitch from a pack's `no_lidar` entry, set the eaves height (neighbours first), and place a closed flat, shed, gable or hip solid on the footprint. The ADR gains a step-3 amendment. Nothing calls them yet; the Phase 2 agent wires them in next. Products unchanged.
+
 ## [0.168.0] — 2026-12-27
 
 - Building styles (workstream I): `FINDINGS.md` brought up to date. The dry-stone house, the rendered trano gasy and the second photo pass are marked done, and the regional-packs item is marked as waiting for the owner. Documentation only.
@@ -168,6 +257,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.164.0] — 2026-12-27
 
 - Building styles (workstream I, library 0.24.0): the second photo pass for the Pacific and Sahel packs and four thin New Zealand areas, with half-share colour corrections. Products unchanged unless a style names one of these packs.
+
 ## [0.163.0] — 2026-12-26
 
 - Documentation (workstream H): `docs/STREET-REALISM-FINDINGS.md`, the findings and limitations of street-level realism in one place, with a checklist for the review at the end. Asked for by the owner. Products unchanged. The OpenStreetMap coverage list now shows `highway=traffic_signals` as optional, and notes that street lamps can also be placed by rule.
@@ -335,12 +425,14 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.126.0] — 2026-12-25
 
 - Parked cars, as a style option (workstream H, ADR 0116): a `parked_cars` key in the style's `furniture` section puts generated cars in car-park bays, the same bays the ground texture paints (mapped parking spaces, and optionally generated rows in paved car parks). `occupancy` sets the share of bays filled, and `shapes` and `colours` the mix. Furniture library 0.2.0 adds 30 car models (hatchback, sedan, SUV, ute and van in six colours, 70 triangles each); the eight earlier models are byte-identical. Cars have `class` `parked_car`, ids `furniture:rule:car:...` and `synthetic_appearance` true. No shipped style has the key, and without it stage fingerprints and output are unchanged. Measured with 55% occupancy: Porirua 3,346 cars, product +3.4%; Christchurch 500 m 28 cars, +2.5%; Kaiapoi 905 cars, +1.0%.
+
 ## [0.125.0] — 2026-12-25
 
 - Raised footpaths as a style option (workstream H, ADR 0112; the owner's answer to P2-34). No style file sets `road.footpath`, so default products are unchanged: on the fixture every stage fingerprint equals the release before.
   - With `road.footpath`, mapped paved footpaths of the listed classes are lifted `raise_m`, to kerb height, with a face around their outer edge.
   - No new feature, tile, metadata field or extension. Plan §5.4 says so.
   - Measured at Porirua, Christchurch and Kaiapoi: +0.3% to +1.2% product size, validator 0 errors and 0 warnings. With furniture and kerbs as well, Christchurch 500 m is 0.2 points over the H2 size budget (+5.2% against +5%). That is inside the opt-in budget set since (ADR 0120, 25%). Approved by the owner on hub #57 (P2-37).
+
 ## [0.124.0] — 2026-12-26
 
 - Tree library 1.20.0 and 1.21.0: iconic species, second list (3): 17 models of 14 species.
@@ -782,6 +874,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.30.0] — 2026-12-21
 
 - Deciduous in every season (follow-up to ADR 0091 §1): a tree's deciduousness is drawn in every season, so its detail model is the same leaf-on and leaf-off and only its leaves change (Christchurch: 0 of 68,001 trees change model, against 10,340 before). Where a taxon is drawn from the style's species weights, its leaf habit (`tree_taxa.json` D/E) decides: oaks, maples, planes and birches are bare in a leaf-off build; pittosporum and eucalyptus never are. Leaf-off builds without species weights are unchanged. Vegetation algorithm 17. Catalogue: Christchurch detail views from a build with species weights; seasons pairs from the new builds.
+
 ## [0.29.1] — 2026-12-21
 
 - Documentation: a data availability reference, docs/reference/, to serve as a reference and to invite corrections through GitHub issues. Country data availability (countries.md): routes, LiDAR, imagery, 3D buildings and licences for 87 countries and territories, one page per country, and the global fallback datasets. 3D building reference (3d-buildings.md, 3d-buildings-landmarks.md): 88 existing 3D building datasets and 396 landmark models, with licences and whether derived 3D Tiles may be published. Metadata only (CSV files in docs/reference/data/); checked on 19–20 December 2026 and not yet verified by a person. Linked from the README and the buildings catalogue. No code or product change.

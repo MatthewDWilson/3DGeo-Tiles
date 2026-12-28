@@ -34,7 +34,9 @@ if TYPE_CHECKING:
     from three_dgeo_tiles.vegetation.instancing import Model
 
 F = npt.NDArray[np.float64]
-_CARD_UV = np.array([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]])
+#: A card's texture coordinates, base to tip. glTF's v = 0 is the image's top row, and
+#: the leaf images have their stem or base at the bottom, so the base is at v = 1.
+_CARD_UV = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]])
 _CARD_TRIS = np.array([[0, 1, 2], [0, 2, 3]])
 
 
@@ -45,7 +47,8 @@ def _horizontal(az: float) -> F:
 def card(b: Builder, mat: str, base: F, along: F, across: F, length: float,
          width: float) -> None:  # fmt: skip
     """A leaf card (two triangles): from ``base`` for ``length`` along ``along``,
-    ``width`` across (centred on the axis). The texture's v runs base to tip."""
+    ``width`` across (centred on the axis). The image's bottom is at the base, its top at
+    the tip (:data:`_CARD_UV`)."""
     a, s = _unit(along), _unit(across)
     n = _unit(np.cross(s, a))
     h = s * width / 2

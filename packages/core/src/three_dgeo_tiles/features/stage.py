@@ -187,9 +187,11 @@ class FeaturesStage:
     # (issue #31); 6: rail tunnels and bridges from Overture ``rail_flags`` (#22)
     algorithm_version = "7"  # 7: licence_refs are lock source IDs (provenance, #62)
     upstream: tuple[str, ...] = ()
-    # ``osm_tags`` (ADR 0131) is optional: a lock without it leaves the fingerprint as
-    # it was, and the stage writes neither side table.
-    lock_roles: tuple[str, ...] = ("buildings", "transport", "water", *LAND_ROLES, "osm_tags")
+    # ``osm_tags`` (ADR 0131) and ``osm_boundaries`` (ADR 0142) are optional: a lock
+    # without them leaves the fingerprint as it was, and the stage writes no side table.
+    lock_roles: tuple[str, ...] = (
+        "buildings", "transport", "water", *LAND_ROLES, "osm_tags", "osm_boundaries",
+    )  # fmt: skip
     config_key = "features"
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
@@ -318,10 +320,45 @@ class FeaturesStage:
             check_file("land", str(dest))
             out["land"] = {"file": dest.name, "count": len(land)}
         out.update(_osm_tables(ctx, ws, props))
+        out.update(_boundary_table(ctx, ws))
         drops.sort(key=lambda d: d["feature_id"])
         (ws.path / "drops.json").write_text(json.dumps(drops, indent=1) + "\n", encoding="utf-8")
         out["drops"] = {"file": "drops.json", "count": len(drops)}
         return out
+
+
+def _boundary_table(ctx: BuildContext, ws: Workspace) -> dict[str, Any]:
+    """``osm_boundaries.parquet`` (ADR 0142), where the lock has the ``osm_boundaries``
+    source: the pieces of the area by country, subdivision and region code. Nothing is
+    written, and nothing returned, without the source."""
+    from three_dgeo_tiles.sources import overpass
+
+    entry = ctx.entry_by_role("osm_boundaries", required=False)
+    if entry is None:
+        return {}
+    files = {a.id: ctx.asset_file(entry, i) for i, a in enumerate(entry.assets)}
+    rows = osm.boundary_rows(
+        overpass.read(files["boundaries"]),
+        overpass.read(files["cells"]),
+        entry.query["bbox_crs84"],
+    )
+    for r in rows:
+        r["geometry"] = ov.to_nztm(r["geometry"])
+    table = osm.boundaries_table(rows, crs.horizontal_crs())
+    dest = ws.path / "osm_boundaries.parquet"
+    with atomic_output(dest) as tmp:
+        _write(table, tmp)
+    info = {
+        "file": dest.name,
+        "count": table.num_rows,
+        "date": str(entry.query.get("date", "")),
+        "codes": [
+            [r[k] for k in ("iso3166_1", "iso3166_2", "iso3166_2_local", "gss")] for r in rows
+        ],
+        "cells_left_out": int(entry.query.get("cells_left_out", 0)),
+    }
+    log.info("osm boundaries", **info)
+    return {"osm_boundaries": info}
 
 
 def _osm_tables(

@@ -2,6 +2,30 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.34.0]
+
+- **Top-100 genera, batch A** (owner, hub #41, 27 Dec 2026: models for the 100 genera most tagged on OpenStreetMap trees). Six genera that had no model, each with a medium and a small EZ-Tree model (seed 12345, `group` per genus), a leaf and a bark texture, and a sourced form report by the M12 agent's genus agents. OSM tag counts are from the QLever survey (26 Dec 2026).
+  - *Styphnolobium* (pagoda tree, *S. japonicum*, 22k OSM trees): `styphnolobium_medium` (16,600 triangles), a broad, rounded, fairly open crown on a short trunk; `styphnolobium_small` (7,648). Leaf: Loudon, *Arboretum et Fruticetum Britannicum* (1838), public domain; bark: Commons, public domain (MONGO).
+  - *Cinnamomum* (camphor laurel, *C. camphora*, tagged as *Camphora officinarum*, 10.5k): `cinnamomum_medium` (19,486), a dense broad dome wider than tall; `cinnamomum_small` (10,792). Leaf: Auckland Museum herbarium AK355617 (A. E. Wright), CC BY 4.0; bark: John Tann, CC BY 2.0.
+  - *Zelkova* (*Z. serrata*, 8.7k): `zelkova_medium` (18,844), an elm-like vase of steep limbs; `zelkova_small` (10,430). Leaf: iNaturalist photo 444800206 (WATANABE Hitoshi), CC BY 4.0; bark: iNaturalist photo 171156091 (Marco Mussita), CC BY 4.0.
+  - *Chamaecyparis* (Lawson cypress, *C. lawsoniana*, 8.6k): `chamaecyparis_medium` (19,616), a narrow dense cone furnished to the ground with a nodding top, about three times as tall as wide; `chamaecyparis_small` (11,180; *C. obtusa*, *C. pisifera*). Leaf: Auckland Museum herbarium AK375029 (Ewen Cameron), CC BY 4.0, drawn 36% over true scale on the medium for a closed crown; bark: iNaturalist photo 10985511 (John Brew), CC BY 4.0.
+  - *Koelreuteria* (golden rain tree, *K. paniculata*, 7.7k): `koelreuteria_medium` (10,396), a spreading crown wider than tall; `koelreuteria_small` (4,630). Leaf: *The Floral World and Garden Guide* (BHL scan), public domain; bark: Chhe, public domain.
+  - *Persea* (avocado, *P. americana*, 7k): `persea_medium` (19,176), a dense low-branched evergreen; `persea_small` (11,616). Leaf: Auckland Museum herbarium AK347201 (Steve Benham), CC BY 4.0; bark: iNaturalist photo 397857946 (Patricio Novoa), CC BY 4.0.
+- Taxa 1.24.0: *Koelreuteria* genus form `small_round` → `broad_round` (mature trees 9–13 m, about as wide as tall); misspelling fixes for the six genera (*Koelreutaria*, *Cinnamomun*, *Zelkova seratta* and others) and synonyms checked against the GBIF backbone (*Zelkova crenata* → *Z. carpinifolia*, *Koelreuteria henryi* and *K. formosana* → *K. elegans*, *Cinnamomum zeylanicum* → *C. verum*, *Persea gratissima* → *P. americana*, *Chamaecyparis funebris* → *Cupressus funebris*).
+
+## [1.33.0]
+
+- **Taxa 1.23.0: three genera fixed for the genus-model step** (ADR 0091 amendment, 0.210.0). No model changes.
+  - *Agathis*: `conical_conifer` → `tall_emergent`. Kauri are broad-leaved emergents, so *A. robusta* (Queensland kauri) and the bare genus now draw the kauri models instead of pines.
+  - *Vachellia*: `desert_broadleaf` → `umbrella_spreading`. Most are savanna umbrella thorns (*tortilis*, *erioloba*, *karroo*, *nilotica*), so the genus now draws the umbrella thorn and fever tree models. Species rules keep the American *V. farnesiana* and *V. constricta* on the desert models.
+  - *Hesperocyparis*: a genus entry the same as *Cupressus*, so species without a model of their own draw the cypress models.
+
+## [1.32.0]
+
+- **Tree leaves stand the right way up in glTF viewers.** glTF puts texture v = 0 at the image's top row; the leaf images have their stem at the bottom. Before this, leaf cards drew upside down in CesiumJS, with the leaf tips at the twig (found by the procgen agent on the grass cards, 1.28.0, and checked on trees with marked textures in the gallery).
+  - **Generated models (35):** the Phase 2 agent's `card()`, clump spray, ocotillo tufts, `ribbon()` fronds and `fan_blade()` now run v from 1 at the base to 0 at the tip (palms, tree ferns, Norfolk pine, baobabs, pōhutukawa, ʻōhiʻa and others).
+  - **Exported models (all 229):** the EZ-Tree exporter writes the leaf part as 1 − v (EZ-Tree's quad has v = 0 at the stem, for three.js's flipped textures), and the jacaranda converter puts v = 0 at the card's top. Only the leaf UVs change, each exactly 1 − v of before; branches, fruit, flowers and textures are unchanged.
+
 ## [1.31.0]
 
 - **More OSM tree tags resolve** (owner, hub #41, 27 Dec 2026: "it would be good to have the fallback and additional genera coverage"). Taxa 1.22.0, from the M12 agent's survey of OpenStreetMap `natural=tree` tags worldwide (QLever `osm-planet`, planet of 14 Dec with updates to 26 Dec 2026; 2.14 M species tags and 1.67 M genus tags). No model changes.
