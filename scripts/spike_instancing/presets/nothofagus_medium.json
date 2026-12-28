@@ -1,0 +1,69 @@
+{
+ "_note": "Nothofagus medium: coigüe (N. dombeyi), a planted park/street tree about 21 m, evergreen. EZ-Tree 1.1.0 'Oak Medium' + these overrides in evergreen growth mode (limb length falls with height: an ovoid-conic crown), seed 12345, units metres. Straight trunk (radius 0.32: about 0.6 m across at the base), short bole: 44 limbs (sections 3 / segments 4) of 8 m at 72 deg, from 14% of the stem, nearly level ('branches flattened horizontally'), each with 8 short shoots of 2.2 m carrying 11 leaf cards from the shoot base. Leaf card = a Parkinson watercolour spray of about 70 small serrate leaves (leaf about 0.09 of the card, true card about 0.36 m); 0.52 m draws leaves about 4.7 cm (+44% on 3.25 cm, the mid of 2.5-4 cm). 18,728 triangles (3,240 branches + 15,488 leaves); H 21.3 m; leaf-extent width 12.3 m (H/W 1.74); corrected side cover 0.85 (cover2.py, row envelope), 0.70 hull. Variant n12 in work/ov (top-100 batch C, ADR 0111).",
+ "type": "evergreen",
+ "branch": {
+  "levels": 2,
+  "length": {
+   "0": 20,
+   "1": 8,
+   "2": 2.2
+  },
+  "start": {
+   "1": 0.1,
+   "2": 0.05
+  },
+  "angle": {
+   "1": 80,
+   "2": 55
+  },
+  "children": {
+   "0": 44,
+   "1": 8
+  },
+  "radius": {
+   "0": 0.32,
+   "1": 0.45,
+   "2": 0.6
+  },
+  "sections": {
+   "0": 6,
+   "1": 3,
+   "2": 1
+  },
+  "segments": {
+   "0": 6,
+   "1": 4,
+   "2": 3
+  },
+  "taper": {
+   "0": 0.8,
+   "1": 0.7,
+   "2": 0.7
+  },
+  "gnarliness": {
+   "0": 0.04,
+   "1": 0.12,
+   "2": 0.15
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.0
+  }
+ },
+ "leaves": {
+  "count": 11,
+  "size": 0.52,
+  "start": 0.0,
+  "angle": 60,
+  "sizeVariance": 0.3
+ }
+}
