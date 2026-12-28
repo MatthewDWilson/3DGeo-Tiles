@@ -1,0 +1,73 @@
+{
+ "_note": "Lophostemon medium (brush box, L. confertus): a mature street tree about 12.4 m (10-15 m, spread 5-8 m, 'dense, rounded, oval': SA Plant Selector; PlantNET). EZ-Tree 1.1.0 'Oak Medium' in evergreen growth mode, seed 12345, metres. A clean straight trunk (radius 0.3) to the first limbs at 30% of the 10 m stem, 14 limbs ascending at 40 deg, 7 shoots each (two branch levels only, so triangles go to leaves), 44 leaf-whorl cards per shoot over the whole shoot, card 0.30 m = +47% over the true 0.20 m whorl (notes.md). 18,832 triangles (1,584 + 17,248); H 12.4 m; extent width 6.5 m (H/W 1.9); leaves from 4.7 m (a lifted street tree); corrected side cover 0.86 (cover2.py). Variant l17 in work/ov.",
+ "type": "evergreen",
+ "branch": {
+  "levels": 2,
+  "length": {
+   "0": 10,
+   "1": 8.7,
+   "2": 3.3,
+   "3": 1.0
+  },
+  "start": {
+   "1": 0.3,
+   "2": 0.1,
+   "3": 0.12
+  },
+  "angle": {
+   "1": 40,
+   "2": 45,
+   "3": 45
+  },
+  "children": {
+   "0": 14,
+   "1": 7,
+   "2": 4
+  },
+  "radius": {
+   "0": 0.3,
+   "1": 0.6,
+   "2": 0.6,
+   "3": 0.6
+  },
+  "sections": {
+   "0": 6,
+   "1": 3,
+   "2": 2,
+   "3": 1
+  },
+  "segments": {
+   "0": 6,
+   "1": 4,
+   "2": 3,
+   "3": 3
+  },
+  "gnarliness": {
+   "0": 0.06,
+   "1": 0.15,
+   "2": 0.18,
+   "3": 0.1
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.004
+  }
+ },
+ "leaves": {
+  "count": 44,
+  "size": 0.3,
+  "start": 0.0,
+  "angle": 35,
+  "sizeVariance": 0.3
+ }
+}

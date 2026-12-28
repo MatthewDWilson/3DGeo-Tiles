@@ -30,6 +30,7 @@ import zipfile
 from pathlib import Path
 
 from three_dgeo_tiles.vegetation import instancing as inst
+from three_dgeo_tiles.vegetation import taxa
 from three_dgeo_tiles.vegetation.stage import TREE_MODELS
 
 
@@ -68,6 +69,7 @@ def problems(built: dict, lock: dict, catalogue: dict) -> tuple[list[str], list[
     names = {m["name"] for m in TREE_MODELS}
     states = frozenset(m["name"] for m in TREE_MODELS if "state" in m)
     errors += inst.check_catalogue(catalogue, names, states)
+    errors += taxa.check_plants(taxa.load_table(), TREE_MODELS)
     for name, entry in sorted(catalogue.get("models", {}).items()):
         tri = built["models"].get(name, {}).get("triangles")
         size = entry.get("size")

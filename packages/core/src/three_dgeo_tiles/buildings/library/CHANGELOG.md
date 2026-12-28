@@ -1,5 +1,24 @@
 # Building style library: changelog
 
+## 0.41.0 — 2026-12-29
+
+- **Plain parapets, first trial pack** (ADR 0138): `nzl-canterbury` 0.4.0 gives six shop and apartment looks a plain parapet on a share of their template buildings.
+
+  | Look | Share | Height | Thickness |
+  |---|---|---|---|
+  | brick shops | 0.9 | 1.2 m | 0.3 m |
+  | rendered shops | 0.8 | 1.0 m | 0.25 m |
+  | precast retail boxes | 0.7 | 0.9 m | 0.2 m |
+  | concrete-block shops | 0.6 | 0.6 m | 0.2 m |
+  | rendered blocks | 0.5 | 0.6 m | 0.2 m |
+  | brick walk-ups | 0.4 | 0.6 m | 0.25 m |
+
+  The values are the compiler's judgement from photographs of central Christchurch and Canterbury towns. They are set on the pack's `use` entries, so the national and shared looks (and other packs) are unchanged.
+
+## 0.40.0 — 2026-12-29
+
+- **Plain parapets on class looks** (ADR 0138 step 2; `pack.schema.json`): `parapet.form` gains `plain` (a low upstand with a 5 cm coping in the look's trim tone; `merlon_m` and `gap_m` are not allowed with it), `parapet.share` (0–1, default 1) gives the share of buildings with the look that get it, drawn from `<feature_id>/pack-parapet`, and a `use` entry may override the shared look's `parapet` key by key, as `roof`. Plain parapets are drawn on template buildings only. No pack uses them yet.
+
 ## 0.39.0 — 2026-12-28
 
 - **Ridge rise for unobserved buildings** (`no_lidar.<class>.max_ridge_rise_m`, the field of 0.38.0), so deep farmhouses keep their steep roofs under the 6 m default cap (hub #65, 28 December):
@@ -134,6 +153,7 @@
   - Centre: mud house under country tile.
   - South: laterite tile house and painted concrete house.
 - Not expressible yet: earth roofs, bamboo walls, laterite (tinted stone stands in), curved chala roofs, stilts.
+
 ## 0.28.0 — 2026-12-27
 
 - Seven regional packs for China (the owner approved regional packs for China and India only, hub #41, 26 December): `chn-north-east`, `chn-north`, `chn-north-west`, `chn-yangtze`, `chn-south-coast`, `chn-south-west` and `chn-tibet`, from the regional survey `docs/reference/building-styles/CHN-REGIONAL.md`.

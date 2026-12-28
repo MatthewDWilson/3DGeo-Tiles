@@ -360,7 +360,10 @@ def fingerprint_inputs(
         # §5.8: the style profile hash, only for stages that consume style; a stage
         # that reads only some sections (``style_sections``) hashes only those.
         "style": (
-            style_of(ctx).section_sha256(tuple(stage.style_sections))  # type: ignore[attr-defined]
+            style_of(ctx).section_sha256(
+                tuple(stage.style_sections),  # type: ignore[attr-defined]
+                seeded=getattr(stage, "style_seeded", True),
+            )
             if getattr(stage, "style_sections", None)
             else style_of(ctx).sha256
             if getattr(stage, "consumes_style", False)
