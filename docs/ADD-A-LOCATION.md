@@ -22,7 +22,15 @@ Draw one polygon in longitude and latitude, for example in QGIS or at geojson.io
 
 ## A. Inside a shipped profile's area
 
-The example is Riccarton, a suburb of Christchurch.
+The example is Riccarton, a suburb of Christchurch. To try it, save this as `riccarton.geojson`:
+
+```json
+{"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [[
+  [172.590, -43.535], [172.605, -43.535], [172.605, -43.527], [172.590, -43.527], [172.590, -43.535]
+]]}}
+```
+
+It uses the New Zealand geoid grid. If you haven't fetched it, run `pixi run fetch-geoid --region nz` first.
 
 **1. Choose a profile.** Each file in `config/sources/profiles/` starts with a comment or description that says what it covers.
 
@@ -62,6 +70,8 @@ pixi run 3dgeo-tiles build --aoi riccarton.geojson \
     --profile config/sources/profiles/nz-christchurch.yml --aoi-id riccarton --output build/
 pixi run 3dgeo-tiles serve build/riccarton
 ```
+
+For this area of 1.1 km², `acquire` downloads about 300 MB in two minutes. The build takes about four minutes with four workers, and gives 1,636 buildings and 4,421 trees. The last line should end with `(QA pass); latest.json updated`.
 
 Then [check the result](#check-the-result).
 
