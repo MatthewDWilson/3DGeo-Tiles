@@ -159,7 +159,7 @@ class PrepareStage:
                 # A seam step over the limit stops the build here, inside the step, so
                 # that a mosaic in the wrong datum is not kept for a resumed run
                 step = info.get("seam", {}).get("seam_step_median_m")
-                limit = float(cfg.get("seam_max_step_m", 1.0))
+                limit = float(cfg.get("seam_max_step_m", 5.0))
                 if step is not None and step > limit:
                     raise StageError(
                         f"{role}: the observed and modelled heights differ by {step:.2f} m "

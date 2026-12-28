@@ -59,8 +59,21 @@ country's data.
    A building across the seam goes by the larger share of its footprint.
 6. **QA at the seam.** The prepare stage samples both DEMs along the footprint edge
    inside the AOI and reports the median and the 95th-percentile difference. A median
-   step over 1 m fails the build as a probable datum error, unless the profile raises
+   step over 5 m fails the build as a probable datum error, unless the profile raises
    `prepare.seam_max_step_m` with a stated reason.
+
+   **Why 5 m, not the 1 m first proposed.** Two checks share the job:
+   - **The probe catches small datum errors.** Each conversion is probed against
+     PROJ's grid in every process (tolerance 2 cm), so a dropped or wrong shift of any
+     size stops the build before the seam is measured.
+   - **The seam check catches gross ones.** It is there for a source in the wrong
+     height system altogether, such as ellipsoidal heights read as geoid heights, where
+     the error is the geoid height: tens of metres (49 m at Basel).
+   - **Evidence from Basel.** The first build stopped at 47.97 m because GLO-30 lost
+     its geoid height (fixed: same-datum sources are warped horizontally only). With
+     the fix, the remaining median step between swissALTI3D (0.5 m LiDAR) and the
+     GLO-30-based model terrain was 1.42 m, the real bias of a 30 m surface model. That
+     is within what the 50 m blend smooths, and a 1 m limit would stop every such site.
 7. **The catalogue later.** `--official-sources` (ADR 0141) will write such multi-source
    profiles by itself. Until then they are written by hand, and Basel is the first.
 
