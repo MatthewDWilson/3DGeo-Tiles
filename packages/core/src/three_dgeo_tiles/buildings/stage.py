@@ -20,6 +20,7 @@ building owned by their L3 descendants (REPLACE refinement, §5.3).
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from collections.abc import Mapping
@@ -42,6 +43,8 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import colour, landmarks
+from three_dgeo_tiles.buildings import geography as geo_mod
+from three_dgeo_tiles.buildings import parapet as parapet_mod
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings import templates as tpl_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
@@ -402,7 +405,7 @@ def procedural_height(
 #: mapped footprint (into a neighbour or the road); above it the building stays a block.
 TEMPLATE_MAX_OVERHANG = 0.08
 #: Version of the template wiring below; in the fingerprint only when a style names a pack.
-TEMPLATE_VERSION = "1"
+TEMPLATE_VERSION = "2"  # 2: the ridge cap (tpl_mod.fitted_pitch)
 
 
 def template_mesh(t: tpl_mod.Template) -> TriMesh:
@@ -472,6 +475,17 @@ def pack_template(
         over = fit.overhang(fp)
         if over > TEMPLATE_MAX_OVERHANG:
             flat_why = f"overhang {over:.2f}"
+    pitch, pitch_fitted = draw.pitch_deg, False
+    if flat_why is None and fit is not None:
+        # a deep footprint keeps the form with a lower pitch, a very deep one goes flat
+        fitted, pitch_fitted = tpl_mod.fitted_pitch(fit, draw.form, draw.pitch_deg, key)
+        if fitted is None:
+            flat_why = (
+                f"a {tpl_mod.MAX_RIDGE_RISE_M:g} m roof would be under "
+                f"{tpl_mod.MIN_FITTED_PITCH_DEG:g}°"
+            )
+        else:
+            pitch = fitted
     height_from = (
         "the neighbours' median height" if neighbour_m is not None
         else f"{draw.storeys} storeys of {draw.storey_m:g} m"
@@ -479,6 +493,8 @@ def pack_template(
     pack = f"pack {style.pack_id}, no_lidar.{key}"
     form = draw.form if flat_why is None else "flat"
     choices = {**sc, "storeys": draw.storeys, "roof_form": form}
+    if pitch_fitted:
+        choices["roof_pitch_fitted"] = True
     if flat_why is not None:
         eaves = tpl_mod.template_eaves(draw, neighbour_m, 0.0)
         mesh = extrude(fp, base, base + eaves)
@@ -492,18 +508,19 @@ def pack_template(
         }
     else:
         assert fit is not None
-        rise = tpl_mod.roof_rise(fit, draw.form, draw.pitch_deg)
+        rise = tpl_mod.roof_rise(fit, draw.form, pitch)
         eaves = tpl_mod.template_eaves(draw, neighbour_m, rise)
-        t = tpl_mod.placed_solid(fit, base, eaves, draw.form, draw.pitch_deg)
+        t = tpl_mod.placed_solid(fit, base, eaves, draw.form, pitch)
         mesh = template_mesh(t)
         top = t.height_m
-        choices["roof_pitch_deg"] = round(draw.pitch_deg, 3)
+        choices["roof_pitch_deg"] = round(pitch, 3)
         # exactly what the city model needs to rebuild this solid (citymodel.objects)
-        params = {"form": draw.form, "pitch_deg": draw.pitch_deg, "eaves_m": eaves}
+        params = {"form": draw.form, "pitch_deg": pitch, "eaves_m": eaves}
+        lowered = f", lowered from {draw.pitch_deg:.0f}° to fit" if pitch_fitted else ""
         values = {
             "lod": "LoD2",
             "reconstruction_method": (
-                f"procedural template: {draw.form} {draw.pitch_deg:.0f}° on the footprint's "
+                f"procedural template: {draw.form} {pitch:.0f}°{lowered} on the footprint's "
                 f"rectangle; height from {height_from} ({pack}; {why})"
             ),
             # the companion writes this as reconstruction_params: the parameters used,
@@ -615,9 +632,63 @@ def _class6_by_building(laz: list[str], polys: dict[str, BaseGeometry]) -> dict[
     return {k: np.concatenate(v) for k, v in zs.items()}
 
 
+def _boundary_pieces(
+    ctx: BuildContext, style: Style, feats: StageResult
+) -> list[tuple[Any, dict[str, Any]]]:
+    """The boundary pieces ``--style auto`` places buildings by (P2-57, ADR 0144), as
+    ``(polygon, codes)``: the features stage's OSM boundaries table (ADR 0142), or with
+    ``boundaries: naturalearth`` the Natural Earth admin-1 areas meeting the AOI and its
+    halo. Without the source the build stops: an auto style needs it."""
+    if style.pack_boundaries == "naturalearth":
+        return naturalearth_pieces(ctx)
+    out = feats.outputs.get("osm_boundaries")
+    if out is None:
+        raise StageError(
+            "--style auto needs the osm.boundaries source in the lock (ADR 0142); "
+            "add it to the profile and acquire again"
+        )
+    t = gpd.read_parquet(feats.dir / out["file"])
+    cols = [c for c in geo_mod.CODE_COLUMNS if c in t.columns]
+    return [
+        (g, {c: (None if pd.isna(v) else str(v)) for c, v in zip(cols, vals, strict=True)})
+        for g, *vals in zip(t.geometry.values, *(t[c] for c in cols), strict=True)
+    ]
+
+
+def naturalearth_pieces(ctx: BuildContext) -> list[tuple[Any, dict[str, Any]]]:
+    """Natural Earth admin-1 areas (the ``admin_boundaries`` source, ADR 0144) meeting the
+    AOI and its halo, clipped to that box, in the processing CRS, sorted by their
+    representative points: ``iso_a2`` is the country (from ``iso_3166_2`` where Natural
+    Earth gives none) and ``iso_3166_2`` the subdivision (departments in France)."""
+    entry = ctx.entry_by_role("admin_boundaries", required=False)
+    if entry is None:
+        raise StageError(
+            "--style auto with boundaries naturalearth needs the naturalearth.admin1_10m "
+            "source in the lock (ADR 0144); add it to the profile and acquire again"
+        )
+    box84 = ctx.aoi.halo_crs84(ctx.halo_m)
+    t = gpd.read_file(f"zip://{ctx.asset_file(entry)}", bbox=tuple(box84.bounds))
+    if t.crs is not None and t.crs.to_epsg() != 4326:
+        t = t.to_crs(4326)
+    frame = shapely.box(*ctx.aoi.nztm.buffer(ctx.halo_m).bounds)
+    t = t.to_crs(crs.horizontal_crs())
+    out = []
+    for g, a2, sub in zip(t.geometry.values, t["iso_a2"], t["iso_3166_2"], strict=True):
+        piece = g.intersection(frame)
+        if piece.is_empty or piece.area == 0:
+            continue
+        sub_s = str(sub) if isinstance(sub, str) and "-" in sub else None
+        a2_s = str(a2) if isinstance(a2, str) and len(a2) == 2 and a2.isalpha() else None
+        country = a2_s or (sub_s.split("-", 1)[0] if sub_s else None)
+        out.append((piece, {"iso3166_1": country, "iso3166_2": sub_s}))
+    out.sort(key=lambda p: tuple(p[0].representative_point().coords[0]))
+    return out
+
+
 def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     """One L2-cell batch (runs in a worker process). See the module docstring."""
-    style = Style(job["style"], "")
+    base_style = Style(job["style"], "")
+    by_pack = {pid: Style(doc, "") for pid, doc in (job.get("styles") or {}).items()}
     batch_dir = Path(job["dir"])
     roofer_out = run_batch(
         {
@@ -648,6 +719,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     for b in job["buildings"]:
         fid = b["feature_id"]
         fp = polys[fid]
+        auto = b.get("auto")  # P2-57: under --style auto, the building's own pack
+        style = by_pack.get(str(auto.get("pack")), base_style) if auto else base_style
         h: Heights = lod1_heights(
             fp, dem, dsm, class6.get(fid, np.zeros(0)), b["height_m"], b["num_floors"]
         )
@@ -670,6 +743,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         )
         if b.get("arch") is not None:
             choices.update(register_choices(b["arch"].get("register")))
+        if auto:
+            choices.update(auto)
         feat = features.get(fid)
         attrs = feat.attributes if feat else {}
         # Wall base: our DEM ground, lowered to meet the rendered (L3) terrain wherever
@@ -1070,6 +1145,38 @@ def _door_parts(
     return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.tile(rgba, (6, 1))
 
 
+def parapet_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    """The parapet recorded in a building's ``style_choices`` (ADR 0133), or None."""
+    sc = row.get("style_choices")
+    if not sc:
+        return None
+    v = (json.loads(sc) if isinstance(sc, str) else sc).get("parapet")
+    return v if isinstance(v, Mapping) and v.get("form") == "crenellated" else None
+
+
+def _parapet_parts(
+    row: Mapping[str, Any],
+    mesh: TriMesh,
+    anchor: Anchor,
+    transformer: Any,
+    stats: list[dict[str, Any]] | None,
+) -> tuple[FloatArray, FloatArray] | None:
+    """ENU positions (3k, 3) and normals (3k, 3) of the building's parapet (ADR 0137),
+    or None. Drawing only: the mesh, the companion and the city model are unchanged.
+    ``stats`` (the stage's QA) gains one entry per building that asked for one."""
+    spec = parapet_spec(row)
+    if stats is None or spec is None or row.get("_official"):
+        return None
+    tris, st = parapet_mod.parapet_triangles(mesh, mesh_outline(mesh), spec, row.get("_party"))
+    stats.append({"feature_id": row["feature_id"], **st})
+    if not len(tris):
+        return None
+    p = nztm_to_enu(tris.reshape(-1, 3), anchor, transformer).reshape(-1, 3, 3)
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n = n / np.linalg.norm(n, axis=1, keepdims=True)
+    return p.reshape(-1, 3), np.repeat(n, 3, axis=0)
+
+
 def _tile_glb(
     path: Path,
     items: list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]],
@@ -1079,8 +1186,12 @@ def _tile_glb(
     texturing: Texturing | None = None,
     encoding: GltfEncoding | None = None,
     door: Mapping[str, Any] | None = None,
+    parapets: list[dict[str, Any]] | None = None,
 ) -> tuple[Box, int]:
     """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id.
+
+    With ``parapets`` (a list that gains one QA entry per building), buildings whose
+    look has a parapet get it drawn in the wall colour (ADR 0137).
 
     With ``texturing``, walls carry the facade texture of their group over the facade
     colour, and roofs the procedural texture of their pattern over the roof colour
@@ -1089,7 +1200,9 @@ def _tile_glb(
     """
     items = sorted(items, key=lambda t: t[0]["feature_id"])
     if texturing is not None:
-        return _textured_tile_glb(path, items, anchor, transformer, texturing, encoding, door)
+        return _textured_tile_glb(
+            path, items, anchor, transformer, texturing, encoding, door, parapets
+        )
     pos, nrm, col, fids = [], [], [], []
     for i, (row, mesh, roof) in enumerate(items):
         if row.get("_official"):
@@ -1114,6 +1227,13 @@ def _tile_glb(
             nrm.append(dp[1])
             col.append(dp[2])
             fids.append(np.full(6, i, dtype=np.int64))
+        pa = _parapet_parts(row, mesh, anchor, transformer, parapets)
+        if pa is not None:
+            wall_rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
+            pos.append(pa[0])
+            nrm.append(pa[1])
+            col.append(np.tile(wall_rgba, (len(pa[0]), 1)))
+            fids.append(np.full(len(pa[0]), i, dtype=np.int64))
     specs, boxes = _official_specs(items, anchor, transformer, material.roughness)
     if pos:
         enu_all = np.concatenate(pos)
@@ -1143,6 +1263,7 @@ def _textured_tile_glb(
     tx: Texturing,
     encoding: GltfEncoding | None = None,
     door: Mapping[str, Any] | None = None,
+    parapets: list[dict[str, Any]] | None = None,
 ) -> tuple[Box, int]:
     keys = [
         "walls", *(f"walls-{g}" for g in sorted(tx.groups)),
@@ -1202,6 +1323,15 @@ def _textured_tile_glb(
             else:
                 rgba = np.asarray(roof)
             d["col"].append(np.tile(rgba.astype(np.uint8), (3 * k, 1)))
+        pa = _parapet_parts(row, mesh, anchor, transformer, parapets)
+        if pa is not None:  # plain wall: the facade colour at the texture's blank spot
+            d = parts[wall_key]
+            d["pos"].append(pa[0])
+            d["nrm"].append(pa[1])
+            d["fid"].append(np.full(len(pa[0]), i, dtype=np.int64))
+            d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(pa[0]), 1)))
+            wall_rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
+            d["col"].append(np.tile(wall_rgba, (len(pa[0]), 1)))
         dp = _door_parts(row, door, anchor, transformer)
         if dp is not None:
             d = parts["doors"]
@@ -1563,7 +1693,8 @@ class BuildingsStage:
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
-    lock_roles: tuple[str, ...] = ("buildings_3d", "building_register")
+    # ``admin_boundaries`` (ADR 0144) is optional: a lock without it keeps the fingerprint
+    lock_roles: tuple[str, ...] = ("buildings_3d", "building_register", "admin_boundaries")
     config_key = "buildings"
     consumes_style = True
 
@@ -1580,13 +1711,27 @@ class BuildingsStage:
             # the default sizes are code, not style: a change to them must change the fingerprint
             extra["roof_normal"] = detail.ROOF_NORMAL_VERSION
             extra["roof_normal_px"] = dict(ROOF_NORMAL_PX)
-        if style.pack_id is not None:
-            extra["building_pack"] = {"id": style.pack_id, "sha256": style.pack_sha256}
+        if style.pack_auto:  # P2-57, ADR 0144: any pack may be chosen, so the whole library
+            from three_dgeo_tiles.buildings import packs
+
+            extra["building_pack"] = {
+                "id": "auto",
+                "boundaries": style.pack_boundaries,
+                "library": hashlib.sha256(packs.lock_text().encode()).hexdigest(),
+            }
+        if style.pack_id is not None or style.pack_auto:
+            if style.pack_id is not None:
+                extra["building_pack"] = {"id": style.pack_id, "sha256": style.pack_sha256}
             extra["building_templates"] = {  # ADR 0115 step 3
                 "version": TEMPLATE_VERSION,
                 "max_overhang": TEMPLATE_MAX_OVERHANG,
                 "min_rectangularity": tpl_mod.MIN_RECTANGULARITY,
             }
+            if style.pack_has_parapet:  # ADR 0137: only where a look of the pack has one
+                extra["parapet"] = {
+                    "version": parapet_mod.PARAPET_VERSION,
+                    "max_triangles": parapet_mod.MAX_TRIANGLES,
+                }
         return extra or None
 
     def run(
@@ -1720,7 +1865,7 @@ class BuildingsStage:
         # ADR 0133, 0136: OSM tags for landmark looks, only when the pack or the
         # library's generic list has any and the features stage has an OSM areas table
         tags_of: dict[str, dict[str, str]] = {}
-        if style.pack_has_landmarks() and "osm_areas" in feats.outputs:
+        if (style.pack_auto or style.pack_has_landmarks()) and "osm_areas" in feats.outputs:
             areas = gpd.read_parquet(feats.dir / feats.outputs["osm_areas"]["file"])
             props = (
                 gdf["source_properties"]
@@ -1738,6 +1883,25 @@ class BuildingsStage:
                 )
             )
             tags_of = landmarks.tags_for(footprints, area_rows)
+        # P2-57, ADR 0144: under ``--style auto`` each building's pack by where it stands
+        bounds = _boundary_pieces(ctx, style, feats) if style.pack_auto else []
+        pidx = geo_mod.library_index() if style.pack_auto else None
+        points = {
+            f: g.representative_point()
+            for f, g in zip(gdf["feature_id"], gdf.geometry.values, strict=True)
+        }
+        auto_of = geo_mod.assign(points, bounds, pidx) if pidx is not None else {}
+        pack_styles: dict[str, Style] = {}
+
+        def style_by(auto: Mapping[str, Any] | None) -> Style:
+            """The style a building's own pack gives under ``--style auto`` (P2-57)."""
+            pid = (auto or {}).get("pack")
+            if pid is None:
+                return style
+            if pid not in pack_styles:
+                pack_styles[pid] = style.with_pack(str(pid))
+            return pack_styles[pid]
+
         on_street: list[str] = []
         owned: dict[Cell, list[dict[str, Any]]] = {}
         base_rows: dict[str, dict[str, Any]] = {}
@@ -1771,6 +1935,7 @@ class BuildingsStage:
                     "arch": arch_of.get(fid),
                     # only where a landmark entry could use them (ADR 0133)
                     **({"tags": tags_of[fid]} if fid in tags_of else {}),
+                    **({"auto": auto_of[fid]} if fid in auto_of else {}),
                 }
             )
             base_rows[fid] = {
@@ -1814,6 +1979,12 @@ class BuildingsStage:
                 "laz": laz_for(tuple(shapely.total_bounds(geoms)), laz_tiles),
                 "roofer": str(roofer),
                 "style": dict(style.doc),
+                "styles": {  # P2-57: the style each chosen pack gives, under auto
+                    pid: dict(style.with_pack(pid).doc)
+                    for pid in sorted(
+                        {str(b["auto"]["pack"]) for b in bl if "pack" in b.get("auto", {})}
+                    )
+                },
                 "dem": str(prep.dir / prep.outputs["dem"]["file"]),
                 "dsm": str(prep.dir / prep.outputs["dsm"]["file"]) if "dsm" in prep.outputs else "",
                 "modelled_lidar": provenance.is_modelled(ctx.lock, "lidar"),
@@ -1916,10 +2087,18 @@ class BuildingsStage:
         for (entry, b, fp), label, a_in in zip(
             official, official_context, official_arch, strict=True
         ):
+            o_auto = (
+                geo_mod.assign({"o": fp.representative_point()}, bounds, pidx)["o"]
+                if pidx is not None
+                else None
+            )
             row, m3, m1, roof = official_record(
                 entry, b, fp, off_images, grid.cell_at(leaf, *fp.representative_point().coords[0]),
-                door_terrain, style, off_dsm, off_ortho, label, a_in,
+                door_terrain, style_by(o_auto), off_dsm, off_ortho, label, a_in,
             )  # fmt: skip
+            if o_auto:  # P2-57: the official building records its pack too
+                sc = json.loads(row["style_choices"])
+                row["style_choices"] = json.dumps({**sc, **o_auto}, sort_keys=True)
             dsm_d = row.pop("_dsm_d")
             if dsm_d is not None:
                 off_diffs.append(dsm_d)
@@ -1936,14 +2115,16 @@ class BuildingsStage:
                 for r in records
                 if r["height_source"] != "not_observed" and r.get("height_m")
             ]
-            # ADR 0115 step 3: with a pack, its typical building for that class
-            no_lidar = (
-                building_pack(style.pack_id, style.pack_sha256).get("no_lidar") or {}
-                if style.pack_id is not None
-                else {}
-            )
             for row, roof in pending_procedural:
                 fp = row["geometry"]
+                # ADR 0115 step 3: with a pack, its typical building for that class; under
+                # --style auto (P2-57) the building's own pack
+                r_style = style_by(auto_of.get(row["feature_id"]))
+                no_lidar = (
+                    building_pack(r_style.pack_id, r_style.pack_sha256).get("no_lidar") or {}
+                    if r_style.pack_id is not None
+                    else {}
+                )
                 height, n_used = procedural_height(fp, observed, radius)
                 base = float(row["base_elev_m"])
                 why = unobserved_why[row["feature_id"]]
@@ -1952,7 +2133,7 @@ class BuildingsStage:
                 c = fp.centroid
                 near = any(math.hypot(x - c.x, y - c.y) <= radius for x, y, _ in observed)
                 made = (
-                    pack_template(style, no_lidar, row, base, height if near else None, why)
+                    pack_template(r_style, no_lidar, row, base, height if near else None, why)
                     if no_lidar
                     else None
                 )
@@ -2011,6 +2192,10 @@ class BuildingsStage:
                 wall.blank, walls_cfg,
             )  # fmt: skip
 
+        # ADR 0137: parapets are drawn in the near tiles only, and only where a look asks.
+        parapet_qa: list[dict[str, Any]] | None = (
+            [] if any(parapet_spec(r) for r in records) else None
+        )
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):
                 uri = content_uri(cell)
@@ -2018,6 +2203,7 @@ class BuildingsStage:
                     ws.path / uri, tiles[cell], anchor, transformer, material, texturing(cell),
                     encoding=GltfEncoding.from_config(ctx.config.get("gltf")),
                     door=bstyle.get("door") if cell.level == leaf else None,
+                    parapets=parapet_qa if cell.level == leaf else None,
                 )  # fmt: skip
                 contents[cell] = TileContent(uri, box)
                 sizes[uri] = size
@@ -2033,6 +2219,17 @@ class BuildingsStage:
         # §6.6 applies to the roofs roofer reconstructs; official roofs get their own row
         # and limit (the human, #54: keep them as published, report the difference).
         qa = self._qa(records, roofer_d, cfg, sizes)
+        if parapet_qa is not None:
+            qa["parapets"] = {
+                "buildings": len(parapet_qa),
+                "drawn": sum(e["triangles"] > 0 for e in parapet_qa),
+                "length_m": round(sum(e["length_m"] for e in parapet_qa), 2),
+                "merlons": sum(e["merlons"] for e in parapet_qa),
+                "plain_runs": sum(e["plain"] for e in parapet_qa),
+                "capped": sum(bool(e["capped"]) for e in parapet_qa),
+                "triangles": sum(e["triangles"] for e in parapet_qa),
+                "by_building": sorted(parapet_qa, key=lambda e: e["feature_id"]),
+            }
         oq = cfg["qa"].get("roof_dsm_official_median_abs_m", 1.0)
         off_med = float(np.median(official_d)) if len(official_d) else None
         qa["summary"]["roof_dsm_official_median_abs_m"] = (
