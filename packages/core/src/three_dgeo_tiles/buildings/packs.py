@@ -125,6 +125,8 @@ def resolve_looks(
                 full["wall"] = {**full["wall"], "palette": look["wall_palette"]}
             if "roof" in look:
                 full["roof"] = {**full["roof"], **look["roof"]}
+            if "parapet" in look:  # ADR 0138: a pack sets its own share and numbers
+                full["parapet"] = {**full.get("parapet", {}), **look["parapet"]}
             full["shared"] = True
             out[key].append(full)
     return out

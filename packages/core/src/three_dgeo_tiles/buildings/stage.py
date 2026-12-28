@@ -47,6 +47,7 @@ from three_dgeo_tiles.buildings import colour, landmarks, looks_colour
 from three_dgeo_tiles.buildings import eaves as eaves_mod
 from three_dgeo_tiles.buildings import geography as geo_mod
 from three_dgeo_tiles.buildings import parapet as parapet_mod
+from three_dgeo_tiles.buildings import plinth as plinth_mod
 from three_dgeo_tiles.buildings import porch as porch_mod
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings import templates as tpl_mod
@@ -289,6 +290,9 @@ def _pack_look(
                 else balcony_fallback_colour(facade)
             )
             choices["balcony"] = {"form": str(balcony.get("form", "open")), "colour": colour}
+    base = look.get("base")
+    if base:  # ADR 0148: the plinth band; its own stream, used only for a palette
+        choices["base"] = base_choice(base, facade, style.rng(f"{feature_id}/pack-base"))
     porch = look.get("porch")
     if porch and porch.get("kind") in porch_mod.KINDS:  # ADR 0143; no draw, so no stream
         choices["porch"] = porch_choice(porch, look.get("trim"), facade, roof)
@@ -296,6 +300,21 @@ def _pack_look(
     choices["look"] = str(look["id"])
     choices["wall_material"] = str(look["wall"]["material"])
     return facade, roof
+
+
+def base_choice(base: Mapping[str, Any], facade: str, rng: Any) -> dict[str, Any]:
+    """What a building records of its look's ``base`` (ADR 0148): the band's height and
+    its colour. The colour is the look's fixed ``colour``, else one of its ``palette``
+    (the only draw, from ``rng``), else the wall colour with its lightness shifted by
+    ``lightness`` (:data:`plinth.DEFAULT_LIGHTNESS` without one)."""
+    if "colour" in base:
+        colour = str(base["colour"])
+    elif base.get("palette"):
+        colour = pick_colour(rng, base["palette"])
+    else:
+        shift = float(base.get("lightness", plinth_mod.DEFAULT_LIGHTNESS))
+        colour = looks_colour.hex_of(looks_colour.shifted(looks_colour.rgb_of(facade), shift))
+    return {"height_m": float(base["height_m"]), "colour": colour[:7]}
 
 
 def porch_choice(
@@ -491,17 +510,45 @@ def party_edges(fit: tpl_mod.RectFit, others: BaseGeometry | None) -> tuple[bool
     return tuple(out)
 
 
-def look_eaves_m(style: Style, sc: Mapping[str, Any]) -> float:
-    """The eaves overhang (m) of the look recorded in ``sc`` (``roof.eaves_m``), or 0."""
+def _look_of(style: Style, sc: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    """The pack look recorded in ``sc`` (by id), with its shared look filled in."""
     look_id = sc.get("look")
     if style.pack_id is None or look_id is None:
-        return 0.0
+        return None
     pack = building_pack(style.pack_id, style.pack_sha256)
     for group in (pack.get("looks") or {}).values():
         for lk in group:
             if lk.get("id") == look_id:
-                return float((lk.get("roof") or {}).get("eaves_m", 0.0))
-    return 0.0
+                return dict(lk)
+    return None
+
+
+def look_eaves_m(style: Style, sc: Mapping[str, Any]) -> float:
+    """The eaves overhang (m) of the look recorded in ``sc`` (``roof.eaves_m``), or 0."""
+    look = _look_of(style, sc)
+    return float(((look or {}).get("roof") or {}).get("eaves_m", 0.0))
+
+
+def template_parapet(style: Style, sc: Mapping[str, Any], fid: str) -> dict[str, Any] | None:
+    """The parapet a template building draws from its class look (ADR 0138), or None.
+
+    A landmark look's parapet is already recorded and always drawn (ADR 0133), so it is
+    left alone. Otherwise the look's ``parapet`` is drawn with probability ``share``
+    (default 1) from the ``<fid>/pack-parapet`` stream, which no other draw uses; the
+    recorded value leaves ``share`` out."""
+    if sc.get("look_by") == "landmark":
+        return None
+    look = _look_of(style, sc)
+    spec = (look or {}).get("parapet")
+    if not spec:
+        return None
+    share = float(spec.get("share", 1.0))
+    if share < 1.0 and float(style.rng(f"{fid}/pack-parapet").random()) >= share:
+        return None
+    out = {k: v for k, v in spec.items() if k != "share"}
+    if spec.get("form") == "plain" and (look or {}).get("trim"):
+        out["trim"] = dict((look or {})["trim"])  # the coping's tone (ADR 0138)
+    return out
 
 
 def pack_template(
@@ -587,6 +634,9 @@ def pack_template(
     pack = f"pack {style.pack_id}, no_lidar.{key}"
     form = draw.form if flat_why is None else "flat"
     choices = {**sc, "storeys": draw.storeys, "roof_form": form}
+    parapet = template_parapet(style, sc, fid)
+    if parapet is not None:  # ADR 0138: a class look's parapet, on templates only
+        choices["parapet"] = parapet
     if pitch_fitted:
         choices["roof_pitch_fitted"] = True
     if flat_why is not None:
@@ -937,7 +987,9 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 # P2-23, ADR 0108: heights measured on a modelled source say "model"
                 "height_source": provenance.height_source(
                     source,
-                    bool(job.get("modelled_dsm" if source == "dsm" else "modelled_lidar")),
+                    bool(b["modelled"])
+                    if "modelled" in b  # ADR 0145: by where the building stands
+                    else bool(job.get("modelled_dsm" if source == "dsm" else "modelled_lidar")),
                 ),
                 "height_confidence": conf,
                 "fallback_reason": reason,
@@ -1019,6 +1071,8 @@ class Texturing:
     blank: tuple[float, float] | None = None  # of the shared facade texture (ADR 0078)
     #: ``buildings.walls`` (ADR 0078): fit the facade to the walls; None = metres.
     walls_cfg: Mapping[str, Any] | None = None
+    #: Gains one QA entry per building with a plinth band (ADR 0148); None draws none.
+    plinths: list[dict[str, Any]] | None = None
     #: Gains one QA entry per building with a soffit and fascia (ADR 0147).
     eaves: list[dict[str, Any]] | None = None
 
@@ -1256,7 +1310,7 @@ def parapet_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
     if not sc:
         return None
     v = (json.loads(sc) if isinstance(sc, str) else sc).get("parapet")
-    return v if isinstance(v, Mapping) and v.get("form") == "crenellated" else None
+    return v if isinstance(v, Mapping) and v.get("form") in ("crenellated", "plain") else None
 
 
 def _parapet_parts(
@@ -1265,10 +1319,12 @@ def _parapet_parts(
     anchor: Anchor,
     transformer: Any,
     stats: list[dict[str, Any]] | None,
-) -> tuple[FloatArray, FloatArray] | None:
-    """ENU positions (3k, 3) and normals (3k, 3) of the building's parapet (ADR 0137),
-    or None. Drawing only: the mesh, the companion and the city model are unchanged.
-    ``stats`` (the stage's QA) gains one entry per building that asked for one."""
+) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
+    """ENU positions (3k, 3), normals (3k, 3) and colours (3k, 4) of the building's
+    parapet (ADR 0137), or None: the wall colour, and a plain parapet's coping (its last
+    ``coping_triangles``) in the look's trim tone (ADR 0138). Drawing only: the mesh,
+    the companion and the city model are unchanged. ``stats`` (the stage's QA) gains one
+    entry per building that asked for one."""
     spec = parapet_spec(row)
     if stats is None or spec is None or row.get("_official"):
         return None
@@ -1279,7 +1335,15 @@ def _parapet_parts(
     p = nztm_to_enu(tris.reshape(-1, 3), anchor, transformer).reshape(-1, 3, 3)
     n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
     n = n / np.linalg.norm(n, axis=1, keepdims=True)
-    return p.reshape(-1, 3), np.repeat(n, 3, axis=0)
+    wall = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
+    rgba = np.tile(wall, (len(p), 1))
+    coping = int(st.get("coping_triangles", 0))
+    if coping:
+        rgb = looks_colour.tone(
+            spec.get("trim"), tuple(float(v) / 255.0 for v in wall[:3]), looks_colour.TRIM_DEFAULT
+        )
+        rgba[len(p) - coping :, :3] = np.round(np.asarray(rgb) * 255.0).astype(np.uint8)
+    return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.repeat(rgba, 3, axis=0)
 
 
 def balcony_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
@@ -1335,6 +1399,54 @@ def _porch_parts(
     n = n / np.linalg.norm(n, axis=1, keepdims=True)
     palette = np.asarray([hex_rgba(str(spec["slab"])), hex_rgba(str(spec["post"]))], dtype=np.uint8)
     return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.repeat(palette[part], 3, axis=0)
+
+
+def base_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    """The plinth band recorded in a building's ``style_choices`` (ADR 0148), or None."""
+    sc = row.get("style_choices")
+    if not sc:
+        return None
+    v = (json.loads(sc) if isinstance(sc, str) else sc).get("base")
+    return v if isinstance(v, Mapping) and "height_m" in v and "colour" in v else None
+
+
+def _plinth_parts(
+    row: Mapping[str, Any],
+    walls: FloatArray,
+    origin: FloatArray,
+    base: float,
+    wall: WallTexture,
+    cfg: Mapping[str, Any] | None,
+    door: Mapping[str, Any] | None,
+    anchor: Anchor,
+    transformer: Any,
+    stats: list[dict[str, Any]] | None,
+) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
+    """ENU positions, normals and colours of the building's plinth band (ADR 0148), or
+    None; as :func:`_balcony_parts`, in the band's recorded colour."""
+    spec = base_spec(row)
+    if stats is None or spec is None or row.get("_official"):
+        return None
+    edge = row.get("door_edge")
+    if edge is not None:
+        edge = (edge[0] - origin[0], edge[1] - origin[1], edge[2] - origin[0], edge[3] - origin[1])
+    party = row.get("_party")
+    if party is not None:
+        party = shapely.affinity.translate(party, -origin[0], -origin[1])
+    tris, st = plinth_mod.plinth_triangles(
+        walls, base, wall.bay_m, wall.storey_m, spec,
+        door_edge=edge, door_width_m=float((door or {}).get("width_m", 1.0)),
+        party=party, cfg=cfg or walls_mod.DEFAULTS,
+    )  # fmt: skip
+    stats.append({"feature_id": row["feature_id"], **st})
+    if not len(tris):
+        return None
+    world = tris.reshape(-1, 3) + np.array([origin[0], origin[1], 0.0])
+    p = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n = n / np.linalg.norm(n, axis=1, keepdims=True)
+    rgba = np.asarray(hex_rgba(str(spec["colour"])), dtype=np.uint8)
+    return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.tile(rgba, (3 * len(p), 1))
 
 
 def _eaves_parts(
@@ -1490,10 +1602,9 @@ def _tile_glb(
             fids.append(np.full(6, i, dtype=np.int64))
         pa = _parapet_parts(row, mesh, anchor, transformer, parapets)
         if pa is not None:
-            wall_rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
             pos.append(pa[0])
             nrm.append(pa[1])
-            col.append(np.tile(wall_rgba, (len(pa[0]), 1)))
+            col.append(pa[2])
             fids.append(np.full(len(pa[0]), i, dtype=np.int64))
     specs, boxes = _official_specs(items, anchor, transformer, material.roughness)
     if pos:
@@ -1593,8 +1704,7 @@ def _textured_tile_glb(
             d["nrm"].append(pa[1])
             d["fid"].append(np.full(len(pa[0]), i, dtype=np.int64))
             d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(pa[0]), 1)))
-            wall_rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
-            d["col"].append(np.tile(wall_rgba, (len(pa[0]), 1)))
+            d["col"].append(pa[2])
         ba = _balcony_parts(
             row, q[~is_roof], origin, float(mesh.xyz[:, 2].min()), wall, tx.walls_cfg,
             anchor, transformer, balconies,
@@ -1617,6 +1727,17 @@ def _textured_tile_glb(
             d["fid"].append(np.full(len(po[0]), i, dtype=np.int64))
             d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(po[0]), 1)))
             d["col"].append(po[2])
+        pl = _plinth_parts(
+            row, q[~is_roof], origin, float(mesh.xyz[:, 2].min()), wall, tx.walls_cfg, door,
+            anchor, transformer, tx.plinths,
+        )  # fmt: skip
+        if pl is not None:  # ADR 0148: plain, its own colour at the blank spot
+            d = parts[wall_key]
+            d["pos"].append(pl[0])
+            d["nrm"].append(pl[1])
+            d["fid"].append(np.full(len(pl[0]), i, dtype=np.int64))
+            d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(pl[0]), 1)))
+            d["col"].append(pl[2])
         ea = _eaves_parts(row, anchor, transformer, tx.eaves)
         if ea is not None:  # ADR 0147: soffit and fascia, plain, in the trim tone
             d = parts[wall_key]
@@ -2020,6 +2141,11 @@ class BuildingsStage:
                 "max_overhang": TEMPLATE_MAX_OVERHANG,
                 "min_rectangularity": tpl_mod.MIN_RECTANGULARITY,
             }
+            extra["plinth"] = {  # ADR 0148: a look's base band
+                "version": plinth_mod.PLINTH_VERSION,
+                "max_triangles": plinth_mod.MAX_TRIANGLES,
+                "default_lightness": plinth_mod.DEFAULT_LIGHTNESS,
+            }
             extra["eaves"] = {  # ADR 0147: soffit and fascia under a template's overhang
                 "version": eaves_mod.EAVES_VERSION,
                 "fascia_m": eaves_mod.FASCIA_M,
@@ -2204,6 +2330,8 @@ class BuildingsStage:
             for f, g in zip(gdf["feature_id"], gdf.geometry.values, strict=True)
         }
         auto_of = geo_mod.assign(points, bounds, pidx) if pidx is not None else {}
+        # ADR 0145: inside the observed footprint a building's heights are measured
+        observed_fp = provenance.observed_footprint(prep)
         pack_styles: dict[str, Style] = {}
 
         def style_by(auto: Mapping[str, Any] | None) -> Style:
@@ -2249,6 +2377,14 @@ class BuildingsStage:
                     # only where a landmark entry could use them (ADR 0133)
                     **({"tags": tags_of[fid]} if fid in tags_of else {}),
                     **({"auto": auto_of[fid]} if fid in auto_of else {}),
+                    **(
+                        {
+                            "modelled": observed_fp.intersection(row.geometry).area
+                            < 0.5 * row.geometry.area
+                        }
+                        if observed_fp is not None
+                        else {}
+                    ),
                 }
             )
             base_rows[fid] = {
@@ -2511,6 +2647,7 @@ class BuildingsStage:
         else:
             walls_cfg = None
 
+        plinth_qa: list[dict[str, Any]] = []
         eaves_qa: list[dict[str, Any]] = []
 
         def texturing(cell: Cell) -> Texturing | None:
@@ -2519,7 +2656,7 @@ class BuildingsStage:
             wall, groups = wall_tex
             return Texturing(
                 wall.material, roof_plain, wall.bay_m, wall.storey_m, groups, roof_tex,
-                wall.blank, walls_cfg, eaves=eaves_qa,
+                wall.blank, walls_cfg, plinths=plinth_qa, eaves=eaves_qa,
             )  # fmt: skip
 
         # ADR 0137: parapets are drawn in the near tiles only, and only where a look asks.
@@ -2620,6 +2757,15 @@ class BuildingsStage:
                 "triangles": sum(e["triangles"] for e in porch_qa),
                 "triangles_max": max((e["triangles"] for e in porch_qa), default=0),
                 "by_building": sorted(porch_qa, key=lambda e: e["feature_id"]),
+            }
+        if plinth_qa:  # ADR 0148
+            qa["plinths"] = {
+                "buildings": len(plinth_qa),
+                "drawn": sum(e["triangles"] > 0 for e in plinth_qa),
+                "length_m": round(sum(e["length_m"] for e in plinth_qa), 1),
+                "capped": sum(e["capped"] for e in plinth_qa),
+                "triangles": sum(e["triangles"] for e in plinth_qa),
+                "triangles_max": max((e["triangles"] for e in plinth_qa), default=0),
             }
         if eaves_qa:  # ADR 0147
             qa["eaves"] = {

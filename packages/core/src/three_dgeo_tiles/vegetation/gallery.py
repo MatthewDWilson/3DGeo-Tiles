@@ -314,20 +314,9 @@ def rebuild_models(
         if name not in doc["models"]:
             log.warning("gallery.model_not_built", model=name)
             continue
-        if spec["source"] == "exported":
-            if models_dir is None:
-                raise GalleryError(f"{name}: an exported model needs --models-dir")
-            m = inst.load_exported(
-                models_dir,
-                name,
-                spec["leaf"],
-                spec.get("bark", "broadleaf"),
-                spec.get("base", "lowest"),
-                fruit_part=inst.fruit_part_of(spec),
-                flower_part=inst.flower_part_of(spec),
-            )
-        else:
-            m = gen[name]()
+        if spec["source"] == "exported" and models_dir is None:
+            raise GalleryError(f"{name}: an exported model needs --models-dir")
+        m = inst.build_model(spec, models_dir, gen)
         lm = inst.library_model(m)
         want = doc["files"].get(lm.bin_name)
         if hashlib.sha256(lm.blob).hexdigest() != want:

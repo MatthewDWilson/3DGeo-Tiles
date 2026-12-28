@@ -264,6 +264,12 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Balconies, without and with](balconies/pairs.jpg)
 
+## Plinth band (ADR 0148; 28 December 2026)
+
+- `plinth/pairs.jpg`: four views in central Christchurch with the Uruguay style pack. Left main (0.229.0), right with the plinth band of each building's look.
+- Products: built on the development workstation on 28 December 2026 from `origin/main` and from the branch `h21-plinth`, same style file. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Plinth band, before and after](plinth/pairs.jpg)
 ## Eaves soffit and fascia (ADR 0147; 28 December 2026)
 
 - `eaves/pairs.jpg`: six views of template houses at the Basel tripoint (`--style auto`, global sources). Left the roof overhang alone (the Phase 2 agent's PR #276), right with soffit and fascia.

@@ -22,6 +22,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     atomic_output,
 )
+from three_dgeo_tiles.prepare import vertical
 from three_dgeo_tiles.prepare.dsm import lidar_dsm, ndvi_raster, ndwi_raster
 from three_dgeo_tiles.prepare.gdalenv import data_sources
 from three_dgeo_tiles.prepare.lidar import (
@@ -38,6 +39,83 @@ log = get_logger(__name__)
 
 class NodataError(StageError):
     """An elevation raster has too much nodata inside the AOI (plan §6.2)."""
+
+
+def observed_footprint(mask: Path) -> Any:
+    """The observed cells of a ``*_observed.tif`` mask as one (multi)polygon in the
+    build's CRS (ADR 0145), with holes smaller than 100 m² filled."""
+    import rasterio
+    from rasterio.features import shapes
+
+    with rasterio.open(mask) as m:
+        a = m.read(1)
+        polys = [
+            shapely.geometry.shape(g)
+            for g, v in shapes(a, mask=a == 1, transform=m.transform)
+            if v == 1
+        ]
+    fp = shapely.union_all(polys) if polys else shapely.Polygon()
+    return shapely.make_valid(fp.buffer(5.0).buffer(-5.0)) if not fp.is_empty else fp
+
+
+def write_footprint(fp: Any, dest_dir: Path) -> dict[str, Any]:
+    """Write the observed footprint (WKT) for the stages after prepare (ADR 0145)."""
+    name = "observed_footprint.wkt"
+    with atomic_output(dest_dir / name) as tmp:
+        tmp.write_text(shapely.to_wkt(fp, rounding_precision=3) + "\n", encoding="utf-8")
+    return {"file": name, "area_m2": round(float(fp.area), 1)}
+
+
+def height_mosaic(
+    entries: Sequence[Any],
+    ctx: BuildContext,
+    dest: Path,
+    bounds: tuple[float, float, float, float],
+    res: float,
+    seam_m: float,
+) -> dict[str, Any]:
+    """Warp a height role's sources onto the grid in the build's datum and write
+    ``dest``. One source: as before (converted only if its datum differs). An observed
+    source and the modelled fallback: the observed one over the fallback, blended at the
+    seam (ADR 0145); the observed cells are written as ``<dest>_observed.tif`` (1/0)."""
+    import numpy as np
+    import rasterio
+
+    from three_dgeo_tiles.prepare.mosaic import blend
+    from three_dgeo_tiles.prepare.rasters import NODATA
+
+    info: dict[str, Any] = {"sources": [e.source_id for e in entries]}
+    paths = []
+    for k, entry in enumerate(entries):
+        src_srs = vertical.source_srs(entry)
+        if src_srs is not None:
+            vertical.use_grids()
+            c = ctx.aoi.nztm.centroid
+            shift = vertical.verify_gdal(src_srs, *vertical.source_point(src_srs, c.x, c.y))
+            info.setdefault("converted", {})[entry.source_id] = {
+                "from": src_srs, "to": crs.region().processing_crs,
+                "shift_at_aoi_centre_m": round(shift, 3),
+            }  # fmt: skip
+        path = dest if len(entries) == 1 else dest.with_name(f"{dest.stem}_{k}.tif")
+        with atomic_output(path) as tmp:
+            warp_elevation(data_sources(entry, ctx.cache_root), tmp, bounds, res, src_srs)
+        paths.append(path)
+    if len(entries) == 1:
+        return info
+    with rasterio.open(paths[0]) as a, rasterio.open(paths[1]) as b:
+        profile = b.profile
+        obs, fb = a.read(1).astype(np.float64), b.read(1).astype(np.float64)
+    out, ov, stats = blend(obs, fb, NODATA, res, seam_m)
+    gt = {**profile, "driver": "GTiff"}
+    with atomic_output(dest) as tmp, rasterio.open(tmp, "w", **gt) as w:
+        w.write(out.astype(np.float32), 1)
+    mask = dest.with_name(f"{dest.stem}_observed.tif")
+    mp = {**gt, "dtype": "uint8", "nodata": None}
+    with atomic_output(mask) as tmp, rasterio.open(tmp, "w", **mp) as w:
+        w.write(ov.astype(np.uint8), 1)
+    for p in paths:
+        p.unlink()
+    return {**info, "seam": {"blend_m": seam_m, **stats}, "observed_mask": mask.name}
 
 
 def _sum_hist(results: Sequence[Mapping[str, Any]], key: str) -> dict[str, int]:
@@ -66,21 +144,33 @@ class PrepareStage:
         # 1. DEM and DSM on the aligned grid; nodata check inside the AOI.
         grid_bounds = aligned_bounds(halo.bounds, cfg["raster_pad_m"], cfg["dem_res_m"])
         for role, name in (("dem", "dem_1m.tif"), ("dsm", "dsm_1m.tif")):
-            entry = ctx.entry_by_role(role, required=role == "dem")
-            if entry is None:
+            entries = ctx.entries_by_role(role, required=role == "dem")
+            if not entries:
                 continue
 
-            def make_raster(entry: Any = entry, name: str = name) -> dict[str, Any]:
+            def make_raster(
+                entries: Any = entries, name: str = name, role: str = role
+            ) -> dict[str, Any]:
                 dest = ws.path / name
-                with atomic_output(dest) as tmp:
-                    warp_elevation(
-                        data_sources(entry, ctx.cache_root),
-                        tmp,
-                        grid_bounds,
-                        cfg["dem_res_m"],
+                info = height_mosaic(
+                    entries, ctx, dest, grid_bounds, cfg["dem_res_m"],
+                    float(cfg.get("seam_blend_m", 50.0)),
+                )  # fmt: skip
+                # A seam step over the limit stops the build here, inside the step, so
+                # that a mosaic in the wrong datum is not kept for a resumed run
+                step = info.get("seam", {}).get("seam_step_median_m")
+                limit = float(cfg.get("seam_max_step_m", 5.0))
+                if step is not None and step > limit:
+                    raise StageError(
+                        f"{role}: the observed and modelled heights differ by {step:.2f} m "
+                        f"(median) along the seam, over {limit:g} m: probably a vertical "
+                        "datum error (ADR 0145)"
                     )
                 share = nodata_share(dest, ctx.aoi.nztm)
-                return {"file": name, "bounds": list(grid_bounds), "nodata_share_aoi": share}
+                return {
+                    "file": name, "bounds": list(grid_bounds), "nodata_share_aoi": share,
+                    **info,
+                }  # fmt: skip
 
             res = ws.step(role, make_raster)
             if res["nodata_share_aoi"] > cfg["nodata_max_share"]:
@@ -174,27 +264,51 @@ class PrepareStage:
         out["footprints"] = ws.step("footprints", make_footprints)
 
         # 4. LiDAR tiles in parallel; each finished tile is a resumable step.
-        lidar = ctx.entry_by_role("lidar")
-        assert lidar is not None
+        lidars = ctx.entries_by_role("lidar")
         (ws.path / "lidar").mkdir(exist_ok=True)
+        # ADR 0145: with an observed source and the modelled fallback, the modelled points
+        # are kept only outside the observed DEM's data (its footprint)
+        observed_fp = None
+        if len(lidars) > 1:
+            mask = out["dem"].get("observed_mask")
+            if mask is None:
+                raise StageError(
+                    "an observed and a modelled LiDAR source need an observed and a modelled "
+                    "DEM too, for the footprint between them (ADR 0145)"
+                )
+            observed_fp = observed_footprint(ws.path / mask)
+            out["observed_footprint"] = write_footprint(observed_fp, ws.path)
         jobs: dict[str, dict[str, Any]] = {}
-        for src, member in lidar_inputs(lidar, data_sources(lidar, ctx.cache_root)):
-            if src.startswith("/vsicurl/"):
-                raise StageError(f"LiDAR tile not in the cache (run acquire): {src}")
-            tile = laz_name(Path(member or src).name)
-            jobs[f"lidar/{tile}"] = {
-                "src": src,
-                "member": member,
-                "dest": str(ws.path / "lidar" / tile),
-                # Tiles without a CRS in the header (swisstopo LAS 1.2, ADR 0040) get the
-                # source's; NZ tiles carry theirs and are read as before.
-                "srs": assigned_srs(lidar),
-                "crop_wkt": halo.wkt,
-                "aoi_wkt": ctx.aoi.nztm.wkt,
-                "dem": str(ws.path / out["dem"]["file"]),
-                "footprints": str(ws.path / out["footprints"]["file"]),
-                "reclass": rc,
-            }
+        for lidar in lidars:
+            crop = halo
+            if observed_fp is not None and (lidar.version or {}).get("modelled") is True:
+                crop = halo.difference(observed_fp)
+            src_srs = vertical.source_srs(lidar)
+            reproject = probe = None
+            if src_srs is not None:
+                reproject = [src_srs, crs.region().processing_crs]
+                c = ctx.aoi.nztm.centroid
+                probe = list(vertical.source_point(src_srs, c.x, c.y))
+            for src, member in lidar_inputs(lidar, data_sources(lidar, ctx.cache_root)):
+                if src.startswith("/vsicurl/"):
+                    raise StageError(f"LiDAR tile not in the cache (run acquire): {src}")
+                tile = laz_name(Path(member or src).name)
+                if f"lidar/{tile}" in jobs:
+                    raise StageError(f"two LiDAR sources have a tile named {tile}")
+                jobs[f"lidar/{tile}"] = {
+                    "src": src,
+                    "member": member,
+                    "dest": str(ws.path / "lidar" / tile),
+                    # Tiles without a CRS in the header (swisstopo LAS 1.2, ADR 0040) get
+                    # the source's; NZ tiles carry theirs and are read as before.
+                    "srs": assigned_srs(lidar),
+                    "crop_wkt": crop.wkt,
+                    "aoi_wkt": ctx.aoi.nztm.wkt,
+                    "dem": str(ws.path / out["dem"]["file"]),
+                    "footprints": str(ws.path / out["footprints"]["file"]),
+                    "reclass": rc,
+                    **({"reproject": reproject, "probe_xy": probe} if reproject else {}),
+                }
         results = ws.parallel_steps(jobs, reclassify_tile, ctx.workers)
         tiles = [results[s] for s in sorted(results)]
         hist = {
