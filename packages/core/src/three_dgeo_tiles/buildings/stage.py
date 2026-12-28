@@ -477,12 +477,10 @@ def pack_template(
     pitch, pitch_fitted = draw.pitch_deg, False
     if flat_why is None and fit is not None:
         # a deep footprint keeps the form with a lower pitch, a very deep one goes flat
-        fitted, pitch_fitted = tpl_mod.fitted_pitch(fit, draw.form, draw.pitch_deg, key)
+        cap = float(no_lidar[key].get("max_ridge_rise_m", tpl_mod.MAX_RIDGE_RISE_M))
+        fitted, pitch_fitted = tpl_mod.fitted_pitch(fit, draw.form, draw.pitch_deg, key, cap)
         if fitted is None:
-            flat_why = (
-                f"a {tpl_mod.MAX_RIDGE_RISE_M:g} m roof would be under "
-                f"{tpl_mod.MIN_FITTED_PITCH_DEG:g}°"
-            )
+            flat_why = f"a {cap:g} m roof would be under {tpl_mod.MIN_FITTED_PITCH_DEG:g}°"
         else:
             pitch = fitted
     height_from = (

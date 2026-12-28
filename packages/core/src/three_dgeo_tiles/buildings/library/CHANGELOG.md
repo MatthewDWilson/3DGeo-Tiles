@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.37.0 — 2026-12-28
+
+- `no_lidar.<class>.max_ridge_rise_m` (optional, 2–25 m): how high a template roof of the class may rise above its eaves before its pitch is lowered to fit (ADR 0115 ridge cap, 6 m when absent). For regions whose deep buildings keep steep roofs; workstream I fills it from the survey.
+
 ## 0.36.0 — 2026-12-28
 
 - **`geography.json` 0.1.0** (P2-57, `--style auto`): where each of the 214 packs applies, generated from the survey tables by `scripts/catalogue/building_geography.py`.
