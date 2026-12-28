@@ -1,6 +1,6 @@
 # ADR 0149: the plant library in its own repository, and each model's version, hash and credit in the product
 
-- **Status:** proposed (Phase 2; the owner, hub #65, 28 December 2026, 18:21Z: "Regarding the ADR and contract: agreed, please go ahead"). The exact product fields below change the output contract (plan §5.4–5.6) and wait for the owner's approval of this ADR before they are built.
+- **Status:** accepted. The owner, hub #65, 28 December 2026: at 18:21Z, "Regarding the ADR and contract: agreed, please go ahead"; at 19:26Z, "Approved to proceed", with the licence "AGPL plus CC-BY for the models" and the early release on `3DGeo-Flora` (option a). The repository exists, and `MatthewDWilson-agent` has write access.
 - **Date:** 29 December 2026
 
 ## Context
@@ -42,7 +42,7 @@ The owner decided (hub #65, 28 December):
   - catalogue fields that don't change what is drawn (taxa, shapes, species) don't bump it;
   - a library check fails if a digest changed and the version didn't.
   - The library's own version stays as the version of the catalogue as a whole.
-- **Licences** (the owner chooses; recommendation on hub #65):
+- **Licences** (the owner, hub #65, 19:26Z: "AGPL plus CC-BY for the models"):
   - models and textures CC BY 4.0, and code AGPL-3.0-or-later;
   - each entry carries `licence` and `credit`, so a model with a different licence is marked rather than blocking the rest;
   - REUSE layout (`LICENSES/`, `REUSE.toml`).
