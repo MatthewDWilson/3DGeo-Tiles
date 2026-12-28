@@ -34,10 +34,15 @@
 
   // Profiles as an N x 10 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
   // flags (autumn window, colour count), row 6 blossom colour (alpha: strength), row 7
-  // blossom window (start, end +128; blue 255: tints from afar, 128: cards only; alpha
-  // 128: from the solstice), row 8 the fruit window (§5.4 amendment, 0.118.0): start and
-  // end as days 0-364 (low bytes in red and green; blue: bit 0 the start's high bit,
-  // bit 1 the end's, bit 2 set: from the solstice; alpha 255 where the profile has one).
+  // the blossom window: start and end as days 0-364 (low bytes in red and green; blue 255:
+  // tints from afar, 128: cards only; alpha 252: from the blossom base, 128: from the
+  // solstice, plus 1 for the start's high bit and 2 for the end's). A window may reach
+  // more than 127 days from its base (pampas: 71 to 254), so a signed byte is too short.
+  // phenology.viewer_table writes the days this packs; blossomDays (GLSL) unpacks them,
+  // and test_season_windows.py holds the three together.
+  // Row 8 the fruit window (§5.4 amendment, 0.118.0): start and end as days 0-364 (low
+  // bytes in red and green; blue: bit 0 the start's high bit, bit 1 the end's, bit 2 set:
+  // from the solstice; alpha 255 where the profile has one).
   // Rows 9-10 the dry-season window (ADR 0092 amendment): its start and end in days from
   // the solstice do not fit a byte, so row 9 holds each as a low and a high byte (start
   // lo, start hi, end lo, end hi; 0-364), row 10 its cover (x 255), ramp (days), the
@@ -47,19 +52,19 @@
     const data = new Uint8Array(n * ROWS * 4);
     const set = (x, y, v) => data.set(v, (y * n + x) * 4);
     const b = (v) => Math.max(0, Math.min(255, Math.round((v == null ? 0 : v) + 128)));
+    const day = (v) => ((Math.round(v) % YEAR) + YEAR) % YEAR;
     const fallback = table.profiles[0].colours;  // generic, as tree_state falls back
     table.profiles.forEach((p, i) => {
       const cols = (p.colours.length ? p.colours : fallback).slice(0, 4);
       const bl = p.blossom;
       if (bl) {
         set(i, 6, [...hexRgb(bl.colour), Math.round(255 * bl.strength)]);
-        // alpha: 255 counts from the blossom base, 128 from the summer solstice
-        set(i, 7, [b(bl.start), b(bl.end), bl.tint === "distant" ? 255 : 128,
-                   bl.anchor === "solstice" ? 128 : 255]);
+        const s = day(bl.start), e = day(bl.end);
+        set(i, 7, [s & 255, e & 255, bl.tint === "distant" ? 255 : 128,
+                   (bl.anchor === "solstice" ? 128 : 252) + (s >> 8) + 2 * (e >> 8)]);
       }
       const fr = p.fruit;
       if (fr) {
-        const day = (v) => ((Math.round(v) % YEAR) + YEAR) % YEAR;
         const s = day(fr.start), e = day(fr.end);
         set(i, 8, [s & 255, e & 255, (s >> 8) + 2 * (e >> 8) + (fr.anchor === "solstice" ? 4 : 0),
                    255]);
@@ -68,7 +73,6 @@
       // row 10 blue: the blossom's card strength (x 255; 0: the strength as for the tint)
       const cs = bl && bl.card_strength != null ? Math.max(1, Math.round(255 * bl.card_strength)) : 0;
       if (dry) {
-        const day = (v) => ((Math.round(v) % YEAR) + YEAR) % YEAR;
         const s = day(dry.start), e = day(dry.end);
         set(i, 9, [s & 255, s >> 8, e & 255, e >> 8]);
         set(i, 10, [Math.round(255 * dry.cover),
@@ -93,6 +97,11 @@
       return texture(u_profiles, vec2((i + 0.5) / u_n, (row + 0.5) / ${ROWS}.0));
     }
     float wrapDay(float x) { return mod(x, ${YEAR}.0); }
+    // row 7 (bytes) -> the blossom window's start and end, days 0-364 after its base
+    vec2 blossomDays(vec4 w) {
+      float hi = mod(w.a, 4.0);
+      return vec2(w.r + 256.0 * mod(hi, 2.0), w.g + 256.0 * floor(hi / 2.0));
+    }
     void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
     #if defined(HAS_INSTANCING) || defined(HAS_FEATURE_ID_1)
       float code = float(fsInput.featureIds.phenology);
@@ -111,8 +120,9 @@
         vec4 ww = floor(prof(widx, 7.0) * 255.0 + 0.5);
         float wbase = ww.a < 200.0 ? u_solstice : u_bloom;
         if (ww.b < 0.5 || wbase < 0.0) discard;  // no blossom window, or no blossom base
-        float wstart = wbase + wjit + ww.r - 128.0;
-        float wspan = max(1.0, wrapDay(ww.g - ww.r));
+        vec2 wdays = blossomDays(ww);
+        float wstart = wbase + wjit + wdays.x;
+        float wspan = max(1.0, wrapDay(wdays.y - wdays.x));
         float wt = wrapDay(u_day - wstart);
         if (wt > wspan) discard;
         float wramp = max(1.0, u_bloomRamp * wspan);
@@ -211,8 +221,9 @@
       float cw = 0.0;  // the cards' share (card strength where set, whatever the tint)
       float bbase = bwin.a < 200.0 ? u_solstice : u_bloom;
       if (bwin.b > 0.5 && bbase >= 0.0) {
-        float bstart = bbase + jit + bwin.r - 128.0;
-        float bspan = max(1.0, wrapDay(bwin.g - bwin.r));
+        vec2 bdays = blossomDays(bwin);
+        float bstart = bbase + jit + bdays.x;
+        float bspan = max(1.0, wrapDay(bdays.y - bdays.x));
         float bt = wrapDay(u_day - bstart);
         if (bt <= bspan) {
           vec4 bc = prof(idx, 6.0);  // rgb: level 1 colour, a: strength
@@ -258,7 +269,7 @@
     return Math.floor((Date.UTC(2001, Number(m[1]) - 1, Number(m[2])) - DAY0) / 86400000);
   }
 
-  const api = { daySource: null, shader: null, table: null };
+  const api = { daySource: null, shader: null, table: null, profileTexture };  // the last for tests
 
   api.attach = function (viewer, tileset, table, params, test) {
     const mode = params.get("season") || "";
