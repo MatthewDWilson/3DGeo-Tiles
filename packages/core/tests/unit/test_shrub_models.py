@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from io import BytesIO
+from typing import Any
 
 import numpy as np
 import pytest
@@ -13,6 +15,8 @@ from three_dgeo_tiles.vegetation import phenology as ph
 from three_dgeo_tiles.vegetation import shrub_models as sm
 
 NAMES = sorted(sm.SEEDS)
+BOTH = sorted(sm.MODELS)  # with the low versions
+ENTRIES = {m["name"]: m for m in json.loads(inst.MODELS_PATH.read_text(encoding="utf-8"))["models"]}
 
 
 @pytest.fixture(scope="module")
@@ -22,7 +26,11 @@ def models() -> dict[str, inst.Model]:
 
 def test_names_and_seeds() -> None:
     assert set(NAMES) == set(sm.SHRUBS) | set(sm.ROSETTES)
-    assert set(NAMES) == set(inst.FORM_MODULES["shrub_models"])
+    assert (
+        set(BOTH)
+        == set(inst.FORM_MODULES["shrub_models"])
+        == {*NAMES, *(f"{n}_low" for n in sm.LOW)}
+    )
     assert len(set(sm.SEEDS.values())) == len(NAMES) and min(sm.SEEDS.values()) == 1000
 
 
@@ -38,7 +46,12 @@ def test_shrubs_are_cheap_and_finite(models: dict[str, inst.Model], name: str) -
         assert p.positions[:, 1].min() > -0.35  # REF_HEIGHT_M units: about on the ground
 
 
-@pytest.mark.parametrize("name", NAMES)
+@pytest.mark.parametrize("name", BOTH)
+def test_the_model_has_its_own_name(models: dict[str, inst.Model], name: str) -> None:
+    assert models[name].name == name
+
+
+@pytest.mark.parametrize("name", BOTH)
 def test_shrubs_are_deterministic(models: dict[str, inst.Model], name: str) -> None:
     for a, b in zip(models[name].parts, sm.MODELS[name]().parts, strict=True):
         assert a.name == b.name and np.array_equal(a.positions, b.positions)
@@ -103,3 +116,64 @@ def test_drawn_cards() -> None:
         assert 0.1 < a.mean() < 0.85, fname
         if sp in sm.SHRUBS:
             assert a[-1, 200:312].any()  # the stem reaches the foot of the card
+
+
+# -- sizes and low versions (ADR 0132, second amendment) -----------------------------------
+
+
+@pytest.mark.parametrize("name", BOTH)
+def test_size_m_is_the_built_plant(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """``size_m.height`` is the height as built, before the model is scaled to 10 m, within
+    8% (the outline is noisy); ``radius`` is the crown's at that height, within 1 cm."""
+    built: dict[str, float] = {}
+    model = sm.Builder.model
+
+    def spy(self: sm.Builder, n: str, source: str) -> inst.Model:
+        y = np.concatenate(
+            [np.asarray(p)[:, 1] for k, v in self.parts.items() if k[:7] != "flower_" for p in v[0]]
+        )
+        built["height"] = float(y.max() - y.min())
+        return model(self, n, source)
+
+    monkeypatch.setattr(sm.Builder, "model", spy)
+    m = sm.MODELS[name]()
+    size = ENTRIES[name]["size_m"]
+    assert built["height"] == pytest.approx(size["height"], rel=0.08)
+    want = m.crown_radius_m * size["height"] / inst.REF_HEIGHT_M
+    assert size["radius"] == pytest.approx(want, abs=0.01)
+    assert (ENTRIES[name].get("size") == "tall") == (size["height"] > 1.0)
+
+
+@pytest.mark.parametrize("name", sorted(sm.LOW))
+def test_low_versions_stand_in_for_the_full_ones(models: dict[str, inst.Model], name: str) -> None:
+    full, low = models[name], models[f"{name}_low"]
+    assert low.triangles <= inst.LOW_MODEL_TRIANGLES < full.triangles
+    assert {p.name for p in low.parts} == {p.name for p in full.parts}  # the same textures
+    a, b = ENTRIES[name]["size_m"], ENTRIES[f"{name}_low"]["size_m"]
+    assert a["height"] == b["height"]
+    assert b["radius"] == pytest.approx(a["radius"], rel=0.2)
+
+
+def test_the_library_passes_the_small_plant_check(models: dict[str, inst.Model]) -> None:
+    tris = {n: m.triangles for n, m in models.items()}
+    assert inst.check_small_plants(list(ENTRIES.values()), tris) == []
+
+
+def test_the_small_plant_check_finds_each_fault() -> None:
+    size = {"height": 1.0, "radius": 0.5}
+    a: dict[str, Any] = {"name": "a", "kind": "shrub", "species": ["A b"], "size_m": size}
+    low: dict[str, Any] = {"name": "a_low", "kind": "shrub", "size_m": size, "low_of": "a"}
+    assert inst.check_small_plants([a, low], {"a_low": 300}) == []
+
+    def faults(*models: dict[str, Any], **tris: int) -> str:
+        return " | ".join(inst.check_small_plants(models, tris))
+
+    assert "301 triangles" in faults(a, low, a_low=301)
+    assert "is not a shrub model" in faults(low)
+    assert "is not a shrub model" in faults({**a, "kind": "grass"}, low)
+    assert "itself a low version" in faults(a, low, {**low, "name": "c", "low_of": "a_low"})
+    assert "no species" in faults(a, {**low, "species": ["A c"]})
+    assert "no species" in faults(a, {**low, "group": "g"})
+    assert "already has the low version" in faults(a, low, {**low, "name": "c"})
+    assert "size_m needs" in faults({**a, "size_m": {"height": 1.0}})
+    assert "for small plants" in faults({**a, "kind": "tree"})

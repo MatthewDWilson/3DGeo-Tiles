@@ -200,3 +200,18 @@ def test_drawn_cards_keep_their_species_colours() -> None:
         assert g > 1.15 * r and g > 1.4 * b, sp
     r, g, b = mean["spinifex"]
     assert max(r, g, b) / min(r, g, b) < 1.6  # greyer than any green grass
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_size_m_is_the_tufts_own_size(name: str) -> None:
+    """``models.json`` ``size_m``: the form's height, and the leaf clump's radius at that
+    height, within 1 cm (procgen's spacing reads it)."""
+    import json
+
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    models = json.loads(inst.MODELS_PATH.read_text(encoding="utf-8"))["models"]
+    size = next(m for m in models if m["name"] == name)["size_m"]
+    f, m = gm.FORMS[name], gm.tuft(name)
+    assert size["height"] == f.height_m
+    assert size["radius"] == pytest.approx(m.crown_radius_m * f.height_m / 10, abs=0.01)

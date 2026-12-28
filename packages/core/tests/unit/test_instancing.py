@@ -479,6 +479,7 @@ def test_detail_models_are_data() -> None:
             or grouped
             or by_shape
             or m.get("variant_of")
+            or m.get("low_of")
         ), m["name"]
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS

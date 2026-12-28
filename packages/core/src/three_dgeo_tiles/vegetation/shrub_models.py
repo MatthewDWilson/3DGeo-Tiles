@@ -74,8 +74,8 @@ class ShrubForm:
     flower_from: float = 0.35
     #: What a flower is made of: ``card``, one card lying on the twig; ``funnel``, one open
     #: flower bent into a shallow funnel; ``dome``, a flattened dome (a hydrangea head);
-    #: ``cap``, a flat cluster facing out and
-    #: up; ``cross``, two crossed cards along the twig (a cone or a ball); ``fan``, bundles of
+    #: ``button``, the same as a cheap cone; ``cap``, a flat cluster facing out and up;
+    #: ``cross``, two crossed cards along the twig (a cone or a ball); ``fan``, bundles of
     #: flower stems standing out of the whole mound (lavender).
     head: str = "card"
     #: Radius of the dark leafy core, as a share of the crown's: it stops the view through
@@ -87,6 +87,8 @@ class ShrubForm:
 class RosetteForm:
     """Solid leaves round a centre; lengths in metres, angles in degrees."""
 
+    #: The plant's height, as built.
+    height_m: float
     leaves: int
     length_m: float
     width_m: float
@@ -153,8 +155,8 @@ SHRUBS: dict[str, ShrubForm] = {
     ),
     "lavender_large": ShrubForm(
         0.45, 0.85, (1.0, 1.0, 0.92, 0.78, 0.55, 0.22), 0.0, 3, 0.016,
-        cards=80, card_m=(0.23, 0.21), card_el=(18.0, 82.0), rough=0.08,
-        flowers=32, flower_m=(0.55, 0.30), head="fan", core=0.8,
+        cards=66, card_m=(0.23, 0.21), card_el=(18.0, 82.0), rough=0.08,
+        flowers=30, flower_m=(0.55, 0.30), head="fan", core=0.8,
     ),
     # laurustinus (Viburnum tinus): evergreen, leafy to the ground, flat pinkish heads
     "viburnum_tinus": ShrubForm(
@@ -173,19 +175,19 @@ SHRUBS: dict[str, ShrubForm] = {
 ROSETTES: dict[str, RosetteForm] = {
     # foxtail agave (Agave attenuata): soft pale leaves in an even backward arch
     "agave_attenuata": RosetteForm(
-        32, 0.60, 0.14, (0.04, 0.011), (0.45, 0.8, 1.0, 0.75, 0.0), 0.08,
+        0.62, 32, 0.60, 0.14, (0.04, 0.011), (0.45, 0.8, 1.0, 0.75, 0.0), 0.08,
         el=(88.0, 2.0), sag=(0.0, 0.22), bend_from=0.0, segments=5,
         stem_m=0.10, stem_radius_m=0.05,
     ),
     # century plant (Agave americana): stiff blue-grey swords, some outer ones bent over
     "agave_americana": RosetteForm(
-        28, 1.15, 0.18, (0.06, 0.022), (0.75, 0.85, 1.0, 0.7, 0.0), 0.15,
+        1.2, 28, 1.15, 0.18, (0.06, 0.022), (0.75, 0.85, 1.0, 0.7, 0.0), 0.15,
         el=(85.0, 12.0), sag=(0.0, 0.05), bend_from=0.55, segments=5,
     ),
     # soap aloe (Aloe maculata): a low spotted rosette, widest at the leaf's foot
     "aloe_maculata": RosetteForm(
-        16, 0.26, 0.085, (0.012, 0.005), (1.0, 0.9, 0.7, 0.4, 0.0), 0.10,
-        el=(70.0, 5.0), sag=(0.05, 0.30), bend_from=0.5, segments=4,
+        0.25, 16, 0.30, 0.085, (0.012, 0.005), (1.0, 0.9, 0.7, 0.4, 0.0), 0.10,
+        el=(80.0, 8.0), sag=(0.05, 0.30), bend_from=0.5, segments=4,
     ),
 }  # fmt: skip
 
@@ -242,23 +244,33 @@ def _card(b: Builder, mat: str, foot: F, along: F, face: F, size: tuple[float, f
     h = side * size[1] / 2
     tip = foot + a * size[0]
     pos = np.array([foot - h, foot + h, tip + h, tip - h])
+    pos[:, 1] = np.maximum(pos[:, 1], 0.0)  # a card lies on the ground, never under it
     n = np.tile(_unit(normal), (4, 1))
     b.add(mat, pos, n, _CARD_UV.copy(), _CARD_TRIS.copy())
 
 
-def _funnel(b: Builder, mat: str, centre: F, d: F, size: float, turn: float) -> None:
+def _funnel(b: Builder, mat: str, centre: F, d: F, size: float, turn: float,
+            rim: float = 0.22) -> None:  # fmt: skip
     """One open flower facing ``d``: a six-sided disc whose rim stands forward of its
-    centre, so it reads as a funnel from the side too (6 triangles)."""
+    centre by ``rim`` of its size, so it reads as a funnel from the side too (6 triangles).
+    A negative ``rim`` turns it back: a rounded button."""
     s = _unit(_cross(d, UP) + np.array([1e-6, 0.0, 0.0]))
     u = _unit(_cross(s, d))
     pos, uv = [centre], [[0.5, 0.5]]
     for k in range(6):
         a = turn + 2 * math.pi * k / 6
         c, q = math.cos(a), math.sin(a)
-        pos.append(centre + (s * c + u * q) * size / 2 + d * size * 0.22)
+        pos.append(centre + (s * c + u * q) * size / 2 + d * size * rim)
         uv.append([0.5 + 0.5 * c, 0.5 - 0.5 * q])
     tris = np.array([[0, 1 + k, 1 + (k + 1) % 6] for k in range(6)])
     b.add(mat, np.array(pos), np.tile(d, (7, 1)), np.array(uv), tris)
+
+
+def _named(b: Builder, kind: str, name: str, low: bool) -> Model:
+    call = f"{kind}({name!r}, low=True)" if low else f"{kind}({name!r})"
+    return b.model(
+        f"{name}_low" if low else name, f"three_dgeo_tiles.vegetation.shrub_models.{call}"
+    )
 
 
 def _dome(b: Builder, mat: str, base: F, d: F, size: tuple[float, float], turn: float) -> None:
@@ -301,9 +313,46 @@ def _core(b: Builder, mat: str, f: ShrubForm, y0: float, crown: float) -> None:
     b.add(mat, np.array(pos), np.array(nrm), np.array(uv), np.array(tris))
 
 
-def shrub(name: str) -> Model:
-    """The card shrub ``name`` of :data:`SHRUBS`."""
-    f = SHRUBS[name]
+#: The models with a low version (``<name>_low``, at most ``instancing.LOW_MODEL_TRIANGLES``);
+#: the lavenders are under that already.
+LOW: tuple[str, ...] = tuple(n for n in SEEDS if n not in ("lavender", "lavender_large"))
+
+
+def low_shrub(f: ShrubForm) -> ShrubForm:
+    """The cheap version of a form: a third of the twig cards, nearly all on the outside and
+    each larger by as much as keeps the crown covered; two stems; fewer, larger flowers. A
+    round head keeps its roundness (``button``, ``cross``); the rest are one flat card."""
+    head = {"card": "card", "dome": "button", "cross": "cross"}.get(f.head, "cap")
+    cards = min(60 if head == "cross" else 66, round(f.cards * 0.36))
+    grow = min(1.7, math.sqrt(f.cards / cards))
+    flowers = min(f.flowers, {"button": 20, "cross": 20}.get(head, 24))
+    bloom = min(1.8, math.sqrt(f.flowers / flowers)) if flowers else 1.0
+    return replace(
+        f,
+        # a wider card stands further out of the crown
+        height_m=f.height_m - 0.4 * (grow - 1.0) * f.card_m[1],
+        width_m=f.width_m - 0.6 * (grow - 1.0) * f.card_m[1],
+        stems=2,
+        cards=cards,
+        card_m=(f.card_m[0] * grow, f.card_m[1] * grow),
+        inner=0.12,
+        canes=0,
+        flowers=flowers,
+        flower_m=(f.flower_m[0] * bloom, f.flower_m[1] * bloom),
+        head=head,
+    )
+
+
+def low_rosette(f: RosetteForm) -> RosetteForm:
+    """The cheap version of a rosette: at most 21 leaves, a little wider, bent once."""
+    n = min(21, f.leaves)
+    grow = min(1.3, math.sqrt(f.leaves / n))
+    return replace(f, leaves=n, width_m=f.width_m * grow, length_m=f.length_m * 0.96, segments=2)
+
+
+def shrub(name: str, low: bool = False) -> Model:
+    """The card shrub ``name`` of :data:`SHRUBS`, or its low version."""
+    f = low_shrub(SHRUBS[name]) if low else SHRUBS[name]
     rng = np.random.default_rng(SEEDS[name])
     b = Builder()
     leaf, flower = f"leaves_shrub_{LEAF_OF.get(name, name)}", f"flower_{name}"
@@ -407,13 +456,17 @@ def shrub(name: str) -> Model:
             turn = rng.uniform(0.0, 1.0)
             if f.head == "funnel":
                 _funnel(b, flower, at + normal * 0.02, d, size[0], turn)
+            elif f.head == "button":
+                up = _unit(d + UP * 0.35)
+                _funnel(b, flower, at + up * size[1], up, size[0], turn, rim=-size[1] / size[0])
             elif f.head == "dome":
                 _dome(b, flower, at, _unit(d + UP * 0.35), size, turn)
             elif f.head == "cross":
                 hang = _unit(along + UP * rng.uniform(-0.5, 0.2))
                 foot = at - hang * size[0] * 0.25
                 for face in (normal, _cross(hang, normal)):
-                    _card(b, flower, foot, hang, face, size, normal)
+                    # lit as the crown is, but a little towards its own front
+                    _card(b, flower, foot, hang, face, size, _unit(normal + _unit(face) * 0.2))
             elif f.head == "cap":  # a flat cluster facing out and up
                 face = _unit(d + UP * 0.45)
                 side = _unit(_cross(face, UP) + np.array([1e-6, 0.0, 0.0]))
@@ -424,7 +477,7 @@ def shrub(name: str) -> Model:
                 foot = at - along * size[0] * rng.uniform(0.35, 0.7) + normal * 0.035
                 foot[1] = max(foot[1], 0.02)
                 _card(b, flower, foot, along, normal, size, normal)
-    return b.model(name, f"three_dgeo_tiles.vegetation.shrub_models.shrub({name!r})")
+    return _named(b, "shrub", name, low)
 
 
 # -- rosettes ----------------------------------------------------------------------------
@@ -475,9 +528,9 @@ def succulent_leaf(b: Builder, mat: str, base: F, d: F, f: RosetteForm, scale: f
         b.add(mat, np.array(pos), np.array(nrm), np.array(uv), np.array(tris))
 
 
-def rosette(name: str) -> Model:
-    """The rosette ``name`` of :data:`ROSETTES`."""
-    f = ROSETTES[name]
+def rosette(name: str, low: bool = False) -> Model:
+    """The rosette ``name`` of :data:`ROSETTES`, or its low version."""
+    f = low_rosette(ROSETTES[name]) if low else ROSETTES[name]
     rng = np.random.default_rng(SEEDS[name])
     b = Builder()
     mat = f"leaves_shrub_{name}"
@@ -496,11 +549,11 @@ def rosette(name: str) -> Model:
         rise = f.stem_radius_m if f.stem_m else f.width_m * 0.15
         base = top + d * f.width_m * 0.12 + UP * rise * (1 - q)
         # an outer leaf rests on the ground, it does not go through it
-        low = f.length_m * scale * (d[1] - sag) + base[1]
-        if low < 0.01:
-            sag = max(0.0, sag + (low - 0.01) / (f.length_m * scale))
+        tip_y = f.length_m * scale * (d[1] - sag) + base[1]
+        if tip_y < 0.01:
+            sag = max(0.0, sag + (tip_y - 0.01) / (f.length_m * scale))
         succulent_leaf(b, mat, base, d, f, scale, sag)
-    return b.model(name, f"three_dgeo_tiles.vegetation.shrub_models.rosette({name!r})")
+    return _named(b, "rosette", name, low)
 
 
 # -- drawn cards -------------------------------------------------------------------------
@@ -1022,8 +1075,8 @@ TEXTURES: dict[str, Callable[[], bytes]] = (
 )
 
 
-def _make(name: str) -> Callable[[], Model]:
-    return lambda: shrub(name) if name in SHRUBS else rosette(name)
+def _make(name: str, low: bool = False) -> Callable[[], Model]:
+    return lambda: shrub(name, low) if name in SHRUBS else rosette(name, low)
 
 
 MATERIALS |= {
@@ -1031,4 +1084,6 @@ MATERIALS |= {
     for c in ("core", "core_grey")
 }
 
-MODELS: dict[str, Callable[[], Model]] = {name: _make(name) for name in SEEDS}
+MODELS: dict[str, Callable[[], Model]] = {name: _make(name) for name in SEEDS} | {
+    f"{name}_low": _make(name, low=True) for name in LOW
+}
