@@ -60,8 +60,10 @@ def warp_elevation(
     dst_srs = crs.horizontal_crs()
     if given is not None:  # ADR 0145: a compound CRS to convert from, datum included
         src_srs, dst_srs = given, crs.region().processing_crs
+    # Warp into a virtual raster, then write the COG tagged with the build's compound CRS
+    # (a label only, no transform), as the DEM and DSM have always been tagged.
     opts = gdal.WarpOptions(
-        format="COG",
+        format="VRT",
         outputBounds=bounds,
         xRes=res,
         yRes=res,
@@ -72,13 +74,21 @@ def warp_elevation(
         srcNodata=src_nodata,
         dstNodata=NODATA,
         multithread=True,
-        creationOptions=["COMPRESS=LZW", "PREDICTOR=3", "BLOCKSIZE=512", "OVERVIEWS=NONE"],
     )
     with remote_reads():
-        ds = gdal.Warp(str(dest), sources, options=opts)
+        vrt = gdal.Warp("", sources, options=opts)
+        if vrt is None:
+            raise RuntimeError(f"gdal.Warp failed for {dest.name}")
+        ds = gdal.Translate(
+            str(dest),
+            vrt,
+            format="COG",
+            outputSRS=crs.region().processing_crs,
+            creationOptions=["COMPRESS=LZW", "PREDICTOR=3", "BLOCKSIZE=512", "OVERVIEWS=NONE"],
+        )
     if ds is None:
-        raise RuntimeError(f"gdal.Warp failed for {dest.name}")
-    ds = None
+        raise RuntimeError(f"gdal.Translate failed for {dest.name}")
+    ds = vrt = None
 
 
 def _foreign_source(path: str) -> tuple[str, float] | None:
