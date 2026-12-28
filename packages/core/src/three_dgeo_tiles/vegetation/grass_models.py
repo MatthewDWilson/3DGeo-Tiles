@@ -194,6 +194,12 @@ def _cross(a: F, b: F) -> F:
 _CARD_UV_UP = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]])
 
 
+#: Every card stops this share short of the image's top. Textures repeat, so at the very
+#: top the viewer blends in the image's bottom row, the opaque foot, and small prints of
+#: it hang above the plant like dashes.
+TIP_INSET = 0.02
+
+
 #: How far a leaf card's normals lean towards up (glTF +y), and how far behind the front
 #: its back card sits: 2 cm, in the tuft's own metres before the library's normalisation.
 UP_LEAN = 0.6
@@ -312,6 +318,8 @@ def tuft(name: str, seed: int | None = None) -> Model:
         y = f.head_height_m * rng.uniform(0.78, 0.95)
         d = _unit(_horizontal(az) + UP * 0.3)
         card(b, f"flower_{sp}", UP * y, d, _horizontal(az + math.pi / 2), 0.25, 0.12)
+    for part in b.parts.values():
+        part[2][:] = [np.maximum(uv, [0.0, TIP_INSET]) for uv in part[2]]
     return b.model(name, "generated (grass_models)")
 
 

@@ -86,8 +86,9 @@ def test_fallback_textures_are_cut_out_pngs() -> None:
 @pytest.mark.parametrize("name", NAMES)
 def test_cards_stand_upright_in_gltf(name: str) -> None:
     """glTF puts v = 0 at the image's top row, and the grass cards have their tips at the
-    top of the image: so v must fall from 1 at the base to 0 at the tip (seen upside
-    down in the first placed tufts, 27 Dec 2026)."""
+    top of the image: so v must fall from 1 at the base to the tip (seen upside
+    down in the first placed tufts, 27 Dec 2026). The tip stops just short of 0: textures
+    repeat, so at 0 the image's opaque foot shows as dashes above the tuft."""
     m = gm.tuft(name)
     for p in m.parts:
         quads = p.positions.reshape(-1, 4, 3).astype(float)  # cards and strip segments
@@ -96,7 +97,7 @@ def test_cards_stand_upright_in_gltf(name: str) -> None:
         tip_y = quads[:, 2:, 1].mean(axis=1)
         assert (vs[:, :2] > vs[:, 2:].max(axis=1, keepdims=True)).all(), (name, p.name)
         assert (tip_y >= base_y - 1e-6).all(), (name, p.name)  # no card points down
-        assert vs.max() == pytest.approx(1.0) and vs.min() == pytest.approx(0.0)
+        assert vs.max() == pytest.approx(1.0) and vs.min() == pytest.approx(gm.TIP_INSET)
 
 
 def test_fallback_blades_rise_from_the_bottom_of_the_image() -> None:
