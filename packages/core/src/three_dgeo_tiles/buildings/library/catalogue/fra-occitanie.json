@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "fra-occ-commerce-brique": {
+   "description": "A pink-brick shop house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-commerce-enduit": {
+   "description": "A rendered shop house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-ferme-brique": {
+   "description": "A brick and cob farm of the Lauragais.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-ferme-pierre": {
+   "description": "A limestone farm under canal tile or stone slabs.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-grange-ardoise": {
+   "description": "A stone barn under slate or lauze, in the Pyrenees and the Aveyron.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-hangar-bois": {
+   "description": "A timber-clad shed.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-immeuble-ancien": {
+   "description": "An older rendered or stone apartment building of Montpellier, Nîmes or Perpignan.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-immeuble-brique": {
+   "description": "A pink-brick apartment building of Toulouse.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-immeuble-commercial-pierre": {
+   "description": "Offices, banks and stores in the stone buildings of city centres: the Haussmann type with larger windows and a zinc mansard.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-maison-brique": {
+   "description": "A house of pink brique foraine under canal tile, as around Toulouse, the Lauragais and Albi.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-maison-de-village": {
+   "description": "A stone village row.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-maison-de-ville": {
+   "description": "A rendered town house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-maison-pierre": {
+   "description": "A limestone house of the Causses, Quercy or Languedoc.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-maison-pyreneenne": {
+   "description": "A Pyrenean stone house under a steep slate roof.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-maison-vigneronne": {
+   "description": "A Languedoc winegrower's house of 1850-1914: stone or render, two storeys, a cellar door on the street.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-maisons-en-bande": {
+   "description": "An estate row house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-mas": {
+   "description": "A rendered mas.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-mas-catalan": {
+   "description": "A Catalan mas in ochre render, in Roussillon.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-residence-balcons": {
+   "description": "A block with balconies under a flat roof.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-residence-recente": {
+   "description": "A recent block in render and brick: two in five of the region's flats were built since 1991.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-toulousaine": {
+   "description": "The toulousaine: a one-storey town house of brick and render under canal tile, with a deep eaves cornice.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-usine-brique-sheds": {
+   "description": "The older brick factory and workshop of the textile and metal towns (the north, Lyon, the east), under saw-tooth or tiled roofs.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-villa": {
+   "description": "A rendered villa in cream, pink or ochre under canal tile.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-occ-villa-en-l": {
+   "description": "A recent L-plan villa.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  }
+ }
+}

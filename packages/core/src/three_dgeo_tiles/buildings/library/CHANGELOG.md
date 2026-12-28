@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.42.0 — 2026-12-29
+
+- **Nine French regional packs** (opt-in through `--style`, or chosen by `--style auto` from the ISO 3166-2 region code): `fra-brittany`, `fra-normandy`, `fra-ile-de-france`, `fra-hauts-de-france`, `fra-grand-est`, `fra-auvergne-rhone-alpes`, `fra-provence`, `fra-occitanie` and `fra-nouvelle-aquitaine`, all 0.1.0, 225 new looks. Each starts from the `fra-country` looks and changes walls, roofs, colours and template shapes from a regional survey (FRA.md, "Regional packs"): white render, granite and steep slate in Brittany; half-timbering, Caen stone and the Reconstruction in Normandy; Haussmann stone, zinc and meulière in Île-de-France; red brick, pantiles and whitewashed Flemish farms with tarred plinths in the north; Alsatian half-timbering and Lorraine's low-roofed village rows in the east; chalets, canut buildings, pisé and basalt in Auvergne-Rhône-Alpes; ochre render and canal tile with Marseille's three-window houses in Provence; Toulouse brick in Occitanie; Bordeaux échoppes and Basque houses in Nouvelle-Aquitaine. Census figures are Insee 2023; material shares and most colours are judgement, not yet checked against photographs. `fra-country` is unchanged and still serves Corsica, Centre-Val de Loire, Bourgogne-Franche-Comté, Pays de la Loire and the overseas departments.
+
 ## 0.41.0 — 2026-12-29
 
 - **Plain parapets, first trial pack** (ADR 0138): `nzl-canterbury` 0.4.0 gives six shop and apartment looks a plain parapet on a share of their template buildings.
