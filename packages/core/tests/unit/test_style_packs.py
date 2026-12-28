@@ -210,8 +210,6 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
         "reach_m": 2.0,
         "overlap_m": 0.3,
     }
-    assert ("parapet" in extra) == style.pack_has_parapet
-    extra.pop("parapet", None)
     assert extra == {
         "building_pack": {"id": "nzl-canterbury", "sha256": packs.pack_sha256("nzl-canterbury")},
         "building_templates": {  # ADR 0115 step 3
