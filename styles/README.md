@@ -322,6 +322,30 @@ A `groundcover` section places grass, tussock and flax tufts for close views. **
 - **Lawn is not planted.** Mown grass (`grass`) is better left to the ground texture: do not list it.
 - **Every tuft is placed by rule.** The metadata has one feature for each tile, land class and model.
 
+**Shrubs** are a second, optional list in the same section. Without `shrubs` no shrub is placed and the tufts are what they were.
+
+```json
+"groundcover": {
+  "tufts": {"by_land": {"garden": [{"model": "tussock_silver", "spacing_m": 1.0}]}},
+  "shrubs": {
+    "by_land": {
+      "garden": [
+        {"model": "hebe", "weight": 0.5, "spacing_m": 2.5, "clump": "group"},
+        {"model": "lavender", "weight": 0.35, "spacing_m": 1.2, "clump": "grid"}
+      ]
+    }
+  }
+}
+```
+
+- **`by_land`:** as for tufts, with shrub models of the tree library. Name the model, not its `_low` version.
+- **Whole on its land:** a shrub stands only where its whole footprint fits on the land of its class, clear of buildings, streets, paths and water.
+- **Kerbs and junctions:** tall shrubs, and shrubs with thorns (`rose_bush`), keep `tufts.tall_clear_m` from carriageways and `tufts.junction_clear_m` from junctions.
+- **Budgets:** `max_per_tile` (40), `max_triangles_per_tile` (30,000) and `max_per_site` (8,000), apart from the tufts' budgets.
+- **`far_share`** (0.15): the share of shrubs drawn in the leaf tile, with their low versions, to be seen from further off. The rest load from near, with the full model.
+- **`scale`** (0.85 to 1.15): smallest and largest size against the model's own height.
+- **Seasons:** at a fixed leaf-off date a deciduous shrub shows its bare parts. A shrub is never tinted.
+
 ## Pedestrian crossings (workstream H, ADR 0119)
 
 Mapped pedestrian crossings are a style option: without `road.markings.crossings` there are none, and the transport layer is what it was.

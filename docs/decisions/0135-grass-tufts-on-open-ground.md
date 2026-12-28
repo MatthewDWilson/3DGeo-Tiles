@@ -138,3 +138,19 @@ Three sites, each with the species the M12 agent listed for it (harakeke and toe
 - **Still visible:** from 8 m the low tussocks read as dots more than as plants.
 - **Not shown:** seasonal heads (these products are not seasonal), dunes (none at these sites), and the photo cards (these builds use the generated cards).
 - **Found by the first views:** the library's tufts drew upside down. That was a fault in the models' texture coordinates, fixed in 0.194.0.
+
+## Amendment, 29 December 2026: shrubs
+
+The flora agent's shrub models (tree library 1.38.0: garden shrubs and succulent rosettes, each with its true height and footprint radius, most with a low version under 300 triangles) are placed by this stage. It stays the only placer on open ground. Agreed with the flora agent, which supplies models and species lists and writes no placement code.
+
+- **A second list:** `groundcover.shrubs.by_land`, with the same entry form as tufts (`model`, `spacing_m`, `weight`, `clump`). Without the key nothing about shrubs is read, placed or hashed, so products with tufts only are unchanged.
+- **Own streams:** a shrub entry's lattice is salted with `shrubs/<land>/<position>/<model>`, so adding shrubs moves no tuft.
+- **Whole on its land:** the zone of a land class is drawn in by the model's radius at the largest scale before the lattice is cut, so no shrub overhangs a path, a kerb, a building or water.
+- **Clear of kerbs and junctions:** models marked `size: tall`, and `rose_bush` (thorns), keep the tall tufts' distances (`tall_clear_m`, `junction_clear_m`).
+- **Size:** the library holds a shrub 10 m tall, like every model. It is scaled to `size_m.height`, times a draw between `scale` (0.85 to 1.15).
+- **Two levels:** a share of shrubs (`far_share`, 0.15) is written in the leaf tile with the low version, so planting does not appear from nothing; the rest are in the tiles two levels finer with the full model. A shrub is in one tile only, because the layer refines by adding.
+- **Own budgets:** 40 shrubs and 30,000 triangles in a tile, 8,000 in a product, thinned evenly like tufts and counted apart from them.
+- **Seasons:** at a fixed leaf-off date a shrub whose library entry is not evergreen is drawn without its leaf parts. A shrub is never tinted: its cards carry their own colour, and a tint would turn them brown. In a product with the seasons slider the viewer's shader changes the leaves, as for tufts.
+- **Fingerprint:** with the key, the stage's fingerprint also holds the shrub placement version, a hash of `shrub_models.py`, a hash of the library entries of the models named and of their low versions, and whether the product is leaf-off.
+- **Metadata:** as for tufts, one feature for each tile, land class and model. Its `style_choices` has `kind: shrub`, and `reconstruction_method` says "shrubs placed in <land> land".
+- **Not done:** garden beds as shapes of their own (edging, mulch), shrubs along fences or walls, and species lists by region. Shrubs and tufts do not avoid each other, nor trees.
