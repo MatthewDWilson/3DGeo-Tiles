@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import rasterio
@@ -34,37 +35,71 @@ def aligned_bounds(
 
 
 def warp_elevation(
-    sources: list[str], dest: Path, bounds: tuple[float, float, float, float], res: float
+    sources: list[str],
+    dest: Path,
+    bounds: tuple[float, float, float, float],
+    res: float,
+    src_srs: str | None = None,
 ) -> None:
     """Mosaic and warp ``sources`` onto the aligned grid as an LZW float32 COG.
 
     Sources are read as in the region's horizontal CRS with nodata -9999 (some carry
     compound or no CRS), unless the first one is in another projected CRS: then its
     own CRS and nodata are used (NRCan HRDEM, EPSG:3979, nodata -32767; ADR 0093).
+    ``src_srs`` (ADR 0145) names the source's compound CRS when its datum differs from
+    the build's; the caller has put the grids on PROJ's path (``vertical.use_grids``).
     """
+    given = src_srs
     src_srs, src_nodata = crs.horizontal_crs(), NODATA
     foreign = _foreign_source(sources[0]) if sources else None
     if foreign is not None:
         src_srs, src_nodata = foreign
+    # Only a source named in another datum is converted vertically (ADR 0145). Others
+    # are warped to the horizontal CRS alone: a 2D source to the compound CRS reads as
+    # ellipsoidal heights once PROJ finds the geoid grid, and loses the geoid height
+    # (Basel: -49 m after the Swiss conversion had put the grids on PROJ's path).
+    dst_srs = crs.horizontal_crs()
+    if given is not None:  # ADR 0145: a compound CRS to convert from, datum included
+        src_srs, dst_srs = given, crs.region().processing_crs
+    # Warp into a virtual raster, then write the COG tagged with the build's compound CRS
+    # (a label only, no transform), as the DEM and DSM have always been tagged.
     opts = gdal.WarpOptions(
-        format="COG",
+        format="VRT",
         outputBounds=bounds,
         xRes=res,
         yRes=res,
         srcSRS=src_srs,
-        dstSRS=crs.region().processing_crs,
+        dstSRS=dst_srs,
         outputType=gdal.GDT_Float32,
         resampleAlg="bilinear",
         srcNodata=src_nodata,
         dstNodata=NODATA,
         multithread=True,
-        creationOptions=["COMPRESS=LZW", "PREDICTOR=3", "BLOCKSIZE=512", "OVERVIEWS=NONE"],
     )
     with remote_reads():
-        ds = gdal.Warp(str(dest), sources, options=opts)
+        # gdalwarp -of VRT reads only its first source: mosaic several first (same CRS)
+        src: Any = sources
+        if len(sources) > 1:
+            src = gdal.BuildVRT(
+                "",
+                sources,
+                options=gdal.BuildVRTOptions(resolution="highest", srcNodata=src_nodata),
+            )
+            if src is None:
+                raise RuntimeError(f"gdal.BuildVRT failed for {dest.name}")
+        vrt = gdal.Warp("", src, options=opts)
+        if vrt is None:
+            raise RuntimeError(f"gdal.Warp failed for {dest.name}")
+        ds = gdal.Translate(
+            str(dest),
+            vrt,
+            format="COG",
+            outputSRS=crs.region().processing_crs,
+            creationOptions=["COMPRESS=LZW", "PREDICTOR=3", "BLOCKSIZE=512", "OVERVIEWS=NONE"],
+        )
     if ds is None:
-        raise RuntimeError(f"gdal.Warp failed for {dest.name}")
-    ds = None
+        raise RuntimeError(f"gdal.Translate failed for {dest.name}")
+    ds = vrt = src = None
 
 
 def _foreign_source(path: str) -> tuple[str, float] | None:

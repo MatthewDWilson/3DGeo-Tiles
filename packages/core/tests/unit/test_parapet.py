@@ -135,8 +135,9 @@ def test_the_stage_draws_it_only_for_a_look_with_a_parapet(monkeypatch) -> None:
     assert stage._parapet_parts(plain, mesh, None, None, stats) is None and stats == []
     # the far tiles pass no list: nothing is drawn or counted there
     assert stage._parapet_parts(castle, mesh, None, None, None) is None
-    pos, nrm = stage._parapet_parts(castle, mesh, None, None, stats)
+    pos, nrm, rgba = stage._parapet_parts(castle, mesh, None, None, stats)
     assert pos.shape == nrm.shape and len(pos) == 3 * stats[0]["triangles"] > 0
+    assert rgba.shape == (len(pos), 4)
     assert stats[0]["feature_id"] == "building:2"
     assert pos[:, 2].max() == pytest.approx(9.0)
     assert np.allclose(np.linalg.norm(nrm, axis=1), 1.0)
@@ -167,3 +168,112 @@ def test_fingerprint_flag_covers_pack_and_generic_landmarks(
     flag = style_mod.Style.pack_has_parapet.func
     assert flag(SimpleNamespace(pack_id="tst", pack_sha256="x", pack_auto=False)) is want
     assert flag(SimpleNamespace(pack_id=None, pack_sha256=None, pack_auto=False)) is False
+
+
+def test_plain_form_is_an_upstand_with_a_coping_on_every_run() -> None:
+    """ADR 0138: no merlons whatever the run length; the coping's triangles come last,
+    5 cm thick and 5 cm out past each face, and the whole is still ``height_m`` high."""
+    mesh = block(20.0, 10.0, 6.0)
+    spec = {"form": "plain", "height_m": 0.9, "thickness_m": 0.3}
+    tris, st = pp.parapet_triangles(mesh, box(0, 0, 20, 10), spec)
+    assert st["runs"] == st["plain"] == 4 and st["merlons"] == 0 and not st["capped"]
+    assert st["triangles"] == len(tris) == 4 * pp.COPED_TRIANGLES
+    assert st["coping_triangles"] == 4 * 10
+    wall, cap = tris[: -st["coping_triangles"]], tris[-st["coping_triangles"] :]
+    assert wall[..., 2].min() == pytest.approx(6.0)
+    assert wall[..., 2].max() == pytest.approx(6.9 - pp.COPING_M)
+    assert cap[..., 2].min() == pytest.approx(6.9 - pp.COPING_M)
+    assert cap[..., 2].max() == pytest.approx(6.9)
+    # the coping oversails the wall line by 5 cm; the upstand does not
+    assert wall[..., 0].min() == pytest.approx(0.0) and wall[..., 1].min() == pytest.approx(0.0)
+    assert cap[..., 0].min() == pytest.approx(-pp.COPING_M)
+    assert cap[..., 1].max() == pytest.approx(10.0 + pp.COPING_M)
+    # every face looks away from the middle of its own box
+    for part in (wall.reshape(4, -1, 3, 3), cap.reshape(4, -1, 3, 3)):
+        for b in part:
+            c = b.reshape(-1, 3).mean(axis=0)
+            n = np.cross(b[:, 1] - b[:, 0], b[:, 2] - b[:, 0])
+            assert (np.einsum("ij,ij->i", n, b.mean(axis=1) - c) > 0).all()
+    # deterministic
+    again, _ = pp.parapet_triangles(mesh, box(0, 0, 20, 10), spec)
+    assert np.array_equal(tris, again)
+
+
+def test_plain_form_over_the_cap_loses_copings_then_short_runs(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    mesh = block(20.0, 10.0, 6.0)
+    spec = {"form": "plain"}
+    monkeypatch.setattr(pp, "MAX_TRIANGLES", 4 * pp.COPED_TRIANGLES - 1)
+    tris, st = pp.parapet_triangles(mesh, box(0, 0, 20, 10), spec)
+    assert st["capped"] and st["coping_triangles"] == 0 and st["runs"] == 4
+    assert len(tris) == 4 * pp.PLAIN_TRIANGLES
+    monkeypatch.setattr(pp, "MAX_TRIANGLES", 2 * pp.PLAIN_TRIANGLES)
+    tris, st = pp.parapet_triangles(mesh, box(0, 0, 20, 10), spec)
+    assert st["runs"] == 2 and st["length_m"] == 40.0  # the two long sides
+
+
+def test_crenellated_output_is_unchanged_by_the_plain_form() -> None:
+    mesh = block(20.0, 10.0, 6.0)
+    tris, st = pp.parapet_triangles(mesh, box(0, 0, 20, 10), {"form": "crenellated"})
+    assert "coping_triangles" not in st and st["merlons"] > 0
+    assert tris[..., 0].min() == pytest.approx(0.0)  # nothing oversails
+    assert pp.PARAPET_VERSION == "2"
+
+
+def test_a_plain_parapet_is_drawn_with_its_coping_in_the_trim_tone(monkeypatch) -> None:
+    """ADR 0138: the coping (the last coping_triangles) takes the look's trim tone."""
+    from three_dgeo_tiles.buildings import stage
+
+    monkeypatch.setattr(stage, "nztm_to_enu", lambda xyz, anchor, tf: np.asarray(xyz))
+    mesh = block(20.0, 10.0, 8.0)
+    shop = {
+        "feature_id": "building:3",
+        "facade_rgba": [200, 100, 50, 255],
+        "style_choices": {"parapet": {"form": "plain", "height_m": 0.8,
+                                      "trim": {"colour": "#102030"}}},
+    }  # fmt: skip
+    stats: list[dict] = []
+    pos, _nrm, rgba = stage._parapet_parts(shop, mesh, None, None, stats)
+    coping = stats[0]["coping_triangles"]
+    assert coping > 0 and stats[0]["merlons"] == 0
+    assert (rgba[: len(pos) - 3 * coping, :3] == [200, 100, 50]).all()
+    assert (rgba[len(pos) - 3 * coping :, :3] == [0x10, 0x20, 0x30]).all()
+
+
+def test_a_template_draws_its_looks_parapet_by_share(monkeypatch) -> None:
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from three_dgeo_tiles.buildings import stage
+
+    looks = {"shop": [{"id": "s", "parapet": {"form": "plain", "share": 0.5}}],
+             "house": [{"id": "h"}]}  # fmt: skip
+    monkeypatch.setattr(stage, "building_pack", lambda pid, sha: {"looks": looks})
+    style = SimpleNamespace(
+        pack_id="p", pack_sha256="x", rng=lambda name: np.random.default_rng(abs(hash(name)) % 97)
+    )
+    got = [stage.template_parapet(style, {"look": "s"}, f"b:{i}") for i in range(200)]
+    drawn = [g for g in got if g is not None]
+    assert 60 < len(drawn) < 140 and all(g == {"form": "plain"} for g in drawn)
+    assert stage.template_parapet(style, {"look": "h"}, "b:1") is None
+    # a landmark's parapet is recorded already and always drawn: left alone here
+    assert stage.template_parapet(style, {"look": "s", "look_by": "landmark"}, "b:1") is None
+
+
+def test_the_schema_and_a_use_entry_override() -> None:
+    import json
+
+    import jsonschema
+
+    from three_dgeo_tiles.buildings import packs
+
+    schema = json.loads((packs.LIBRARY_DIR / "pack.schema.json").read_text(encoding="utf-8"))
+    pdef = {**schema["$defs"]["parapet"], "$defs": schema["$defs"]}
+    jsonschema.validate({"form": "plain", "share": 0.4, "height_m": 0.8}, pdef)
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate({"form": "plain", "merlon_m": 1.0}, pdef)
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate({"form": "plain", "share": 1.5}, pdef)
+    assert "parapet" in schema["$defs"]["shared_look"]["properties"]

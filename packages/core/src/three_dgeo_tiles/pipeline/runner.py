@@ -106,6 +106,24 @@ class BuildContext:
             return None
         return found[0]
 
+    def entries_by_role(self, role: str, *, required: bool = True) -> list[LockEntry]:
+        """Every lock entry with ``role``: observed sources first, then modelled ones
+        (``version.modelled``, ADR 0097), each group by source id (ADR 0145: a national
+        source over the global fallback). At most one of each kind."""
+        found = [e for e in self.lock.entries if e.role == role]
+        if not found and required:
+            raise StageError(f"lock has no source with role {role!r}")
+
+        def modelled(e: LockEntry) -> bool:
+            return (e.version or {}).get("modelled") is True
+
+        found.sort(key=lambda e: (modelled(e), e.source_id))
+        for kind in (False, True):
+            if sum(modelled(e) is kind for e in found) > 1:
+                what = "modelled" if kind else "observed"
+                raise StageError(f"lock has more than one {what} source with role {role!r}")
+        return found
+
     def asset_file(self, entry: LockEntry, index: int = 0) -> Path:
         """The cached file of a locked asset, after checking its sha256 against the lock.
 
