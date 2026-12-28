@@ -267,9 +267,9 @@ def _cross(a: F, b: F) -> F:
 _CARD_UV_UP = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]])
 
 
-#: A drawn card stops this share short of the image's top. Textures repeat, so at the very
+#: Every card stops this share short of the image's top. Textures repeat, so at the very
 #: top the viewer blends in the image's bottom row, the opaque foot, and small prints of
-#: it hang above the plant like dashes. The first fifteen tufts are locked without it.
+#: it hang above the plant like dashes.
 TIP_INSET = 0.02
 
 
@@ -423,14 +423,13 @@ def tuft(name: str, seed: int | None = None) -> Model:
     _leaves(b, rng, f, f"leaves_grass_{sp}", rng.uniform(0.0, math.pi))
     if f.heads:
         _heads(b, rng, f, f"flower_{sp}" if f.seasonal else f"heads_grass_{sp}")
-    if sp in BLADES:
-        for part in b.parts.values():
-            part[2][:] = [np.maximum(uv, [0.0, TIP_INSET]) for uv in part[2]]
     for _ in range(f.flower_cards):  # flowers along the top fifth of the stalks
         az = rng.uniform(0.0, 2 * math.pi)
         y = f.head_height_m * rng.uniform(0.78, 0.95)
         d = _unit(_horizontal(az) + UP * 0.3)
         card(b, f"flower_{sp}", UP * y, d, _horizontal(az + math.pi / 2), 0.25, 0.12)
+    for part in b.parts.values():
+        part[2][:] = [np.maximum(uv, [0.0, TIP_INSET]) for uv in part[2]]
     return b.model(name, "generated (grass_models)")
 
 
