@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "nzl-canterbury",
- "version": "0.3.1",
+ "version": "0.4.0",
  "region": "nzl-canterbury",
  "name": "Canterbury, New Zealand",
  "description": "Christchurch, the Canterbury plains and their towns: single-storey brick-and-tile and weatherboard houses under steel or tile roofs, a largely rebuilt low- and mid-rise centre, and steel-clad sheds.",
@@ -11,7 +11,7 @@
   "measured": [
    "Sizes and roof colours from the Christchurch and Kaiapoi products (scripts/catalogue/building_style_stats.py)."
   ],
-  "note": "House wall and roof material shares come from a BRANZ survey of 314 greater Christchurch houses. Most colours, windows, doors, porches, plans, the dark shares and every non-residential look are the compiler's judgement. The owner has seen version 0.1.0; the looks added in 0.2.0 have not been checked by a person. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-CANTERBURY.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "House wall and roof material shares come from a BRANZ survey of 314 greater Christchurch houses. Most colours, windows, doors, porches, plans, the dark shares and every non-residential look are the compiler's judgement. The owner has seen version 0.1.0; the looks added in 0.2.0 have not been checked by a person. Wall and roof colours of the commoner looks were then checked against 13 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NZL-CANTERBURY.md); the other colours are still judgement. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Plain parapets (ADR 0138, library trial): shares and heights for brick and rendered shops, block shops, precast retail boxes and walk-up flats are the compiler's judgement from photographs of central Christchurch and Canterbury towns, where Victorian and Edwardian shop fronts and tilt-slab retail boxes commonly hide their roofs behind a parapet."
  },
  "looks": {
   "detached_house": [
@@ -148,11 +148,23 @@
    },
    {
     "use": "rendered-block",
-    "weight": 0.2
+    "weight": 0.2,
+    "parapet": {
+     "form": "plain",
+     "share": 0.5,
+     "height_m": 0.6,
+     "thickness_m": 0.2
+    }
    },
    {
     "use": "brick-walk-up",
-    "weight": 0.12
+    "weight": 0.12,
+    "parapet": {
+     "form": "plain",
+     "share": 0.4,
+     "height_m": 0.6,
+     "thickness_m": 0.25
+    }
    },
    {
     "use": "dark-clad-apartments",
@@ -168,17 +180,35 @@
    {
     "use": "intl-precast-retail-box",
     "weight": 0.25,
-    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Wall materials: literature (national BRANZ surveys of new non-residential buildings) and judgement. Version 0.2.0: weight 0.25 (survey's judged precast share)."
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Wall materials: literature (national BRANZ surveys of new non-residential buildings) and judgement. Version 0.2.0: weight 0.25 (survey's judged precast share).",
+    "parapet": {
+     "form": "plain",
+     "share": 0.7,
+     "height_m": 0.9,
+     "thickness_m": 0.2
+    }
    },
    {
     "use": "rendered-shop",
     "weight": 0.22,
-    "note": "The footpath veranda is given as a full-width canopy 3 m deep, hung from the front wall below the parapet."
+    "note": "The footpath veranda is given as a full-width canopy 3 m deep, hung from the front wall below the parapet.",
+    "parapet": {
+     "form": "plain",
+     "share": 0.8,
+     "height_m": 1.0,
+     "thickness_m": 0.25
+    }
    },
    {
     "use": "brick-shop",
     "weight": 0.15,
-    "note": "The footpath veranda is given as a full-width veranda on posts, 3 m deep, at first-floor level."
+    "note": "The footpath veranda is given as a full-width veranda on posts, 3 m deep, at first-floor level.",
+    "parapet": {
+     "form": "plain",
+     "share": 0.9,
+     "height_m": 1.2,
+     "thickness_m": 0.3
+    }
    },
    {
     "use": "intl-glazed-showroom",
@@ -198,7 +228,13 @@
    {
     "use": "block-shop",
     "weight": 0.1,
-    "note": "A row of three to five shops with a shared cantilevered canopy over the footpath."
+    "note": "A row of three to five shops with a shared cantilevered canopy over the footpath.",
+    "parapet": {
+     "form": "plain",
+     "share": 0.6,
+     "height_m": 0.6,
+     "thickness_m": 0.2
+    }
    }
   ],
   "commercial_midrise": [

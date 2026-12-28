@@ -2,6 +2,54 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.237.0] — 2026-12-28
+
+- Roof overhangs on template buildings (ADR 0115 amendment; owner, hub #65, 28 Dec 12:02Z). A template building's roof now reaches past its walls by its look's `roof.eaves_m`, at most a third of the building's depth, drawn as roof-plane strips at the eaves and verges. There is none at a party wall (an edge whose middle half comes within 0.5 m of another footprint) and none on flat or sawtooth roofs. `reconstruction_params.template` records `overhang_m` and each edge's kind (eaves, verge, party, none). Drawing only: the city model is unchanged. Builds with a style pack rebuild the buildings stage once (template version 3). Basel (`--style auto`): 1,115 templates, median overhang 0.3 m.
+
+## [0.236.0] — 2026-12-29
+
+- Plinth band (workstream H, ADR 0148; asked for by the workstream I agent): a style look's `base` is now drawn, as a band of its own colour along the foot of each wall, under the windows, stopping at the door and skipping party walls. The colour is recorded per building in `style_choices` (`base`), drawn from the look's palette on its own stream. Drawing only, in textured near tiles; default products are unchanged. Builds with a style pack rebuild the buildings stage once.
+
+## [0.235.0] — 2026-12-29
+
+- Plain parapets, first trial pack (workstream I; ADR 0138 step 3). Building style library 0.41.0:
+  - `nzl-canterbury` 0.4.0 gives a share of six shop and apartment looks' template buildings a plain parapet: brick shops 90%, rendered shops 80%, precast retail boxes 70%, block shops 60%, rendered blocks 50%, brick walk-ups 40%, 0.6–1.2 m high.
+  - Set on the pack's `use` entries, so national and shared looks and other packs are unchanged.
+  - Only builds with this pack change, and only buildings without LiDAR.
+
+## [0.234.0] — 2026-12-29
+
+- Plain parapets on class looks (ADR 0138 step 2; owner, hub #65, 28 Dec 11:59Z). Building style library 0.40.0: a look's `parapet.form` may be `plain`, a low wall above a flat roof's edge with a 5 cm coping in the look's trim tone (procgen's renderer, 0.229.0); `parapet.share` (0–1) gives the share of buildings with the look that get one, drawn from a new `<feature_id>/pack-parapet` stream, and a `use` entry may override the shared look's parapet key by key. Plain parapets are drawn on template buildings only, never on LiDAR-measured roofs or official 3D buildings, whose measured height already includes any parapet. No pack uses them yet (styles' trial is #281), so no product changes.
+
+## [0.233.0] — 2026-12-29
+
+- Partial LiDAR (ADR 0145): a profile may list an observed national source and the modelled global fallback for the same height role. The prepare stage converts the national source's height system with PROJ's grid (probed in every worker), blends the two DEMs and DSMs across a 50 m strip at the seam, and stops the build when the median step is over 5 m (a datum error). The national LiDAR is reprojected; the modelled points are used only outside the observed footprint. Buildings, trees and canopy are labelled measured or modelled (`height_source`) by where they stand. Basel tripoint now uses swisstopo's LiDAR, terrain and surface over the global sources: 1,847 buildings with measured roof shapes, where it had none. Same-datum sources are now warped to the horizontal CRS only, so turning the grids on can no longer shift them by the geoid height. Street widths are measured only where every ground model is fine enough. Other sites build as before.
+
+## [0.232.0] — 2026-12-29
+
+- Steep farmhouse roofs and complete eaves (workstream I; hub #65). Building style library 0.39.0:
+  - **Roof height:** Black Forest (`deu-southwest`) and Bernese and Emmental (`che-mittelland`) farm buildings may rise 10 m and 9 m above the eaves before their pitch is lowered, and Black Forest houses 8 m, so their 42–50° roofs survive on deep footprints;
+  - **Eaves:** the last five looks without an overhang value get one;
+  - **Docs:** `docs/ADD-A-STYLE-PACK.md` explains both fields.
+
+  Only buildings without LiDAR, built with these packs, change.
+
+## [0.231.0] — 2026-12-28
+
+- Test: the exporter's crown-normal check (`test_crown_normals_export.py`) now also asserts that its rule equals `needles.crown_normals` on the shared sphere fixture (blend 1, 0.5 and 0), so the EZ-Tree export path and the generated forms cannot drift apart. No output changes.
+
+## [0.230.0] — 2026-12-28
+
+- Needle forms, steps 1 and 2 (owner, hub #65, 28 Dec 03:42Z). The generated tree forms get the building blocks for fine needles: `needles.strands` (two-triangle strands along a shoot, v from base to tip, for m12's strand textures), `needles.cross_cluster` (crossed cards) and `needles.crown_normals` (leaf normals turned out from the crown centre, so a crown shades as one volume). A `models.json` entry may set `foliage_normals` (`{"mode": "crown", "blend": b}`): the build applies it to a generated model, and for an exported one checks that the export already applied the same mode and blend (the 0.228.0 exporter records it), so it is never applied twice. `build_model` now loads every library model for the vegetation stage and the gallery alike. No model sets the field yet: no output changes.
+
+## [0.229.0] — 2026-12-28
+
+- Parapet renderer: the plain form of ADR 0138 (workstream H). A look's `parapet.form: plain` draws every level wall top as a full-height upstand with a coping, a 5 cm slab standing 5 cm out past each face; the coping's triangles come last so the stage can colour them as trim. Over the triangle cap the copings go first, then the shortest runs. Crenellated parapets are unchanged. Nothing draws the plain form until the stage accepts it (the Phase 2 agent's step 2), so no product's content changes; builds with a style pack rebuild the buildings stage once (`PARAPET_VERSION` 2).
+
+## [0.228.0] — 2026-12-28
+
+- Crown-centred leaf normals in the EZ-Tree exporter (the fine-needle form; owner, hub #65). An overrides file may ask for `_foliage_normals` (`"crown"` or `{"mode": "crown", "blend": b}`), and the exporter then writes leaf normals turned towards the unit vector from the leaf-vertex centroid, the same rule as the generated forms' `needles.crown_normals`, so a crown shades as one volume instead of as flat cards. The export meta records `foliage_normals` with `applied: true`, so the library build does not apply it twice. Without the key, the output is byte-identical (checked on `larix_medium`). A shared sphere-fixture test runs the exporter's `crown_normals.mjs` against the rule at 1e-6; it is skipped where node is not installed. No library model changes.
+
 ## [0.227.0] — 2026-12-28
 
 - Style library 0.38.0: optional `no_lidar.<class>.max_ridge_rise_m` raises the ridge cap for a class whose deep buildings keep steep roofs, such as Black Forest and Emmental farmhouses (ADR 0115 ridge cap; workstream I fills it from the survey).

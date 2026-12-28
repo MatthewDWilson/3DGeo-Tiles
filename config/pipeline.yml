@@ -255,6 +255,12 @@ prepare:            # plan §6.2
   raster_pad_m: 256   # DEM/DSM extent: AOI + halo + pad, aligned to integer metres
   dem_res_m: 1.0
   nodata_max_share: 0.005
+  # ADR 0145: an observed height source over the modelled fallback is blended across
+  # this strip inside the edge of its data; a median step along the seam above
+  # seam_max_step_m stops the build as a probable datum error (geoid-sized; smaller
+  # datum errors are caught by the per-process probe; Basel's real bias is 1.42 m).
+  seam_blend_m: 50.0
+  seam_max_step_m: 5.0
   ortho:
     res_m: 0.16       # 4x overview of the 0.04 m source: only overview bytes are read
     resampling: cubic
