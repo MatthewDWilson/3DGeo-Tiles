@@ -181,6 +181,10 @@ FLOWER_KINDS: frozenset[str] = frozenset(
         "paspalum",
         "pingao",
         "spinifex",
+        # garden shrubs (shrub_models)
+        "bougainvillea",
+        "hibiscus",
+        "oleander",
     }
 )
 #: The emissive term of a flower material, as a share of its own texture
@@ -1176,6 +1180,15 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "pingao_flowering",
         "spinifex",
         "spinifex_flowering",
+    ),
+    # garden shrubs and succulent rosettes (hub #65, 28 Dec 2026)
+    "shrub_models": (
+        "agave_americana",
+        "agave_attenuata",
+        "aloe_maculata",
+        "bougainvillea",
+        "hibiscus",
+        "oleander",
     ),
 }
 

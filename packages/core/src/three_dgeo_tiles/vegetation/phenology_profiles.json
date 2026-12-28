@@ -1798,6 +1798,84 @@
     "notes": "window from the report (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
    },
    "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-bougainvillea": {
+   "genus": "",
+   "group": "Bougainvillea glabra flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on warm-climate shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#B5309A",
+    "start": -112,
+    "end": 162,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "magenta papery bracts in sprays at the cane ends",
+    "notes": "window from the report for Tucson and Phoenix, counted from the summer solstice; the report's New Zealand and Mediterranean windows are shorter; colour ESTIMATE from photos"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-hibiscus": {
+   "genus": "",
+   "group": "Hibiscus rosa-sinensis flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on warm-climate shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#CF1F2B",
+    "start": -112,
+    "end": 162,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "single red flowers with a long column",
+    "notes": "window from the report for Tucson and Phoenix, counted from the summer solstice; the report's New Zealand and Mediterranean windows are shorter; colour ESTIMATE from photos"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-oleander": {
+   "genus": "",
+   "group": "Nerium oleander flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on warm-climate shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#E889A6",
+    "start": -81,
+    "end": 71,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "pink clusters at the branch ends",
+    "notes": "window from the report for Tucson and Phoenix, counted from the summer solstice; the report's New Zealand and Mediterranean windows are shorter; colour ESTIMATE from photos"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
   }
  },
  "genera": {

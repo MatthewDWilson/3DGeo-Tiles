@@ -12229,6 +12229,202 @@
    "status": "own",
    "seed": 918,
    "height_m": 0.4
+  },
+  "agave_americana": {
+   "genus": "Agave",
+   "species": [
+    "Agave americana"
+   ],
+   "family": "Asparagaceae",
+   "form": "succulent_rosette",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.rosette('agave_americana')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_agave_americana.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1004,
+   "height_m": 1.2
+  },
+  "agave_attenuata": {
+   "genus": "Agave",
+   "species": [
+    "Agave attenuata"
+   ],
+   "family": "Asparagaceae",
+   "form": "succulent_rosette",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.rosette('agave_attenuata')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_agave_attenuata.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1003,
+   "height_m": 0.8
+  },
+  "aloe_maculata": {
+   "genus": "Aloe",
+   "species": [
+    "Aloe maculata"
+   ],
+   "family": "Asphodelaceae",
+   "form": "succulent_rosette",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.rosette('aloe_maculata')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_aloe_maculata.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1005,
+   "height_m": 0.3
+  },
+  "bougainvillea": {
+   "genus": "Bougainvillea",
+   "species": [
+    "Bougainvillea glabra",
+    "Bougainvillea spectabilis",
+    "Bougainvillea buttiana"
+   ],
+   "family": "Nyctaginaceae",
+   "form": "arching_mound",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "North America",
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('bougainvillea')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_bougainvillea.png",
+    "flower_bougainvillea.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1001,
+   "height_m": 1.6
+  },
+  "hibiscus": {
+   "genus": "Hibiscus",
+   "species": [
+    "Hibiscus rosa-sinensis"
+   ],
+   "family": "Malvaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hibiscus')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hibiscus.png",
+    "flower_hibiscus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1002,
+   "height_m": 2.2
+  },
+  "oleander": {
+   "genus": "Nerium",
+   "species": [
+    "Nerium oleander"
+   ],
+   "family": "Apocynaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('oleander')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_oleander.png",
+    "flower_oleander.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1000,
+   "height_m": 2.6
   }
  },
  "ohia": {
