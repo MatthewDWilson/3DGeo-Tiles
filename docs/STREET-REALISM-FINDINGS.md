@@ -741,6 +741,14 @@ The companion document for building styles is `reference/building-styles/FINDING
   - How many balconies a building has follows one rule; the packs' free-text `kind` is not read.
   - The triangle cap was measured on a 500 m square of central Auckland: 23 buildings got balconies, 56 storeys fell back to the full-width form, the largest building used 1,820 of 2,000 triangles, and the largest tile grew 7.9%.
 
+### Gable ends (ADR 0146)
+
+- **What it does:** with a style pack, the wall above the eaves of a gable end is plain. Before, the window rows continued up into the gable and were cut by the roof line.
+- **Finding (Kaiapoi, Canterbury pack):** 3,154 of 4,642 buildings have a gable end that changed; 31,324 m² of wall became plain. On houses the piece of window in the apex is gone. On large buildings the rows that shrank towards the ridge are gone.
+- **Finding:** cutting exactly at the eaves left slit windows where the eaves fell inside a window row. The cut now goes on a storey line.
+- **Limitation:** the top full row can still run into the roof slope at its ends. A wall under a single slope is plain above its low end.
+- **Limitation:** default products are unchanged; the rule is on only with a style pack.
+
 ### Porches at the door (ADR 0143)
 
 - **What it does:** where a style pack's look names a canopy, porch, veranda or arcade, the building gets one on its door face: a flat slab, on posts or piers except for a canopy.

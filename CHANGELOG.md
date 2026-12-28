@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.228.0] — 2026-12-28 (provisional; renumbered at merge)
+
+- Gable ends without window rows above the eaves (workstream H, ADR 0146; asked for by the Phase 2 agent after the Basel test): with a style pack, the wall above the eaves of a gable end is plain in the textured near tiles, so a large gable no longer reads as a stepped pyramid and a house's gable no longer shows a piece of window in its apex. Each wall face has its own eaves, and the cut goes on a storey line. Drawing only; default products are unchanged. Builds with a pack rebuild the buildings stage once.
+
 ## [0.225.0] — 2026-12-28
 
 - A Greek islands building style pack (workstream I; the owner asked on hub #41 and #65). Building style library 0.37.0:
