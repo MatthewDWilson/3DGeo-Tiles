@@ -1,0 +1,2860 @@
+{
+ "format": 1,
+ "id": "fra-ile-de-france",
+ "version": "0.1.0",
+ "region": "fra-ile-de-france",
+ "name": "Île-de-France",
+ "description": "Paris's stone apartment buildings under zinc mansards, the inner suburbs' brick and millstone (meulière) houses, rendered pavillons under clay tile in the outer ring, post-war estates and the towers of La Défense.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/FRA.md",
+  "confidence": "medium",
+  "note": "Insee census 2023 for FR-IDF (fra-40, fra-41): 6,140,783 dwellings, 16.2% of France; 25.0% houses and 73.3% flats (France 54.7% and 44.3%). Houses are 0.8% of Paris's dwellings, 10.6-22.1% in the inner ring and 40.4-55.2% in the outer ring, which holds 74% of the region's houses. 31.4% of Paris's flats predate 1919. Paris roofs by area (Apur aerial survey 2022): zinc or undetermined 78%, mineral 12%, tile 7%, planted 3%. Render, meulière, brick and joinery colours come from the Chevreuse park chart (RAL Design codes converted to hex) and the Maisons-Alfort chart (swatches read from the PDF); which colour goes with which look, and every material share outside Paris, are the compiler's judgement, not yet checked against photographs."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "fra-idf-pavillon",
+    "label": "Rendered pavillon under clay tile",
+    "weight": 0.34,
+    "eras": "1950-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f1e0d1",
+       "weight": 0.22
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8c4a1",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.16
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "shutters": 0.6,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.75,
+      "concrete_tile": 0.15,
+      "plain_clay_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "fra-idf-meuliere",
+    "label": "Millstone (meulière) house with brick dressings, 1880-1939",
+    "weight": 0.14,
+    "eras": "1880-1939",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#b08a5f",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b17864",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a07a52",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#9f553a"
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.9,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.4,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "plain_clay_tile": 0.2,
+      "slate": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 8.5,
+     "roof_form": "gable",
+     "pitch_deg": 42.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "fra-idf-pavillon-recent",
+    "label": "Recent L-plan pavillon",
+    "weight": 0.18,
+    "eras": "1980-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1e0d1",
+       "weight": 0.22
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8c4a1",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.16
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "shutters": 0.3,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "concrete_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 8.5,
+     "roof_form": "gable",
+     "pitch_deg": 35.0,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.5
+     ]
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "fra-idf-maison-village",
+    "label": "Old rendered village house (outer ring)",
+    "weight": 0.12,
+    "eras": "pre-1946",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f1e0d1",
+       "weight": 0.22
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8c4a1",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.16
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.6,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 45.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.8,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "fra-idf-maison-pierre",
+    "label": "Limestone village house (Vexin, Brie)",
+    "weight": 0.1,
+    "eras": "pre-1914",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#d9cdb0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b59d86",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.32,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.7,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.7,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 45.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.8,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "fra-idf-pavillon-ardoise",
+    "label": "Rendered pavillon under slate",
+    "weight": 0.06,
+    "eras": "1950-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1e0d1",
+       "weight": 0.22
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8c4a1",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.16
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "shutters": 0.5,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.75,
+      "fibre_cement": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a6066",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d838c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 8.5,
+     "roof_form": "gable",
+     "pitch_deg": 45.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "fra-idf-pavillon-brique",
+    "label": "Brick pavillon (inner suburbs)",
+    "weight": 0.06,
+    "eras": "1950-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9f553a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b5583a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ce9977",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "shutters": 0.6,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.8,
+      "slate": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "fra-idf-maison-de-ville",
+    "label": "Rendered town house",
+    "weight": 0.3,
+    "eras": "1850-1950",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1e0d1",
+       "weight": 0.22
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8c4a1",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.16
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.55,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.6,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "slate": 0.15,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "fra-idf-maisons-en-bande",
+    "label": "Estate row house",
+    "weight": 0.3,
+    "eras": "1965-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f1e0d1",
+       "weight": 0.22
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8c4a1",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.16
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "shutters": 0.4,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.07
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.75,
+      "concrete_tile": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 32.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 0.8,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "fra-idf-maison-de-bourg",
+    "label": "Village street house in limestone",
+    "weight": 0.15,
+    "eras": "pre-1914",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9cdb0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b59d86",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.55,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.6,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.7,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "fra-idf-maison-brique",
+    "label": "Brick town house (inner suburbs)",
+    "weight": 0.12,
+    "eras": "1870-1940",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9f553a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b5583a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ce9977",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.55,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.07
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "slate": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.5,
+     "depth_m": 9.5,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.4,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "fra-idf-maison-meuliere",
+    "label": "Millstone semi-detached house",
+    "weight": 0.13,
+    "eras": "1880-1939",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#b08a5f",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b17864",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a07a52",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#9f553a"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.55,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.6,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.8,
+      "slate": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.5,
+     "width_share": 0.2
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "fra-idf-haussmannien",
+    "label": "Haussmann-type stone building under a zinc mansard",
+    "weight": 0.2,
+    "eras": "1850-1914",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e3d6bd",
+       "weight": 0.55
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d8c9ab",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.0,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.3,
+     "storey_m": 3.3,
+     "width": 0.48,
+     "height": 0.66,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.2,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.7,
+      "slate": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a9096",
+       "weight": 0.55
+      },
+      {
+       "colour": "#a9a7a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6f757b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "balcony": {
+     "share": 0.35,
+     "kind": "continuous iron balcony on the second and fifth floors"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 18.0,
+     "depth_m": 13.0,
+     "roof_form": "mansard",
+     "pitch_deg": 70.0
+    }
+   },
+   {
+    "id": "fra-idf-immeuble-faubourg",
+    "label": "Older rendered building of the faubourgs and inner suburbs",
+    "weight": 0.15,
+    "eras": "pre-1940",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e3d6bd",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9d6cf",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.3,
+     "storey_m": 3.1,
+     "width": 0.44,
+     "height": 0.58,
+     "sill_m": 0.7,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.5,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.5,
+      "clay_pantile": 0.3,
+      "slate": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a9096",
+       "weight": 0.55
+      },
+      {
+       "colour": "#a9a7a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6f757b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.15,
+     "kind": "small iron balconies"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 14.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "fra-idf-hbm",
+    "label": "Interwar brick social housing (HBM) on the Paris ring",
+    "weight": 0.1,
+    "eras": "1921-1939",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#b5583a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#ce9977",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9f553a",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "brick",
+     "height_m": 1.0,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.55,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "standing_seam": 0.3,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a9096",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f8f8a",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 30.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0,
+     "plan": "U",
+     "wing_m": [
+      10.0,
+      12.0
+     ]
+    }
+   },
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.2
+   },
+   {
+    "id": "fra-idf-residence-balcons",
+    "label": "Rendered block with balconies, flat roof",
+    "weight": 0.15,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d9d6cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e3d6bd",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.7,
+     "width": 0.6,
+     "height": 0.6,
+     "sill_m": 0.3,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a5560",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "gravel": 0.5,
+      "membrane": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8f8f8a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a5d61",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "continuous concrete balconies"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 34.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "fra-idf-residence-recente",
+    "label": "Recent block under zinc or a flat roof",
+    "weight": 0.2,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e3d6bd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d9d6cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59e",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.45,
+     "height": 0.68,
+     "sill_m": 0.2,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.7
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.45,
+      "membrane": 0.35,
+      "green_roof": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a9096",
+       "weight": 0.55
+      },
+      {
+       "colour": "#a9a7a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6f757b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "projecting balconies and loggias"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 26.0,
+     "depth_m": 14.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.12
+    }
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "fra-idf-commerce-enduit",
+    "label": "Rendered shop house",
+    "weight": 0.25,
+    "eras": "pre-1950",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1e0d1",
+       "weight": 0.22
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8c4a1",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.16
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.55,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.5,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "standing_seam": 0.3,
+      "slate": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0
+    }
+   },
+   {
+    "id": "fra-idf-commerce-pierre",
+    "label": "Stone-fronted shop house",
+    "weight": 0.15,
+    "eras": "pre-1914",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e3d6bd",
+       "weight": 0.55
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d8c9ab",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.1,
+     "width": 0.42,
+     "height": 0.56,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.3,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.6,
+      "slate": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a9096",
+       "weight": 0.55
+      },
+      {
+       "colour": "#a9a7a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6f757b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 8.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.1
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "fra-idf-immeuble-commercial",
+    "label": "Stone-fronted commercial building under zinc",
+    "weight": 0.3,
+    "eras": "1850-1930",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e3d6bd",
+       "weight": 0.55
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d8c9ab",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.2,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.6,
+     "width": 0.55,
+     "height": 0.66,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.2,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.7,
+      "slate": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a9096",
+       "weight": 0.55
+      },
+      {
+       "colour": "#a9a7a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6f757b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 24.0,
+     "depth_m": 16.0,
+     "roof_form": "mansard",
+     "pitch_deg": 70.0
+    }
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.3
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.05
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.45
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.35
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-rainscreen-tower",
+    "weight": 0.1
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.34
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.12
+   },
+   {
+    "id": "fra-idf-usine-brique-sheds",
+    "label": "Brick works with a north-light roof",
+    "weight": 0.14,
+    "eras": "1880-1960",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5583a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 4.0,
+     "storey_m": 6.0,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 1.5,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      4
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.4
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6f757b",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 30.0,
+     "roof_form": "sawtooth",
+     "pitch_deg": 25.0
+    }
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "fra-idf-ferme",
+    "label": "Limestone courtyard farm (Beauce, Brie, Vexin)",
+    "weight": 0.3,
+    "eras": "pre-1914",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#d9cdb0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b59d86",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.5,
+     "storey_m": 2.8,
+     "width": 0.26,
+     "height": 0.45,
+     "sill_m": 0.95,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.7,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 18.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 45.0
+    }
+   },
+   {
+    "id": "fra-idf-grange",
+    "label": "Stone barn under tile",
+    "weight": 0.2,
+    "eras": "pre-1914",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#d9cdb0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b59d86",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.7
+      },
+      {
+       "colour": "#5a5d61",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.5,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "plain_clay_tile": 0.3,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    }
+   },
+   {
+    "id": "fra-idf-ferme-enduite",
+    "label": "Rendered farmhouse",
+    "weight": 0.1,
+    "eras": "pre-1940",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f1e0d1",
+       "weight": 0.22
+      },
+      {
+       "colour": "#ece1cf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e0c1a4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8c4a1",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.16
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.5,
+     "storey_m": 2.8,
+     "width": 0.26,
+     "height": 0.45,
+     "sill_m": 0.95,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.3,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "plain_clay_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c4a33",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 42.0,
+     "plan": "U",
+     "wing_m": [
+      8.0,
+      18.0
+     ]
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.32
+   },
+   {
+    "id": "fra-idf-hangar-bois",
+    "label": "Timber-clad shed",
+    "weight": 0.08,
+    "eras": "1980-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b5a48",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a948a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "concrete_block",
+     "height_m": 1.5,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 6.0,
+     "storey_m": 5.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a5d61",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.4
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.5,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9a94",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6f757b",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 36.0,
+     "depth_m": 20.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.4,
+    "2": 0.6
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.68,
+    "hip": 0.28,
+    "flat": 0.04
+   },
+   "pitch_deg": [
+    30,
+    45
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.1,
+    "2": 0.65,
+    "3": 0.25
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "gable": 0.9,
+    "hip": 0.03,
+    "flat": 0.07
+   },
+   "pitch_deg": [
+    32,
+    45
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "4": 0.15,
+    "5": 0.2,
+    "6": 0.25,
+    "7": 0.15,
+    "8": 0.1,
+    "10": 0.1,
+    "12": 0.05
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.5,
+    "gable": 0.2,
+    "hip": 0.3
+   },
+   "pitch_deg": [
+    25,
+    45
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.5,
+    "2": 0.2,
+    "3": 0.3
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.5,
+    "gable": 0.45,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    6,
+    40
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "4": 0.2,
+    "5": 0.25,
+    "6": 0.3,
+    "7": 0.15,
+    "8": 0.1
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.8,
+    "hip": 0.2
+   },
+   "pitch_deg": [
+    30,
+    60
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 7.5,
+   "roof_forms": {
+    "gable": 0.65,
+    "flat": 0.3,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    6,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.6,
+    "2": 0.4
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "gable": 0.9,
+    "hip": 0.05,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.95,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  }
+ }
+}
