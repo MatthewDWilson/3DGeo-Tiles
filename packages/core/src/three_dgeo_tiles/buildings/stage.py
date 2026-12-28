@@ -1809,13 +1809,13 @@ class BuildingsStage:
             )
             tags_of = landmarks.tags_for(footprints, area_rows)
         # P2-57, ADR 0144: under ``--style auto`` each building's pack by where it stands
-        pieces = _boundary_pieces(ctx, style, feats) if style.pack_auto else []
+        bounds = _boundary_pieces(ctx, style, feats) if style.pack_auto else []
         pidx = geo_mod.library_index() if style.pack_auto else None
         points = {
             f: g.representative_point()
             for f, g in zip(gdf["feature_id"], gdf.geometry.values, strict=True)
         }
-        auto_of = geo_mod.assign(points, pieces, pidx) if pidx is not None else {}
+        auto_of = geo_mod.assign(points, bounds, pidx) if pidx is not None else {}
         pack_styles: dict[str, Style] = {}
 
         def style_by(auto: Mapping[str, Any] | None) -> Style:
@@ -2013,7 +2013,7 @@ class BuildingsStage:
             official, official_context, official_arch, strict=True
         ):
             o_auto = (
-                geo_mod.assign({"o": fp.representative_point()}, pieces, pidx)["o"]
+                geo_mod.assign({"o": fp.representative_point()}, bounds, pidx)["o"]
                 if pidx is not None
                 else None
             )

@@ -23,3 +23,8 @@ overrides: {}
 pipeline:
   prepare:
     ortho: {res_m: 2.0}   # a 10 m source: no finer ortho
+  buildings:
+    # A modelled surface (30 m GLO-30 and canopy height) cannot see buildings, so every
+    # footprint is "not observed"; build them from their neighbours and, with a pack,
+    # as the pack's typical building for the class (ADR 0115 step 3) instead of dropping.
+    unobserved: {mode: procedural}
