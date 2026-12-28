@@ -197,8 +197,8 @@ Where there is no LiDAR, the pipeline can model the ground and the trees from tw
 **What to expect.** This is much less accurate than LiDAR.
 - **Ground:** checked against LiDAR under forest at the two Amazon test sites, the median error was +3.4 m at one and −2.8 m at the other, with an RMSE of 6.5 m and 7.7 m.
 - **Trees:** tall forest comes out too low.
-- **Buildings:** a 30 m surface model can't show a building, so heights and roof shapes are estimated from the building's neighbours or its style.
-- **Labels:** heights measured on the modelled data have the `height_source` value `model`, so a user of the product can tell.
+- **Buildings:** a 30 m surface model can't show a building, so none of their heights or roof shapes is measured. They come from the building style pack, or are a standard 6 m block.
+- **Labels:** `height_source` is `procedural` for an estimated building, and `model` for a height measured on the modelled data, such as a tree's. A user of the product can tell them from surveyed heights.
 
 ### A site with no LiDAR
 
@@ -244,7 +244,17 @@ Copy a shipped example: `br-tapajos.yml` for forest, or the modelled sources of 
      buildings:
        unobserved: {mode: procedural}      # estimate buildings instead of leaving them out
    ```
-   Without `mode: procedural`, buildings that the data can't show are left out. `br-tapajos.yml` has further settings for closed forest.
+   Without `mode: procedural`, many buildings are left out, and the rest get heights that are only noise in the surface model. `br-tapajos.yml` has further settings for closed forest.
+5. **Build with `--style auto`,** in both `acquire` and `build` ([below](#choose-a-style)). Most buildings then get a typical height and roof for their region. With the default style they are all 6 m blocks.
+
+**A worked example.** We tested these steps on the centre of Emmendingen, a small town in Germany: about 0.5 km² with 801 buildings. Both builds passed QA.
+
+| Style | Median building height | Buildings with a pitched roof |
+|---|---|---|
+| default | 6.0 m (all the same) | None |
+| `--style auto` | 6.5 m (most between 3.5 and 12.6 m) | 507 |
+
+These are typical heights for the region, not the real height of any building.
 
 ### A site with LiDAR for part of the area
 
