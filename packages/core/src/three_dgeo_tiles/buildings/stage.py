@@ -1473,23 +1473,23 @@ def _textured_tile_glb(
                 wq, src, gable = walls_mod.split_gables(
                     wq, base, wall.bay_m, wall.storey_m, cfg=tx.walls_cfg
                 )
-                if gable.any():
+                if len(wq) != k:
                     world = wq.reshape(-1, 3) + np.array([*origin, 0.0])
                     pos = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)
-                    if tx.gables is not None:
-                        up = wq[gable]
-                        area = np.linalg.norm(
-                            np.cross(up[:, 1] - up[:, 0], up[:, 2] - up[:, 0]), axis=1
-                        )
-                        tx.gables.append(
-                            {
-                                "feature_id": row["feature_id"],
-                                "plain_triangles": int(gable.sum()),
-                                "plain_m2": round(float(area.sum()) / 2, 2),
-                                "triangles_added": len(wq) - k,
-                            }
-                        )
                     nrm, k = nrm[src], len(wq)
+                if gable.any() and tx.gables is not None:
+                    up = wq[gable]
+                    area = np.linalg.norm(
+                        np.cross(up[:, 1] - up[:, 0], up[:, 2] - up[:, 0]), axis=1
+                    )
+                    tx.gables.append(
+                        {
+                            "feature_id": row["feature_id"],
+                            "plain_triangles": int(gable.sum()),
+                            "plain_m2": round(float(area.sum()) / 2, 2),
+                            "triangles_added": len(wq) - int(sel.sum()),
+                        }
+                    )
             d["pos"].append(pos.reshape(-1, 3))
             d["nrm"].append(np.repeat(nrm, 3, axis=0))
             d["fid"].append(np.full(3 * k, i, dtype=np.int64))

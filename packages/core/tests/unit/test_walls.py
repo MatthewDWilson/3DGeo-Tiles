@@ -353,3 +353,52 @@ def test_the_cut_goes_on_a_storey_line_so_no_window_row_is_cut_through() -> None
         assert z.min() == pytest.approx(line), eaves
         # below the line nothing is plain
         assert not gable[cut[..., 2].max(axis=1) <= line + 1e-9].any()
+
+
+def test_the_near_tile_writer_cuts_gables_and_reports_them(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The textured tile writer with ``gable_plain`` on: the tile is written with the cut
+    walls (positions, normals and texture coordinates agree in number), and the QA
+    names the building. Off, the QA list stays empty."""
+    from three_dgeo_tiles.buildings import stage
+    from three_dgeo_tiles.buildings.cityjson import ROOF, WALL, TriMesh
+    from three_dgeo_tiles.surfaces import MaterialSpec
+
+    monkeypatch.setattr(stage, "nztm_to_enu", lambda xyz, anchor, t=None: np.asarray(xyz, float))
+    walls = _gable_house()
+    roof = np.array(
+        [
+            [[0.0, 0, 6.0], [10.0, 0, 6.0], [10.0, 4, 10.0]],
+            [[0.0, 0, 6.0], [10.0, 4, 10.0], [0.0, 4, 10.0]],
+            [[10.0, 8, 6.0], [0.0, 8, 6.0], [0.0, 4, 10.0]],
+            [[10.0, 8, 6.0], [0.0, 4, 10.0], [10.0, 4, 10.0]],
+        ]
+    )
+    tri = np.concatenate([walls, roof])
+    mesh = TriMesh(
+        tri.reshape(-1, 3),
+        np.arange(3 * len(tri)).reshape(-1, 3),
+        np.array([WALL] * len(walls) + [ROOF] * len(roof)),
+    )
+    row = {"feature_id": "b1", "geometry": shapely.box(0, 0, 10, 8)}
+    ft = {"seed": 0, "bay_m": 3.0, "storey_m": 3.0, "window": 0.38, "contrast": 0.5}
+    wall, groups = stage.wall_textures(ft, 0.9)
+    plain_roof = MaterialSpec("buildings-roofs", roughness=0.8)
+
+    def write(on: bool) -> list[dict]:
+        qa: list[dict] = []
+        tx = stage.Texturing(
+            wall.material, plain_roof, 3.0, 3.0, groups, {}, wall.blank,
+            {**w.DEFAULTS, "gable_plain": on}, qa,
+        )  # fmt: skip
+        out = tmp_path / f"t{int(on)}.glb"
+        stage._textured_tile_glb(out, [(row, mesh, (120, 120, 120, 255))], None, None, tx)  # type: ignore[arg-type]
+        assert out.stat().st_size > 0
+        return qa
+
+    assert write(False) == []
+    (entry,) = write(True)
+    assert entry["feature_id"] == "b1" and entry["triangles_added"] > 0
+    # two gable ends, each 8 m wide and 4 m high
+    assert entry["plain_m2"] == pytest.approx(32.0)
