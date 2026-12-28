@@ -4,12 +4,6 @@
  ],
  "licence": "CC-BY-4.0",
  "looks": {
-  "church-cycladic": {
-   "description": "A whitewashed church or chapel under blue or white domes and vaults.",
-   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "docs/reference/building-styles/GRC.md"
-  },
   "grc-sa-agrotiko": {
    "description": "A whitewashed farmhouse under a flat roof.",
    "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
@@ -18,6 +12,12 @@
   },
   "grc-sa-apothiki": {
    "description": "A plain store of concrete block, bare or whitewashed.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-chromatisti-polykatoikia": {
+   "description": "A small colour-washed block of flats, as in the Dodecanese towns.",
    "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/GRC.md"
@@ -52,6 +52,12 @@
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/GRC.md"
   },
+  "grc-sa-italiko-dimosio": {
+   "description": "A public building from the Italian period of the Dodecanese (1912-1943).",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
   "grc-sa-katastima": {
    "description": "A white shop, cafe or taverna under a flat roof.",
    "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
@@ -79,6 +85,12 @@
   "grc-sa-kykladiko": {
    "description": "A one- or two-storey whitewashed masonry house under a flat lime-plastered terrace, small windows and coloured timber joinery: the commonest house of the Cyclades.",
    "evidence": "Statistics for the roof kind and storeys (ELSTAT 2021, GR-L rows) and the 1989 decree for white limewash; joinery colours from a travel source; weight within the class is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-limani-apothiki": {
+   "description": "A store or boatyard shed at a harbour.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/GRC.md"
   },
@@ -142,9 +154,21 @@
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/GRC.md"
   },
+  "grc-sa-studios": {
+   "description": "A white block of holiday studios with balconies and coloured joinery.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
   "grc-sa-xenodocheio": {
    "description": "A white rooms-to-let building or small hotel; hotels are 6.6% of the region's buildings.",
    "evidence": "Statistics: hotels and tourist lodgings are 6.6% of GR-L's buildings; form and colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-xenodocheio-meso": {
+   "description": "A white resort hotel of three to five storeys, at the edge of a beach town.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/GRC.md"
   }
