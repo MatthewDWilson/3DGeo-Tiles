@@ -148,12 +148,24 @@ class PrepareStage:
             if not entries:
                 continue
 
-            def make_raster(entries: Any = entries, name: str = name) -> dict[str, Any]:
+            def make_raster(
+                entries: Any = entries, name: str = name, role: str = role
+            ) -> dict[str, Any]:
                 dest = ws.path / name
                 info = height_mosaic(
                     entries, ctx, dest, grid_bounds, cfg["dem_res_m"],
                     float(cfg.get("seam_blend_m", 50.0)),
                 )  # fmt: skip
+                # A seam step over the limit stops the build here, inside the step, so
+                # that a mosaic in the wrong datum is not kept for a resumed run
+                step = info.get("seam", {}).get("seam_step_median_m")
+                limit = float(cfg.get("seam_max_step_m", 1.0))
+                if step is not None and step > limit:
+                    raise StageError(
+                        f"{role}: the observed and modelled heights differ by {step:.2f} m "
+                        f"(median) along the seam, over {limit:g} m: probably a vertical "
+                        "datum error (ADR 0145)"
+                    )
                 share = nodata_share(dest, ctx.aoi.nztm)
                 return {
                     "file": name, "bounds": list(grid_bounds), "nodata_share_aoi": share,
@@ -165,14 +177,6 @@ class PrepareStage:
                 raise NodataError(
                     f"{role}: nodata covers {res['nodata_share_aoi']:.2%} of the AOI "
                     f"(limit {cfg['nodata_max_share']:.2%})"
-                )
-            step = res.get("seam", {}).get("seam_step_median_m")
-            limit = float(cfg.get("seam_max_step_m", 1.0))
-            if step is not None and step > limit:
-                raise StageError(
-                    f"{role}: the observed and modelled heights differ by {step:.2f} m "
-                    f"(median) along the seam, over {limit:g} m: probably a vertical datum "
-                    "error (ADR 0145)"
                 )
             out[role] = res
 
