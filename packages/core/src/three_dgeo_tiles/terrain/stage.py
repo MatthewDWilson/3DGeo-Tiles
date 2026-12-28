@@ -639,6 +639,8 @@ class TerrainStage:
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
     #: ``global_seed``, seeds the ground noise).
     style_sections: tuple[str, ...] = ("ground",)
+    #: No Style.seed or style_profile here, so a style version bump keeps the terrain.
+    style_seeded = False
     upstream: tuple[str, ...] = ("prepare", "features")
     lock_roles: tuple[str, ...] = ()
     config_key = "terrain"
