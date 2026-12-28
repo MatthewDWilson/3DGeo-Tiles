@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.38.0 — 2026-12-28
+
+- `no_lidar.<class>.max_ridge_rise_m` (optional, 2–25 m): how high a template roof of the class may rise above its eaves before its pitch is lowered to fit (ADR 0115 ridge cap, 6 m when absent). For regions whose deep buildings keep steep roofs; workstream I fills it from the survey.
+
 ## 0.37.0 — 2026-12-28
 
 - **New pack `grc-south-aegean` 0.1.0** (GR-L, the Cyclades and the Dodecanese), as the owner asked on hub #41 and #65: white and blue is the island style, not the national one.

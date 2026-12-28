@@ -301,6 +301,8 @@ class Style:
         has balconies (a ``balcony.share`` above 0), so that the balcony renderer's
         version enters the buildings fingerprint only then (ADR 0139)."""
         pid = self.pack_id
+        if self.pack_auto:  # ADR 0144: any pack of the library may be chosen
+            return True
         if pid is None:
             return False
         pack = building_pack(pid, self.pack_sha256)
@@ -316,6 +318,8 @@ class Style:
         0136). The parapet renderer's version enters the buildings fingerprint only
         then (ADR 0137)."""
         pid = self.pack_id
+        if self.pack_auto:  # ADR 0144: any pack of the library may be chosen
+            return True
         if pid is None:
             return False
         pack = building_pack(pid, self.pack_sha256)
