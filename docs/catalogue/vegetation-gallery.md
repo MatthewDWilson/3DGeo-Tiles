@@ -33,18 +33,21 @@ Display heights are a convention of the gallery, because the models are normalis
 
 ## Build and open
 ```bash
+X=~/3dgeo-data/trees/3dgeo-flora-trees-1.38.0
+pixi run python scripts/library_build.py \
+    --models-dir $X/models --textures-dir $X/textures --out ~/3dgeo-data/library-built
 pixi run python scripts/catalogue/library_gallery.py \
-    --library ~/3dgeo-data-m12/library/built/trees-1.5.0/trees-1.5.0 \
-    --out ~/3dgeo-data-m12/library/gallery \
-    --serve 8765
+    --library ~/3dgeo-data/library-built --models-dir $X/models \
+    --out ~/3dgeo-data/tree-gallery --serve 8765
 ```
 Then open <http://127.0.0.1:8765/>.
-- `--library` is a built library: the unzipped release asset `trees-<version>.zip`, or the `--out` of `scripts/library_build.py`.
-- `--models-dir` gives the exported EZ-Tree models (default `~/3dgeo-data/spikes/instancing/models`), as for `library_build.py`.
+- `X` is the unzipped 3DGeo-Flora release, which holds the exported models and the photo textures. [seasons.md](../seasons.md) explains how to download it.
+- `--library` is a built library: the `--out` of `scripts/library_build.py`. This takes about 25 seconds, and so does the gallery.
+- `--models-dir` gives the exported models, as for `library_build.py`. The default is a folder on the development workstation, so give your own.
 - `--catalogue` overrides the catalogue. By default the script uses the library's own `catalogue.json` if it lists models, and the repository's otherwise.
 - Leave out `--serve` to write the folder only.
 
-The output folder is static: `index.html`, `gallery.js`, `gallery.css`, `gallery.json`, `models/` and `lib/`, about 20 MB. It can be put on any static host. CesiumJS loads from jsDelivr, pinned as in the viewer, with no Cesium ion token.
+The output folder is static: `index.html`, `gallery.js`, `gallery.css`, `gallery.json`, `models/` and `lib/`, about 365 MB with library 1.39.0. It can be put on any static host. CesiumJS loads from jsDelivr, pinned as in the viewer, with no Cesium ion token.
 
 URL parameters keep the view, so a link can be shared. For example, `?group=family&season=autumn&lod=near&model=oak_medium&solo=1`. `shadows=1` turns shadows on (off by default), and `labels=0` hides the labels.
 
