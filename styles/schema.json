@@ -101,9 +101,12 @@
           "required": ["id"],
           "description": "Opt-in (ADR 0115 section 6): a building style pack from the library. A building's look comes from the list under its archetype (when its confidence reaches min_confidence; without it facade_group_from_archetype.min_confidence, else 0.5), else under its facade group; it gives the facade colour, the door colour and the unobserved roof fallback (after a calibrated profile's measured palette). Buildings the pack does not cover keep this section's draws. An unknown or invalid pack fails style loading. Base section only.",
           "properties": {
-            "id": {"type": "string", "pattern": "^[a-z]{3}-[a-z0-9][a-z0-9-]*$", "description": "The pack id (packs/<id>.json in the library, e.g. nzl-canterbury)."},
-            "min_confidence": {"$ref": "#/$defs/unit", "description": "The archetype confidence an archetype's look list needs."}
-          }
+            "id": {"type": "string", "pattern": "^(auto|[a-z]{3}-[a-z0-9][a-z0-9-]*)$", "description": "The pack id (packs/<id>.json in the library, e.g. nzl-canterbury), or auto: each building takes the pack of the country and subdivision it stands in (P2-57, ADR 0144)."},
+            "min_confidence": {"$ref": "#/$defs/unit", "description": "The archetype confidence an archetype's look list needs."},
+            "boundaries": {"enum": ["osm", "naturalearth"], "description": "With id auto only (ADR 0144): where the boundaries come from, osm (default; the osm.boundaries source, ODbL) or naturalearth (Natural Earth admin-1, public domain, for builds without OSM data)."}
+          },
+          "if": {"properties": {"id": {"not": {"const": "auto"}}}},
+          "then": {"not": {"required": ["boundaries"]}}
         },
         "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"},
         "door": {
