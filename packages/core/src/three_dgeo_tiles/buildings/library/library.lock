@@ -1,7 +1,7 @@
 {
  "files": {
-  "VERSION": "6c17554dba43398fe2fba3e3c6fa2dac4695faa18b6e61aa72342cdc56fe7852",
-  "geography.json": "23c2e0198a998ab7c6be988ed6d8d8b1f000008eebbaeb22e2a6609c7bd1f7c0",
+  "VERSION": "fd0ffde4149bd15f8b246e0625bad7ae9dee486ce63e9b87632f1457bae2c781",
+  "geography.json": "0fc313e487095322f74442ee60a93be1b0e8c3a0a19901736e902667293c3bc5",
   "landmarks.json": "09507b85c55268557f7fa1662a65ddd1bf843494acde9e6cd8bd49821d623d00",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
@@ -162,7 +162,14 @@
   "packs/mar-country.json": "ac91e577574c1f1a21f6e29f66dc7a3f4f97cf4b22705a34359f9cc0d15d4987",
   "packs/mda-country.json": "151d829281d4ac94e0902bcf85c4f3e10b344ca22d307f127d690487936959cb",
   "packs/mdg-country.json": "e582edc64c48f5844a0279df30e0b0d8fb2cdec6cf23b0b54e356136359c9962",
+  "packs/mex-centre.json": "65a85889243603970654d3d0d913a3b74b73738fabcec3257547a98f915e4d3f",
   "packs/mex-country.json": "753b81fac1ab47ad05dab845af9e3e17d28fed0c5ec63c6b46243eec911dc7ed",
+  "packs/mex-gulf.json": "efab50bd5e481496d64075d2d76cb952e3ebf0de232ba2ae5996c3396bdfff50",
+  "packs/mex-north.json": "dd2d6c74095648faa38b83793b4413216ca15da73dc13c5553fa534d1fa1ff90",
+  "packs/mex-south-pacific.json": "117d07f293196d8843a1089e165570b3461f3c5cead780edff41bead97f94cc8",
+  "packs/mex-valley-of-mexico.json": "c8ec60a0d4e45cde36fbec7a62b2149d56b39c4bcdff09df70e2f30c29884d0c",
+  "packs/mex-west-bajio.json": "f149d8244590371b623d4fe70f69f835d12940167fb945de10d4bcdc8134ce89",
+  "packs/mex-yucatan.json": "280c5d099a84e3a231b5d48b09c364b0d7d21bf0c7c836298784cbc4abdca481",
   "packs/mkd-country.json": "9b6b0425645185c524e13ae76229da7685b23baa052d53cf2d6bbcc00648c74a",
   "packs/mli-country.json": "b3b221d46d9bb2e97bfaf4cc7961b5fb3c61039b535aa9633be0a54bea584fc7",
   "packs/mlt-country.json": "2b7712fc5d18e3a501322a3671e618d98bf0832f339640475eedfabc35921b7c",
@@ -241,5 +248,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.42.0"
+ "version": "0.45.0"
 }
