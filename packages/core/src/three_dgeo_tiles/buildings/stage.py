@@ -1542,9 +1542,11 @@ def _plinth_parts(
     anchor: Anchor,
     transformer: Any,
     stats: list[dict[str, Any]] | None,
+    placed: tuple[door_mod.Placement, float, float] | None = None,
 ) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
     """ENU positions, normals and colours of the building's plinth band (ADR 0148), or
-    None; as :func:`_balcony_parts`, in the band's recorded colour."""
+    None; as :func:`_balcony_parts`, in the band's recorded colour. ``placed`` is the
+    door as it is drawn on its wall face (:func:`_door_place`); the band stops at it."""
     spec = base_spec(row)
     if stats is None or spec is None or row.get("_official"):
         return None
@@ -1557,6 +1559,9 @@ def _plinth_parts(
     tris, st = plinth_mod.plinth_triangles(
         walls, base, wall.bay_m, wall.storey_m, spec,
         door_edge=edge, door_width_m=float((door or {}).get("width_m", 1.0)),
+        door_span=None if placed is None else (
+            placed[0].face.normal, placed[0].face.offset, placed[0].s0, placed[0].s1
+        ),
         party=party, cfg=cfg or walls_mod.DEFAULTS,
     )  # fmt: skip
     stats.append({"feature_id": row["feature_id"], **st})
@@ -1852,7 +1857,7 @@ def _textured_tile_glb(
             d["col"].append(po[2])
         pl = _plinth_parts(
             row, q[~is_roof], origin, float(mesh.xyz[:, 2].min()), wall, tx.walls_cfg, door,
-            anchor, transformer, tx.plinths,
+            anchor, transformer, tx.plinths, placed,
         )  # fmt: skip
         if pl is not None:  # ADR 0148: plain, its own colour at the blank spot
             d = parts[wall_key]

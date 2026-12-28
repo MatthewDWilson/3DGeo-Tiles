@@ -72,6 +72,27 @@ packs supply the looks. Validator: 0 errors, 0 warnings in every build.
 - **Few buildings here have one** because the centre of Christchurch is mostly
   commercial and the packs give a base mainly to house looks.
 
+## Amendment, 29 December 2026: the band stops at the door as it is drawn
+
+The review agent's reading of #284, which the owner asked to have as its own pull
+request (hub #65, 28 December 2026, 12:17 UTC), and of the reworked doors (ADR 0143
+amendment):
+
+- **The gap follows the drawn door.** The door now stands in the middle of a window
+  bay, which can be metres from the middle of the mapped door edge, and a glass
+  double door is 1.8 m wide. The band took its gap from the mapped edge and the
+  style's door width: at Kaiapoi in the Canterbury pack the door had moved more than
+  0.5 m on 646 of 1,288 banded houses, so the band ran into the door and left a bare
+  gap elsewhere. The tile writer now passes the door's place on its wall face, and
+  the band runs up to 8 cm (a door frame) from each side of it. The 0.5 m clearance
+  of the first version is kept only for a door that stays on the mapped edge.
+- **A door on a wall without window bays** (a front under about 1.5 m, or a blank
+  one) had no gap at all: the band crossed the door on 3 of 1,231 Kaiapoi houses.
+  The gap is now found on the nearest wall face to the door edge, with or without
+  bays.
+- `PLINTH_VERSION` "2": builds with a style pack whose looks have a base rebuild
+  their buildings once. Default products have no band and do not change.
+
 ## Limits
 
 - **A base taller than a quarter storey is drawn a quarter storey high.** About 80

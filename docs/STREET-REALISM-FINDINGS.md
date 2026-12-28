@@ -747,6 +747,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Finding (central Christchurch):** 24 of 142 buildings with the Uruguay pack, 3 with the Canterbury pack; about 1% on the buildings layer. The band gives house walls a foot and separates them from the ground.
 - **Limitation:** a base taller than a quarter storey is drawn a quarter storey high, so a ground floor in another colour (about 80 looks) is not shown yet.
 - **Limitation:** flat colour; the base's material is not drawn. On sloping ground the band is partly buried uphill.
+- **Finding (the review agent, after the doors moved into window bays):** the band's gap was taken from the mapped door edge, so on about half of Kaiapoi's banded houses it was no longer at the door. The band now takes the door's drawn place and width and runs up to its frame. A door on a wall without window bays gets its gap too.
 
 - **Plain parapets (ADR 0138, merged 0.229.0):** the parapet renderer draws a plain upstand with a 5 cm coping in the trim tone; nothing uses it until the stage change (the Phase 2 agent's PR #280) and a pack ask for it.
 ### Eaves soffit and fascia (ADR 0147)
