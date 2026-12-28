@@ -92,25 +92,36 @@ With a style pack, the wall above the eaves of a gable end is plain.
 ## Results
 
 Kaiapoi (`aoi.geojson`, 4,642 buildings, measured roofs), the Canterbury pack, built on
-the development workstation on 28 December 2026 with the rule off (a config copy) and
+the development workstation on 29 December 2026 (branch head 52f37f01) with the rule off (a config copy) and
 on. Validator: 0 errors, 0 warnings in both.
 
 | | |
 |---|---|
-| Buildings with a gable end made plain | 3,202 of 4,642 |
-| Wall made plain | 48,100 m² |
-| Wall triangles added by the cuts | 51,795 |
-| Buildings layer | 21.0 MB to 22.9 MB (about +9%; approximate: see below) |
+| Buildings with a gable end made plain | 2,937 of 4,642 |
+| Wall made plain | 49,228 m² |
+| Wall triangles added by the cuts | 75,672 |
+| Buildings layer | 22.8 MB to 24.8 MB (+9%) |
+| Whole product | 172.5 MB to 175.5 MB (+1.7%) |
+| Building triangles, all detail levels | 565,787 to 641,618 (+13%) |
+| Heaviest tile | 42,460 triangles, unchanged |
 
 - **Picture:** `docs/evidence/street-realism/gables/pairs.jpg`, through the real
   viewer. Rows 1 and 2 are large buildings, row 3 a two-storey gable end, rows 4 and 5
   houses. No window is left above the eaves: on the two-storey gable end the whole
   upper part is plain, and on houses the piece of window in the apex is gone.
-- **The review agent's check on the same meshes:** 5,009 m² of window above a gable's
-  eaves with the walls uncut, none with this rule; the exception keeps 189 of 16,024
-  gables, almost all of them steep.
-- **Cost:** the cuts add about 19% to the wall triangles. Drawing the plain part of
-  each gable with fewer triangles is left as a follow-up.
+- **The review agent's checks** (its own scripts, on these two products and on the
+  stage's walls):
+  - On an earlier build of the rule: 5,009 m² of window above a gable's eaves with
+    the walls uncut, none with the rule; the exception keeps 189 of 16,024 gables,
+    almost all of them steep.
+  - In a kept gable no window is cut by the roof line (495 before the attic rule).
+  - No new crack: of 195 corners that sit on a neighbour's edge in the tiles, 120 are
+    overlaps or real edges and 75 are open with the rule off too. The build before
+    the junction split had 1,781 new holes on 1,216 buildings.
+- **Cost:** the figures in the table. In the textured near tiles alone the walls go
+  from 199,205 to 274,994 triangles (+38%): the cuts, and the split of the edges
+  beside them. Drawing the plain part of each gable with fewer triangles is left as a
+  follow-up.
 - **Sizes are approximate.** The two builds ran the building reconstruction
   separately, and roofer is not bit-reproducible (ADR 0016).
 
