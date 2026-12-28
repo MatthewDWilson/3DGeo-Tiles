@@ -470,6 +470,41 @@ def template_mesh(t: tpl_mod.Template) -> TriMesh:
     return TriMesh(tris.astype(np.float64), np.arange(len(tris)).reshape(-1, 3), kind)
 
 
+def _look_of(style: Style, sc: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    """The pack look recorded in ``sc`` (by id), with its shared look filled in."""
+    look_id = sc.get("look")
+    if style.pack_id is None or look_id is None:
+        return None
+    pack = building_pack(style.pack_id, style.pack_sha256)
+    for group in (pack.get("looks") or {}).values():
+        for lk in group:
+            if lk.get("id") == look_id:
+                return dict(lk)
+    return None
+
+
+def template_parapet(style: Style, sc: Mapping[str, Any], fid: str) -> dict[str, Any] | None:
+    """The parapet a template building draws from its class look (ADR 0138), or None.
+
+    A landmark look's parapet is already recorded and always drawn (ADR 0133), so it is
+    left alone. Otherwise the look's ``parapet`` is drawn with probability ``share``
+    (default 1) from the ``<fid>/pack-parapet`` stream, which no other draw uses; the
+    recorded value leaves ``share`` out."""
+    if sc.get("look_by") == "landmark":
+        return None
+    look = _look_of(style, sc)
+    spec = (look or {}).get("parapet")
+    if not spec:
+        return None
+    share = float(spec.get("share", 1.0))
+    if share < 1.0 and float(style.rng(f"{fid}/pack-parapet").random()) >= share:
+        return None
+    out = {k: v for k, v in spec.items() if k != "share"}
+    if spec.get("form") == "plain" and (look or {}).get("trim"):
+        out["trim"] = dict((look or {})["trim"])  # the coping's tone (ADR 0138)
+    return out
+
+
 def pack_template(
     style: Style,
     no_lidar: Mapping[str, Any],
@@ -546,6 +581,9 @@ def pack_template(
     pack = f"pack {style.pack_id}, no_lidar.{key}"
     form = draw.form if flat_why is None else "flat"
     choices = {**sc, "storeys": draw.storeys, "roof_form": form}
+    parapet = template_parapet(style, sc, fid)
+    if parapet is not None:  # ADR 0138: a class look's parapet, on templates only
+        choices["parapet"] = parapet
     if pitch_fitted:
         choices["roof_pitch_fitted"] = True
     if flat_why is not None:
@@ -1204,7 +1242,7 @@ def parapet_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
     if not sc:
         return None
     v = (json.loads(sc) if isinstance(sc, str) else sc).get("parapet")
-    return v if isinstance(v, Mapping) and v.get("form") == "crenellated" else None
+    return v if isinstance(v, Mapping) and v.get("form") in ("crenellated", "plain") else None
 
 
 def _parapet_parts(
@@ -1213,10 +1251,12 @@ def _parapet_parts(
     anchor: Anchor,
     transformer: Any,
     stats: list[dict[str, Any]] | None,
-) -> tuple[FloatArray, FloatArray] | None:
-    """ENU positions (3k, 3) and normals (3k, 3) of the building's parapet (ADR 0137),
-    or None. Drawing only: the mesh, the companion and the city model are unchanged.
-    ``stats`` (the stage's QA) gains one entry per building that asked for one."""
+) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
+    """ENU positions (3k, 3), normals (3k, 3) and colours (3k, 4) of the building's
+    parapet (ADR 0137), or None: the wall colour, and a plain parapet's coping (its last
+    ``coping_triangles``) in the look's trim tone (ADR 0138). Drawing only: the mesh,
+    the companion and the city model are unchanged. ``stats`` (the stage's QA) gains one
+    entry per building that asked for one."""
     spec = parapet_spec(row)
     if stats is None or spec is None or row.get("_official"):
         return None
@@ -1227,7 +1267,15 @@ def _parapet_parts(
     p = nztm_to_enu(tris.reshape(-1, 3), anchor, transformer).reshape(-1, 3, 3)
     n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
     n = n / np.linalg.norm(n, axis=1, keepdims=True)
-    return p.reshape(-1, 3), np.repeat(n, 3, axis=0)
+    wall = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
+    rgba = np.tile(wall, (len(p), 1))
+    coping = int(st.get("coping_triangles", 0))
+    if coping:
+        rgb = looks_colour.tone(
+            spec.get("trim"), tuple(float(v) / 255.0 for v in wall[:3]), looks_colour.TRIM_DEFAULT
+        )
+        rgba[len(p) - coping :, :3] = np.round(np.asarray(rgb) * 255.0).astype(np.uint8)
+    return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.repeat(rgba, 3, axis=0)
 
 
 def balcony_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
@@ -1391,10 +1439,9 @@ def _tile_glb(
             fids.append(np.full(6, i, dtype=np.int64))
         pa = _parapet_parts(row, mesh, anchor, transformer, parapets)
         if pa is not None:
-            wall_rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
             pos.append(pa[0])
             nrm.append(pa[1])
-            col.append(np.tile(wall_rgba, (len(pa[0]), 1)))
+            col.append(pa[2])
             fids.append(np.full(len(pa[0]), i, dtype=np.int64))
     specs, boxes = _official_specs(items, anchor, transformer, material.roughness)
     if pos:
@@ -1494,8 +1541,7 @@ def _textured_tile_glb(
             d["nrm"].append(pa[1])
             d["fid"].append(np.full(len(pa[0]), i, dtype=np.int64))
             d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(pa[0]), 1)))
-            wall_rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
-            d["col"].append(np.tile(wall_rgba, (len(pa[0]), 1)))
+            d["col"].append(pa[2])
         ba = _balcony_parts(
             row, q[~is_roof], origin, float(mesh.xyz[:, 2].min()), wall, tx.walls_cfg,
             anchor, transformer, balconies,

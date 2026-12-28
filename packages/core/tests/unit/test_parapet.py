@@ -135,8 +135,9 @@ def test_the_stage_draws_it_only_for_a_look_with_a_parapet(monkeypatch) -> None:
     assert stage._parapet_parts(plain, mesh, None, None, stats) is None and stats == []
     # the far tiles pass no list: nothing is drawn or counted there
     assert stage._parapet_parts(castle, mesh, None, None, None) is None
-    pos, nrm = stage._parapet_parts(castle, mesh, None, None, stats)
+    pos, nrm, rgba = stage._parapet_parts(castle, mesh, None, None, stats)
     assert pos.shape == nrm.shape and len(pos) == 3 * stats[0]["triangles"] > 0
+    assert rgba.shape == (len(pos), 4)
     assert stats[0]["feature_id"] == "building:2"
     assert pos[:, 2].max() == pytest.approx(9.0)
     assert np.allclose(np.linalg.norm(nrm, axis=1), 1.0)
