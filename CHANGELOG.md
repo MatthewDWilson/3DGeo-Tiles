@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.236.0] — 2026-12-29
+
+- Plinth band (workstream H, ADR 0148; asked for by the workstream I agent): a style look's `base` is now drawn, as a band of its own colour along the foot of each wall, under the windows, stopping at the door and skipping party walls. The colour is recorded per building in `style_choices` (`base`), drawn from the look's palette on its own stream. Drawing only, in textured near tiles; default products are unchanged. Builds with a style pack rebuild the buildings stage once.
+
 ## [0.235.0] — 2026-12-29
 
 - Plain parapets, first trial pack (workstream I; ADR 0138 step 3). Building style library 0.41.0:

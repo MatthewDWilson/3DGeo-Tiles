@@ -224,6 +224,8 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
             "max_overhang": TEMPLATE_MAX_OVERHANG,
             "min_rectangularity": MIN_RECTANGULARITY,
         },
+        # ADR 0148: a look's base band
+        "plinth": {"version": "1", "max_triangles": 480, "default_lightness": -0.12},
         # ADR 0137: the library's generic castle look (ADR 0136) has a parapet, and it
         # can apply under any pack
         "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},

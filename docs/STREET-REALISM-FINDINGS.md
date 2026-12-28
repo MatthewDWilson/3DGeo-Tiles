@@ -741,6 +741,15 @@ The companion document for building styles is `reference/building-styles/FINDING
   - How many balconies a building has follows one rule; the packs' free-text `kind` is not read.
   - The triangle cap was measured on a 500 m square of central Auckland: 23 buildings got balconies, 56 storeys fell back to the full-width form, the largest building used 1,820 of 2,000 triangles, and the largest tile grew 7.9%.
 
+### Plinth band (ADR 0148)
+
+- **What it does:** a look's `base` (657 looks in the library have one) is drawn as a band along the foot of the walls, in its own colour per building.
+- **Finding (central Christchurch):** 24 of 142 buildings with the Uruguay pack, 3 with the Canterbury pack; about 1% on the buildings layer. The band gives house walls a foot and separates them from the ground.
+- **Limitation:** a base taller than a quarter storey is drawn a quarter storey high, so a ground floor in another colour (about 80 looks) is not shown yet.
+- **Limitation:** flat colour; the base's material is not drawn. On sloping ground the band is partly buried uphill.
+
+- **Plain parapets (ADR 0138, merged 0.229.0):** the parapet renderer draws a plain upstand with a 5 cm coping in the trim tone; nothing uses it until the stage change (the Phase 2 agent's PR #280) and a pack ask for it.
+
 ### Porches at the door (ADR 0143)
 
 - **What it does:** where a style pack's look names a canopy, porch, veranda or arcade, the building gets one on its door face: a flat slab, on posts or piers except for a canopy.
