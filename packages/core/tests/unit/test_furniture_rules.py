@@ -502,3 +502,37 @@ def test_a_sign_or_signal_near_a_junction_never_stands_in_the_crossing_road() ->
     assert after.y < -4.2 and surfaces.distance(Point(after.x, after.y)) >= 0.25 - 1e-9
     # nowhere clear within reach (the whole area is carriageway): left out
     assert rules.sign_items([stop], SIGNS, tall, streets, surfaces=tall) == []
+
+
+def test_a_rule_lamp_keeps_to_the_road_side_of_a_footpath() -> None:
+    """The review agent's finding (#305): lamps stood in the middle of footpaths."""
+    streets = rules.street_lines([_road()], {}, 6.0)
+    spec = {**LAMPS, "setback_m": 2.5}
+    lamps = rules.rule_lamps(streets, spec, AOI, [], Polygon())
+    off = abs(lamps[0].y)
+    assert off == pytest.approx(6.5)
+    # a 2 m path on each side of the road, its middle where the lamps would stand
+    paths = shapely.union_all(
+        [LineString([(0, s * off), (500, s * off)]).buffer(1.0, cap_style="flat") for s in (1, -1)]
+    )
+    moved = rules.rule_lamps(streets, spec, AOI, [], Polygon(), paths)
+    assert len(moved) == len(lamps)
+    for a, b in zip(lamps, moved, strict=True):
+        assert b.x == pytest.approx(a.x) and b.facing == a.facing and b.feature_id == a.feature_id
+        # between the kerb (4 m) and the path's road edge (5.5 m)
+        assert not paths.contains(Point(b.x, b.y)) and 5.0 <= abs(b.y) <= 5.5 + 1e-9
+    # a path that runs to the kerb: the lamp stands at the path's road side
+    wide = ROAD.buffer(12.0, cap_style="flat").difference(STREETS)
+    at_kerb = rules.rule_lamps(streets, spec, AOI, [], Polygon(), wide)
+    assert len(at_kerb) == len(lamps)
+    assert all(abs(it.y) == pytest.approx(4.0 + rules.LAMP_KERB_M) for it in at_kerb)
+    # no footpath there: nothing changes
+    assert rules.rule_lamps(streets, spec, AOI, [], Polygon(), box(0, 50, 500, 60)) == lamps
+    # the surfaces come from the mapped foot classes, at their own or their class's width
+    foot = {
+        **_road("road:f", "footway"),
+        "geometry": LineString([(0, 10), (100, 10)]),
+        "width_m": None,
+    }
+    surf = rules.foot_surfaces([_road(), foot], {"footway": 2.0}, 6.0)
+    assert surf.bounds == pytest.approx((0, 9, 100, 11))

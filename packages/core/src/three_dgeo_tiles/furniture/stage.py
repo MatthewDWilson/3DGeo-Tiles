@@ -163,6 +163,8 @@ class FurnitureStage:
             fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
         if style_of(ctx).section(SECTION).get("signs") is not None:
             fp["signs"] = rules.SIGNS_VERSION  # only with the key (ADR 0121)
+        if style_of(ctx).section(SECTION).get("rule_lamps") is not None:
+            fp["rule_lamps"] = rules.LAMPS_VERSION  # only with the key
         if style_of(ctx).section(SECTION).get("gates") is not None:
             fp["gates"] = rules.GATES_VERSION  # only with the key (ADR 0125)
         signals = style_of(ctx).section(SECTION).get("signals")
@@ -252,8 +254,10 @@ class FurnitureStage:
                 and not aoi.contains(r["geometry"])
             ]
             items += rules.rule_lamps(
-                lines, lamp_spec, aoi, lamps, self._obstacles(feats, transport, road, streets, halo)
-            )
+                lines, lamp_spec, aoi, lamps,
+                self._obstacles(feats, transport, road, streets, halo),
+                rules.foot_surfaces(transport, widths, default_w, clip=halo),
+            )  # fmt: skip
         car_kinds: dict[str, str] = {}
         car_spec = spec.get("parked_cars")
         if car_spec:  # ADR 0116

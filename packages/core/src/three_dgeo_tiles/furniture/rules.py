@@ -503,12 +503,44 @@ def signal_items(
     return sorted(out, key=lambda it: it.feature_id)
 
 
+def foot_surfaces(
+    transport: Iterable[Mapping[str, Any]],
+    width_by_class: Mapping[str, float],
+    default_width_m: float,
+    clip: BaseGeometry | None = None,
+) -> BaseGeometry:
+    """The surfaces of the mapped paths for people on foot (:data:`FOOT_CLASSES`), at
+    grade, as drawn: each centreline widened to its width (its own, or its class's)."""
+    parts: list[BaseGeometry] = []
+    for row in transport:
+        if row.get("feature_type") != "road" or row.get("class") not in FOOT_CLASSES:
+            continue
+        w = row.get("width_m")
+        if w is None or pd.isna(w) or float(w) <= 0:
+            w = width_by_class.get(str(row.get("class")), default_width_m)
+        for part in at_grade_parts(row):
+            if clip is None or part.intersects(clip):
+                parts.append(part.buffer(float(w) / 2, cap_style="flat"))
+    return shapely.union_all(parts) if parts else shapely.Polygon()
+
+
+#: Version of the lamp rule. It enters the furniture fingerprint only where a style
+#: sets ``furniture.rule_lamps``. 2: a lamp keeps to the road side of a footpath.
+LAMPS_VERSION = "2"
+
+#: A rule lamp that would stand in a footpath moves towards its road in steps of this
+#: (m); where the path reaches the kerb it stands this far into the path from the road.
+LAMP_STEP_M = 0.25
+LAMP_KERB_M = 0.3
+
+
 def rule_lamps(
     streets: Sequence[tuple[str, str, float, BaseGeometry]],
     spec: Mapping[str, Any],
     within: BaseGeometry,
     mapped_lamps: Sequence[tuple[float, float]],
     obstacles: BaseGeometry,
+    footpaths: BaseGeometry | None = None,
 ) -> list[Item]:
     """Lamps along streets that have none mapped (``spec`` is the style's
     ``furniture.rule_lamps``).
@@ -518,7 +550,12 @@ def rule_lamps(
     side and the first position come from the street's id. A position is left out when
     it is outside ``within``, on ``obstacles`` (buildings, water, other carriageways),
     within ``mapped_clear_m`` of a mapped lamp, or within ``min_gap_m`` of a lamp
-    already placed (at junctions)."""
+    already placed (at junctions).
+
+    A lamp whose place is in a footpath (``footpaths``, the surfaces of the mapped
+    paths for people on foot) would block it. It moves towards its road to the first
+    place out of the path; where the path runs to the kerb, it stands
+    :data:`LAMP_KERB_M` from the road, at the path's road side."""
     classes = set(spec["classes"])
     spacing = float(spec["spacing_m"])
     setback = float(spec["setback_m"])
@@ -528,6 +565,8 @@ def rule_lamps(
     mapped = np.asarray(mapped_lamps, dtype=np.float64).reshape(-1, 2)
     shapely.prepare(obstacles)
     shapely.prepare(within)
+    if footpaths is not None:
+        shapely.prepare(footpaths)
     placed: list[tuple[float, float]] = []
     out: list[Item] = []
     for rid, cls, width, line in streets:
@@ -549,6 +588,19 @@ def rule_lamps(
             nx, ny = -along[1] * side, along[0] * side
             off = width / 2 + setback
             x, y = p.x + nx * off, p.y + ny * off
+            if footpaths is not None and shapely.contains_xy(footpaths, x, y):
+                kerb = width / 2 + min(setback, LAMP_KERB_M)
+                steps = int(max(off - kerb, 0.0) / LAMP_STEP_M)
+                tries = [off - (n + 1) * LAMP_STEP_M for n in range(steps)] + [kerb]
+                off = next(
+                    (
+                        o
+                        for o in tries
+                        if not shapely.contains_xy(footpaths, p.x + nx * o, p.y + ny * o)
+                    ),
+                    kerb,
+                )
+                x, y = p.x + nx * off, p.y + ny * off
             if not shapely.contains_xy(within, x, y) or shapely.contains_xy(obstacles, x, y):
                 continue
             if len(mapped) and float(np.hypot(mapped[:, 0] - x, mapped[:, 1] - y).min()) < clear:
