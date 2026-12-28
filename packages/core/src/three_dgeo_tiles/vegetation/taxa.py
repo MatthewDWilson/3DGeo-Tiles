@@ -206,6 +206,33 @@ def model_index(models: Iterable[Mapping[str, Any]], kind: str = "tree") -> dict
     return out
 
 
+def check_plants(table: TaxaTable, models: Iterable[Mapping[str, Any]]) -> list[str]:
+    """Problems in taxa.json ``plants`` against ``library/models.json`` (empty: none), so
+    that a typo or a renamed model fails the library check rather than quietly drawing the
+    record as a tree. Each value is a model that exists, is not of kind "tree" and lists
+    the name itself; each key is a species or bare genus in the form :func:`resolve` looks
+    up (after the genus and species fixes), and is not taken first by a tree model or a
+    species rule."""
+    models = list(models)
+    by_name = {str(m["name"]): m for m in models}
+    trees = model_index(models)
+    out = []
+    for key, name in sorted(table.plants.items()):
+        t = parse(key, fixes=table.fixes)
+        if t is None or t.species != key or key in table.species_fixes:
+            out.append(f"plants {key!r}: not an accepted species or genus name")
+        elif key in trees or (t.epithet and key in table.species):
+            out.append(f"plants {key!r}: a tree model or species rule takes this name first")
+        m = by_name.get(name)
+        if m is None:
+            out.append(f"plants {key!r}: no model {name!r} in models.json")
+        elif model_kind(m) == "tree":
+            out.append(f"plants {key!r}: {name!r} is a tree model")
+        elif key not in m.get("species", ()):
+            out.append(f"plants {key!r}: {name!r} does not list it in its species")
+    return out
+
+
 def genus_models(index: Mapping[str, str]) -> dict[str, tuple[str, ...]]:
     """Genus → the models that list one of its species (not the bare genus), sorted:
     the candidates for a species of that genus with no model of its own."""

@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import dataclasses
+
 import numpy as np
 import pytest
 
@@ -144,9 +146,7 @@ def test_tables_are_consistent() -> None:
     # name the model itself lists (ADR 0132 amendment)
     plants = {m["name"] for m in TREE_MODELS if taxa.model_kind(m) != "tree"}
     assert reach | states | plants == names and not reach & states and not reach & plants
-    for s, name in TABLE.plants.items():
-        assert name in plants and s in BY_NAME[name]["species"], s
-        assert s not in INDEX and s not in TABLE.species, s
+    assert taxa.check_plants(TABLE, TREE_MODELS) == []
     for m in TREE_MODELS:  # a variant names a model, never another variant
         v = m.get("variant_of")
         assert v is None or (v in names and not BY_NAME[v].get("variant_of")), m["name"]
@@ -200,6 +200,48 @@ def test_only_an_explicit_mapping_draws_a_tree_record_as_a_small_plant() -> None
         r = res(name)
         assert (r.model, r.models, r.archetype) == (model, (model,), "desert_shrub"), name
     assert res("Cortaderia jubata") == taxa.NONE  # no mapping, no genus fallback
+
+
+def test_a_plants_entry_comes_before_the_genus_form() -> None:
+    """The order in ``resolve``: a tree model that lists the name, then ``plants``, then
+    the genus's form. The rest of a genus with only a species entry keeps its form."""
+    models = [
+        {"name": "t", "shapes": ["round_broadleaf"], "species": ["Ulmus minor"]},
+        {"name": "s", "kind": "shrub", "shapes": ["desert_shrub"], "species": ["Tilia"]},
+    ]
+    shapes = {str(m["name"]): tuple(m["shapes"]) for m in models}
+    index = taxa.model_index(models)
+
+    def got(name: str, plants: dict[str, str]) -> tuple[str | None, str]:
+        table = dataclasses.replace(TABLE, plants=plants)
+        r = taxa.resolve(taxa.parse(name), table, index, shapes)
+        return r.model, r.via
+
+    assert "Tilia" in TABLE.genera and "Ulmus" in TABLE.genera
+    assert got("Tilia", {}) == (None, "form")
+    assert got("Tilia", {"Tilia": "s"}) == ("s", "genus")
+    assert got("Tilia zzunknown", {"Tilia": "s"}) == ("s", "genus")
+    assert got("Tilia zzunknown", {"Tilia zzother": "s"}) == (None, "form")
+    assert got("Ulmus minor", {"Ulmus minor": "s"}) == ("t", "species")
+
+
+@pytest.mark.parametrize(
+    ("key", "model", "want"),
+    [
+        ("Phormium", "harakeke", ""),
+        ("Phormium", "harakeka", "no model 'harakeka'"),  # a typo, or a renamed model
+        ("Phormium", "oak_medium", "is a tree model"),
+        ("Phormium", "toetoe", "does not list it"),
+        ("phormium", "harakeke", "not an accepted"),
+        ("Phormium tenax 'Purpureum'", "harakeke", "not an accepted"),
+        ("Cerasus", "harakeke", "not an accepted"),  # a genus the fixes rename
+        ("Sophora japonica", "harakeke", "not an accepted"),  # and a species
+        ("Metrosideros polymorpha", "harakeke", "takes this name first"),
+    ],
+)
+def test_the_library_check_reports_a_bad_plants_entry(key: str, model: str, want: str) -> None:
+    problems = taxa.check_plants(dataclasses.replace(TABLE, plants={key: model}), TREE_MODELS)
+    assert any(want in p for p in problems) if want else problems == []
 
 
 def test_an_unknown_kind_is_an_error() -> None:
