@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "fra-bre-commerce-enduit": {
+   "description": "A rendered shop house under slate.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-commerce-granit": {
+   "description": "A granite-fronted shop house under slate.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-ferme-enduite": {
+   "description": "A farmhouse rendered white under slate.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-ferme-granit": {
+   "description": "A granite farmhouse under slate, in the west and north.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-ferme-schiste": {
+   "description": "A schist farmhouse under slate, in the centre and east.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-grange": {
+   "description": "A stone barn under slate or fibre-cement sheet.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-hangar-bois": {
+   "description": "A timber-clad livestock shed.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-immeuble-ancien": {
+   "description": "An older town apartment building in stone or lime render under slate.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-immeuble-commercial-pierre": {
+   "description": "Offices, banks and stores in the stone buildings of city centres: the Haussmann type with larger windows and a zinc mansard.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-longere": {
+   "description": "The longère: a long one-storey stone farmhouse with a loft, under slate or the odd thatch.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-maison-de-bourg": {
+   "description": "A rendered town house on the street line, ground floor plus one and an attic, granite surrounds, slate and dormers.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-maison-granit": {
+   "description": "An older house of blond or grey granite under slate, as in Finistère and the Côtes-d'Armor.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-maison-granit-bourg": {
+   "description": "A town house of dressed granite under slate, as in the towns of Finistère and the Côtes-d'Armor.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-maison-recente": {
+   "description": "A recent builder's house, rendered white or cream, under slate, zinc or sheet, sometimes on an L plan.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-maison-schiste": {
+   "description": "An older house of dark schist rubble under slate, as in central and eastern Brittany.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-maison-schiste-bourg": {
+   "description": "A row of schist houses in an inland town.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-maisons-en-bande": {
+   "description": "A white estate row under slate.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-neo-breton": {
+   "description": "The néo-breton house of 1960-2000: white render, granite door and window surrounds, blind gables, a steep slate roof with dormers, usually a ground floor with rooms in the roof.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-pans-de-bois": {
+   "description": "A timber-framed town house of the old centres: Vannes, Rennes, Dinan, Quimper.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-pavillon-tuile": {
+   "description": "A rendered house under clay tile, a minority on the eastern margins of the region.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-reconstruction": {
+   "description": "A block of the post-war Reconstruction of Brest or Lorient, pale render or concrete, five storeys.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-residence-balcons": {
+   "description": "A block of 1960-2000 with balconies and loggias, often under a flat roof.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-residence-recente": {
+   "description": "A recent rendered block under slate or zinc.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-bre-usine-brique-sheds": {
+   "description": "The older brick factory and workshop of the textile and metal towns (the north, Lyon, the east), under saw-tooth or tiled roofs.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  }
+ }
+}

@@ -2,12 +2,59 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.243.0] — 2026-12-29
+## [0.248.0] — 2026-12-29
 
 - Eight Japanese regional building style packs (workstream I). Building style library 0.44.0:
   - All 47 prefectures in eight packs, 258 new looks, from the `jpn-country` looks recoloured, re-roofed and reweighted per region plus the regions' own looks.
   - Storeys, structure and age from the 2023 Housing and Land Survey; stock roof and wall materials and colours are judgement, not yet checked against photographs.
   - `--style auto` now picks them by prefecture. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.246.0] — 2026-12-29
+
+- Fourteen Italian regional building style packs (workstream I). Building style library 0.43.0:
+  - All twenty regions in fourteen packs, 439 new looks, from the `ita-country` looks recoloured and reweighted per region plus the regions' own looks.
+  - Storeys, structure and age from the Istat 2011 census for each region; finishes, roofs and colours are judgement, not yet checked against photographs.
+  - `--style auto` now picks them by ISO 3166-2 region. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.245.0] — 2026-12-29
+
+- Tree library 1.38.0, the first small plants beyond the grass tufts (ADR 0132, second amendment; owner, hub #65): 7 grass models (pīngao, spinifex, deergrass, kikuyu, paspalum), 22 garden shrubs, hedge plants and succulents, and 18 low versions of the larger shrubs. All are generated in code, at real sizes, with flowers and seed heads shown only in season. No shrub appears in a product until a placement asks for it. An inventory record of one of the new grasses is now drawn as its tuft (taxa 1.29.0). The existing models are unchanged.
+
+## [0.244.1] — 2026-12-29
+
+- Documentation: a getting started guide (`docs/GETTING-STARTED.md`), run from start to finish on the Kaiapoi sample, with a source profile that reads the sample files; and an index of the decision records by topic (`docs/decisions/README.md`). No code changes.
+
+## [0.244.0] — 2026-12-29
+
+- Nine French regional building style packs (workstream I). Building style library 0.42.0:
+  - `fra-brittany`, `fra-normandy`, `fra-ile-de-france`, `fra-hauts-de-france`, `fra-grand-est`, `fra-auvergne-rhone-alpes`, `fra-provence`, `fra-occitanie` and `fra-nouvelle-aquitaine`, 225 new looks, each built from the `fra-country` looks with regional walls, roofs, colours and template shapes.
+  - `--style auto` now picks them by ISO 3166-2 region; `fra-country` still serves the other regions. Packs stay opt-in.
+  - Survey: FRA.md "Regional packs" and the FRA tables (Insee census 2023 per region; 115 new sources). Material shares and most colours are judgement, not yet checked against photographs.
+  - Builds in France change only with `--style auto` or one of these packs.
+
+## [0.243.1] — 2026-12-29
+
+- Documentation: ADR 0138 (plain parapets on class looks) marked accepted and shipped, with the trial pack's values and the Basel trial build. No code or output changes.
+
+## [0.243.0] — 2026-12-29
+
+- Fix: a style version bump now rebuilds the stages that hash only their own style sections (barriers, furniture, groundcover). Their fingerprint left out the profile's `id`, `version` and `global_seed`, which every seeded draw and the recorded `style_profile` use, so a bump left them "up to date" with the old `style_profile` in their rows (found and reproduced by the docs agent). `Style.section_sha256` includes the three for every section-hashed stage except the terrain (`style_seeded = False`: it is seeded by `ground.seed` and records no style profile, so a version bump keeps it). Barriers, furniture and groundcover rebuild once. Also: `doctor` reports a missing or stopped Docker as WARN, not FAIL, since builds don't use it.
+
+## [0.242.0] — 2026-12-29
+
+- Kinds of library model (ADR 0132 amendment; owner, hub #65): each model in `models.json` may say it is a shrub, a grass or a ground cover, and a tree record is drawn as one of those only where the new `plants` table in `taxa.json` (1.28.0) names it. Groundwork for the small-plant models: every name resolves as before, and no product changes. The library check rejects a `plants` entry with a missing, tree or unlisted model. No library model changes.
+
+## [0.241.0] — 2026-12-29
+
+- Tree library 1.37.0 (taxa 1.27.0): genus fixes for 25 common names, misspellings and segregate genera that OpenStreetMap trees carry as their `genus` (Mango, Birch, Linden, Ash, Elm, *Thuya*, *Hedlundia* and others), so about 3,900 tagged trees that resolved to nothing get their genus's model or crown form. No model changes.
+
+## [0.240.0] — 2026-12-29
+
+- Fix: a DEM or DSM made from several source tiles kept only the first tile (a regression in 0.233.0, partial LiDAR). `gdalwarp -of VRT` reads only its first source, so a full Kaiapoi build stopped with 73.75% nodata, and a site whose first tile covered almost all the AOI would have kept a strip of nodata. The tiles are now mosaicked (`gdal.BuildVRT`) before the warp. The prepare stage's algorithm version goes to 4, so a prepare made by 0.233.0–0.238.0 is not reused. Found by the workstream H agent.
+
+## [0.239.0] — 2026-12-29
+
+- Soffit and fascia under a template roof's overhang (workstream H, ADR 0147; with the Phase 2 agent's overhang, ADR 0115 amendment): in textured near tiles each overhang is closed from below by a raked soffit and gets a 0.18 m fascia, or a bargeboard on a verge, in the trim tone. Basel: 561 of 2,013 buildings, 11,528 triangles, buildings layer +3.4%. Drawing only; default products have no templates and are unchanged. Builds with a style pack rebuild the buildings stage once.
 
 ## [0.238.0] — 2026-12-29
 

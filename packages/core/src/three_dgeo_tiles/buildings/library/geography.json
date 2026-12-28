@@ -495,8 +495,62 @@
   "fji-country": {
    "iso3166_1": "FJ"
   },
+  "fra-auvergne-rhone-alpes": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-ARA"
+   ]
+  },
+  "fra-brittany": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-BRE"
+   ]
+  },
   "fra-country": {
    "iso3166_1": "FR"
+  },
+  "fra-grand-est": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-GES"
+   ]
+  },
+  "fra-hauts-de-france": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-HDF"
+   ]
+  },
+  "fra-ile-de-france": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-IDF"
+   ]
+  },
+  "fra-normandy": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-NOR"
+   ]
+  },
+  "fra-nouvelle-aquitaine": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-NAQ"
+   ]
+  },
+  "fra-occitanie": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-OCC"
+   ]
+  },
+  "fra-provence": {
+   "iso3166_1": "FR",
+   "iso3166_2": [
+    "FR-PAC"
+   ]
   },
   "gbr-london": {
    "iso3166_1": "GB",
@@ -1037,8 +1091,98 @@
   "isr-country": {
    "iso3166_1": "IL"
   },
+  "ita-adriatic-centre": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-57",
+    "IT-65",
+    "IT-67"
+   ]
+  },
+  "ita-apulia": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-75"
+   ]
+  },
+  "ita-calabria-basilicata": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-77",
+    "IT-78"
+   ]
+  },
+  "ita-campania": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-72"
+   ]
+  },
   "ita-country": {
    "iso3166_1": "IT"
+  },
+  "ita-emilia-romagna": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-45"
+   ]
+  },
+  "ita-lazio": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-62"
+   ]
+  },
+  "ita-liguria": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-42"
+   ]
+  },
+  "ita-lombardy": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-25"
+   ]
+  },
+  "ita-piedmont-aosta": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-21",
+    "IT-23"
+   ]
+  },
+  "ita-sardinia": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-88"
+   ]
+  },
+  "ita-sicily": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-82"
+   ]
+  },
+  "ita-trentino-alto-adige": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-32"
+   ]
+  },
+  "ita-tuscany-umbria": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-52",
+    "IT-55"
+   ]
+  },
+  "ita-veneto-friuli": {
+   "iso3166_1": "IT",
+   "iso3166_2": [
+    "IT-34",
+    "IT-36"
+   ]
   },
   "jam-country": {
    "iso3166_1": "JM"
