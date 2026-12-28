@@ -11,7 +11,13 @@ import pytest
 import shapely
 
 from three_dgeo_tiles.groundcover import place
-from three_dgeo_tiles.groundcover.models import check_models, tuft_entries, variants_of
+from three_dgeo_tiles.groundcover.models import (
+    check_models,
+    low_versions,
+    shrub_entries,
+    tuft_entries,
+    variants_of,
+)
 from three_dgeo_tiles.groundcover.stage import GroundcoverStage
 from three_dgeo_tiles.style import StyleError, load_style, validate_style
 from three_dgeo_tiles.tiles.stage import TilesStage
@@ -200,3 +206,124 @@ def test_a_tuft_is_scaled_back_to_its_own_height() -> None:
         assert top >= inst.REF_HEIGHT_M - 0.01
         unit = grass_models.FORMS[name].height_m / inst.REF_HEIGHT_M
         assert 0.3 < top * unit < 4.0
+
+
+def shrub(**kw: Any) -> dict[str, Any]:
+    return {"model": "hebe", "spacing_m": 3.0, **kw}
+
+
+def test_shrub_models_and_their_low_versions() -> None:
+    known = shrub_entries()
+    lows = low_versions(known)
+    assert {"hebe", "rose_bush", "agave_americana", "lavender"} <= set(known)
+    assert lows["hebe"] == "hebe_low" and "lavender" not in lows
+    for name, low in lows.items():
+        # a low version is the same plant: same height, and light enough for a far tile
+        assert known[low]["size_m"]["height"] == known[name]["size_m"]["height"]
+        assert inst.GENERATED_MODELS[low]().triangles <= 300
+    for m in known.values():
+        assert m["size_m"]["height"] > 0 and m["size_m"]["radius"] > 0
+    # no shrub is a tuft, so the two lists cannot name each other's models
+    assert not set(known) & set(tuft_entries())
+
+
+def test_shrub_settings_are_absent_without_the_key() -> None:
+    assert place.settings({"tufts": {"by_land": {}}})["shrubs"] is None
+    cfg = place.settings({"tufts": {"by_land": {}}, "shrubs": {"by_land": {"park": [shrub()]}}})
+    assert cfg["shrubs"]["max_per_tile"] == 40 and cfg["shrubs"]["max_per_site"] == 8000
+    assert cfg["shrubs"]["max_triangles_per_tile"] == 30000
+    assert cfg["shrubs"]["far_share"] == 0.15 and cfg["shrubs"]["scale"] == (0.85, 1.15)
+    # the tuft settings are the same with or without shrubs
+    plain = place.settings({"tufts": {"by_land": {}}})
+    assert {k: v for k, v in cfg.items() if k != "shrubs"} == {
+        k: v for k, v in plain.items() if k != "shrubs"
+    }
+
+
+def test_shrubs_stand_whole_on_their_land_and_clear_of_kerbs() -> None:
+    known = shrub_entries()
+    radius = {n: float(m["size_m"]["radius"]) for n, m in known.items()}
+    cfg = place.settings(
+        {
+            "tufts": {"by_land": {}},
+            "shrubs": {"by_land": {"park": [shrub(), shrub(model="rose_bush", spacing_m=2.0)]}},
+        }
+    )["shrubs"]
+    zones = {"park": SQUARE}
+    kerb = shapely.box(1000.0, 2000.0, 1010.0, 2040.0)  # beside a street
+    clear = {n for n, m in known.items() if m.get("size") == "tall"} | place.SHRUBS_KEEP_CLEAR
+    groups = place.place_shrubs(zones, cfg, lambda n: hash_of(n), radius, clear, kerb)
+    by = {g.model: g for g in groups}
+    assert set(by) == {"hebe", "rose_bush"} and len(by["hebe"]) > 50
+    for g in groups:
+        # the whole footprint, at its own scale, is inside the land
+        edge = shapely.distance(SQUARE.boundary, shapely.points(g.x, g.y))
+        assert np.all(edge >= radius[g.model] * g.scale - 1e-9)
+        assert np.all((g.scale >= 0.85) & (g.scale <= 1.15))
+    # the rose keeps out of the kerb strip; the hebe (not tall, no thorns) may stand in it
+    assert not np.any(by["rose_bush"].x < 1010.0) and np.any(by["hebe"].x < 1010.0)
+    # the same shrubs whatever the order of asking, and land too small for one gets none
+    again = place.place_shrubs(zones, cfg, lambda n: hash_of(n), radius, clear, kerb)
+    assert all(np.array_equal(a.x, b.x) for a, b in zip(groups, again, strict=True))
+    tiny = {"park": shapely.box(0, 0, 1.0, 1.0)}
+    assert place.place_shrubs(tiny, cfg, lambda n: hash_of(n), radius, clear, kerb) == []
+
+
+def hash_of(name: str) -> int:
+    import hashlib
+
+    return int.from_bytes(hashlib.sha256(name.encode()).digest()[:8], "big")
+
+
+def test_shrubs_use_their_own_streams_so_tufts_do_not_move() -> None:
+    tufts = {"by_land": {"park": [entry()]}}
+    a = place.settings({"tufts": tufts})
+    b = place.settings({"tufts": tufts, "shrubs": {"by_land": {"park": [shrub()]}}})
+    ga = place.place({"park": SQUARE}, a, hash_of, set(), shapely.Polygon())
+    gb = place.place({"park": SQUARE}, b, hash_of, set(), shapely.Polygon())
+    assert len(ga) == len(gb) == 1 and np.array_equal(ga[0].x, gb[0].x)
+    assert np.array_equal(ga[0].order, gb[0].order)
+
+
+def test_the_style_check_names_a_bad_shrub() -> None:
+    ok = {"tufts": {"by_land": {"park": [entry()]}}, "shrubs": {"by_land": {"park": [shrub()]}}}
+    check_models(ok)
+    for bad, msg in (
+        ({**ok, "shrubs": {"by_land": {"park": [shrub(model="grass_rough")]}}}, "not a shrub"),
+        ({**ok, "shrubs": {"by_land": {"park": [shrub(model="hebe_low")]}}}, "low version"),
+    ):
+        with pytest.raises(ValueError, match=msg):
+            check_models(bad)
+    schema = json.loads((REPO / "styles" / "schema.json").read_text(encoding="utf-8"))
+    doc = {**load_style().doc, "groundcover": ok}
+    validate_style(doc, schema)
+    with pytest.raises(StyleError):
+        validate_style(
+            {**doc, "groundcover": {**ok, "shrubs": {"by_land": {"park": [{"model": "hebe"}]}}}},
+            schema,
+        )
+
+
+def test_the_fingerprint_has_shrubs_only_with_the_key() -> None:
+    from types import SimpleNamespace
+    from unittest import mock
+
+    def fp(spec: dict[str, Any]) -> dict[str, Any]:
+        style = SimpleNamespace(
+            doc={"groundcover": spec}, section=lambda k: spec if k == "groundcover" else {}
+        )
+        ctx = SimpleNamespace(config={})
+        with mock.patch("three_dgeo_tiles.groundcover.stage.style_of", return_value=style):
+            out = GroundcoverStage().extra_fingerprint(ctx)  # type: ignore[arg-type]
+        assert out is not None
+        return out
+
+    tufts = {"by_land": {"park": [entry()]}}
+    plain = fp({"tufts": tufts})
+    assert "shrubs" not in plain
+    one = fp({"tufts": tufts, "shrubs": {"by_land": {"park": [shrub()]}}})
+    two = fp({"tufts": tufts, "shrubs": {"by_land": {"park": [shrub(model="lavender")]}}})
+    assert {k: v for k, v in one.items() if k != "shrubs"} == plain
+    assert one["shrubs"]["placement"] == place.SHRUBS_VERSION
+    # the library's entries of the models named are in it: another model, another hash
+    assert one["shrubs"]["entries"] != two["shrubs"]["entries"]

@@ -34,7 +34,13 @@ from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.groundcover import place
-from three_dgeo_tiles.groundcover.models import check_models, tuft_entries, variants_of
+from three_dgeo_tiles.groundcover.models import (
+    check_models,
+    low_versions,
+    shrub_entries,
+    tuft_entries,
+    variants_of,
+)
 from three_dgeo_tiles.layout import apply_street_widths, street_surfaces, street_widths
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
@@ -51,7 +57,7 @@ from three_dgeo_tiles.tiles.tileset import (
     write_json,
 )
 from three_dgeo_tiles.transport.stage import terrain_meshes
-from three_dgeo_tiles.vegetation import grass_models, phenology
+from three_dgeo_tiles.vegetation import grass_models, phenology, shrub_models
 from three_dgeo_tiles.vegetation import instancing as inst
 from three_dgeo_tiles.vegetation import season as season_mod
 
@@ -76,8 +82,11 @@ def _rows(path: Path) -> list[dict[str, Any]]:
     return list(gpd.read_parquet(path).to_dict("records"))
 
 
-def _row(fid: str, land: str, model: str, height: float, style_ref: str) -> dict[str, Any]:
-    """The property-table row of one tile's tufts of one land class and model."""
+def _row(
+    fid: str, land: str, model: str, height: float, style_ref: str, what: str = "grass tufts"
+) -> dict[str, Any]:
+    """The property-table row of one tile's tufts (or shrubs) of one land class and
+    model."""
     return {
         "feature_id": fid,
         "feature_type": "groundcover",
@@ -90,7 +99,7 @@ def _row(fid: str, land: str, model: str, height: float, style_ref: str) -> dict
         "height_source": "default",  # the model's height, not a measurement
         "lod": "n/a",
         "reconstruction_method": (
-            f"rule: grass tufts placed in {land} land (ADR 0135); generated model {model}"
+            f"rule: {what} placed in {land} land (ADR 0135); generated model {model}"
         ),
         "synthetic_appearance": 1,
         "style_profile": style_ref,
@@ -112,7 +121,30 @@ class GroundcoverStage:
         if not enabled(ctx):
             return None
         tdir = self._textures_dir(ctx)
+        spec = style_of(ctx).section(SECTION)
+        shrubs: dict[str, Any] = {}
+        if spec.get("shrubs") is not None:  # only with the key: tuft-only products keep theirs
+            known = shrub_entries()
+            lows = low_versions(known)
+            named = sorted(
+                {str(e["model"]) for v in spec["shrubs"].get("by_land", {}).values() for e in v}
+            )
+            used = [n for m in named for n in (m, lows.get(m)) if n in known]
+            shrubs = {
+                "shrubs": {
+                    "placement": place.SHRUBS_VERSION,
+                    "generator": hashlib.sha256(
+                        Path(shrub_models.__file__).read_bytes()
+                    ).hexdigest(),
+                    # the library's entries of the models named: size, habit, low version
+                    "entries": hashlib.sha256(
+                        json.dumps({n: known[n] for n in used}, sort_keys=True).encode()
+                    ).hexdigest(),
+                    "leaf_off": self._leaf_off(ctx),
+                }
+            }
         return {
+            **shrubs,
             "placement": place.PLACEMENT_VERSION,
             "library": inst.LIBRARY_ID,
             "library_version": inst.LIBRARY_VERSION,
@@ -133,6 +165,16 @@ class GroundcoverStage:
         veg = ctx.config.get("vegetation") or {}
         tdir = (veg.get("instancing") or {}).get("textures_dir")
         return Path(str(tdir)).expanduser() if tdir else None
+
+    @staticmethod
+    def _leaf_off(ctx: BuildContext) -> bool:
+        """Whether the product is drawn leaf-off at a fixed date (ADR 0081): a deciduous
+        shrub then shows its bare parts only."""
+        cfg = style_of(ctx).section("tree").get("season")
+        if not cfg:
+            return False
+        state = season_mod.drawn_state(cfg, ctx.lock, float(ctx.aoi.crs84.centroid.y))
+        return bool(state["drawn"] == season_mod.LEAF_OFF)
 
     @staticmethod
     def _seasonal(ctx: BuildContext) -> bool:
@@ -184,15 +226,39 @@ class GroundcoverStage:
             tall,
             tall_keep_out,
         )
+        scfg = cfg["shrubs"]
+        shrubs: dict[str, dict[str, Any]] = {}
+        lows: dict[str, str] = {}
+        shrub_groups: list[place.Tufts] = []
+        thinned_shrubs = 0
+        if scfg is not None:  # shrubs (ADR 0135 amendment): their own list and budgets
+            shrubs = shrub_entries()
+            lows = low_versions(shrubs)
+            shrub_groups = place.place_shrubs(
+                zones,
+                scfg,
+                lambda name: style.seed(f"groundcover/{name}"),
+                {n: float(m["size_m"]["radius"]) for n, m in shrubs.items()},
+                {n for n, m in shrubs.items() if m.get("size") == "tall"} | place.SHRUBS_KEEP_CLEAR,
+                tall_keep_out,
+            )
         placed = sum(len(g) for g in groups)
-        if not placed:
+        placed_shrubs = sum(len(g) for g in shrub_groups)
+        if not placed and not placed_shrubs:
             log.info("groundcover: no tufts in the AOI")
             return {"groundcover": 0}
         groups, thinned_site = place.thin_site(groups, cfg["max_per_site"])
+        if scfg is not None:
+            shrub_groups, thinned_shrubs = place.thin_site(shrub_groups, scfg["max_per_site"])
+        every = [*groups, *shrub_groups]
+        is_shrub = np.concatenate(
+            [np.zeros(len(g), dtype=bool) for g in groups]
+            + [np.ones(len(g), dtype=bool) for g in shrub_groups]
+        )
 
         # One flat table of tufts; a tuft takes its model's flowering variant by its own
         # number, never by a shared stream.
-        land = np.concatenate([np.full(len(g), g.land) for g in groups])
+        land = np.concatenate([np.full(len(g), g.land) for g in every])
         model = np.concatenate(
             [
                 np.where(
@@ -204,13 +270,24 @@ class GroundcoverStage:
                 )
                 for g in groups
             ]
+            + [np.full(len(g), g.model) for g in shrub_groups]
         )
-        xs = np.concatenate([g.x for g in groups])
-        ys = np.concatenate([g.y for g in groups])
-        yaw = np.concatenate([g.yaw for g in groups])
-        scale = np.concatenate([g.scale for g in groups])
-        order = np.concatenate([g.order for g in groups])
-        pick = np.concatenate([g.pick for g in groups])
+        xs = np.concatenate([g.x for g in every])
+        ys = np.concatenate([g.y for g in every])
+        yaw = np.concatenate([g.yaw for g in every])
+        scale = np.concatenate([g.scale for g in every])
+        order = np.concatenate([g.order for g in every])
+        pick = np.concatenate([g.pick for g in every])
+
+        # A leaf tile holds the tall clumps and a thin share of the rest (seen from
+        # further off); the others go to tiles DETAIL_LEVELS finer, loaded from near.
+        # A shrub in the leaf tile is drawn with its low version, where it has one.
+        is_tall = np.isin(model, sorted(tall | {variants[n] for n in tall if n in variants}))
+        far = is_tall | (order < cfg["far_share"])
+        if scfg is not None:
+            far = np.where(is_shrub, order < scfg["far_share"], far)
+            low = np.array([lows.get(str(n), str(n)) for n in model.tolist()], dtype=object)
+            model = np.where(is_shrub & far, low, model).astype(str)
 
         # Each tuft stands on the rendered terrain (the DEM where there is none).
         leaf = grid.max_level
@@ -224,14 +301,18 @@ class GroundcoverStage:
         tri_of = {n: m.triangles for n, m in made.items()}
         # The library holds each tuft with its leaf clump REF_HEIGHT_M tall: this brings
         # it back to its own size.
-        unit = {n: grass_models.FORMS[n].height_m / inst.REF_HEIGHT_M for n in used}
+        unit = {
+            n: (
+                float(shrubs[n]["size_m"]["height"])
+                if n in shrubs
+                else grass_models.FORMS[n].height_m
+            )
+            / inst.REF_HEIGHT_M
+            for n in used
+        }
         heights = {n: round(float(m.bounds[1][1]) * unit[n], 2) for n, m in made.items()}
         tris = np.array([tri_of[n] for n in model.tolist()], dtype=np.int64)
 
-        # A leaf tile holds its tall clumps and a thin share of the rest (seen from
-        # further off); the others go to tiles DETAIL_LEVELS finer, loaded from near.
-        is_tall = np.isin(model, sorted(tall | {variants[n] for n in tall if n in variants}))
-        far = is_tall | (order < cfg["far_share"])
         side = grid.cell_size(leaf) / 2**place.DETAIL_LEVELS
         ox, oy = grid.config.origin
         by_cell: dict[Cell, list[int]] = {}
@@ -279,6 +360,12 @@ class GroundcoverStage:
         digest = inst.library_digest(ws.path / lib_rel)
 
         seasonal = self._seasonal(ctx)
+        # at a fixed leaf-off date a deciduous shrub shows its bare parts; never a tint
+        bare = (
+            {n for n in used if n in shrubs and shrubs[n].get("evergreen") is False}
+            if self._leaf_off(ctx)
+            else set()
+        )
         flowers = {n: p for n, p in inst.flower_profiles().items() if n in made}
         anchor = anchor_for(ctx)
         transformer = vertical_transformer()
@@ -287,6 +374,7 @@ class GroundcoverStage:
         per_tile: list[int] = []
         tile_tris: list[int] = []
         thinned_tile = 0
+        thinned_shrub_tile = 0
         companion: list[dict[str, Any]] = []
         licence = provenance.refs(
             provenance.role_ids(ctx.lock, "land_use"), provenance.role_ids(ctx.lock, "dem")
@@ -295,12 +383,26 @@ class GroundcoverStage:
             {k: spec[k] for k in sorted(spec) if k != "description"}, sort_keys=True
         )
         counts: dict[str, int] = {}
+
+        def what_of(md: str) -> str:
+            return "shrubs" if md in shrubs else "grass tufts"
+
         for cell in sorted(by_cell):
             idx = np.array(by_cell[cell], dtype=np.int64)
-            keep = place.thin_tile(
-                order[idx], tris[idx], cfg["max_per_tile"], cfg["max_triangles_per_tile"]
+            sh = is_shrub[idx]
+            keep = np.zeros(len(idx), dtype=bool)
+            keep[~sh] = place.thin_tile(
+                order[idx][~sh], tris[idx][~sh], cfg["max_per_tile"], cfg["max_triangles_per_tile"]
             )
-            thinned_tile += int((~keep).sum())
+            if scfg is not None:  # shrubs have their own budget in every tile
+                keep[sh] = place.thin_tile(
+                    order[idx][sh],
+                    tris[idx][sh],
+                    scfg["max_per_tile"],
+                    scfg["max_triangles_per_tile"],
+                )
+                thinned_shrub_tile += int((~keep[sh]).sum())
+            thinned_tile += int((~keep[~sh]).sum())
             idx = idx[keep]
             if not len(idx):
                 continue
@@ -311,7 +413,7 @@ class GroundcoverStage:
             tile = grid.tile_id(cell)
             fids = [f"groundcover:{ld}:{md}:{tile}" for ld, md in patches]
             rows = [
-                _row(fid, ld, md, heights[md], style.ref)
+                _row(fid, ld, md, heights[md], style.ref, what_of(md))
                 for fid, (ld, md) in zip(fids, patches, strict=True)
             ]
             xyz = np.column_stack([xs[idx], ys[idx], z[idx]])
@@ -331,6 +433,7 @@ class GroundcoverStage:
                         float(yaw[i]),
                         (s, s, s),
                         row_of[(str(land[i]), md)],
+                        leaf_off=md in bare,
                         phenology=code,
                     )
                 )
@@ -350,7 +453,7 @@ class GroundcoverStage:
                 counts[f"{ld}/{md}"] = counts.get(f"{ld}/{md}", 0) + len(sel)
                 companion.append(
                     {
-                        **_row(fid, ld, md, heights[md], style.ref),
+                        **_row(fid, ld, md, heights[md], style.ref, what_of(md)),
                         "geometry": shapely.MultiPoint(
                             [(float(xs[i]), float(ys[i])) for i in sel.tolist()]
                         ),
@@ -367,6 +470,7 @@ class GroundcoverStage:
                                 "model": md,
                                 "land": ld,
                                 "tufts": len(sel),
+                                **({"kind": "shrub"} if md in shrubs else {}),
                                 "library": f"{inst.LIBRARY_ID}@{inst.LIBRARY_VERSION}",
                             },
                             sort_keys=True,
@@ -402,6 +506,27 @@ class GroundcoverStage:
                 "triangles_p95": int(np.percentile(tile_tris, 95)),
             },
             "seasonal": seasonal,
+            **(
+                {
+                    "shrubs": {
+                        "placed_before_thinning": placed_shrubs,
+                        "drawn": int(
+                            sum(n for k, n in counts.items() if k.split("/")[1] in shrubs)
+                        ),
+                        "low_versions": int(
+                            sum(n for k, n in counts.items() if k.split("/")[1] in lows.values())
+                        ),
+                        "thinned": {"site": thinned_shrubs, "tile": thinned_shrub_tile},
+                        "leaf_off": sorted(bare),
+                        "budgets": {
+                            k: scfg[k]
+                            for k in ("max_per_tile", "max_per_site", "max_triangles_per_tile")
+                        },
+                    }
+                }
+                if scfg is not None
+                else {}
+            ),
             "library": {
                 "id": LIBRARY_ID,
                 "version": inst.LIBRARY_VERSION,
@@ -477,7 +602,7 @@ class GroundcoverStage:
     ) -> dict[str, BaseGeometry]:
         """For each key of ``by_land``, the ground its tufts may stand on, inside the AOI.
         The water edge comes first: land beside water is not also planted as its class."""
-        wanted = set(cfg["by_land"])
+        wanted = set(cfg["by_land"]) | set((cfg["shrubs"] or {}).get("by_land", {}))
         zones: dict[str, BaseGeometry] = {}
         edge: BaseGeometry = shapely.Polygon()
         if place.WATER_EDGE in wanted and not water.is_empty:

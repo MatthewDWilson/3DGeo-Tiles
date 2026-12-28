@@ -22,6 +22,11 @@ from shapely.geometry.base import BaseGeometry
 
 #: Bump when placement changes, so that cached layers are rebuilt.
 PLACEMENT_VERSION = "1"
+#: Bump when the placement of shrubs changes. It enters the fingerprint only where a
+#: style sets ``groundcover.shrubs``.
+SHRUBS_VERSION = "1"
+#: Shrubs that keep clear of kerbs and junctions whatever their size (thorns).
+SHRUBS_KEEP_CLEAR = frozenset({"rose_bush"})
 #: The zone beside water (not a land class): ``by_land`` may list it like one.
 WATER_EDGE = "water_edge"
 #: How an entry's tufts are arranged.
@@ -68,7 +73,19 @@ class Tufts:
 def settings(spec: Mapping[str, Any]) -> dict[str, Any]:
     """A style's ``groundcover`` section with its defaults filled in."""
     tufts = spec.get("tufts") or {}
+    shrubs = spec.get("shrubs")
     return {
+        # None: the style has no shrubs, and nothing about them is read or written
+        "shrubs": None
+        if shrubs is None
+        else {
+            "by_land": {k: [dict(e) for e in v] for k, v in (shrubs.get("by_land") or {}).items()},
+            "max_per_tile": int(shrubs.get("max_per_tile", 40)),
+            "max_per_site": int(shrubs.get("max_per_site", 8_000)),
+            "max_triangles_per_tile": int(shrubs.get("max_triangles_per_tile", 30_000)),
+            "scale": tuple(float(v) for v in shrubs.get("scale", (0.85, 1.15))),
+            "far_share": float(shrubs.get("far_share", 0.15)),
+        },
         "by_land": {k: [dict(e) for e in v] for k, v in (tufts.get("by_land") or {}).items()},
         "flowering_share": dict(tufts.get("flowering_share") or {}),
         "max_per_tile": int(tufts.get("max_per_tile", 400)),
@@ -185,6 +202,40 @@ def keep_tall_clear(tufts: Tufts, keep_out: BaseGeometry) -> Tufts:
     if keep_out.is_empty or not len(tufts):
         return tufts
     return tufts.take(~shapely.contains_xy(keep_out, tufts.x, tufts.y))
+
+
+def place_shrubs(
+    zones: Mapping[str, BaseGeometry],
+    cfg: Mapping[str, Any],
+    salt_of: Callable[[str], int],
+    radius: Mapping[str, float],
+    keep_clear: frozenset[str] | set[str],
+    keep_out: BaseGeometry,
+) -> list[Tufts]:
+    """Every shrub entry's plants (``cfg``: the settings' ``shrubs``), in a fixed order.
+
+    A shrub is wide, so it stands where its whole footprint is on its land: the zone is
+    drawn in by the model's ``radius`` at the largest scale. The models of
+    ``keep_clear`` (the tall ones, and those with thorns) also stay out of ``keep_out``
+    (beside kerbs, at junctions). Shrubs use their own named streams, so adding them
+    moves no tuft."""
+    out: list[Tufts] = []
+    for land in sorted(cfg["by_land"]):
+        zone = zones.get(land)
+        if zone is None or zone.is_empty:
+            continue
+        for k, entry in enumerate(cfg["by_land"][land]):
+            name = str(entry["model"])
+            inner = zone.buffer(-float(radius[name]) * float(cfg["scale"][1]))
+            if inner.is_empty:
+                continue
+            shapely.prepare(inner)
+            t = scatter(inner, land, entry, salt_of(f"shrubs/{land}/{k}/{name}"), cfg["scale"])
+            if name in keep_clear:
+                t = keep_tall_clear(t, keep_out)
+            if len(t):
+                out.append(t)
+    return out
 
 
 def thin_site(groups: Sequence[Tufts], max_per_site: int) -> tuple[list[Tufts], int]:
