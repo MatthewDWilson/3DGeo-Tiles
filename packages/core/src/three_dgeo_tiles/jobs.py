@@ -142,6 +142,10 @@ def profile_path(profile_id: str, root: Path | None = None) -> Path:
 
 
 def style_path(style_id: str, root: Path | None = None) -> Path:
+    from three_dgeo_tiles.style import AUTO_STYLES
+
+    if style_id in AUTO_STYLES:  # P2-57: a pack per building (load_style knows the name)
+        return Path(style_id)
     p = (root or registry_root()) / "styles" / f"{style_id}.json"
     if style_id == "schema" or not p.is_file():
         raise RequestError(f"unknown style {style_id!r}")
@@ -205,7 +209,7 @@ def run_build(
     from three_dgeo_tiles.pipeline.build import build_context, default_pipeline
     from three_dgeo_tiles.publish import publish
     from three_dgeo_tiles.sources.base import Context
-    from three_dgeo_tiles.sources.config import _deep_merge, resolve_profile
+    from three_dgeo_tiles.sources.config import _deep_merge, resolve_profile, style_sources
     from three_dgeo_tiles.sources.http import HttpClient
     from three_dgeo_tiles.sources.lock import SourceLock
     from three_dgeo_tiles.sources.registry import (
@@ -222,7 +226,7 @@ def run_build(
     job_dir.mkdir(parents=True, exist_ok=True)
     aoi_path = job_dir / "aoi.geojson"
     aoi_path.write_text(json.dumps(req.aoi, sort_keys=True), encoding="utf-8")
-    profile, descs = resolve_profile(profile_path(req.profile))
+    profile, descs = resolve_profile(profile_path(req.profile), extra=style_sources(req.style))
     profile = profile.model_copy(update={"aoi_id": req.aoi_id})
     crs.set_region(profile.region)
     aoi = load_aoi(aoi_path, req.aoi_id)
