@@ -1,5 +1,19 @@
 # Building style library: changelog
 
+## 0.37.0 — 2026-12-28
+
+- **New pack `grc-south-aegean` 0.1.0** (GR-L, the Cyclades and the Dodecanese), as the owner asked on hub #41 and #65: white and blue is the island style, not the national one.
+  - **Survey:** a new region in the Greece survey, with ELSTAT 2021 Buildings Census rows for GR-L. Flat terraces cover 86.8% of buildings against 38.8% for Greece, stone frames 27.5%, and four storeys or more 1.2%. The 1989 decree for the Cyclades' traditional settlements requires white limewash.
+  - **Looks:**
+    - whitewashed cubic houses and village rows with blue, green, oxblood, wood or turquoise joinery;
+    - stone houses and field houses;
+    - colour-washed and neoclassical Dodecanese houses;
+    - the tiled minority of Andros, Kea, Symi and Kastellorizo;
+    - small white blocks, white shops and rooms-to-let;
+    - `church-cycladic`: whitewashed walls under blue or white domes.
+- **`grc-country` 0.5.0:** its church becomes the mainland Byzantine look (stone and brick under red tile). The white and blue church moves to the island pack.
+- `geography.json` 0.1.0 is regenerated, and `grc-south-aegean` claims GR-L.
+
 ## 0.36.0 — 2026-12-28
 
 - **`geography.json` 0.1.0** (P2-57, `--style auto`): where each of the 214 packs applies, generated from the survey tables by `scripts/catalogue/building_geography.py`.

@@ -919,6 +919,12 @@
   "grc-country": {
    "iso3166_1": "GR"
   },
+  "grc-south-aegean": {
+   "iso3166_1": "GR",
+   "iso3166_2": [
+    "GR-L"
+   ]
+  },
   "gtm-country": {
    "iso3166_1": "GT"
   },

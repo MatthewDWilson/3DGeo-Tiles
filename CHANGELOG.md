@@ -2,6 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.221.0] — 2026-12-28
+
+- A Greek islands building style pack (workstream I; the owner asked on hub #41 and #65). Building style library 0.37.0:
+  - **New pack `grc-south-aegean`** (GR-L, the Cyclades and the Dodecanese). Whitewashed flat-roofed houses with coloured joinery, stone houses, the colour-washed Dodecanese towns, white shops and rooms-to-let, and a white church with a blue dome.
+  - **Survey:** a new region, from ELSTAT 2021 census rows: flat roofs on 87% of buildings against 39% nationally, and white limewash required by the 1989 decree.
+  - **Greece pack:** its church becomes the mainland Byzantine look.
+  - **Selection:** `--style auto` gives island buildings the island pack.
+
+  Opt-in, so products without a pack don't change.
+
 ## [0.218.0] — 2026-12-28
 
 - Country, subdivision and county codes of an area from OpenStreetMap, for choosing a regional style where none is named (ADR 0142; asked for by the owner on hub #41, P2-57). A new optional source `osm.boundaries` (role `osm_boundaries`, the `overpass` adapter, in no shipped profile) fetches only the boundary lines inside the area at the lock's pinned date, cuts the area into cells, and asks Overpass which country and subdivision each cell lies in (that answer is as at the fetch: Overpass does not date it). The features stage writes `osm_boundaries.parquet` (`piece_id`, `iso3166_1`, `iso3166_2`, `iso3166_2_local`, `gss`, geometry). Nothing changes in a build without the source. Checked live on Basel (three countries, four pieces), an Italian enclave in Switzerland, the England and Scotland border and Christchurch.

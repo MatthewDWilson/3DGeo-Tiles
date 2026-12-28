@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "church-cycladic": {
+   "description": "A whitewashed church or chapel under blue or white domes and vaults.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-agrotiko": {
+   "description": "A whitewashed farmhouse under a flat roof.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-apothiki": {
+   "description": "A plain store of concrete block, bare or whitewashed.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-chromatisto": {
+   "description": "A flat-roofed house washed in ochre, cream or terracotta, as in many Dodecanese towns.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-dipato": {
+   "description": "A two-storey white house with a roof terrace, common in the larger island towns.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-ergastirio": {
+   "description": "A concrete-frame workshop or store at the edge of a town.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-grafeia": {
+   "description": "A white office, school or civic block.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-italiki": {
+   "description": "A block from the Italian period of the Dodecanese (1912-1943), in cream and ochre.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-katastima": {
+   "description": "A white shop, cafe or taverna under a flat roof.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-katastima-katoikia": {
+   "description": "A shop with the owner's dwelling above.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-keramidi": {
+   "description": "A house under a tiled pitched roof, the minority look of Andros, Kea, Symi, Chalki and Kastellorizo.",
+   "evidence": "Statistics: tiled roofs on 8.3% of GR-L's buildings, mostly on Symi, Chalki, Kastellorizo, Andros and Kea.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-kykladiki-seira": {
+   "description": "Whitewashed houses built wall to wall along the lanes of a Cycladic village.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-kykladiko": {
+   "description": "A one- or two-storey whitewashed masonry house under a flat lime-plastered terrace, small windows and coloured timber joinery: the commonest house of the Cyclades.",
+   "evidence": "Statistics for the roof kind and storeys (ELSTAT 2021, GR-L rows) and the 1989 decree for white limewash; joinery colours from a travel source; weight within the class is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-limani-seira": {
+   "description": "A colour-washed harbour row under flat roofs.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-mikri-polykatoikia": {
+   "description": "A small white three-storey block of flats under a flat roof.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-neo-seira": {
+   "description": "A newer row of white two-storey houses under flat roofs.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-neo-spiti": {
+   "description": "A newer concrete-frame house built to the same white cubic rule, with white-framed windows.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-neoklasiko": {
+   "description": "A nineteenth-century neoclassical house in colour, with a tiled roof and pediment, as in Ermoupoli, Symi and Kastellorizo.",
+   "evidence": "Literature on Symi and Kastellorizo (GNTO, travel guides); weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-petrini-seira": {
+   "description": "A row of stone houses at a harbour or in an old village.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-petrino": {
+   "description": "A house of exposed rubble stone under a flat roof, in the inland villages and on the more stony islands.",
+   "evidence": "Statistics for stone frames (27.5% of GR-L's buildings); weight and colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-petrino-agrotiko": {
+   "description": "A stone field house or store among terraced fields.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-polykatoikia": {
+   "description": "A white or cream town block in the larger towns: Rhodes, Kos and Ermoupoli.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-stavlos": {
+   "description": "A block stable or animal pen under a sheet roof.",
+   "evidence": "Judgement, guided by the GR-L census rows and the survey's sources; not checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-sa-xenodocheio": {
+   "description": "A white rooms-to-let building or small hotel; hotels are 6.6% of the region's buildings.",
+   "evidence": "Statistics: hotels and tourist lodgings are 6.6% of GR-L's buildings; form and colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  }
+ }
+}
