@@ -91,13 +91,22 @@ There are two ways to make one:
 ### With EZ-Tree
 
 1. **Write the settings** in `scripts/spike_instancing/presets/<name>.json`. The file holds only what differs from one of EZ-Tree's own presets. Names are usually `<genus>_medium` and `<genus>_small`. Say in `_note` what the shape is based on.
-2. **Export it.** Install the packages in `scripts/spike_instancing/package.json` first. The usual seed is 12345.
+2. **Export it.** The usual seed is 12345.
    ```bash
-   node scripts/spike_instancing/eztree_export.mjs <models-dir> 12345 \
+   pixi run npm ci --prefix scripts/spike_instancing     # once
+   pixi run node scripts/spike_instancing/eztree_export.mjs <models-dir> 12345 \
        "Oak Medium=scripts/spike_instancing/presets/<name>.json:<name>"
    ```
-3. **Textures, only if no existing one fits.** Add the leaf or bark photograph to `texture_sources.json` in the same folder, with its source page, licence, author and checksum.
-4. **Describe the model** as below.
+   It writes `<name>.json` and its `.bin` files into `<models-dir>`.
+3. **Textures, only if no existing one fits.** Add the leaf or bark photograph to `texture_sources.json` in the same folder, with its source page, licence, author and checksum. The file it makes is `leaf_<key>.png` or `bark_<key>.png`, where `<key>` is the `leaf` or `bark` value in `models.json`. Then make the textures folder:
+   ```bash
+   pixi run python scripts/spike_instancing/make_textures.py <textures-dir>
+   ```
+   It downloads every photograph in the list once, into `$THREEDGEO_DATA_DIR/sources/textures/`. Don't copy a PNG into the folder by hand: the build refuses a file that isn't in the folder's `textures.json`.
+4. **Check how it looks.** No test covers these two, so reviewers do:
+   - leaf cards are at most 50% larger than the real leaves, measured from the ruler on the herbarium sheet;
+   - seen from the side, the crown covers at least 85% of its outline, or 78% for a species whose crown is known to be open.
+5. **Describe the model** as below.
 
 ### In Python
 
@@ -122,7 +131,7 @@ For autumn colour, blossom or fruit, add a profile to `core/vegetation/phenology
 pixi run python scripts/library_build.py --models-dir <models-dir> --textures-dir <textures-dir> --update-lock
 ```
 
-**This needs every EZ-Tree model and texture in the library, not only yours.** They will be released in a repository of their own, `3DGeo-Flora`, and on Zenodo with version 1.0. A single model can't be locked alone. If you are an outside contributor, do the other steps and attach your exported files to the pull request. A maintainer will run this one.
+**This needs every EZ-Tree model and texture in the library, not only yours.** They will be released in a repository of their own, `3DGeo-Flora`, and on Zenodo with version 1.0. A single model can't be locked alone. If you are an outside contributor, do the other steps and attach your exported files to the pull request. A maintainer will run this one. `--out <dir>` keeps the built library, for the gallery; without it, the command uses a temporary folder.
 
 Then run the tests `test_tree_library.py`, `test_taxa.py` and `test_instancing.py`, and look at the tree in the [vegetation gallery](catalogue/vegetation-gallery.md).
 

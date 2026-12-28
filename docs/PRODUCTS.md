@@ -83,7 +83,7 @@ The tiles are 3D Tiles 1.1 with glTF 2.0 (GLB) content. Each layer is a quadtree
 | `reconstruction_method` | string | How the shape was made, in words |
 | `synthetic_appearance` | 0 or 1 | 1 when the colour or texture is generated |
 | `style_profile` | string | The style, as `<id>@<version>` |
-| `product_version` | string | Declared, but not filled in |
+| `product_version` | string | Declared, but not filled in. Only the synthetic test products have it |
 
 **Reading unknown values.** An unknown string is empty, and an unknown number is NaN. **A string property that is empty for every feature in a tile is left out of that tile,** so your code must accept a missing property.
 

@@ -54,18 +54,19 @@ Then build with `--style path/to/my-style.json`. The pack id is the file name in
    pixi run python scripts/catalogue/building_styles_join.py
    ```
    It reports any row that is missing or wrong.
-3. **Copy the country pack** (`<iso3>-country.json`) to `packs/<region_id>.json`. If the country has only regional packs, copy the nearest of those. Set `id`, `region`, `name` and `description`.
+3. **Copy the country pack** (`<iso3>-country.json`) to `packs/<region_id>.json`. If the country has only regional packs, copy the nearest of those. Set `id`, `region`, `name` and `description`. **Give every look you copied a new id,** such as `fra-bre-…` for Brittany. The tests only check that ids are unique within a pack, but a building records its look by id, so a look that differs from the original should have its own.
 4. **Change what differs** from the country: usually the wall and roof materials and colours of houses, the share of each look, and the `no_lidar` storeys and roof forms.
    - **Steep, deep roofs:** template roofs on buildings without LiDAR rise at most 6 m above the eaves before their pitch is lowered. Where your region's deep buildings really keep steep roofs, such as Black Forest farmhouses, set `no_lidar.<class>.max_ridge_rise_m` (2–25 m) and say why in `evidence.note`.
    - **Eaves:** give every look `roof.eaves_m`, the overhang in metres: 0 for flat roofs, about 1.2–1.4 m for Alpine chalets.
+   - **Roof forms in `no_lidar`** can only be flat, shed, gable or hip. For a half-hipped look, use `hip` there.
 5. **Keep the eight classes:**
    - `detached_house`, `attached_house`, `apartment_block`;
    - `shop_office_lowrise`, `commercial_midrise`, `tower`;
    - `industrial_shed`, `farm_building`.
 
-   Each class needs five to seven looks, and towers three to seven. At least one house must have a plan that isn't a plain rectangle. The tests check both. Buildings that are the same everywhere, such as curtain-wall towers and steel sheds, can take a shared look: `{"use": "intl-steel-portal-shed", "weight": 0.3}` (see `shared.json`).
+   Each class needs five to seven looks, and towers three to seven. At least one look for a detached house needs a `plan` other than `rect`. The tests check both. Buildings that are the same everywhere, such as curtain-wall towers and steel sheds, can take a shared look: `{"use": "intl-steel-portal-shed", "weight": 0.3}` (see `shared.json`).
    In `no_lidar`, also keep the entry for `outbuilding`.
-6. Add every look to `catalogue/<region_id>.json`: a sentence per look and what stands behind it.
+6. Add every look to `catalogue/<region_id>.json`: a sentence per look and what stands behind it. The file must list exactly the looks the pack defines itself, without those it takes with `use`.
 7. Regenerate `geography.json`, which says where each pack applies: `pixi run python scripts/catalogue/building_geography.py`. The tests fail if two packs claim the same subdivision. A pack that follows climate and not boundaries goes in `NOT_AUTO` in that script, and England's regions use GSS codes (`REGIONS`).
 
 ## D. A new country
