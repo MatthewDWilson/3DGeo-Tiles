@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.248.2] — 2026-12-29
+
+- Documentation: how building style packs work, from choosing a pack to the details drawn on a building (`docs/METHODS.md` section 5.8b). The vegetation catalogue lists every model of the tree library in one table, generated from files in the repository, and its coverage table is up to date.
+
 ## [0.248.1] — 2026-12-29
 
 - Documentation: where to download the tree models that the season slider needs, and how to check them (`docs/seasons.md`). With them, anyone can now also lock the tree library after adding a model (`docs/EXTENDING.md`). No code or output changes.
