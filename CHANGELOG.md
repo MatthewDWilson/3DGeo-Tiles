@@ -5,7 +5,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.237.0] — 2026-12-29
 
 - Nine French regional building style packs (workstream I). Building style library 0.42.0:
-  - `fra-brittany`, `fra-normandy`, `fra-ile-de-france`, `fra-hauts-de-france`, `fra-grand-est`, `fra-auvergne-rhone-alpes`, `fra-provence`, `fra-occitanie` and `fra-nouvelle-aquitaine`, 221 new looks, each built from the `fra-country` looks with regional walls, roofs, colours and template shapes.
+  - `fra-brittany`, `fra-normandy`, `fra-ile-de-france`, `fra-hauts-de-france`, `fra-grand-est`, `fra-auvergne-rhone-alpes`, `fra-provence`, `fra-occitanie` and `fra-nouvelle-aquitaine`, 225 new looks, each built from the `fra-country` looks with regional walls, roofs, colours and template shapes.
   - `--style auto` now picks them by ISO 3166-2 region; `fra-country` still serves the other regions. Packs stay opt-in.
   - Survey: FRA.md "Regional packs" and the FRA tables (Insee census 2023 per region; 115 new sources). Material shares and most colours are judgement, not yet checked against photographs.
   - Builds in France change only with `--style auto` or one of these packs.

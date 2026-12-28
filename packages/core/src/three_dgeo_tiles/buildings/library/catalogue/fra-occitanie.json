@@ -88,6 +88,12 @@
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/FRA.md"
   },
+  "fra-occ-maison-vigneronne": {
+   "description": "A Languedoc winegrower's house of 1850-1914: stone or render, two storeys, a cellar door on the street.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
   "fra-occ-maisons-en-bande": {
    "description": "An estate row house.",
    "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",

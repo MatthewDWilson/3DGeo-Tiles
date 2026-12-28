@@ -789,9 +789,121 @@
     }
    },
    {
+    "id": "fra-occ-maison-vigneronne",
+    "label": "Winegrower's house: stone or render, cellar door below (Languedoc)",
+    "weight": 0.15,
+    "eras": "1850-1914",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9cdb0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9bb9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e5bfa7",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.55,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.6,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.85,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 20.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.5,
+     "width_share": 0.2
+    }
+   },
+   {
     "id": "fra-occ-maison-de-ville",
     "label": "Rendered town house",
-    "weight": 0.3,
+    "weight": 0.2,
     "eras": "pre-1940",
     "wall": {
      "material": "render_rough",
@@ -1015,7 +1127,7 @@
    {
     "id": "fra-occ-maisons-en-bande",
     "label": "Estate row house",
-    "weight": 0.2,
+    "weight": 0.15,
     "eras": "1965-now",
     "wall": {
      "material": "render_rough",

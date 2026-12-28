@@ -34,6 +34,12 @@
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/FRA.md"
   },
+  "fra-pac-ferme-pierre": {
+   "description": "A stone farmhouse of the haut pays under canal tile.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
   "fra-pac-hangar-bois": {
    "description": "A timber-clad shed.",
    "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
@@ -60,6 +66,12 @@
   },
   "fra-pac-maison-de-village": {
    "description": "An ochre village house of three storeys under canal tile.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-pac-maison-de-ville": {
+   "description": "A pale rendered town house of the coastal towns.",
    "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/FRA.md"

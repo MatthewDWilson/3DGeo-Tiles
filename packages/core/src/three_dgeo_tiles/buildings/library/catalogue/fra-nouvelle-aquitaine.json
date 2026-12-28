@@ -52,6 +52,12 @@
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/FRA.md"
   },
+  "fra-naq-immeuble-ancien": {
+   "description": "An older rendered apartment building of Limoges, Poitiers or Pau, under slate or tile.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
   "fra-naq-immeuble-bordelais": {
    "description": "A limestone apartment building of Bordeaux.",
    "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
