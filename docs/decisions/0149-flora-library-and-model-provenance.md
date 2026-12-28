@@ -26,10 +26,21 @@ The owner decided (hub #65, 28 December):
   - the credits and licences;
   - the changelog;
   - the library's own checks.
-- **Release assets hold the model files.** One archive per model and model version, for example `oak_medium-1.2.0.zip`, holding its `.json`, `.glb` and textures. A library release lists every model with its version and sha256 (`library-lock.json`) and adds assets only for models that changed.
+- **Release assets hold the files:**
+  - one archive per model and model version, for example `oak_medium-1.2.0.zip`, holding its `.json` and `.glb` parts;
+  - one asset per texture, named by its sha256, shared by every model that uses it;
+  - the catalogue itself (`models.json`, `taxa.json`) as an asset of each release.
+
+  A library release lists every model, texture and catalogue asset with its version, sha256 and full download address (`library-lock.json`). It adds assets only for files that changed.
+- **A model's digest** (`model_sha256`) is the sha256 of a canonical JSON document (sorted keys, no whitespace) listing:
+  - the sha256 of every file the model draws with: its `.json`, its `.glb` parts, and every texture it uses (leaf and bark cards, blossom cards, flowers);
+  - its catalogue fields that change what is drawn: `leaf`, `bark`, `blossom_card`, `crown_palette`, `flower`, `foliage_normals`. The schema names this list, and a test checks that every catalogue field is either in it or marked as not drawn.
+
+  For generated models, the files are the generator's output, built deterministically at release time. So a change to a generator's code shows up in the digest too.
 - **Model versions.** Every catalogue entry gains a `version` (SemVer):
-  - a change to the model's bytes bumps it;
-  - a change to catalogue fields that don't change the bytes (taxa, shapes) does not.
+  - it bumps whenever the model's digest changes, which covers a changed leaf card, a changed drawing field and a changed generator;
+  - catalogue fields that don't change what is drawn (taxa, shapes, species) don't bump it;
+  - a library check fails if a digest changed and the version didn't.
   - The library's own version stays as the version of the catalogue as a whole.
 - **Licences** (the owner chooses; recommendation on hub #65):
   - models and textures CC BY 4.0, and code AGPL-3.0-or-later;
@@ -48,7 +59,7 @@ The owner decided (hub #65, 28 December):
 - **Ownership:** m12 runs the repository and its releases. flora adds small plants there. impl owns the importer, the schema and this repository's side.
 
 ### 2. This repository pins a library version
-- **`vegetation/library/flora.lock.json`** (checked in) gives the library version, the release's address, and for each model its version, sha256 and asset name. Upgrading it is its own PR, as with the roofer checksum.
+- **`vegetation/library/flora.lock.json`** (checked in) is a copy of the release's `library-lock.json`. It gives the library version; the catalogue asset; for each model its version, digest and archive; and for each texture its sha256. Every asset has its full download address. Upgrading it is its own PR, as with the roofer checksum.
 - **`acquire` fetches** missing models into `$THREEDGEO_DATA_DIR/libraries/flora/<model>/<version>/` and checks each file against the lock. A file is never overwritten in place: a new version is a new folder.
 - **`build` stays offline.** It reads models from that cache, and stops with a clear message naming `acquire` if a model it needs is missing or its hash does not match. `models_dir` stays as an override for library development.
 - **Until the first library release,** the lock can point at a local folder, so nothing breaks while the repository is being set up. The early release zip (a GitHub release of the current models, owner, hub #65) works the same way: unzip it and point `models_dir` at it.
@@ -56,7 +67,7 @@ The owner decided (hub #65, 28 December):
 ### 3. What the product records (output contract)
 - **Trees and plants:** the companion and property table gain two columns, next to `style_choices.detail_model`:
   - `model_version`, for example `1.2.0`;
-  - `model_sha256`, the sha256 of the model's `.json`, which itself lists the hashes of its parts.
+  - `model_sha256`, the model's digest (section 1), which covers its parts, its textures and its drawing fields.
 
   An empty string means no library model (canopy surface, generic crowns). In the GLB, each instanced model's mesh name carries the version, for example `oak_medium@1.2.0`.
 - **Manifest:** a new `models` list, one entry per model used: `name`, `version`, `sha256`, `licence`, `credit`. It is sorted by name, with no timestamps.
