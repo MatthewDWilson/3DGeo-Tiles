@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.239.0] — 2026-12-29
+
+- Soffit and fascia under a template roof's overhang (workstream H, ADR 0147; with the Phase 2 agent's overhang, ADR 0115 amendment): in textured near tiles each overhang is closed from below by a raked soffit and gets a 0.18 m fascia, or a bargeboard on a verge, in the trim tone. Basel: 561 of 2,013 buildings, 11,528 triangles, buildings layer +3.4%. Drawing only; default products have no templates and are unchanged. Builds with a style pack rebuild the buildings stage once.
+
 ## [0.238.0] — 2026-12-29
 
 - Tree library 1.36.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch C): brush box (*Lophostemon*), southern beech (*Nothofagus*, evergreen and deciduous), arrayán (*Luma*), maitén (*Maytenus*), Persian ironwood (*Parrotia*) and quillay (*Quillaja*), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.26.0 adds their name fixes (and the she-oaks', whose models wait for the fine-needle form) and the deciduous southern beeches.
