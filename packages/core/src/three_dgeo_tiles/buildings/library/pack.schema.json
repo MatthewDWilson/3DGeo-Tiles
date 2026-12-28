@@ -1161,6 +1161,12 @@
       "exclusiveMinimum": 0,
       "maximum": 70
      }
+    },
+    "max_ridge_rise_m": {
+     "type": "number",
+     "minimum": 2,
+     "maximum": 25,
+     "description": "The highest a template roof of this class may rise above its eaves before its pitch is lowered to fit (ADR 0115 ridge cap); 6 m when absent. For regions whose deep buildings keep steep roofs, such as Black Forest and Emmental farmhouses."
     }
    }
   },
