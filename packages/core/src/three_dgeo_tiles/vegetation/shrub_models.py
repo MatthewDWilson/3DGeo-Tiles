@@ -415,7 +415,8 @@ def _core(b: Builder, mat: str, f: ShrubForm, y0: float, crown: float, leaf_m: f
             a = 2 * math.pi * k / sides
             bump = 1.0 + f.core_rough * float(bumps[i, k % sides])
             pos.append(_out(a) * r * bump + UP * (y0 + crown * t * tall))
-            nrm.append(_unit(_out(a) + UP * (t - 0.3)))
+            # an uneven core is lit as the crown round it is, not as a shaded wall
+            nrm.append(_unit(_out(a) + UP * (0.25 + 1.1 * t if f.core_rough else t - 0.3)))
             uv.append([around * k / sides, up * (1 - t)])
     tris = []
     for i in range(rows):
@@ -486,7 +487,7 @@ def shrub(name: str, low: bool = False) -> Model:
     if f.core:
         tw = TWIGS[LEAF_OF.get(name, name)]
         leaf_m = sum(tw.leaf_len) / 2 * SHRUBS[name].card_m[0] * (0.4 if tw.leaflets else 1.0)
-        _core(b, f"leaves_shrub_{CORE_OF.get(name, 'core')}", f, y0, crown, max(leaf_m, 0.03))
+        _core(b, f"leaves_shrub_{CORE_OF[name]}", f, y0, crown, max(leaf_m, 0.03))
 
     for k in range(f.stems):  # from the ground to about 0.7 of the crown
         az = k * _GOLDEN + rng.uniform(-0.3, 0.3)
@@ -846,14 +847,17 @@ TWIGS: dict[str, Twig] = {
 }  # fmt: skip
 
 
-#: Shrubs whose core is not the green one.
+#: The skin of each shrub's core.
 CORE_OF: dict[str, str] = {
-    "hebe_box": "core_grey",
     "lavender": "core_grey",
     "lavender_large": "core_grey",
     "buxus_ball": "core_box",
     "pittosporum_ball": "core_bright",
-    "pittosporum_kohuhu": "core_light",
+} | {
+    # in its own leaves' colours: a darker one shows as a blob behind them
+    n: f"core_{n}"
+    for n, f in SHRUBS.items()
+    if f.core_rough
 }
 #: Shrubs that wear another one's leaf card.
 LEAF_OF: dict[str, str] = {"lavender_large": "lavender"}
@@ -1352,6 +1356,15 @@ def _skin(sp: str) -> bytes:
     return _png(rgba)
 
 
+def _core_of(sp: str) -> Callable[[], bytes]:
+    """The core's skin in the shrub's own leaf colours, a little shaded, on a darker ground."""
+    colours = TWIGS[sp].colours
+    total = sum(k for _, k in colours)
+    mean = [sum(_rgb(c)[i] * k for c, k in colours) / total for i in range(3)]
+    ground, leaf = (tuple(round(v * g) for v in mean) for g in (0.6, 0.92))
+    return lambda: _core_skin((ground[0], ground[1], ground[2]), (leaf[0], leaf[1], leaf[2]))
+
+
 def _twig(sp: str) -> Callable[[], bytes]:
     # the two lavenders share a leaf card
     return lambda: _twig_card(LEAF_OF.get(sp, sp))
@@ -1378,11 +1391,9 @@ TEXTURES: dict[str, Callable[[], bytes]] = (
     {f"leaf_shrub_{sp}.png": _twig(sp) for sp in SHRUBS if sp not in LEAF_OF}
     | {f"leaf_shrub_{sp}.png": _skin_of(sp) for sp in ROSETTES}
     | {
-        "leaf_shrub_core.png": lambda: _core_skin((30, 42, 22), (62, 86, 44)),
         # a clipped ball's core shows between its cards, in nearly the leaves' own colour
         "leaf_shrub_core_box.png": lambda: _core_skin((44, 62, 30), (74, 102, 50)),
         "leaf_shrub_core_bright.png": lambda: _core_skin((84, 106, 52), (128, 156, 82)),
-        "leaf_shrub_core_light.png": lambda: _core_skin((48, 60, 32), (96, 118, 66)),
         "flower_photinia.png": _photinia_shoots,
         "flower_hebe.png": _hebe_spike,
         "flower_hebe_box.png": lambda: _cluster(
@@ -1472,8 +1483,9 @@ def _make(name: str, low: bool = False) -> Callable[[], Model]:
 
 MATERIALS |= {
     f"leaves_shrub_{c}": {"texture": f"leaf_shrub_{c}.png", "alpha": False, "color": [1, 1, 1, 1]}
-    for c in ("core", "core_box", "core_bright", "core_grey", "core_light")
+    for c in sorted(set(CORE_OF.values()))
 }
+TEXTURES |= {f"leaf_shrub_core_{sp}.png": _core_of(sp) for sp, f in SHRUBS.items() if f.core_rough}
 
 MATERIALS |= {
     f"twigs_shrub_{sp}": {

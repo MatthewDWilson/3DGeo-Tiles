@@ -12834,8 +12834,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_bougainvillea.png",
-    "flower_bougainvillea.png",
-    "bark.png"
+    "leaf_shrub_core_bougainvillea.png",
+    "bark.png",
+    "flower_bougainvillea.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12867,8 +12868,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hibiscus.png",
-    "flower_hibiscus.png",
-    "bark.png"
+    "leaf_shrub_core_hibiscus.png",
+    "bark.png",
+    "flower_hibiscus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12901,8 +12903,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_oleander.png",
-    "flower_oleander.png",
-    "bark.png"
+    "leaf_shrub_core_oleander.png",
+    "bark.png",
+    "flower_oleander.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12936,8 +12939,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hydrangea.png",
+    "leaf_shrub_core_hydrangea.png",
     "flower_hydrangea.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_hydrangea.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12970,8 +12975,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hydrangea_paniculata.png",
+    "leaf_shrub_core_hydrangea_paniculata.png",
     "flower_hydrangea_paniculata.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_hydrangea_paniculata.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13003,8 +13010,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_lavender.png",
-    "flower_lavender.png",
-    "bark.png"
+    "leaf_shrub_core_grey.png",
+    "bark.png",
+    "flower_lavender.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13036,8 +13044,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_lavender.png",
-    "flower_lavender_large.png",
-    "bark.png"
+    "leaf_shrub_core_grey.png",
+    "bark.png",
+    "flower_lavender_large.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13071,8 +13080,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_rose_bush.png",
+    "bark.png",
     "flower_rose_bush.png",
-    "bark.png"
+    "twigs_shrub_rose_bush.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13106,8 +13116,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_rose_rugosa.png",
+    "leaf_shrub_core_rose_rugosa.png",
+    "bark.png",
     "flower_rose_rugosa.png",
-    "bark.png"
+    "twigs_shrub_rose_rugosa.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13140,8 +13152,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_viburnum_opulus.png",
+    "leaf_shrub_core_viburnum_opulus.png",
     "flower_viburnum_opulus.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_viburnum_opulus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13172,8 +13186,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_viburnum_tinus.png",
-    "flower_viburnum_tinus.png",
-    "bark.png"
+    "leaf_shrub_core_viburnum_tinus.png",
+    "bark.png",
+    "flower_viburnum_tinus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13301,8 +13316,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_bougainvillea.png",
-    "flower_bougainvillea.png",
-    "bark.png"
+    "leaf_shrub_core_bougainvillea.png",
+    "bark.png",
+    "flower_bougainvillea.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13334,8 +13350,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hibiscus.png",
-    "flower_hibiscus.png",
-    "bark.png"
+    "leaf_shrub_core_hibiscus.png",
+    "bark.png",
+    "flower_hibiscus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13369,8 +13386,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hydrangea.png",
+    "leaf_shrub_core_hydrangea.png",
     "flower_hydrangea.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_hydrangea.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13403,8 +13422,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hydrangea_paniculata.png",
+    "leaf_shrub_core_hydrangea_paniculata.png",
     "flower_hydrangea_paniculata.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_hydrangea_paniculata.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13437,8 +13458,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_oleander.png",
-    "flower_oleander.png",
-    "bark.png"
+    "leaf_shrub_core_oleander.png",
+    "bark.png",
+    "flower_oleander.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13472,8 +13494,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_rose_bush.png",
+    "bark.png",
     "flower_rose_bush.png",
-    "bark.png"
+    "twigs_shrub_rose_bush.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13507,8 +13530,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_rose_rugosa.png",
+    "leaf_shrub_core_rose_rugosa.png",
+    "bark.png",
     "flower_rose_rugosa.png",
-    "bark.png"
+    "twigs_shrub_rose_rugosa.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13541,8 +13566,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_viburnum_opulus.png",
+    "leaf_shrub_core_viburnum_opulus.png",
     "flower_viburnum_opulus.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_viburnum_opulus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13573,8 +13600,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_viburnum_tinus.png",
-    "flower_viburnum_tinus.png",
-    "bark.png"
+    "leaf_shrub_core_viburnum_tinus.png",
+    "bark.png",
+    "flower_viburnum_tinus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13605,6 +13633,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_pittosporum_kohuhu.png",
+    "leaf_shrub_core_pittosporum_kohuhu.png",
     "bark.png"
    ],
    "references": [
@@ -13636,6 +13665,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_pittosporum_kohuhu.png",
+    "leaf_shrub_core_pittosporum_kohuhu.png",
     "bark.png"
    ],
    "references": [
@@ -13667,6 +13697,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_pittosporum_ball.png",
+    "leaf_shrub_core_bright.png",
     "bark.png"
    ],
    "references": [
@@ -13700,8 +13731,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_pittosporum_tobira.png",
-    "flower_pittosporum_tobira.png",
-    "bark.png"
+    "leaf_shrub_core_pittosporum_tobira.png",
+    "bark.png",
+    "flower_pittosporum_tobira.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13734,8 +13766,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_pittosporum_tobira.png",
-    "flower_pittosporum_tobira.png",
-    "bark.png"
+    "leaf_shrub_core_pittosporum_tobira.png",
+    "bark.png",
+    "flower_pittosporum_tobira.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13767,8 +13800,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hebe.png",
-    "flower_hebe.png",
-    "bark.png"
+    "leaf_shrub_core_hebe.png",
+    "bark.png",
+    "flower_hebe.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13800,8 +13834,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hebe.png",
-    "flower_hebe.png",
-    "bark.png"
+    "leaf_shrub_core_hebe.png",
+    "bark.png",
+    "flower_hebe.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13834,8 +13869,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hebe_box.png",
-    "flower_hebe_box.png",
-    "bark.png"
+    "leaf_shrub_core_hebe_box.png",
+    "bark.png",
+    "flower_hebe_box.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13868,8 +13904,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hebe_box.png",
-    "flower_hebe_box.png",
-    "bark.png"
+    "leaf_shrub_core_hebe_box.png",
+    "bark.png",
+    "flower_hebe_box.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13901,6 +13938,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_buxus.png",
+    "leaf_shrub_core_buxus.png",
     "bark.png"
    ],
    "references": [
@@ -13933,6 +13971,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_buxus.png",
+    "leaf_shrub_core_buxus.png",
     "bark.png"
    ],
    "references": [
@@ -13965,6 +14004,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_buxus_ball.png",
+    "leaf_shrub_core_box.png",
     "bark.png"
    ],
    "references": [
@@ -13997,8 +14037,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_photinia.png",
-    "flower_photinia.png",
-    "bark.png"
+    "leaf_shrub_core_photinia.png",
+    "bark.png",
+    "flower_photinia.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -14030,8 +14071,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_photinia.png",
-    "flower_photinia.png",
-    "bark.png"
+    "leaf_shrub_core_photinia.png",
+    "bark.png",
+    "flower_photinia.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
