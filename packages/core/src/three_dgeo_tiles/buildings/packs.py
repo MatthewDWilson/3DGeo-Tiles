@@ -27,11 +27,15 @@ LOCKED_GLOBS = (
     "materials.json",
     "shared.json",
     "landmarks.json",
+    "geography.json",
     "national/*.json",
     "packs/*.json",
 )
 #: ADR 0136: the generic landmark looks, tried after a pack's own (optional file).
 LANDMARKS_FILE = "landmarks.json"
+#: P2-57: where each pack applies, for ``--style auto`` (optional file). Not part of
+#: :func:`pack_sha256`: a style that names its pack does not read it.
+GEOGRAPHY_FILE = "geography.json"
 WEIGHT_TOL = 0.011
 #: ADR 0115 section 3: few looks per archetype, because each costs texture bytes in a tile.
 MAX_LOOKS = 7
@@ -194,6 +198,39 @@ def load_landmarks(library: Path = LIBRARY_DIR) -> list[dict[str, Any]]:
     return entries
 
 
+def load_geography(library: Path = LIBRARY_DIR) -> dict[str, dict[str, Any]]:
+    """Where each pack applies (P2-57), by pack id; empty when the library has no
+    ``geography.json``. Checks that it names exactly the library's packs, that a pack's
+    subdivision codes belong to its country, and that no subdivision code (ISO 3166-2 or
+    GSS) and no whole country is claimed by two packs that ``--style auto`` may choose."""
+    path = library / GEOGRAPHY_FILE
+    if not path.is_file():
+        return {}
+    entries: dict[str, dict[str, Any]] = _load(path, library / "geography.schema.json")["packs"]
+    ids = set(pack_ids(library))
+    if set(entries) != ids:
+        missing, extra = sorted(ids - set(entries)), sorted(set(entries) - ids)
+        raise PackError(f"{GEOGRAPHY_FILE}: packs missing {missing}, unknown {extra}")
+    owner: dict[str, str] = {}
+    for pid, entry in sorted(entries.items()):
+        country = entry["iso3166_1"]
+        for code in entry.get("iso3166_2", []):
+            if not code.startswith(country + "-"):
+                raise PackError(f"{GEOGRAPHY_FILE}: {pid}: {code} is not in {country}")
+        if entry.get("auto", True) is False:
+            continue
+        codes = entry.get("iso3166_2", []) + entry.get("gss", [])
+        if not codes and pid.endswith("-country"):
+            codes = [country]
+        elif not codes:
+            raise PackError(f"{GEOGRAPHY_FILE}: {pid}: a regional pack needs codes or auto false")
+        for code in codes:
+            if code in owner:
+                raise PackError(f"{GEOGRAPHY_FILE}: {code} is claimed by {owner[code]} and {pid}")
+            owner[code] = pid
+    return entries
+
+
 def check_pack(pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any]]) -> None:
     """Cross-checks the schema cannot express: the id matches the region, look ids are
     unique in their list, weights and shares sum to 1, and every material exists and is
@@ -306,6 +343,7 @@ def check_library(library: Path = LIBRARY_DIR) -> list[str]:
         looks = {look["id"] for group in pack["looks"].values() for look in group}
         if looks - described:
             raise PackError(f"catalogue.json: {pid}: no entry for {sorted(looks - described)}")
+    load_geography(library)
     for name in materials:
         if name not in (catalogue.get("materials") or {}):
             raise PackError(f"catalogue.json: no entry for material {name!r}")

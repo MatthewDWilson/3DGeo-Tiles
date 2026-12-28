@@ -126,7 +126,46 @@ def test_schema_accepts_a_landmark_look_and_checks_it() -> None:
         _validate(_pack_with([wrong_mat]))
 
 
-SHIPPED_LANDMARKS = {"gbr-northern-england": ["fortified-masonry"]}
+SHIPPED_LANDMARKS = {
+    "alb-country": ["mosque-ottoman"],
+    "bfa-country": ["mosque-sahel"],
+    "bgr-country": ["mosque-ottoman"],
+    "bih-country": ["mosque-ottoman"],
+    "chn-country": ["temple-east-asia"],
+    "chn-north-east": ["temple-east-asia"],
+    "chn-north-west": ["temple-east-asia"],
+    "chn-north": ["temple-east-asia"],
+    "chn-south-coast": ["temple-east-asia"],
+    "chn-south-west": ["temple-east-asia"],
+    "chn-tibet": ["temple-himalayan"],
+    "chn-yangtze": ["temple-east-asia"],
+    "gbr-northern-england": ["fortified-masonry"],
+    "grc-country": ["church-greek"],
+    "idn-country": ["mosque-tajug"],
+    "ind-central": ["temple-south-asia"],
+    "ind-country": ["temple-south-asia"],
+    "ind-east": ["temple-south-asia"],
+    "ind-gangetic": ["temple-south-asia"],
+    "ind-himalaya": ["temple-himalayan"],
+    "ind-north-east": ["temple-south-asia"],
+    "ind-north": ["temple-south-asia"],
+    "ind-south": ["temple-south-asia"],
+    "ind-west": ["temple-south-asia"],
+    "jpn-country": ["temple-east-asia"],
+    "khm-country": ["temple-theravada"],
+    "kor-country": ["temple-east-asia"],
+    "lao-country": ["temple-theravada"],
+    "lka-country": ["temple-theravada"],
+    "mkd-country": ["mosque-ottoman"],
+    "mli-country": ["mosque-sahel"],
+    "mmr-country": ["temple-theravada"],
+    "mys-country": ["mosque-tajug"],
+    "npl-country": ["temple-south-asia"],
+    "tha-country": ["temple-theravada"],
+    "tur-country": ["mosque-ottoman"],
+    "twn-country": ["temple-east-asia"],
+    "vnm-country": ["temple-east-asia"],
+}
 
 
 def test_only_the_listed_packs_ship_landmark_looks() -> None:
@@ -233,3 +272,113 @@ def test_generic_landmarks_enter_the_pack_hash_only_when_present(tmp_path: Any) 
     assert packs.lock_entries(with_).get(packs.LANDMARKS_FILE)
     assert old_hash(without) == old_hash(with_)  # the other inputs are the same
     assert packs.pack_sha256(pid, with_) != packs.pack_sha256(pid, without)
+
+
+# ---------------------------------------- the shipped generic landmark looks (ADR 0136)
+
+SHIPPED_GENERIC = [
+    "castle", "japanese-castle", "country-house", "church", "mosque", "temple", "stadium",
+    "glasshouse", "silo", "hangar",
+]  # fmt: skip
+
+
+def test_the_library_ships_the_listed_generic_looks() -> None:
+    assert [e["id"] for e in packs.load_landmarks()] == SHIPPED_GENERIC
+
+
+def _generic_hit(tags: dict[str, str]) -> str | None:
+    hit = landmarks.match(packs.load_landmarks(), tags)
+    return None if hit is None else str(hit[1]["id"])
+
+
+@pytest.mark.parametrize(
+    ("tags", "want"),
+    [
+        ({"historic": "castle"}, "castle"),
+        ({"building": "castle"}, "castle"),
+        ({"building": "yes", "historic": "city_gate"}, "castle"),
+        ({"historic": "castle", "ruins": "yes"}, None),
+        ({"historic": "castle", "castle_type": "stately"}, None),
+        ({"historic": "castle", "castle_type": "motte"}, None),
+        ({"historic": "castle", "castle_type": "shiro"}, "japanese-castle"),
+        ({"historic": "castle", "castle_type": "chateau"}, "country-house"),
+        ({"historic": "castle", "castle_type": "mansion"}, "country-house"),
+        ({"historic": "castle", "castle_type": "stately"}, None),
+        ({"historic": "castle", "castle_type": "fortress"}, "castle"),
+        ({"building": "chapel"}, "church"),
+        ({"building": "cathedral"}, "church"),
+        ({"building": "church", "ruins": "yes"}, None),
+        ({"building": "mosque"}, "mosque"),
+        ({"building": "shrine"}, "temple"),
+        ({"building": "grandstand"}, "stadium"),
+        ({"building": "greenhouse"}, "glasshouse"),
+        ({"building": "storage_tank"}, "silo"),
+        ({"building": "hangar"}, "hangar"),
+        ({"building": "house"}, None),
+        ({"building": "yes", "name": "Castle Street Shops"}, None),
+    ],
+)
+def test_generic_looks_match_by_type(tags: dict[str, str], want: str | None) -> None:
+    assert _generic_hit(tags) == want
+
+
+def test_a_pack_landmark_comes_before_the_generic_castle() -> None:
+    """Carlisle keeps the red sandstone of the GBR pack's own entry."""
+    pack = packs.load_pack("gbr-northern-england")
+    tags = {"historic": "castle"}
+    assert landmarks.match(pack["landmark_looks"], tags) is not None
+    assert [e["id"] for e in pack["generic_landmarks"]] == SHIPPED_GENERIC
+
+
+def test_the_generic_castle_has_the_parapet_and_flat_roofs() -> None:
+    castle = packs.load_landmarks()[0]["look"]
+    assert castle["parapet"]["form"] == "crenellated"
+    assert castle["typical"]["roof_form"] == "flat" and "pitch_deg" not in castle["typical"]
+
+
+def test_a_building_way_takes_landmark_keys_from_its_enclosure() -> None:
+    """Carlisle: the castle is a curtain-wall ring (historic=castle, no building); the
+    keep and barracks inside are building=yes ways of their own (styles, after #234)."""
+    ring = box(-100, -100, 100, 100)
+    areas = [
+        ("w", 1, {"barrier": "city_wall", "historic": "castle", "castle_type": "defensive"},
+         ring),
+        ("w", 2, {"building": "yes"}, box(0, 0, 20, 20)),  # the keep
+        ("w", 3, {"building": "yes", "historic": "city_gate"}, box(-95, 0, -85, 10)),
+        ("w", 4, {"building": "house"}, box(50, 50, 60, 60)),  # its own kind: kept
+        ("w", 5, {"building": "yes"}, box(300, 300, 310, 310)),  # outside
+        ("r", 6, {"historic": "castle", "ruins": "yes"}, box(1000, 0, 1100, 100)),
+        ("w", 7, {"building": "yes"}, box(1010, 10, 1020, 20)),  # inside a ruin
+    ]  # fmt: skip
+
+    def named(i: int) -> str:
+        return json.dumps([{"record_id": f"w{i}@1"}])
+
+    got = landmarks.tags_for([(f"f{i}", areas[i - 1][3], named(i)) for i in (2, 3, 4, 5, 7)], areas)
+    assert got["f2"] == {"building": "yes", "historic": "castle", "castle_type": "defensive"}
+    assert got["f3"] == {"building": "yes", "historic": "city_gate", "castle_type": "defensive"}
+    assert got["f4"] == {"building": "house"}
+    assert got["f5"] == {"building": "yes"}
+    assert got["f7"] == {"building": "yes", "historic": "castle", "ruins": "yes"}
+    castle = {"id": "c", "match": {"historic": ["castle"]}, "exclude": {"ruins": ["yes"]}}
+    hits = {f: landmarks.match([castle], t) for f, t in got.items()}
+    assert [f for f, h in hits.items() if h] == ["f2"]
+
+
+@pytest.mark.parametrize(
+    ("pid", "tags", "want"),
+    [
+        ("jpn-country", {"building": "shrine"}, "temple-east-asia"),
+        ("tha-country", {"building": "temple"}, "temple-theravada"),
+        ("ind-south", {"building": "temple"}, "temple-south-asia"),
+        ("chn-tibet", {"building": "monastery"}, "temple-himalayan"),
+        ("tur-country", {"building": "mosque"}, "mosque-ottoman"),
+        ("idn-country", {"building": "mosque"}, "mosque-tajug"),
+        ("mli-country", {"building": "mosque"}, "mosque-sahel"),
+        ("grc-country", {"building": "church"}, "church-greek"),
+    ],
+)
+def test_country_packs_override_the_generic_look(pid: str, tags: dict[str, str], want: str) -> None:
+    pack = packs.load_pack(pid)
+    hit = landmarks.match(pack["landmark_looks"], tags)
+    assert hit is not None and hit[1]["id"] == want

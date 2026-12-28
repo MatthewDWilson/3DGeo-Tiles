@@ -239,6 +239,11 @@ Porirua without and with wires between mapped power poles, three views from the 
 - `parking/pairs.jpg`: four views, each without the key and with `"parking": true`. Kaiapoi (a residential street measured 15.0 m, from 14 m and from eye height), Christchurch (13.5 m) and Porirua (a tertiary street measured 12.0 m, with bay marks and a zebra crossing the strips stop at).
 - Products: built on the development workstation on 27 December 2026 from the pull request's code, Christchurch 500 m, Porirua and Kaiapoi. Validator: 0 errors, 0 warnings.
 
+## Parked cars at the kerb (ADR 0134; `furniture.parked_cars.kerbside`; 27 December 2026)
+
+- `kerbside-cars/pairs.jpg`: four views, each with strips only and with `"kerbside": 0.6`. Porirua (a street measured 11.5 m, from 14 m and from eye height; a tertiary street with bay marks and a crossing) and Kaiapoi (a residential street measured 15.0 m).
+- Products: built on the development workstation on 27 December 2026 from the branch's code. Validator: 0 errors, 0 warnings.
+
 ## Crenellated parapets (ADR 0137; a landmark look's `parapet`; 27 December 2026)
 
 - `parapets/pairs.jpg`: three views at Christchurch 500 m, each with the pack's ordinary look and with the castle look and its parapet. No castle site is built yet, so a temporary test entry (never committed) gave the castle look to mapped offices, hotels, civic buildings and churches.
@@ -249,7 +254,7 @@ Porirua without and with wires between mapped power poles, three views from the 
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 
 - `groundcover/pairs.jpg`: five views, each without and with tufts. Kaiapoi (a river edge, grassland, and scrub from 8 m), Christchurch 500 m (a river edge) and Porirua (a wetland).
-- Products: built on the development workstation on 27 December 2026 from the branch's code with library 1.28.0, each with a style that lists the species for its site. Validator: 0 errors, 0 warnings.
+- Products: built on the development workstation on 27 December 2026 with library 1.29.0 (tufts lit evenly, 0.198.0), each with a style that lists the species for its site. Validator: 0 errors, 0 warnings.
 
 ## Orthophoto detail on paved and bare ground: not adopted (ADR 0127; 26 December 2026)
 

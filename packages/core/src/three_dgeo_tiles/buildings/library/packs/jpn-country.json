@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "jpn-country",
- "version": "0.3.1",
+ "version": "0.4.0",
  "region": "jpn-country",
  "name": "Japan",
  "description": "The whole of Japan, weighted by where people live. Just over half of dwellings are detached houses, nearly all timber and two-storey: mortar-rendered or boarded under clay tile if built before the 1990s, clad in cream, grey and white ceramic siding under slate-like sheet or metal since, and under a single slope of dark sheet metal on the newest. The commonest apartment building is the two-storey sided walk-up; above it come concrete blocks of three to fourteen storeys, the tile-faced 'mansion', the five-storey public estate slab and residential towers. City centres add narrow 'pencil' buildings.",
@@ -3150,5 +3150,112 @@
     42
    ]
   }
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "temple-east-asia",
+   "match": {
+    "building": [
+     "temple",
+     "shrine",
+     "pagoda"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "temple-east-asia",
+    "label": "East Asian temple or shrine",
+    "weight": 1.0,
+    "eras": "600-now",
+    "note": "Vermilion and dark timber walls with white plaster, grey tile roofs and deep eaves: Chinese, Japanese, Korean and Vietnamese temples and shrines. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours from the Commons photo check of the generic look (refs lm-temple), the readings for this region, with judgement.",
+    "wall": {
+     "material": "timber_frame_infill",
+     "palette": [
+      {
+       "colour": "#9e4637",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b645a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8e4dc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#946952",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6e3c3b",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 4.5,
+     "width": 0.3,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c2a1e",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a3628",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.7,
+      "timber_shingle": 0.15,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#77787e",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4b4e52",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a1a0aa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 1.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 18.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    }
+   }
+  }
+ ]
 }

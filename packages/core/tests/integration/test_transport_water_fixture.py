@@ -880,3 +880,30 @@ def test_roof_normal_maps_only_with_the_style_key(built: dict[str, Any], tmp_pat
     if validator_main() is not None:
         rep = run_validator(res["buildings"].dir / "tileset.json")
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+
+def test_style_auto_gives_each_building_its_pack_with_doors_on(
+    built: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """P2-57, ADR 0144: under ``--style auto`` every building records the pack its
+    boundary piece chose, with the default profile's doors on (the stage's door step
+    once read the boundary pieces in place of the street pieces)."""
+    import dataclasses
+
+    from three_dgeo_tiles.buildings import stage as bstage
+    from three_dgeo_tiles.style import load_style
+
+    ctx = built["ctx"]
+    whole = shapely.box(-1e7, -1e7, 1e7, 1e7)
+    monkeypatch.setattr(
+        bstage, "_boundary_pieces",
+        lambda c, s, f: [(whole, {"iso3166_1": "NZ", "iso3166_2": "NZ-CAN"})],
+    )  # fmt: skip
+    style = load_style(Path("auto"))
+    assert style.section("building").get("door")
+    res = default_pipeline().run(dataclasses.replace(ctx, style=style), until="buildings")
+    rows = gpd.read_parquet(res["buildings"].dir / "_companion.parquet")
+    sc = [json.loads(s) for s in rows["style_choices"]]
+    assert sc and all(c["pack"] == "nzl-canterbury" for c in sc)
+    assert all(c["pack_by"] == "subdivision" and c["iso3166_2"] == "NZ-CAN" for c in sc)
+    assert set(rows["style_profile"]) == {style.ref}
