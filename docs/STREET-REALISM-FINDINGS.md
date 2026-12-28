@@ -40,7 +40,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 | LiDAR intensity for markings | research, not used yet | ADR 0119, under Alternatives |
 | Kerbs from ground LiDAR points | research, no code in the repository | none |
 | Street widths measured from the ground model | merged (0.170.0); on by default at the owner's direction | ADR 0128 |
-| Facade detail | not started (it is step 4 of the building style packs) | ADR 0115, ADR 0118 |
+| Facade detail | started: crenellated parapets, open pull request waiting for the owner; balconies and the base band next | ADR 0115, ADR 0118, ADR 0137 (proposed) |
 | Kerbside parking strips | merged (0.196.0); step 1 of four the owner approved | ADR 0129 |
 | OpenStreetMap tags read directly | approved by the owner (P2-50), merging as 0.197.0; step 3 | ADR 0131 |
 | Roads reading mapped lanes and parking | pull request follows the source; steps 2 and 3 | ADR 0131 |
@@ -267,6 +267,13 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No car is evidence of a real vehicle.** Each is marked as placed by rule with a synthetic appearance.
 - **Hatchbacks are over their weight.** At Porirua they are 39% against a weight of 30%, because they replace shapes too long for short mapped bays.
 - **Open question for the review:** whether any shipped style turns cars on.
+
+### Reshaped cars (ADR 0140, furniture library 0.7.0)
+
+- **Why:** the owner asked on 27 December 2026 for less boxy cars that stay generic.
+- **What changed:** a bonnet that slopes to a chamfered nose, a chamfered tail, windows between painted pillars, a chamfered roof edge, and eight-sided wheels in dark arches. Sizes, colours and the two materials are as before.
+- **Measured** (Christchurch 500 m, 28 cars): 182 or 186 triangles a car, from 70. The furniture layer grew from 445 KB to 556 KB. Validator clean.
+- **Limits:** still angular up close. The tyre and its arch share one dark material, so together they read as one large wheel. No lamps, mirrors or door lines.
 
 ## Water waves
 
@@ -696,22 +703,52 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Not seen in a product yet:** seasonal heads, the photo cards, and any site outside New Zealand.
 - **Rings** of hummock grass are not a clump form yet.
 
-## Facade detail (not started)
+## Facade detail (started: parapets)
 
 ### What it does
 
-- Plan section H lists facade detail as the last part of H3. Nothing is built.
+- Plan section H lists facade detail as the last part of H3.
+- **Parapets (ADR 0137, open pull request):** a landmark look's `parapet` is drawn as battlements along the level outer wall tops of flat roof parts, in the near tiles, in the wall colour. Evidence: `evidence/street-realism/parapets/pairs.jpg` (on the pull request's branch).
 - Since then the building style packs (ADR 0115, workstream I) have set the order: this workstream writes the facade renderer as step 4, after the pack format and the packs themselves.
 
 ### Findings
 
 - **From the roof trial (ADR 0118):** relief finer than about 0.5 m is invisible from the street. Tangents are required by the validator and cost as much as the maps. The tangent derivation from texture coordinates on branch `h3-roof-normals` works for walls as it stands.
 
+- **Parapets are cheap.** Tried on 39 real buildings at Christchurch 500 m: 1,600 merlons on 3.6 km of wall top cost 22,654 triangles and 381 KB, about 17 KB per 1,000 triangles. No building reached the cap of 4,000.
+- **Real roof meshes split a wall top into many short edges.** Joining them into runs before fitting merlons is what makes the battlements even.
+- **Adding to the drawing, not to the mesh,** keeps the measured height, the storey fitting and the city model unchanged.
+
 ### Limitations and open questions
 
+- **No castle has been built yet.** The parapet was tried with a test entry on city buildings. A site with a mapped castle and LiDAR is needed to see the real case.
+- **Broken roofs look busy:** many small roof parts give many short runs and plain blocks.
+- **Party walls** are known only in textured styles, and sloping wall tops get no parapet.
+- **A measured roof edge may already be the top of a real parapet,** so drawn battlements can stand up to their own height too tall there. Accepted for castles; plain parapets will be drawn only where the roof is not measured (ADR 0138, proposed).
 - **A compact tangent encoding** is to be proposed to the Phase 2 agent first.
 - **Measure first:** the facade renderer gets the same before and after views and size table before any normal map is proposed to the owner.
 - **What the packs ask of the renderer** is listed in the building styles findings, `reference/building-styles/FINDINGS.md`, section 5: the contrasting base band, balconies, cladding patterns, a stone material generator, Sana'a's gypsum tracery, and the owner's two window rules (no window above the line where the roof slope begins unless it is whole, and no window against the front door). Those items are this workstream's to build.
+
+### Balconies (ADR 0139)
+
+- **What it does:** a building whose look has a `balcony.share` draws once whether it has balconies. They go on the door's wall face, on the upper storeys, one to a window bay (a house gets one over the door). Open ones are a slab with a solid rail; enclosed ones are a closed box. Near, textured tiles only; the mesh and the city model are unchanged.
+- **Measured** (Christchurch 500 m in the Malta pack, a stress test): 43 of 142 buildings drew balconies and 18 got them (280 single, 17 full-width storeys); 7,650 triangles; the buildings layer grew 8.2%. In the Canterbury pack only 1 building got them.
+- **Limits:**
+  - The door's face is not always the main front, so some balconies sit on an end wall.
+  - A balcony may hang over a road or footpath; only other footprints are kept clear.
+  - Buildings without a door, one-storey buildings and untextured styles get none.
+  - The rail is a solid panel: no balusters, glass, corbels or loggias.
+  - How many balconies a building has follows one rule; the packs' free-text `kind` is not read.
+  - The triangle cap was measured on a 500 m square of central Auckland: 23 buildings got balconies, 56 storeys fell back to the full-width form, the largest building used 1,820 of 2,000 triangles, and the largest tile grew 7.9%.
+
+### Porches at the door (ADR 0143)
+
+- **What it does:** where a style pack's look names a canopy, porch, veranda or arcade, the building gets one on its door face: a flat slab, on posts or piers except for a canopy.
+- **Finding (Christchurch 500 m, Canterbury pack):** 49 of 105 buildings got one, for 586 triangles in all. Verandas on posts read clearly from the street; canopies read as a shelter over the door.
+- **Finding (the owner's direction, hub #65, 28 December 2026):** the style packs often ask for a canopy across the whole face, which drew canopies of 15 to 38 m. A canopy or porch is now held to the entrance area (at most 4.5 m and 60% of its face) and a veranda to a house front (12 m); only an arcade runs the whole face.
+- **Limitation:** 50 buildings got none because their door edge is on a wall shared with a neighbour. Making the porch smaller where a neighbour is in the way rescued only 3. The cause is door placement on enclosed units, which is outside this work.
+- **Limitation:** a canopy hangs under the storey head, so on a tall ground storey it sits well above the door.
+- **Limitation:** before and after sizes are not comparable between two builds, because the building reconstruction itself varies slightly from run to run.
 
 ## Cross-cutting limitations
 
@@ -774,7 +811,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - [ ] Wires: break into dashes beyond about 80 m, measured on one site, no transmission towers.
 - [ ] Gates: one width per model, always closed, gates in parcel-inferred fences are not opened, opening width kept in step with the gate model by hand.
 - [ ] Compact tangent encoding, to be proposed to the Phase 2 agent before facade normal maps.
-- [ ] Facade detail is not started. Its list of wanted features is in `reference/building-styles/FINDINGS.md`, section 5.
+- [ ] Facade detail: parapets are written (ADR 0137). Balconies, the base band and the ground floor are not. The list of wanted features is in `reference/building-styles/FINDINGS.md`, section 5.
 - [ ] Driveways are not started. They wait for the owner's key for the land parcels source. Until then a kerb has no opening and a rule lamp can stand at an unmapped driveway.
 - [ ] Paved-ground detail from LiDAR intensity (dense surveys only) and from mapped surface tags: named as better sources, not built.
 - [ ] Orthophoto detail was not tested on a site with large, clean paved areas.

@@ -2,6 +2,41 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.227.0] — 2026-12-28
+
+- Style library 0.38.0: optional `no_lidar.<class>.max_ridge_rise_m` raises the ridge cap for a class whose deep buildings keep steep roofs, such as Black Forest and Emmental farmhouses (ADR 0115 ridge cap; workstream I fills it from the survey).
+- `--style auto` builds now carry the balcony and parapet renderers in the buildings fingerprint, as they do the porch one (ADR 0144): any pack may be chosen, so a change to either now rebuilds them.
+
+## [0.226.0] — 2026-12-28
+
+- Tree library 1.35.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch B): *Larix* (larch), *Metasequoia* (dawn redwood), *Paulownia*, *Pterocarya* (wingnut), *Azadirachta* (neem) and *Tipuana* (tipu tree), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.25.0 adds their name fixes.
+
+## [0.225.0] — 2026-12-28
+
+- A Greek islands building style pack (workstream I; the owner asked on hub #41 and #65). Building style library 0.37.0:
+  - **New pack `grc-south-aegean`** (GR-L, the Cyclades and the Dodecanese). Whitewashed flat-roofed houses with coloured joinery, stone houses, the colour-washed Dodecanese towns, white shops and rooms-to-let, and a white church with a blue dome.
+  - **Survey:** a new region, from ELSTAT 2021 census rows: flat roofs on 87% of buildings against 39% nationally, and white limewash required by the 1989 decree.
+  - **Greece pack:** its church becomes the mainland Byzantine look.
+  - **Selection:** `--style auto` gives island buildings the island pack.
+
+  Opt-in, so products without a pack don't change.
+
+## [0.224.0] — 2026-12-28
+
+- Porches at the door (ADR 0143): where a style pack's look names a canopy, porch, veranda or arcade, buildings get one on the door face in the textured near tiles, made smaller where a neighbour is in the way. A canopy or porch keeps to the entrance area (at most 4.5 m wide and 60% of its face) and a veranda to 12 m, whatever share the look asks for; only an arcade runs the whole face (the owner's direction, hub #65). Only with a pack that has such a look; no shipped default changes. The gallery's trim colour helpers move to `buildings/looks_colour.py` so the product uses the same rule.
+
+## [0.223.0] — 2026-12-28
+
+- Parked cars reshaped (workstream H, ADR 0140, furniture library 0.7.0; the owner asked for less boxy, still generic cars on hub #41 on 27 December 2026): the 30 car models gain a sloped bonnet, a chamfered nose, tail and roof edge, windows between painted pillars, and eight-sided wheels in dark arches. Sizes, colours and the two materials are unchanged; 182 or 186 triangles a car, from 70. Products with furniture rebuild the furniture stage.
+
+## [0.222.0] — 2026-12-28
+
+- Balconies on the street front (workstream H, ADR 0139; the second part of facade detail): a building whose look has a `balcony.share` draws, on its own stream, whether it has balconies, and they are drawn on the door's wall face, one to a window bay on each upper storey (one over the door on a house), open or enclosed. Near textured tiles only; the mesh, the companion table and the city model are unchanged. The buildings fingerprint gains `balcony` only for a pack with such a look, so products that name a pack rebuild once; no shipped style names one.
+
+## [0.221.0] — 2026-12-28
+
+- Crenellated parapets (workstream H, ADR 0137; the first part of facade detail): a landmark look's `parapet` (ADR 0133) is drawn as battlements along the level outer wall tops of flat roof parts, in the near building tiles, in the wall colour. At most 4,000 extra triangles a building. Drawing only: the building's mesh, height, companion row and city model are unchanged. The buildings fingerprint changes only for a pack whose landmark looks have a parapet; no shipped style names a pack.
+
 ## [0.220.0] — 2026-12-28
 
 - Pack templates on deep footprints keep their form with a lower pitch: the roof rises at most 6 m above the eaves, a fitted pitch under 5° becomes a flat roof (farm buildings keep 5°), and `roof_pitch_fitted` records it (ADR 0115 amendment; found in the Basel `--style auto` test, agreed with workstream I).

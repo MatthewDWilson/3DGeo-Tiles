@@ -119,6 +119,11 @@ def test_an_auto_build_fingerprints_the_library_and_the_boundary_set() -> None:
     assert got["building_pack"]["id"] == "auto" and got["building_pack"]["boundaries"] == "osm"
     assert len(got["building_pack"]["library"]) == 64 and "building_templates" in got
     assert extra(boundaries="naturalearth") != got
+    # ADR 0143: any pack may be chosen, so the porch renderer's settings are carried
+    assert _auto_style().pack_has_porch and got["porch"]["version"]
+    # ADR 0137, 0139: likewise for parapets and balconies
+    assert _auto_style().pack_has_parapet and got["parapet"]["version"]
+    assert _auto_style().pack_has_balcony and got["balcony"]["version"]
 
 
 def test_natural_earth_pieces_give_country_and_subdivision(

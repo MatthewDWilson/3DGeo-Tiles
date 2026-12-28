@@ -11149,6 +11149,439 @@
     "https://commons.wikimedia.org/wiki/File:Chamaecyparis_lawsoniana_-_Jardim_Bot%C3%A2nico_da_Universidade_de_Coimbra_-_Coimbra,_Portugal_-_DSC08772.jpg"
    ],
    "added_in": "1.34.0"
+  },
+  "larix_medium": {
+   "genus": "Larix",
+   "family": "Pinaceae",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_larix.png",
+    "leaf_larix.png"
+   ],
+   "status": "own",
+   "form": "conical_conifer",
+   "species": [
+    "Larix",
+    "Larix decidua",
+    "Larix sibirica",
+    "Larix laricina",
+    "Larix kaempferi",
+    "Larix marschlinsii",
+    "Larix occidentalis",
+    "Larix gmelinii",
+    "Larix pendula",
+    "Larix principis-rupprechtii"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides larix_medium.json",
+   "references": [
+    "https://www.conifers.org/pi/Larix_decidua.php",
+    "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/",
+    "https://plants.ces.ncsu.edu/plants/larix-decidua/",
+    "https://commons.wikimedia.org/wiki/File:Larix-decidua-04-fws.jpg",
+    "https://commons.wikimedia.org/wiki/File:Der_Wald_(Ro%C3%9Fm%C3%A4%C3%9Fler,_1863)_-_Kupferstich_06_L%C3%A4rche_-_Larix_decidua.jpg"
+   ],
+   "added_in": "1.35.0"
+  },
+  "larix_small": {
+   "genus": "Larix",
+   "family": "Pinaceae",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_larix.png",
+    "leaf_larix.png"
+   ],
+   "status": "own",
+   "form": "conical_conifer",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides larix_small.json",
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/",
+    "https://plants.ces.ncsu.edu/plants/larix-decidua/"
+   ],
+   "added_in": "1.35.0"
+  },
+  "metasequoia_medium": {
+   "genus": "Metasequoia",
+   "family": "Cupressaceae",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_metasequoia.png",
+    "leaf_metasequoia.png"
+   ],
+   "status": "own",
+   "form": "conical_conifer",
+   "species": [
+    "Metasequoia",
+    "Metasequoia glyptostroboides"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides metasequoia_medium.json",
+   "references": [
+    "https://www.conifers.org/cu/Metasequoia.php",
+    "https://www.treesandshrubsonline.org/articles/metasequoia/metasequoia-glyptostroboides/",
+    "https://plants.ces.ncsu.edu/plants/metasequoia-glyptostroboides/",
+    "https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_-_Trebah_Garden_-_Cornwall,_England_-_DSC01271.jpg",
+    "https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_Hu_%26_Cheng_JdP.jpg"
+   ],
+   "added_in": "1.35.0"
+  },
+  "metasequoia_small": {
+   "genus": "Metasequoia",
+   "family": "Cupressaceae",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_metasequoia.png",
+    "leaf_metasequoia.png"
+   ],
+   "status": "own",
+   "form": "conical_conifer",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides metasequoia_small.json",
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/metasequoia/metasequoia-glyptostroboides/",
+    "https://www.conifers.org/cu/Metasequoia.php"
+   ],
+   "added_in": "1.35.0"
+  },
+  "paulownia_medium": {
+   "genus": "Paulownia",
+   "species": [
+    "Paulownia",
+    "Paulownia tomentosa",
+    "Paulownia imperialis",
+    "Paulownia fortunei",
+    "Paulownia elongata",
+    "Paulownia coreana",
+    "Paulownia fargesii",
+    "Paulownia kawakamii",
+    "Paulownia catalpifolia"
+   ],
+   "family": "Paulowniaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides paulownia_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_paulownia.png",
+    "leaf_paulownia.png"
+   ],
+   "references": [
+    "https://plants.ces.ncsu.edu/plants/paulownia-tomentosa/",
+    "https://www.treesandshrubsonline.org/articles/paulownia/paulownia-tomentosa/",
+    "https://floraseries.landcareresearch.co.nz/taxa/1850a728-f4ed-48d9-bf3c-ed2a0079863c",
+    "https://commons.wikimedia.org/wiki/File:Paulownia_tomentosa_in_Auer-Welsbach-Park,_Vienna.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.35.0"
+  },
+  "paulownia_small": {
+   "genus": "Paulownia",
+   "species": [],
+   "family": "Paulowniaceae",
+   "form": "small_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides paulownia_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_paulownia.png",
+    "leaf_paulownia.png"
+   ],
+   "references": [
+    "https://floraseries.landcareresearch.co.nz/taxa/1850a728-f4ed-48d9-bf3c-ed2a0079863c",
+    "https://www.treesandshrubsonline.org/articles/paulownia/paulownia-tomentosa/",
+    "https://commons.wikimedia.org/wiki/File:Ronchin_paulownia_rue_faches.jpg",
+    "https://commons.wikimedia.org/wiki/File:20120816Paulownia_tomentosa11.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.35.0"
+  },
+  "pterocarya_medium": {
+   "genus": "Pterocarya",
+   "species": [
+    "Pterocarya",
+    "Pterocarya fraxinifolia",
+    "Pterocarya caucasica",
+    "Pterocarya stenoptera",
+    "Pterocarya rhoifolia",
+    "Pterocarya x rehderiana",
+    "Pterocarya rehderiana",
+    "Pterocarya macroptera",
+    "Pterocarya hupehensis",
+    "Pterocarya hispida"
+   ],
+   "family": "Juglandaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides pterocarya_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pterocarya.png",
+    "leaf_pterocarya.png"
+   ],
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/pterocarya/pterocarya-fraxinifolia/",
+    "https://www.ebben.nl/en/treeebb/ptfraxin-pterocarya-fraxinifolia/",
+    "https://en.wikipedia.org/wiki/Pterocarya_fraxinifolia",
+    "https://www.inaturalist.org/observations/111208304",
+    "https://www.inaturalist.org/observations/93623635"
+   ],
+   "status": "own",
+   "added_in": "1.35.0"
+  },
+  "pterocarya_small": {
+   "genus": "Pterocarya",
+   "species": [],
+   "family": "Juglandaceae",
+   "form": "small_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides pterocarya_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pterocarya.png",
+    "leaf_pterocarya.png"
+   ],
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/pterocarya/pterocarya-fraxinifolia/",
+    "https://plants.ces.ncsu.edu/plants/pterocarya-stenoptera/",
+    "https://www.inaturalist.org/observations/126494401"
+   ],
+   "status": "own",
+   "added_in": "1.35.0"
+  },
+  "azadirachta_medium": {
+   "genus": "Azadirachta",
+   "family": "Meliaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_azadirachta.png",
+    "leaf_azadirachta.png"
+   ],
+   "status": "own",
+   "species": [
+    "Azadirachta",
+    "Azadirachta indica"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides azadirachta_medium.json",
+   "references": [
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=271",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2738",
+    "https://landscapeplants.oregonstate.edu/plants/azadirachta-indica",
+    "https://indianforester.co.in/index.php/indianforester/article/view/2000",
+    "https://www.inaturalist.org/observations/328289768",
+    "https://commons.wikimedia.org/wiki/File:Azadirachta_indica_tree_in_the_United_Arab_Emirates.jpg",
+    "https://commons.wikimedia.org/wiki/File:Neem_tree_Azadirachta_indica_in_Thiruvaiyaru_JEG0007.jpg"
+   ],
+   "added_in": "1.35.0"
+  },
+  "azadirachta_small": {
+   "genus": "Azadirachta",
+   "family": "Meliaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_azadirachta.png",
+    "leaf_azadirachta.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides azadirachta_small.json",
+   "references": [
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=271",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2738",
+    "https://commons.wikimedia.org/wiki/File:Neem_Tree_3.jpg"
+   ],
+   "added_in": "1.35.0"
+  },
+  "tipuana_medium": {
+   "genus": "Tipuana",
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tipuana.png",
+    "leaf_tipuana.png"
+   ],
+   "status": "own",
+   "species": [
+    "Tipuana",
+    "Tipuana tipu"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides tipuana_medium.json",
+   "references": [
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=1648",
+    "https://www.botanybrisbane.com/?p=12772",
+    "https://ntbg.org/database/plants/detail/tipuana-tipu",
+    "https://trees.stanford.edu/ENCYC/TIPtip.htm",
+    "https://buenosaires.gob.ar/gcaba_historico/noticias/tipuana-tipu",
+    "https://commons.wikimedia.org/wiki/File:Tipas_1_pque_3_de_febrero.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tipuana_tipu_Kentze1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Plaza_Vicente_L%C3%B3pez.jpg",
+    "https://www.inaturalist.org/observations/335849033"
+   ],
+   "added_in": "1.35.0"
+  },
+  "tipuana_small": {
+   "genus": "Tipuana",
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tipuana.png",
+    "leaf_tipuana.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides tipuana_small.json",
+   "references": [
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=1648",
+    "https://commons.wikimedia.org/wiki/File:Tipuana_Tipu_(Pride_Of_Bolivia,_Rosewood)_(28817944071).jpg",
+    "https://commons.wikimedia.org/wiki/File:Tipuana_Tipu_(Pride_Of_Bolivia,_Rosewood)_(28608469140).jpg"
+   ],
+   "added_in": "1.35.0"
   }
  },
  "ohia": {

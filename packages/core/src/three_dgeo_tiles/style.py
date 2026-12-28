@@ -277,6 +277,56 @@ class Style:
         return bool(pack.get("landmark_looks") or pack.get("generic_landmarks"))
 
     @functools.cached_property
+    def pack_has_porch(self) -> bool:
+        """Whether any look of the style's pack, or any landmark look that could apply,
+        has a porch of a kind that is drawn, so that the porch renderer's version enters
+        the buildings fingerprint only then (ADR 0143). Always true under ``--style
+        auto``, where any pack may be chosen."""
+        from three_dgeo_tiles.buildings.porch import KINDS
+
+        if self.pack_auto:  # ADR 0144: any pack of the library may be chosen
+            return True
+        pid = self.pack_id
+        if pid is None:
+            return False
+        pack = building_pack(pid, self.pack_sha256)
+        looks = [lk for group in (pack.get("looks") or {}).values() for lk in group]
+        for key in ("landmark_looks", "generic_landmarks"):
+            looks += [e.get("look") or {} for e in pack.get(key) or ()]
+        return any((lk.get("porch") or {}).get("kind") in KINDS for lk in looks)
+
+    @functools.cached_property
+    def pack_has_balcony(self) -> bool:
+        """Whether any look of the style's pack, or any landmark look that could apply,
+        has balconies (a ``balcony.share`` above 0), so that the balcony renderer's
+        version enters the buildings fingerprint only then (ADR 0139)."""
+        pid = self.pack_id
+        if self.pack_auto:  # ADR 0144: any pack of the library may be chosen
+            return True
+        if pid is None:
+            return False
+        pack = building_pack(pid, self.pack_sha256)
+        looks = [lk for group in (pack.get("looks") or {}).values() for lk in group]
+        for key in ("landmark_looks", "generic_landmarks"):
+            looks += [e.get("look") or {} for e in pack.get(key) or ()]
+        return any(float((lk.get("balcony") or {}).get("share", 0)) > 0 for lk in looks)
+
+    @functools.cached_property
+    def pack_has_parapet(self) -> bool:
+        """Whether any landmark look that could apply carries a ``parapet`` (ADR 0133):
+        the style pack's own ``landmark_looks`` or the library's generic ones (ADR
+        0136). The parapet renderer's version enters the buildings fingerprint only
+        then (ADR 0137)."""
+        pid = self.pack_id
+        if self.pack_auto:  # ADR 0144: any pack of the library may be chosen
+            return True
+        if pid is None:
+            return False
+        pack = building_pack(pid, self.pack_sha256)
+        entries = [*(pack.get("landmark_looks") or ()), *(pack.get("generic_landmarks") or ())]
+        return any((e.get("look") or {}).get("parapet") for e in entries)
+
+    @functools.cached_property
     def pack_sha256(self) -> str | None:
         """The pack's content hash for the buildings fingerprint (its file, the materials
         and the shared looks it draws on; ADR 0115 section 6), or None without a pack.
