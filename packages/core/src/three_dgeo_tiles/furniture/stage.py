@@ -33,7 +33,12 @@ from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.furniture import cars, rules, wires
 from three_dgeo_tiles.furniture import models as fm
-from three_dgeo_tiles.layout import apply_street_widths, street_surfaces, street_widths
+from three_dgeo_tiles.layout import (
+    apply_street_widths,
+    street_pieces,
+    street_surfaces,
+    street_widths,
+)
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
 from three_dgeo_tiles.surfaces import DemSampler, TerrainSampler
@@ -140,19 +145,20 @@ class FurnitureStage:
         return cars_spec.get("kerbside") is not None
 
     @staticmethod
-    def _kerbside_bays(transport: StageResult | None) -> list[cars.Bay]:
-        """The bays of the kerbside parking strips the transport stage drew (ADR 0134);
-        none where it drew no strips."""
+    def _kerbside_bays(transport: StageResult | None) -> tuple[list[cars.Bay], dict[str, str]]:
+        """The bays of the kerbside parking strips the transport stage drew (ADR 0134),
+        and each bay's road (feature id); none where it drew no strips."""
         if transport is None or "parking_bays" not in transport.outputs:
-            return []
+            return [], {}
         import pyarrow.parquet as pq
 
         t = pq.read_table(transport.dir / transport.outputs["parking_bays"]["file"]).to_pydict()
         rects = shapely.from_wkb(t["geometry"])
-        return [
+        bays: list[cars.Bay] = [
             (str(key), rect, cars.KERBSIDE, (float(fx), float(fy)))
             for key, rect, fx, fy in zip(t["bay"], rects, t["facing_x"], t["facing_y"], strict=True)
         ]
+        return bays, {str(k): str(r) for k, r in zip(t["bay"], t["road"], strict=True)}
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
         """The model library, only when the style asks for furniture."""
@@ -267,7 +273,21 @@ class FurnitureStage:
                 car_spec.get("bays", "mapped") == "mapped_and_generated",
             )
             if car_spec.get("kerbside") is not None:  # ADR 0134
-                all_bays += self._kerbside_bays(upstream.get("transport"))
+                kerb, road_of = self._kerbside_bays(upstream.get("transport"))
+                names = {
+                    str(t.get("feature_id")): t["name"]
+                    for t in transport
+                    if isinstance(t.get("name"), str) and t["name"]
+                }
+                all_bays += cars.kerbside_clear(
+                    kerb,
+                    road_of,
+                    [
+                        (fid, names.get(fid), g)
+                        for fid, g in street_pieces(transport, widths, default_w, clip=halo)
+                    ],
+                    [(it.x, it.y) for it in items if it.cls == "bus_stop"],
+                )
             placed, car_kinds = cars.parked_cars(all_bays, car_spec, aoi)
             items += placed
         # Wires between the mapped poles that are placed (ADR 0123). A pole that carries
