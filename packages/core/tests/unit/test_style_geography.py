@@ -90,6 +90,7 @@ def test_the_shipped_geography_places_basel_and_london() -> None:
     assert geo.choose(idx, "FR", "FR-COR") == ("fra-country", "country")
     assert geo.choose(idx, "IT", "IT-52") == ("ita-tuscany-umbria", "subdivision")
     assert geo.choose(idx, "JP", "JP-47") == ("jpn-okinawa", "subdivision")
+    assert geo.choose(idx, "MX", "MX-YUC") == ("mex-yucatan", "subdivision")
     assert geo.choose(idx, "GB", "GB-ENG", "GB-LND", "E09000033")[0] == "gbr-london"
 
 

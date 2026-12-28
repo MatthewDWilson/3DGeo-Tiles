@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.249.0] — 2026-12-29
+
+- Seven Mexican regional building style packs (workstream I). Building style library 0.45.0:
+  - All 32 states in seven packs, 223 new looks, weighted from each region's 2020 census microdata (dwelling class, wall and roof materials), plus the regions' own looks.
+  - The detached/row-house split, storeys, roof forms and most colours are judgement, not yet checked against photographs.
+  - `--style auto` now picks them by state. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
 ## [0.248.1] — 2026-12-29
 
 - Documentation: where to download the tree models that the season slider needs, and how to check them (`docs/seasons.md`). With them, anyone can now also lock the tree library after adding a model (`docs/EXTENDING.md`). No code or output changes.

@@ -1352,8 +1352,75 @@
   "mdg-country": {
    "iso3166_1": "MG"
   },
+  "mex-centre": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-HID",
+    "MX-MOR",
+    "MX-PUE",
+    "MX-TLA"
+   ]
+  },
   "mex-country": {
    "iso3166_1": "MX"
+  },
+  "mex-gulf": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-TAB",
+    "MX-VER"
+   ]
+  },
+  "mex-north": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-BCN",
+    "MX-BCS",
+    "MX-CHH",
+    "MX-COA",
+    "MX-DUR",
+    "MX-NLE",
+    "MX-SIN",
+    "MX-SON",
+    "MX-TAM"
+   ]
+  },
+  "mex-south-pacific": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-CHP",
+    "MX-GRO",
+    "MX-OAX"
+   ]
+  },
+  "mex-valley-of-mexico": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-CMX",
+    "MX-MEX"
+   ]
+  },
+  "mex-west-bajio": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-AGU",
+    "MX-COL",
+    "MX-GUA",
+    "MX-JAL",
+    "MX-MIC",
+    "MX-NAY",
+    "MX-QUE",
+    "MX-SLP",
+    "MX-ZAC"
+   ]
+  },
+  "mex-yucatan": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-CAM",
+    "MX-ROO",
+    "MX-YUC"
+   ]
   },
   "mkd-country": {
    "iso3166_1": "MK"
