@@ -691,7 +691,8 @@ The companion document for building styles is `reference/building-styles/FINDING
 ### Porches at the door (ADR 0143)
 
 - **What it does:** where a style pack's look names a canopy, porch, veranda or arcade, the building gets one on its door face: a flat slab, on posts or piers except for a canopy.
-- **Finding (Christchurch 500 m, Canterbury pack):** 49 of 105 buildings got one, for 626 triangles in all. Verandas on posts read clearly from the street; canopies read as a band over the ground storey.
+- **Finding (Christchurch 500 m, Canterbury pack):** 49 of 105 buildings got one, for 586 triangles in all. Verandas on posts read clearly from the street; canopies read as a shelter over the door.
+- **Finding (the owner's direction, hub #65, 28 December 2026):** the style packs often ask for a canopy across the whole face, which drew canopies of 15 to 38 m. A canopy or porch is now held to the entrance area (at most 4.5 m and 60% of its face) and a veranda to a house front (12 m); only an arcade runs the whole face.
 - **Limitation:** 50 buildings got none because their door edge is on a wall shared with a neighbour. Making the porch smaller where a neighbour is in the way rescued only 3. The cause is door placement on enclosed units, which is outside this work.
 - **Limitation:** a canopy hangs under the storey head, so on a tall ground storey it sits well above the door.
 - **Limitation:** before and after sizes are not comparable between two builds, because the building reconstruction itself varies slightly from run to run.

@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.205.1] — 2026-12-28 (provisional heading; renumbered at merge)
 
-- Porches at the door (ADR 0143): where a style pack's look names a canopy, porch, veranda or arcade, buildings get one on the door face in the textured near tiles, made smaller where a neighbour is in the way. Only with a pack that has such a look; no shipped default changes. The gallery's trim colour helpers move to `buildings/looks_colour.py` so the product uses the same rule.
+- Porches at the door (ADR 0143): where a style pack's look names a canopy, porch, veranda or arcade, buildings get one on the door face in the textured near tiles, made smaller where a neighbour is in the way. A canopy or porch keeps to the entrance area (at most 4.5 m wide and 60% of its face) and a veranda to 12 m, whatever share the look asks for; only an arcade runs the whole face (the owner's direction, hub #65). Only with a pack that has such a look; no shipped default changes. The gallery's trim colour helpers move to `buildings/looks_colour.py` so the product uses the same rule.
 
 ## [0.205.0] — 2026-12-28
 

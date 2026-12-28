@@ -19,7 +19,8 @@ eye.
    the look's record in `style_choices["porch"]` is `{kind, slab, post}` and the
    optional `depth_m` and `width_share`.
 3. **Where:** on the door's face (the rule of ADR 0139), centred on the door and moved
-   along to stay on the face. Width is the look's share of the face, at least 2.2 m.
+   along to stay on the face. Width is the look's share of the face, at least 2.2 m,
+   within the entrance limits of point 6.
    Depth is the look's or the kind's default, at most 4 m (porch, veranda) or 6 m
    (canopy, arcade). The top is 0.15 m under the ground storey's head; the slab is
    0.14 m thick; posts are 0.12 m, piers 0.4 m, about every 3.2 m, at most 16.
@@ -29,7 +30,14 @@ eye.
 5. **Neighbours:** footprints within 6.5 m are kept clear. A porch that would touch one
    is tried at half its width, then at the least width, then at 60% and 35% of its
    depth (at least 0.8 m). It is dropped only if the smallest still touches.
-6. **Only with a pack that has a porch:** `style.pack_has_porch` gates the work and the
+6. **Around the entrance, not across the building** (the owner's direction, hub #65,
+   28 December 2026: "the porches should not usually cover the full width of the
+   building, usually only around the entrance area"). Whatever share the look asks
+   for, a canopy or porch is at most 4.5 m wide and at most 60% of its face; a veranda
+   is at most 12 m, a house front; only an arcade runs the whole face. The style
+   packs keep their `width_share` values. Before this rule the packs' share of 1.0
+   gave canopies of 15 to 38 m at central Christchurch (PORCH_VERSION "3").
+7. **Only with a pack that has a porch:** `style.pack_has_porch` gates the work and the
    fingerprint entry (`porch`: version, reach, overlap, trim default). No shipped
    default style changes.
 
@@ -37,15 +45,16 @@ eye.
 
 Christchurch 500 m (`aois/christchurch-square.geojson`), the Canterbury pack, built on
 the development workstation on 28 December 2026 from `h12-balconies` (without) and this
-branch (with). Validator: 0 errors, 0 warnings in both.
+branch (with, the entrance limits of point 6 included). Validator: 0 errors, 0 warnings in both.
 
 | | |
 |---|---|
 | Buildings whose look has a drawn kind | 105 |
 | Drawn | 49 (46 canopies, 3 verandas; 3 made smaller to fit) |
 | Not drawn | 50 not clear, 5 too low, 1 too narrow |
-| Triangles added | 626 in all, at most 74 on one building |
-| Posts | 17 |
+| Triangles added | 586 in all, at most 50 on one building |
+| Posts | 12 |
+| Widths | 44 canopies of 2.2 to 4.5 m (30 at the 4.5 m limit); verandas 12 m, 12 m and 2.2 m |
 
 - **The 50 "not clear":** every one touches a neighbouring footprint, and 42 have under
   a quarter of their outline free. They are units inside a row or block whose door
@@ -54,9 +63,8 @@ branch (with). Validator: 0 errors, 0 warnings in both.
 - **Sizes are not quoted.** The two builds differ slightly in the buildings themselves
   (roofer is not bit-reproducible, ADR 0016), by more than the porches add.
 - **Picture:** `docs/evidence/street-realism/porches/pairs.jpg`, through the real
-  viewer from sampled ground heights. Rows 1 to 3 are verandas on posts, rows 4 and 5
-  canopies. The views were rendered before the fit rule of point 5 was added; none of
-  the buildings shown was affected by it.
+  viewer from sampled ground heights. Row 1 is a veranda on posts, held to 12 m; rows 2 to 4
+  are canopies over the door.
 
 ## Limits
 

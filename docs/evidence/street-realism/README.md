@@ -255,7 +255,7 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ## Porches (ADR 0143)
 
-- `porches/pairs.jpg`: five views at Christchurch 500 m in the Canterbury pack, without (left) and with (right) the porch renderer. Rows 1 to 3 are verandas, rows 4 and 5 canopies.
+- `porches/pairs.jpg`: four views at Christchurch 500 m in the Canterbury pack, without (left) and with (right) the porch renderer, with porches held to the entrance area. Row 1 is a veranda (12 m), rows 2 to 4 canopies over the door.
 - Products: built on the development workstation on 28 December 2026 from the branches `h12-balconies` (without) and `h14-porches` (with), rendered through the real viewer with `scripts/evaluate/street_views.py` from sampled ground heights.
 
 ![Porches, without and with](porches/pairs.jpg)
