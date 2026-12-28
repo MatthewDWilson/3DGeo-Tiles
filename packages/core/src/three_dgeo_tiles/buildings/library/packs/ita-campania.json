@@ -1,0 +1,3662 @@
+{
+ "format": 1,
+ "id": "ita-campania",
+ "version": "0.1.0",
+ "region": "ita-campania",
+ "name": "Campania",
+ "description": "Flat roof terraces over yellow, cream and pink render, Naples' tuff palazzi and dense post-war concrete blocks, the pastel vaulted houses of the Amalfi coast and Capri, and bare concrete-and-brick houses inland.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/ITA.md",
+  "confidence": "medium",
+  "note": "Istat 2011 census counts of residential buildings by structure, period, floors and dwellings for the region (ITA.md, \"Regional packs\"). The most apartment-heavy and concrete-framed region of the South: half of the residential buildings have more than one dwelling and 36% are reinforced concrete; flat terraces and low tiled roofs over render in the tuff yellows, Naples yellows, pinks and lime whites of the Neapolitan tradition, white vaulted houses on Capri and the Amalfi coast, and unfinished concrete-frame houses inland. Wall finishes, roof coverings, roof-form shares and colours are the compiler's judgement from regional guidance and colour plans, not yet checked against photographs."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "ita-cam-casa-sud-tetto-piano",
+    "label": "Flat-roofed rendered house of the south",
+    "weight": 0.3846,
+    "eras": "1960 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "concrete balcony with an iron railing"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ita-cam-villetta-intonaco",
+    "label": "Rendered villetta, hipped tile roof",
+    "weight": 0.2198,
+    "eras": "1960 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.3,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     },
+     "shutters": 0.85
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "clay_barrel_tile": 0.3,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "upper-floor balcony with a railing"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 20,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.35
+    }
+   },
+   {
+    "id": "ita-cam-casa-capanna-intonaco",
+    "label": "Rendered two-family house, gabled tile roof",
+    "weight": 0.1319,
+    "eras": "1950 to 1990",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.3,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     },
+     "shutters": 0.85
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "clay_barrel_tile": 0.2,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "upper-floor balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "ita-cam-casa-pietra",
+    "label": "Stone house, barrel-tile roof",
+    "weight": 0.0989,
+    "eras": "before 1940",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#d6bf8a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b8a88c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9a59d",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.26,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.8,
+      "stone_slab": 0.1,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "ita-cam-casa-grezza",
+    "label": "Unfinished house: bare concrete frame and hollow-brick infill",
+    "weight": 0.0769,
+    "eras": "1960 to today",
+    "wall": {
+     "material": "hollow_clay_block",
+     "palette": [
+      {
+       "colour": "#b5573b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a85a40",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9d9f",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "concrete balcony with an iron railing"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ita-cam-villa-moderna",
+    "label": "Modern white villa",
+    "weight": 0.0659,
+    "eras": "2000 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.6,
+     "sill_m": 0.5,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "standing_seam": 0.3,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9790",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 9.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      5.0
+     ]
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "ita-cam-villa-scura",
+    "label": "Dark modern house",
+    "weight": 0.022,
+    "eras": "2010 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.6,
+     "sill_m": 0.5,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#2f3133"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "standing_seam": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "ita-cam-casa-bassa-sud",
+    "label": "Low white house of the south, terrace roof",
+    "weight": 0.2632,
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.2,
+     "width": 0.3,
+     "height": 0.5,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "small iron balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ita-cam-villetta-a-schiera",
+    "label": "Rendered row house",
+    "weight": 0.2368,
+    "eras": "1970 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.32,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     },
+     "shutters": 0.85
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "concrete_tile": 0.3,
+      "clay_barrel_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "upper-floor balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.5
+    }
+   },
+   {
+    "id": "ita-cam-casa-di-borgo-intonaco",
+    "label": "Rendered old-town house",
+    "weight": 0.2368,
+    "eras": "before 1920",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.0,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.9
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.7,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 5.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "ita-cam-casa-di-borgo-pietra",
+    "label": "Stone old-town house",
+    "weight": 0.1053,
+    "eras": "before 1900",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#d6bf8a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b8a88c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9a59d",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.44,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.8,
+      "stone_slab": 0.1,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 4.5,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "ita-cam-casa-costiera",
+    "label": "Pastel coastal house (Amalfi, Capri, Procida)",
+    "weight": 0.1053,
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c5d3d6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.2,
+     "width": 0.3,
+     "height": 0.5,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "small iron balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 6.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ita-cam-bifamiliare",
+    "label": "Semi-detached rendered pair",
+    "weight": 0.0526,
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.3,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     },
+     "shutters": 0.85
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "concrete_tile": 0.2,
+      "clay_barrel_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "upper-floor balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "ita-cam-palazzina-intonaco",
+    "label": "Rendered palazzina with balconies",
+    "weight": 0.3572,
+    "eras": "1950 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.34,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.9
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "concrete_tile": 0.2,
+      "clay_barrel_tile": 0.1,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "projecting concrete balcony with a railing"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 18.0,
+     "depth_m": 13.0,
+     "roof_form": "hip",
+     "pitch_deg": 18
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "ita-cam-condominio-anni60",
+    "label": "Condominium slab block of the boom years",
+    "weight": 0.2679,
+    "eras": "1955 to 1980",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.9
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "membrane": 0.3,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "long balcony with a railing or glass-and-metal front"
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 30.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.12
+    }
+   },
+   {
+    "id": "ita-cam-palazzo-ottocento",
+    "label": "Rendered nineteenth-century block",
+    "weight": 0.125,
+    "eras": "before 1920",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.8,
+     "width": 0.36,
+     "height": 0.55,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.9
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "small stone or iron balcony"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 22.0,
+     "depth_m": 14.0,
+     "roof_form": "hip",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "ita-cam-condominio-klinker",
+    "label": "Tile-clad condominium",
+    "weight": 0.0714,
+    "eras": "1950 to 1980",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#b8a07a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8573c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8d0bc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6f6a5c",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.9
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "membrane": 0.3,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony with a metal railing"
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 26.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ita-cam-condominio-cortina",
+    "label": "Facing-brick apartment block",
+    "weight": 0.0714,
+    "eras": "1930 to 1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8f4a36",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b88a6a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.9
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.4,
+      "membrane": 0.3,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony with a rendered or brick front"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 24.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ita-cam-palazzina-moderna",
+    "label": "Recent block with glass balconies",
+    "weight": 0.0714,
+    "eras": "2005 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.0,
+     "width": 0.5,
+     "height": 0.62,
+     "sill_m": 0.3,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "green_roof": 0.1,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9790",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "deep loggia with a glass front"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 22.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.0357,
+    "note": "Large public-housing estates of the 1970s; a small share nationally (judgement)."
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.24
+   },
+   {
+    "id": "ita-cam-negozio-intonaco",
+    "label": "Rendered roadside shop, bar or restaurant",
+    "weight": 0.22,
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.8,
+     "width": 0.6,
+     "height": 0.5,
+     "sill_m": 0.6,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a4248"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "membrane": 0.4,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 18
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 0.7
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.18
+   },
+   {
+    "id": "ita-cam-casa-bottega",
+    "label": "Rendered building with a shop below",
+    "weight": 0.16,
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.2,
+     "width": 0.32,
+     "height": 0.48,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     },
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "clay_barrel_tile": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "balcony over the shop"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.1
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.25
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.2
+   },
+   {
+    "id": "ita-cam-uffici-pietra",
+    "label": "Stone-clad office building",
+    "weight": 0.15,
+    "eras": "1930 to 1970",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d6bf8a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b8a88c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9a59d",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.6,
+     "width": 0.45,
+     "height": 0.6,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      2
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.4,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "gravel": 0.3,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 32.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 2.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.1
+   },
+   {
+    "id": "ita-cam-palazzo-uffici-intonaco",
+    "label": "Rendered palazzo used as offices",
+    "weight": 0.1,
+    "eras": "before 1920",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 4.2,
+     "width": 0.36,
+     "height": 0.55,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 3.6
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 28.0,
+     "depth_m": 16.0,
+     "roof_form": "hip",
+     "pitch_deg": 18
+    }
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.35,
+    "note": "Milan, Turin, Naples business district; few elsewhere."
+   },
+   {
+    "id": "ita-cam-torre-residenziale",
+    "label": "Rendered residential tower with balconies",
+    "weight": 0.35,
+    "eras": "1960 to 1980",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.9
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "membrane": 0.3,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "balcony on every floor"
+    },
+    "typical": {
+     "storeys": 14,
+     "width_m": 24.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.1
+   }
+  ],
+  "industrial_shed": [
+   {
+    "id": "ita-cam-capannone-prefabbricato",
+    "label": "Precast concrete capannone",
+    "weight": 0.45,
+    "eras": "1965 to today",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 8.0,
+     "width": 0.8,
+     "height": 0.12,
+     "sill_m": 6.0,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ],
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8d8d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3f",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.5,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.4,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 48.0,
+     "depth_m": 24.0,
+     "roof_form": "gable",
+     "pitch_deg": 6
+    }
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.17
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.12
+   },
+   {
+    "id": "ita-cam-fabbrica-shed",
+    "label": "Older factory with a sawtooth roof",
+    "weight": 0.1,
+    "eras": "1900 to 1960",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 6.0,
+     "width": 0.6,
+     "height": 0.35,
+     "sill_m": 2.5,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      3
+     ],
+     "frame": {
+      "colour": "#55585c"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8d8d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3f",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 50.0,
+     "depth_m": 30.0,
+     "roof_form": "sawtooth",
+     "pitch_deg": 25
+    }
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.08
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "ita-cam-casale-pietra",
+    "label": "Stone farmhouse (casale)",
+    "weight": 0.2759,
+    "eras": "before 1940",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#d6bf8a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b8a88c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9a59d",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.24,
+     "height": 0.4,
+     "sill_m": 1.1,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.9,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 18,
+     "plan": "L",
+     "wing_m": [
+      7.0,
+      6.0
+     ]
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 3.0,
+     "width_share": 0.4
+    }
+   },
+   {
+    "id": "ita-cam-casa-colonica-intonaco",
+    "label": "Rendered farmhouse",
+    "weight": 0.2299,
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.26,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "ita-cam-masseria",
+    "label": "Whitewashed southern farm (masseria)",
+    "weight": 0.1724,
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e9d3a0",
+       "weight": 0.2045
+      },
+      {
+       "colour": "#f2dfb0",
+       "weight": 0.1591
+      },
+      {
+       "colour": "#e8c0a4",
+       "weight": 0.1364
+      },
+      {
+       "colour": "#f1ede4",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#e6dccb",
+       "weight": 0.1818
+      },
+      {
+       "colour": "#c98a6c",
+       "weight": 0.0682
+      },
+      {
+       "colour": "#b0603f",
+       "weight": 0.0682
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.2,
+     "height": 0.36,
+     "sill_m": 1.3,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "clay_barrel_tile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 22.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.1494
+   },
+   {
+    "id": "ita-cam-stalla-prefabbricata",
+    "label": "Precast or block livestock shed",
+    "weight": 0.1379,
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 5.0,
+     "storey_m": 4.5,
+     "width": 0.8,
+     "height": 0.2,
+     "sill_m": 2.6,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ],
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8d8d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3f",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 3.5
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 50.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 12
+    }
+   },
+   {
+    "id": "ita-cam-cascina-mattoni",
+    "label": "Brick courtyard farm (cascina)",
+    "weight": 0.0345,
+    "eras": "before 1940",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8f4a36",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b88a6a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.2,
+     "width": 0.24,
+     "height": 0.4,
+     "sill_m": 1.1,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.7,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0603f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f5a44",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 40.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 20,
+     "plan": "U",
+     "wing_m": [
+      10.0,
+      25.0
+     ]
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 3.5,
+     "width_share": 0.5
+    }
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.2,
+    "2": 0.6,
+    "3": 0.2
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.46,
+    "hip": 0.31,
+    "gable": 0.23
+   },
+   "pitch_deg": [
+    15,
+    30
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.2,
+    "2": 0.6,
+    "3": 0.2
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.55,
+    "gable": 0.25,
+    "hip": 0.2
+   },
+   "pitch_deg": [
+    15,
+    25
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "4": 0.3,
+    "5": 0.27,
+    "6": 0.17,
+    "7": 0.1,
+    "8": 0.07,
+    "9": 0.05,
+    "10": 0.03,
+    "11": 0.01
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.68,
+    "hip": 0.23,
+    "gable": 0.09
+   },
+   "pitch_deg": [
+    15,
+    22
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.25,
+    "3": 0.05
+   },
+   "storey_m": 4.2,
+   "roof_forms": {
+    "flat": 0.65,
+    "gable": 0.2,
+    "hip": 0.15
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.1,
+    "4": 0.2,
+    "5": 0.25,
+    "6": 0.2,
+    "7": 0.1,
+    "8": 0.1,
+    "10": 0.05
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.85,
+    "hip": 0.15
+   },
+   "pitch_deg": [
+    15,
+    20
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 8.0,
+   "roof_forms": {
+    "gable": 0.6,
+    "flat": 0.3,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    4,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.3,
+    "2": 0.6,
+    "3": 0.1
+   },
+   "storey_m": 3.1,
+   "roof_forms": {
+    "gable": 0.65,
+    "hip": 0.2,
+    "shed": 0.1,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  },
+  "outbuilding": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.85,
+    "shed": 0.1,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  }
+ }
+}

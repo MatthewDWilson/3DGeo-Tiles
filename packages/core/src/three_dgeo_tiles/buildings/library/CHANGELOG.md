@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.43.0 — 2026-12-29
+
+- **Fourteen Italian regional packs** covering all twenty regions (opt-in through `--style`, or chosen by `--style auto` from the ISO 3166-2 region code), all 0.1.0, 439 new looks: `ita-piedmont-aosta`, `ita-lombardy`, `ita-liguria`, `ita-trentino-alto-adige`, `ita-veneto-friuli`, `ita-emilia-romagna`, `ita-tuscany-umbria`, `ita-adriatic-centre` (Marche, Abruzzo, Molise), `ita-lazio`, `ita-campania`, `ita-apulia`, `ita-calabria-basilicata`, `ita-sicily` and `ita-sardinia`. Each copies the `ita-country` looks under regional ids in the region's palettes, reweights them from the Istat 2011 census (storeys, structure, flat against pitched roofs) and adds the region's own looks: stone-slab Alpine houses, Turin and Genoa blocks, Milan's case di ringhiera, masi, Venetian town houses and barchesse, Bologna's porticoed houses, the Tuscan casa colonica, Rome's tuff houses, unfinished concrete-and-brick houses in the south, Lecce stone, Sicilian lava and baroque limestone, Sardinian earth-block courtyard houses. Survey: ITA.md "Regional packs". Finishes, roof coverings and colours are judgement, not yet checked against photographs. `ita-country` is unchanged.
+
 ## 0.41.0 — 2026-12-29
 
 - **Plain parapets, first trial pack** (ADR 0138): `nzl-canterbury` 0.4.0 gives six shop and apartment looks a plain parapet on a share of their template buildings.
