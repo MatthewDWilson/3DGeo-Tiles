@@ -54,7 +54,23 @@ Eight triangles per stretch of wall; a simple house has four to six stretches.
 
 ## Results
 
-RESULTS_PLACEHOLDER
+Central Christchurch (500 m), built on the development workstation on 28 December 2026
+from main (0.229.0) and from this branch. Christchurch stands in for the geometry; the
+packs supply the looks. Validator: 0 errors, 0 warnings in every build.
+
+| Pack | Buildings | With a band | Band length | Triangles (most on one building) |
+|---|---|---|---|---|
+| Uruguay (`ury-country`) | 142 | 24 | 988 m | 1,000 (176) |
+| Canterbury (`nzl-canterbury`) | 142 | 3 | 136 m | 184 (120) |
+
+- **Buildings layer, Uruguay pack:** 1.586 MB to 1.604 MB (about +1.1%; approximate,
+  because the two builds reconstructed the roofs separately, ADR 0016).
+- **Picture:** `docs/evidence/street-realism/plinth/pairs.jpg`, Uruguay pack, through
+  the real viewer. Left main, right with the band. The band runs along the foot of
+  the wall under the windows, in its own colour per building, and stops each side of
+  the door (rows 2 and 4).
+- **Few buildings here have one** because the centre of Christchurch is mostly
+  commercial and the packs give a base mainly to house looks.
 
 ## Limits
 
