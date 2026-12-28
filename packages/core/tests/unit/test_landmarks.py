@@ -141,6 +141,7 @@ SHIPPED_LANDMARKS = {
     "chn-yangtze": ["temple-east-asia"],
     "gbr-northern-england": ["fortified-masonry"],
     "grc-country": ["church-greek"],
+    "grc-south-aegean": ["church-cycladic"],
     "idn-country": ["mosque-tajug"],
     "ind-central": ["temple-south-asia"],
     "ind-country": ["temple-south-asia"],
@@ -376,9 +377,20 @@ def test_a_building_way_takes_landmark_keys_from_its_enclosure() -> None:
         ("idn-country", {"building": "mosque"}, "mosque-tajug"),
         ("mli-country", {"building": "mosque"}, "mosque-sahel"),
         ("grc-country", {"building": "church"}, "church-greek"),
+        ("grc-south-aegean", {"building": "chapel"}, "church-cycladic"),
     ],
 )
 def test_country_packs_override_the_generic_look(pid: str, tags: dict[str, str], want: str) -> None:
     pack = packs.load_pack(pid)
     hit = landmarks.match(pack["landmark_looks"], tags)
     assert hit is not None and hit[1]["id"] == want
+
+
+def test_greek_churches_mainland_and_islands() -> None:
+    """The white and blue church belongs to the South Aegean islands (hub #41, 27 December
+    2026); the Greece pack's church is the mainland Byzantine look."""
+    mainland = packs.load_pack("grc-country")["landmark_looks"][0]["look"]
+    islands = packs.load_pack("grc-south-aegean")["landmark_looks"][0]["look"]
+    assert mainland["roof"]["fallback_palette"][0]["colour"] == "#9a5a44"
+    assert islands["roof"]["fallback_palette"][0]["colour"] == "#1a5bb5"
+    assert islands["wall"]["palette"][0]["colour"] == "#f4f2ec"

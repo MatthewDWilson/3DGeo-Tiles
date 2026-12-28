@@ -1,0 +1,79 @@
+{
+  "_note": "Princess tree, young tree (P. tomentosa of 4-8 m): EZ-Tree 'Oak Medium' (deciduous growth mode), two branch levels only, with a straight clear stem to about 0.2 of the height (DBH about 0.023 x H = 0.14 m at 6 m), 5 stout ascending limbs at 55 degrees and 7 leafy shoots per limb, with 16 single-leaf cards along each shoot from its base (size 5.8 = about 0.58 m card at 6 m; leaves draw at about 0.36 m, the larger leaves of young trees): a coarse, irregular oval crown about 1.5 times as tall as wide (genus batch, top-100 batch B; cover rework 28 Dec). Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 2,
+    "angle": {
+      "1": 55,
+      "2": 50,
+      "3": 40
+    },
+    "children": {
+      "0": 5,
+      "1": 7,
+      "2": 3
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "length": {
+      "0": 26,
+      "1": 20,
+      "2": 8,
+      "3": 3
+    },
+    "radius": {
+      "0": 0.8,
+      "1": 0.65,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.2,
+      "3": 0.15
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 16,
+    "size": 5.8,
+    "angle": 45,
+    "start": 0.0,
+    "sizeVariance": 0.3
+  }
+}

@@ -2,13 +2,13 @@
 
 Greece counted 4,285,084 buildings in its 2021 Buildings Census, and that census is unusually useful for this survey: it records the frame material, the kind of roof and its covering, the number of floors, whether the building stands on pilotis, its use, its age and how many dwellings it holds. The ordinary Greek building is low and rendered. Half of all buildings have a ground floor only and a third have two storeys. Six in ten have a reinforced-concrete frame; the rest are brick, block or stone. Just over half have a tiled pitched roof and just under four in ten a flat terrace. Seven in ten residential buildings hold a single dwelling. The apartment building (polykatoikia) dominates the cities and holds 45% of dwellings, but it is only one building in eight, and most apartment buildings are small: three to five flats on three floors. The census says nothing about colour, windows or balconies, and no photograph could be viewed, so those remain unknown here.
 
-**Status:** desk research by a software agent, 25 December 2026. Not checked by a person. See the [method](README.md). The survey is at country level: one region, `grc-country`.
+**Status:** desk research by a software agent, 25 December 2026. Not checked by a person. See the [method](README.md). Two regions: `grc-south-aegean` (GR-L, the Cyclades and the Dodecanese; added 28 December 2026 at the owner's request, hub #41) and `grc-country` for the rest of the country.
 
 Data: [`tables/GRC-regions.csv`](tables/GRC-regions.csv), [`tables/GRC-classes.csv`](tables/GRC-classes.csv), [`tables/GRC-sources.csv`](tables/GRC-sources.csv). Source ids such as `grc-6` refer to the last file and to the [sources](#sources) table.
 
 ## Where the country differs most
 
-Greece is surveyed as one region. A later split would start from these differences:
+The South Aegean has been split off as `grc-south-aegean` (below). Further splits would start from these differences:
 
 - **Northern Greece** (Macedonia, Thrace and Epirus in the census's grouping): tiled roofs on 69% of buildings and terraces on 19%, against 52% and 39% for the country; brick or block frames on 28% (grc-6).
 - **The Aegean islands, above all the Cyclades:** whitewashed stone houses with flat roofs, small windows and blue joinery (grc-15). The South Aegean held 5.4% of the country's buildings in 2011 (grc-7).
@@ -73,6 +73,47 @@ All from the 2021 Buildings Census (grc-2 to grc-6) unless marked. Shares are of
   - 45,493 factory and workshop buildings (grc-3). Half were concrete-framed in 2011 (grc-7); metal frames are 1.3% of all buildings (grc-6). The steel shed is therefore the minority.
 - **`rural_farm`**
   - Only the traditional stone house is described: living floor above a store or stable (grc-15, grc-17). Farm buildings are hidden in the census's "other use" (14.0%).
+
+## `grc-south-aegean`: the South Aegean islands
+
+The ISO unit GR-L, the Cyclades and the Dodecanese: 235,705 buildings, 5.5% of Greece. The census's regional rows show a different building stock from the rest of the country (ELSTAT 2021, tables 1, 2, 4, 6 and 9; rows "ΠΕΡΙΦΕΡΕΙΑ ΝΟΤΙΟΥ ΑΙΓΑΙΟΥ" and "ΣΥΝΟΛΟ ΧΩΡΑΣ"):
+
+| Share of all buildings | GR-L | Greece |
+|---|---:|---:|
+| Flat terrace roof | 86.8% | 38.8% |
+| Tiled pitched roof | 8.3% | 51.5% |
+| Sheet roof | 4.4% | 9.6% |
+| Stone frame | 27.5% | 17.0% |
+| Brick or block frame | 9.4% | 19.2% |
+| One storey | 53.8% | 50.0% |
+| Two storeys | 38.3% | 32.9% |
+| Four storeys or more | 1.2% | 7.4% |
+| Hotels and tourist lodgings | 6.6% | 1.5% |
+| Religious buildings | 2.7% | 1.2% |
+| Built before 1946 | 18.3% | 10.5% |
+
+**Cyclades and Dodecanese.** They are kept as one region:
+- **Flat roofs:** on 93.5% of buildings in the Cyclades and 79.1% in the Dodecanese (81.6% leaving out Symi, Chalki and Kastellorizo).
+- **The tiled-roof towns:** Symi (77.6% tiled), Chalki (89.3%) and Kastellorizo (99.1%) hold only 1.7% of the region's buildings. Andros (24.8%) and Kea-Kythnos (17.0%) are the tiled corners of the Cyclades.
+- **Colour is where the two groups differ:**
+  - **Cyclades:** the 1989 presidential decree for the traditional settlements requires white limewash (a slight blue tint allowed), timber joinery, at most two storeys and 7.5 m, and limits balconies (grc-30). It does not set the colour of doors and shutters.
+  - **Dodecanese:** no such rule was found. Symi and Kastellorizo are colour-washed neoclassical towns (grc-33, grc-34, grc-35).
+  - **In the pack:** white for about 70% of walls, with stone, ochre, cream and terracotta for the rest.
+
+**The pack's looks.**
+- **Houses:** whitewashed cubic houses and village rows with blue, green, oxblood, natural-wood or turquoise joinery. The joinery colours rest on one travel source (grc-37) and are judgement.
+- **Stone:** stone houses and field houses, from the 27.5% stone frames.
+- **Dodecanese:** colour-washed houses and island neoclassical houses, plus the tiled minority.
+- **Larger buildings:** small white three-storey blocks, white shops and rooms-to-let.
+- **Churches:** whitewashed churches and chapels under blue or white domes. The Greece pack's church became the mainland Byzantine look at the same time.
+
+**Not known.** These are judgement, not evidence:
+- the share of each look within a class;
+- the split between detached houses and rows;
+- shutter and balcony shares;
+- every colour.
+
+No source on the materials of Rhodes Old Town or Lindos was opened. Colours were then checked against 40 Commons photographs of Naxos, Santorini, Symi and Lindos ([photos/GRC-SA.md](photos/GRC-SA.md)); Rhodes town, Kos and Mykonos were not covered. Survey notes, with the full census extraction, were written by a software agent and checked by the compiler.
 
 ## Sources
 

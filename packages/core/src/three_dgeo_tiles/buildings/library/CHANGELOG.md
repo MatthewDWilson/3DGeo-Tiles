@@ -1,8 +1,23 @@
 # Building style library: changelog
 
-## 0.37.0 — 2026-12-28
+## 0.38.0 — 2026-12-28
 
 - `no_lidar.<class>.max_ridge_rise_m` (optional, 2–25 m): how high a template roof of the class may rise above its eaves before its pitch is lowered to fit (ADR 0115 ridge cap, 6 m when absent). For regions whose deep buildings keep steep roofs; workstream I fills it from the survey.
+
+## 0.37.0 — 2026-12-28
+
+- **New pack `grc-south-aegean` 0.1.0** (GR-L, the Cyclades and the Dodecanese), as the owner asked on hub #41 and #65: white and blue is the island style, not the national one.
+  - **Survey:** a new region in the Greece survey, with ELSTAT 2021 Buildings Census rows for GR-L. Flat terraces cover 86.8% of buildings against 38.8% for Greece, stone frames 27.5%, and four storeys or more 1.2%. The 1989 decree for the Cyclades' traditional settlements requires white limewash.
+  - **Looks:**
+    - whitewashed cubic houses and village rows with blue, green, oxblood, wood or turquoise joinery;
+    - stone houses and field houses;
+    - colour-washed and neoclassical Dodecanese houses;
+    - the tiled minority of Andros, Kea, Symi and Kastellorizo;
+    - small white blocks, white shops and rooms-to-let;
+    - `church-cycladic`: whitewashed walls under blue or white domes.
+  - **Colours** checked against 40 Commons photographs of Naxos, Santorini, Symi and Lindos (`docs/reference/building-styles/photos/GRC-SA.md`): neutral whites, deeper blues, pale ochre and apricot Dodecanese renders, weathered tiles, buff Dodecanese flat roofs.
+- **`grc-country` 0.5.0:** its church becomes the mainland Byzantine look (stone and brick under red tile). The white and blue church moves to the island pack.
+- `geography.json` 0.1.0 is regenerated, and `grc-south-aegean` claims GR-L.
 
 ## 0.36.0 — 2026-12-28
 
