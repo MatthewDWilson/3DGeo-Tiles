@@ -423,6 +423,37 @@ def roof_rise(fit: RectFit, form: str, pitch_deg: float) -> float:
     return rise_m(short if form == "shed" else short / 2.0, pitch_deg)
 
 
+#: The highest a template's roof may rise above its eaves (P2-57 follow-up, agreed with
+#: workstream I): a deeper footprint keeps the pack's form with a lower pitch.
+MAX_RIDGE_RISE_M = 6.0
+#: Below this fitted pitch the roof is drawn flat (a large shed), except for the classes
+#: in :data:`KEEP_PITCHED`, which keep this pitch.
+MIN_FITTED_PITCH_DEG = 5.0
+#: Classes that keep a low pitch rather than go flat (a barn is pitched however large).
+KEEP_PITCHED = frozenset({"farm_building"})
+
+
+def fitted_pitch(
+    fit: RectFit,
+    form: str,
+    pitch_deg: float,
+    key: str = "",
+    max_rise_m: float = MAX_RIDGE_RISE_M,
+) -> tuple[float | None, bool]:
+    """``(pitch, fitted)``: the pack's pitch while the roof rises at most ``max_rise_m``,
+    else the pitch that rises exactly that much (``fitted``). ``None`` when that is below
+    :data:`MIN_FITTED_PITCH_DEG`: the roof is drawn flat, unless ``key`` is in
+    :data:`KEEP_PITCHED`, which keeps that minimum."""
+    if form == "flat" or roof_rise(fit, form, pitch_deg) <= max_rise_m:
+        return pitch_deg, False
+    short = min(fit.width_m, fit.depth_m)
+    run = short if form == "shed" else short / 2.0
+    p = math.degrees(math.atan(max_rise_m / run))
+    if p < MIN_FITTED_PITCH_DEG:
+        return (MIN_FITTED_PITCH_DEG, True) if key in KEEP_PITCHED else (None, True)
+    return p, True
+
+
 def placed_solid(
     fit: RectFit, ground_m: float, eaves_m: float, form: str, pitch_deg: float
 ) -> Template:
