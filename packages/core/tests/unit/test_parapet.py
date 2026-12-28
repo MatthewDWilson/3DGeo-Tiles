@@ -219,3 +219,61 @@ def test_crenellated_output_is_unchanged_by_the_plain_form() -> None:
     assert "coping_triangles" not in st and st["merlons"] > 0
     assert tris[..., 0].min() == pytest.approx(0.0)  # nothing oversails
     assert pp.PARAPET_VERSION == "2"
+
+
+def test_a_plain_parapet_is_drawn_with_its_coping_in_the_trim_tone(monkeypatch) -> None:
+    """ADR 0138: the coping (the last coping_triangles) takes the look's trim tone."""
+    from three_dgeo_tiles.buildings import stage
+
+    monkeypatch.setattr(stage, "nztm_to_enu", lambda xyz, anchor, tf: np.asarray(xyz))
+    mesh = block(20.0, 10.0, 8.0)
+    shop = {
+        "feature_id": "building:3",
+        "facade_rgba": [200, 100, 50, 255],
+        "style_choices": {"parapet": {"form": "plain", "height_m": 0.8,
+                                      "trim": {"colour": "#102030"}}},
+    }  # fmt: skip
+    stats: list[dict] = []
+    pos, _nrm, rgba = stage._parapet_parts(shop, mesh, None, None, stats)
+    coping = stats[0]["coping_triangles"]
+    assert coping > 0 and stats[0]["merlons"] == 0
+    assert (rgba[: len(pos) - 3 * coping, :3] == [200, 100, 50]).all()
+    assert (rgba[len(pos) - 3 * coping :, :3] == [0x10, 0x20, 0x30]).all()
+
+
+def test_a_template_draws_its_looks_parapet_by_share(monkeypatch) -> None:
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from three_dgeo_tiles.buildings import stage
+
+    looks = {"shop": [{"id": "s", "parapet": {"form": "plain", "share": 0.5}}],
+             "house": [{"id": "h"}]}  # fmt: skip
+    monkeypatch.setattr(stage, "building_pack", lambda pid, sha: {"looks": looks})
+    style = SimpleNamespace(
+        pack_id="p", pack_sha256="x", rng=lambda name: np.random.default_rng(abs(hash(name)) % 97)
+    )
+    got = [stage.template_parapet(style, {"look": "s"}, f"b:{i}") for i in range(200)]
+    drawn = [g for g in got if g is not None]
+    assert 60 < len(drawn) < 140 and all(g == {"form": "plain"} for g in drawn)
+    assert stage.template_parapet(style, {"look": "h"}, "b:1") is None
+    # a landmark's parapet is recorded already and always drawn: left alone here
+    assert stage.template_parapet(style, {"look": "s", "look_by": "landmark"}, "b:1") is None
+
+
+def test_the_schema_and_a_use_entry_override() -> None:
+    import json
+
+    import jsonschema
+
+    from three_dgeo_tiles.buildings import packs
+
+    schema = json.loads((packs.LIBRARY_DIR / "pack.schema.json").read_text(encoding="utf-8"))
+    pdef = {**schema["$defs"]["parapet"], "$defs": schema["$defs"]}
+    jsonschema.validate({"form": "plain", "share": 0.4, "height_m": 0.8}, pdef)
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate({"form": "plain", "merlon_m": 1.0}, pdef)
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate({"form": "plain", "share": 1.5}, pdef)
+    assert "parapet" in schema["$defs"]["shared_look"]["properties"]
