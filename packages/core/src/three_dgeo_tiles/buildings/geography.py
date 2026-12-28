@@ -8,7 +8,8 @@ is reached only by naming it. A building's codes come from the boundary pieces i
 representative point falls in (the OSM boundaries table, ADR 0142, or Natural Earth).
 
 The order: a GSS code, then the ISO 3166-2 subdivision, then the more local ISO 3166-2
-code, then the country's pack; a building matching none has no pack and keeps the style's generic appearance.
+code, then the country's pack; a building matching none has no pack and keeps the
+style's generic appearance.
 """
 
 from __future__ import annotations
