@@ -19,7 +19,7 @@ The build needs the tree models, which are a separate download.
 
 You need these only to *build* a product with the slider, not to view one.
 
-1. **Download the library** from the [3DGeo-Flora releases](https://github.com/MatthewDWilson/3DGeo-Flora/releases), and check it. Use the release with the same version as `packages/core/src/three_dgeo_tiles/vegetation/library/VERSION`:
+1. **Download the library** from the [3DGeo-Flora releases](https://github.com/MatthewDWilson/3DGeo-Flora/releases), and check that it arrived whole. Use the newest release:
 
    ```bash
    V=1.38.0
@@ -30,7 +30,15 @@ You need these only to *build* a product with the slider, not to view one.
    ```
 
    It is 219 MB, and 344 MB unzipped.
-2. **Copy `config/pipeline.yml`** and set these two lines in the copy. Pass the whole file with `--config`: it replaces the standard settings, so a file with only these lines won't work.
+2. **Check that it fits your version of 3DGeo-Tiles:**
+
+   ```bash
+   T=~/3dgeo-data/trees/3dgeo-flora-trees-$V
+   pixi run python scripts/library_build.py --models-dir $T/models --textures-dir $T/textures
+   ```
+
+   The last line should end with `0 errors`. Warnings about triangles are normal. The download's version can be lower than the one shown there: it holds only the exported models and the photo textures, and many library changes don't touch those. If it reports errors, look for a newer release.
+3. **Copy `config/pipeline.yml`** and set these two lines in the copy. Pass the whole file with `--config`: it replaces the standard settings, so a file with only these lines won't work.
 
    ```yaml
    vegetation:
@@ -39,7 +47,7 @@ You need these only to *build* a product with the slider, not to view one.
        textures_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.38.0/textures
    ```
 
-**Checked** at version 0.246.1 on the Kaiapoi sample from [GETTING-STARTED.md](GETTING-STARTED.md): the build took 54 seconds and passed QA, and the trees changed with the slider.
+**Checked** with the 1.38.0 download on the Kaiapoi sample from [GETTING-STARTED.md](GETTING-STARTED.md): the build took 54 seconds and passed QA, and the trees changed with the slider. The download also fits the library in 0.248.0, which is 1.39.0.
 
 **The product is large:** the build copies the whole library into it, about 350 MB, however small the area.
 
