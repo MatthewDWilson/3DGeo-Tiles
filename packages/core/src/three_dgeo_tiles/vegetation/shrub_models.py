@@ -156,14 +156,14 @@ SHRUBS: dict[str, ShrubForm] = {
     ),
     # lavender: a grey-green cushion, bare stems, then a haze of violet
     "lavender": ShrubForm(
-        0.32, 0.62, (1.0, 1.0, 0.92, 0.78, 0.55, 0.22), 0.0, 3, 0.012,
-        cards=70, card_m=(0.17, 0.16), card_el=(18.0, 82.0), rough=0.08,
-        flowers=26, flower_m=(0.32, 0.19), head="fan", core=0.72, inner=0.2,
+        0.32, 0.62, (1.0, 1.0, 0.92, 0.78, 0.55, 0.22), 0.0, 1, 0.012,
+        cards=88, card_m=(0.17, 0.18), card_el=(34.0, 86.0), rough=0.1,
+        flowers=26, flower_m=(0.32, 0.19), head="fan", core=0.5, inner=0.25,
     ),
     "lavender_large": ShrubForm(
-        0.45, 0.85, (1.0, 1.0, 0.92, 0.78, 0.55, 0.22), 0.0, 3, 0.016,
-        cards=66, card_m=(0.23, 0.21), card_el=(18.0, 82.0), rough=0.08,
-        flowers=30, flower_m=(0.55, 0.30), head="fan", core=0.72, inner=0.2,
+        0.45, 0.85, (1.0, 1.0, 0.92, 0.78, 0.55, 0.22), 0.0, 1, 0.016,
+        cards=84, card_m=(0.24, 0.25), card_el=(34.0, 86.0), rough=0.1,
+        flowers=30, flower_m=(0.55, 0.30), head="fan", core=0.5, inner=0.25,
     ),
     # laurustinus (Viburnum tinus): evergreen, leafy to the ground, flat pinkish heads
     "viburnum_tinus": ShrubForm(
@@ -369,13 +369,14 @@ def _core(b: Builder, mat: str, f: ShrubForm, y0: float, crown: float, leaf_m: f
     tile = leaf_m / _SKIN_LEAF  # the size of one repeat (m)
     around = max(2, round(math.pi * f.width_m * f.core / tile))
     up = max(1.0, crown * 0.9 / tile)
+    tall = min(1.0, 0.25 + 0.75 * f.core / 0.66)  # a thinner core is lower too
     pos, nrm, uv = [], [], []
     for i in range(rows + 1):
         t = (0.02, 0.32, 0.60, 0.80, 0.90)[i]  # closer towards the top, for a round one
         r = _radius(f, t) * f.core * (0.02 if i == rows else 1.0)  # closed at the top
         for k in range(sides + 1):
             a = 2 * math.pi * k / sides
-            pos.append(_out(a) * r + UP * (y0 + crown * t))
+            pos.append(_out(a) * r + UP * (y0 + crown * t * tall))
             nrm.append(_unit(_out(a) + UP * (t - 0.3)))
             uv.append([around * k / sides, up * (1 - t)])
     tris = []
@@ -723,9 +724,9 @@ TWIGS: dict[str, Twig] = {
         "#8faa74", "#7d6b5c", sides=2, gloss=0.08,
     ),
     "lavender": Twig(
-        (0.19, 0.27), 0.12, 0.5, 4, 10, (42.0, 12.0),
+        (0.19, 0.27), 0.12, 0.5, 4, 12, (46.0, 14.0),
         (("#7c8b6c", 4), ("#9ba68f", 2), ("#6a7a5c", 2)),
-        "#a3ad97", "#8a9b6e", sides=7, gloss=0.06, open=(6.0, 34.0),
+        "#a3ad97", "#8a9b6e", sides=11, gloss=0.06, open=(6.0, 46.0),
     ),
     "viburnum_tinus": Twig(
         (0.19, 0.26), 0.52, 0.45, 2, 7, (62.0, 34.0),
