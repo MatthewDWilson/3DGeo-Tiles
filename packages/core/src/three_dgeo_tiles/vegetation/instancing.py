@@ -176,6 +176,11 @@ FLOWER_KINDS: frozenset[str] = frozenset(
         "toetoe",
         "tussock_red",
         "tussock_silver",
+        # the second set of tufts (hub #65, 28 Dec 2026)
+        "deergrass",
+        "paspalum",
+        "pingao",
+        "spinifex",
     }
 )
 #: The emissive term of a flower material, as a share of its own texture
@@ -1163,6 +1168,14 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "tussock_red",
         "tussock_red_flowering",
         "tussock_silver",
+        # the second set (hub #65, 28 Dec 2026; the small-plants agent's report)
+        "deergrass",
+        "kikuyu",
+        "paspalum",
+        "pingao",
+        "pingao_flowering",
+        "spinifex",
+        "spinifex_flowering",
     ),
 }
 
@@ -1245,7 +1258,8 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         files[f"{FRUIT_PREFIX}{kind}.png"] = fruit_texture(colour, seed=_kind_seed(kind))
     for kind, colour in _DATA_KINDS.get("flower", {}).items():
         name = f"{FLOWER_PREFIX}{kind}"
-        files[f"{name}.png"] = flower_texture(colour, seed=_kind_seed(name))
+        if f"{name}.png" not in files:  # a generated form may draw its own heads
+            files[f"{name}.png"] = flower_texture(colour, seed=_kind_seed(name))
     records: dict[str, Mapping[str, Any]] = {n: {"licence": GENERATED_TEXTURES} for n in files}
     if textures_dir is not None:
         doc = json.loads((textures_dir / "textures.json").read_text(encoding="utf-8"))

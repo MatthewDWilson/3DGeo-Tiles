@@ -12005,6 +12005,230 @@
     "https://www.inaturalist.org/observations/93672773"
    ],
    "added_in": "1.36.0"
+  },
+  "deergrass": {
+   "genus": "Muhlenbergia",
+   "species": [
+    "Muhlenbergia rigens"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('deergrass')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_deergrass.png",
+    "flower_deergrass.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://yavapaiplants.extension.arizona.edu/muhlenbergia-rigens",
+    "https://www.smmflowers.org/bloom/ANF-descriptions/Muhlenbergia_rigens_UCLA_SantaMonicas.pdf"
+   ],
+   "added_in": "1.40.0",
+   "status": "own",
+   "seed": 919,
+   "height_m": 0.9
+  },
+  "kikuyu": {
+   "genus": "Cenchrus",
+   "species": [
+    "Cenchrus clandestinus"
+   ],
+   "family": "Poaceae",
+   "form": "grass_mat",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('kikuyu')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_kikuyu.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://floraseries.landcareresearch.co.nz/taxa/431b04f5-ad07-4f1d-aa27-8ea866ed1f08"
+   ],
+   "added_in": "1.40.0",
+   "status": "own",
+   "seed": 920,
+   "height_m": 0.25
+  },
+  "paspalum": {
+   "genus": "Paspalum",
+   "species": [
+    "Paspalum dilatatum"
+   ],
+   "family": "Poaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "Oceania",
+    "North America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('paspalum')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_paspalum.png",
+    "flower_paspalum.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://floraseries.landcareresearch.co.nz/taxa/e5dd758b-853d-4d55-9515-a5ed82334460"
+   ],
+   "added_in": "1.40.0",
+   "status": "own",
+   "seed": 921,
+   "height_m": 0.3
+  },
+  "pingao": {
+   "genus": "Ficinia",
+   "species": [
+    "Ficinia spiralis"
+   ],
+   "family": "Cyperaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('pingao')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_pingao.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.nzpcn.org.nz/flora/species/ficinia-spiralis/",
+    "https://coastalrestorationtrust.org.nz/site/assets/files/1633/7.3_pingao_-_ecology.pdf"
+   ],
+   "added_in": "1.40.0",
+   "status": "own",
+   "seed": 915,
+   "height_m": 0.6
+  },
+  "pingao_flowering": {
+   "genus": "Ficinia",
+   "species": [
+    "Ficinia spiralis"
+   ],
+   "family": "Cyperaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('pingao_flowering')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_pingao.png",
+    "flower_pingao.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.nzpcn.org.nz/flora/species/ficinia-spiralis/",
+    "https://coastalrestorationtrust.org.nz/site/assets/files/1633/7.3_pingao_-_ecology.pdf"
+   ],
+   "added_in": "1.40.0",
+   "status": "own",
+   "seed": 916,
+   "height_m": 0.6
+  },
+  "spinifex": {
+   "genus": "Spinifex",
+   "species": [
+    "Spinifex sericeus"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('spinifex')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_spinifex.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.coastalrestorationtrust.org.nz/site/assets/files/1064/7.1_spinifex_ecology_2011.pdf",
+    "https://floraseries.landcareresearch.co.nz/taxa/451885ae-17fe-4daa-8fc3-5c6fe9045abf"
+   ],
+   "added_in": "1.40.0",
+   "status": "own",
+   "seed": 917,
+   "height_m": 0.4
+  },
+  "spinifex_flowering": {
+   "genus": "Spinifex",
+   "species": [
+    "Spinifex sericeus"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('spinifex_flowering')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_spinifex.png",
+    "flower_spinifex.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.coastalrestorationtrust.org.nz/site/assets/files/1064/7.1_spinifex_ecology_2011.pdf",
+    "https://floraseries.landcareresearch.co.nz/taxa/451885ae-17fe-4daa-8fc3-5c6fe9045abf"
+   ],
+   "added_in": "1.40.0",
+   "status": "own",
+   "seed": 918,
+   "height_m": 0.4
   }
  },
  "ohia": {
