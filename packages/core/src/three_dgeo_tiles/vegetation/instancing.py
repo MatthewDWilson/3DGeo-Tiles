@@ -184,7 +184,15 @@ FLOWER_KINDS: frozenset[str] = frozenset(
         # garden shrubs (shrub_models)
         "bougainvillea",
         "hibiscus",
+        "hydrangea",
+        "hydrangea_paniculata",
+        "lavender",
+        "lavender_large",
         "oleander",
+        "rose_bush",
+        "rose_rugosa",
+        "viburnum_opulus",
+        "viburnum_tinus",
     }
 )
 #: The emissive term of a flower material, as a share of its own texture
@@ -1188,7 +1196,15 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "aloe_maculata",
         "bougainvillea",
         "hibiscus",
+        "hydrangea",
+        "hydrangea_paniculata",
+        "lavender",
+        "lavender_large",
         "oleander",
+        "rose_bush",
+        "rose_rugosa",
+        "viburnum_opulus",
+        "viburnum_tinus",
     ),
 }
 

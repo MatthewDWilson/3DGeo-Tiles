@@ -12425,6 +12425,277 @@
    "status": "own",
    "seed": 1000,
    "height_m": 2.6
+  },
+  "hydrangea": {
+   "genus": "Hydrangea",
+   "species": [
+    "Hydrangea macrophylla"
+   ],
+   "family": "Hydrangeaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hydrangea')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hydrangea.png",
+    "flower_hydrangea.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1008,
+   "height_m": 1.3
+  },
+  "hydrangea_paniculata": {
+   "genus": "Hydrangea",
+   "species": [
+    "Hydrangea paniculata"
+   ],
+   "family": "Hydrangeaceae",
+   "form": "vase_shrub",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Europe",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('hydrangea_paniculata')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_hydrangea_paniculata.png",
+    "flower_hydrangea_paniculata.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1009,
+   "height_m": 1.8
+  },
+  "lavender": {
+   "genus": "Lavandula",
+   "species": [
+    "Lavandula angustifolia"
+   ],
+   "family": "Lamiaceae",
+   "form": "cushion",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('lavender')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_lavender.png",
+    "flower_lavender.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1010,
+   "height_m": 0.32
+  },
+  "lavender_large": {
+   "genus": "Lavandula",
+   "species": [
+    "Lavandula intermedia"
+   ],
+   "family": "Lamiaceae",
+   "form": "cushion",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('lavender_large')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_lavender.png",
+    "flower_lavender_large.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1011,
+   "height_m": 0.45
+  },
+  "rose_bush": {
+   "genus": "Rosa",
+   "species": [
+    "Rosa"
+   ],
+   "family": "Rosaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('rose_bush')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_rose_bush.png",
+    "flower_rose_bush.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1006,
+   "height_m": 1.0
+  },
+  "rose_rugosa": {
+   "genus": "Rosa",
+   "species": [
+    "Rosa rugosa"
+   ],
+   "family": "Rosaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Asia",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('rose_rugosa')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_rose_rugosa.png",
+    "flower_rose_rugosa.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1007,
+   "height_m": 1.4
+  },
+  "viburnum_opulus": {
+   "genus": "Viburnum",
+   "species": [
+    "Viburnum opulus"
+   ],
+   "family": "Viburnaceae",
+   "form": "arching_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('viburnum_opulus')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_viburnum_opulus.png",
+    "flower_viburnum_opulus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1013,
+   "height_m": 2.8
+  },
+  "viburnum_tinus": {
+   "genus": "Viburnum",
+   "species": [
+    "Viburnum tinus"
+   ],
+   "family": "Viburnaceae",
+   "form": "dense_dome",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('viburnum_tinus')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_shrub_viburnum_tinus.png",
+    "flower_viburnum_tinus.png",
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.41.0",
+   "status": "own",
+   "seed": 1012,
+   "height_m": 2.2
   }
  },
  "ohia": {

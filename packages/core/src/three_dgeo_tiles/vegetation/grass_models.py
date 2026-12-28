@@ -151,7 +151,7 @@ FORMS: dict[str, TuftForm] = {
     # over, over a grey dead skirt; dark spiral spikes on some tufts
     "pingao": TuftForm("crossed", 0.6, 0.7, 3, lean_deg=14.0),
     "pingao_flowering": TuftForm(
-        "crossed", 0.6, 0.7, 3, lean_deg=14.0, heads=6, head_height_m=0.8, head_width_m=0.12
+        "crossed", 0.6, 0.7, 3, lean_deg=14.0, heads=6, head_height_m=0.8, head_width_m=0.075
     ),
     # kowhangatara (Spinifex sericeus): an open silver fan; the spiny globes are on female
     # plants only, which grow in patches of one sex
@@ -180,7 +180,7 @@ FORMS: dict[str, TuftForm] = {
         head_lean_deg=(0.0, 14.0),
     ),
     # kikuyu (Cenchrus clandestinus), unmown: a soft lumpy mat with no visible heads
-    "kikuyu": TuftForm("mat", 0.25, 1.0, 9, lean_deg=52.0),
+    "kikuyu": TuftForm("mat", 0.25, 1.0, 16, lean_deg=50.0),
     # paspalum (Paspalum dilatatum): a splayed rosette, leaning stalks with fingered heads
     "paspalum": TuftForm(
         "star",
@@ -372,7 +372,7 @@ def _leaves(b: Builder, rng: np.random.Generator, f: TuftForm, mat: str, az0: fl
             foot = np.array([gx + rng.uniform(-jit, jit), 0.0, gz + rng.uniform(-jit, jit)])
             along = _unit(UP * math.cos(lean) + out * math.sin(lean))
             base = foot - out * length * math.sin(lean) / 2  # its middle over the cell
-            card(b, mat, base, along, _horizontal(az + math.pi / 2), length, cell * 1.9)
+            card(b, mat, base, along, _horizontal(az + math.pi / 2), length, cell * 2.4)
     else:
         raise ValueError(f"tuft layout {f.layout!r}: crossed, star, fan or mat")
 
@@ -583,16 +583,20 @@ def _blade_card(sp: str, size: int = 512) -> bytes:
         reach = sign * f.reach * (rng.uniform(0.35, 1.0) if dead else out * rng.uniform(0.75, 1.0))
         rel = abs(reach) / f.reach
         rise = rng.uniform(*f.rise) * (f.dead_rise if dead else 1.0)
-        rise *= 1.0 - 0.25 * rel * f.droop  # an arching blade does not stand as high
         x0 = 0.5 + f.foot * (rng.uniform(-0.5, 0.5) * 0.7 + 0.15 * sign * rel)
+        if f.foot > 0.5:  # a mat: shorter blades towards the card's sides, so no edge shows
+            rise *= 1.0 - 0.7 * (2 * abs(x0 - 0.5)) ** 2
+        rise *= 1.0 - 0.25 * rel * f.droop  # an arching blade does not stand as high
         x2 = min(0.99, max(0.01, x0 + reach))
         drop = f.droop * rel * rng.uniform(0.7, 1.0)
+        # a mat's blades start at ragged heights, so its card shows no straight foot
+        low = rng.uniform(0.0, 0.16) if f.foot > 0.5 else 0.0
         # the control point stands above the curve's highest point: a blade that falls
         # needs more of it to reach the same height
         peak = rise * (1.0 + 0.45 * drop)
         pts = tuple(
             (x * (size - 1), (size - 1) * (1.0 - y))
-            for x, y in ((x0, 0.0), (x0 + reach * 0.42, min(1.45, peak)), (x2, rise * (1 - drop)))
+            for x, y in ((x0, low), (x0 + reach * 0.42, min(1.45, peak)), (x2, rise * (1 - drop)))
         )
         if dead:
             rgb = _rgb(f.dead)

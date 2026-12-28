@@ -1876,6 +1876,214 @@
     "notes": "window from the report for Tucson and Phoenix, counted from the summer solstice; the report's New Zealand and Mediterranean windows are shorter; colour ESTIMATE from photos"
    },
    "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-hydrangea": {
+   "genus": "",
+   "group": "Hydrangea macrophylla flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#6C8FD0",
+    "start": -10,
+    "end": 102,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "blue mophead heads (pink on lime soils)",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-hydrangea-paniculata": {
+   "genus": "",
+   "group": "Hydrangea paniculata flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#F4F2E0",
+    "start": -5,
+    "end": 133,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "blunt cream cones at the shoot ends",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-lavender": {
+   "genus": "",
+   "group": "Lavandula angustifolia flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#5A44A0",
+    "start": -5,
+    "end": 72,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "violet spikes on bare stems",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-lavender-large": {
+   "genus": "",
+   "group": "Lavandula intermedia flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#6A55A8",
+    "start": 11,
+    "end": 87,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "violet spikes on long bare stems",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-rose-bush": {
+   "genus": "",
+   "group": "Rosa flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#E58AA5",
+    "start": -26,
+    "end": 133,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "clusters of full pink roses in flushes",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-rose-rugosa": {
+   "genus": "",
+   "group": "Rosa rugosa flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#D0509F",
+    "start": -26,
+    "end": 102,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "single magenta flowers with yellow stamens",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-viburnum-opulus": {
+   "genus": "",
+   "group": "Viburnum opulus flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#F6F6EE",
+    "start": -56,
+    "end": 0,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "white snowball heads",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-viburnum-tinus": {
+   "genus": "",
+   "group": "Viburnum tinus flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#F4F1EA",
+    "start": -231,
+    "end": -51,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "flat white heads with pink buds, winter to spring",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
   }
  },
  "genera": {
