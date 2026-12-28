@@ -120,6 +120,7 @@ An architecture decision record (ADR) states one decision, why it was made, what
 | [0133](0133-landmark-looks.md) | Landmark looks by OpenStreetMap tag | accepted, 2026-12-27 | A pack may give a building a look by its OpenStreetMap tags, such as a castle. | 0136 (generic list), 0137 (draws parapets); own amendment, 2026-12-28 |
 | [0136](0136-generic-landmark-looks.md) | Generic landmark looks for the whole library | proposed †, 2026-12-27 | One generic landmark look per building type applies in every country, after the pack's own. | Own amendment, 2026-12-28 |
 | [0137](0137-crenellated-parapets.md) | Crenellated parapets on flat roof parts | accepted, 2026-12-27 | Draw battlements along the outer edges of flat roof parts where a landmark look asks for them. | — |
+| [0138](0138-plain-parapets-on-class-looks.md) | Plain parapets on class looks | accepted, 2026-12-27 | A pack's ordinary looks may have a plain parapet, drawn only on template buildings, whose height isn't measured. | — |
 | [0139](0139-balconies-on-the-street-front.md) | Balconies on the street front | accepted, 2026-12-27 | Draw balconies on the street front of buildings whose look has them. | — |
 | [0142](0142-osm-boundaries-for-style-choice.md) | Country, subdivision and region codes from OpenStreetMap | proposed †, 2026-12-28 | An optional source gives the country, subdivision and county codes for each part of the area. | 0144 (style name in place of a `--boundaries` option) |
 | [0143](0143-porches-at-the-door.md) | Porches, verandas, canopies and arcades at the door | accepted, 2026-12-28 | Draw porches, verandas, canopies and arcades at the door, kept to the entrance area. | — |
@@ -225,4 +226,4 @@ An architecture decision record (ADR) states one decision, why it was made, what
 ## Numbers not in this folder
 
 - **0061 to 0064** were reserved for the EDDIE plugin work and never used.
-- **0138** (plain parapets), **0141** (official-sources catalogue) and **0146** (gable ends without window rows) are in open pull requests: #246, #260 and #275. The code of 0138 is already on `main`.
+- **0141** (official-sources catalogue) and **0146** (gable ends without window rows) are in open pull requests: #260 and #275.
