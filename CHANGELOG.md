@@ -2,6 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.237.0] — 2026-12-29
+
+- Nine French regional building style packs (workstream I). Building style library 0.42.0:
+  - `fra-brittany`, `fra-normandy`, `fra-ile-de-france`, `fra-hauts-de-france`, `fra-grand-est`, `fra-auvergne-rhone-alpes`, `fra-provence`, `fra-occitanie` and `fra-nouvelle-aquitaine`, 221 new looks, each built from the `fra-country` looks with regional walls, roofs, colours and template shapes.
+  - `--style auto` now picks them by ISO 3166-2 region; `fra-country` still serves the other regions. Packs stay opt-in.
+  - Survey: FRA.md "Regional packs" and the FRA tables (Insee census 2023 per region; 115 new sources). Material shares and most colours are judgement, not yet checked against photographs.
+  - Builds in France change only with `--style auto` or one of these packs.
+
 ## [0.236.0] — 2026-12-29
 
 - Plinth band (workstream H, ADR 0148; asked for by the workstream I agent): a style look's `base` is now drawn, as a band of its own colour along the foot of each wall, under the windows, stopping at the door and skipping party walls. The colour is recorded per building in `style_choices` (`base`), drawn from the look's palette on its own stream. Drawing only, in textured near tiles; default products are unchanged. Builds with a style pack rebuild the buildings stage once.
