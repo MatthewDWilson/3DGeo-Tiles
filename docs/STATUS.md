@@ -694,7 +694,7 @@ The owner approved a separate agent for plants under about 3 m on agent hub #65 
 - **Known limits:**
   - The deciduous shrubs (roses, hydrangeas, guelder rose) stay green in winter. They have no autumn colour or bare form yet.
   - The first fifteen tufts show thin dashes above their tips in Cesium (branch `flora-tuft-tips`; the owner sees before and after pictures first).
-- **The season slider shows long flowering seasons in full (0.249.0, 29 December 2026):** it held a window's ends as at most 127 days from the solstice, and so cut 7 of the new profiles and 4 released ones (pampas, marram, little bluestem, toetoe). `viewer/season.js` now stores the days as they are. A unit test runs its code against `phenology.py` for every profile on every day in both hemispheres, and a viewer test checks pampas on 15 January in the north.
+- **The season slider shows long flowering seasons in full (0.248.1, 29 December 2026):** it held a window's ends as at most 127 days from the solstice, and so cut 7 of the new profiles and 4 released ones (pampas, marram, little bluestem, toetoe). `viewer/season.js` now stores the days as they are. A unit test runs its code against `phenology.py` for every profile on every day in both hemispheres, and a viewer test checks pampas on 15 January in the north.
 - **Next:** the tuft tips, winter forms for the deciduous shrubs, and leaf textures for the hedges in the barriers stage. The workstream H agent places the shrubs.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)

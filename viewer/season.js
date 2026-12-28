@@ -39,9 +39,10 @@
   // solstice, plus 1 for the start's high bit and 2 for the end's). A window may reach
   // more than 127 days from its base (pampas: 71 to 254), so a signed byte is too short.
   // phenology.viewer_table writes the days this packs; blossomDays (GLSL) unpacks them,
-  // and test_season_windows.py holds the three together. Row 8 the fruit window (§5.4 amendment, 0.118.0): start and
-  // end as days 0-364 (low bytes in red and green; blue: bit 0 the start's high bit,
-  // bit 1 the end's, bit 2 set: from the solstice; alpha 255 where the profile has one).
+  // and test_season_windows.py holds the three together.
+  // Row 8 the fruit window (§5.4 amendment, 0.118.0): start and end as days 0-364 (low
+  // bytes in red and green; blue: bit 0 the start's high bit, bit 1 the end's, bit 2 set:
+  // from the solstice; alpha 255 where the profile has one).
   // Rows 9-10 the dry-season window (ADR 0092 amendment): its start and end in days from
   // the solstice do not fit a byte, so row 9 holds each as a low and a high byte (start
   // lo, start hi, end lo, end hi; 0-364), row 10 its cover (x 255), ramp (days), the
