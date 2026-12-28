@@ -50,9 +50,9 @@ The owner decided (hub #65, 28 December):
 
     | What | Count | Licence |
     |---|---|---|
-    | Exported models (EZ-Tree) | 264 | MIT |
+    | Exported models (EZ-Tree) | 264 | MIT (with the jacaranda, 265 entries are `source: exported`) |
     | Generated models | 64 | CC BY 4.0 |
-    | ʻōhiʻa (glTF) | 1 | CC0 |
+    | jacaranda (from Poly Haven, glTF; listed as `source: exported`) | 1 | CC0 |
     | Texture sources | 309 | 87 public domain, 50 CC0, 172 CC BY 2.0 to 4.0 |
 
   - **Two things must travel with every release:** each texture source's credit (from `texture_sources.json`), and EZ-Tree's MIT notice.
