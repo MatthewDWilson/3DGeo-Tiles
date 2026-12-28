@@ -35,7 +35,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -530,8 +530,15 @@ def _rgb(colour: str) -> tuple[int, int, int]:
     return int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
 
 
-def _stroke(img: npt.NDArray[np.uint8], pts: tuple[tuple[float, float], ...], w0: float,
-            w1: float, rgb: tuple[int, int, int], shade0: float, shade1: float) -> None:  # fmt: skip
+def _stroke(
+    img: npt.NDArray[np.uint8],
+    pts: tuple[tuple[float, float], ...],
+    w0: float,
+    w1: float,
+    rgb: tuple[int, int, int],
+    shade0: float,
+    shade1: float,
+) -> None:
     """A tapering stroke along a quadratic curve ``pts`` (three points, in texels, x right
     and y down), ``w0`` texels wide at its start and ``w1`` at its end, its colour scaled
     from ``shade0`` to ``shade1``. Plain float arithmetic, so the bytes are the same on
@@ -556,7 +563,7 @@ def _stroke(img: npt.NDArray[np.uint8], pts: tuple[tuple[float, float], ...], w0
         img[j0:j1, i0:i1, 3] = 255
 
 
-@lru_cache(maxsize=None)
+@cache
 def _blade_card(sp: str, size: int = 512) -> bytes:
     """The leaf card of a species in :data:`BLADES`: the dead skirt first, then the living
     blades, the outer ones before the middle ones. A blade is darker at its foot, where
@@ -606,7 +613,7 @@ def _head_canvas(w: int, h: int, sp: str) -> tuple[npt.NDArray[np.uint8], np.ran
     return np.zeros((h, w, 4), dtype=np.uint8), np.random.default_rng([SEEDS[sp], 13])
 
 
-@lru_cache(maxsize=None)
+@cache
 def _pingao_head() -> bytes:
     """A pingao stalk with its dark spiral spike (15-30 cm on a 0.8 m card) and the long
     leafy bracts that stick out of it."""
@@ -632,7 +639,7 @@ def _pingao_head() -> bytes:
     return _png(img)
 
 
-@lru_cache(maxsize=None)
+@cache
 def _spinifex_head() -> bytes:
     """A female spinifex head: a globe of straight spines from one centre."""
     from three_dgeo_tiles.vegetation.instancing import _png
@@ -650,7 +657,7 @@ def _spinifex_head() -> bytes:
     return _png(img)
 
 
-@lru_cache(maxsize=None)
+@cache
 def _deergrass_head() -> bytes:
     """A spray of a dozen pencil-thin spikes on bare stalks (0.5 m x 1.5 m)."""
     from three_dgeo_tiles.vegetation.instancing import _png
@@ -675,7 +682,7 @@ def _deergrass_head() -> bytes:
     return _png(img)
 
 
-@lru_cache(maxsize=None)
+@cache
 def _paspalum_head() -> bytes:
     """A paspalum stalk (0.18 m x 0.8 m) with a nodding head of five well-separated
     fingers, green with dark purple anthers."""
