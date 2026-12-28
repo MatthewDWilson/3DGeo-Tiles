@@ -587,6 +587,10 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Views inspected:** balconies line up with the bays and floors of the facade texture. Two buildings have them on a narrow end wall, because the door is there.
   - **The cap on a dense site:** central Auckland 500 m (136 buildings) in the Malta pack: 23 buildings got balconies, 56 full-width storeys, largest building 1,820 triangles, buildings layer +12.5%, largest tile +7.9%, validator clean.
   - **Fingerprint:** changes for a pack with a look whose share is above 0, which is nearly every pack. No shipped style names a pack.
+- **Parked cars reshaped (ADR 0140; furniture library 0.7.0; 0.223.0; the owner approved the merge on hub #65, 28 December 2026).** The owner asked on hub #41 (27 December 2026) for less boxy cars that stay generic. The 30 car models gain a sloped bonnet, chamfered nose, tail and roof edge, windows between painted pillars, and eight-sided wheels in dark arches. Sizes, colours and materials are unchanged.
+  - **Measured:** Christchurch 500 m, 28 cars: 182 or 186 triangles a car (70 before); furniture layer 445 KB to 556 KB; validator 0 errors, 0 warnings.
+  - **Views inspected:** the cars read as cars from 5 to 20 m. Tyre and arch share one dark material and read as one large wheel.
+  - **Fingerprint:** the furniture stage carries the library version, so products with furniture rebuild that stage.
 - **Grass tufts on open ground (ADR 0135; `groundcover` in the style; the owner asked for grasses for very close views on hub #47; he approved the merge and the level 3 and level 5 tiles on 27 December 2026).** A new opt-in stage and layer place the tree library's tuft models (ADR 0132) in the land classes a style lists and beside water.
   - **Species are the style's choice.** The evidence styles follow the M12 agent's table for each site.
   - **Detail in two steps:** a level-3 tile holds the tall clumps and a tenth of the rest; tiles two levels finer (64 m) hold the others and load within about 120 m. This is new in the output contract (plan §5.2 and §5.3), so it is put to the owner with the merge.
