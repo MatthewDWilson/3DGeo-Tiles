@@ -34,7 +34,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 - **Kind:** `tree`, `shrub` or `grass`, as in `models.json`.
 - **Made:** *exported* models are made with EZ-Tree, apart from the jacaranda, which is from Poly Haven. *Generated* models come from this project's own code.
 - **Regions:** the continents where the genus is common, mostly from the open city tree inventories. The gallery groups by them. They don't limit where a model is used.
-- **Since:** the library version that added the model.
+- **Since:** the library version that added the model. It may have been reworked in a later one: see the library's [CHANGELOG](../../packages/core/src/three_dgeo_tiles/vegetation/library/CHANGELOG.md).
 - **Texture credits:** in the library's `library.json`, in the gallery, and in the `ATTRIBUTION.md` of every product that uses them. The sources are listed in [texture_sources.json](../../scripts/spike_instancing/texture_sources.json).
 - **Empty cells:** 16 models have no entry in `catalogue.json` yet, so only what `models.json` says is shown. [LICENCE.md](../../packages/core/src/three_dgeo_tiles/vegetation/library/LICENCE.md) gives the licences by how a model is made.
 

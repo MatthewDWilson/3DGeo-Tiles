@@ -204,12 +204,37 @@ Where there is no LiDAR, the pipeline can model the ground and the trees from tw
 
 Copy a shipped example: `br-tapajos.yml` for forest, or the modelled sources of `ch-basel-tripoint.yml` for a town.
 
-1. **Three modelled sources** in `defaults.yml`, with the adapter `modelled_terrain`. They have the roles `dem`, `dsm` and `lidar`, and the `output` values `dtm`, `dsm` and `points`. Copy the three `model.tap_a03_...` entries. Change `crs` to your region's projection, and the two URLs to the tiles that hold your area:
+1. **Three modelled sources** in `defaults.yml`, with the adapter `modelled_terrain`. They have the roles `dem`, `dsm` and `lidar`, and the `output` values `dtm`, `dsm` and `points`. Copy the three `model.tap_a03_...` entries. Change `crs` to your region's projection in all three (`sources check` doesn't notice a wrong one), and the two URLs to the tiles that hold your area:
    - `dsm_url`: GLO-30 tiles are named by the latitude and longitude of their south-west corner, for example `Copernicus_DSM_COG_10_S04_00_W055_00_DEM`.
-   - `chm_url`: canopy-height tiles are named by zoom-9 quadkey, for example `210110201.tif`.
+   - `chm_url`: canopy-height tiles are named by zoom-9 quadkey, for example `210110201.tif`. To get the name for a longitude and latitude:
+
+     ```bash
+     python3 -c "
+     import math
+     lon, lat = 7.8495, 48.1215
+     x = int((lon + 180) / 360 * 512)
+     y = int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * 512)
+     print(''.join(str((x >> i & 1) + 2 * (y >> i & 1)) for i in range(8, -1, -1)))"
+     # 120221013
+     ```
+
+   Each source takes one tile of each kind, so check that both cover your whole area.
 
    Keep the Copernicus notice in `attribution`; its licence requires it.
-2. **Imagery:** a cloud-free Sentinel-2 true-colour scene, with the adapter `url_cog`. Copy `copernicus.sentinel2_tci_21mys_20240714`.
+2. **Imagery:** a cloud-free Sentinel-2 true-colour scene, with the adapter `url_cog`. Copy `copernicus.sentinel2_tci_21mys_20240714`, then change the `id`, `title`, `crs`, the year in `attribution`, and the URL. This lists the clearest scenes of a summer over an area (west, south, east, north). Each line gives the share of cloud in percent, the EPSG code for `crs`, and the URL:
+
+   ```bash
+   curl -s https://earth-search.aws.element84.com/v1/search -H 'Content-Type: application/json' -d '{
+     "collections": ["sentinel-2-l2a"], "bbox": [7.846, 48.118, 7.856, 48.124],
+     "datetime": "2025-05-01T00:00:00Z/2025-09-30T23:59:59Z", "limit": 5,
+     "sortby": [{"field": "properties.eo:cloud_cover", "direction": "asc"}]}' |
+     python3 -c 'import json, sys
+   for f in json.load(sys.stdin)["features"]:
+       p = f["properties"]
+       print(p["eo:cloud_cover"], p.get("proj:epsg"), f["assets"]["visual"]["href"])'
+   ```
+
+   The cloud share is for the whole 110 km scene, so look at the picture over your own area before you choose.
 3. **A region whose heights are EGM2008,** the height system of GLO-30: today `br-utm20`, `br-utm21` or `ch-utm32`. Elsewhere, add one as in case C.
 4. **The profile,** with the Overture sources, `proj.egm2008` and these settings:
    ```yaml
