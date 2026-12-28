@@ -341,3 +341,20 @@ def test_geography_does_not_change_pack_hashes(tmp_path: Path) -> None:
         assert packs.pack_sha256("fra-country", lib) == packs.pack_sha256("fra-country")
     finally:
         packs.pack_sha256.cache_clear()
+
+
+def test_every_look_gives_its_eaves() -> None:
+    """Library 0.39.0: every look of every pack has ``roof.eaves_m``, for the eaves drawing
+    (hub #65, 28 December 2026)."""
+    for pid in packs.pack_ids():
+        for group in packs.load_pack(pid)["looks"].values():
+            for look in group:
+                if not look.get("shared"):
+                    assert "eaves_m" in look["roof"], (pid, look["id"])
+
+
+def test_steep_farm_roofs_keep_their_ridge() -> None:
+    """Library 0.39.0: Black Forest and Bernese farmhouses may rise above the 6 m default."""
+    assert packs.load_pack("deu-southwest")["no_lidar"]["farm_building"]["max_ridge_rise_m"] == 10.0
+    assert packs.load_pack("che-mittelland")["no_lidar"]["farm_building"]["max_ridge_rise_m"] == 9.0
+    assert "max_ridge_rise_m" not in packs.load_pack("che-prealps")["no_lidar"]["farm_building"]

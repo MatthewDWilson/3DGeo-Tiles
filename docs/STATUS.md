@@ -23,6 +23,12 @@
 
 ## Phase 2 (session `impl`; started 2026-12-17)
 - The human approved Phase 2 and a second agent for M12 on 2026-12-17. The two run in parallel; CLAUDE.md "Two agents in parallel" has the rules (0.2.2). M12 writes its own section.
+- **Partial LiDAR (ADR 0145, PR #270, 0.228.0; owner, hub #65, 2026-12-28 01:45Z):** an observed national source over the modelled global fallback, per height role. Basel tripoint, measured:
+  - **Conversion:** swisstopo LN02 to EGM2008, −0.506 m at the AOI centre; the probe checks each process (GDAL and PDAL drop the step unless the grids are on PROJ's path).
+  - **Seam:** terrain 64% from swissALTI3D; median step 1.42 m, p95 4.20 m. The limit is 5 m: the first run stopped at 47.97 m (GLO-30 read as ellipsoidal once the grids were on; fixed by warping same-datum sources horizontally only).
+  - **Coverage:** Swiss data covers 100% of the Swiss part, 70% of the French and 82% of the German part of the AOI.
+  - **Products:** 1,847 roofer LoD2.2 buildings (none before); `height_source` measured for 1,169 buildings, modelled 784, procedural 60; trees 3,897 measured and 1,420 modelled; roof DSM p90 0.36 m; QA pass.
+  - **Interim limit:** no street widths on a site with mixed ground models.
 - **Tree library folder (ADR 0111, 0.62.0; hub #47, owner decision 2026-12-22):** m12 leads a vegetation model library expansion (the 25 commonest genera first), and this session owns the integration.
   - `vegetation/library/` holds `VERSION`, `models.json` and `taxa.json` (moved, unchanged), a new `catalogue.json` and `library.lock`, plus README, CHANGELOG and LICENCE.
   - Budgets: 20k / 12k / 8k triangles per model size, and 700 for mid twins.

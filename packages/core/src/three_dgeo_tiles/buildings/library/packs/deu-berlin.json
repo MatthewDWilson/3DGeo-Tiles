@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "deu-berlin",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "deu-berlin",
  "name": "Berlin, Germany",
  "description": "Berlin: five-storey stuccoed tenements with side wings round courtyards, many stripped of their stucco; coloured rendered estates of the 1920s; post-war rows and large panel estates east and west; block-edge offices in stone and render; multi-storey brick factories. Houses stand only at the edge: settlers' houses, villas and recent houses.",
@@ -1312,7 +1312,8 @@
        "colour": "#3d3f43",
        "weight": 0.25
       }
-     ]
+     ],
+     "eaves_m": 0.0
     },
     "typical": {
      "storeys": 7,

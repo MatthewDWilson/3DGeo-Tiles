@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "deu-north",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "deu-north",
  "name": "North German coast and plain, Germany",
  "description": "Schleswig-Holstein, Hamburg, Bremen, Lower Saxony and Mecklenburg-Vorpommern: red and dark clinker-faced houses, rows and blocks under steep red or anthracite tiled roofs, thatch on the coasts and heaths, the Bremen house, clinker estates and offices of the 1920s, brick hall farms and Frisian Gulf houses.",
@@ -1418,7 +1418,8 @@
        "colour": "#a5492f",
        "weight": 0.15
       }
-     ]
+     ],
+     "eaves_m": 0.3
     },
     "typical": {
      "storeys": 1,
