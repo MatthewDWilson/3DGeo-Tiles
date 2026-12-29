@@ -88,3 +88,5 @@ Three sites, each built with strips only and with `"kerbside": 0.6` (car parks a
 - The street too narrow for strips has no cars.
 - **Not judged from these views:** which way each car faces. The car models are simple boxes from 14 m. The direction is covered by a unit test.
 - **Still visible:** cars are the plain box models of ADR 0116. From eye height the nearest ones look large and blocky.
+
+**Note, 29 December 2026:** the rule that keeps kerbside cars out of the wrong place (PR #307) is recorded in ADR 0112, amendment of 29 December 2026.

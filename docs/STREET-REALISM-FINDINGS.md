@@ -238,6 +238,13 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **There is no dropped kerb.** Where a footpath crosses a road it ends in a full-height face.
 - **Footpaths by rule,** where none is mapped, were named in ADR 0112 as a later decision and are not built.
 
+### Objects that stood in the wrong place (PR #307, 29 December 2026)
+
+The review agent's audit of Kaiapoi (issue #305) counted objects against the roads and paths. Fixed: signs and signals in a road (21 to 0), rule lamps in the middle third of a footpath (46 to 2), kerbside cars and parking bays within 6 m of a joining street or a bus stop (27 cars to 0; 828 m of strip kept clear). The rules and the full table are in ADR 0112, amendment of 29 December 2026.
+
+- **Still wrong:** 4 of 5 bus shelters stand across the edge of a raised footpath (a pad follows); 14 kerbside cars stand across mapped driveways; 4 signals and 1 give-way sign are left out because no place near them is clear.
+- **Lesson:** a count of objects against surfaces finds what pictures miss. The first fix for signs left out 6 of 17 signals, and the first fix for shelters moved one onto a cycle rack; both were found by counting, not by looking.
+
 ## Parked cars in car parks
 
 ### What it does

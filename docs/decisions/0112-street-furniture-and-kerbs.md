@@ -224,3 +224,31 @@ Kerbs sit inside the existing transport layer and add no field, so they follow t
 - Side faces are vertical and render dark, like the kerb faces.
 - Where a footpath crosses a road it ends in a full-height face; there is no dropped kerb.
 - Furniture stands on the ground, so an object on a raised footpath has its foot 0.12 m inside the slab.
+
+## Amendment, 29 December 2026: objects that stood in the wrong place
+
+The review agent's street review (issue #305) found signs in the road, lamps in the middle of footpaths, shelters across a footpath's edge, and cars and parking bays at corners and bus stops. PR #307 treats them. Every rule is in an opt-in style key, so default products are unchanged.
+
+- **Signs and signals (ADRs 0121 and 0122, versions 3):** the place beside the item's own road must be at least half the setback from every carriageway. If it is not, the item moves back along its road in 0.5 m steps for up to 20 m, and then outwards from its first place for up to 10 m. With no clear place it is left out.
+- **Rule lamps (version 2):** a lamp whose place is in a footpath moves towards its road in 0.25 m steps until it is out of the path, or stands 0.3 m into the path from the kerb where the path reaches the kerb.
+- **Bus shelters (version 2, only with `road.footpath`):** a shelter whose footprint touches a raised footpath moves straight back, or else forwards, by up to 3 m, to a place clear of raised paths, carriageways, buildings, water and other street objects (0.5 m). With no such place it stays.
+- **Kerbside cars (ADR 0134, version 4) and parking strips (ADR 0129, version 3):** 6 m is kept clear of every joining at-grade street and of every bus stop on that side (`corner_clear_m`, `stop_clear_m`, `stop_reach_m`; service roads, tracks and paths in `corner_skip_classes` are not corners).
+
+**Results at Kaiapoi (main 0.244.0 against the PR, the review agent's audit scripts, same style):**
+
+| Check | Before | After |
+|---|---|---|
+| Signs and signals standing in a road | 21 | 0 |
+| Rule lamps touching a footpath | 121 of 802 | 59 of 802 |
+| Rule lamps in the middle third of a footpath | 46 | 2 |
+| Kerbside cars | 894 | 813 |
+| Kerbside cars within 6 m of a bus stop | 9 | 0 |
+| Kerbside cars within 6 m of another street | 18 | 0 |
+| Parking strip kept clear | none | 828 m of 6,256 m |
+
+**Limits:**
+
+- **Left out:** 4 of 17 signals and 1 of 72 give-way signs have no clear place (the motorway interchange, Smith Street and Fairweather Crescent). On main they stood in a carriageway.
+- **Shelters:** 1 of 5 moves. The other 4 still stand across a path's edge. The next change draws a pad under such a shelter, level with the footpath.
+- **Not treated:** 14 kerbside cars across mapped driveways, generated cars on footpaths (28), and trees in roads.
+
