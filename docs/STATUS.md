@@ -14,9 +14,9 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 |---|---|---|
 | V0 Housekeeping and baseline | `3dgeo-tiles` | Under way. Done: tree library 1.42.0 released, its licence labels, the seasons guide and the reference tables. To do: the baseline builds |
 | V1 Defaults and one "detailed" preset | `3dgeo-tiles` | Not started |
-| V2 OpenStreetMap coverage, route flags, building parts | `procgen` | Not started |
+| V2 OpenStreetMap coverage, route flags, building parts | `procgen` | Under way: route flags (ADR 0152), draft PR coming |
 | V3 Build from an outline only | `3dgeo-tiles` | ADR 0141 is a draft (#260), to be updated for GEDTM30 |
-| V3s Species from land cover | `m12` | ADR 0151 is approved (#331). Next: the code for the global route |
+| V3s Species from land cover | `m12` | ADR 0151 is approved (#331). Its first part, the land cover stage, is in review (#334) |
 | V3f Tree models fetched from 3DGeo-Flora | `3dgeo-tiles` | Designed (ADR 0149). The version of each building's style pack is recorded since 0.259.0 |
 | V4 New sites | `3dgeo-tiles` | Waits for V3, V3s, V5a and the bug fixes |
 | V5 Validation | `review` | Google Open Buildings heights are done. Scoring the Zurich and Luxembourg buildings is under way (#332) |
@@ -52,7 +52,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### M12, the EDDIE plugin and the tree library (`m12`)
 - **Leads:** V3s, V7.
-- **Under way:** #331, the design for species from land cover (ADR 0151).
+- **Under way:** #331, the design for species from land cover (ADR 0151), and #334, the land cover stage.
 - **Later:** more testing and development of the EDDIE plugin, after the v1.0 work.
 
 ### Workstream H, street-level realism (`procgen`)
