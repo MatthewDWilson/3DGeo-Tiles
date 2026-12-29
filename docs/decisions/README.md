@@ -222,6 +222,7 @@ An architecture decision record (ADR) states one decision, why it was made, what
 | [0104](0104-leaf-habit-land-cover-and-species-areas.md) | Deciduous or evergreen from land cover, and user species areas | accepted, 2026-12-22 | Decide whether a tree is deciduous from its species, a user's file, forest-type data or the style, in that order. | — |
 | [0111](0111-tree-library-folder.md) | The tree library as a sub-product in its own folder | accepted, 2026-12-22 | The tree library has its own folder, version, lock file, catalogue and triangle budgets. | Own amendment, 2026-12-24; 0149 (models fetched from 3DGeo-Flora) |
 | [0149](0149-flora-library-and-model-provenance.md) | The plant library in its own repository, and each model's version, hash and credit in the product | accepted, 2026-12-29 | The models move to 3DGeo-Flora releases, pinned by a lock and fetched by `acquire`, and each tree, manifest and ATTRIBUTION records its model's version, digest and credit. | |
+| [0150](0150-v1-output-fields.md) | One combined change to the output fields for v1.0 | accepted, 2026-12-30 | Licence, credits, version and commit on every product; tree model version, digest and species source; four evidence-type columns; `recipe_id`; supplied buildings; a global height. One approval and one rebuild. | |
 | [0113](0113-species-priors.md) | Species priors from open city tree inventories | accepted, 2026-12-23 | A command writes the species mix of the nearest city's tree inventory for a site. | — |
 
 ## Numbers not in this folder
