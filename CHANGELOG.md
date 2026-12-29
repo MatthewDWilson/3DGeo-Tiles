@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.261.5] — 2026-12-30
+
+- **Terrain from global data scored against LiDAR** (V1 plan, validation): `scripts/evaluate/score_terrain.py` scores any terrain raster against LiDAR ground, by land cover and slope. Products are unchanged.
+  - **Correction:** the published Mamirauá error was measured against canopy, because the LiDAR file's ground class is not ground. The corrected figure under forest is +4.89 m median and 6.07 m RMSE (ADR 0097, METHODS.md section 12).
+  - **GEDTM30** is scored at Tapajós and Mamirauá.
+
 ## [0.261.4] — 2026-12-30
 
 - Fix: supplied buildings read from 3D Tiles with ellipsoidal heights came out with infinite heights, because the height conversion was given projected coordinates instead of longitude and latitude. A conversion that fails now stops the build with an error. No current product used this path: Zurich and Luxembourg record sea-level heights.
