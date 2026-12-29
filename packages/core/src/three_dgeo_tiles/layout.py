@@ -132,9 +132,11 @@ def street_surfaces(
     width_by_class: Mapping[str, float],
     default_width_m: float,
     clip: BaseGeometry | None = None,
+    also: frozenset[str] = frozenset(),
 ) -> BaseGeometry:
-    """The union of at-grade public street carriageways (flat caps)."""
-    polys = [g for _, g in street_pieces(transport, width_by_class, default_width_m, clip)]
+    """The union of at-grade public street carriageways (flat caps). ``also``: minor
+    classes to include anyway (``living_street`` for trees, which must keep off it)."""
+    polys = [g for _, g in street_pieces(transport, width_by_class, default_width_m, clip, also)]
     if not polys:
         return shapely.Polygon()
     u = shapely.union_all(polys)
@@ -146,6 +148,7 @@ def street_pieces(
     width_by_class: Mapping[str, float],
     default_width_m: float,
     clip: BaseGeometry | None = None,
+    also: frozenset[str] = frozenset(),
 ) -> list[tuple[str, BaseGeometry]]:
     """``(road feature_id, carriageway polygon)`` of each at-grade public street part,
     sorted by id."""
@@ -154,7 +157,7 @@ def street_pieces(
         if row.get("feature_type") != "road" or row.get("subtype") not in (None, "road"):
             continue
         cls = row.get("class")
-        if cls in MINOR_CLASSES:
+        if cls in MINOR_CLASSES and cls not in also:
             continue
         w = row.get("width_m")
         if w is None or pd.isna(w) or float(w) <= 0:

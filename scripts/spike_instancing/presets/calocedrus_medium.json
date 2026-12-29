@@ -1,0 +1,53 @@
+{
+ "_note": "Calocedrus medium (incense cedar, C. decurrens, a cultivated park/street tree of about 18 m): EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. A narrow, dense columnar-conical crown: 190 short level-1 branches (2.9 m, 70 deg) from 0.04 H on an 18 m straight trunk with a weak upward force; trunk radius 0.27 (DBH about 0.5 m). 22 spray cards per branch, size 0.34 = 0.332 m at 18 m (true spray card 0.233 m, +42%). 19,096 triangles; corrected cover 0.93 at 18 m; H/W extent 3.39. Variant C2 with R0 0.27.",
+ "branch": {
+  "levels": 1,
+  "length": {
+   "0": 18.0,
+   "1": 2.9
+  },
+  "radius": {
+   "0": 0.27,
+   "1": 0.25
+  },
+  "angle": {
+   "1": 70.0
+  },
+  "children": {
+   "0": 190
+  },
+  "start": {
+   "1": 0.04
+  },
+  "taper": {
+   "0": 0.95
+  },
+  "gnarliness": {
+   "0": 0,
+   "1": 0.05
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1.0,
+    "z": 0
+   },
+   "strength": 0.0005
+  },
+  "sections": {
+   "0": 8,
+   "1": 2
+  },
+  "segments": {
+   "0": 6,
+   "1": 3
+  }
+ },
+ "leaves": {
+  "count": 22,
+  "size": 0.34,
+  "angle": 40.0,
+  "start": 0.0,
+  "sizeVariance": 0.3
+ }
+}

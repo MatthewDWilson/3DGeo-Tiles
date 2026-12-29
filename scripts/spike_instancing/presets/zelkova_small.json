@@ -1,5 +1,5 @@
 {
- "_note": "Zelkova small (a young Japanese zelkova street tree, about 8 m): EZ-Tree 'Ash Medium' scaled to real metres (H about 8 units), a short trunk splitting into six very steep limbs (13 deg) for the narrow young vase, rounded top; true-scale leaf cards (size 0.28: about 0.27 m at 8 m, drawn leaf about 5-6 cm). H/W 1.42 (2-98%), 1.10 (extent). 10,430 triangles. Seed 12345.",
+ "_note": "Zelkova small (a young Japanese zelkova street tree, about 8 m): EZ-Tree 'Ash Medium' scaled to real metres (H about 8 units), a short trunk splitting into six very steep limbs for the narrow young vase, rounded top. Batch A rework (29 Dec, v2): level-2/3 sections 4/3 -> 3/1 and trunk/limb segments 7/5 -> 6/4 (branches 4,830 -> 2,934 triangles); 12 cards per twig (was 9), new card leaf_zelkova.png at size 0.46 = 0.307 x 1.5 (the +50% limit), sizeVariance 0.15; limb and branch angles 13/24 -> 11/20 deg to hold the narrow vase against the larger cards. H/W 1.36 (2-98%), 1.02 (extent). 10,214 triangles. Corrected cover 0.89 (row envelope), 0.67 (+-0.5 m hull). Seed 12345. v3 (29 Dec): same branches as v2; card leaf_zelkova_L.png at size 0.57 = 0.38 x 1.5, 9 cards per twig (v2: 12 at 0.46). 8,534 triangles (2,934 + 5,600). Corrected cover 0.92 (row envelope), 0.71 (+-0.5 m hull).",
  "branch": {
   "levels": 3,
   "length": {
@@ -14,8 +14,8 @@
    "3": 0.1
   },
   "angle": {
-   "1": 13,
-   "2": 24,
+   "1": 11,
+   "2": 20,
    "3": 38
   },
   "children": {
@@ -49,20 +49,20 @@
   "sections": {
    "0": 6,
    "1": 7,
-   "2": 4,
-   "3": 3
+   "2": 3,
+   "3": 1
   },
   "segments": {
-   "0": 7,
-   "1": 5,
+   "0": 6,
+   "1": 4,
    "2": 3,
    "3": 3
   }
  },
  "leaves": {
   "count": 9,
-  "size": 0.28,
-  "sizeVariance": 0.25,
+  "size": 0.57,
+  "sizeVariance": 0.15,
   "angle": 50,
   "start": 0
  }

@@ -266,11 +266,13 @@ def check_citymodel_tools() -> CheckResult:
 
 
 def check_docker() -> CheckResult:
+    # Optional: builds don't use Docker; only the EDDIE plugin and 3DCityDB checks do.
+    why = "optional, for the EDDIE plugin and 3DCityDB checks"
     if not shutil.which("docker"):
-        return CheckResult("docker", Status.FAIL, "docker CLI not found")
+        return CheckResult("docker", Status.WARN, f"{why}: docker CLI not found")
     code, out = _run(["docker", "version", "--format", "{{.Server.Version}}"])
     if code != 0:
-        return CheckResult("docker", Status.FAIL, f"docker daemon not reachable: {out[:200]}")
+        return CheckResult("docker", Status.WARN, f"{why}: daemon not reachable: {out[:200]}")
     return CheckResult("docker", Status.OK, f"Docker Engine {out}")
 
 

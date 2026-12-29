@@ -270,6 +270,19 @@ Porirua without and with wires between mapped power poles, three views from the 
 - Products: built on the development workstation on 28 December 2026 from `origin/main` and from the branch `h21-plinth`, same style file. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
 
 ![Plinth band, before and after](plinth/pairs.jpg)
+## Eaves soffit and fascia (ADR 0147; 28 December 2026)
+
+- `eaves/pairs.jpg`: six views of template houses at the Basel tripoint (`--style auto`, global sources). Left the roof overhang alone (the Phase 2 agent's PR #276), right with soffit and fascia.
+- Products: built by the Phase 2 agent on the development workstation on 28 December 2026, from `eaves-overhang` and from `h19-eaves-soffit`. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Eaves, before and after](eaves/pairs.jpg)
+
+## Gable ends (ADR 0146; 28 December 2026)
+
+- `gables/pairs.jpg`: five views at Kaiapoi in the Canterbury pack, with the rule off (left) and on (right), as built on 29 December 2026: no window is above the eaves, and the edges beside each cut are split so the walls do not crack. Rows 1 and 2 are large buildings, row 3 a two-storey gable end, rows 4 and 5 houses.
+- Products: built on the development workstation on 29 December 2026 from the branch `h18-gable-windows`, the left one with `buildings.walls.gable_plain: false` in a copy of the pipeline config. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Gable ends, before and after](gables/pairs.jpg)
 
 ## Porches (ADR 0143)
 
@@ -277,6 +290,10 @@ Porirua without and with wires between mapped power poles, three views from the 
 - Products: built on the development workstation on 28 December 2026 from the branches `h12-balconies` (without) and `h14-porches` (with), rendered through the real viewer with `scripts/evaluate/street_views.py` from sampled ground heights.
 
 ![Porches, without and with](porches/pairs.jpg)
+
+- `porches/doors-corrected.jpg`: the owner's corrections (ADR 0143 amendment). Left 0.224.0; right corrected, built from the branch `h17-canopy-height` on 29 December 2026. Christchurch 500 m, Canterbury pack: row 1 a veranda with four posts and the door in the middle gap; rows 2, 4 and 5 canopies over glass double doors on glazed fronts; row 3 a door in plain wall on a punched front. Same site and pack, seen from in front of each door; validator 0 errors, 0 warnings.
+
+![Doors and porches, before and after](porches/doors-corrected.jpg)
 
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 
@@ -291,7 +308,7 @@ Ground textures seen from above, without and with the photo's fine pattern. It a
 
 ## Street cross-sections from ground LiDAR points (research note; 26 December 2026)
 
-The median cross-section of all street sections in a 300 m window at each site (sections every 5 m, ground-class points, cross slope removed). In these windows the gutter lies about twice as far from the centreline as the modelled road edge. A whole-site check on the 1 m ground model (in `docs/STATUS.md`) narrows this: residential streets are close to their modelled width, and unclassified and central-city streets are too narrow.
+The median cross-section of all street sections in a 300 m window at each site (sections every 5 m, ground-class points, cross slope removed). In these windows the gutter lies about twice as far from the centreline as the modelled road edge. A whole-site check on the 1 m ground model (in `docs/history/status-log.md`) narrows this: residential streets are close to their modelled width, and unclassified and central-city streets are too narrow.
 
 ![Median street cross-sections against the modelled road edge](kerbs/sections.jpg)
 

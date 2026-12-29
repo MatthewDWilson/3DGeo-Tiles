@@ -148,10 +148,15 @@ class Style:
     def sha256(self) -> str:
         return hashlib.sha256(canonical(self.doc).encode()).hexdigest()
 
-    def section_sha256(self, keys: tuple[str, ...]) -> str:
+    def section_sha256(self, keys: tuple[str, ...], seeded: bool = True) -> str:
         """Hash of only these top-level sections (a stage that reads only them is not
-        rebuilt when the rest of the profile changes)."""
-        part = {k: self.doc.get(k) for k in sorted(keys)}
+        rebuilt when the rest of the profile changes). With ``seeded`` (the default) the
+        profile's ``id``, ``version`` and ``global_seed`` are included too: :meth:`seed`
+        and the recorded ``style_profile`` (:attr:`ref`) depend on them, so a version
+        bump must rebuild a stage that draws from them. A stage that uses neither (the
+        terrain, seeded by ``ground.seed``) passes ``seeded=False``."""
+        extra = {"id", "version", "global_seed"} if seeded else set()
+        part = {k: self.doc.get(k) for k in sorted({*keys, *extra})}
         return hashlib.sha256(canonical(part).encode()).hexdigest()
 
     def seed(self, feature_id: str) -> int:
@@ -183,6 +188,16 @@ class Style:
         (also under ``auto``: each building's own pack is :meth:`with_pack`'s)."""
         pack = self.doc["building"].get("pack")
         return None if pack is None or pack["id"] == AUTO_PACK else str(pack["id"])
+
+    @property
+    def pack_version(self) -> str | None:
+        """The version of :attr:`pack_id`'s pack, which each building records with the
+        pack's name (ADR 0149), or None without a pack."""
+        pid = self.pack_id
+        if pid is None:
+            return None
+        version = building_pack(pid).get("version")  # synthetic test packs may lack one
+        return None if version is None else str(version)
 
     @property
     def pack_auto(self) -> bool:

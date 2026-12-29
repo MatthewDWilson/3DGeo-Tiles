@@ -13,17 +13,54 @@ pixi run 3dgeo-tiles build --aoi <aoi.geojson> --profile <profile.yml> \
   --config <pipeline.yml> --season time-slider
 ```
 
-The switch does three things:
+The build needs the tree models, which are a separate download.
 
-1. **Detailed trees:** it turns vegetation instancing on. The tree models must be in the
-   folder named by `vegetation.instancing.models_dir` in the pipeline config passed with
-   `--config` (ADR 0082, 0086); without it the build stops at once and says so:
+### Get the tree models
+
+You need these only to *build* a product with the slider, not to view one.
+
+1. **Download the library** from the [3DGeo-Flora releases](https://github.com/MatthewDWilson/3DGeo-Flora/releases), and check that it arrived whole. Use the newest release:
+
+   ```bash
+   V=1.42.0
+   curl -LO https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v$V/3dgeo-flora-trees-$V.zip
+   curl -LO https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v$V/3dgeo-flora-trees-$V.zip.sha256
+   sha256sum -c 3dgeo-flora-trees-$V.zip.sha256
+   unzip 3dgeo-flora-trees-$V.zip -d ~/3dgeo-data/trees
+   ```
+
+   It is 241 MB, and 381 MB unzipped.
+2. **Check that it fits your version of 3DGeo-Tiles:**
+
+   ```bash
+   T=~/3dgeo-data/trees/3dgeo-flora-trees-$V
+   pixi run python scripts/library_build.py --models-dir $T/models --textures-dir $T/textures
+   ```
+
+   The last line should end with `0 errors`. Warnings about triangles are normal. The download's version can be lower than the one shown there: it holds only the exported models and the photo textures, and many library changes don't touch those. If it reports errors, look for a newer release.
+3. **Copy `config/pipeline.yml`** and set these two lines in the copy. Pass the whole file with `--config`: it replaces the standard settings, so a file with only these lines won't work.
 
    ```yaml
    vegetation:
      instancing:
-       models_dir: ~/3dgeo-data/spikes/instancing/models
+       models_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.42.0/models
+       textures_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.42.0/textures
    ```
+
+**Checked** with the 1.42.0 download on the Kaiapoi sample from [GETTING-STARTED.md](GETTING-STARTED.md), on 0.260.0: the library check gave `trees 1.42.0: 853 files, 0 errors`, and the build with `--season time-slider` took 70 seconds and passed QA. (The 1.38.0 check also confirmed in the viewer that the trees change with the slider.)
+
+**The product is large:** the build copies the whole library into it, about 390 MB, however small the area.
+
+**Credit:** the models and textures are CC BY 4.0. The download's `ATTRIBUTION.md` lists every source.
+
+### What the switch does
+
+The switch does three things:
+
+1. **Detailed trees:** it turns vegetation instancing on. The build makes some of the tree
+   models itself, and reads the others from the folder named by
+   `vegetation.instancing.models_dir` in the pipeline config (ADR 0082, 0086). Without that
+   setting it stops at once and says so. It needs all the models, whatever the site.
 
 2. **The style:** it sets the style's season mode to the slider. Any `--style` works. A
    style without a season block gets Canterbury's deciduous shares and leaf-off colours;
@@ -68,6 +105,15 @@ Each tree is evergreen or deciduous, decided by the first of these that knows (A
 
 The build's `vegetation_qa.json` counts how many trees each source decided.
 
+### Species from open data
+
+`species-priors` writes a species-area file for your site from the nearest open city tree
+inventory, or from species records with `--layer gbif` (ADR 0113):
+
+```bash
+pixi run 3dgeo-tiles species-priors --aoi <aoi.geojson> --out species.geojson
+```
+
 ### Species areas
 
 Land cover often misses local forest types, for example NZ native bush, which is mostly
@@ -109,7 +155,7 @@ vegetation:
 
 ## Spring blossom
 
-Flowering trees show their flowers in season (hub #47). The owner judged (24 December 2026) that a colour tint on the leaves looks wrong up close. So the tint (level 1) is only a distant view of large trees, and near flowers come from flower cards with real flower textures (level 2, to follow).
+Flowering trees show their flowers in season (hub #47). The owner judged (24 December 2026) that a colour tint on the leaves looks wrong up close. So the tint (level 1) is only a distant view of large trees, and near flowers come from flower cards with real flower textures (level 2).
 
 - **Which trees:** a profile in `phenology_profiles.json` may carry `blossom`: a colour, a window (`start`, `end`, in days from the site's blossom base) and a `strength`, the share of the crown it covers.
   - **Deciduous profiles with blossom:** cherry (`prunus`, blush white; `prunus-serrulata`, pink; `prunus-cerasifera`, cherry plum), magnolia, Callery pear, apple, dogwood, horse chestnut, rowan, black locust and jacaranda.
@@ -121,7 +167,7 @@ Flowering trees show their flowers in season (hub #47). The owner judged (24 Dec
 - **Which trees tint:** only `"tint": "distant"` profiles, large trees whose flowers read from afar: horse chestnut, black locust, jacaranda and pōhutukawa. Their tint fades in from 300 m to 600 m from the eye (`BLOOM_NEAR_M`, `BLOOM_FAR_M`), so it shows on far trees and the canopy surfaces, never on a tree close by. Every other flowering profile (`"tint": "none"`: the cherries, magnolia, Callery pear, apple, dogwood, rowan) never tints its leaves. Its flowers are cards only.
 - **How it shows:** the colour ramps up over the first 30% of the window and fades over the last 30%. Where a large tree's crown is still bare (the jacaranda flowers almost leafless), the flowers show at that share of the crown.
 - **The URL:** `bloom=<day>` moves the blossom base for one view, and `bloom=-1` turns blossom off. `bloomnear=<m>` and `bloomfar=<m>` move the distance fade, for example `bloomnear=0&bloomfar=1` to see the tint up close when checking colours.
-- **Values:** the colours and dates are estimates, marked `[U]` in the table. Real flower textures for selected species are level 2 (the tree library).
+- **Values:** the colours and dates are estimates, marked `[U]` in the table. Models with real flower textures have a `blossom_card` in the tree library's `models.json`.
 - **Flower cards (level 2):** a model whose `models.json` entry names `blossom_card` gets a third node in the near detail tiles: flower photos (`leaf_<kind>_blossom.png`, cut out by the m12 agent) on the same geometry as its leaves.
   - **Where they show:** in the flowering window, cards replace leaves where a per-cell hash falls under the flowering weight, so a crown in full flower is mostly flowers and the rest stays leaf.
   - **Close and far:** cards are drawn at every distance in the near tiles; large species also tint from afar (above).
@@ -135,7 +181,7 @@ Flowering trees show their flowers in season (hub #47). The owner judged (24 Dec
 
 Near trees can show their fruit in season, for example jackfruit and durian hanging from the trunk, or sycamore figs in clusters on it (plan §5.4 amendment, ADR 0092 amendment, 0.118.0).
 
-- **Which trees:** only models whose `models.json` entry names `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`. Their library model has a part `fruit_<kind>` with every fruit of one tree, from the m12 agent's fruit exports (first kinds: jackfruit, durian, fig). The m12 agent adds these in a library batch. No model has fruit yet.
+- **Which trees:** only models whose `models.json` entry names `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`. Their library model has a part `fruit_<kind>` with every fruit of one tree, from the m12 agent's fruit exports (first kinds: jackfruit, durian, fig). At library 1.36.0 these are durian, jackfruit, breadfruit, sycamore fig and golden shower.
 - **When:** the profile's `fruit` window, `{"start": <days>, "end": <days>, "anchor": "base" | "solstice"}`.
   - The window counts from the site's blossom base (`base`, the default) or from the summer solstice (`solstice`). It may run over the year's end, and each tree's jitter shifts it by a few days.
   - Fruit is on or off: there is no ramp.
@@ -151,7 +197,7 @@ Near trees can show their fruit in season, for example jackfruit and durian hang
 
 Some trees carry their flowers clear of the leaves, for example the long hanging yellow racemes of the golden shower tree (*Cassia fistula*). Flower cards on the leaves make such a crown read as yellow leaves, so these trees can show their flowers as geometry of their own: a flower node (plan §5.4 amendment, ADR 0092 amendment; approved by the owner on hub #47, 25 December 2026).
 
-- **Which trees:** only models whose `models.json` entry names `"flower": {"part": "flower_<kind>", "profile": "<id>"}`. Their library model has a part `flower_<kind>` with the flowers of one tree, from the m12 agent's exports (first kind: `cassia`, 45 racemes of crossed cards). The m12 agent adds these in a library batch. No model has flowers yet.
+- **Which trees:** only models whose `models.json` entry names `"flower": {"part": "flower_<kind>", "profile": "<id>"}`. Their library model has a part `flower_<kind>` with the flowers of one tree, from the m12 agent's exports (first kind: `cassia`, 45 racemes of crossed cards). At library 1.36.0 these are golden shower and eight grasses and flaxes.
 - **When:** the profile's `blossom` window, exactly as flower cards: the flowers fade in and out over the window's ramp, each tree shifted by its jitter, and a window from the solstice works in the tropics too.
 - **Where:** only in the near detail tiles of a product built with the time slider, on trees in leaf. Mid-range twins, the far form, leaf-off trees and products without the slider never show the flower node.
 - **The URL:** `bloom=-1` also turns off flowers whose window counts from the blossom base. `season=off` removes the seasonal shader, so the flowers then show all year, as fruit and flower cards do.

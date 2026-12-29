@@ -129,6 +129,50 @@ def check_catalogue(
     return out
 
 
+#: Triangles a small plant's low version (``low_of``) may have.
+LOW_MODEL_TRIANGLES = 300
+SMALL_KINDS = frozenset({"shrub", "grass", "groundcover"})
+
+
+def check_small_plants(
+    models: Sequence[Mapping[str, Any]], triangles: Mapping[str, int]
+) -> list[str]:
+    """Problems in the small-plant entries of ``models.json`` (ADR 0132, second
+    amendment; empty: none):
+
+    - each has ``size_m``: its real ``height`` and its footprint ``radius`` (m);
+    - a low version (``low_of``) names a small plant that is neither a low version nor a
+      variant, lists no species, is in no size group, is of the same kind, and has at most
+      :data:`LOW_MODEL_TRIANGLES` ``triangles`` (by model name, where given);
+    - each model has at most one low version."""
+    by_name = {str(m["name"]): m for m in models}
+    out: list[str] = []
+    seen: dict[str, str] = {}
+    for name, m in sorted(by_name.items()):
+        where = f"models.json {name}"
+        if m.get("kind", "tree") not in SMALL_KINDS:
+            out += [f"{where}: {k} is for small plants" for k in ("low_of", "size_m") if k in m]
+            continue
+        size = m.get("size_m") or {}
+        if set(size) != {"height", "radius"} or not all(float(v) > 0 for v in size.values()):
+            out.append(f"{where}: size_m needs a height and a radius over 0")
+        if "low_of" not in m:
+            continue
+        base = by_name.get(str(m["low_of"]))
+        if base is None or base.get("kind", "tree") != m["kind"]:
+            out.append(f"{where}: low_of {m['low_of']!r} is not a {m['kind']} model")
+        elif "low_of" in base or "variant_of" in base:
+            out.append(f"{where}: low_of {m['low_of']!r} is itself a low version or a variant")
+        if m.get("species") or m.get("group") or "variant_of" in m:
+            out.append(f"{where}: a low version has no species, group or variant_of")
+        if triangles.get(name, 0) > LOW_MODEL_TRIANGLES:
+            out.append(f"{where}: {triangles[name]} triangles, over {LOW_MODEL_TRIANGLES}")
+        if m["low_of"] in seen:
+            out.append(f"{where}: {m['low_of']!r} already has the low version {seen[m['low_of']]}")
+        seen[str(m["low_of"])] = name
+    return out
+
+
 #: Mean of the opaque texels of each leaf texture (0-1); the tint divides by it.
 LEAF_TEXTURE_MEAN = 0.85
 #: Models whose crown/height ratio is within this (log) distance of the best are drawn.
@@ -176,6 +220,27 @@ FLOWER_KINDS: frozenset[str] = frozenset(
         "toetoe",
         "tussock_red",
         "tussock_silver",
+        # the second set of tufts (hub #65, 28 Dec 2026)
+        "deergrass",
+        "paspalum",
+        "pingao",
+        "spinifex",
+        # garden shrubs (shrub_models)
+        "bougainvillea",
+        "hebe",
+        "hebe_box",
+        "hibiscus",
+        "hydrangea",
+        "hydrangea_paniculata",
+        "lavender",
+        "lavender_large",
+        "oleander",
+        "photinia",
+        "pittosporum_tobira",
+        "rose_bush",
+        "rose_rugosa",
+        "viburnum_opulus",
+        "viburnum_tinus",
     }
 )
 #: The emissive term of a flower material, as a share of its own texture
@@ -309,7 +374,9 @@ def load_exported(
 
         idx = np.fromfile(directory / f["index"], dtype="<u4")
         parts.append(Part(mat, arr("position", 3), arr("normal", 3), arr("uv", 2), idx))
-    licence = meta.get("licence", "MIT (EZ-Tree code, generated geometry); textures generated here")
+    licence = meta.get(
+        "licence", "MIT (EZ-Tree code, generated geometry); textures: see their own credits"
+    )
     return Model(
         name,
         _normalised(parts, base),
@@ -1163,6 +1230,57 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "tussock_red",
         "tussock_red_flowering",
         "tussock_silver",
+        # the second set (hub #65, 28 Dec 2026; the small-plants agent's report)
+        "deergrass",
+        "kikuyu",
+        "paspalum",
+        "pingao",
+        "pingao_flowering",
+        "spinifex",
+        "spinifex_flowering",
+    ),
+    # garden shrubs and succulent rosettes (hub #65, 28 Dec 2026)
+    "shrub_models": (
+        "agave_americana",
+        "agave_americana_low",
+        "agave_attenuata",
+        "agave_attenuata_low",
+        "aloe_maculata",
+        "aloe_maculata_low",
+        "bougainvillea",
+        "bougainvillea_low",
+        "buxus",
+        "buxus_ball",
+        "buxus_low",
+        "hebe",
+        "hebe_box",
+        "hebe_box_low",
+        "hebe_low",
+        "hibiscus",
+        "hibiscus_low",
+        "hydrangea",
+        "hydrangea_low",
+        "hydrangea_paniculata",
+        "hydrangea_paniculata_low",
+        "lavender",
+        "lavender_large",
+        "oleander",
+        "oleander_low",
+        "photinia",
+        "photinia_low",
+        "pittosporum_ball",
+        "pittosporum_kohuhu",
+        "pittosporum_kohuhu_low",
+        "pittosporum_tobira",
+        "pittosporum_tobira_low",
+        "rose_bush",
+        "rose_bush_low",
+        "rose_rugosa",
+        "rose_rugosa_low",
+        "viburnum_opulus",
+        "viburnum_opulus_low",
+        "viburnum_tinus",
+        "viburnum_tinus_low",
     ),
 }
 
@@ -1245,7 +1363,8 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         files[f"{FRUIT_PREFIX}{kind}.png"] = fruit_texture(colour, seed=_kind_seed(kind))
     for kind, colour in _DATA_KINDS.get("flower", {}).items():
         name = f"{FLOWER_PREFIX}{kind}"
-        files[f"{name}.png"] = flower_texture(colour, seed=_kind_seed(name))
+        if f"{name}.png" not in files:  # a generated form may draw its own heads
+            files[f"{name}.png"] = flower_texture(colour, seed=_kind_seed(name))
     records: dict[str, Mapping[str, Any]] = {n: {"licence": GENERATED_TEXTURES} for n in files}
     if textures_dir is not None:
         doc = json.loads((textures_dir / "textures.json").read_text(encoding="utf-8"))

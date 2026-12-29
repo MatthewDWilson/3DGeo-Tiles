@@ -2,6 +2,164 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.260.5] — 2026-12-29
+
+- Documentation: `docs/STATUS.md` is a short, current page again: plan items, questions waiting for the owner, known problems and a section per agent. The old log and three finished documents are in `docs/history/`.
+
+## [0.260.4] — 2026-12-30
+
+- Docs: the v1.0 plan (`docs/V1-PLAN.md`), rewritten from the owner's v1.0 work plan and the agents' replies, and approved by the owner (hub #65, 29 December): build from an outline (GEDTM30, datums, the source catalogue), species and low plants from land cover, models fetched from 3DGeo-Flora, one combined change to the output fields, a provenance graph with a viewer, validation (building and terrain scoring, forest sites, the input-removal experiment), then more 0.x releases and `v1.0-rc.1`. ADR 0150 (accepted): the v1.0 output fields in one change.
+
+## [0.260.3] — 2026-12-30
+- **Tree catalogue licences:** the 288 exported EZ-Tree models are now labelled `CC-BY-4.0`, with the credit "geometry generated with EZ-Tree (MIT); notice kept", matching their 3DGeo-Flora release. They were labelled `MIT`, which is the generator's licence. The licence text inside built products follows with the ADR 0149 credits.
+
+## [0.260.2] — 2026-12-29
+
+- Documentation: the country and 3D building tables that four reference pages link to are now in the repository (`docs/reference/data/`). They had been left out, because git ignored every `data/` folder.
+
+## [0.260.1] — 2026-12-30
+- **Seasons guide:** points to the 3DGeo-Flora 1.42.0 download (241 MB, 381 MB unzipped), which matches this version's tree library. Re-checked on the Kaiapoi sample: the library check gives 0 errors, and the time-slider build passes QA in 70 seconds. The product is about 390 MB.
+
+## [0.260.0] — 2026-12-29
+- **Tree library 1.42.0, batch E:** 12 new models for six of the most-tagged tree genera without one: oriental arborvitae (*Platycladus*), incense cedar (*Calocedrus*), katsura (*Cercidiphyllum*), Kentucky coffeetree (*Gymnocladus*), Russian olive (*Elaeagnus*) and Japanese cedar (*Cryptomeria*, with a bushy 'Elegans' small model). Leaf cards are CC0 herbarium sheets (and one CC BY 4.0), barks CC BY 4.0; taxa 1.31.0 adds 21 synonym and spelling fixes.
+
+## [0.259.1] — 2026-12-29
+
+- Documentation: how building style packs work, from choosing a pack to the details drawn on a building (`docs/METHODS.md` section 5.8b); the steps for a site with no LiDAR, tested on a small town; and a vegetation catalogue that lists every model of the tree library in one table, generated from files in the repository.
+
+## [0.259.0] — 2026-12-29
+
+- Each building's `style_choices` records `pack_version` next to `pack`: the version of the style pack it was drawn from, so a tile can be traced to the exact pack (ADR 0149, approved by the owner on hub #65). Buildings `algorithm_version` 27.
+
+## [0.258.1] — 2026-12-29
+
+- Docs: ADR 0149, the plant library in 3DGeo-Flora and model provenance in the product (accepted; the owner approved the output-contract fields and the early release on 28 December). Exported tree models and their textures are released from MatthewDWilson/3DGeo-Flora under CC BY 4.0. The lock records the library release and its digest, and each tree is to record its model's version and digest. No code changes yet.
+
+## [0.258.0] — 2026-12-29
+
+- **Tree library 1.41.0, part 1: batch D,** 12 new models for persimmon, Norfolk Island hibiscus, ipê and pink poui, paper mulberry, *Angophora* and Chinese toon. The persimmon has autumn colour and fruit, and the ipê a dry-season bare spell. Taxa 1.30.0 adds 41 synonym fixes, and phenology profiles go to 1.9.0.
+- **Tree library 1.41.0, part 2: the batch A rework.** Zelkova, pagoda tree, golden rain tree, Lawson cypress, camphor laurel and avocado get fuller crowns, with new herbarium leaf cards (CC0) drawn at most 50% over true size, within the same budgets. Cover rises to 0.86–0.93 on nine of those models, and to 0.76–0.80 on the zelkova, camphor and avocado mediums.
+- `library_build.py` applies `foliage_normals` as the stage does. The exported models' default licence string now points to the texture credits.
+
+## [0.257.0] — 2026-12-29
+
+- Garden shrubs change with the seasons and look fuller on their own (tree library 1.40.0):
+  - The two roses, the two hydrangeas and the guelder rose take autumn colours and drop to bare twigs in the season slider.
+  - Fourteen shrubs no longer show a smooth dark core when they stand alone. They cost 100 to 306 triangles more each, up to 1,278.
+  - In the slider, a shrub's leaves fall in pieces of about 6 cm, not a tree's 25 cm (`leaf_piece_m` in the plant's profile; phenology profiles 1.8.0). Trees are drawn as before.
+  - No product places shrubs yet. Seasonal products list the new autumn dates in their table of profiles.
+
+## [0.256.1] — 2026-12-29
+
+- Building style library 0.46.1: the South-East Türkiye pack (`tur-southeast` 0.1.1) now includes the Diyarbakır basalt courtyard house that 0.251.0 named but left out.
+
+## [0.256.0] — 2026-12-29
+
+- Street objects in the wrong place (ADR 0112 amendment; the review agent's issue #305; opt-in keys only): give-way and stop signs and traffic signals never stand in a carriageway (they move back along their own road, else outwards, and are left out when no place is clear); a rule lamp moves to the road side of a footpath; a bus shelter across the edge of a raised footpath moves off it when a clear place is within 3 m; kerbside cars and parking strips keep 6 m clear of joining streets and bus stops (`corner_clear_m`, `stop_clear_m`, `stop_reach_m`, `corner_skip_classes`). Kaiapoi: signs and signals in a road 21 to 0, lamps in the middle third of a footpath 46 to 2, 828 m of 6,256 m of parking strip kept clear. Default products are unchanged.
+
+## [0.255.0] — 2026-12-29
+
+- Gable ends without window rows above the eaves (workstream H, ADR 0146; asked for by the Phase 2 agent after the Basel test): with a style pack, the wall above the eaves of a gable end is plain in the textured near tiles, so a large gable no longer reads as a stepped pyramid and a house's gable no longer shows a piece of window in its apex. Each wall face has its own eaves, and no window row reaches above them; a steep gable that is more than half the wall's height keeps its windows (the owner's direction). Drawing only; default products are unchanged. Builds with a pack rebuild the buildings stage once.
+
+## [0.254.0] — 2026-12-29
+
+- Plinth band, follow-up (ADR 0148 amendment; the review agent's points, asked for as its own change by the owner on hub #65): the band stops at the door as it is drawn on its wall (its real place and width, a glass double door included) and runs up to 8 cm from it, instead of leaving 0.5 m each side of the mapped door edge; a door on a wall without window bays gets its gap too. Only builds with a style pack whose looks have a base change (their buildings rebuild once). (To get its own version at merge, after the doors change.)
+
+## [0.253.0] — 2026-12-29
+
+- Doors and porches, the owner's corrections (ADR 0143 amendment, hub #65): in textured near tiles the door is drawn on its wall face instead of the mapped footprint edge, in the middle of a window bay, and takes that window's place: on a punched front the bay's ground storey is plain wall, and on a glazed (commercial or office) front the door is a glass double door in the glazing's tones. A canopy, porch or veranda is centred on its door, and a porch or veranda stands on an even number of evenly spaced posts, so the door is in the exact middle of the centre gap. A canopy or porch has its underside at most 0.9 m above the door's head, measured from the door's own foot, never above the ground storey's head. **The door change reaches every product, the default style included:** the buildings stage rebuilds once and near building tiles change. Stage QA gains `doors`.
+
+## [0.252.0] — 2026-12-29
+
+- Fix: at sites without LiDAR, building heights no longer come from noise. A 30 m surface model and canopy heights can't show a building, but whatever they held counted as a measured height, and those heights then fed the neighbours' heights: at a no-LiDAR site, most buildings were under 2.5 m (docs: Emmendingen, median 1.8 m; Basel auto, 51% of the French and German side). With `unobserved: {mode: procedural}`, a building measured only on a modelled surface is now rebuilt like an unobserved one, from LiDAR neighbours, the pack's storeys or the 6 m default, and modelled heights are never used as neighbours. Under `mode: drop` the measured value is kept rather than losing the building. QA gains `heights` (median and the share under 2.5 m). Buildings `algorithm_version` 27.
+
+## [0.251.0] — 2026-12-29
+
+- Nine Turkish regional building style packs (workstream I). Building style library 0.46.0:
+  - All 81 provinces in nine packs along the NUTS-1 regions, 269 new looks, from the `tur-country` looks recoloured and reweighted per region plus the regions' own looks (Ottoman timber houses, Cumalıkızık, Bodrum, Cappadocia, Safranbolu, the eastern Black Sea's stone-and-timber houses and serender granaries, earth-roofed plateau houses, Kars, Mardin and Diyarbakır).
+  - House storeys and apartment heights from TÜİK's 2021 Building and Dwelling Characteristics Survey province tables; wall and roof materials, roof forms and colours are judgement from planning rules and literature, not yet checked against photographs.
+  - `--style auto` now picks them by ISO 3166-2 province. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.250.0] — 2026-12-29
+- Fix: trees no longer stand in living streets. The vegetation stage's street surface left out `living_street`, like the layout's (ADR 0035), so 22 Kaiapoi trees stood 0.5 to 2.5 m inside one (review, #305). `street_surfaces` gains `also`, a set of minor classes to include, and the vegetation stage includes living streets at their own width. Vegetation `algorithm_version` 21.
+
+## [0.249.0] — 2026-12-29
+
+- Seven Mexican regional building style packs (workstream I). Building style library 0.45.0:
+  - All 32 states in seven packs, 223 new looks, weighted from each region's 2020 census microdata (dwelling class, wall and roof materials), plus the regions' own looks.
+  - The detached/row-house split, storeys, roof forms and most colours are judgement, not yet checked against photographs.
+  - `--style auto` now picks them by state. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.248.1] — 2026-12-29
+
+- Documentation: where to download the tree models that the season slider needs, and how to check them (`docs/seasons.md`). With them, anyone can now also lock the tree library after adding a model (`docs/EXTENDING.md`). No code or output changes.
+
+## [0.248.0] — 2026-12-29
+
+- Eight Japanese regional building style packs (workstream I). Building style library 0.44.0:
+  - All 47 prefectures in eight packs, 258 new looks, from the `jpn-country` looks recoloured, re-roofed and reweighted per region plus the regions' own looks.
+  - Storeys, structure and age from the 2023 Housing and Land Survey; stock roof and wall materials and colours are judgement, not yet checked against photographs.
+  - `--style auto` now picks them by prefecture. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.247.1] — 2026-12-29
+
+- Fix: the season slider shows long flowering seasons in full. It could not hold a window that starts or ends more than 127 days from the solstice, so pampas, toetoe, marram, little bluestem and several of the new shrubs lost their flowers or seed heads too early. Only the viewer changes: existing products need no rebuild.
+
+## [0.247.0] — 2026-12-29
+
+- Fix: thin dark dashes no longer float above the first fifteen grass tufts in the viewer (tree library 1.39.0). Only their texture coordinates change. A product shows the fix once it is rebuilt.
+
+## [0.246.1] — 2026-12-29
+
+- Documentation, second batch. New pages: what is in a product (`docs/PRODUCTS.md`), how the pipeline works (`docs/ARCHITECTURE.md`), and how to add a data source, tree, small plant or street furniture (`docs/EXTENDING.md`). Rewritten: building your own area (`docs/ADD-A-LOCATION.md`), with steps for no LiDAR and partial LiDAR. Corrected: `docs/METHODS.md`, with new sections on context, street furniture and ground cover, the style pack guide and eight smaller pages. No code or output changes.
+
+## [0.246.0] — 2026-12-29
+
+- Fourteen Italian regional building style packs (workstream I). Building style library 0.43.0:
+  - All twenty regions in fourteen packs, 439 new looks, from the `ita-country` looks recoloured and reweighted per region plus the regions' own looks.
+  - Storeys, structure and age from the Istat 2011 census for each region; finishes, roofs and colours are judgement, not yet checked against photographs.
+  - `--style auto` now picks them by ISO 3166-2 region. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.245.0] — 2026-12-29
+
+- Tree library 1.38.0, the first small plants beyond the grass tufts (ADR 0132, second amendment; owner, hub #65): 7 grass models (pīngao, spinifex, deergrass, kikuyu, paspalum), 22 garden shrubs, hedge plants and succulents, and 18 low versions of the larger shrubs. All are generated in code, at real sizes, with flowers and seed heads shown only in season. No shrub appears in a product until a placement asks for it. An inventory record of one of the new grasses is now drawn as its tuft (taxa 1.29.0). The existing models are unchanged.
+
+## [0.244.1] — 2026-12-29
+
+- Documentation: a getting started guide (`docs/GETTING-STARTED.md`), run from start to finish on the Kaiapoi sample, with a source profile that reads the sample files; and an index of the decision records by topic (`docs/decisions/README.md`). No code changes.
+
+## [0.244.0] — 2026-12-29
+
+- Nine French regional building style packs (workstream I). Building style library 0.42.0:
+  - `fra-brittany`, `fra-normandy`, `fra-ile-de-france`, `fra-hauts-de-france`, `fra-grand-est`, `fra-auvergne-rhone-alpes`, `fra-provence`, `fra-occitanie` and `fra-nouvelle-aquitaine`, 225 new looks, each built from the `fra-country` looks with regional walls, roofs, colours and template shapes.
+  - `--style auto` now picks them by ISO 3166-2 region; `fra-country` still serves the other regions. Packs stay opt-in.
+  - Survey: FRA.md "Regional packs" and the FRA tables (Insee census 2023 per region; 115 new sources). Material shares and most colours are judgement, not yet checked against photographs.
+  - Builds in France change only with `--style auto` or one of these packs.
+
+## [0.243.1] — 2026-12-29
+
+- Documentation: ADR 0138 (plain parapets on class looks) marked accepted and shipped, with the trial pack's values and the Basel trial build. No code or output changes.
+
+## [0.243.0] — 2026-12-29
+
+- Fix: a style version bump now rebuilds the stages that hash only their own style sections (barriers, furniture, groundcover). Their fingerprint left out the profile's `id`, `version` and `global_seed`, which every seeded draw and the recorded `style_profile` use, so a bump left them "up to date" with the old `style_profile` in their rows (found and reproduced by the docs agent). `Style.section_sha256` includes the three for every section-hashed stage except the terrain (`style_seeded = False`: it is seeded by `ground.seed` and records no style profile, so a version bump keeps it). Barriers, furniture and groundcover rebuild once. Also: `doctor` reports a missing or stopped Docker as WARN, not FAIL, since builds don't use it.
+
+## [0.242.0] — 2026-12-29
+
+- Kinds of library model (ADR 0132 amendment; owner, hub #65): each model in `models.json` may say it is a shrub, a grass or a ground cover, and a tree record is drawn as one of those only where the new `plants` table in `taxa.json` (1.28.0) names it. Groundwork for the small-plant models: every name resolves as before, and no product changes. The library check rejects a `plants` entry with a missing, tree or unlisted model. No library model changes.
+
+## [0.241.0] — 2026-12-29
+
+- Tree library 1.37.0 (taxa 1.27.0): genus fixes for 25 common names, misspellings and segregate genera that OpenStreetMap trees carry as their `genus` (Mango, Birch, Linden, Ash, Elm, *Thuya*, *Hedlundia* and others), so about 3,900 tagged trees that resolved to nothing get their genus's model or crown form. No model changes.
+
+## [0.240.0] — 2026-12-29
+
+- Fix: a DEM or DSM made from several source tiles kept only the first tile (a regression in 0.233.0, partial LiDAR). `gdalwarp -of VRT` reads only its first source, so a full Kaiapoi build stopped with 73.75% nodata, and a site whose first tile covered almost all the AOI would have kept a strip of nodata. The tiles are now mosaicked (`gdal.BuildVRT`) before the warp. The prepare stage's algorithm version goes to 4, so a prepare made by 0.233.0–0.238.0 is not reused. Found by the workstream H agent.
+
+## [0.239.0] — 2026-12-29
+
+- Soffit and fascia under a template roof's overhang (workstream H, ADR 0147; with the Phase 2 agent's overhang, ADR 0115 amendment): in textured near tiles each overhang is closed from below by a raked soffit and gets a 0.18 m fascia, or a bargeboard on a verge, in the trim tone. Basel: 561 of 2,013 buildings, 11,528 triangles, buildings layer +3.4%. Drawing only; default products have no templates and are unchanged. Builds with a style pack rebuild the buildings stage once.
+
 ## [0.238.0] — 2026-12-29
 
 - Tree library 1.36.0: models for six more of the 100 genera most tagged on OpenStreetMap trees (batch C): brush box (*Lophostemon*), southern beech (*Nothofagus*, evergreen and deciduous), arrayán (*Luma*), maitén (*Maytenus*), Persian ironwood (*Parrotia*) and quillay (*Quillaja*), each with a medium and a small model and its own leaf and bark (owner, hub #41). Taxa 1.26.0 adds their name fixes (and the she-oaks', whose models wait for the fine-needle form) and the deciduous southern beeches.

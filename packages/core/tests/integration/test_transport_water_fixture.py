@@ -207,9 +207,12 @@ def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: 
     res = default_pipeline().run(ctx)
     rebuilt = {n for n, r in res.items() if not r.skipped}
     # citymodel (ADR 0054) follows its upstream stages, but is off by default: a no-op.
-    # context (ADR 0072) reads the transport and water companions.
+    # context (ADR 0072) reads the transport and water companions. barriers, furniture
+    # and groundcover hash only their own style sections, plus the style's id, version
+    # and global seed, which their placement uses (0.243.0): a new id and seed rerun them.
     assert rebuilt == {
-        "transport", "water", "context", "buildings", "vegetation", "citymodel", "tiles"
+        "transport", "water", "context", "buildings", "vegetation", "citymodel", "tiles",
+        "barriers", "furniture", "groundcover",
     }  # fmt: skip
     assert res["citymodel"].outputs["enabled"] is False
     for name in ("prepare", "features", "terrain"):
@@ -869,8 +872,10 @@ def test_roof_normal_maps_only_with_the_style_key(built: dict[str, Any], tmp_pat
         for name, (normal, tangent, count) in prims.items():
             want = name in ("buildings-roofs-corrugated", "buildings-roofs-tile")
             assert normal == tangent == want, (tile, name)
-            # the same geometry; roofer's output differs a little run to run (ADR 0016)
-            assert abs(count - was[tile][name][2]) <= 0.02 * was[tile][name][2]
+            # the same geometry; roofer's output differs a little run to run (ADR 0016).
+            # A door's bay is cut from its wall face (ADR 0143), so one wall that
+            # differs can move a few triangles in a small primitive: allow 24 vertices.
+            assert abs(count - was[tile][name][2]) <= max(0.02 * was[tile][name][2], 24)
             mapped += want
     assert mapped >= 1
     grew = sum(p.stat().st_size for p in res["buildings"].dir.rglob("*.glb")) - sum(

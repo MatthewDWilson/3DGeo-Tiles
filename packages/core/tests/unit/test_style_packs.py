@@ -18,6 +18,7 @@ import pytest
 from three_dgeo_tiles import style as style_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import packs
+from three_dgeo_tiles.buildings.door import DOOR_VERSION
 from three_dgeo_tiles.buildings.parapet import MAX_TRIANGLES as PARAPET_MAX_TRIANGLES
 from three_dgeo_tiles.buildings.parapet import PARAPET_VERSION
 from three_dgeo_tiles.buildings.stage import (
@@ -181,20 +182,27 @@ def test_style_without_a_pack_is_byte_identical(tmp_path: Path) -> None:
 
 
 def test_fingerprint_without_a_pack_is_unchanged() -> None:
-    """Every shipped style (none names a pack): the buildings stage's extra fingerprint is
-    what it was before step 2, None, or the roof-relief entry alone (ADR 0118)."""
+    """Every shipped style (none names a pack): the buildings stage's extra fingerprint
+    has nothing from the packs. It holds the roof-relief entry (ADR 0118) where the style
+    has relief, and the door renderer's version where the style draws doors on a facade
+    texture: the owner asked for doors clear of the windows in every product (hub #65,
+    28 December 2026; ADR 0143 amendment)."""
     stage = BuildingsStage()
     for path in sorted(STYLES.glob("*.json")):
         if path.name == "schema.json":
             continue
         style = load_style(path)
         assert style.pack_id is None, path.name
-        extra = stage.extra_fingerprint(SimpleNamespace(style=style))  # type: ignore[arg-type]
-        if (style.section("building").get("roof_texture") or {}).get("relief"):
-            assert extra is not None and set(extra) == {"roof_normal", "roof_normal_px"}
+        extra = stage.extra_fingerprint(SimpleNamespace(style=style)) or {}  # type: ignore[arg-type]
+        building = style.section("building")
+        want = set()
+        if (building.get("roof_texture") or {}).get("relief"):
+            want |= {"roof_normal", "roof_normal_px"}
             assert extra["roof_normal_px"] == dict(ROOF_NORMAL_PX)
-        else:
-            assert extra is None, path.name
+        if building.get("door") and building.get("facade_texture"):
+            want.add("door")
+            assert extra["door"] == DOOR_VERSION
+        assert set(extra) == want, path.name
 
 
 def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None:
@@ -212,7 +220,7 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
     }
     assert style.pack_has_porch  # ADR 0143: likewise for porches
     assert extra.pop("porch") == {
-        "version": "3",
+        "version": "6",
         "reach_m": 6.5,
         "overlap_m": 0.3,
         "trim_default": 0.25,
@@ -225,10 +233,14 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
             "min_rectangularity": MIN_RECTANGULARITY,
         },
         # ADR 0148: a look's base band
-        "plinth": {"version": "1", "max_triangles": 480, "default_lightness": -0.12},
+        "plinth": {"version": "2", "max_triangles": 480, "default_lightness": -0.12},
+        # ADR 0147: soffit and fascia under a template's overhang
+        "eaves": {"version": "2", "fascia_m": 0.18, "trim_default": 0.25},
         # ADR 0137: the library's generic castle look (ADR 0136) has a parapet, and it
         # can apply under any pack
         "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},
+        "gable": "6",  # ADR 0146: gable ends without window rows, with a pack
+        "door": DOOR_VERSION,  # the pinned style draws doors on a facade texture
     }
     other = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-otago-southland"}), "b.json"))
     assert other.pack_sha256 != style.pack_sha256
@@ -399,6 +411,8 @@ def test_real_pack_loads_with_the_style(tmp_path: Path) -> None:
     _, _, ch = appearance(style, "bldg:x:1", "other", (90, 90, 90, 255), False, None,
                           ("detached_house", 0.9, "land_use"))  # fmt: skip
     assert ch["pack"] == "nzl-canterbury" and ch["look"] in ids
+    # ADR 0149: the building records the exact pack version too
+    assert ch["pack_version"] == packs.load_pack("nzl-canterbury")["version"]
 
 
 # --------------------------------------------------------------- appearance() hook
@@ -416,7 +430,7 @@ def test_pack_look_choices_and_own_streams(synth: SimpleNamespace) -> None:
     )
     assert ch1["pack"] == PACK_ID and ch1["look"] == "villa"
     assert ch1["wall_material"] == "villa-wall"
-    assert set(ch1) - set(ch0) == {"pack", "look", "wall_material"}
+    assert set(ch1) - set(ch0) == {"pack", "pack_version", "look", "wall_material"}
     assert ch1["facade_variant"] == ch0["facade_variant"]
     s = synth.pack
     wrng = s.rng(f"{fid}/pack-wall")

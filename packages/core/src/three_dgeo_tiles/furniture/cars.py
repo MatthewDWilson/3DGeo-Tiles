@@ -32,7 +32,7 @@ CLASS = "parked_car"
 #: The kind of a bay in a kerbside parking strip (ADR 0129, 0134).
 KERBSIDE = "kerbside"
 #: Bump when the cars or their models change, so that cached layers are rebuilt.
-CARS_VERSION = "3"
+CARS_VERSION = "4"  # 4: no kerbside car at a corner or a bus stop
 #: Bay geometry when the style gives none: the default style's ``ground.parking``.
 BAY_DEFAULTS: dict[str, float] = {
     "bay_w_m": 2.5,
@@ -137,6 +137,50 @@ def _axis(rect: BaseGeometry) -> tuple[tuple[float, float], float, float, tuple[
         wide,
         (float(long[0] / length), float(long[1] / length)),
     )
+
+
+#: No car stands in a kerbside bay within this of another street's carriageway (a
+#: corner), or of a bus stop or shelter (m).
+KERB_CORNER_M = 6.0
+KERB_STOP_M = 6.0
+
+
+def kerbside_clear(
+    kerb_bays: Sequence[Bay],
+    road_of: Mapping[str, str],
+    streets: Sequence[tuple[str, str | None, BaseGeometry]],
+    stops: Sequence[tuple[float, float]],
+) -> list[Bay]:
+    """The kerbside bays a car may stand in: not at a corner and not at a bus stop.
+
+    - ``road_of``: bay key to the feature id of the bay's road.
+    - ``streets``: ``(feature id, name, carriageway)`` of each street part. Another
+      street is one with another name; a part with no name counts by its feature id.
+    - ``stops``: the bus stops and shelters placed.
+
+    The painted bays stay as the transport stage drew them."""
+    if not kerb_bays:
+        return []
+    polys = [g for *_, g in streets]
+    label = [str(name) if name else fid for fid, name, _ in streets]
+    own: dict[str, str] = {}
+    for fid, name, _ in streets:
+        own.setdefault(fid, str(name) if name else fid)
+    tree = shapely.STRtree(polys) if polys else None
+    pts = shapely.MultiPoint([shapely.Point(x, y) for x, y in stops]) if stops else None
+    out = []
+    for bay in kerb_bays:
+        key, rect = bay[0], bay[1]
+        if pts is not None and float(rect.distance(pts)) < KERB_STOP_M:
+            continue
+        mine = own.get(road_of.get(key, ""), road_of.get(key, ""))
+        if tree is not None and any(
+            label[int(j)] != mine
+            for j in tree.query(rect, predicate="dwithin", distance=KERB_CORNER_M)
+        ):
+            continue
+        out.append(bay)
+    return out
 
 
 def parked_cars(

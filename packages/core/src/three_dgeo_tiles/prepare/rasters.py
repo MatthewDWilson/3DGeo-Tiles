@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import rasterio
@@ -76,7 +77,17 @@ def warp_elevation(
         multithread=True,
     )
     with remote_reads():
-        vrt = gdal.Warp("", sources, options=opts)
+        # gdalwarp -of VRT reads only its first source: mosaic several first (same CRS)
+        src: Any = sources
+        if len(sources) > 1:
+            src = gdal.BuildVRT(
+                "",
+                sources,
+                options=gdal.BuildVRTOptions(resolution="highest", srcNodata=src_nodata),
+            )
+            if src is None:
+                raise RuntimeError(f"gdal.BuildVRT failed for {dest.name}")
+        vrt = gdal.Warp("", src, options=opts)
         if vrt is None:
             raise RuntimeError(f"gdal.Warp failed for {dest.name}")
         ds = gdal.Translate(
@@ -88,7 +99,7 @@ def warp_elevation(
         )
     if ds is None:
         raise RuntimeError(f"gdal.Translate failed for {dest.name}")
-    ds = vrt = None
+    ds = vrt = src = None
 
 
 def _foreign_source(path: str) -> tuple[str, float] | None:
