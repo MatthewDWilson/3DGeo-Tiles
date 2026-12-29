@@ -1,6 +1,6 @@
 # ADR 0151: choosing plant species from land cover (V3s)
 
-- **Status:** proposed. The owner approves it before any code (V1-PLAN V3s; the owner's answer 7, hub #65, 13:05Z 29 December 2026: "Place plant species by land cover: it is needed for 1.0").
+- **Status:** accepted. The owner, hub #65, 13:55Z 29 December 2026: "Yes, please go ahead with ADR 0151". At 13:34Z he said the LRIS key waits until 5 January, so the global route comes first. It follows the approved v1.0 plan (V3s; answer 7, 13:05Z: "Place plant species by land cover: it is needed for 1.0").
 - **Date:** 30 December 2026
 - **Lead:** m12. flora supplies the low-plant mixes and models, procgen adapts the ground cover stage, styles writes the mappings for other countries, and the coordinator reviews the vegetation stage.
 - **Follows:** ADR 0073 (tree contexts), ADR 0104 (leaf habit from land cover, user species areas), ADR 0113 (city species priors), ADR 0135 (ground cover), ADR 0149 (model provenance) and ADR 0150 (the v1.0 output fields, which carries the new evidence field).
@@ -217,5 +217,5 @@ The brief's checklist (hub inbox `05-vegetation-from-land-cover.md`):
 ## Points for the owner
 
 1. **The switch:** off by default until the checks pass, then on for v1.0, as you answered.
-2. **The LRIS key for LCDB:** the global route doesn't need it. PR 5 does, and until then a downloaded LCDB file works too. How the key reaches the workstation is on hub #65.
-3. **Mixes without a citation** are marked `estimate` and still used. Or should only cited mixes be used by default?
+2. **The LRIS key for LCDB:** comes on 5 January (the owner, 13:34Z). The global route doesn't need it. PR 5 does, and until then a downloaded LCDB file works too. How the key reaches the workstation is on hub #65.
+3. **Mixes without a citation** are marked `estimate` and still used. Approved as written.
