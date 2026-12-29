@@ -33,7 +33,12 @@ from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.furniture import cars, rules, wires
 from three_dgeo_tiles.furniture import models as fm
-from three_dgeo_tiles.layout import apply_street_widths, street_surfaces, street_widths
+from three_dgeo_tiles.layout import (
+    apply_street_widths,
+    street_pieces,
+    street_surfaces,
+    street_widths,
+)
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
 from three_dgeo_tiles.surfaces import DemSampler, TerrainSampler
@@ -49,7 +54,7 @@ from three_dgeo_tiles.tiles.tileset import (
     tiles_version,
     write_json,
 )
-from three_dgeo_tiles.transport.stage import terrain_meshes
+from three_dgeo_tiles.transport.stage import UNPAVED, terrain_meshes
 from three_dgeo_tiles.vegetation import instancing as inst
 
 log = get_logger(__name__)
@@ -140,19 +145,20 @@ class FurnitureStage:
         return cars_spec.get("kerbside") is not None
 
     @staticmethod
-    def _kerbside_bays(transport: StageResult | None) -> list[cars.Bay]:
-        """The bays of the kerbside parking strips the transport stage drew (ADR 0134);
-        none where it drew no strips."""
+    def _kerbside_bays(transport: StageResult | None) -> tuple[list[cars.Bay], dict[str, str]]:
+        """The bays of the kerbside parking strips the transport stage drew (ADR 0134),
+        and each bay's road (feature id); none where it drew no strips."""
         if transport is None or "parking_bays" not in transport.outputs:
-            return []
+            return [], {}
         import pyarrow.parquet as pq
 
         t = pq.read_table(transport.dir / transport.outputs["parking_bays"]["file"]).to_pydict()
         rects = shapely.from_wkb(t["geometry"])
-        return [
+        bays: list[cars.Bay] = [
             (str(key), rect, cars.KERBSIDE, (float(fx), float(fy)))
             for key, rect, fx, fy in zip(t["bay"], rects, t["facing_x"], t["facing_y"], strict=True)
         ]
+        return bays, {str(k): str(r) for k, r in zip(t["bay"], t["road"], strict=True)}
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
         """The model library, only when the style asks for furniture."""
@@ -163,6 +169,10 @@ class FurnitureStage:
             fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
         if style_of(ctx).section(SECTION).get("signs") is not None:
             fp["signs"] = rules.SIGNS_VERSION  # only with the key (ADR 0121)
+        if style_of(ctx).section("road").get("footpath") is not None:
+            fp["shelters"] = rules.SHELTERS_VERSION  # only with raised footpaths
+        if style_of(ctx).section(SECTION).get("rule_lamps") is not None:
+            fp["rule_lamps"] = rules.LAMPS_VERSION  # only with the key
         if style_of(ctx).section(SECTION).get("gates") is not None:
             fp["gates"] = rules.GATES_VERSION  # only with the key (ADR 0125)
         signals = style_of(ctx).section(SECTION).get("signals")
@@ -206,6 +216,15 @@ class FurnitureStage:
         # A general model gives way to the one its country uses (ADR 0124).
         country = crs.region().country
         items = [replace(it, model=fm.country_model(it.model, country)) for it in items]
+        obstacles: BaseGeometry | None = None
+        path_spec = road.get("footpath")
+        if path_spec and any(it.model in rules.LARGE_FOOTPRINTS for it in items):
+            # a shelter stands wholly on or wholly off a raised footpath (ADR 0112)
+            obstacles = self._obstacles(feats, transport, road, streets, halo)
+            raised = rules.foot_surfaces(
+                transport, widths, default_w, halo, path_spec["classes"], UNPAVED
+            )
+            items = rules.off_raised_paths(items, raised, obstacles)
 
         sign_spec = spec.get("signs")
         if sign_spec:  # ADR 0121
@@ -213,7 +232,7 @@ class FurnitureStage:
             items += [
                 it
                 for it in rules.sign_items(
-                    records, sign_spec, aoi, lines, crs.region().traffic_side
+                    records, sign_spec, aoi, lines, crs.region().traffic_side, streets
                 )
                 if it.feature_id not in taken
             ]
@@ -226,7 +245,7 @@ class FurnitureStage:
             items += [
                 it
                 for it in rules.signal_items(
-                    records, signal_spec, aoi, lines, model, crs.region().traffic_side
+                    records, signal_spec, aoi, lines, model, crs.region().traffic_side, streets
                 )
                 if it.feature_id not in taken
             ]
@@ -252,8 +271,10 @@ class FurnitureStage:
                 and not aoi.contains(r["geometry"])
             ]
             items += rules.rule_lamps(
-                lines, lamp_spec, aoi, lamps, self._obstacles(feats, transport, road, streets, halo)
-            )
+                lines, lamp_spec, aoi, lamps,
+                obstacles or self._obstacles(feats, transport, road, streets, halo),
+                rules.foot_surfaces(transport, widths, default_w, clip=halo),
+            )  # fmt: skip
         car_kinds: dict[str, str] = {}
         car_spec = spec.get("parked_cars")
         if car_spec:  # ADR 0116
@@ -263,7 +284,21 @@ class FurnitureStage:
                 car_spec.get("bays", "mapped") == "mapped_and_generated",
             )
             if car_spec.get("kerbside") is not None:  # ADR 0134
-                all_bays += self._kerbside_bays(upstream.get("transport"))
+                kerb, road_of = self._kerbside_bays(upstream.get("transport"))
+                names = {
+                    str(t.get("feature_id")): t["name"]
+                    for t in transport
+                    if isinstance(t.get("name"), str) and t["name"]
+                }
+                all_bays += cars.kerbside_clear(
+                    kerb,
+                    road_of,
+                    [
+                        (fid, names.get(fid), g)
+                        for fid, g in street_pieces(transport, widths, default_w, clip=halo)
+                    ],
+                    [(it.x, it.y) for it in items if it.cls == "bus_stop"],
+                )
             placed, car_kinds = cars.parked_cars(all_bays, car_spec, aoi)
             items += placed
         # Wires between the mapped poles that are placed (ADR 0123). A pole that carries
