@@ -2,6 +2,17 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.40.0]
+
+- **Autumn and winter forms for the five deciduous shrubs** (owner, hub #65, 28 Dec 2026: "Yes, this is good [...] Please go ahead with the PR and merge."): bush rose, *Rosa rugosa*, mophead and panicle hydrangea and guelder rose, with their low versions. The leaves colour and fall by the plant's profile. Bare twigs stand inside the leaves all year and show when they have gone, and the hydrangeas keep some dead heads.
+- **Fuller shrubs when they stand alone** (same approval). Fourteen of the 22 shrubs showed a smooth dark core with leaves stuck on and some flowers in the air: ten evergreens, and all the deciduous ones but the bush rose. They now have:
+  - back faces on the leaf cards of the upper crown, so the far side shows;
+  - an uneven core in the plant's own leaf colours, lit like the crown;
+  - flowers set further into the leaves.
+- **Triangles:** bush rose 592 to 616, hydrangea 1,060 to 1,160, panicle hydrangea 512 to 636, rugosa rose 744 to 872, guelder rose 972 to 1,278, and the ten evergreens from 540–868 to 674–1,106. Low versions stay at 300 or fewer. Heights are unchanged, and footprint radii change by 2 cm at most.
+- **Catalogue:** the first fifteen tufts now have entries (the checks passed them over until now), and the shrubs' texture lists are complete.
+- The lavenders, the clipped balls, the agaves, the aloe, the grasses and every tree model are unchanged.
+
 ## [1.39.0]
 
 - **No more dashes above the first fifteen grass tufts** (owner, hub #65, 28 Dec 2026, from before and after pictures). Textures repeat, so a card that reached the very top of its image showed the image's opaque foot as thin dashes in the air above the plant. These cards now stop 2% short, as the newer grasses' already did. Only the texture coordinates of the 15 models change: their shapes, normals, triangles and textures do not.

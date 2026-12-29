@@ -64,7 +64,24 @@ The owner approved five grasses and asked for shrubs and hedge plants (hub #65, 
   - *Prints above the plant:* textures repeat, so a card's opaque foot shows at its very tip. The new cards stop 2% short. The first fifteen tufts showed it too, and have the same fix since library 1.39.0 (`docs/evidence/small-plants/tufts-tips.png`).
   - *Lost stalks:* a stalk needs to be about 10 texels wide to survive at a few metres.
 - **Flowers:** `flower_<id>` parts with a `grass-<id>` or `shrub-<id>` profile each. The windows are the reports' northern days counted from the summer solstice. Many exact days, sizes and colours are the reports' estimates, marked so there. Shrub windows may run to 300 days, like the grass heads.
-- **Leaves and seasons:** the leaves do not change yet, so the deciduous shrubs (the two roses, the two hydrangeas and guelder rose) stay green in winter. The owner asked about out-of-season forms when approving the set (hub #65); they are the next step.
+- **Leaves and seasons:** the leaves did not change in this release, so the deciduous shrubs stayed green in winter. The third amendment adds their autumn and winter forms.
 - **`plants` table:** seven names for the new grasses. No shrub has an entry, for the reason given above.
 - **Not included:** the creeping runners of pīngao, spinifex and kikuyu, which need a placement along a patch's edge; climbing plants, which need a wall.
 
+## Third amendment, 29 December 2026: shrubs through the year, and shrubs that stand alone
+
+Approved by the owner from pictures and triangle counts (hub #65, 23:59 UTC 28 December 2026: "Yes, this is good, and thanks for fixing the issue you found. Please go ahead with the PR and merge."). Tree library 1.40.0.
+
+- **Deciduous shrubs:** bush rose, *Rosa rugosa*, the two hydrangeas and guelder rose.
+  - Their profiles gain autumn colours and the days the leaves turn, fall and return. Many of the days and colours are estimates, marked so.
+  - *Bare twigs* (`wood` in `SHRUBS`, drawn by `WOOD`) are their own parts, `twigs_shrub_<id>` and `stems_shrub_pale`. They stand inside the leaves all year, so nothing is swapped: when the leaves have gone, the twigs are left. The hydrangeas' twig cards also carry some dead heads.
+  - A static build for a leaf-off date can leave out the `leaves...` parts of these shrubs in the same way.
+- **Leaf pieces:** the slider drops leaves in 25 cm blocks, which suit a tree but look like square holes in a bush. A profile may now give `leaf_piece_m` (0.0625 for these five). `phenology.viewer_table` writes it only where a profile has it, and `viewer/season.js` then uses smaller pieces with wavy edges. Profiles without it are drawn as before. It is a key in the data, not a rule on the profile's name, at the Phase 2 agent's request.
+- **Shrubs that stand alone:** the second amendment found no gain from back twins, from pictures of bushes in a crowd. Seen alone, 14 of the 22 shrubs showed a smooth dark core, because a leaf card facing away is not drawn, and some flowers hung in the air. In both the full and the low models:
+  - `core_rough` makes the core uneven, and gives it a skin in the plant's own leaf colours (`leaf_shrub_core_<id>.png`) and the crown's lighting;
+  - `flower_in` sets the flowers further into the leaves.
+
+  In the full models only, `back_from` gives the outer cards above that share of the crown a back twin. The low ones have no triangles to spare.
+- **Cost:** 100 to 306 triangles more for each of the 14, and 24 for the bush rose. The most is now guelder rose, 1,278. Low versions stay at 300 or fewer, heights are unchanged, and radii change by 2 cm at most.
+- **Lesson:** approval pictures show each plant standing alone, as well as in a group.
+- **Catalogue:** the first fifteen tufts have entries in `catalogue.json`, and a test holds that every small plant has one whose textures are in the lock.

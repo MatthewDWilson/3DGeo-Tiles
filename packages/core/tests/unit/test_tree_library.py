@@ -65,7 +65,7 @@ def test_catalogue_is_valid() -> None:
 
 def test_every_small_plant_is_catalogued() -> None:
     """With the textures it draws: the first fifteen tufts had no entry until library
-    1.41.0, so the catalogue and budget checks passed them over."""
+    1.40.0, so the catalogue and budget checks passed them over."""
     cat = _json("catalogue.json")["models"]
     files = _json("library.lock")["files"]
     for m in _json("models.json")["models"]:
