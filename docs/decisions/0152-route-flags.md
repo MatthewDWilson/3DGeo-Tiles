@@ -15,7 +15,7 @@ Overture marks stretches of roads, paths and railways with flags: `is_abandoned`
 2. **Whole or part:** a segment flagged along its whole length is dropped, with the reason `route flag` in `drops.json`. A segment flagged at one end keeps the rest: the geometry is cut, and its `linear_ranges`, `is_bridge` and `is_tunnel` are those of the part kept. The `feature_id` does not change.
 3. **Flagged in the middle:** such a segment would become two rows, which needs a new form of feature ID. It is kept whole and counted (`kept_mid_flag`).
 4. **Disused railways are drawn.** The track is usually still there, and what is drawn on a railway (bed, sleepers and rails) implies no traffic. They are counted.
-5. **Setting:** `features.leave_out_route_flags` in `config/pipeline.yml`, by default the three flags. An empty list draws everything, as before.
+5. **Setting:** `features.leave_out_route_flags` in `config/pipeline.yml`, by default the three flags. An empty list draws everything, as before. The key is in the features stage's section of the config, and so in the stage's fingerprint: changing it rebuilds from the features stage.
 6. **QA:** the features stage result has `route_flags`: for each feature type and flag the segments touched and the metres left out, the segments kept whole because they are flagged in the middle, and the disused railway drawn.
 7. **Rebuild:** the features stage's algorithm version goes from 7 to 8, so every site rebuilds from the features stage once.
 
