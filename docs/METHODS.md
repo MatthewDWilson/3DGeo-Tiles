@@ -3053,7 +3053,7 @@ In the open, with the EGM2008 to region height conversion used:
 
 - **Result:** the rule has a lower RMSE than GEDTM30 at 8 of the 10 forests and a higher one at 2 (Nordmarka and Northland). The mean gain is 1.8 m; resampling the ten sites gives a 95% range of 0.5 to 3.1 m.
 - **Why it works:** both global models still hold part of the canopy in tall forest, and the canopy map is too low there, so subtracting it removes too little.
-- **Expected error:** 3.5 to 12 m RMSE in closed forest, even with the rule.
+- **Expected error in closed forest:** 3.8 to 16.3 m RMSE with GEDTM30 alone, and 3.5 to 11.9 m with the rule.
 - **What is independent:** the rule was thought of after seeing these sites, so its form is not independently tested. The share was tested: chosen without the site being scored, it comes out at 1.10 to 1.20 and the mean RMSE is 7.61 m.
 - **Block size and mask** differ from the 1 m tables above, so the figures are not the same.
 
@@ -3069,6 +3069,24 @@ Where there is little or no forest:
 | Christchurch | 1.47 | 1.47 | 1.99 | 1.81 |
 | Northland | 1.73 | 1.73 | 2.68 | 2.83 |
 | Sihlwald | 1.47 | 1.46 | 7.02 | 4.92 |
+
+GEDTM30 on open ground (30 m blocks with under 5% of cells more than 2 m above the ground), for the sites with at least 20 such blocks:
+
+| | Blocks | Median / RMSE (m) |
+|---|---|---|
+| Ottawa | 1,290 | −5.03 / 4.43 |
+| Burlington | 3,797 | −2.88 / 2.86 |
+| Nordmarka | 3,477 | −1.71 / 3.31 |
+| Waipoua | 86 | −1.50 / 2.37 |
+| Sepilok | 59 | −1.13 / 2.18 |
+| Zurich | 883 | −1.02 / 1.89 |
+| Luxembourg | 645 | −0.47 / 3.11 |
+| Franz Josef | 30,034 | −0.29 / 2.82 |
+| Sihlwald | 13,045 | +0.07 / 1.47 |
+| Christchurch | 1,924 | +0.14 / 1.47 |
+| Tapajós | 207 | +0.25 / 1.23 |
+| Northland | 22,089 | +0.42 / 1.73 |
+| Mamirauá | 584 | +2.14 / 2.09 |
 
 - **References:** swissALTI3D (2019 and 2020) and swissSURFACE3D (2018); Kartverket's national terrain and surface models; USGS 1 m terrain and the same survey's first returns (2021), thinned to 8 m spacing at H.J. Andrews; LINZ Northland LiDAR (2018–2020); and the 2020 Sabah survey at the UK's CEDA archive.
 - **Sabah heights:** the survey states no height reference. Its lowest surface is 53 m at Sepilok, which reaches the coast. That fits ellipsoid heights, so EGM2008 is subtracted, and the lowest surface becomes 1.3 m.
