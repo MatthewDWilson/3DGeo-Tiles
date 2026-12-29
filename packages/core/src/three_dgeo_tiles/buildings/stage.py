@@ -44,6 +44,7 @@ from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import colour, landmarks, looks_colour
+from three_dgeo_tiles.buildings import door as door_mod
 from three_dgeo_tiles.buildings import eaves as eaves_mod
 from three_dgeo_tiles.buildings import geography as geo_mod
 from three_dgeo_tiles.buildings import parapet as parapet_mod
@@ -460,6 +461,16 @@ def unobserved_reason(rec: Mapping[str, Any], unobs: Mapping[str, Any]) -> str |
     if limit is not None and rec["lod"] == "LoD2.2" and med is not None and med > float(limit):
         return "dsm_conflict"
     return None
+
+
+def modelled_unobserved(rec: Mapping[str, Any], unobs: Mapping[str, Any]) -> bool:
+    """Whether a building measured only on a modelled surface (``height_source`` "model",
+    ADR 0097 and 0108) counts as not observed. A 30 m surface model and canopy heights
+    can't show a building: what they measure is terrain noise or trees, which made most
+    buildings at a no-LiDAR site under 2.5 m tall (docs, 29 December 2026). Only with
+    ``mode: procedural``, where the pack's storeys or real neighbours give a better
+    height; under ``drop`` the measured value is kept rather than losing the building."""
+    return unobs["mode"] == "procedural" and rec.get("height_source") == "model"
 
 
 def procedural_height(
@@ -1052,6 +1063,10 @@ class WallTexture:
     window_span: tuple[float, float] = (0.0, 1.0)
     #: How far up a storey the texture's windows start (ADR 0146).
     window_sill: float = 0.0
+    #: The texture's pattern and window contrast: the door's bay and a glass door
+    #: follow them (ADR 0143 amendment).
+    pattern: str = "punched"
+    contrast: float = 0.5
 
 
 @dataclass(frozen=True)
@@ -1085,6 +1100,8 @@ class Texturing:
     eaves: list[dict[str, Any]] | None = None
     #: Gains one QA entry per building with a gable end cut at its eaves (ADR 0146).
     gables: list[dict[str, Any]] | None = None
+    #: Gains one QA entry per building with a door: on its wall face, or why not.
+    doors: list[dict[str, Any]] | None = None
 
     def wall_for(self, group: str | None, variant: int | None = None) -> tuple[str, WallTexture]:
         """(primitive key, texture) of a building's walls: its group's variant (issue
@@ -1200,7 +1217,11 @@ def wall_textures(
         )
         span = walls_mod.window_span(str(p.get("pattern", "punched")), float(p["window"]))
         sill = walls_mod.window_sill(str(p.get("pattern", "punched")), float(p["window"]))
-        return WallTexture(mat, float(p["bay_m"]), float(p["storey_m"]), blank, head, span, sill)
+        return WallTexture(
+            mat, float(p["bay_m"]), float(p["storey_m"]), blank,
+            window_head=head, window_span=span, window_sill=sill,
+            pattern=str(p.get("pattern", "punched")), contrast=float(p["contrast"]),
+        )  # fmt: skip
 
     base = {k: v for k, v in ft.items() if k not in ("by_group", "variants")}
     groups: dict[str, WallTexture] = {}
@@ -1319,6 +1340,101 @@ def _door_parts(
     return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.tile(rgba, (6, 1))
 
 
+def _door_place(
+    row: Mapping[str, Any],
+    door: Mapping[str, Any] | None,
+    walls: FloatArray,
+    origin: FloatArray,
+    base: float,
+    wall: WallTexture,
+    cfg: Mapping[str, Any] | None,
+    stats: list[dict[str, Any]] | None = None,
+) -> tuple[door_mod.Placement, float, float] | None:
+    """Where the building's door stands on its fitted wall (ADR 0143 amendment): the
+    placement, the door's foot and the head of the ground storey; None where the
+    building has no door or the facade fit finds no bay for it (the door is then drawn
+    on the footprint edge, as before). ``stats`` (the stage's QA) gains one entry per
+    building with a door: on its wall, or why not."""
+    edge = row.get("door_edge")
+    if not door or edge is None or _style_choice(row, "door_colour") is None:
+        return None
+
+    def note(why: str | None, **more: Any) -> None:
+        if stats is not None:
+            stats.append(
+                {"feature_id": row["feature_id"], "on_wall": why is None, "why": why, **more}
+            )
+
+    if cfg is None:
+        note("no fit")
+        return None
+    ground = float(
+        row["ground_elev_m"] if row.get("door_ground_m") is None else row["door_ground_m"]
+    )
+    if float(row["roof_elev_max_m"]) - ground < float(door["height_m"]) + 0.4:
+        return None
+    local = (edge[0] - origin[0], edge[1] - origin[1], edge[2] - origin[0], edge[3] - origin[1])
+    fit = door_mod.fit_of(walls, base, wall.bay_m, wall.storey_m, cfg)
+    place = door_mod.place(
+        fit, local, float(door["width_m"]), wall.pattern,
+        walls=walls, ground=ground, height=float(door["height_m"]),
+    )  # fmt: skip
+    if fit is None or place is None:
+        note("no bay where the door is on the wall")
+        return None
+    note(None, glass=place.glass)
+    return place, ground, base + fit.eaves_m / fit.storeys
+
+
+def _to_enu(tris: FloatArray, origin: FloatArray, anchor: Anchor, transformer: Any) -> Any:
+    """ENU positions (3k, 3) and normals (3k, 3) of building-local triangles."""
+    world = tris.reshape(-1, 3) + np.array([origin[0], origin[1], 0.0])
+    p = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n = n / np.linalg.norm(n, axis=1, keepdims=True)
+    return p.reshape(-1, 3), np.repeat(n, 3, axis=0)
+
+
+def _door_on_wall_parts(
+    row: Mapping[str, Any],
+    door: Mapping[str, Any],
+    placed: tuple[door_mod.Placement, float, float],
+    walls: FloatArray,
+    origin: FloatArray,
+    base: float,
+    wall: WallTexture,
+    anchor: Anchor,
+    transformer: Any,
+) -> tuple[
+    tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]],
+    tuple[FloatArray, FloatArray, FloatArray] | None,
+]:
+    """The door at its place on the wall, as :func:`_door_parts` (a glass double door
+    on a glazed facade, in the glazing's tones), and, on a punched facade, the ENU
+    positions, normals and texture coordinates of its bay drawn again as plain wall."""
+    place, ground, storey_top = placed
+    tris, part = door_mod.door_triangles(
+        place, ground, float(door["height_m"]), float(door["offset_m"])
+    )
+    pos, nrm = _to_enu(tris, origin, anchor, transformer)
+    if place.glass:
+        wall_rgba = row.get("facade_rgba") or colour.FACADE_RGBA
+        palette = np.asarray(door_mod.glass_colours(wall_rgba, wall.contrast), dtype=np.uint8)
+    else:
+        rgba = hex_rgba(str(_style_choice(row, "door_colour")))
+        palette = np.asarray([rgba, rgba], dtype=np.uint8)
+    col = np.repeat(palette[part], 3, axis=0)
+    panel = None
+    if wall.pattern in door_mod.PLAIN_BAY_PATTERNS:
+        ptris, puv = door_mod.bay_panel(
+            place, ground, base, storey_top,
+            walls=walls, door_top=ground + float(door["height_m"]),
+        )  # fmt: skip
+        if len(ptris):
+            panel = (*_to_enu(ptris, origin, anchor, transformer), puv.reshape(-1, 2))
+    return (pos, nrm, col), panel
+
+
 def parapet_spec(row: Mapping[str, Any]) -> Mapping[str, Any] | None:
     """The parapet recorded in a building's ``style_choices`` (ADR 0133), or None."""
     sc = row.get("style_choices")
@@ -1389,9 +1505,14 @@ def _porch_parts(
     anchor: Anchor,
     transformer: Any,
     stats: list[dict[str, Any]] | None,
+    door: Mapping[str, Any] | None = None,
+    placed: tuple[door_mod.Placement, float, float] | None = None,
 ) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
     """ENU positions, normals and colours of the building's porch (ADR 0143), or None;
-    as :func:`_balcony_parts`, with the slab and the posts each in its recorded colour."""
+    as :func:`_balcony_parts`, with the slab and the posts each in its recorded colour.
+    ``door`` is the style's door, whose height sets how high a canopy or porch sits;
+    ``placed`` (:func:`_door_place`) is where the door was drawn, which the porch is
+    centred on and measured from."""
     spec = porch_spec(row)
     if stats is None or spec is None or row.get("_official"):
         return None
@@ -1401,9 +1522,20 @@ def _porch_parts(
     clear = row.get("_porch_clear")
     if clear is not None:
         clear = shapely.affinity.translate(clear, -origin[0], -origin[1])
+    height = float(door["height_m"]) if door and "height_m" in door else None
+    width = float(door["width_m"]) if door and "width_m" in door else None
+    door_s = foot = None
+    if placed is not None:
+        place, foot, _ = placed
+        door_s, width = place.centre, place.width
+        if place.glass:
+            height = door_mod.DOUBLE_HEIGHT_M
+    elif row.get("door_ground_m") is not None:
+        foot = float(row["door_ground_m"])
     tris, part, st = porch_mod.porch_triangles(
         walls, base, wall.bay_m, wall.storey_m, edge, spec,
         keep_clear=clear, cfg=cfg or walls_mod.DEFAULTS,
+        door_height_m=height, door_width_m=width, door_s=door_s, door_ground_m=foot,
     )  # fmt: skip
     stats.append({"feature_id": row["feature_id"], **st})
     if not len(tris):
@@ -1436,9 +1568,11 @@ def _plinth_parts(
     anchor: Anchor,
     transformer: Any,
     stats: list[dict[str, Any]] | None,
+    placed: tuple[door_mod.Placement, float, float] | None = None,
 ) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
     """ENU positions, normals and colours of the building's plinth band (ADR 0148), or
-    None; as :func:`_balcony_parts`, in the band's recorded colour."""
+    None; as :func:`_balcony_parts`, in the band's recorded colour. ``placed`` is the
+    door as it is drawn on its wall face (:func:`_door_place`); the band stops at it."""
     spec = base_spec(row)
     if stats is None or spec is None or row.get("_official"):
         return None
@@ -1451,6 +1585,9 @@ def _plinth_parts(
     tris, st = plinth_mod.plinth_triangles(
         walls, base, wall.bay_m, wall.storey_m, spec,
         door_edge=edge, door_width_m=float((door or {}).get("width_m", 1.0)),
+        door_span=None if placed is None else (
+            placed[0].face.normal, placed[0].face.offset, placed[0].s0, placed[0].s1
+        ),
         party=party, cfg=cfg or walls_mod.DEFAULTS,
     )  # fmt: skip
     stats.append({"feature_id": row["feature_id"], **st})
@@ -1757,9 +1894,11 @@ def _textured_tile_glb(
             d["fid"].append(np.full(len(ba[0]), i, dtype=np.int64))
             d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(ba[0]), 1)))
             d["col"].append(ba[2])
+        wbase = float(mesh.xyz[:, 2].min())
+        placed = _door_place(row, door, q[~is_roof], origin, wbase, wall, tx.walls_cfg, tx.doors)
         po = _porch_parts(
-            row, q[~is_roof], origin, float(mesh.xyz[:, 2].min()), wall, tx.walls_cfg,
-            anchor, transformer, porches,
+            row, q[~is_roof], origin, wbase, wall, tx.walls_cfg,
+            anchor, transformer, porches, door, placed,
         )  # fmt: skip
         if po is not None:
             d = parts[wall_key]
@@ -1770,7 +1909,7 @@ def _textured_tile_glb(
             d["col"].append(po[2])
         pl = _plinth_parts(
             row, q[~is_roof], origin, float(mesh.xyz[:, 2].min()), wall, tx.walls_cfg, door,
-            anchor, transformer, tx.plinths,
+            anchor, transformer, tx.plinths, placed,
         )  # fmt: skip
         if pl is not None:  # ADR 0148: plain, its own colour at the blank spot
             d = parts[wall_key]
@@ -1787,13 +1926,26 @@ def _textured_tile_glb(
             d["fid"].append(np.full(len(ea[0]), i, dtype=np.int64))
             d["uv"].append(np.tile(np.asarray(wall.blank or (0.0, 0.0)), (len(ea[0]), 1)))
             d["col"].append(ea[2])
-        dp = _door_parts(row, door, anchor, transformer)
+        if placed is None or door is None:
+            dp = _door_parts(row, door, anchor, transformer)
+        else:
+            dp, panel = _door_on_wall_parts(
+                row, door, placed, q[~is_roof], origin, wbase, wall, anchor, transformer
+            )
+            if panel is not None:  # the door's bay as plain wall, in the wall's texture
+                d = parts[wall_key]
+                d["pos"].append(panel[0])
+                d["nrm"].append(panel[1])
+                d["fid"].append(np.full(len(panel[0]), i, dtype=np.int64))
+                d["uv"].append(panel[2])
+                wall_rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
+                d["col"].append(np.tile(wall_rgba, (len(panel[0]), 1)))
         if dp is not None:
             d = parts["doors"]
             d["pos"].append(dp[0])
             d["nrm"].append(dp[1])
             d["col"].append(dp[2])
-            d["fid"].append(np.full(6, i, dtype=np.int64))
+            d["fid"].append(np.full(len(dp[0]), i, dtype=np.int64))
     specs = []
     boxes = []
     mats = {"walls": tx.walls, "roofs": tx.roof_material, "doors": DOOR_MATERIAL}
@@ -2144,7 +2296,9 @@ class BuildingsStage:
     # 23: archetypes (ADR 0075)
     # 24: the building register (ADR 0076)
     # 25: roof texture rule matched with the archetype (ADR 0077)
-    algorithm_version = "26"  # 26: facades fitted to the walls (ADR 0078)
+    # 26: facades fitted to the walls (ADR 0078); 27: modelled heights not observed
+    # under mode procedural, nor neighbours
+    algorithm_version = "27"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -2166,6 +2320,10 @@ class BuildingsStage:
             # the default sizes are code, not style: a change to them must change the fingerprint
             extra["roof_normal"] = detail.ROOF_NORMAL_VERSION
             extra["roof_normal_px"] = dict(ROOF_NORMAL_PX)
+        bstyle = style.section("building")
+        if bstyle.get("door") and bstyle.get("facade_texture"):
+            # the door on its wall face with a plain surround (ADR 0143 amendment)
+            extra["door"] = door_mod.DOOR_VERSION
         if style.pack_auto:  # P2-57, ADR 0144: any pack may be chosen, so the whole library
             from three_dgeo_tiles.buildings import packs
 
@@ -2515,10 +2673,12 @@ class BuildingsStage:
             for i, rec in enumerate(res["records"]):
                 row = {**base_rows[rec["feature_id"]], **rec}
                 reason = unobserved_reason(row, unobs)
+                if reason is None and modelled_unobserved(row, unobs):
+                    reason = "modelled_surface"
                 mode = None
                 if reason is not None:
                     left_out.add(i)
-                    mode = unobs["mode"] if reason == "no_building" else unobs["conflict_mode"]
+                    mode = unobs["conflict_mode"] if reason == "dsm_conflict" else unobs["mode"]
                     unobserved.append(row["feature_id"])
                     unobserved_why[row["feature_id"]] = reason
                     if mode == "drop":
@@ -2601,10 +2761,12 @@ class BuildingsStage:
         # as the observed buildings around it (#54).
         if pending_procedural:
             radius = float(unobs.get("procedural_radius_m", 150.0))
+            # a height measured on a modelled surface is not a neighbour's height (it is
+            # terrain noise or canopy: docs, 29 December 2026)
             observed = [
                 (r["geometry"].centroid.x, r["geometry"].centroid.y, float(r["height_m"]))
                 for r in records
-                if r["height_source"] != "not_observed" and r.get("height_m")
+                if r["height_source"] not in ("not_observed", "model") and r.get("height_m")
             ]
             # every footprint of the build, for the party walls of templates
             fp_rows = [r for r in records] + [r for r, _ in pending_procedural]
@@ -2651,6 +2813,13 @@ class BuildingsStage:
                     records.append(row)
                     continue
                 block = extrude(fp, base, base + height)
+                how = (
+                    f"median height of {n_used} observed buildings within {radius:g} m"
+                    if near
+                    else f"site median of {n_used} observed buildings, none within {radius:g} m"
+                    if n_used
+                    else f"{height:g} m default, no observed building"
+                )
                 row.update(
                     {
                         "height_source": "procedural",
@@ -2658,10 +2827,7 @@ class BuildingsStage:
                         "height_m": round(height, 3),
                         "roof_elev_max_m": round(base + height, 3),
                         "synthetic_appearance": 1,
-                        "reconstruction_method": (
-                            f"procedural: median height of {n_used} observed buildings within "
-                            f"{radius:g} m ({unobserved_why[row['feature_id']]})"
-                        ),
+                        "reconstruction_method": f"procedural: {how} ({why})",
                     }
                 )
                 by_l3.setdefault(row["l3"], []).append((row, block, roof))
@@ -2699,6 +2865,7 @@ class BuildingsStage:
         gable_qa: list[dict[str, Any]] | None = (
             [] if walls_cfg is not None and walls_cfg["gable_plain"] else None
         )
+        door_qa: list[dict[str, Any]] = []
 
         def texturing(cell: Cell) -> Texturing | None:
             if wall_tex is None or cell.level != leaf:
@@ -2706,7 +2873,8 @@ class BuildingsStage:
             wall, groups = wall_tex
             return Texturing(
                 wall.material, roof_plain, wall.bay_m, wall.storey_m, groups, roof_tex,
-                wall.blank, walls_cfg, gables=gable_qa, plinths=plinth_qa, eaves=eaves_qa,
+                wall.blank, walls_cfg, gables=gable_qa, doors=door_qa, plinths=plinth_qa,
+                eaves=eaves_qa,
             )  # fmt: skip
 
         # ADR 0137: parapets are drawn in the near tiles only, and only where a look asks.
@@ -2831,6 +2999,18 @@ class BuildingsStage:
                 "triangles_added": sum(e["triangles_added"] for e in gable_qa),
                 "by_building": sorted(gable_qa, key=lambda e: e["feature_id"]),
             }
+        if door_qa:  # ADR 0143 amendment: doors on the wall face, in a window bay
+            fallback: dict[str, int] = {}
+            for e in door_qa:
+                if e["why"]:
+                    fallback[e["why"]] = fallback.get(e["why"], 0) + 1
+            qa["doors"] = {
+                "buildings": len(door_qa),
+                "on_wall": sum(e["on_wall"] for e in door_qa),
+                "glass": sum(bool(e.get("glass")) for e in door_qa),
+                "on_footprint_edge_because": dict(sorted(fallback.items())),
+                "not_on_wall": sorted(e["feature_id"] for e in door_qa if not e["on_wall"]),
+            }
         if balcony_qa is not None:
             no_balcony: dict[str, int] = {}
             for e in balcony_qa:
@@ -2889,8 +3069,14 @@ class BuildingsStage:
             "action": {
                 "no_building": unobs["mode"],
                 "dsm_conflict": unobs["conflict_mode"],
+                "modelled_surface": unobs["mode"],
             },
             "feature_ids": sorted(unobserved),
+        }
+        heights = np.asarray([float(r["height_m"]) for r in records if r.get("height_m")])
+        qa["heights"] = {  # a low median flags heights taken from noise (modelled surfaces)
+            "median_m": round(float(np.median(heights)), 2) if len(heights) else None,
+            "share_under_2_5m": round(float((heights < 2.5).mean()), 3) if len(heights) else None,
         }
         if textured:
             patterns: dict[str, int] = {}
