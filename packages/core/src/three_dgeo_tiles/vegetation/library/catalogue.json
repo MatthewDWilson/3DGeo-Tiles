@@ -1,5 +1,5 @@
 {
- "_note": "The library catalogue (ADR 0111): one entry per model name in models.json, written by people. Fields: genus, species, family, form, size, regions, season, source, recipe, seed, licence, licence_url, textures, references, added_in, status. Measured values (triangles, bytes) are not kept here: the build writes them into library.json.",
+ "_note": "The library catalogue (ADR 0111): one entry per model name in models.json, written by people. Fields: genus, species, family, form, size, regions, season, source, recipe, seed, licence, licence_url, credit, textures, references, added_in, status. Measured values (triangles, bytes) are not kept here: the build writes them into library.json.",
  "models": {
   "acai_palm": {
    "genus": "Euterpe",
@@ -51,8 +51,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium'",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark.png",
     "leaf_pinnate.png"
@@ -84,8 +85,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Aspen Medium'",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark.png",
     "leaf_aspen.png"
@@ -468,8 +470,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Bush 2' + overrides creosote.json",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_mesquite.png",
     "leaf_fine.png"
@@ -647,8 +650,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides desert_tree.json",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_mesquite.png",
     "leaf_fine.png"
@@ -678,8 +682,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides multistem.json",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark.png",
     "leaf_broadleaf.png"
@@ -711,8 +716,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium'",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark.png",
     "leaf_oak.png"
@@ -798,8 +804,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides desert_tree.json",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_paloverde.png",
     "leaf_fine.png"
@@ -828,8 +835,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides pine_mature.json",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pine.png",
     "leaf_needle.png"
@@ -858,8 +866,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium'",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pine.png",
     "leaf_needle.png"
@@ -949,8 +958,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides raintree.json",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark.png",
     "leaf_fine.png"
@@ -1114,8 +1124,9 @@
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides weeping.json",
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark.png",
     "leaf_aspen.png"
@@ -1144,8 +1155,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_acer.png",
     "leaf_acer.png"
@@ -1186,8 +1198,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_acer.png",
     "leaf_acer.png"
@@ -1234,8 +1247,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides platanus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_platanus.png",
     "leaf_platanus.png"
@@ -1270,8 +1284,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides platanus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_platanus.png",
     "leaf_platanus.png"
@@ -1306,8 +1321,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides prunus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_prunus.png",
     "leaf_prunus.png"
@@ -1343,8 +1359,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides prunus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_prunus.png",
     "leaf_prunus.png"
@@ -1387,8 +1404,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides ulmus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ulmus.png",
     "leaf_ulmus.png"
@@ -1423,8 +1441,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides ulmus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ulmus.png",
     "leaf_ulmus.png"
@@ -1461,8 +1480,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides tilia_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_tilia.png",
     "leaf_tilia.png"
@@ -1498,8 +1518,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides tilia_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_tilia.png",
     "leaf_tilia.png"
@@ -1525,8 +1546,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_eucalyptus.png",
     "leaf_eucalyptus.png"
@@ -1563,8 +1585,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_eucalyptus.png",
     "leaf_eucalyptus.png"
@@ -1600,8 +1623,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_betula.png",
     "leaf_betula.png"
@@ -1640,8 +1664,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_betula.png",
     "leaf_betula.png"
@@ -1676,8 +1701,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_picea.png",
     "leaf_picea.png"
@@ -1716,8 +1742,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_picea.png",
     "leaf_picea.png"
@@ -1750,8 +1777,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_carpinus.png",
     "leaf_carpinus.png"
@@ -1786,8 +1814,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_carpinus.png",
     "leaf_carpinus.png"
@@ -1832,8 +1861,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides malus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_malus.png",
     "leaf_malus.png"
@@ -1882,8 +1912,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides malus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_malus.png",
     "leaf_malus.png"
@@ -1913,8 +1944,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pyrus.png",
     "leaf_pyrus.png"
@@ -1960,8 +1992,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pyrus.png",
     "leaf_pyrus.png"
@@ -2011,8 +2044,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides aesculus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_aesculus.png",
     "leaf_aesculus.png"
@@ -2047,8 +2081,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides aesculus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_aesculus.png",
     "leaf_aesculus.png"
@@ -2076,8 +2111,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_celtis.png",
     "leaf_celtis.png"
@@ -2118,8 +2154,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_celtis.png",
     "leaf_celtis.png"
@@ -2152,8 +2189,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_robinia.png",
     "leaf_robinia.png"
@@ -2188,8 +2226,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_robinia.png",
     "leaf_robinia.png"
@@ -2235,8 +2274,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides sorbus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sorbus.png",
     "leaf_sorbus.png"
@@ -2281,8 +2321,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides sorbus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sorbus.png",
     "leaf_sorbus.png"
@@ -2311,8 +2352,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_gleditsia.png",
     "leaf_gleditsia.png"
@@ -2351,8 +2393,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_gleditsia.png",
     "leaf_gleditsia.png"
@@ -2397,8 +2440,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides crataegus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_crataegus.png",
     "leaf_crataegus.png"
@@ -2442,8 +2486,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides crataegus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_crataegus.png",
     "leaf_crataegus.png"
@@ -2472,8 +2517,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_alnus.png",
     "leaf_alnus.png"
@@ -2515,8 +2561,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_alnus.png",
     "leaf_alnus.png"
@@ -2550,8 +2597,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_corymbia.png",
     "leaf_corymbia.png"
@@ -2587,8 +2635,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_corymbia.png",
     "leaf_corymbia.png"
@@ -2620,8 +2669,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_fagus.png",
     "leaf_fagus.png"
@@ -2658,8 +2708,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_fagus.png",
     "leaf_fagus.png"
@@ -2690,8 +2741,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cupressus.png",
     "leaf_cupressus.png"
@@ -2725,8 +2777,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cupressus.png",
     "leaf_cupressus.png"
@@ -2762,8 +2815,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cupressus.png",
     "leaf_cupressus.png"
@@ -2790,8 +2844,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_taxus.png",
     "leaf_taxus.png"
@@ -2820,8 +2875,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_taxus.png",
     "leaf_taxus.png"
@@ -2854,8 +2910,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_podocarpus.png",
     "leaf_podocarpus.png"
@@ -2898,8 +2955,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_podocarpus.png",
     "leaf_podocarpus.png"
@@ -2939,8 +2997,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_dacrycarpus.png",
     "leaf_dacrycarpus.png"
@@ -2976,8 +3035,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_dacrycarpus.png",
     "leaf_dacrycarpus.png"
@@ -3001,8 +3061,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pittosporum.png",
     "leaf_pittosporum.png"
@@ -3035,8 +3096,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pittosporum.png",
     "leaf_pittosporum.png"
@@ -3070,8 +3132,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pseudopanax.png",
     "leaf_pseudopanax.png"
@@ -3107,8 +3170,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pseudopanax.png",
     "leaf_pseudopanax.png"
@@ -3151,8 +3215,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides plagianthus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_plagianthus.png",
     "leaf_plagianthus.png"
@@ -3184,8 +3249,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides plagianthus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_plagianthus.png",
     "leaf_plagianthus.png"
@@ -3220,8 +3286,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides hoheria_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_hoheria.png",
     "leaf_hoheria.png"
@@ -3253,8 +3320,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides hoheria_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_hoheria.png",
     "leaf_hoheria.png"
@@ -3289,8 +3357,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides sophora_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sophora.png",
     "leaf_sophora.png"
@@ -3327,8 +3396,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides sophora_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sophora.png",
     "leaf_sophora.png"
@@ -3361,8 +3431,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides liquidambar_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_liquidambar.png",
     "leaf_liquidambar.png"
@@ -3396,8 +3467,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides liquidambar_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_liquidambar.png",
     "leaf_liquidambar.png"
@@ -3438,8 +3510,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides juglans_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_juglans.png",
     "leaf_juglans.png"
@@ -3471,8 +3544,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides juglans_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_juglans.png",
     "leaf_juglans.png"
@@ -3504,8 +3578,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides liriodendron_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_liriodendron.png",
     "leaf_liriodendron.png"
@@ -3535,8 +3610,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides liriodendron_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_liriodendron.png",
     "leaf_liriodendron.png"
@@ -3558,8 +3634,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cedrus.png",
     "leaf_cedrus.png"
@@ -3592,8 +3669,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cedrus.png",
     "leaf_cedrus.png"
@@ -3626,8 +3704,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pinus_pinea.png",
     "leaf_pinus_pinea.png"
@@ -3655,8 +3734,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pinus_pinea.png",
     "leaf_pinus_pinea.png"
@@ -3686,8 +3766,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides olea_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_olea.png",
     "leaf_olea.png"
@@ -3714,8 +3795,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides olea_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_olea.png",
     "leaf_olea.png"
@@ -3748,8 +3830,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ginkgo_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ginkgo.png",
     "leaf_ginkgo.png"
@@ -3779,8 +3862,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ginkgo_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ginkgo.png",
     "leaf_ginkgo.png"
@@ -3809,8 +3893,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_acer.png",
     "leaf_acer_negundo.png"
@@ -3845,8 +3930,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ailanthus.png",
     "leaf_ailanthus.png"
@@ -3882,8 +3968,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ailanthus.png",
     "leaf_ailanthus.png"
@@ -3911,8 +3998,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ilex.png",
     "leaf_ilex.png"
@@ -3947,8 +4035,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ilex.png",
     "leaf_ilex.png"
@@ -3990,8 +4079,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_lagerstroemia.png",
     "leaf_lagerstroemia.png"
@@ -4030,8 +4120,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_lagerstroemia.png",
     "leaf_lagerstroemia.png"
@@ -4061,8 +4152,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_acacia.png",
     "leaf_acacia.png"
@@ -4111,8 +4203,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_acacia.png",
     "leaf_acacia.png"
@@ -4182,8 +4275,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_albizia.png",
     "leaf_albizia.png"
@@ -4225,8 +4319,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_albizia.png",
     "leaf_albizia.png"
@@ -4269,8 +4364,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Aspen Medium' + overrides populus_nigra.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_populus_nigra.png",
     "leaf_aspen.png"
@@ -4300,8 +4396,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cornus.png",
     "leaf_cornus.png"
@@ -4345,8 +4442,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cornus.png",
     "leaf_cornus.png"
@@ -4394,8 +4492,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ficus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ficus.png",
     "leaf_ficus.png"
@@ -4430,8 +4529,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ficus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ficus.png",
     "leaf_ficus.png"
@@ -4465,8 +4565,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides morus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_morus.png",
     "leaf_morus.png"
@@ -4497,8 +4598,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides morus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_morus.png",
     "leaf_morus.png"
@@ -4524,8 +4626,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_tsuga.png",
     "leaf_tsuga.png"
@@ -4563,8 +4666,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_tsuga.png",
     "leaf_tsuga.png"
@@ -4597,8 +4701,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_thuja.png",
     "leaf_thuja.png"
@@ -4635,8 +4740,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_thuja.png",
     "leaf_thuja.png"
@@ -4668,8 +4774,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_juniperus.png",
     "leaf_juniperus.png"
@@ -4719,8 +4826,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_juniperus.png",
     "leaf_juniperus.png"
@@ -4762,8 +4870,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_araucaria.png",
     "leaf_araucaria.png"
@@ -4802,8 +4911,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_araucaria.png",
     "leaf_araucaria.png"
@@ -4851,8 +4961,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Large' + overrides carya_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_carya.png",
     "leaf_carya.png"
@@ -4884,8 +4995,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides carya_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_carya.png",
     "leaf_carya.png"
@@ -4929,8 +5041,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides melaleuca_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_melaleuca.png",
     "leaf_melaleuca.png"
@@ -4992,8 +5105,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides melaleuca_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_melaleuca.png",
     "leaf_melaleuca.png"
@@ -5033,8 +5147,9 @@
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides corylus_medium.json",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_corylus.png",
     "leaf_corylus.png"
@@ -5071,8 +5186,9 @@
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides corylus_small.json",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_corylus.png",
     "leaf_corylus.png"
@@ -5107,8 +5223,9 @@
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides cercis_medium.json",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cercis.png",
     "leaf_cercis.png"
@@ -5142,8 +5259,9 @@
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides cercis_small.json",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cercis.png",
     "leaf_cercis.png"
@@ -5171,8 +5289,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_schinus.png",
@@ -5208,8 +5327,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_schinus.png",
@@ -5250,8 +5370,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_melia.png",
@@ -5286,8 +5407,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_melia.png",
@@ -5313,8 +5435,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_citrus.png",
     "leaf_citrus.png"
@@ -5357,8 +5480,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_citrus.png",
     "leaf_citrus.png"
@@ -5402,8 +5526,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ligustrum.png",
     "leaf_ligustrum.png"
@@ -5435,8 +5560,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ligustrum.png",
     "leaf_ligustrum.png"
@@ -5486,8 +5612,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides amelanchier_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_amelanchier.png",
     "leaf_amelanchier.png"
@@ -5526,8 +5653,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides amelanchier_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_amelanchier.png",
     "leaf_amelanchier.png"
@@ -5566,8 +5694,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides castanea_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_castanea.png",
     "leaf_castanea.png"
@@ -5604,8 +5733,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides castanea_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_castanea.png",
     "leaf_castanea.png"
@@ -5635,8 +5765,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_bauhinia.png",
     "leaf_bauhinia.png"
@@ -5678,8 +5809,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_bauhinia.png",
     "leaf_bauhinia.png"
@@ -5711,8 +5843,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_brachychiton.png",
     "leaf_brachychiton.png"
@@ -5756,8 +5889,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_brachychiton.png",
     "leaf_brachychiton.png"
@@ -5789,8 +5923,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_brachychiton.png",
     "leaf_brachychiton.png"
@@ -5821,8 +5956,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pinus_sylvestris.png",
     "leaf_pinus_sylvestris.png"
@@ -5853,8 +5989,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pinus_sylvestris.png",
     "leaf_pinus_sylvestris.png"
@@ -5894,8 +6031,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Aspen Medium' + overrides populus_nigra_broad.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_populus_nigra_broad.png",
     "leaf_populus_nigra_broad.png"
@@ -5924,8 +6062,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ostrya.png",
     "leaf_ostrya.png"
@@ -5961,8 +6100,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ostrya.png",
     "leaf_ostrya.png"
@@ -5996,8 +6136,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_catalpa.png",
     "leaf_catalpa.png"
@@ -6036,8 +6177,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_catalpa.png",
     "leaf_catalpa.png"
@@ -6071,8 +6213,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_arbutus.png",
     "leaf_arbutus.png"
@@ -6112,8 +6255,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_arbutus.png",
     "leaf_arbutus.png"
@@ -6143,8 +6287,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pseudotsuga.png",
     "leaf_pseudotsuga.png"
@@ -6180,8 +6325,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pseudotsuga.png",
     "leaf_pseudotsuga.png"
@@ -6200,8 +6346,9 @@
    "genus": "Pinus",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -6233,8 +6380,9 @@
    "genus": "Pinus",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -6262,8 +6410,9 @@
    "genus": "Picea",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -6296,8 +6445,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "family": "Pinaceae",
    "form": "conical_conifer",
@@ -6350,8 +6500,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "family": "Pinaceae",
    "form": "conical_conifer",
@@ -6389,8 +6540,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sequoia.png",
     "leaf_sequoia.png"
@@ -6422,8 +6574,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sequoia.png",
     "leaf_sequoia.png"
@@ -6452,8 +6605,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_grevillea.png",
@@ -6488,8 +6642,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_grevillea.png",
@@ -6527,8 +6682,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_banksia.png",
@@ -6567,8 +6723,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_banksia.png",
@@ -6623,8 +6780,9 @@
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides syzygium_medium.json",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_syzygium.png",
     "leaf_syzygium.png"
@@ -6657,8 +6815,9 @@
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides syzygium_small.json",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_syzygium.png",
     "leaf_syzygium.png"
@@ -6694,8 +6853,9 @@
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides eugenia_medium.json",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_eugenia.png",
     "leaf_eugenia.png"
@@ -6730,8 +6890,9 @@
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides eugenia_small.json",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_eugenia.png",
     "leaf_eugenia.png"
@@ -6757,8 +6918,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_myrcia.png",
     "leaf_myrcia.png"
@@ -6804,8 +6966,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_myrcia.png",
     "leaf_myrcia.png"
@@ -6835,8 +6998,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_umbellularia.png",
     "leaf_umbellularia.png"
@@ -6870,8 +7034,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_umbellularia.png",
     "leaf_umbellularia.png"
@@ -6903,8 +7068,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_erythrina.png",
@@ -6947,8 +7113,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_erythrina.png",
@@ -6980,8 +7147,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_albizia.png",
@@ -7015,8 +7183,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_albizia.png",
@@ -7047,8 +7216,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_syringa.png",
     "leaf_syringa.png"
@@ -7084,8 +7254,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_syringa.png",
     "leaf_syringa.png"
@@ -7130,8 +7301,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sambucus.png",
     "leaf_sambucus.png"
@@ -7168,8 +7340,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sambucus.png",
     "leaf_sambucus.png"
@@ -7203,8 +7376,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_mangifera.png",
     "leaf_mangifera.png"
@@ -7234,8 +7408,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_mangifera.png",
     "leaf_mangifera.png"
@@ -7261,8 +7436,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_tecoma.png",
     "leaf_tecoma.png"
@@ -7292,8 +7468,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_tecoma.png",
     "leaf_tecoma.png"
@@ -7383,8 +7560,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides quercus_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_quercus.png",
     "leaf_quercus.png"
@@ -7422,8 +7600,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides quercus_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_quercus.png",
     "leaf_quercus.png"
@@ -7457,8 +7636,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides quercus_palustris.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_quercus_palustris.png",
     "leaf_quercus_palustris.png"
@@ -7476,8 +7656,9 @@
    "genus": "Quercus",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -7511,8 +7692,9 @@
    "genus": "Quercus",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -7541,8 +7723,9 @@
    "genus": "Quercus",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -7581,8 +7764,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_magnolia.png",
     "leaf_magnolia.png"
@@ -7621,8 +7805,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_magnolia.png",
     "leaf_magnolia.png"
@@ -7675,8 +7860,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_salix.png",
@@ -7725,8 +7911,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_salix.png",
@@ -7800,8 +7987,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides salix_babylonica.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_salix_babylonica.png",
     "leaf_salix_babylonica.png"
@@ -7838,8 +8026,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides prunus_serrulata.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_prunus_serrulata.png",
     "leaf_prunus_serrulata.png"
@@ -7875,8 +8064,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides prunus_cerasifera.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_prunus_cerasifera.png",
     "leaf_prunus_cerasifera.png"
@@ -7908,8 +8098,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides acer_palmatum.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_acer_palmatum.png",
     "leaf_acer_palmatum.png"
@@ -8210,8 +8401,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides swietenia_macrophylla.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_swietenia.png",
     "leaf_swietenia.png"
@@ -8233,8 +8425,9 @@
    "genus": "Hevea",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -8288,8 +8481,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides carapa_guianensis.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_carapa.png",
     "leaf_carapa.png"
@@ -8589,8 +8783,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides dacrydium_cupressinum.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_dacrydium.png",
     "leaf_dacrydium.png"
@@ -8611,8 +8806,9 @@
    "genus": "Fitzroya",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -8657,8 +8853,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_eucalyptus_regnans.png",
     "leaf_eucalyptus_regnans.png"
@@ -8695,8 +8892,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_eucalyptus_regnans.png",
     "leaf_eucalyptus_regnans.png"
@@ -8741,8 +8939,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides eucalyptus_deglupta.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_eucalyptus_deglupta.png",
     "leaf_eucalyptus_deglupta.png"
@@ -8779,8 +8978,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ficus_religiosa.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ficus_religiosa.png",
     "leaf_ficus_religiosa.png"
@@ -8821,8 +9021,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides vachellia_xanthophloea.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_vachellia_xanthophloea.png",
     "leaf_vachellia_xanthophloea.png"
@@ -8853,8 +9054,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sequoiadendron.png",
     "leaf_sequoiadendron.png"
@@ -8889,8 +9091,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sequoiadendron.png",
     "leaf_sequoiadendron.png"
@@ -8938,8 +9141,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides sclerocarya_birrea.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_sclerocarya.png",
     "leaf_sclerocarya.png"
@@ -8978,8 +9182,9 @@
    "_habit_note": "Facultatively deciduous (Stevens et al. 2016; PROTA: leafless up to 5 months, mostly shorter; Wessels: generally bare Aug-Oct, may keep leaves in wet years). No 'evergreen' flag in models.json. impl's #156 dry profile 'colophospermum' (branch dry-season; habit semi, dry window solstice+223..+314 = about Aug-Oct in the south, cover 0.2) draws the leaf-off; it has no autumn colour list although SANBI reports 'lovely autumn and spring colours' (see notes.md). Season: leaf_on and leaf_off (thinned/bare).",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_colophospermum.png",
     "leaf_colophospermum.png"
@@ -9022,8 +9227,9 @@
    "_habit_note": "Facultatively deciduous (Stevens et al. 2016; PROTA: leafless up to 5 months, mostly shorter; Wessels: generally bare Aug-Oct, may keep leaves in wet years). No 'evergreen' flag in models.json. impl's #156 dry profile 'colophospermum' (branch dry-season; habit semi, dry window solstice+223..+314 = about Aug-Oct in the south, cover 0.2) draws the leaf-off; it has no autumn colour list although SANBI reports 'lovely autumn and spring colours' (see notes.md). Season: leaf_on and leaf_off (thinned/bare).",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_colophospermum.png",
     "leaf_colophospermum.png"
@@ -9070,8 +9276,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides quercus_suber.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_quercus_suber.png",
     "leaf_quercus_ilex.png"
@@ -9112,8 +9319,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides tectona_grandis.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_tectona.png",
     "leaf_tectona.png"
@@ -9152,8 +9360,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides tectona_grandis_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_tectona.png",
     "leaf_tectona.png"
@@ -9186,8 +9395,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_durio.png",
     "leaf_durio.png"
@@ -9227,8 +9437,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_durio.png",
     "leaf_durio.png"
@@ -9273,8 +9484,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides artocarpus_altilis.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_artocarpus_altilis.png",
     "leaf_artocarpus_altilis.png"
@@ -9316,8 +9528,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides artocarpus_heterophyllus.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_artocarpus_heterophyllus.png",
     "leaf_artocarpus_heterophyllus.png"
@@ -9363,8 +9576,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides cassia_fistula.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cassia.png",
     "leaf_cassia.png"
@@ -9408,8 +9622,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides combretum_imberbe.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_combretum.png",
     "leaf_combretum.png"
@@ -9448,8 +9663,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides cyrtophyllum_fragrans.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cyrtophyllum.png",
     "leaf_cyrtophyllum.png"
@@ -9490,8 +9706,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides embothrium_coccineum.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_embothrium.png",
     "leaf_embothrium.png"
@@ -9532,8 +9749,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ficus_sycomorus.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_ficus_sycomorus.png",
     "leaf_ficus_sycomorus.png"
@@ -9568,8 +9786,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_garcinia.png",
     "leaf_garcinia.png"
@@ -9620,8 +9839,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides khaya_senegalensis.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_khaya.png",
     "leaf_khaya.png"
@@ -9660,8 +9880,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides macadamia_integrifolia.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_macadamia.png",
     "leaf_macadamia.png"
@@ -9701,8 +9922,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides paubrasilia_echinata.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_paubrasilia.png",
     "leaf_paubrasilia.png"
@@ -9727,8 +9949,9 @@
    "genus": "Pinus",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -9767,8 +9990,9 @@
    "genus": "Pinus",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -9800,8 +10024,9 @@
    "genus": "Pinus",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -9835,8 +10060,9 @@
    "genus": "Pinus",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -9888,8 +10114,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides pterocarpus_indicus.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pterocarpus.png",
     "leaf_pterocarpus.png"
@@ -9927,8 +10154,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides shorea_robusta.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_shorea_robusta.png",
     "leaf_shorea_robusta.png"
@@ -10746,8 +10974,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides styphnolobium_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_styphnolobium.png",
     "leaf_styphnolobium.png"
@@ -10783,8 +11012,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides styphnolobium_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_styphnolobium.png",
     "leaf_styphnolobium.png"
@@ -10822,8 +11052,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides koelreuteria_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_koelreuteria.png",
     "leaf_koelreuteria.png"
@@ -10858,8 +11089,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides koelreuteria_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_koelreuteria.png",
     "leaf_koelreuteria.png"
@@ -10882,8 +11114,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cinnamomum.png",
     "leaf_cinnamomum.png"
@@ -10918,8 +11151,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_cinnamomum.png",
     "leaf_cinnamomum.png"
@@ -10949,8 +11183,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_persea.png",
     "leaf_persea.png"
@@ -10986,8 +11221,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_persea.png",
     "leaf_persea.png"
@@ -11019,8 +11255,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_zelkova.png",
     "leaf_zelkova.png"
@@ -11060,8 +11297,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_zelkova.png",
     "leaf_zelkova.png"
@@ -11090,8 +11328,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_chamaecyparis.png",
     "leaf_chamaecyparis.png"
@@ -11129,8 +11368,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_chamaecyparis.png",
     "leaf_chamaecyparis.png"
@@ -11164,8 +11404,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_larix.png",
     "leaf_larix.png"
@@ -11209,8 +11450,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_larix.png",
     "leaf_larix.png"
@@ -11241,8 +11483,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_metasequoia.png",
     "leaf_metasequoia.png"
@@ -11279,8 +11522,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_metasequoia.png",
     "leaf_metasequoia.png"
@@ -11325,8 +11569,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides paulownia_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_paulownia.png",
     "leaf_paulownia.png"
@@ -11359,8 +11604,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides paulownia_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_paulownia.png",
     "leaf_paulownia.png"
@@ -11403,8 +11649,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides pterocarya_medium.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pterocarya.png",
     "leaf_pterocarya.png"
@@ -11437,8 +11684,9 @@
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides pterocarya_small.json",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_pterocarya.png",
     "leaf_pterocarya.png"
@@ -11461,8 +11709,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_azadirachta.png",
     "leaf_azadirachta.png"
@@ -11495,8 +11744,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_azadirachta.png",
     "leaf_azadirachta.png"
@@ -11526,8 +11776,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_tipuana.png",
     "leaf_tipuana.png"
@@ -11566,8 +11817,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_tipuana.png",
     "leaf_tipuana.png"
@@ -11596,8 +11848,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_lophostemon.png",
     "leaf_lophostemon.png"
@@ -11631,8 +11884,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_lophostemon.png",
     "leaf_lophostemon.png"
@@ -11652,8 +11906,9 @@
    "family": "Nothofagaceae",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "species": [
     "Nothofagus",
@@ -11707,8 +11962,9 @@
    "family": "Nothofagaceae",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "species": [
     "Nothofagus antarctica",
@@ -11754,8 +12010,9 @@
    "family": "Myrtaceae",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "form": "small_multistem",
    "season": [
@@ -11790,8 +12047,9 @@
    "family": "Myrtaceae",
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "form": "small_multistem",
    "season": [
@@ -11826,8 +12084,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_maytenus.png",
     "leaf_maytenus.png"
@@ -11861,8 +12120,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_maytenus.png",
     "leaf_maytenus.png"
@@ -11891,8 +12151,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_parrotia.png",
     "leaf_parrotia.png"
@@ -11925,8 +12186,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_parrotia.png",
     "leaf_parrotia.png"
@@ -11955,8 +12217,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_quillaja.png",
     "leaf_quillaja.png"
@@ -11987,8 +12250,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "textures": [
     "bark_quillaja.png",
     "leaf_quillaja.png"
@@ -14149,8 +14413,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 19992,
@@ -14192,8 +14457,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 11520,
@@ -14236,8 +14502,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 18480,
@@ -14279,8 +14546,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 10160,
@@ -14337,8 +14605,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "added_in": "1.42.0"
   },
@@ -14378,8 +14647,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "added_in": "1.42.0"
   },
@@ -14412,8 +14682,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "added_in": "1.42.0"
   },
@@ -14447,8 +14718,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "added_in": "1.42.0"
   },
@@ -14464,8 +14736,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_angophora.png",
@@ -14501,8 +14774,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_angophora_hispida.png",
@@ -14536,8 +14810,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_toona.png",
@@ -14572,8 +14847,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "textures": [
     "bark_toona.png",
@@ -14604,8 +14880,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -14638,8 +14915,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -14670,8 +14948,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -14707,8 +14986,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "season": [
     "leaf_on"
@@ -14758,8 +15038,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 19762,
@@ -14800,8 +15081,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 11284,
@@ -14845,8 +15127,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 15768,
@@ -14886,8 +15169,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 7872,
@@ -14931,8 +15215,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 18930,
@@ -14978,8 +15263,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 11496,
@@ -15022,8 +15308,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 19536,
@@ -15061,8 +15348,9 @@
    ],
    "source": "ez-tree",
    "seed": 12345,
-   "licence": "MIT",
-   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "_measured": {
     "triangles": 10900,
