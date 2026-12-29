@@ -1,6 +1,6 @@
 # ADR 0150: one combined change to the output fields for v1.0
 
-- **Status:** proposed. It waits for the owner's approval (CLAUDE.md: after M9, changes to the output contract, plan §5.4–5.6, need the owner's yes).
+- **Status:** accepted. The owner, hub #65, 13:34Z 29 December 2026: "ADR 150 approved."
 - **Date:** 30 December 2026
 
 ## Context
