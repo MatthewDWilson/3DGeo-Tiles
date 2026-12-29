@@ -2983,7 +2983,7 @@ Results from version 0.260.2, both sites built without their official buildings 
 
 #### Terrain scored against LiDAR ground
 
-`scripts/evaluate/score_terrain.py` scores any terrain raster at any site ([ADR 0097](decisions/0097-br-utm21-no-lidar.md), last amendment). Every candidate is warped to the reference's 1 m grid, and EGM2008 heights are converted to the region's height system through both geoid grids. A missing grid stops the run. The error is candidate minus LiDAR ground, on the cells that every candidate and the reference share, as 1 m cells and as means over 30 m blocks.
+`scripts/evaluate/score_terrain.py` scores any terrain raster at any site ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), last amendment). Every candidate is warped to the reference's 1 m grid, and EGM2008 heights are converted to the region's height system through both geoid grids. A missing grid stops the run. The error is candidate minus LiDAR ground, on the cells that every candidate and the reference share, as 1 m cells and as means over 30 m blocks.
 
 Under forest (LiDAR canopy of at least 10 m), 1 m cells, median / RMSE in metres:
 
