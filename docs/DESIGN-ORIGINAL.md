@@ -1,4 +1,6 @@
 # 3DGeo-Tiles: Open 3D Geospatial Environment Pipeline
+
+> **History.** The first design, from before any code was written. Where it differs from [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) or a [decision record](decisions/README.md), those win. For how the software works now, see [ARCHITECTURE.md](ARCHITECTURE.md).
 ## Technical design document
 
 **Status:** Draft for technical review  

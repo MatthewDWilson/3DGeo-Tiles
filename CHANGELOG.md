@@ -2,6 +2,20 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.260.6] — 2026-12-30
+- **Building style freeze record** (V1 plan, styles): `docs/reference/building-styles/freeze/` lists every one of the 262 style packs with its version, confidence, look counts, lock digest and the photo colour checks that cover it, written by `scripts/catalogue/building_freeze.py` and kept in step with the library by a unit test. All 128 country packs have been photo-checked; 22 of the 134 regional packs have (China, India, New Zealand, the South Aegean). The README sets out what the freeze allows and proposes the order of the regional photo checks, Switzerland first. No pack changes.
+
+## [0.260.5] — 2026-12-29
+
+- Documentation: `docs/STATUS.md` is a short, current page again: plan items, questions waiting for the owner, known problems and a section per agent. The old log and three finished documents are in `docs/history/`.
+
+## [0.260.4] — 2026-12-30
+
+- Docs: the v1.0 plan (`docs/V1-PLAN.md`), rewritten from the owner's v1.0 work plan and the agents' replies, and approved by the owner (hub #65, 29 December): build from an outline (GEDTM30, datums, the source catalogue), species and low plants from land cover, models fetched from 3DGeo-Flora, one combined change to the output fields, a provenance graph with a viewer, validation (building and terrain scoring, forest sites, the input-removal experiment), then more 0.x releases and `v1.0-rc.1`. ADR 0150 (accepted): the v1.0 output fields in one change.
+
+## [0.260.3] — 2026-12-30
+- **Tree catalogue licences:** the 288 exported EZ-Tree models are now labelled `CC-BY-4.0`, with the credit "geometry generated with EZ-Tree (MIT); notice kept", matching their 3DGeo-Flora release. They were labelled `MIT`, which is the generator's licence. The licence text inside built products follows with the ADR 0149 credits.
+
 ## [0.260.2] — 2026-12-29
 
 - Documentation: the country and 3D building tables that four reference pages link to are now in the repository (`docs/reference/data/`). They had been left out, because git ignored every `data/` folder.
