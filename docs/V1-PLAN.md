@@ -40,7 +40,8 @@
 | **V10** | **Web page,** built last, on the frozen API, in time for the paper. | to be decided | | V6 |
 
 **Bug fixes before the single rebuild** (they change default products, so they merge before V4's builds):
-- the party-wall and thin-storey windows fix (review);
+- the party-wall and thin-storey windows fix, including the tops of walls cutting window rows if procgen agrees (review);
+- #327 suggestions 2 and 3: porches through fences or into roads, and doors the colour of their wall (procgen);
 - #321: the modelled ground keeps a mound under very large buildings (coordinator);
 - #322: template buildings never get a door, so they get no porch or balcony either (coordinator with procgen);
 - hillshade lit from the southern-hemisphere direction at northern sites (coordinator);
