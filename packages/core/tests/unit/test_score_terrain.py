@@ -106,7 +106,7 @@ def test_a_raster_keeps_its_own_scale(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("projected", "lon", "lat", "step"),
     [("EPSG:6347", -73.25, 44.5, 1.13), ("EPSG:2959", -75.68, 45.45, 1.11),
-     ("EPSG:2193", 172.6, -43.5, 0.0)],
+     ("EPSG:6339", -122.19, 44.22, 0.40), ("EPSG:2193", 172.6, -43.5, 0.0)],
 )  # fmt: skip
 def test_nad83_heights_are_above_the_global_ones(projected, lon, lat, step, monkeypatch) -> None:
     monkeypatch.setattr(crs, "horizontal_crs", lambda: projected)

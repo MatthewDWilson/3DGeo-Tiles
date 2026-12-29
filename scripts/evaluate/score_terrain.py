@@ -137,8 +137,9 @@ def grid_of(path: Path) -> Grid:
 def ellipsoid_step(lon: np.ndarray, lat: np.ndarray) -> np.ndarray:
     """The region's ellipsoidal height minus the global (ITRF) one.
 
-    NAD83 is not centred on the Earth as ITRF is: its heights in North America are 0.9 to
-    1.3 m greater, and the geoid grids there are made for it. PROJ treats NAD83 to WGS 84
+    NAD83 is not centred on the Earth as ITRF is, and the geoid grids of North America are
+    made for it. Its heights are 1.13 m greater at Burlington, 0.92 m at Tucson and 0.40 m
+    in Oregon; in Alaska the sign turns. PROJ treats NAD83 to WGS 84
     as no change, so the step is taken here, from its NAD83(2011) to ITRF2014 operation
     (NAD83(CSRS) is the same frame to a few centimetres). The other regions' datums follow
     ITRF within about a decimetre: no step."""
@@ -148,7 +149,9 @@ def ellipsoid_step(lon: np.ndarray, lat: np.ndarray) -> np.ndarray:
     zero = np.zeros_like(lon)
     _, _, h, _ = to_itrf.transform(lon, lat, zero, zero + 2010.0, errcheck=True)
     step = -np.asarray(h)
-    if not (np.isfinite(step).all() and step.min() > 0.5 and step.max() < 2.0):
+    if "Ballpark" in to_itrf.description:
+        raise crs.GeoidGridError(f"PROJ has no real NAD83 step here: {to_itrf.description}")
+    if not (np.isfinite(step).all() and np.abs(step).max() < 2.0):
         raise crs.GeoidGridError(f"implausible NAD83 step: {step.min()} to {step.max()} m")
     return step
 
