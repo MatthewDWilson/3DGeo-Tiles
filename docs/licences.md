@@ -59,26 +59,19 @@ vegetation:
 Without `licence_terms`, free-text licences are treated as unrestricted, so check
 the terms of anything you add.
 
-### GUTI (urban tree species, non-commercial)
+## Tree species from open city inventories
 
-The Global Urban Tree Inventory (Ossola et al. 2020, *Global Ecology and Biogeography*)
-lists the tree species recorded in 473 cities. It is **CC BY-NC 4.0**, so a product
-built with it is non-commercial. With OpenStreetMap or Overture data, its overall licence is
-`ODbL-1.0 AND CC-BY-NC-4.0`. To use it:
+`3dgeo-tiles species-priors` gives your site the genus and species mix of the nearest city with an open tree inventory ([seasons.md](seasons.md#species-from-open-data)). The licences to follow are those of the inventories themselves:
 
-1. **Download it:** get the spreadsheet from figshare
-   (doi:10.6084/m9.figshare.12062634.v1, `Appendix 3_GUTI_v1.0-GEB_4.07.20_FULL.xlsx`).
-2. **Write a species-area file for your AOI:**
+- **Sources:** 79 datasets from 74 cities, each published under CC BY, CC0, a public domain mark or a government licence that asks only for credit. [ATTRIBUTION.md](reference/species-priors/ATTRIBUTION.md) lists them all.
+- **Credit:** the command writes the credit for the inventories behind your city into the config it prints. The build then puts it in the product's `ATTRIBUTION.md`.
+- **No inventory nearby:** `--layer gbif` uses species records from GBIF instead (CC0 and CC BY 4.0), credited with GBIF's own citation.
 
-   ```bash
-   pixi run python scripts/guti_species_areas.py --xlsx <the .xlsx> \
-       --aoi aois/christchurch-central.geojson --out ~/chc-guti.geojson
-   ```
+**The Global Urban Tree Inventory (GUTI)** is cited here, not used as a source. Its list of data sources helped us find which cities publish tree data. We then went to each publisher, checked the licence and took the data from there. None of GUTI's own data is in these tables.
 
-   - **Which city:** the script picks the GUTI city nearest the AOI (within 50 km; name another with `--city`).
-   - **Weights:** each species is weighted by how many GUTI cities it is recorded in.
-   - **The config:** it prints the config to add.
-3. **Build with that config:** the build asks you to accept CC-BY-NC-4.0, or pass `--accept-licence CC-BY-NC-4.0`.
+> Ossola, A., Hoeppner, M. J., Burley, H. M., Gallagher, R. V., Beaumont, L. J. and Leishman, M. R. (2020). The Global Urban Tree Inventory: A database of the diverse tree flora that inhabits the world's cities. *Global Ecology and Biogeography* 29(11), 1907–1914. [doi:10.1111/geb.13169](https://doi.org/10.1111/geb.13169)
+
+A separate script, `scripts/guti_species_areas.py`, can read a copy of GUTI that you download yourself. No product uses it unless you run it. GUTI is CC BY-NC 4.0, so the [licence gate](#sources-with-restricted-licences) then asks you to accept that licence, and the product is non-commercial.
 
 ## Generated assets (workstream H)
 
