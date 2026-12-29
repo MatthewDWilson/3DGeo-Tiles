@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.256.1] — 2026-12-29
+
+- Building style library 0.46.1: the South-East Türkiye pack (`tur-southeast` 0.1.1) now includes the Diyarbakır basalt courtyard house that 0.251.0 named but left out.
+
 ## [0.256.0] — 2026-12-29
 
 - Street objects in the wrong place (ADR 0112 amendment; the review agent's issue #305; opt-in keys only): give-way and stop signs and traffic signals never stand in a carriageway (they move back along their own road, else outwards, and are left out when no place is clear); a rule lamp moves to the road side of a footpath; a bus shelter across the edge of a raised footpath moves off it when a clear place is within 3 m; kerbside cars and parking strips keep 6 m clear of joining streets and bus stops (`corner_clear_m`, `stop_clear_m`, `stop_reach_m`, `corner_skip_classes`). Kaiapoi: signs and signals in a road 21 to 0, lamps in the middle third of a footpath 46 to 2, 828 m of 6,256 m of parking strip kept clear. Default products are unchanged.
