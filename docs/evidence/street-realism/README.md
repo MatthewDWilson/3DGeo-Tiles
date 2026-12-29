@@ -295,6 +295,10 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Doors and porches, before and after](porches/doors-corrected.jpg)
 
+- `porches/fences-doors.jpg`: the review agent's points on #327 (ADR 0143 amendment of 30 December 2026). Five views at Kaiapoi in the Canterbury pack, left main (0.260.8), right with the change: two porches that had a fence through them, and three doors that were almost the colour of their wall. Built on the development workstation on 30 December 2026; validator 0 errors, 0 warnings; rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Fences and doors, before and after](porches/fences-doors.jpg)
+
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 
 - `groundcover/pairs.jpg`: five views, each without and with tufts. Kaiapoi (a river edge, grassland, and scrub from 8 m), Christchurch 500 m (a river edge) and Porirua (a wetland).

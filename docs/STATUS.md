@@ -57,6 +57,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Workstream H, street-level realism (`procgen`)
 - **Leads:** V2, and the building-front fixes in #327.
+- **Under way:** the #327 fixes (ADR 0143 amendment): a porch keeps out of the carriageway, no fence runs through a porch, and a door too close in colour to its wall takes another. Kaiapoi, Canterbury pack, main against the change: doors closer than 15 to their wall 573 to 2 of 4,642; 96 fence lines cut (213 m); validator 0 errors and 0 warnings for both. Default products change (door colours), so it waits for the owner's look.
 - **Parked:** #310, shrubs on open ground. It returns as part of V3s.
 
 ### Workstream I, regional building styles (`styles`)

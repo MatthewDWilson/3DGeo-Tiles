@@ -778,6 +778,13 @@ The review agent's audit of Kaiapoi (issue #305) counted objects against the roa
 - **Limitation:** the cost at Kaiapoi is +9% on the buildings layer (22.8 MB to 24.8 MB), +1.7% on the whole product and +13% building triangles over all detail levels; the heaviest tile is unchanged. A wall under a single slope is plain above its low end.
 - **Limitation:** default products are unchanged; the rule is on only with a style pack.
 
+### Porches, fences and door colours (ADR 0143 amendment, 30 December 2026)
+
+- **What it does:** a porch keeps out of the carriageway; the piece of a fence under a porch is left out; a door almost the colour of its wall takes another colour of its palette.
+- **Pictures** (`docs/evidence/street-realism/porches/fences-doors.jpg`, Kaiapoi, Canterbury pack): in rows 1 and 2 the fence that stood between the posts and the door has a gap as wide as the porch. In rows 3 to 5 a door that could not be seen (black on black, white on off-white) is now white or brown and plain to see.
+- **Numbers:** doors closer than 15 to their wall, 573 to 2 of 4,642; 96 fence lines cut, 213 m; 4 porches that stood in a road are left out.
+- **Limits:** the fence gap is only as wide as the porch; a porch in a road is left out, not moved; 15 is a judgement.
+
 ### Porches at the door (ADR 0143)
 
 - **What it does:** where a style pack's look names a canopy, porch, veranda or arcade, the building gets one on its door face: a flat slab, on posts or piers except for a canopy.
