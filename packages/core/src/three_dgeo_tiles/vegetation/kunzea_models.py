@@ -83,17 +83,23 @@ class Form:
 FORMS: dict[str, Form] = {
     "kanuka": Form(
         12.0, 4.5, 0.42, 0.68, 2.3, 4, 0.13, (5.0, 17.0), 150, 17, 0.8, (0.72, 0.5), 0.5,
-        700, 0.42, "kanuka",
+        900, 0.42, "kanuka",
     ),
     "kanuka_young": Form(
         5.0, 1.25, 0.14, 0.42, 1.45, 2, 0.05, (2.0, 8.0), 105, 16, 0.32, (0.4, 0.27), 0.7,
-        300, 0.27, "kanuka",
+        380, 0.36, "kanuka",
     ),
     "manuka": Form(
         4.0, 1.3, 0.16, 0.55, 1.9, 5, 0.04, (6.0, 20.0), 105, 16, 0.33, (0.35, 0.24), 0.65,
-        320, 0.2, "manuka",
+        420, 0.2, "manuka",
     ),
 }  # fmt: skip
+#: Flower widths in millimetres: the true range (K; M), and the mean as drawn at the form's
+#: own height. The owner's limit is 1.5 times life size (hub #65, 29 December 2026).
+FLOWER_MM: dict[str, tuple[float, float]] = {"kanuka": (4.3, 12.0), "manuka": (10.0, 20.0)}
+FLOWER_DRAWN_MM: dict[str, float] = {"kanuka": 12.0, "manuka": 22.0}
+#: How much a card, and a flower on it, may differ from the mean.
+FLOWER_SPREAD = (0.2, 0.12)
 SEEDS: dict[str, int] = {"kanuka": 611, "kanuka_young": 612, "manuka": 613}
 
 
@@ -226,7 +232,7 @@ def tree(name: str) -> Model:
         face = _unit(p - core + _unit(rng.normal(size=3)) * 0.6 * f.radius)
         across = _unit(np.cross(face, along))
         up = np.cross(across, face)
-        s = f.flower_m * rng.uniform(0.8, 1.2)
+        s = f.flower_m * rng.uniform(1.0 - FLOWER_SPREAD[0], 1.0 + FLOWER_SPREAD[0])
         _spray(
             b, f"flower_{f.kind}", p - up * s / 2 + normal * 0.25 * s, up, across, (s, s), normal
         )
@@ -309,9 +315,9 @@ def _leaf_card(kind: str) -> bytes:
 
 @cache
 def _flower_card(kind: str) -> bytes:
-    """White five-petalled flowers with a red centre: kānuka's small ones in clusters,
-    mānuka's larger ones singly. On the tree they are two to three times their true size, or
-    they would be lost at a few metres."""
+    """White five-petalled flowers with a red centre: kānuka's small ones in clusters of up
+    to 30, mānuka's larger ones singly. At most 1.5 times life size on the tree
+    (:data:`FLOWER_DRAWN_MM`), and many, so that they still show from a few metres."""
     from PIL import Image, ImageDraw
 
     from three_dgeo_tiles.vegetation.shrub_models import _petal
@@ -322,16 +328,19 @@ def _flower_card(kind: str) -> bytes:
     im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     spots: list[tuple[float, float]] = []
-    n = 9 if many else 13
+    n = 24 if many else 30
     for k in range(n):
-        r, a = 0.36 * s * math.sqrt((k + 0.5) / n), k * _GOLDEN
+        r, a = 0.41 * s * math.sqrt((k + 0.5) / n), k * _GOLDEN
         x, y = s / 2 + r * math.cos(a), s / 2 + r * math.sin(a)
-        for _ in range(15 if many else 1):
-            j = rng.normal(size=2) * (42.0 if many else 26.0)
-            spots.append((x + float(j[0]), y + float(j[1])))
-    size = 33.0 if many else 84.0
+        for i in range(28 if many else 1):  # a cluster is flat and nearly closed
+            q = 62.0 * math.sqrt((i + 0.5) / 28) if many else 0.0
+            j = rng.normal(size=2) * (6.0 if many else 16.0)
+            b = i * _GOLDEN
+            spots.append((x + q * math.cos(b) + float(j[0]), y + q * math.sin(b) + float(j[1])))
+    # half a flower's width in texels of the drawing
+    size = FLOWER_DRAWN_MM[kind] / 2000.0 / FORMS[kind].flower_m * s
     for x, y in spots:
-        a0, big = rng.uniform(0, 6.3), rng.uniform(0.85, 1.15)
+        a0, big = rng.uniform(0, 6.3), rng.uniform(1.0 - FLOWER_SPREAD[1], 1.0 + FLOWER_SPREAD[1])
         v = int(rng.uniform(232, 252))
         for p in range(5):
             _petal(d, x, y, a0 + p * 2 * math.pi / 5, size * big, size * 0.86 * big, 0.62,

@@ -26,9 +26,11 @@ def test_budget_materials_and_mesh(name: str) -> None:
     m, kind = km.MODELS[name](), km.FORMS[name].kind
     assert m.name == name
     assert inst.budget_status(m.triangles, SIZES[name]) == "ok", m.triangles
-    lo, hi = m.bounds
-    assert lo[1] == pytest.approx(0.0, abs=1e-4)
-    assert hi[1] == pytest.approx(inst.REF_HEIGHT_M, abs=1e-3)
+    # the height is the tree's without its flowers, which may stand a little above it
+    tree = np.concatenate([_points(m, "bark"), _points(m, "leaves")])
+    assert tree[:, 1].min() == pytest.approx(0.0, abs=1e-4)
+    assert tree[:, 1].max() == pytest.approx(inst.REF_HEIGHT_M, abs=1e-3)
+    assert m.bounds[1][1] < 1.03 * inst.REF_HEIGHT_M
     assert {q.name for q in m.parts} == {f"bark_{kind}", f"flower_{kind}", f"leaves_{kind}"}
     for q in m.parts:
         assert np.isfinite(q.positions).all() and q.indices.max() < len(q.positions)
@@ -79,3 +81,13 @@ def test_white_flowers_in_the_new_zealand_summer_only() -> None:
         assert ph.blossom_weight(165, site, profile) == 0.0  # 14 June
     assert ph.blossom_profile_of("Kunzea robusta") == "kunzea"
     assert ph.blossom_profile_of("Leptospermum scoparium") == "leptospermum"
+
+
+@pytest.mark.parametrize("name", sorted(SIZES))
+def test_flowers_are_at_most_half_as_large_again_as_life(name: str) -> None:
+    """The owner's limit (hub #65, 29 December 2026), at the height the form is drawn for."""
+    kind = km.FORMS[name].kind
+    low, high = km.FLOWER_MM[kind]
+    drawn = km.FLOWER_DRAWN_MM[kind] * km.FORMS[name].flower_m / km.FORMS[kind].flower_m
+    assert drawn <= 1.5 * (low + high) / 2
+    assert drawn * (1 + km.FLOWER_SPREAD[0]) * (1 + km.FLOWER_SPREAD[1]) <= 1.5 * high
