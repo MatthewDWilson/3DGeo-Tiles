@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.260.9] — 2026-12-30
+
+- **Building scores (V5a of the v1.0 plan):** `scripts/evaluate/score_buildings.py` compares a product's buildings with an official 3D building model that the product did not use: share found, extra buildings, height and roof error, by size and by how each was made. First results, without the official buildings: 96.8% found at Zurich and 94.7% at Luxembourg, with median height differences of +0.10 m and +0.34 m (`docs/METHODS.md` section 12). No change to the pipeline or to any product.
+
 ## [0.260.8] — 2026-12-30
 - **ADR 0151 (accepted): plant species from land cover** (V3s). It sets out:
   - one land map per site, from its own `landcover` stage, with four properties (land, origin, leaf type, leaf habit), filled from a national source, mapped land use, the Copernicus forest type and WorldCover in that order;
