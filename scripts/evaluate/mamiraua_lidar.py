@@ -10,6 +10,10 @@ reuses). The reference is one airborne strip:
   vertical CRS in the header. The zip is 35 GB, so get only the member, e.g. with HTTP
   range requests, into its own directory.
 
+**Class 2 in this file is every last return, not ground** (found 30 December 2026), so this
+script's figures compare the model with a surface that is partly canopy. Use
+``score_terrain.py --filter-ground`` for the ground; this one is kept to reproduce ADR 0097.
+
 The header has no vertical CRS. The returns over open water sit about 2 m above GLO-30's
 water level, as ellipsoidal heights would here (EGM2008 is +2.26 m above the ellipsoid at
 the transect, ``br-utm20``), so ``--z-shift-m 2.26`` brings them to the build's heights.

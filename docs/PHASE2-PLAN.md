@@ -1,5 +1,7 @@
 # 3DGeo-Tiles — Phase 2 development plan
 
+> **History.** Replaced on 30 December 2026 by [V1-PLAN.md](V1-PLAN.md), the only live plan, which holds what was left unfinished here. This page stays because decision records refer to its sections.
+
 **Date:** 16 December 2026 (drafted by Claude Code in the human's laptop session; added to the repository on 17 December 2026, Decisions batch 1, P2-2)
 **Baseline:** public repository `MatthewDWilson/3DGeo-Tiles` at 0.1.7–0.2.0. Milestones M0–M11 and release 0.1.0 are done; M12 (EDDIE) waits on an instance.
 **Inputs:**

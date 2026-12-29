@@ -415,6 +415,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "conifer2_models.py",
         "dryland_models.py",
         "pandanus_models.py",
+        "kunzea_models.py",
         "malaysia_models.py",
         "grass_models.py",
         "shrub_models.py",
@@ -1353,7 +1354,11 @@ def test_flower_needs_its_part_and_a_blossom_window(tmp_path: Path) -> None:
     assert grass <= inst.FLOWER_KINDS
     profiles = inst.flower_profiles()
     assert profiles["cassia_fistula"] == "cassia-fistula"
-    small = {k: v for k, v in profiles.items() if k != "cassia_fistula"}
+    # kānuka's and mānuka's white flowers (library 1.43.0), then the small plants
+    assert profiles["kanuka"] == profiles["kanuka_young"] == "kunzea"
+    assert profiles["manuka"] == "leptospermum"
+    trees = {"cassia_fistula", "kanuka", "kanuka_young", "manuka"}
+    small = {k: v for k, v in profiles.items() if k not in trees}
     assert all(v.startswith(("grass-", "shrub-")) for v in small.values())
     flower_mats = {k for k in inst.MATERIALS if k.startswith(inst.FLOWER_PREFIX)}
     assert flower_mats == {inst.FLOWER_PREFIX + k for k in shipped}
