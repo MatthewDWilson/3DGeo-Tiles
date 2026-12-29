@@ -113,3 +113,5 @@ Three sites, each built twice: without the key, and with `"parking": true` (the 
 - **More traffic lanes on a wide street.** This is what the marking rules did before on arterials. The photos show parking, not lanes.
 - **Finding painted bays in the orthophoto or the LiDAR intensity.** Possible on some surveys, but a second method to keep, and residential streets have no paint to find.
 - **Measuring each side first.** The two gutters are within 1 m of each other on 79% to 92% of measured street length, so the strip is right on most streets today. A road drawn with a separate offset on each side changes every stage that uses the road edge, and is left as its own piece of work.
+
+**Note, 29 December 2026:** the rule that keeps parking strips out of the wrong place (PR #307) is recorded in ADR 0112, amendment of 29 December 2026.
