@@ -14,7 +14,7 @@ It describes what the code writes at version 0.246.0. The binding contract is th
 
 ## The folder
 
-A build writes `<output>/<aoi_id>/<fingerprint>/`. The fingerprint is 16 hexadecimal digits that stand for the inputs, settings and code. A published product's content never changes. Building the same product again may rewrite its `qa/` folder.
+A build writes `<output>/<aoi_id>/<fingerprint>/`. The fingerprint is 16 hexadecimal digits that stand for the inputs, settings and code. Building with another version or git commit of the software therefore gives a new folder, even when the data and settings are the same. A published product's content never changes. Building the same product again may rewrite its `qa/` folder.
 
 `<output>/<aoi_id>/latest.json` names the newest product that passed QA: `{"aoi_id": "...", "product": "<fingerprint>"}`.
 
@@ -337,7 +337,7 @@ An empty `{}` means that there is nothing to record.
 | `kind` | `product` |
 | `aoi_id`, `aoi_sha256` | The area, and the checksum of its file |
 | `generator`, `software_version` | The software version |
-| `software_commit` | The git commit of the software. `+dirty` means that it had changes that weren't committed, and `unknown` that it didn't run from a git checkout |
+| `software_commit` | The git commit of the software. `+dirty` means that it had changes that weren't committed, and `unknown` that it didn't run from a git checkout. An installed copy can give the commit in `$THREEDGEO_SOFTWARE_COMMIT` |
 | `licence` | The overall licence of the product, and in `reason` the sources that led to it. See [licences.md](licences.md) |
 | `schema` | The metadata schema, `three_dgeo_tiles@1.4.0` |
 | `style_profile` | The style's `ref` and `sha256` |
@@ -348,7 +348,7 @@ An empty `{}` means that there is nothing to record.
 | `files` | The sha256 of each file, except the manifest and `qa/` |
 | `libraries`, `citymodel`, `output_licence` | Only with shared tree models, a city model, or a restricted licence |
 
-**`tileset.json`** at the top of the product repeats the main facts in `asset.extras`, so that a program that reads only the tiles has them: `licence`, `credits` (one line), `software_version`, `software_commit` and `product_id`.
+**`tileset.json`** at the top of the product repeats the main facts in `asset.extras`, so that a program that reads only the tiles has them: `licence` (the licence only, without the reason), `credits` (one line; the full credits are in `ATTRIBUTION.md`), `software_version`, `software_commit` and `product_id`.
 
 **`attribution.json`** lists each source in `sources`, with its `source_id`, `title`, `licence` and `attribution`. `licence` is the overall licence, as in the manifest. `assets` credits the photographs used as tree textures, if any. `output_licence` is there only when a source's licence restricts what you may do with the product. If it is, read it before you use or share the product.
 
