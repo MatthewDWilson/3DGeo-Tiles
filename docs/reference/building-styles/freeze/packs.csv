@@ -162,9 +162,9 @@ lbn-country,country,Lebanon,0.3.2,low,46,29,LBN.md;LBN-2.md,1d4b4706b3347afb1871
 lby-country,country,Libya,0.3.1,low,46,28,LBY.md,fe52ef4be070e5743cc3fad090d3d49d7a110593b6b16c65b8e18716b178c60e
 lka-country,country,Sri Lanka,0.4.0,medium,46,37,LKA.md,26f3613cd60b7ab233d03c8314f8be834aa979cf323c926eeb8a87d1f59260bc
 ltu-country,country,Lithuania,0.3.1,low,49,26,LTU.md,cc462fa5a3cb49797a39a614e1d7a0cd9238e162526c6d14dedbab2bb674dd98
-lux-capital,regional,Luxembourg City and its canton,0.1.1,low,52,7,,bd45a28e02c2277564eb4ede3330d90e67de7ee0c7fb1365a5d2dd0c9f6fa446
-lux-gutland-eislek,regional,"Gutland, Moselle and Éislek, Luxembourg",0.1.1,low,44,7,,77c75e72a6ce0bd8bb4d581adc6bc791068801ad1ad46f162941c9c179b465be
-lux-minett,regional,"Minett (Red Lands) industrial south, Luxembourg",0.1.1,low,49,11,,9594a99386483d0dae297b959eae0bac43a7c24d48c3ecbdc1aa66ea09b54c57
+lux-capital,regional,Luxembourg City and its canton,0.1.2,low,52,7,LUX-CAPITAL.md;LUX-NATIONAL.md,436a33e2beac1d94b76409743831fa6019c45f669a0b6da201753e9fc680ead6
+lux-gutland-eislek,regional,"Gutland, Moselle and Éislek, Luxembourg",0.1.2,low,44,7,LUX-GUTLAND-EISLEK.md;LUX-NATIONAL.md,804e8dd322a972c89aa135e3d801b9141b5805399ec301ab6388782146af5f8d
+lux-minett,regional,"Minett (Red Lands) industrial south, Luxembourg",0.1.2,low,49,11,LUX-MINETT.md;LUX-NATIONAL.md,488e086cc6451015559a7b4ad8e0b483fc62db3a0e155a533717257a1cd68f87
 lva-country,country,Latvia,0.3.1,medium,49,27,LVA.md,8715eeaca908a842b85e38d59efe190006aa9357ee86e07099b2496dc616a57c
 mar-country,country,Morocco,0.3.1,low,49,30,MAR.md,ac91e577574c1f1a21f6e29f66dc7a3f4f97cf4b22705a34359f9cc0d15d4987
 mda-country,country,Moldova,0.3.1,low,49,29,MDA.md,151d829281d4ac94e0902bcf85c4f3e10b344ca22d307f127d690487936959cb

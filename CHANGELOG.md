@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.261.6] — 2026-12-30
+- **Luxembourg building styles checked against photographs** (V1 plan, styles; building style library 0.46.3): the three Luxembourg regional packs and the national looks they share were checked against 120 Wikimedia Commons photos, 40 a region. Render adds yellow ochre and pink or salmon across the country, the Minett's rows add coral, tan and oxblood, brick reads more orange and sandstone yellower. Slate roofs are unchanged. Palettes only; notes in `docs/reference/building-styles/photos/LUX-*.md`, and the freeze record shows the three packs as checked.
+
 ## [0.261.5] — 2026-12-30
 
 - **Terrain from global data scored against LiDAR** (V1 plan, validation): `scripts/evaluate/score_terrain.py` scores any terrain raster against LiDAR ground, by land cover and slope. Products are unchanged.
