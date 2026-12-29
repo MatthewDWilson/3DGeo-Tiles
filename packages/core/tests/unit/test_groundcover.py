@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -250,7 +251,10 @@ def test_shrubs_stand_whole_on_their_land_and_clear_of_kerbs() -> None:
     cfg = place.settings(
         {
             "tufts": {"by_land": {}},
-            "shrubs": {"by_land": {"park": [shrub(), shrub(model="rose_bush", spacing_m=2.0)]}},
+            "shrubs": {
+                "edge_band_m": 0,
+                "by_land": {"park": [shrub(), shrub(model="rose_bush", spacing_m=2.0)]},
+            },
         }
     )["shrubs"]
     zones = {"park": SQUARE}
@@ -342,13 +346,14 @@ def test_shrubs_do_not_stand_inside_one_another() -> None:
         {
             "tufts": {"by_land": {}},
             "shrubs": {
+                "edge_band_m": 0,
                 "by_land": {
                     "garden": [
                         shrub(model="hebe_box", spacing_m=1.2, weight=0.35, clump="group"),
                         shrub(model="hydrangea", spacing_m=1.7, weight=0.25, clump="group"),
                         shrub(model="lavender", spacing_m=0.8, weight=0.3, clump="group"),
                     ]
-                }
+                },
             },
         }
     )["shrubs"]
@@ -388,3 +393,27 @@ def test_plants_keep_clear_of_a_road_and_a_stream_at_their_real_widths() -> None
     channel = {"stream": 3.0, "river": 8.0, "ditch": 1.5, "default": 2.0}
     assert stream_half_m("stream", channel) == 1.5 and stream_half_m("river", channel) == 4.0
     assert stream_half_m("ditch", channel) == 1.0 and stream_half_m(None, channel) == 1.0
+
+
+def test_shrubs_keep_to_the_edges_and_tufts_keep_clear_of_them() -> None:
+    """After the first Christchurch pictures: shrubs over a whole park lawn looked
+    dropped there, and tussocks stood inside them."""
+    known = shrub_entries()
+    radius = {n: float(m["size_m"]["radius"]) for n, m in known.items()}
+    spec = {"by_land": {"garden": [shrub(model="hebe_box", spacing_m=1.2, clump="group")]}}
+    cfg = place.settings({"tufts": {"by_land": {}}, "shrubs": spec})["shrubs"]
+    assert cfg["edge_band_m"] == 3.0
+    (g,) = place.place_shrubs({"garden": SQUARE}, cfg, hash_of, radius, set(), shapely.Polygon())
+    edge = shapely.distance(shapely.points(g.x, g.y), SQUARE.exterior)
+    assert len(g) > 20 and float(edge.max()) <= 3.0 + 1e-9
+    whole = place.settings({"tufts": {"by_land": {}}, "shrubs": {**spec, "edge_band_m": 0}})
+    (w,) = place.place_shrubs(
+        {"garden": SQUARE}, whole["shrubs"], hash_of, radius, set(), shapely.Polygon()
+    )
+    assert len(w) > len(g)
+    assert float(shapely.distance(shapely.points(w.x, w.y), SQUARE.exterior).max()) > 3.0
+    # a tuft under a shrub goes, the others stay
+    tufts = replace(g, model="tussock_silver", x=g.x + 0.05, y=g.y)
+    far = replace(g, model="tussock_silver", x=g.x + 500.0, y=g.y)
+    kept, dropped = place.clear_of_shrubs([tufts, far], [g], radius)
+    assert dropped == len(g) and len(kept) == 1 and np.array_equal(kept[0].x, far.x)

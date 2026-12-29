@@ -24,7 +24,7 @@ from shapely.geometry.base import BaseGeometry
 PLACEMENT_VERSION = "2"  # 2: clear of each road's real width and each stream's drawn width
 #: Bump when the placement of shrubs changes. It enters the fingerprint only where a
 #: style sets ``groundcover.shrubs``.
-SHRUBS_VERSION = "1"
+SHRUBS_VERSION = "2"
 #: Shrubs that keep clear of kerbs and junctions whatever their size (thorns).
 SHRUBS_KEEP_CLEAR = frozenset({"rose_bush"})
 #: The zone beside water (not a land class): ``by_land`` may list it like one.
@@ -82,6 +82,7 @@ def settings(spec: Mapping[str, Any]) -> dict[str, Any]:
             "by_land": {k: [dict(e) for e in v] for k, v in (shrubs.get("by_land") or {}).items()},
             "max_per_tile": int(shrubs.get("max_per_tile", 80)),
             "spread": float(shrubs.get("spread", 0.8)),
+            "edge_band_m": float(shrubs.get("edge_band_m", 3.0)),
             "max_per_site": int(shrubs.get("max_per_site", 8_000)),
             "max_triangles_per_tile": int(shrubs.get("max_triangles_per_tile", 30_000)),
             "scale": tuple(float(v) for v in shrubs.get("scale", (0.85, 1.15))),
@@ -219,7 +220,13 @@ def place_shrubs(
     drawn in by the model's ``radius`` at the largest scale. The models of
     ``keep_clear`` (the tall ones, and those with thorns) also stay out of ``keep_out``
     (beside kerbs, at junctions). Shrubs use their own named streams, so adding them
-    moves no tuft."""
+    moves no tuft.
+
+    Shrubs are planted along the edges of their land, in a band ``edge_band_m`` wide
+    (beside the paths, buildings and roads that bound it), and the middle is left open:
+    over a whole park lawn they looked dropped there. A bed narrower than twice the
+    band is planted all over. 0 plants the whole zone."""
+    band = float(cfg.get("edge_band_m", 0.0))
     out: list[Tufts] = []
     for land in sorted(cfg["by_land"]):
         zone = zones.get(land)
@@ -228,6 +235,8 @@ def place_shrubs(
         for k, entry in enumerate(cfg["by_land"][land]):
             name = str(entry["model"])
             inner = zone.buffer(-float(radius[name]) * float(cfg["scale"][1]))
+            if band > 0:
+                inner = shapely.difference(inner, zone.buffer(-band))
             if inner.is_empty:
                 continue
             shapely.prepare(inner)
@@ -246,8 +255,11 @@ def spread_shrubs(
 
     Entries are scattered each on its own lattice, so in a bed many shrubs would stand
     deep in one another. Of two shrubs closer than ``share`` times their two radii
-    added together (each at its own scale), the one with the higher ``order`` goes.
-    They are taken in ``order``, so a shrub that has gone removes no other."""
+    added together (each at its own scale), the narrower one goes, and of two of one
+    width the one with the higher ``order``: a wide shrub meets more neighbours, so on
+    ``order`` alone the large models all but vanished from a bed, and now the small ones
+    fill the gaps between them. They are taken widest first, so a shrub that has gone
+    removes no other."""
     n = sum(len(g) for g in groups)
     if n < 2 or share <= 0:
         return list(groups), 0
@@ -257,7 +269,7 @@ def spread_shrubs(
     order = np.concatenate([g.order for g in groups])
     # ties in ``order`` (never expected) fall back on the place, so the result is fixed
     rank = np.empty(n, dtype=np.int64)
-    rank[np.lexsort((y, x, order))] = np.arange(n)
+    rank[np.lexsort((y, x, order, -np.round(r, 6)))] = np.arange(n)
     pts = shapely.points(x, y)
     a, b = shapely.STRtree(pts).query(pts, predicate="dwithin", distance=2 * share * float(r.max()))
     close = (a != b) & (np.hypot(x[a] - x[b], y[a] - y[b]) < share * (r[a] + r[b]))
@@ -278,6 +290,29 @@ def spread_shrubs(
         if keep.any():
             out.append(g.take(keep))
     return out, int(gone.sum())
+
+
+def clear_of_shrubs(
+    groups: Sequence[Tufts], shrubs: Sequence[Tufts], radius: Mapping[str, float]
+) -> tuple[list[Tufts], int]:
+    """The tufts without those that stand under a shrub (within its radius at its
+    scale), and how many went."""
+    if not groups or not shrubs:
+        return list(groups), 0
+    sx = np.concatenate([g.x for g in shrubs])
+    sy = np.concatenate([g.y for g in shrubs])
+    sr = np.concatenate([g.scale * float(radius[g.model]) for g in shrubs])
+    tree = shapely.STRtree(shapely.points(sx, sy))
+    out, dropped = [], 0
+    for g in groups:
+        t, k = tree.query(shapely.points(g.x, g.y), predicate="dwithin", distance=float(sr.max()))
+        under = np.zeros(len(g), dtype=bool)
+        hit = np.hypot(g.x[t] - sx[k], g.y[t] - sy[k]) < sr[k]
+        under[t[hit]] = True
+        dropped += int(under.sum())
+        if not under.all():
+            out.append(g.take(~under))
+    return out, dropped
 
 
 def thin_site(groups: Sequence[Tufts], max_per_site: int) -> tuple[list[Tufts], int]:

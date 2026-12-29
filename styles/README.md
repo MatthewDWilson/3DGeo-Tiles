@@ -340,7 +340,9 @@ A `groundcover` section places grass, tussock and flax tufts for close views. **
 
 - **`by_land`:** as for tufts, with shrub models of the tree library. Name the model, not its `_low` version.
 - **Whole on its land:** a shrub stands only where its whole footprint fits on the land of its class, clear of buildings, streets, paths and water.
-- **Not inside one another:** of two shrubs closer than `spread` (0.8) times their two radii added together, one is left out.
+- **Along the edges:** shrubs are planted in a band `edge_band_m` (3 m) wide along the edges of their land, beside its paths, buildings and roads; the middle stays open. 0 plants the whole zone.
+- **Not inside one another:** of two shrubs closer than `spread` (0.8) times their two radii added together, the narrower one is left out.
+- **Tufts:** no tuft stands under a shrub.
 - **Kerbs and junctions:** tall shrubs, and shrubs with thorns (`rose_bush`), keep `tufts.tall_clear_m` from carriageways and `tufts.junction_clear_m` from junctions.
 - **Budgets:** `max_per_tile` (80), `max_triangles_per_tile` (30,000) and `max_per_site` (8,000), apart from the tufts' budgets.
 - **`far_share`** (0.15): the share of shrubs drawn in the leaf tile, with their low versions, to be seen from further off. The rest load from near, with the full model.
