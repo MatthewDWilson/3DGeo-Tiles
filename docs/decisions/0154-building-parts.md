@@ -27,7 +27,7 @@ The v1.0 plan asked for a spike and then a decision (item V2 (b)).
    | Emmendingen | 3 of 1,012 | 3.9% | no LiDAR |
    | Musina (7 km box) | 0 of 13,890 | 0% | no LiDAR |
 
-   Across whole sites the share of buildings is 0.04% to 1.2%. The 500 m square in central Christchurch is the densest case: 8.1% of its buildings.
+   Across whole sites the share of buildings is up to 1.2%; some sites have none (Kaiapoi, Burlington, Northland rural). The 500 m square in central Christchurch is the densest case: 8.1% of its buildings.
 3. **Where parts are common, LiDAR or an official model usually gives the shape already.** A building's shape comes from an official model first, then from LiDAR through roofer, and only then from the outline with one height. Parts could only improve the last case.
 4. **Some buildings with parts are still one block, even with LiDAR** (the review agent's count on #358). They are drawn as LoD1.2, one block at one height:
 
