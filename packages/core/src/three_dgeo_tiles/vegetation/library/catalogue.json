@@ -14381,6 +14381,112 @@
    "seed": 7,
    "height_m": 18
   },
+  "kanuka": {
+   "genus": "Kunzea",
+   "species": [
+    "Kunzea robusta",
+    "Kunzea ericoides",
+    "Kunzea serotina"
+   ],
+   "family": "Myrtaceae",
+   "form": "small_multistem",
+   "size": "medium",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.kunzea_models.tree('kanuka')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_kanuka.png",
+    "flower_kanuka.png",
+    "leaf_kanuka.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.nzpcn.org.nz/flora/species/kunzea-robusta/",
+    "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Kunzea_robusta.htm",
+    "https://tanestrees.org.nz/species-profiles/kanuka/"
+   ],
+   "added_in": "1.43.0",
+   "status": "own",
+   "seed": 611,
+   "height_m": 12
+  },
+  "kanuka_young": {
+   "genus": "Kunzea",
+   "species": [
+    "Kunzea robusta",
+    "Kunzea ericoides",
+    "Kunzea serotina"
+   ],
+   "family": "Myrtaceae",
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.kunzea_models.tree('kanuka_young')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_kanuka.png",
+    "flower_kanuka.png",
+    "leaf_kanuka.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.nzpcn.org.nz/flora/species/kunzea-robusta/",
+    "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Kunzea_robusta.htm",
+    "https://tanestrees.org.nz/species-profiles/kanuka/"
+   ],
+   "added_in": "1.43.0",
+   "status": "own",
+   "seed": 612,
+   "height_m": 5
+  },
+  "manuka": {
+   "genus": "Leptospermum",
+   "species": [
+    "Leptospermum scoparium"
+   ],
+   "family": "Myrtaceae",
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.kunzea_models.tree('manuka')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_manuka.png",
+    "flower_manuka.png",
+    "leaf_manuka.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.nzpcn.org.nz/flora/species/leptospermum-scoparium-var-scoparium/",
+    "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Leptospermum_scoparium.htm",
+    "https://floraseries.landcareresearch.co.nz/taxa/fce947ec-bbf0-459e-99c4-32da87f95376"
+   ],
+   "added_in": "1.43.0",
+   "status": "own",
+   "seed": 613,
+   "height_m": 4
+  },
   "diospyros_medium": {
    "genus": "Diospyros",
    "family": "Ebenaceae",

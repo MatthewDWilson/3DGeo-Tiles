@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.263.0] — 2026-12-30
+
+- **Kānuka and mānuka** (V1 plan, V3s): three generated tree models for New Zealand's native scrub, tree library 1.43.0. The owner approved them on hub #65 (29 December 2026), with flowers at most 1.5 times life size.
+  - `kanuka` for *Kunzea* from 6.5 m, `kanuka_young` below that, and `manuka` for *Leptospermum scoparium*, which also stands in for the other tea trees instead of the generic multistem.
+  - White flowers in season with the season slider: phenology profiles 1.9.0 add `kunzea` and `leptospermum`, dated from flowering observations in New Zealand on iNaturalist.
+  - No change to the output format.
+
 ## [0.262.1] — 2026-12-30
 
 ### Added
