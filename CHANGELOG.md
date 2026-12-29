@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.261.4] — 2026-12-30
+
+- Fix: supplied buildings read from 3D Tiles with ellipsoidal heights came out with infinite heights, because the height conversion was given projected coordinates instead of longitude and latitude. A conversion that fails now stops the build with an error. No current product used this path: Zurich and Luxembourg record sea-level heights.
+
 ## [0.261.2] — 2026-12-30
 - **Swiss building styles checked against photographs** (V1 plan, styles; building style library 0.46.2): the seven Swiss regional packs and the national Swiss looks they share were checked against 280 Wikimedia Commons photos, 40 a region. Clay-tile roofs now lean to weathered brown, render adds yellow ochre, peach and pink (most strongly in Ticino, the Jura and Romandie), and old timber is lighter on its sunlit side in the Alps. Palettes only; notes in `docs/reference/building-styles/photos/CHE-*.md`, and the freeze record (`docs/reference/building-styles/freeze/`) shows the seven packs as checked.
 
