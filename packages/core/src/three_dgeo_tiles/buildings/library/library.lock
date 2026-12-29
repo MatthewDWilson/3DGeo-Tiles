@@ -1,7 +1,7 @@
 {
  "files": {
-  "VERSION": "fd0ffde4149bd15f8b246e0625bad7ae9dee486ce63e9b87632f1457bae2c781",
-  "geography.json": "6419f2caa4af7543984d07efbbc968fc30230b40acf899d310cb99ae45fb1e05",
+  "VERSION": "b760182a94c463a8b4ee9fc2fce90723df5fa7cfa35413e9b3c80be53a649896",
+  "geography.json": "ae83ae42a8bafac98307b2bec5fa9e920cf2ccdb1c4a7e42f6b1d3e471520e87",
   "landmarks.json": "09507b85c55268557f7fa1662a65ddd1bf843494acde9e6cd8bd49821d623d00",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
@@ -240,7 +240,16 @@
   "packs/tjk-country.json": "be2336c13e842f63731e655680011417ebae7530fefef6b9b532e606572f514e",
   "packs/ton-country.json": "5fd6796a9d07d9d44962a9994094c3fcf624ac6adf027b78f35a8310e9c66ff7",
   "packs/tun-country.json": "e850e40661ffe4a56732d38241a66244e6460d7cf9f98d65f2843008b360d332",
+  "packs/tur-aegean.json": "116877065fa27b489ad366976668f6f2b757cd634f03823bfca2699138121092",
+  "packs/tur-central-anatolia.json": "af935bbce36d73609f22782af9eb903d4588471b2db32e39c813661f44c1689b",
   "packs/tur-country.json": "60a7f867c0d3c2a494e8500e7e891d6a07c75f7d97b27baa60cc649e4e957c88",
+  "packs/tur-east-anatolia.json": "636da0467de142819ed10b8fe72be370962d4d8c94b7d15db8c2ffd1b2b1970f",
+  "packs/tur-east-black-sea.json": "09c8735d0c09f14133fe09d2a02563673f5564b704bc6ffe9b6ce616e54f052b",
+  "packs/tur-istanbul.json": "7c3386514869bdb7e0b45f728be8f328b5a7f77b1064f2f35efe5963551f1456",
+  "packs/tur-marmara.json": "cb03903c436419833a74853cfde3403eff0f5c0de6a03425ca6a2c7f45b35e1f",
+  "packs/tur-mediterranean.json": "73641d8b244efdce68b1b691d9477cacbec188af1161f4c25a5bf526cda2e1c2",
+  "packs/tur-southeast.json": "468ca6eac5780b76368cd8290c0780c04bfd2c6f898cb9551ae283abdcce0135",
+  "packs/tur-west-black-sea.json": "ef70f6e3115cf13621f59ba5da7cb0ea1e1ddf08bd2aa788faee7065d5ed5470",
   "packs/twn-country.json": "6c8138393caf2db50b539f30f50238a9c4c9f0ff99b77e2d91798ab6009d7d64",
   "packs/tza-country.json": "1e1ed779872fc9b6c60e5b70e82fd9630ed9d11c2e0b88616a0b20a686b74484",
   "packs/uga-country.json": "5de3f55df56bbb333d047df7530d7332f61e4630c74c57d80aaf6069801595ef",
@@ -270,5 +279,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.45.0"
+ "version": "0.46.0"
 }

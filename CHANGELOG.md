@@ -2,13 +2,20 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.252.0] — 2026-12-29
+## [0.253.0] — 2026-12-29
 
 - Garden shrubs change with the seasons and look fuller on their own (tree library 1.40.0):
   - The two roses, the two hydrangeas and the guelder rose take autumn colours and drop to bare twigs in the season slider.
   - Fourteen shrubs no longer show a smooth dark core when they stand alone. They cost 100 to 306 triangles more each, up to 1,278.
   - In the slider, a shrub's leaves fall in pieces of about 6 cm, not a tree's 25 cm (`leaf_piece_m` in the plant's profile; phenology profiles 1.8.0). Trees are drawn as before.
   - No product places shrubs yet. Seasonal products list the new autumn dates in their table of profiles.
+
+## [0.251.0] — 2026-12-29
+
+- Nine Turkish regional building style packs (workstream I). Building style library 0.46.0:
+  - All 81 provinces in nine packs along the NUTS-1 regions, 269 new looks, from the `tur-country` looks recoloured and reweighted per region plus the regions' own looks (Ottoman timber houses, Cumalıkızık, Bodrum, Cappadocia, Safranbolu, the eastern Black Sea's stone-and-timber houses and serender granaries, earth-roofed plateau houses, Kars, Mardin and Diyarbakır).
+  - House storeys and apartment heights from TÜİK's 2021 Building and Dwelling Characteristics Survey province tables; wall and roof materials, roof forms and colours are judgement from planning rules and literature, not yet checked against photographs.
+  - `--style auto` now picks them by ISO 3166-2 province. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
 
 ## [0.250.0] — 2026-12-29
 - Fix: trees no longer stand in living streets. The vegetation stage's street surface left out `living_street`, like the layout's (ADR 0035), so 22 Kaiapoi trees stood 0.5 to 2.5 m inside one (review, #305). `street_surfaces` gains `also`, a set of minor classes to include, and the vegetation stage includes living streets at their own width. Vegetation `algorithm_version` 21.
