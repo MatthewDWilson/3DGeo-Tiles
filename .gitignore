@@ -8,6 +8,7 @@ config/sources/user.yml
 
 # --- Runtime data and outputs (live outside the repo or here, never committed) ---
 data/
+!docs/reference/data/
 work/
 build/
 *.laz

@@ -316,7 +316,7 @@ The initial repository defaults and POC profile are:
 
 ### 7.2.1 AOI and first acquisition
 
-The repository-root [aoi.geojson](aoi.geojson) is the authoritative POC boundary. It is a CRS84 lon/lat Polygon near Christchurch, with an extent of roughly 2.3 by 2.4 km (about 5.3 km²); preserve the polygon exactly. The OpenTopography collection bounds include this location. Stage 0 must verify intersecting LiDAR tiles from its tile index, Overture feature coverage, LINZ imagery STAC items, and optional elevation tiles. Use the full supplied AOI as the initial product; a processing halo may be added and must be clipped from publication.
+The repository-root [aoi.geojson](../aoi.geojson) is the authoritative POC boundary. It is a CRS84 lon/lat Polygon near Christchurch, with an extent of roughly 2.3 by 2.4 km (about 5.3 km²); preserve the polygon exactly. The OpenTopography collection bounds include this location. Stage 0 must verify intersecting LiDAR tiles from its tile index, Overture feature coverage, LINZ imagery STAC items, and optional elevation tiles. Use the full supplied AOI as the initial product; a processing halo may be added and must be clipped from publication.
 
 The POC includes on-demand source acquisition. A normal POC build resolves the checked-in nz-poc profile, acquires the required sources for aoi.geojson using configured credentials, writes a source lock/manifest, then processes them. A local-file source override must also support reproducing the build without network. Provider acquisition failures are explicit and must never silently substitute a different provider.
 

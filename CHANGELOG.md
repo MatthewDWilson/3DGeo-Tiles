@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.260.2] — 2026-12-29
+
+- Documentation: the country and 3D building tables that four reference pages link to are now in the repository (`docs/reference/data/`). They had been left out, because git ignored every `data/` folder.
+
 ## [0.260.1] — 2026-12-30
 - **Seasons guide:** points to the 3DGeo-Flora 1.42.0 download (241 MB, 381 MB unzipped), which matches this version's tree library. Re-checked on the Kaiapoi sample: the library check gives 0 errors, and the time-slider build passes QA in 70 seconds. The product is about 390 MB.
 
