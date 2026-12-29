@@ -35,8 +35,8 @@ console.log(JSON.stringify({ width: t.width, data: Array.from(t.typedArray) }));
 """
 
 
-def _rows(table: dict[str, Any]) -> list[tuple[list[int], list[int]]]:
-    """Each profile's texture rows 6 (blossom colour, strength) and 7 (its window)."""
+def _rows(table: dict[str, Any]) -> list[tuple[list[int], list[int], list[int]]]:
+    """Each profile's texture rows 6 (blossom colour, strength), 7 (its window) and 5 (flags)."""
     node = shutil.which("node")
     assert node, "node is part of the pixi environment"
     run = subprocess.run(
@@ -51,7 +51,7 @@ def _rows(table: dict[str, Any]) -> list[tuple[list[int], list[int]]]:
         at = (y * n + x) * 4
         return list(data[at : at + 4])
 
-    return [(texel(i, 6), texel(i, 7)) for i in range(n)]
+    return [(texel(i, 6), texel(i, 7), texel(i, 5)) for i in range(n)]
 
 
 def _drawn(day: int, site: ph.Site, colour: list[int], w: list[int]) -> float:
@@ -76,7 +76,7 @@ def test_every_window_is_drawn_as_python_computes_it(where: str) -> None:
     rows = _rows(ph.viewer_table(site, flowers=True))
     wrong = {
         pid: day
-        for pid, (colour, window) in zip(ph.profile_ids(), rows, strict=True)
+        for pid, (colour, window, _) in zip(ph.profile_ids(), rows, strict=True)
         for day in range(ph.YEAR)
         # the texture rounds the strength to a byte
         if abs(_drawn(day, site, colour, window) - ph.blossom_weight(day, site, pid)) > 0.5 / 255
@@ -92,3 +92,22 @@ def test_long_windows_are_covered() -> None:
         if (b := ph.profile(pid).get("blossom")) and max(abs(b["start"]), abs(b["end"])) > 127
     ]
     assert "grass-pampas" in long and "grass-marram" in long
+
+
+def test_leaves_fall_in_pieces_of_the_profile_s_size() -> None:
+    """Row 5's blue holds the pieces per metre where a profile says, and 0 for a tree."""
+    monthly, lat = SITES[sorted(SITES)[0]]
+    rows = _rows(ph.viewer_table(ph.site({"monthly_c": monthly}, lat)))
+    fine = {pid: r[2][2] for pid, r in zip(ph.profile_ids(), rows, strict=True) if r[2][2]}
+    assert fine == {
+        pid: round(1 / size)
+        for pid in ph.profile_ids()
+        if (size := ph.profile(pid).get("leaf_piece_m"))
+    }
+    # every shrub that drops its leaves is seen from close by
+    assert set(fine) == {
+        pid
+        for pid in ph.profile_ids()
+        if pid.startswith("shrub-") and ph.profile(pid)["habit"] == "deciduous"
+    }
+    assert all(4 < k < 256 for k in fine.values())

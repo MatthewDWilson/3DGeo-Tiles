@@ -66,6 +66,44 @@ def test_the_door_is_left_free() -> None:
     assert ((x.max(axis=1) <= 6.0 - clear + 1e-9) | (x.min(axis=1) >= 6.0 + clear - 1e-9)).all()
 
 
+def test_the_band_runs_up_to_a_door_drawn_on_its_wall() -> None:
+    """The review agent's points on #284 and #271: the door is no longer in the middle
+    of the mapped edge, and a glass door is wider; the band runs up to it as drawn."""
+    # the mapped edge's middle is at x = 2, but the door is drawn from 6.6 to 8.4
+    span = ((0.0, -1.0), 0.0, 6.6, 8.4)
+    tris, st = _make(door_edge=(1.5, 0.0, 2.5, 0.0), door_width_m=1.0, door_span=span)
+    assert st["stretches"] == 5
+    front = tris[np.abs(tris[..., 1]).max(axis=1) < 0.1]
+    x = front[..., 0]
+    lo, hi = 6.6 - plinth.DOOR_FRAME_M, 8.4 + plinth.DOOR_FRAME_M
+    assert ((x.max(axis=1) <= lo + 1e-9) | (x.min(axis=1) >= hi - 1e-9)).all()
+    assert x[x <= lo + 1e-9].max() == pytest.approx(lo) and x[
+        x >= hi - 1e-9
+    ].min() == pytest.approx(hi)
+    assert x.min() == pytest.approx(-plinth.PROUD_M)  # and under the mapped edge too
+    # a span that matches no face (another wall plane): the band is whole
+    _, st = _make(door_span=((0.0, -1.0), 3.0, 6.6, 8.4))
+    assert st["stretches"] == 4
+
+
+def test_a_door_on_a_wall_without_bays_is_left_free_too() -> None:
+    # a 1.4 m front has no window bay, so the door module leaves the door on the mapped
+    # edge; the band must still stop for it (before, it ran across the door)
+    walls = _box(1.4, 8.0, 6.0)
+    fit = w.fitted_wall_spans(walls, 0.0, 3.0, 3.0, cfg=w.DEFAULTS)
+    assert fit is not None and min(f.bays for f in fit.faces) == 0
+    spec = {"height_m": 0.7}
+    whole, _ = plinth.plinth_triangles(walls, 0.0, 3.0, 3.0, spec)
+    tris, _ = plinth.plinth_triangles(
+        walls, 0.0, 3.0, 3.0, spec, door_edge=(0.45, 0.0, 0.95, 0.0), door_width_m=0.5
+    )
+
+    def front(t: np.ndarray) -> np.ndarray:
+        return t[np.isclose(t[..., 1], -plinth.PROUD_M).all(axis=1)]  # the band's outer face
+
+    assert len(front(whole)) == 2 and not len(front(tris))
+
+
 def test_party_walls_and_faces_off_the_ground_get_none() -> None:
     _, st = _make(party=LineString([(12.0, 0.0), (12.0, 8.0)]))
     assert st["stretches"] == 3 and st["length_m"] == 32.0

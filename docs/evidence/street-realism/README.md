@@ -277,12 +277,23 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Eaves, before and after](eaves/pairs.jpg)
 
+## Gable ends (ADR 0146; 28 December 2026)
+
+- `gables/pairs.jpg`: five views at Kaiapoi in the Canterbury pack, with the rule off (left) and on (right), as built on 29 December 2026: no window is above the eaves, and the edges beside each cut are split so the walls do not crack. Rows 1 and 2 are large buildings, row 3 a two-storey gable end, rows 4 and 5 houses.
+- Products: built on the development workstation on 29 December 2026 from the branch `h18-gable-windows`, the left one with `buildings.walls.gable_plain: false` in a copy of the pipeline config. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Gable ends, before and after](gables/pairs.jpg)
+
 ## Porches (ADR 0143)
 
 - `porches/pairs.jpg`: four views at Christchurch 500 m in the Canterbury pack, without (left) and with (right) the porch renderer, with porches held to the entrance area. Row 1 is a veranda (12 m), rows 2 to 4 canopies over the door.
 - Products: built on the development workstation on 28 December 2026 from the branches `h12-balconies` (without) and `h14-porches` (with), rendered through the real viewer with `scripts/evaluate/street_views.py` from sampled ground heights.
 
 ![Porches, without and with](porches/pairs.jpg)
+
+- `porches/doors-corrected.jpg`: the owner's corrections (ADR 0143 amendment). Left 0.224.0; right corrected, built from the branch `h17-canopy-height` on 29 December 2026. Christchurch 500 m, Canterbury pack: row 1 a veranda with four posts and the door in the middle gap; rows 2, 4 and 5 canopies over glass double doors on glazed fronts; row 3 a door in plain wall on a punched front. Same site and pack, seen from in front of each door; validator 0 errors, 0 warnings.
+
+![Doors and porches, before and after](porches/doors-corrected.jpg)
 
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 

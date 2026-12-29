@@ -1,79 +1,79 @@
 {
-  "_note": "Golden rain tree, mature street or park tree (Koelreuteria paniculata at about 10 m; also K. bipinnata and K. elegans): EZ-Tree 'Oak Medium' (deciduous growth mode) with a short trunk (clear stem about 0.15 of the height, DBH about 0.032 x H = 0.32 m at 10 m), 8 rather crooked, spreading limbs at 55 degrees from about a quarter of the height, 5 branches per limb and 4 twigs per branch, a slight upward force, and 4 spray cards per twig (each card a shoot of about seven pinnate to bipinnate leaves, size 2.6 = 0.49 m at 10 m): a broad, rounded, spreading crown wider than tall (H : crown width 0.87), widest at about 0.6 of the height, slightly irregular (genus batch, top-100 batch A). Deciduous.",
-  "type": "deciduous",
-  "branch": {
-    "levels": 3,
-    "angle": {
-      "1": 55,
-      "2": 50,
-      "3": 45
-    },
-    "children": {
-      "0": 8,
-      "1": 5,
-      "2": 4
-    },
-    "force": {
-      "direction": {
-        "x": 0,
-        "y": 1,
-        "z": 0
-      },
-      "strength": 0.005
-    },
-    "gnarliness": {
-      "0": 0.04,
-      "1": 0.2,
-      "2": 0.25,
-      "3": 0.12
-    },
-    "length": {
-      "0": 24,
-      "1": 24,
-      "2": 10,
-      "3": 4
-    },
-    "radius": {
-      "0": 0.9,
-      "1": 0.7,
-      "2": 0.7,
-      "3": 0.7
-    },
-    "sections": {
-      "0": 10,
-      "1": 6,
-      "2": 3,
-      "3": 1
-    },
-    "segments": {
-      "0": 8,
-      "1": 5,
-      "2": 3,
-      "3": 3
-    },
-    "start": {
-      "1": 0.25,
-      "2": 0.15,
-      "3": 0.1
-    },
-    "twist": {
-      "0": 0.05,
-      "1": -0.05,
-      "2": 0,
-      "3": 0
-    },
-    "taper": {
-      "0": 0.7,
-      "1": 0.7,
-      "2": 0.7,
-      "3": 0.7
-    }
+ "_note": "Golden rain tree, mature street or park tree (Koelreuteria paniculata at about 10 m; also K. bipinnata and K. elegans): EZ-Tree 'Oak Medium' (deciduous growth mode) with a short trunk (clear stem about 0.15 of the height, DBH about 0.032 x H = 0.32 m at 10 m), 8 rather crooked, spreading limbs at 55 degrees from about a quarter of the height, 5 branches per limb and 4 twigs per branch, a slight upward force: a broad, rounded, spreading crown about as wide as tall (H : full width 0.91), widest at about 0.6 of the height, slightly irregular (genus batch, top-100 batch A). Rework v2 (29 Dec): new herbarium card leaf_koelreuteria.png (RBGE E01358452, card side 0.263 m true); 12 cards per twig (was 4) at size 2.04 = +50% over the true 1.36 (0.39 m at 10 m); branches unchanged; 19,036 triangles; corrected cover 0.87 at 10 m. Deciduous.",
+ "type": "deciduous",
+ "branch": {
+  "levels": 3,
+  "angle": {
+   "1": 55,
+   "2": 50,
+   "3": 45
   },
-  "leaves": {
-    "count": 4,
-    "size": 2.6,
-    "angle": 50,
-    "start": 0.1,
-    "sizeVariance": 0.3
+  "children": {
+   "0": 8,
+   "1": 5,
+   "2": 4
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.005
+  },
+  "gnarliness": {
+   "0": 0.04,
+   "1": 0.2,
+   "2": 0.25,
+   "3": 0.12
+  },
+  "length": {
+   "0": 24,
+   "1": 24,
+   "2": 10,
+   "3": 4
+  },
+  "radius": {
+   "0": 0.9,
+   "1": 0.7,
+   "2": 0.7,
+   "3": 0.7
+  },
+  "sections": {
+   "0": 10,
+   "1": 6,
+   "2": 3,
+   "3": 1
+  },
+  "segments": {
+   "0": 8,
+   "1": 5,
+   "2": 3,
+   "3": 3
+  },
+  "start": {
+   "1": 0.25,
+   "2": 0.15,
+   "3": 0.1
+  },
+  "twist": {
+   "0": 0.05,
+   "1": -0.05,
+   "2": 0,
+   "3": 0
+  },
+  "taper": {
+   "0": 0.7,
+   "1": 0.7,
+   "2": 0.7,
+   "3": 0.7
   }
+ },
+ "leaves": {
+  "count": 12,
+  "size": 2.04,
+  "angle": 50,
+  "start": 0.1,
+  "sizeVariance": 0.3
+ }
 }

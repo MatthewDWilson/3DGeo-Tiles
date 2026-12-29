@@ -374,7 +374,9 @@ def load_exported(
 
         idx = np.fromfile(directory / f["index"], dtype="<u4")
         parts.append(Part(mat, arr("position", 3), arr("normal", 3), arr("uv", 2), idx))
-    licence = meta.get("licence", "MIT (EZ-Tree code, generated geometry); textures generated here")
+    licence = meta.get(
+        "licence", "MIT (EZ-Tree code, generated geometry); textures: see their own credits"
+    )
     return Model(
         name,
         _normalised(parts, base),

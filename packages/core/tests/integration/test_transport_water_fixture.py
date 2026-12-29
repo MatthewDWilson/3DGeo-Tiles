@@ -872,8 +872,10 @@ def test_roof_normal_maps_only_with_the_style_key(built: dict[str, Any], tmp_pat
         for name, (normal, tangent, count) in prims.items():
             want = name in ("buildings-roofs-corrugated", "buildings-roofs-tile")
             assert normal == tangent == want, (tile, name)
-            # the same geometry; roofer's output differs a little run to run (ADR 0016)
-            assert abs(count - was[tile][name][2]) <= 0.02 * was[tile][name][2]
+            # the same geometry; roofer's output differs a little run to run (ADR 0016).
+            # A door's bay is cut from its wall face (ADR 0143), so one wall that
+            # differs can move a few triangles in a small primitive: allow 24 vertices.
+            assert abs(count - was[tile][name][2]) <= max(0.02 * was[tile][name][2], 24)
             mapped += want
     assert mapped >= 1
     grew = sum(p.stat().st_size for p in res["buildings"].dir.rglob("*.glb")) - sum(
