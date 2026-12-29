@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.258.1] — 2026-12-29
+
+- Docs: ADR 0149, the plant library in 3DGeo-Flora and model provenance in the product (accepted; the owner approved the output-contract fields and the early release on 28 December). Exported tree models and their textures are released from MatthewDWilson/3DGeo-Flora under CC BY 4.0. The lock records the library release and its digest, and each tree is to record its model's version and digest. No code changes yet.
+
 ## [0.258.0] — 2026-12-29
 
 - **Tree library 1.41.0, part 1: batch D,** 12 new models for persimmon, Norfolk Island hibiscus, ipê and pink poui, paper mulberry, *Angophora* and Chinese toon. The persimmon has autumn colour and fruit, and the ipê a dry-season bare spell. Taxa 1.30.0 adds 41 synonym fixes, and phenology profiles go to 1.9.0.
