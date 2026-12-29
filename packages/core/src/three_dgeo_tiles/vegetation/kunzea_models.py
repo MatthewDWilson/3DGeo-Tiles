@@ -18,7 +18,7 @@ the Flora of New Zealand series (F) and Tāne's Tree Trust on *K. ericoides* (T)
   high" (F); branches "numerous erect, spreading [...], arising from base" (M).
 
 **Leaves:** kānuka 8-20 x 1-3 mm (KM), mānuka 10-15 x 2-5 mm with a sharp tip (M). The
-leaves are drawn at about their true size (kānuka's up to half as long again), in neutral
+leaves are drawn at about their true size (kānuka's up to twice as long), in neutral
 greys, because the crown's colour is the instance tint. **Flowers:** kānuka 4-12 mm across
 in clusters of up to 30 (K, KM); mānuka 10-20 mm, single along the twigs (M, KM); white with
 a red centre. **Bark:** strips
@@ -83,15 +83,15 @@ class Form:
 FORMS: dict[str, Form] = {
     "kanuka": Form(
         12.0, 4.5, 0.42, 0.68, 2.3, 4, 0.13, (5.0, 17.0), 150, 17, 0.8, (0.72, 0.5), 0.5,
-        420, 0.4, "kanuka",
+        700, 0.42, "kanuka",
     ),
     "kanuka_young": Form(
         5.0, 1.25, 0.14, 0.42, 1.45, 2, 0.05, (2.0, 8.0), 105, 16, 0.32, (0.4, 0.27), 0.7,
-        220, 0.24, "kanuka",
+        300, 0.27, "kanuka",
     ),
     "manuka": Form(
         4.0, 1.3, 0.16, 0.55, 1.9, 5, 0.04, (6.0, 20.0), 105, 16, 0.33, (0.35, 0.24), 0.65,
-        260, 0.2, "manuka",
+        320, 0.2, "manuka",
     ),
 }  # fmt: skip
 SEEDS: dict[str, int] = {"kanuka": 611, "kanuka_young": 612, "manuka": 613}
@@ -99,6 +99,11 @@ SEEDS: dict[str, int] = {"kanuka": 611, "kanuka_young": 612, "manuka": 613}
 
 def _out(az: float) -> F:
     return np.array([math.cos(az), 0.0, math.sin(az)])
+
+
+def _far(p: F, q: F) -> float:
+    d = p - q
+    return max(1e-6, float(vm.norm(d)))
 
 
 def _envelope(f: Form, y: float) -> float:
@@ -125,7 +130,7 @@ def _spray(b: Builder, mat: str, foot: F, along: F, across: F, size: tuple[float
     uv = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.02], [0.0, 0.02]])
     ahead = _unit(np.cross(s, a))
     for side in (ahead, -ahead):
-        lit = _unit(normal + side * max(0.0, 0.1 - float(vm.dot(normal, side))))
+        lit = _unit(normal + side * max(0.0, 0.03 - float(vm.dot(normal, side))))
         b.add(mat, pos, np.tile(lit, (4, 1)), uv, np.array([[0, 1, 2], [0, 2, 3]]))
 
 
@@ -164,14 +169,33 @@ def tree(name: str) -> Model:
         q = UP * y + _out(k * _GOLDEN + rng.uniform(-0.3, 0.3)) * _envelope(f, y) * deep
         places.append(q)
 
-    # limbs: each clump hangs on the nearest stem's head by a branch that rises, then arches
-    for q in places:
-        head = min(heads, key=lambda h: float((h[0] - q[0]) ** 2 + (h[2] - q[2]) ** 2))
-        d = q - head
-        start = head if d[1] > 0 else head * (1.0, max(0.35, float(q[1] / head[1]) - 0.12), 1.0)
-        mid = (start + q) / 2 + UP * 0.12 * math.hypot(float(d[0]), float(d[2]))
-        r = f.stem_r * 0.2
-        b.tube(bark, np.array([start, mid, q]), np.array([r, r * 0.7, r * 0.3]), 3, v_scale=0.6)
+    # limbs: each clump hangs on the nearest stem head or nearer clump, the way that keeps the
+    # whole path short, so the branches fork instead of leaving a head like spokes
+    nodes: list[F] = [*heads]
+    parent: list[int] = [-1] * len(heads)
+    path_m: list[float] = [0.0] * len(heads)
+    order = sorted(range(len(places)), key=lambda i: min(_far(places[i], h) for h in heads))
+    for i in order:
+        q = places[i]
+        cost = [
+            _far(q, n) * (1.0 + 1.5 * max(0.0, float(n[1] - q[1])) / _far(q, n)) + 0.45 * path_m[k]
+            for k, n in enumerate(nodes)
+        ]
+        k = int(np.argmin(cost))
+        nodes.append(q)
+        parent.append(k)
+        path_m.append(path_m[k] + _far(q, nodes[k]))
+    carried = [1.0] * len(nodes)
+    for i in range(len(nodes) - 1, len(heads) - 1, -1):
+        carried[parent[i]] += carried[i]
+    for i in range(len(heads), len(nodes)):
+        start, q = nodes[parent[i]], nodes[i]
+        d = q - start
+        mid = (start + q) / 2 + UP * 0.1 * math.hypot(float(d[0]), float(d[2]))
+        r0 = min(0.5, 0.13 * math.sqrt(carried[i])) * f.stem_r
+        r1 = r0 * (0.75 if carried[i] > 1.0 else 0.35)
+        limb = np.array([start, mid, q])
+        b.tube(bark, limb, np.array([r0, (r0 + r1) / 2, r1]), 4, v_scale=0.6)
 
     # sprays: fans of fine twigs, up and out of each clump
     spots: list[tuple[F, F, F]] = []
@@ -185,9 +209,8 @@ def tree(name: str) -> Model:
             across = _unit(np.cross(along, _unit(rng.normal(size=3))))
             big = rng.uniform(0.8, 1.15)
             foot = p - along * f.spray_m[0] * 0.4 * big
-            # the underside is lit as if from the side: light comes through an open crown
-            round_ = _unit((p - core) * (1.0, 1.0 if p[1] > core[1] else 0.3, 1.0))
-            normal = _unit(round_ + UP * 0.55 + v * 0.3)
+            # lit mostly from above, as one rounded body: light comes through an open crown
+            normal = _unit(_unit(p - core) * 0.55 + UP * 0.8 + v * 0.12)
             _spray(b, leaf, foot, along, across, (f.spray_m[0] * big, f.spray_m[1] * big), normal)
             spots.append((foot + along * f.spray_m[0] * 0.62 * big, along, normal))
 
@@ -200,11 +223,13 @@ def tree(name: str) -> Model:
     picked = rng.permutation(len(far))[: f.flowers]
     for i in sorted(far[int(j)] for j in picked):
         p, along, normal = spots[i]
-        face = _unit(normal + _unit(rng.normal(size=3)) * 0.35)
+        face = _unit(p - core + _unit(rng.normal(size=3)) * 0.6 * f.radius)
         across = _unit(np.cross(face, along))
         up = np.cross(across, face)
         s = f.flower_m * rng.uniform(0.8, 1.2)
-        _spray(b, f"flower_{f.kind}", p - up * s / 2 + normal * 0.05, up, across, (s, s), normal)
+        _spray(
+            b, f"flower_{f.kind}", p - up * s / 2 + normal * 0.25 * s, up, across, (s, s), normal
+        )
 
     made = f"three_dgeo_tiles.vegetation.kunzea_models.tree({name!r}) seed={SEEDS[name]}"
     return b.model(name, made)
@@ -213,10 +238,26 @@ def tree(name: str) -> Model:
 # --- drawn textures -----------------------------------------------------------------------
 
 
-def _done(im: Any) -> bytes:
-    from three_dgeo_tiles.vegetation.shrub_models import _finish
+def _done(im: Any, halo: int = 0) -> bytes:
+    """The card at 512 texels. Its empty texels take the drawing's mean colour: black ones
+    darken every edge in the smaller copies of the image. The texels within ``halo`` of the
+    drawing get an alpha just under the viewer's cut (0.5): still not drawn close up, but
+    they hold up the average in the smaller copies, so a thin spray doesn't fade away."""
+    from PIL import Image, ImageFilter
 
-    return _finish(im, 512, 512)
+    from three_dgeo_tiles.vegetation.instancing import _png
+
+    a = np.asarray(im.resize((512, 512), Image.Resampling.BOX)).copy()
+    solid = a[..., 3] >= 250
+    keep = a[..., 3] >= 128
+    a[~keep, :3] = np.round(a[solid][:, :3].mean(axis=0)).astype(np.uint8)
+    empty = np.zeros(keep.shape, dtype=np.uint8)
+    if halo:
+        near = Image.fromarray(np.where(keep, 255, 0).astype(np.uint8))
+        grown = np.asarray(near.filter(ImageFilter.MaxFilter(2 * halo + 1)))
+        empty = np.where(grown > 0, 108, 0).astype(np.uint8)
+    a[..., 3] = np.where(keep, 255, empty)
+    return _png(a)
 
 
 @cache
@@ -232,36 +273,45 @@ def _leaf_card(kind: str) -> bytes:
     im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
 
-    def twig(x: float, y: float, a: float, length: float, deep: int, g: float) -> None:
+    def shoot(x: float, y: float, a: float, length: float, g: float) -> tuple[float, float]:
+        """A shoot thick with leaves, about 80 texels wide. Returns its tip."""
         x1, y1 = x + math.sin(a) * length, y - math.cos(a) * length
-        c = int(150 * g)
-        d.line([(x, y), (x1, y1)], fill=(c, c, c, 255), width=(11, 8, 6)[deep])
-        if deep < 2:
-            n = (8, 4)[deep]
-            for i in range(n):
-                t = 0.16 + 0.8 * i / n
-                side = 1.0 if i % 2 else -1.0
-                b = a + side * math.radians(rng.uniform(24.0, 46.0))
-                part = length * (0.62 - 0.36 * t) * rng.uniform(0.8, 1.15)
-                twig(x + (x1 - x) * t, y + (y1 - y) * t, b, part, deep + 1, g)
-        step = 13.0 if fine else 17.0
-        for i in range(max(2, int(length / step))):
+        c = int(88 * g)
+        d.line([(x, y), (x1, y1)], fill=(c, c, c, 255), width=9)
+        step = 5.5 if fine else 7.5
+        for i in range(int(length / step)):
             t = (i + rng.uniform(0.2, 0.8)) * step / length
-            b = a + (1.0 if i % 2 else -1.0) * math.radians(rng.uniform(28.0, 62.0))
-            ln = rng.uniform(26.0, 44.0) if fine else rng.uniform(32.0, 48.0)
-            v = int(min(255.0, rng.uniform(188.0, 246.0) * g))
+            b = a + (1.0 if i % 2 else -1.0) * math.radians(rng.uniform(22.0, 66.0))
+            ln = rng.uniform(40.0, 60.0) * (1.0 - 0.3 * t)
+            # shaded towards the foot, as deeper in the crown: the library brightens leaf
+            # cards for a shaded interior (ADR 0101), which these crown normals do not give
+            v = int(rng.uniform(128.0, 186.0) * g * (0.74 + 0.36 * t))
             _petal(d, x + (x1 - x) * t, y + (y1 - y) * t, b, ln,
-                   ln * (0.24 if fine else 0.34), 0.5, (v, v, v, 255), 6)  # fmt: skip
+                   ln * (0.26 if fine else 0.36), 0.5, (v, v, v, 255), 6)  # fmt: skip
+        return x1, y1
 
-    for a, g, ln in ((-0.3, 0.84, 0.66), (0.34, 0.86, 0.74), (0.03, 1.0, 0.92)):
-        twig(s / 2, float(s), a, s * ln, 0, g)
-    return _done(im)
+    # one stem with side shoots set far enough apart that the gaps between them outlast the
+    # smaller copies of the image: a card whose gaps close looks like one big leaf
+    foot, tip_y = (s * 0.5, float(s)), s * 0.03
+    for i in range(8):
+        t = 0.08 + 0.095 * i
+        side = 1.0 if i % 2 else -1.0
+        reach = s * (0.62 - 0.32 * t) * rng.uniform(0.85, 1.12)
+        a = side * math.radians(rng.uniform(30.0, 44.0))
+        y = foot[1] + (tip_y - foot[1]) * t
+        x, y = shoot(foot[0], y, a, reach, rng.uniform(0.84, 0.96))
+        if i < 5:  # a fork near the end
+            back = 0.45 * reach
+            shoot(x - math.sin(a) * back, y + math.cos(a) * back, a * 0.1, 0.4 * reach, 0.9)
+    shoot(*foot, 0.0, foot[1] - tip_y, 1.0)
+    return _done(im, halo=7)
 
 
 @cache
 def _flower_card(kind: str) -> bytes:
     """White five-petalled flowers with a red centre: kānuka's small ones in clusters,
-    mānuka's larger ones singly, each at about its true size."""
+    mānuka's larger ones singly. On the tree they are two to three times their true size, or
+    they would be lost at a few metres."""
     from PIL import Image, ImageDraw
 
     from three_dgeo_tiles.vegetation.shrub_models import _petal
@@ -272,13 +322,14 @@ def _flower_card(kind: str) -> bytes:
     im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     spots: list[tuple[float, float]] = []
-    for k in range(15 if many else 26):
-        r, a = 0.43 * s * math.sqrt((k + 0.5) / (15 if many else 26)), k * _GOLDEN
+    n = 9 if many else 13
+    for k in range(n):
+        r, a = 0.36 * s * math.sqrt((k + 0.5) / n), k * _GOLDEN
         x, y = s / 2 + r * math.cos(a), s / 2 + r * math.sin(a)
-        for _ in range(9 if many else 1):
-            j = rng.normal(size=2) * (30.0 if many else 14.0)
+        for _ in range(15 if many else 1):
+            j = rng.normal(size=2) * (42.0 if many else 26.0)
             spots.append((x + float(j[0]), y + float(j[1])))
-    size = 19.0 if many else 44.0
+    size = 33.0 if many else 84.0
     for x, y in spots:
         a0, big = rng.uniform(0, 6.3), rng.uniform(0.85, 1.15)
         v = int(rng.uniform(232, 252))
