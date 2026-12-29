@@ -74,7 +74,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Small plants (`flora`)
 - **Supports:** V3s (scrub, wetland and dune plants) and V3f (the generated models).
-- **Under way:** #333, kānuka and mānuka models.
+- **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
 - **Next:** the generated models as release files for 3DGeo-Flora (V3f; the digest is in, 0.262.1), then wetland plants.
 
 ### Documentation (`docs`)
