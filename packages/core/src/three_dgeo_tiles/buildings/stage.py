@@ -1055,6 +1055,14 @@ class WallTexture:
     storey_m: float
     #: A texture coordinate on plain wall (ADR 0078): party walls and narrow faces.
     blank: tuple[float, float] | None = None
+    #: How far up a storey the texture's windows reach (ADR 0146): a gable end's row
+    #: is plain where its windows would reach above the eaves.
+    window_head: float = 0.83
+    #: The part of a bay's width the texture's window takes (ADR 0146): the plain area
+    #: of a gable ends beside a window, not across one.
+    window_span: tuple[float, float] = (0.0, 1.0)
+    #: How far up a storey the texture's windows start (ADR 0146).
+    window_sill: float = 0.0
     #: The texture's pattern and window contrast: the door's bay and a glass door
     #: follow them (ADR 0143 amendment).
     pattern: str = "punched"
@@ -1090,6 +1098,8 @@ class Texturing:
     plinths: list[dict[str, Any]] | None = None
     #: Gains one QA entry per building with a soffit and fascia (ADR 0147).
     eaves: list[dict[str, Any]] | None = None
+    #: Gains one QA entry per building with a gable end cut at its eaves (ADR 0146).
+    gables: list[dict[str, Any]] | None = None
     #: Gains one QA entry per building with a door: on its wall face, or why not.
     doors: list[dict[str, Any]] | None = None
 
@@ -1202,9 +1212,15 @@ def wall_textures(
         blank = walls_mod.blank_uv(
             str(p.get("pattern", "punched")), float(p["window"]), float(p.get("window_h", 0.5))
         )
+        head = walls_mod.window_head(
+            str(p.get("pattern", "punched")), float(p["window"]), float(p.get("window_h", 0.5))
+        )
+        span = walls_mod.window_span(str(p.get("pattern", "punched")), float(p["window"]))
+        sill = walls_mod.window_sill(str(p.get("pattern", "punched")), float(p["window"]))
         return WallTexture(
             mat, float(p["bay_m"]), float(p["storey_m"]), blank,
-            str(p.get("pattern", "punched")), float(p["contrast"]),
+            window_head=head, window_span=span, window_sill=sill,
+            pattern=str(p.get("pattern", "punched")), contrast=float(p["contrast"]),
         )  # fmt: skip
 
     base = {k: v for k, v in ft.items() if k not in ("by_group", "variants")}
@@ -1808,22 +1824,48 @@ def _textured_tile_glb(
                 continue
             k = int(sel.sum())
             d = parts[name]
-            d["pos"].append(p[sel].reshape(-1, 3))
-            d["nrm"].append(np.repeat(n[sel], 3, axis=0))
+            pos, nrm, wq, gable = p[sel], n[sel], q[sel], None
+            base = float(mesh.xyz[:, 2].min())
+            if name == wall_key and tx.walls_cfg is not None and tx.walls_cfg["gable_plain"]:
+                # ADR 0146: walls cut at the eaves of a gable end, drawing only
+                wq, src, gable = walls_mod.split_gables(
+                    wq, base, wall.bay_m, wall.storey_m,
+                    window_head=wall.window_head, window_span=wall.window_span,
+                    window_sill=wall.window_sill,
+                    cfg=tx.walls_cfg,
+                )  # fmt: skip
+                if len(wq) != k:
+                    world = wq.reshape(-1, 3) + np.array([*origin, 0.0])
+                    pos = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)
+                    nrm, k = nrm[src], len(wq)
+                if gable.any() and tx.gables is not None:
+                    up = wq[gable]
+                    area = np.linalg.norm(
+                        np.cross(up[:, 1] - up[:, 0], up[:, 2] - up[:, 0]), axis=1
+                    )
+                    tx.gables.append(
+                        {
+                            "feature_id": row["feature_id"],
+                            "plain_triangles": int(gable.sum()),
+                            "plain_m2": round(float(area.sum()) / 2, 2),
+                            "triangles_added": len(wq) - int(sel.sum()),
+                        }
+                    )
+            d["pos"].append(pos.reshape(-1, 3))
+            d["nrm"].append(np.repeat(nrm, 3, axis=0))
             d["fid"].append(np.full(3 * k, i, dtype=np.int64))
             if name == wall_key:
                 rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA)
-                base = float(mesh.xyz[:, 2].min())
                 if tx.walls_cfg is not None:  # ADR 0078: whole bays and storeys, plain party walls
                     party = row.get("_party")
                     if party is not None:
                         party = shapely.affinity.translate(party, -origin[0], -origin[1])
                     uv, _ = walls_mod.fitted_wall_uv(
-                        q[sel], base, wall.bay_m, wall.storey_m,
-                        party=party, blank=wall.blank, cfg=tx.walls_cfg,
+                        wq, base, wall.bay_m, wall.storey_m,
+                        party=party, blank=wall.blank, gable=gable, cfg=tx.walls_cfg,
                     )  # fmt: skip
                 else:
-                    uv = _wall_uv(q[sel], base, wall.bay_m, wall.storey_m)
+                    uv = _wall_uv(wq, base, wall.bay_m, wall.storey_m)
                 d["uv"].append(uv.reshape(-1, 2))
             elif roof_tex is not None:
                 rgb = np.minimum(np.rint(np.asarray(roof[:3]) / roof_tex.mean), 255)
@@ -2308,6 +2350,7 @@ class BuildingsStage:
                 "fascia_m": eaves_mod.FASCIA_M,
                 "trim_default": looks_colour.TRIM_DEFAULT,
             }
+            extra["gable"] = walls_mod.GABLE_VERSION  # ADR 0146: gable ends, with a pack
             if style.pack_has_porch:  # ADR 0143: only where a look of the pack has one
                 extra["porch"] = {
                     "version": porch_mod.PORCH_VERSION,
@@ -2801,7 +2844,12 @@ class BuildingsStage:
         roof_tex = roof_textures(bstyle.get("roof_texture"), float(bstyle["roof_roughness"]))
         roof_plain = MaterialSpec("buildings-roofs", roughness=float(bstyle["roof_roughness"]))
         # ADR 0078: facades fitted to the walls, with plain party walls (near LOD only).
-        walls_cfg: dict[str, Any] | None = {**walls_mod.DEFAULTS, **(cfg.get("walls") or {})}
+        # ADR 0146: gable ends without window rows, with a style pack (opt-in)
+        walls_cfg: dict[str, Any] | None = {
+            **walls_mod.DEFAULTS,
+            "gable_plain": style.pack_id is not None or style.pack_auto,
+            **(cfg.get("walls") or {}),
+        }
         if textured and walls_cfg is not None and walls_cfg["fit"]:
             shared = walls_mod.party_lines(
                 [r["geometry"] for r in records], float(walls_cfg["party_tol_m"])
@@ -2814,6 +2862,9 @@ class BuildingsStage:
 
         plinth_qa: list[dict[str, Any]] = []
         eaves_qa: list[dict[str, Any]] = []
+        gable_qa: list[dict[str, Any]] | None = (
+            [] if walls_cfg is not None and walls_cfg["gable_plain"] else None
+        )
         door_qa: list[dict[str, Any]] = []
 
         def texturing(cell: Cell) -> Texturing | None:
@@ -2822,7 +2873,8 @@ class BuildingsStage:
             wall, groups = wall_tex
             return Texturing(
                 wall.material, roof_plain, wall.bay_m, wall.storey_m, groups, roof_tex,
-                wall.blank, walls_cfg, doors=door_qa, plinths=plinth_qa, eaves=eaves_qa,
+                wall.blank, walls_cfg, gables=gable_qa, doors=door_qa, plinths=plinth_qa,
+                eaves=eaves_qa,
             )  # fmt: skip
 
         # ADR 0137: parapets are drawn in the near tiles only, and only where a look asks.
@@ -2938,6 +2990,14 @@ class BuildingsStage:
                 "buildings": len(eaves_qa),
                 "soffit_triangles": sum(e["soffit_triangles"] for e in eaves_qa),
                 "fascia_triangles": sum(e["fascia_triangles"] for e in eaves_qa),
+            }
+        if gable_qa is not None:  # ADR 0146
+            qa["gables"] = {
+                "buildings": len(gable_qa),
+                "plain_triangles": sum(e["plain_triangles"] for e in gable_qa),
+                "plain_m2": round(sum(e["plain_m2"] for e in gable_qa), 1),
+                "triangles_added": sum(e["triangles_added"] for e in gable_qa),
+                "by_building": sorted(gable_qa, key=lambda e: e["feature_id"]),
             }
         if door_qa:  # ADR 0143 amendment: doors on the wall face, in a window bay
             fallback: dict[str, int] = {}
