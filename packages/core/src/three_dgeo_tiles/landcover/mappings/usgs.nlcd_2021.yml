@@ -1,0 +1,39 @@
+# USGS National Land Cover Database (NLCD) 2021, 30 m -> the land map's properties (ADR 0151 §2).
+# DRAFT (styles): class codes and names from MRLC's class legend
+# (https://www.mrlc.gov/data/legends/national-land-cover-database-class-legend-and-description,
+# read 29 December 2026). Classes 51, 72, 73 and 74 occur in Alaska only.
+# Only what a class's definition states is set; the rest stays unknown for later sources:
+#   - forest classes are defined by leaf habit (over 75% of trees deciduous or evergreen),
+#     not leaf type, so leaf type is left to the forest type;
+#   - 21 "Developed, Open Space" (lawns, parks, golf courses, large-lot housing) is built,
+#     so its trees draw from the built mix, as street and garden trees do;
+#   - 81 "Pasture/Hay" is managed grassland; 82 "Cultivated Crops" includes orchards and
+#     vineyards, which this source cannot separate.
+# Not yet settled: the no-data value of the distributed rasters (not stated on the legend
+# page), and the source's catalogue entry (ADR 0141), which does not exist yet.
+source_id: usgs.nlcd_2021
+source_version: NLCD 2021
+author: styles
+date: '2026-12-30'
+status: draft
+classes:
+  11: {name: Open Water, land: water}
+  12: {name: Perennial Ice/Snow, land: bare}
+  21: {name: 'Developed, Open Space', land: built}
+  22: {name: 'Developed, Low Intensity', land: built}
+  23: {name: 'Developed, Medium Intensity', land: built}
+  24: {name: Developed High Intensity, land: built}
+  31: {name: Barren Land (Rock/Sand/Clay), land: bare}
+  41: {name: Deciduous Forest, land: forest, leaf_habit: deciduous}
+  42: {name: Evergreen Forest, land: forest, leaf_habit: evergreen}
+  43: {name: Mixed Forest, land: forest, leaf_habit: mixed}
+  51: {name: Dwarf Scrub, land: scrub}
+  52: {name: Shrub/Scrub, land: scrub}
+  71: {name: Grassland/Herbaceous, land: grassland}
+  72: {name: Sedge/Herbaceous, land: grassland}
+  73: {name: Lichens, land: bare}
+  74: {name: Moss, land: bare}
+  81: {name: Pasture/Hay, land: grassland}
+  82: {name: Cultivated Crops, land: cropland}
+  90: {name: Woody Wetlands, land: wetland}
+  95: {name: Emergent Herbaceous Wetlands, land: wetland}
