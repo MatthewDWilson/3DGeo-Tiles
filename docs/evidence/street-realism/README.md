@@ -299,6 +299,10 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Fences and doors, before and after](porches/fences-doors.jpg)
 
+- `porches/doors-default.jpg`: the same door rule in the default style, four views at Kaiapoi. Left a default-style product with main's buildings code (0.260.2), right with the change. Built and rendered as above.
+
+![Door colours in the default style, before and after](porches/doors-default.jpg)
+
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 
 - `groundcover/pairs.jpg`: five views, each without and with tufts. Kaiapoi (a river edge, grassland, and scrub from 8 m), Christchurch 500 m (a river edge) and Porirua (a wetland).
