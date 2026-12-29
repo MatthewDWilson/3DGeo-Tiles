@@ -34,7 +34,11 @@ Counted by applying the rule to the transport tables of two built sites (Overtur
 
 Porirua also has 590 m of disused railway on 4 segments, which stays drawn.
 
-RESULTS_BUILD_PLACEHOLDER
+Kaiapoi was built twice from this branch with the default style, with the rule off (product `e19c5388c3ae450e`) and on (`3b90a0e49c24b913`). Both pass the validator with 0 errors and 0 warnings. The stage's own count with the rule on matches the table above: 1 abandoned and 12 under construction, 147.6 m and 685.0 m. The road network has the same two connected parts in both builds, so no kept piece of a cut road is left on its own.
+
+![Kaiapoi from above, the rule off and on](../evidence/street-realism/route-flags/kaiapoi-above.jpg)
+
+Top: the streets of a subdivision that is not built, and an abandoned track across it, are gone, and the earthworks in the aerial photograph show through. Trees stand in slightly different places, because trees keep off roads. Bottom: the unbuilt half of a cycleway is gone and its built half stays.
 
 ## Limits
 
