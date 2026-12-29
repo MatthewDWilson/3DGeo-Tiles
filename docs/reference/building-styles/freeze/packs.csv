@@ -35,13 +35,13 @@ can-north,regional,The North (Canada),0.1.1,low,44,11,,ccadcc5355df9a388689d48bb
 can-ontario,regional,"Ontario, Canada",0.1.1,medium,46,9,,48181aa32372f4af13baf299af5119a9f9bdcfb74922c5fcb5a5819c3bd1b797
 can-prairies,regional,"Prairies, Canada",0.1.2,low,49,10,,131ee8fda99bb090344b41df02ce368f31bb52102fffd21eb72a958db0c447cf
 can-quebec,regional,"Quebec, Canada",0.1.1,low,48,14,,bb2410dc5b501ccdb8bcf3616f07c55b4e42051b22df9a48f385a3a3194da642
-che-graubunden,regional,"Graubünden, Switzerland",0.1.1,low,48,22,,fb5d64113f732906b47fdcfe3a2e67f9da38119f5056758e692a576efbab88df
-che-jura,regional,"Jura arc, Switzerland",0.1.1,low,47,10,,9e7e52c83db22e4ef98f0bd69627689277580a1bf8222ddf2ad89c9bbc2cf139
-che-mittelland,regional,"Mittelland, Basel and the northern lowlands, Switzerland",0.2.0,low,47,9,,34caf0ebcacbd1c6b09d1f10ebe07a8525caba9eb8aea9a8e0996c6deccb852f
-che-prealps,regional,"Central and north-eastern Pre-Alps, Switzerland",0.1.1,low,51,17,,6a28776c4db7eeea6699b32133f2a55ac8c9595f479a6328a3e9a4c51d03c467
-che-romandie,regional,"Lake Geneva and Vaud, Switzerland",0.1.1,low,47,9,,5690849689f2cbe8e6826a41d6081a2475cb8d53cdcbd5f55f4840cd28d54b86
-che-ticino,regional,"Ticino, Switzerland",0.1.1,low,47,21,,fe7ab0fa3c8231945590d5f7a046d7a7ebb2f5ccb9d865cd5736750a357b3bda
-che-valais,regional,"Valais, Switzerland",0.1.1,low,48,21,,6339831287d80c1db955f929f3911511a9a0701c774ee668a93ef9edac5ea788
+che-graubunden,regional,"Graubünden, Switzerland",0.1.2,low,48,22,CHE-GRAUBUNDEN.md;CHE-NATIONAL.md,cc504c147e1b77c3d441ed49aa9f4381d974778a7a618e2ad0bfc9011a6123dd
+che-jura,regional,"Jura arc, Switzerland",0.1.2,low,47,10,CHE-JURA.md;CHE-NATIONAL.md,df7f8c1320c83f5c93358ca644210c8d7e29cf6e911cec714a12a048e4178c85
+che-mittelland,regional,"Mittelland, Basel and the northern lowlands, Switzerland",0.2.1,low,47,9,CHE-MITTELLAND.md;CHE-NATIONAL.md,d74eb9748b547f463131645801d184404e8318cb6372bc1c110474308c638f35
+che-prealps,regional,"Central and north-eastern Pre-Alps, Switzerland",0.1.2,low,51,17,CHE-PREALPS.md;CHE-NATIONAL.md,68f701f2fcdbe9484d9ca0a46dd2aadc626fc910f2633411025553cfba3948b5
+che-romandie,regional,"Lake Geneva and Vaud, Switzerland",0.1.2,low,47,9,CHE-ROMANDIE.md;CHE-NATIONAL.md,37fdaff66e58ed2711fef85decd1f4a755797e06e1814f324029b1968f39b862
+che-ticino,regional,"Ticino, Switzerland",0.1.2,low,47,21,CHE-TICINO.md;CHE-NATIONAL.md,96ebfc4ede1e5e95daeeeeb97e05fe182ebcfa6b185f53dc99e60ab870f8b218
+che-valais,regional,"Valais, Switzerland",0.1.2,low,48,21,CHE-VALAIS.md;CHE-NATIONAL.md,f82f153428208d4e54ce721ff2db28d2fcae9bd71afe76bb377ece6315386f99
 chl-country,country,Chile,0.3.1,low,47,28,CHL.md,8759aa270109939319af650ec34cb41511a819c831d850c416adf62d71c29e2f
 chn-country,country,China,0.4.0,medium,48,33,CHN.md,3e8303f54be78114b97116304b6e1745d0773ced1fe158a45e85f86ad5480eeb
 chn-north-east,regional,North-east China,0.2.0,medium,49,34,CHN-NORTH-EAST.md,6a3b3b15a31b8ae8066c6e597010b99b5952e2cb9d601558389cb85a2d5f0510
@@ -162,9 +162,9 @@ lbn-country,country,Lebanon,0.3.2,low,46,29,LBN.md;LBN-2.md,1d4b4706b3347afb1871
 lby-country,country,Libya,0.3.1,low,46,28,LBY.md,fe52ef4be070e5743cc3fad090d3d49d7a110593b6b16c65b8e18716b178c60e
 lka-country,country,Sri Lanka,0.4.0,medium,46,37,LKA.md,26f3613cd60b7ab233d03c8314f8be834aa979cf323c926eeb8a87d1f59260bc
 ltu-country,country,Lithuania,0.3.1,low,49,26,LTU.md,cc462fa5a3cb49797a39a614e1d7a0cd9238e162526c6d14dedbab2bb674dd98
-lux-capital,regional,Luxembourg City and its canton,0.1.1,low,52,7,,bd45a28e02c2277564eb4ede3330d90e67de7ee0c7fb1365a5d2dd0c9f6fa446
-lux-gutland-eislek,regional,"Gutland, Moselle and Éislek, Luxembourg",0.1.1,low,44,7,,77c75e72a6ce0bd8bb4d581adc6bc791068801ad1ad46f162941c9c179b465be
-lux-minett,regional,"Minett (Red Lands) industrial south, Luxembourg",0.1.1,low,49,11,,9594a99386483d0dae297b959eae0bac43a7c24d48c3ecbdc1aa66ea09b54c57
+lux-capital,regional,Luxembourg City and its canton,0.1.2,low,52,7,LUX-CAPITAL.md;LUX-NATIONAL.md,436a33e2beac1d94b76409743831fa6019c45f669a0b6da201753e9fc680ead6
+lux-gutland-eislek,regional,"Gutland, Moselle and Éislek, Luxembourg",0.1.2,low,44,7,LUX-GUTLAND-EISLEK.md;LUX-NATIONAL.md,804e8dd322a972c89aa135e3d801b9141b5805399ec301ab6388782146af5f8d
+lux-minett,regional,"Minett (Red Lands) industrial south, Luxembourg",0.1.2,low,49,11,LUX-MINETT.md;LUX-NATIONAL.md,488e086cc6451015559a7b4ad8e0b483fc62db3a0e155a533717257a1cd68f87
 lva-country,country,Latvia,0.3.1,medium,49,27,LVA.md,8715eeaca908a842b85e38d59efe190006aa9357ee86e07099b2496dc616a57c
 mar-country,country,Morocco,0.3.1,low,49,30,MAR.md,ac91e577574c1f1a21f6e29f66dc7a3f4f97cf4b22705a34359f9cc0d15d4987
 mda-country,country,Moldova,0.3.1,low,49,29,MDA.md,151d829281d4ac94e0902bcf85c4f3e10b344ca22d307f127d690487936959cb

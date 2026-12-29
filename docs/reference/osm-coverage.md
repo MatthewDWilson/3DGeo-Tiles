@@ -8,11 +8,11 @@ Checked on 2026-12-25 with version 0.140.0 (commit `5779276`), the default style
 
 | Status | Meaning | Tags |
 | --- | --- | --- |
-| Drawn | Drawn by the default style. | 131 |
+| Drawn | Drawn by the default style. | 132 |
 | Shown from other data | Present in the model, but built from other data such as LiDAR or the terrain model, not from the mapped feature. | 11 |
-| Partly drawn | Drawn in part or in simplified form. | 41 |
+| Partly drawn | Drawn in part or in simplified form. | 37 |
 | Optional, off by default | Supported, but off in every supplied style. | 16 |
-| Received, not drawn | Received from Overture, but not drawn. | 151 |
+| Received, not drawn | Received from Overture, but not drawn. | 154 |
 | Not received | Not found in the Overture data that the project reads. | 175 |
 | No physical form | No physical form of its own, such as a business, a label or a boundary. The building is drawn if one is mapped. | 164 |
 
@@ -91,6 +91,7 @@ Drawn by the default style.
 | `natural` | heath, scrub, wood | Areas are drawn as woodland ground. Points and lines are skipped. |
 | `path` | crossing | Tunnels are skipped. |
 | `railway` | yard | Areas are drawn as gravel ground. Points and lines are skipped. |
+| `railway` | disused | Drawn as track (bed, sleepers and rails), because the track is usually still there. Counted in the features QA (ADR 0152). |
 | `railway` | narrow_gauge, rail | Tunnels are skipped. |
 | `residential` | apartments, trailer_park | Areas are drawn as garden ground. Points and lines are skipped. |
 | `waterway` | canal, ditch, dock, drain, fish_pass, river, stream, tidal_channel | Areas and lines are drawn as water surfaces. Points are skipped. |
@@ -117,7 +118,6 @@ Drawn in part or in simplified form.
 | `amenity` | shelter | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
 | `golf` | clubhouse | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
 | `highway` | steps | Drawn as a sloping strip, without individual steps. |
-| `highway` | construction | Drawn as if it were in use. The project does not read Overture’s flag for this. |
 | `historic` | castle, city_gate, fort, manor, monument | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
 | `leisure` | bandstand, sports_centre | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
 | `man_made` | chimney, dovecote, lighthouse, observatory, pumping_station, wastewater_plant, water_works, watermill, windmill | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
@@ -125,7 +125,6 @@ Drawn in part or in simplified form.
 | `natural` | geyser\*, hot_spring, spring | Drawn only where it is mapped as a line or an area. Most are points, which are skipped. |
 | `pipeline` | substation | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
 | `railway` | signal_box | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
-| `railway` | abandoned, construction, disused | Drawn as if it were in use. The project does not read Overture’s flag for this. |
 | `railway` | funicular, light_rail, miniature, monorail, subway, tram | Drawn as ordinary railway track. Tunnels are skipped. |
 | `roller_coaster` | station | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
 | `tourism` | alpine_hut, wilderness_hut | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
@@ -162,6 +161,7 @@ Received from Overture, but not drawn.
 | `building:part` | any | Overture supplies building parts, but the project does not read them. The whole footprint is still drawn. |
 | `emergency` | fire_hydrant, siren, water_tank |  |
 | `highway` | milestone, motorway_junction |  |
+| `highway` | construction | Left out: Overture flags it as under construction (ADR 0152). A road built at one end keeps its built part. |
 | `landuse` | aquaculture, military, religious, winter_sports | No ground material is assigned, so the area looks like its surroundings. |
 | `leisure` | bird_hide |  |
 | `leisure` | nature_reserve, water_park | No ground material is assigned, so the area looks like its surroundings. |
@@ -175,6 +175,8 @@ Received from Overture, but not drawn.
 | `power` | cable, catenary_mast, generator, line, minor_line, plant, portal, substation, switch, terminal, tower, transformer |  |
 | `public_transport` | station, stop_position |  |
 | `railway` | halt, platform, station, stop, tram_stop |  |
+| `railway` | abandoned | Left out: Overture flags it as abandoned, and the track is usually gone (ADR 0152). |
+| `railway` | construction | Left out: Overture flags it as under construction (ADR 0152). |
 | `roller_coaster` | track |  |
 | `tourism` | artwork, information, viewpoint |  |
 | `tourism` | camp_site, theme_park, zoo | No ground material is assigned, so the area looks like its surroundings. |
@@ -270,7 +272,7 @@ Tags that describe a feature rather than create one.
 | roof:shape, roof:height, min_height | Stored, not used | Stored in the features table, but the roof is built from LiDAR or as a simple block. |
 | building:colour, building:material, roof:colour, roof:material | Not read | Colours and materials come from the aerial photo and the style. |
 | bridge, tunnel, layer | Used | Bridges get decks. Tunnels are skipped. |
-| indoor, construction, abandoned, disused (roads and railways) | Not read | These parts are drawn as if they were outdoors and in use. |
+| indoor, construction, abandoned, disused (roads and railways) | Used | Indoor, unbuilt and abandoned stretches are left out. A disused railway is drawn. A segment flagged only in its middle is kept whole (ADR 0152). |
 | width | Used | Overrides the default width of the road type. |
 | surface (roads, car parks) | Used | Unpaved surfaces get their own colour. |
 | lanes, turn:lanes, cycleway | Not read | Lane markings follow the road width. |

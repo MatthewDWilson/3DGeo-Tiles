@@ -277,7 +277,8 @@ def decode_tile(
             if orthometric:
                 z = h
             else:
-                _, _, z = vertical.transform(x, y, h, direction="INVERSE")
+                # the inverse goes from lon, lat and ellipsoidal height to x, y, H
+                _, _, z = vertical.transform(lon, lat, h, direction="INVERSE", errcheck=True)
             xyz = np.column_stack([x, y, z])
             if draco is not None:
                 idx = draco["indices"].astype(np.int64)
