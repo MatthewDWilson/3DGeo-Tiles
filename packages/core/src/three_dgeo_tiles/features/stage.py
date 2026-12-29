@@ -136,6 +136,8 @@ class RouteCount:
     left_out: dict[tuple[str, str], list[float]] = field(default_factory=dict)
     #: Disused railways: drawn (the track is usually still there), and counted.
     disused: list[float] = field(default_factory=lambda: [0, 0.0])
+    #: Segments flagged in the middle, kept whole: [segments, flagged metres drawn].
+    kept_mid_flag: list[float] = field(default_factory=lambda: [0, 0.0])
 
     def summary(self, flags: list[str]) -> dict[str, Any]:
         return {
@@ -143,6 +145,10 @@ class RouteCount:
             "left_out": {
                 f"{t}/{f}": {"segments": int(n), "length_m": round(m, 1)}
                 for (t, f), (n, m) in sorted(self.left_out.items())
+            },
+            "kept_mid_flag": {
+                "segments": int(self.kept_mid_flag[0]),
+                "length_m": round(self.kept_mid_flag[1], 1),
             },
             "disused_rail_drawn": {
                 "segments": int(self.disused[0]),
@@ -159,15 +165,19 @@ def route_rows(
     itself, or one row for each stretch that stays.
 
     Overture puts a flag on a fraction of a segment, so a road that is under
-    construction at one end keeps its built part. The first stretch keeps the
-    segment's ``feature_id``; a later one (the flagged part was in the middle) gets
-    ``~2``, ``~3`` after it. Each row's ``linear_ranges`` are those of its stretch. A
-    geometry that cannot be measured along (a repaired multi-line) is left out only
-    when every range is flagged."""
+    construction at one end keeps its built part, under the same ``feature_id`` and
+    with the ``linear_ranges`` of that part. A segment flagged in the middle would need
+    two rows, and so a new form of ``feature_id`` (plan §5.5): it is kept whole and
+    counted (``kept_mid_flag``). A geometry that cannot be measured along (a repaired
+    multi-line) is left out only when every range is flagged."""
     ranges = json.loads(row["linear_ranges"])
     spans, gone = ov.kept_spans(ranges, leave_out)
     kind = str(row["feature_type"])
     if gone and spans and geom.geom_type != "LineString":
+        spans, gone = [(0.0, 1.0, ranges)], {}
+    if len(spans) > 1:  # flagged in the middle: kept whole, and counted
+        count.kept_mid_flag[0] += 1
+        count.kept_mid_flag[1] += sum(gone.values()) * geom.length
         spans, gone = [(0.0, 1.0, ranges)], {}
     for flag, share in gone.items():
         n = count.left_out.setdefault((kind, flag), [0, 0.0])
@@ -186,7 +196,7 @@ def route_rows(
     if not gone:
         return [{**row, "geometry": geom, "length_m": geom.length}]
     out = []
-    for k, (a, b, rs) in enumerate(spans, 1):
+    for a, b, rs in spans:
         part = shapely.ops.substring(geom, a, b, normalized=True)
         if part.geom_type != "LineString" or part.length <= 0:
             continue
@@ -194,7 +204,6 @@ def route_rows(
         out.append(
             {
                 **row,
-                "feature_id": row["feature_id"] if k == 1 else f"{row['feature_id']}~{k}",
                 "is_bridge": "is_bridge" in fl,
                 "is_tunnel": "is_tunnel" in fl,
                 "linear_ranges": json.dumps(rs, sort_keys=True, separators=(",", ":")),

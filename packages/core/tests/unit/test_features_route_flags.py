@@ -1,4 +1,4 @@
-"""Route flags (ADR 0151): abandoned, unbuilt and indoor routes are left out."""
+"""Route flags (ADR 0152): abandoned, unbuilt and indoor routes are left out."""
 
 from __future__ import annotations
 
@@ -59,14 +59,14 @@ def test_a_road_unbuilt_at_one_end_keeps_its_built_part() -> None:
     assert count.left_out[("road", "is_under_construction")] == [1, pytest.approx(40.0)]
 
 
-def test_a_flagged_middle_gives_two_rows() -> None:
-    a, b = route_rows(
-        row([{"values": ["is_indoor"], "between": [0.25, 0.5]}]), LINE, OUT, RouteCount()
-    )
-    assert (a["feature_id"], b["feature_id"]) == ("road:overture:x", "road:overture:x~2")
-    assert a["length_m"] == 25.0 and b["length_m"] == 50.0
-    assert list(b["geometry"].coords) == [(50.0, 0.0), (100.0, 0.0)]
-    assert json.loads(b["linear_ranges"]) == [{"flags": [], "from": 0.0, "level": 0, "to": 1.0}]
+def test_a_segment_flagged_in_the_middle_is_kept_whole_and_counted() -> None:
+    """Two rows would need a new form of feature id (plan §5.5)."""
+    count = RouteCount()
+    (r,) = route_rows(row([{"values": ["is_indoor"], "between": [0.25, 0.5]}]), LINE, OUT, count)
+    assert r["geometry"] == LINE and r["feature_id"] == "road:overture:x"
+    assert len(json.loads(r["linear_ranges"])) == 3
+    q = count.summary([])
+    assert q["kept_mid_flag"] == {"segments": 1, "length_m": 25.0} and q["left_out"] == {}
 
 
 def test_a_disused_railway_is_drawn_and_counted() -> None:
