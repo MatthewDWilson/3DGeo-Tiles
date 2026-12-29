@@ -209,6 +209,11 @@ def porch_triangles(
     else:
         return none("not clear")
     stats["fitted"] = (width, depth) != sizes[0]
+    # the footprint on the ground, for the fences to keep out of (review on #327)
+    stats["plan"] = [
+        [round(float(x), 3), round(float(y), 3)]
+        for x, y in balcony_mod._plan(face, s0, s1, depth).exterior.coords[:-1]
+    ]
 
     tris = balcony_mod._prism(face, s0, s1, 0.0, depth, top - SLAB_M, top, "olrtb")
     parts = [SLAB] * len(tris)

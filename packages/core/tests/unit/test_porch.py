@@ -52,6 +52,8 @@ def test_canopy_is_a_slab_over_the_door_without_posts() -> None:
     assert st == {
         "kind": "canopy", "width_m": 3.0, "depth_m": 2.0, "posts": 0, "triangles": 10,
         "why_none": None, "fitted": False,
+        # the footprint on the ground, for the fences (review on #327)
+        "plan": [[4.5, -0.05], [7.5, -0.05], [7.5, -2.0], [4.5, -2.0]],
     }  # fmt: skip
     assert (part == porch.SLAB).all() and _outward(tris)
     assert tris[..., 0].min() == pytest.approx(4.5) and tris[..., 0].max() == pytest.approx(7.5)

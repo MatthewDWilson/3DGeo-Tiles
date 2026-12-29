@@ -41,6 +41,7 @@ import shapely.affinity
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, detail, provenance, textures
+from three_dgeo_tiles.barriers import porches as barrier_porches
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import colour, landmarks, looks_colour
@@ -1548,6 +1549,10 @@ def _porch_parts(
         keep_clear=clear, cfg=cfg or walls_mod.DEFAULTS,
         door_height_m=height, door_width_m=width, door_s=door_s, door_ground_m=foot,
     )  # fmt: skip
+    if st.get("plan"):  # in the processing CRS, as every other recorded place
+        st["plan"] = [
+            [round(x + float(origin[0]), 3), round(y + float(origin[1]), 3)] for x, y in st["plan"]
+        ]
     stats.append({"feature_id": row["feature_id"], **st})
     if not len(tris):
         return None
@@ -3113,9 +3118,26 @@ class BuildingsStage:
             "hung_at_exit": sum(bool(r["roofer"].get("hung_at_exit")) for r in results.values()),
         }
         write_json(ws.path / "buildings_qa.json", qa)
+        # Where a porch stands, for the barriers stage (review on #327): written only
+        # when one is drawn, so that a product without porches keeps its barriers.
+        plans = sorted(
+            (
+                (str(e["feature_id"]), shapely.Polygon(e["plan"]))
+                for e in porch_qa or []
+                if e["triangles"] > 0 and e.get("plan")
+            ),
+            key=lambda r: r[0],
+        )
+        porches_out: dict[str, Any] = {}
+        if plans:
+            barrier_porches.write(plans, ws.path / barrier_porches.FILE)
+            porches_out = {
+                barrier_porches.OUTPUT: {"file": barrier_porches.FILE, "count": len(plans)}
+            }
         layer_box = Box.union(c.box for c in contents.values())
         log.info("buildings done", buildings=len(records), **qa["summary"])
         return {
+            **porches_out,
             "tileset": "tileset.json",
             "box": [list(layer_box.min), list(layer_box.max)],
             "root_error": doc["root"]["geometricError"],
