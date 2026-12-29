@@ -1,5 +1,7 @@
 # Assessment: fences and car parks from imagery, without draping it (dev issue 31)
 
+> **History.** An assessment of 12 December 2026. Both have been built since: car parks in ADR 0036, and fences, hedges and walls in ADR 0038.
+
 The human asked, on dev issue 31 (2026-12-12), whether details lost by not draping the aerial photo, such as property fences and car parks, could be identified and mapped instead. This is a quick assessment. Nothing here is built yet.
 
 ## Evidence gathered
