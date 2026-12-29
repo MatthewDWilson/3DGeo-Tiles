@@ -1,0 +1,22 @@
+id: de-emmendingen
+description: Emmendingen centre, a test of a town with no LiDAR
+aoi_id: emmendingen
+region: ch-utm32
+halo_m: 50
+sources:
+  - model.emmendingen_dtm
+  - model.emmendingen_dsm
+  - model.emmendingen_points
+  - copernicus.sentinel2_tci_32umu_20250811
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.egm2008
+pipeline:
+  prepare:
+    ortho: {res_m: 2.0}
+  buildings:
+    unobserved: {mode: procedural}
