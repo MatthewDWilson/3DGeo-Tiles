@@ -25,6 +25,13 @@ PHOTOS = ROOT / "docs/reference/building-styles/photos"
 OUT = ROOT / "docs/reference/building-styles/freeze/packs.csv"
 # Notes whose file names do not follow the pack id.
 EXTRA_NOTES = {
+    "che-graubunden": ["CHE-NATIONAL.md"],
+    "che-jura": ["CHE-NATIONAL.md"],
+    "che-mittelland": ["CHE-NATIONAL.md"],
+    "che-prealps": ["CHE-NATIONAL.md"],
+    "che-romandie": ["CHE-NATIONAL.md"],
+    "che-ticino": ["CHE-NATIONAL.md"],
+    "che-valais": ["CHE-NATIONAL.md"],
     "grc-south-aegean": ["GRC-SA.md"],
     "mlt-country": ["MLT-balconies.md"],
     "nzl-provincial-north": ["NZL-NORTHLAND-2.md", "NZL-GISBORNE-2.md", "NZL-HAWKES-BAY-2.md"],
