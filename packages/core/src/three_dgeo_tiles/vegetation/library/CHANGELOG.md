@@ -2,6 +2,21 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.43.0]
+### Added
+- **Kānuka and mānuka, 3 generated trees** (`kunzea_models.py`), for New Zealand's native scrub (V1-PLAN V3s). They are of kind `tree`, because LiDAR trees start at 3 m:
+
+| Model | Drawn at | Trees | Triangles |
+|---|---:|---|---:|
+| kanuka | 12 m | *Kunzea*, 6.5 m and up | 15,736 |
+| kanuka_young | 5 m | *Kunzea*, under 6.5 m | 9,768 |
+| manuka | 4 m | *Leptospermum scoparium* | 10,100 |
+
+- Their white flowers are drawn in season only. Phenology profiles 1.9.0 add `kunzea` (mid-November to early February) and `leptospermum` (October to late January), from dated flowering observations in New Zealand on iNaturalist (n=714 and 1,659).
+- The other *Leptospermum* species take `manuka` as their genus's modelled species, instead of the generic multistem.
+- Leaves, flowers and bark are drawn in code. The leaf cards are shaded towards the foot of each twig, so the crown's colour matches its mid-range twin under the leaf gain of ADR 0101.
+- Crown widths, openness, stem lean, the greens and kānuka's bark colour are judgements. The sourced figures are listed in the module.
+
 ## [1.42.0]
 ### Added
 - **Batch E, 12 models** (EZ-Tree, seed 12345), each a medium and a small:
