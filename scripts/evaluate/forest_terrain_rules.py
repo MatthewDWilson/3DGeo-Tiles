@@ -4,7 +4,8 @@
 ``score_terrain.py`` scores one model at a time. This script compares ways to choose
 between two: GEDTM30, and Copernicus GLO-30 corrected by the canopy height map (ADR 0097)
 with a canopy share. The rule under test takes the lower of the two where the smoothed
-canopy map is above a threshold, and GEDTM30 elsewhere.
+canopy map is above a threshold, and GEDTM30 elsewhere. No product uses it: the owner
+decided against mixing two sources (ADR 0097).
 
 ``site`` measures one site against its LiDAR and writes a JSON; ``table`` reads those of
 several sites and fits each rule's share on the other sites, so that no site is scored

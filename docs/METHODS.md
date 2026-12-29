@@ -3037,7 +3037,7 @@ In the open, with the EGM2008 to region height conversion used:
 - **North America:** its geoid grids are made for the NAD83 ellipsoid, whose heights are 1.13 m greater than the global one's at Burlington, 1.11 m at Ottawa and 0.40 m in Oregon. PROJ treats the two as equal, so the script takes that step itself (`ellipsoid_step`).
 - **Check of the conversion:** at Christchurch, on 161 flat blocks clear of buildings, trees and water, the median of GLO-30 minus LiDAR is −0.04 m.
 
-**Ten forests, and a rule that uses both models.** `scripts/evaluate/forest_terrain_rules.py` compares the models over 30 m blocks where more than 80% of the LiDAR cells have something above 2 m and the mean canopy is over 3 m. The rule takes the lower of GEDTM30 and the corrected model where the canopy map, averaged over 30 m, is above 10 m, and GEDTM30 elsewhere. Median / RMSE in metres:
+**Ten forests, and a rule that uses both models.** Products do not use this rule: the owner decided against mixing two sources ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), last section). The comparison is kept as evidence. `scripts/evaluate/forest_terrain_rules.py` compares the models over 30 m blocks where more than 80% of the LiDAR cells have something above 2 m and the mean canopy is over 3 m. The rule takes the lower of GEDTM30 and the corrected model where the canopy map, averaged over 30 m, is above 10 m, and GEDTM30 elsewhere. Median / RMSE in metres:
 
 | | Blocks | Canopy, LiDAR / map (m) | GEDTM30 v1.2 | Corrected, share 0.85 | Corrected, share 1.05 | Lower of GEDTM30 and corrected 1.05 |
 |---|---|---|---|---|---|---|
