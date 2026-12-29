@@ -1,0 +1,220 @@
+# ADR 0151: choosing plant species from land cover (V3s)
+
+- **Status:** proposed. The owner approves it before any code (V1-PLAN V3s; the owner's answer 7, hub #65, 13:05Z 29 December 2026: "Place plant species by land cover: it is needed for 1.0").
+- **Date:** 30 December 2026
+- **Lead:** m12. flora supplies the low-plant mixes and models, procgen adapts the ground cover stage, styles writes the mappings for other countries, and the coordinator reviews the vegetation stage.
+- **Follows:** ADR 0073 (tree contexts), ADR 0104 (leaf habit from land cover, user species areas), ADR 0113 (city species priors), ADR 0135 (ground cover), ADR 0149 (model provenance) and ADR 0150 (the v1.0 output fields, which carries the new evidence field).
+
+## Context
+
+Today a tree's species comes from, in order:
+- the user's species areas;
+- one mix for the whole site, from the nearest city inventory (ADR 0113);
+- otherwise, a generic choice by the tree's shape.
+
+So a native forest near a city gets street trees, and a pine plantation gets the same mix as a park. Ground cover plants by the `class` of the mapped land-use polygons, with species named in the style (ADR 0135). Most sites have no style with a `groundcover` section, so they get no low plants at all.
+
+**What exists already:**
+- **ESA WorldCover 2021:** already fetched as `land_cover_grid` (ADR 0057).
+- **The Copernicus forest type:** already fetched as `forest_type_grid` (ADR 0058), and read at each tree for its leaf habit (ADR 0104).
+- **The tree contexts:** street, garden, park, woodland, riparian, wetland, mangrove and shelterbelt (ADR 0073).
+- **The country pages:** they list national land cover and its licence. 32 of the 87 are open for this use.
+
+**What's missing:**
+- a land map that tells native from planted forest;
+- species mixes by land and region;
+- a link between the two.
+
+**The owner's rules:**
+- **Fallback:** use local land cover where a mapping exists, otherwise global data. A missing local source never stops a build (28 December).
+- **v1.0:** low plants are placed by land cover too (29 December).
+- **LCDB:** needs an LRIS key, which the owner will add later. So the global route comes first.
+
+## Decision
+
+### 1. One land map per site, with four properties
+
+**A prepared raster.** A new module, `three_dgeo_tiles/landcover/`, makes one land map per site:
+- **grid:** 10 m, on the site's grid;
+- **coverage:** the AOI plus the vegetation halo;
+- **when:** once, in the prepare step;
+- **cache:** in `work/`, keyed by its sources and mapping versions.
+
+Each cell holds four codes:
+
+| Property | Values |
+|---|---|
+| `land` | built, forest, scrub, grassland, cropland, orchard, wetland, mangrove, bare, water, unknown |
+| `origin` | native, planted, unknown |
+| `leaf_type` | needleleaf, broadleaf, mixed, unknown |
+| `leaf_habit` | evergreen, deciduous, mixed, unknown |
+
+**Who reads it:**
+- **Trees:** the vegetation stage samples it at each tree, as it samples the forest type today.
+- **Low plants:** the ground cover stage samples it at each placement cell (section 5).
+- **Nothing else:** the map is not a published layer. A coloured preview goes into `qa/` for checking.
+
+**Why a raster and not polygons:**
+- National land cover such as LCDB can mean tens of thousands of polygons per site. Polygons as species areas would be slow, and awkward in that format.
+- Both readers only need the value at a point.
+- The 10 m grid matches WorldCover. LCDB's polygons are rasterised onto it.
+
+### 2. Sources, mappings, and the order for each property
+
+**Mapping files:** `packages/core/src/three_dgeo_tiles/landcover/mappings/<source>.yml`, one per source. Each records:
+- the source id, its catalogue entry (ADR 0141) and the source version;
+- author, date and `status: draft | reviewed`;
+- for every class code in the source, its four properties. A property the class can't say is `unknown`.
+
+Only `reviewed` mappings are used by default. `--landcover-drafts` allows drafts, for testing.
+
+**The order for each property.** It runs one property at a time, so a later source fills only what an earlier one left `unknown`:
+1. a **national source** with a reviewed mapping (LCDB v6.0 in New Zealand first; then the United States, Canada, Luxembourg and Brazil);
+2. **mapped land use** (Overture or OSM). For `land` only, and only for classes with a clear meaning: orchard, vineyard, cemetery and allotment become their own classes, and grass becomes grassland. Today's ground cover already reads these;
+3. **the forest type** (CGLS-LC100 2019), for `leaf_type` and `leaf_habit` in forest cells:
+   - 1: evergreen needleleaf;
+   - 2: evergreen broadleaf;
+   - 3: deciduous needleleaf;
+   - 4: deciduous broadleaf;
+   - 5: mixed;
+4. **WorldCover 2021**, for `land`:
+   - 10 forest;
+   - 20 scrub;
+   - 30 grassland;
+   - 40 cropland;
+   - 50 built;
+   - 60, 70 and 100 bare;
+   - 80 water;
+   - 90 wetland;
+   - 95 mangrove.
+
+**Origin needs local data.** It stays `unknown` from global data, because global maps can't tell native from planted forest. Where it is unknown, the species step (section 3) uses the mix for natural vegetation, except in the built class.
+
+**The tree context wins at the tree.** Where a tree's context (ADR 0073) is street, garden or park, the land map's `land` is read as built for the species draw. The 100 m forest type, and WorldCover's 10 m cells at a forest edge, should not turn a garden tree into a forest tree.
+
+**A class missing from a mapping:**
+- it is reported in QA, with its code and cell count;
+- it is treated as `unknown` for every property;
+- it never stops the build.
+
+**Without a key or a file,** the national source is skipped, and QA says so ("LCDB: no LRIS key; global route used"). A downloaded LCDB file passed with `--source-file` works too, as other sources do.
+
+### 3. Species mixes, and the order for each tree
+
+**Mix tables:** `packages/core/src/three_dgeo_tiles/vegetation/mixes/`, one YAML file per scope. A row is keyed by:
+- **scope:** a RESOLVE ecoregion id, an ISO3 country code, or a RESOLVE biome id;
+- **land and origin:** for example forest, native;
+- **leaf type:** optional.
+
+Each row gives:
+- **`trees`:** genus or species weights, using the names of the taxa table (`taxa.json`);
+- **`low`:** low-plant model weights, by flora, for section 5;
+- **`evidence`:** a citation, or `estimate` when there isn't one;
+- **author and status:** the same draft and reviewed rule as the mappings.
+
+**Ecoregions:** RESOLVE Ecoregions 2017 (Dinerstein et al. 2017, CC BY 4.0) becomes a source role, `ecoregion`. It's a global vector file of 846 ecoregions in 14 biomes, fetched once and cached. Its download URL, size and licence are **[verify]** in the first code PR.
+
+**Species for each tree:** the first of these that applies.
+
+| Step | When | `species_source` |
+|---|---|---|
+| 1 | The tree is inside a user species area (ADR 0104) | `user` |
+| 2 | The tree has a recorded species: an OSM `species`/`genus` tag, or a matched inventory tree (the old V3) | `recorded` |
+| 3 | The tree's context is street, garden or park, or its land is built, and a city mix exists (ADR 0113) | `city` |
+| 4 | A mix exists for its land and origin in its ecoregion, or else in its country. The land comes from a national source | `land_local` |
+| 5 | The same, with the land from global data, or a mix for its biome | `land_global` |
+| 6 | None of the above: today's choice by shape | `generic` |
+
+**Shape limits the draw.** A tree is drawn only from the taxa in the mix whose form matches its shape class: the archetype from LiDAR, or the no-LiDAR route. If the mix has none, the step is skipped and the next one is tried. QA counts these as `no_shape_match`, for each mix. So every mix should list a candidate for each common shape (round broadleaf, conical conifer, columnar and palm where it applies), or say why not.
+
+**The draw is seeded as today** (plan §5.10, from the tree's id). The same inputs give the same species.
+
+**Positions and heights don't change.** They still come from LiDAR or the no-LiDAR route. Only the species changes, and with it the model and the leaf habit.
+
+### 4. The evidence label
+
+Each tree records `species_source`, one of `user`, `recorded`, `city`, `land_local`, `land_global` or `generic`.
+
+- This is a new output field, so it goes into ADR 0150 (V5a) with the other v1.0 fields, and the sites are rebuilt once.
+- Until ADR 0150 lands, it is written only to `vegetation_qa.json`, as shares of the trees.
+- It is also the value the provenance graph (V5b) shows for a tree's species.
+
+### 5. Low plants from the same land map
+
+The ground cover stage (ADR 0135) gains a second way to choose its models:
+- **A style's `groundcover.tufts.by_land` still wins.** A site or region that names its plants keeps them.
+- **Without it,** when `vegetation.species_from_land` is on, each placement cell takes its land class from the land map. Its models come from the `low` list of the mix that steps 4 and 5 would pick there (ecoregion, then country, then biome).
+- **The land classes that are planted:** scrub, grassland, wetland, the water edge and bare (dunes and sand); and forest, as an understorey (a low share). Built land and cropland are not planted.
+- **Everything else in ADR 0135 holds:** the clearances around buildings, roads, paths and water; repeatable placement; the budgets; and the two tile levels. The tufts' recipe records which mix chose them.
+- **Who does what:** procgen changes the stage, flora writes the `low` lists and adds the models (kānuka, mānuka, raupō, rushes and sedges), and #310's shrubs on open ground follow the same rule.
+
+### 6. Switch, defaults and QA
+
+**The switch:** `vegetation.species_from_land: false | true`.
+- It is off while this is tested.
+- It turns on for v1.0 after the Porirua, Northland rural, Waipoua, Carlisle and Tapajós checks (the owner, answers 3 to 6, 13:05Z 29 December).
+- Turning it off gives today's products, unchanged.
+
+**`vegetation_qa.json` reports:**
+- the share of trees from each `species_source`;
+- `no_shape_match` for each mix;
+- unmapped classes, with codes and cell counts;
+- the sources used for each property;
+- the share of `unknown` for each property.
+
+**Credits:** every land cover and ecoregion source used is credited in `ATTRIBUTION.md`. The existing check for restricted licences (ADR 0105) applies to these sources too.
+
+**What re-runs:**
+- the land map, when its sources or mapping versions change;
+- the vegetation stage, when the map, the mixes or the switch change;
+- the ground cover stage, when it reads the map.
+
+No other stage's fingerprint changes.
+
+### 7. A helper for new sources
+
+`pixi run 3dgeo-tiles landcover draft-mapping <file> [--class-field F]`:
+- lists a source's classes, from a raster's codes or a vector's field;
+- shows each class's cell or polygon count over a test AOI;
+- writes a draft mapping with every class set to `unknown`, for a person to fill in and review.
+
+The contributor guide (V9) uses it in "how to add a country".
+
+## Order of work, each a small PR
+
+1. **This ADR,** approved by the owner.
+2. **The land map** from WorldCover and the forest type, with the mapping format and the global mappings. QA only: no species change yet.
+3. **Ecoregions and biome mixes** (the global route): steps 5 and 6, behind the switch. Checked on Tapajós, Carlisle, Musina and Sihlwald.
+4. **Recorded species** (step 2), from OSM tags and matched inventory trees.
+5. **New Zealand:** the LCDB v6.0 source and its reviewed mapping, and ecoregion mixes for Northland, the North Island and Canterbury. Steps 4 and 5 with real origin. Checked on Porirua, Northland rural and Waipoua, with and without the key.
+6. **Low plants:** the ground cover stage reads the map (procgen), and flora's `low` lists.
+7. **The draft-mapping helper,** and the guide section.
+
+Mappings for the United States, Canada, Luxembourg and Brazil (styles) follow PR 2's format, and may land in v1.x.
+
+## Done when
+
+The brief's checklist (hub inbox `05-vegetation-from-land-cover.md`):
+- [ ] **Porirua and Northland rural:** native species in native forest, pine in plantations, and the city mix in streets.
+- [ ] **Waipoua:** mostly native species, kauri included.
+- [ ] **Without an LRIS key:** the same New Zealand site builds from global data, and says so.
+- [ ] **Carlisle and Musina:** build from global data.
+- [ ] **Tapajós and Sihlwald:** get tropical and central European species.
+- [ ] **A missing class:** is reported and falls back.
+- [ ] **QA:** reports each tree's `species_source` share and `no_shape_match`.
+- [ ] **Credits:** every source is credited, and the restricted-licence check covers them.
+- [ ] **Swapping WorldCover for Copernicus LCM-10** needs only a source entry and a mapping file.
+- [ ] **Independent check:** a sample is scored against records not used in the build (a city inventory or vegetation plots), with V5(d).
+
+## Alternatives
+
+- **Turning land cover polygons into species areas:** rejected. It would be slow for national data, and it mixes the user's own areas with derived ones.
+- **sPlotOpen plot data for the mixes:** promising (95,104 plots in 114 countries). But it is thin in the tropics, and its data licence needs checking. It is noted as a later source of evidence for the mix tables, not a v1.0 dependency.
+- **EcoSat** (New Zealand forest types at 15 m): its licence and accuracy aren't confirmed. Ecoregion mixes are used until they are.
+- **One mix per country only:** too coarse for countries spanning biomes, such as the United States and Brazil. The ecoregion, then country, then biome order keeps it simple where little is known.
+
+## Points for the owner
+
+1. **The switch:** off by default until the checks pass, then on for v1.0, as you answered.
+2. **The LRIS key for LCDB:** the global route doesn't need it. PR 5 does, and until then a downloaded LCDB file works too. How the key reaches the workstation is on hub #65.
+3. **Mixes without a citation** are marked `estimate` and still used. Or should only cited mixes be used by default?
