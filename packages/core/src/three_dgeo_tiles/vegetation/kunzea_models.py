@@ -316,7 +316,7 @@ def _leaf_card(kind: str) -> bytes:
 @cache
 def _flower_card(kind: str) -> bytes:
     """White five-petalled flowers with a red centre: kānuka's small ones in clusters of up
-    to 30, mānuka's larger ones singly. At most 1.5 times life size on the tree
+    to 30, mānuka's larger ones singly along the twigs. At most 1.5 times life size on the tree
     (:data:`FLOWER_DRAWN_MM`), and many, so that they still show from a few metres."""
     from PIL import Image, ImageDraw
 
@@ -328,15 +328,21 @@ def _flower_card(kind: str) -> bytes:
     im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     spots: list[tuple[float, float]] = []
-    n = 24 if many else 30
-    for k in range(n):
-        r, a = 0.41 * s * math.sqrt((k + 0.5) / n), k * _GOLDEN
-        x, y = s / 2 + r * math.cos(a), s / 2 + r * math.sin(a)
-        for i in range(28 if many else 1):  # a cluster is flat and nearly closed
-            q = 62.0 * math.sqrt((i + 0.5) / 28) if many else 0.0
-            j = rng.normal(size=2) * (6.0 if many else 16.0)
-            b = i * _GOLDEN
-            spots.append((x + q * math.cos(b) + float(j[0]), y + q * math.sin(b) + float(j[1])))
+    if many:
+        for k in range(24):
+            r, a = 0.41 * s * math.sqrt((k + 0.5) / 24), k * _GOLDEN
+            x, y = s / 2 + r * math.cos(a), s / 2 + r * math.sin(a)
+            for i in range(28):  # a cluster is flat and nearly closed
+                q, b = 62.0 * math.sqrt((i + 0.5) / 28), i * _GOLDEN
+                j = rng.normal(size=2) * 6.0
+                spots.append((x + q * math.cos(b) + float(j[0]), y + q * math.sin(b) + float(j[1])))
+    else:  # one to a leaf axil, close together along five twigs that spread from the foot
+        for a, length in ((-0.62, 0.72), (-0.3, 0.86), (0.02, 0.9), (0.34, 0.84), (0.66, 0.7)):
+            for i in range(13):
+                t = (0.2 + 0.8 * i / 12) * length * s
+                side = (26.0 if i % 2 else -26.0) + rng.normal() * 9.0
+                x = s / 2 + math.sin(a) * t + math.cos(a) * side
+                spots.append((x, 0.95 * s - math.cos(a) * t + math.sin(a) * side))
     # half a flower's width in texels of the drawing
     size = FLOWER_DRAWN_MM[kind] / 2000.0 / FORMS[kind].flower_m * s
     for x, y in spots:
