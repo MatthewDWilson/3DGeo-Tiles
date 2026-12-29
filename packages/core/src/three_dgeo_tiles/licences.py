@@ -227,33 +227,40 @@ def _permissive_key(licence: str) -> str | None:
     return key if key in PERMISSIVE else None
 
 
+#: Restrictions that conflict with ODbL's terms for produced works: a product with one of
+#: these and ODbL data is kept private. Non-commercial terms don't conflict, and are added.
+CONFLICTS_WITH_ODBL = frozenset({"share-alike", "no derivatives"})
+
+
 def product_licence(
-    sources: Iterable[Mapping[str, Any]], restricted: Iterable[str] | None = None
+    sources: Iterable[Mapping[str, Any]], mark: Mapping[str, Any] | None = None
 ) -> dict[str, Any]:
     """The product's overall licence (ADR 0150 part 1) from the sources it used:
-    ``{"licence": id, "reason": [source ids that set it]}``.
+    ``{"licence": id or SPDX expression, "reason": [source ids that set it]}``.
 
-    ODbL-1.0 when any source is ODbL (OpenStreetMap, directly or through Overture);
-    private use only when a restricted source (ADR 0105) is used with ODbL data; else
-    the least permissive of :data:`PERMISSIVE` when every source is one of them; else
-    :data:`SEE_SOURCES`. ``restricted``: the IDs of the restricted sources when already
-    known (the ADR 0105 marking), else read from ``sources``."""
+    - ODbL-1.0 when any source is ODbL (OpenStreetMap, directly or through Overture);
+      with a restricted source (ADR 0105) as well, ``ODbL-1.0 AND <its licence>`` when
+      its terms are only non-commercial, else :data:`PRIVATE_USE_ONLY`.
+    - Else, with a restricted source, :data:`SEE_SOURCES`.
+    - Else the least permissive of :data:`PERMISSIVE` when every source is one of them.
+    - Else :data:`SEE_SOURCES`.
+
+    ``mark``: the product's ADR 0105 marking (:func:`output_licence`) when there is one;
+    it names restricted sources whose licence text alone can't show it."""
     sources = sorted(sources, key=lambda s: str(s["source_id"]))
     odbl = [str(s["source_id"]) for s in sources if _key(str(s["licence"])).startswith("ODBL")]
-    found = (
-        restrictions(sources)
-        if restricted is None
-        else [Restriction(i, i, "", ("restricted",)) for i in sorted(restricted)]
-    )
-    if odbl and found:  # restricted terms on top of ODbL: kept private (ADR 0150)
-        return {
-            "licence": PRIVATE_USE_ONLY,
-            "reason": sorted({*odbl, *(r.source_id for r in found)}),
-        }
+    found = restrictions(sources)
+    ids = sorted({*(r.source_id for r in found), *((mark or {}).get("sources") or ())})
+    licences = sorted({*(r.licence for r in found), *((mark or {}).get("licences") or ())})
+    why = {*(w for r in found for w in r.reasons), *((mark or {}).get("reasons") or ())}
+    if odbl and ids:
+        if why & CONFLICTS_WITH_ODBL:  # kept private (ADR 0150)
+            return {"licence": PRIVATE_USE_ONLY, "reason": sorted({*odbl, *ids})}
+        return {"licence": " AND ".join(["ODbL-1.0", *licences]), "reason": sorted({*odbl, *ids})}
     if odbl:
         return {"licence": "ODbL-1.0", "reason": odbl}
-    if found:
-        return {"licence": SEE_SOURCES, "reason": [r.source_id for r in found]}
+    if ids:
+        return {"licence": SEE_SOURCES, "reason": ids}
     keys = {str(s["source_id"]): _permissive_key(str(s["licence"])) for s in sources}
     if keys and all(keys.values()):
         worst = max(keys.values(), key=lambda k: PERMISSIVE.index(str(k)))

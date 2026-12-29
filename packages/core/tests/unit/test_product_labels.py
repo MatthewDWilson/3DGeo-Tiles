@@ -48,14 +48,24 @@ def test_free_text_licences_point_to_the_sources() -> None:
     assert lic == {"licence": SEE_SOURCES, "reason": ["swisstopo.x"]}
 
 
-def test_a_restricted_source_with_odbl_is_private_use_only() -> None:
+def test_share_alike_with_odbl_is_private_use_only() -> None:
     lic = product_licence([src("osm.roads", "ODbL-1.0"), src("user.trees", "CC-BY-NC-SA-4.0")])
     assert lic == {"licence": PRIVATE_USE_ONLY, "reason": ["osm.roads", "user.trees"]}
     # the ADR 0105 marking names them when the licence text alone can't
-    marked = product_licence(
-        [src("osm.roads", "ODbL-1.0"), src("x.free", "own terms")], restricted=["x.free"]
-    )
+    mark = {"sources": ["x.free"], "licences": ["own terms"], "reasons": ["no derivatives"]}
+    marked = product_licence([src("osm.roads", "ODbL-1.0"), src("x.free", "own terms")], mark)
     assert marked["licence"] == PRIVATE_USE_ONLY
+
+
+def test_non_commercial_with_odbl_adds_its_licence() -> None:
+    """GUTI (CC BY-NC 4.0) with Overture: both apply; NC doesn't conflict with ODbL."""
+    lic = product_licence(
+        [src("overture.buildings", "ODbL-1.0"), src("user.species_areas.guti", "CC-BY-NC-4.0")]
+    )
+    assert lic == {
+        "licence": "ODbL-1.0 AND CC-BY-NC-4.0",
+        "reason": ["overture.buildings", "user.species_areas.guti"],
+    }
 
 
 def test_a_restricted_source_without_odbl_points_to_the_sources() -> None:

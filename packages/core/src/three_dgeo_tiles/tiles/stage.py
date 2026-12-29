@@ -302,7 +302,7 @@ class TilesStage:
             attr["output_licence"] = dict(mark)
         # ADR 0150 part 1: the overall licence, worked out from the sources used
         mark = attr.get("output_licence")
-        lic = product_licence(attr["sources"], mark["sources"] if mark else None)
+        lic = product_licence(attr["sources"], mark)
         attr["licence"] = lic
         write_json(ws.path / "attribution.json", attr)
         labels = product_labels(attr, ws.path.name)
