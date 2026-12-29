@@ -1,6 +1,6 @@
 # ADR 0153: The global ground without LiDAR, and height datums (v1.0 plan V3b, V3c)
 
-- **Status:** proposed, 30 December 2026. The design follows the plan the owner approved on 29 December 2026 (V1-PLAN V3). Two parts need the owner's decision: section 3, the rule under forest (#351), and section 4, the placement of North American products (#347).
+- **Status:** proposed, 30 December 2026. The design follows the plan the owner approved on 29 December 2026 (V1-PLAN V3). The owner answered its two open questions on hub #65 (29 December 2026, 20:35Z): no mixed rule under forest (section 3), and yes to fixing the placement of North American products (section 4).
 - **Related:** ADR 0097 (modelled terrain, corrected 30 December 2026), ADR 0065 (North American regions), ADR 0141 (the official-sources catalogue), ADR 0150 part 6 (a global height), V5 terrain scores (#346, #351).
 
 ## Context
@@ -31,18 +31,15 @@ The review agent's terrain scores (V5, #346 and #351) established the facts this
 - **Old locks build as they do now:** a lock that names `model.*_dtm` keeps it, so the Amazon products and Emmendingen don't change until they are rebuilt from a new lock.
 - **The surface model** (`dsm`) is unchanged: GLO-30, or the modelled surface where a profile names it.
 
-### 3. Under forest: a setting, off until the owner decides (#351)
+### 3. Under forest: no mixed rule (owner, 29 December 2026)
 
-- `terrain.under_canopy: lower` takes, where the mapped canopy **averaged over 30 m** is over `terrain.under_canopy_min_m` (default **10 m**; a per-cell test would be a different rule from the one scored), the lower of GEDTM30 and the corrected model at `terrain.under_canopy_share` (default **1.05**). Elsewhere it is GEDTM30. The default is `terrain.under_canopy: off`.
-- Over the ten forests the rule lowers mean RMSE from 9.3 to 7.5 m. It is better at eight and worse at Nordmarka and Northland. In towns and on open ground it changes little (#351), except at Nordmarka, where open-ground RMSE goes from 3.3 to 4.1 m. A threshold of 10 m gives the same forest gain as 3 m (7.51 against 7.50 m); in towns it does less harm at Burlington and Ottawa and gives less gain at Zurich and Christchurch, all by under 0.2 m.
-- **Limit:** the rule's form was chosen after seeing these sites, so it is not independently tested.
-- If the owner says yes on #351, the default becomes `lower` in its own small PR, and the affected products are rebuilt once.
+The review agent's scores showed that the lower of GEDTM30 and the corrected model, where the canopy is tall, would lower mean RMSE over ten forests from 9.3 to 7.5 m (#351). The owner declined it: "No, because it mixes source data and messes up the provenance. We would need to generate a new elevation product and that is not currently in scope." So each product's ground comes from **one** source, GEDTM30 or the corrected model, never a mix of the two. The scores stay in METHODS as evidence for a later elevation product.
 
 ### 4. Height datums
 
 - **Each source states its datum,** and heights are converted through both geoid grids, as the plan says. The build stops if a grid is missing (`pixi run fetch-geoid --region <id>`).
 - **The NAD83 step:** for regions whose horizontal CRS is any NAD83 realisation (NAD83(2011), NAD83(CSRS) at Ottawa: the CRS name starts with "NAD83"), the conversion between ellipsoidal heights adds PROJ's time-dependent step from EPSG:6319 to EPSG:7912 at epoch 2010.0. It moves from the review agent's scoring script into `crs.py` as one function, used by the scoring script and the pipeline. It refuses a step that PROJ reports as a "Ballpark" operation, or one over 2 m in size. Tests at Burlington, Ottawa, Tucson and Oregon; the step is −0.4 m in Alaska and 1.6 m at Miami, inside the limit. New Zealand, Switzerland, Luxembourg, Brazil, Norway and Malaysia need no step.
-- **Product placement (#347):** with the step, North American products move to their true place on the globe, about 1 m lower in the northeast and Arizona. Nothing inside a product changes. This moves the root transform, so it is an output-contract change, and the owner decides. Proposed: in the same PR, before the v1.0 rebuild.
+- **Product placement (#347):** with the step, North American products move to their true place on the globe, about 1 m lower in the northeast and Arizona. Nothing inside a product changes. This moves the root transform, an output-contract change, which the owner approved ("Yes, go ahead with the fix", 29 December 2026). It goes in the same PR as the step, before the v1.0 rebuild.
 - **Heights inside a product** use the region's vertical datum, as now. ADR 0150 part 6 adds `ground_elev_egm2008_m` beside it, using this conversion.
 
 ### 5. What a product says about its ground
@@ -52,17 +49,15 @@ The review agent's terrain scores (V5, #346 and #351) established the facts this
   | GEDTM30, 30 m blocks | Median (m) | RMSE (m) | Sites |
   |---|---|---|---|
   | Open ground | −5.0 to +2.1 | 1.2 to 4.4 | 13 |
-  | Closed forest | −5.1 to +13.4 | 3.8 to 16.3 | 10 |
-
-  With the forest rule on, closed-forest RMSE is 4 to 12 m. The figures live in one file (`terrain/expected_error.yml`) with the source of each, so new scores change one file.
+  | Closed forest | −5.1 to +13.4 | 3.8 to 16.3 | 10 | The figures live in one file (`terrain/expected_error.yml`) with the source of each, so new scores change one file.
 - `METHODS.md` gives the same table, with the review agent's scores.
 
 ## Order of work
 
-1. This ADR (proposed). The owner decides sections 3 and 4 in the daily list.
+1. This ADR (proposed; sections 3 and 4 decided by the owner).
 2. GEDTM30 source and adapter, with the scale-tag test and the `acquire` check.
 3. The NAD83 step in `crs.py`, with its tests. The placement part waits for the owner's answer on #347.
-4. `terrain.global_ground`, `terrain.under_canopy` (off) and the expected-error file; METHODS.
+4. `terrain.global_ground` and the expected-error file; METHODS.
 5. Kaiapoi with its LiDAR removed and Emmendingen, built with GEDTM30 and with the corrected model, and compared with the V0 baselines.
 
 ## Consequences
@@ -70,10 +65,10 @@ The review agent's terrain scores (V5, #346 and #351) established the facts this
 - New sites without LiDAR get a ground that is far better than raw GLO-30 under forest (GLO-30 is +17 to 18 m at the Amazon sites), and about as good as the corrected model at 0.85 on average. In the open GLO-30 is slightly better at two sites (Ottawa, Northland).
 - Old locks keep building the same products until they are rebuilt.
 - A product says how far its ground may be off, by land class.
-- North American products move about 1 m on the globe if the owner agrees.
+- North American products move about 1 m on the globe (owner approved).
 
 ## Alternatives considered
 
 - **Keep the corrected model as the default:** rejected by the approved plan. The scores don't clearly favour it outside closed forest.
-- **A forest exception by default now:** left to the owner (#351). The rule is built, but off.
+- **The lower of GEDTM30 and the corrected model under tall canopy** (#351): better on average in the ten scored forests, but declined by the owner because it mixes sources in one ground and blurs its provenance. A new elevation product would be needed, which is out of scope.
 - **Use GEDTM30's uncertainty layer as a confidence value:** rejected, because it doesn't predict the error at the scored sites.
