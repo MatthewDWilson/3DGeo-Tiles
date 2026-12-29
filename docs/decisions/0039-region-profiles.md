@@ -1,6 +1,6 @@
 # ADR 0039: Region profiles for the processing CRS (Europe plan E0 and E1)
 
-- **Status:** accepted. The human asked for the Zurich PoC on dev issue 31 (2026-12-12): "Zurich: go ahead with the first PoC for Zurich. Mostly that should just be changing where the data come from, plus a JSON style profile for Switzerland." This ADR covers the plan's steps E0 (spikes) and E1 (region profile); `docs/EUROPE-PLAN.md` §4.1 and §7 proposed them. It amends plan §5.1 (the processing CRS comes from the region).
+- **Status:** accepted. The human asked for the Zurich PoC on dev issue 31 (2026-12-12): "Zurich: go ahead with the first PoC for Zurich. Mostly that should just be changing where the data come from, plus a JSON style profile for Switzerland." This ADR covers the plan's steps E0 (spikes) and E1 (region profile); `docs/history/EUROPE-PLAN.md` §4.1 and §7 proposed them. It amends plan §5.1 (the processing CRS comes from the region).
 - **Date:** 2026-12-13
 
 ## Context

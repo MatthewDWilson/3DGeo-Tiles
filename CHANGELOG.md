@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.260.5] — 2026-12-29
+
+- Documentation: `docs/STATUS.md` is a short, current page again: plan items, questions waiting for the owner, known problems and a section per agent. The old log and three finished documents are in `docs/history/`.
+
 ## [0.260.4] — 2026-12-30
 
 - Docs: the v1.0 plan (`docs/V1-PLAN.md`), rewritten from the owner's v1.0 work plan and the agents' replies, and approved by the owner (hub #65, 29 December): build from an outline (GEDTM30, datums, the source catalogue), species and low plants from land cover, models fetched from 3DGeo-Flora, one combined change to the output fields, a provenance graph with a viewer, validation (building and terrain scoring, forest sites, the input-removal experiment), then more 0.x releases and `v1.0-rc.1`. ADR 0150 (accepted): the v1.0 output fields in one change.

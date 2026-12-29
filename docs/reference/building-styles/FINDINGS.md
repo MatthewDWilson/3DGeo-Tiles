@@ -1,6 +1,6 @@
 # Workstream I, regional building styles: findings and limitations
 
-Written on 27 December 2026 at the owner's request, so that what the work found, what it cannot claim and what is left for review are in one place. Sources: `docs/STATUS.md` (workstream I section), ADR 0114, ADR 0115 and its amendments, this folder's README, `measured.md`, `packs/` and `photos/` notes, and the library's `CHANGELOG.md`. Every figure below comes from those files or from counting the library files at version 0.22.0.
+Written on 27 December 2026 at the owner's request, so that what the work found, what it cannot claim and what is left for review are in one place. Sources: `docs/history/status-log.md` (workstream I section), ADR 0114, ADR 0115 and its amendments, this folder's README, `measured.md`, `packs/` and `photos/` notes, and the library's `CHANGELOG.md`. Every figure below comes from those files or from counting the library files at version 0.22.0.
 
 ## 1. What was built
 
