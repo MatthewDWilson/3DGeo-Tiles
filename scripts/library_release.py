@@ -135,7 +135,11 @@ def texture_credit(
     src = sources[name]
     out = {k: v for k, v in record.items() if k != "author"}
     out["licence"] = re.sub(r" us$", " US", out["licence"])
-    return out | {"title": src["title"], "credit": src["author"]}
+    # some sources give a credit line; a few of those are only the rights, without the name
+    author, line = str(src["author"]), str(src.get("attribution") or src["author"])
+    if not line.startswith("(c)") and author.split(" (")[0] not in line:
+        line = f"{author}, {line}"
+    return out | {"title": src["title"], "credit": line}
 
 
 def build_release(

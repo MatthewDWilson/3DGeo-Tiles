@@ -173,6 +173,23 @@ def test_the_credits_name_every_source(models_dir: Path, tmp_path: Path) -> None
         rel.texture_credit("x.png", {"licence": "CC0 1.0", "source": "https://x.org/2"}, SOURCES)
 
 
+@pytest.mark.parametrize(
+    ("author", "line", "credit"),
+    [
+        ("Ann Lee", None, "Ann Lee"),
+        ("Ann Lee (annl)", "(c) Ann Lee, some rights reserved (CC BY)", None),
+        ("A Herbarium (A City)", "A Herbarium, specimen A7 (CC0)", None),
+        ("Ann Lee", "no rights reserved (CC0)", "Ann Lee, no rights reserved (CC0)"),
+    ],
+)
+def test_a_sources_own_credit_line_is_kept_with_its_name(
+    author: str, line: str | None, credit: str | None
+) -> None:
+    src = {"title": "T", "author": author} | ({"attribution": line} if line else {})
+    rec = {"licence": "CC BY 4.0", "source": "https://x.org/1"}
+    assert rel.texture_credit("x.png", rec, {"x.png": src})["credit"] == (credit or line)
+
+
 def test_another_ez_tree_version_needs_new_credits(
     models_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
