@@ -2303,7 +2303,8 @@ class BuildingsStage:
     # 26: facades fitted to the walls (ADR 0078); 27: modelled heights not observed
     # under mode procedural, nor neighbours; 28: style_choices.pack_version (ADR 0149)
     # 29: a block's height must be reached by enough of the footprint (issue #335)
-    algorithm_version = "29"
+    # 30: 29 with a 2 m floor, so that a cache from that version is not used
+    algorithm_version = "30"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
