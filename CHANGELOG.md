@@ -2,6 +2,53 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.264.0] — 2026-12-30
+- **Every product states its licence, credits, software version and commit** (ADR 0150 part 1, V5a; output contract, owner approved 29 December 2026). The root `tileset.json` `asset.extras` gains `licence`, `credits`, `software_version`, `software_commit` and `product_id`. The manifest gains `licence` (with the source IDs that set it), `software_version` and `software_commit`. `attribution.json` and `ATTRIBUTION.md` state the licence.
+  - **The licence is worked out from the sources used:** `ODbL-1.0` when any is OpenStreetMap or Overture; the least permissive of CC0, public domain and CC BY 4.0 when all are among those; otherwise `LicenseRef-see-sources`.
+  - **A restricted source (ADR 0105) with ODbL data:** share-alike or no-derivatives terms make the product `LicenseRef-private-use-only`. Non-commercial terms are stated beside ODbL, for example `ODbL-1.0 AND CC-BY-NC-4.0`; how the two combine for the feature table is still to be confirmed with the OSMF Licensing Working Group. Until now the documentation said such a product could be shared on non-commercial terms.
+  - **The commit** comes from git, or from `$THREEDGEO_SOFTWARE_COMMIT` for packaged installs. It is in the tiles stage's fingerprint, so every new commit gives a new product ID; only that last, sub-second stage re-runs.
+
+## [0.263.1] — 2026-12-30
+
+- **Model versions and credits in the tree catalogue** (V1 plan, ADR 0149): every entry in `vegetation/library/catalogue.json` (419 models) now has `version`, the model's own SemVer (1.0.0 for all to start), and `credit`, who to credit. EZ-Tree models read "3DGeo-Flora contributors; geometry generated with EZ-Tree (MIT); notice kept", generated models "3DGeo-Flora contributors", and the jacaranda credits Poly Haven (Rico Cilliers, CC0). A unit test checks that every entry has both.
+  - No change to the models, the lock or the output format.
+
+## [0.263.0] — 2026-12-30
+
+- **Kānuka and mānuka** (V1 plan, V3s): three generated tree models for New Zealand's native scrub, tree library 1.43.0. The owner approved them on hub #65 (29 December 2026), with flowers at most 1.5 times life size.
+  - `kanuka` for *Kunzea* from 6.5 m, `kanuka_young` below that, and `manuka` for *Leptospermum scoparium*, which also stands in for the other tea trees instead of the generic multistem.
+  - White flowers in season with the season slider: phenology profiles 1.9.0 add `kunzea` and `leptospermum`, dated from flowering observations in New Zealand on iNaturalist.
+  - No change to the output format.
+
+## [0.262.1] — 2026-12-30
+
+### Added
+- **One digest for each library model** (ADR 0149 section 1, with an amendment; v1.0 plan, V3f; PR #343): `model_sha256` in `vegetation/library_digest.py` covers a model's files, the textures it draws with and its catalogue fields that change what is drawn. `write_generated` writes a model made in code in the layout of the exported ones, so that both kinds can be released and checked the same way. Nothing uses it yet, so products are unchanged.
+
+## [0.262.0] — 2026-12-30
+
+### Changed
+- **Route flags (ADR 0152; v1.0 plan, gap 4; PR #341).** Roads, paths and railways that Overture flags as abandoned, under construction or indoor are left out in the features stage, so every later stage sees the same roads. A segment flagged at one end keeps its built part under the same feature ID; one flagged only in its middle is kept whole and counted; a disused railway is drawn and counted. New setting `features.leave_out_route_flags` (an empty list draws everything) and QA block `route_flags` in the features stage result. The features stage's algorithm version is 8, so every site rebuilds from features once. Kaiapoi: 13 of 1,196 segments touched, 833 m of 206.9 km left out. The OpenStreetMap coverage list's entries for these tags are updated.
+
+## [0.261.6] — 2026-12-30
+- **Luxembourg building styles checked against photographs** (V1 plan, styles; building style library 0.46.3): the three Luxembourg regional packs and the national looks they share were checked against 120 Wikimedia Commons photos, 40 a region. Render adds yellow ochre and pink or salmon across the country, the Minett's rows add coral, tan and oxblood, brick reads more orange and sandstone yellower. Slate roofs are unchanged. Palettes only; notes in `docs/reference/building-styles/photos/LUX-*.md`, and the freeze record shows the three packs as checked.
+
+## [0.261.5] — 2026-12-30
+
+- **Terrain from global data scored against LiDAR** (V1 plan, validation): `scripts/evaluate/score_terrain.py` scores any terrain raster against LiDAR ground, by land cover and slope. Products are unchanged.
+  - **Correction:** the published Mamirauá error was measured against canopy, because the LiDAR file's ground class is not ground. The corrected figure under forest is +4.89 m median and 6.07 m RMSE (ADR 0097, METHODS.md section 12).
+  - **GEDTM30** is scored at Tapajós and Mamirauá.
+
+## [0.261.4] — 2026-12-30
+
+- Fix: supplied buildings read from 3D Tiles with ellipsoidal heights came out with infinite heights, because the height conversion was given projected coordinates instead of longitude and latitude. A conversion that fails now stops the build with an error. No current product used this path: Zurich and Luxembourg record sea-level heights.
+
+## [0.261.3] — 2026-12-30
+- **Emmendingen is a baseline site** (V1 plan, V0): its profile `de-emmendingen`, the four sources it uses (terrain, surface and points modelled from GLO-30 and the Meta/WRI canopy height, and one Sentinel-2 true-colour scene) and its AOI (`aois/emmendingen.geojson`) are in the repository, so later releases can repeat the build without LiDAR. The baseline at 0.260.5: 801 buildings, QA pass, validator 0 errors, 17 MB. Config only; no product changes.
+
+## [0.261.2] — 2026-12-30
+- **Swiss building styles checked against photographs** (V1 plan, styles; building style library 0.46.2): the seven Swiss regional packs and the national Swiss looks they share were checked against 280 Wikimedia Commons photos, 40 a region. Clay-tile roofs now lean to weathered brown, render adds yellow ochre, peach and pink (most strongly in Ticino, the Jura and Romandie), and old timber is lighter on its sunlit side in the Alps. Palettes only; notes in `docs/reference/building-styles/photos/CHE-*.md`, and the freeze record (`docs/reference/building-styles/freeze/`) shows the seven packs as checked.
+
 ## [0.261.1] — 2026-12-29
 
 - Documentation: `CLAUDE.md` and the README point to the v1.0 plan, `docs/V1-PLAN.md`. The two older plans say at the top which parts are still current.

@@ -1427,6 +1427,60 @@
     "ramp": 7
    }
   },
+  "kunzea": {
+   "genus": "Kunzea",
+   "group": "kānuka (K. robusta, K. ericoides and the other New Zealand species)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen: blossom only, drawn as the model's own flowers",
+   "sources": [
+    "https://api.inaturalist.org/v1/observations/histogram",
+    "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Kunzea_robusta.htm"
+   ],
+   "blossom": {
+    "colour": "#F4F3EC",
+    "start": -38,
+    "end": 46,
+    "strength": 0.9,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "small white flowers in clusters, mid-November to early February in New Zealand",
+    "notes": "iNaturalist flowering annotations in New Zealand, read 30 Dec 2026: Kunzea n=714, median week 51 (p10-p90 weeks 44-7); K. robusta n=249 (p10-p90 weeks 46-4). NZ Myrtaceae Key: main flowering late spring to summer. The colour is an ESTIMATE"
+   }
+  },
+  "leptospermum": {
+   "genus": "Leptospermum",
+   "group": "mānuka (L. scoparium)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen: blossom only, drawn as the model's own flowers",
+   "sources": [
+    "https://api.inaturalist.org/v1/observations/histogram",
+    "https://floraseries.landcareresearch.co.nz/taxa/fce947ec-bbf0-459e-99c4-32da87f95376"
+   ],
+   "blossom": {
+    "colour": "#F4F3EC",
+    "start": -80,
+    "end": 35,
+    "strength": 0.9,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "white flowers with a red centre, October to late January in New Zealand",
+    "notes": "iNaturalist flowering annotations in New Zealand, read 30 Dec 2026: n=1659, median week 49 (p25-p75 weeks 43-3, p10-p90 weeks 35-17). It flowers over a longer time than drawn (Flora of New Zealand: September to March): a tree's window is at most 120 days. The colour is an ESTIMATE"
+   }
+  },
   "sophora": {
    "genus": "Sophora",
    "group": "NZ tree kowhai (S. microphylla, S. tetraptera, S. chathamica, S. godleyi)",
@@ -2306,7 +2360,8 @@
   "Ulmus": "ulmus",
   "Diospyros": "diospyros",
   "Handroanthus": "handroanthus",
-  "Tabebuia": "handroanthus"
+  "Tabebuia": "handroanthus",
+  "Kunzea": "kunzea"
  },
  "species": {
   "Acacia raddiana": "vachellia-tortilis",
@@ -2339,6 +2394,7 @@
   "Durio zibethinus": "durio-zibethinus",
   "Ficus sycomorus": "ficus-sycomorus",
   "Khaya senegalensis": "khaya-senegalensis",
+  "Leptospermum scoparium": "leptospermum",
   "Metrosideros polymorpha": "metrosideros-polymorpha",
   "Prunus cerasifera": "prunus-cerasifera",
   "Prunus serrulata": "prunus-serrulata",

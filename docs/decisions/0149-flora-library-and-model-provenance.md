@@ -91,3 +91,12 @@ The owner decided (hub #65, 28 December):
 - A tile can be traced to the exact bytes of every model in it: the version for people, the hash for checking.
 - The product gains two companion columns, one manifest list and one `style_choices` key. Old products remain valid; readers treat a missing column as unknown.
 - Library development no longer bumps this repository's version for every model. Only a lock upgrade does.
+
+## Amendment, 30 December 2026: what the digest covers
+
+`model_sha256` is one function, in `vegetation/library_digest.py`, used by the release files, the build's check and the product (agreed with the coordinator).
+
+- **Drawing fields.** The list in section 1 left out four that change what is drawn: `fruit`, `base` (where the trunk meets the ground), `crown_gain` (a darker crown) and `stretch` (whether the crown widens to the measured one). They are in the digest. Every other `models.json` field is listed in the module with what it is for, and a field in neither list is an error.
+- **`digest_version`** is in the digest and at the top of `library-lock.json`, so that a build can refuse a lock it doesn't understand.
+- **Generated models** are written in the layout of the exported ones (`<name>.json` and `.bin` files), with their parts named by material.
+- **Not covered:** the settings of a material that stand in code, such as a flower's emissive factor. The product's software version records those.
