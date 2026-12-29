@@ -106,7 +106,7 @@ The owner decided (hub #65, 28 December):
 `scripts/library_release.py` packs the library for `3DGeo-Flora` and writes `library-lock.json` (fields agreed with the coordinator and m12).
 
 - **Textures are released as they are drawn.** 17 blossom cards get their colour when the photo textures are loaded, and colouring one twice changes it again. The release holds the finished cards, so a build that reads them from the lock must use them unchanged. `textures_dir` still takes the uncoloured cards.
-- **Each texture's entry in the lock** also keeps its whole source record (source, licence, processing and so on), so that a build can write the same credits from the lock as from `textures_dir`.
+- **Each texture's entry in the lock** also keeps its source record (title, source, licence, processing and so on), so that a build can write the credits from the lock alone. The title and the credit are the source's own words, from `texture_sources.json`: `textures.json` has no titles, and shortens 53 credits.
 - **Each model's zip** also holds a `LICENCE.txt` with the model's licence and credit, and EZ-Tree's notice where it applies. It isn't listed in the lock's `files`, because it isn't part of the digest.
 - **An unchanged file** keeps the address of the release that first held it. A model counts as unchanged if its version, digest, licence and credit are the same.
 - **Size:** the first release has about 870 files. GitHub allows 1,000 in one release, and the script stops above that.

@@ -51,11 +51,13 @@ TEXTURES = inst.TextureSet(
     {"bark.png": b"bark", "bark_pine.png": b"pine", "leaf_broadleaf.png": b"leaf", "x.png": b"x"},
     {
         "bark.png": {"licence": inst.GENERATED_TEXTURES},
-        "bark_pine.png": {"licence": "CC BY 4.0", "author": "A | B", "source": "https://x.org/1"},
+        "bark_pine.png": {"licence": "CC BY 3.0 us", "author": "A", "source": "https://x.org/1"},
         "leaf_broadleaf.png": {"licence": inst.GENERATED_TEXTURES},
         "x.png": {"licence": "CC0 1.0"},
     },
 )
+
+SOURCES = {"bark_pine.png": {"title": "Pine [bark] (1).jpg", "author": "(c) A | B, specimen 7"}}
 
 
 def _model(name: str, top: float = 10.0) -> inst.Model:
@@ -64,7 +66,7 @@ def _model(name: str, top: float = 10.0) -> inst.Model:
     parts = ("bark", "leaves_broadleaf") if name == "made" else ("branches", "leaves")
     tri = np.arange(3, dtype=np.uint32)
     return inst.Model(
-        name, tuple(inst.Part(q, p, n, p[:, :2], tri) for q in parts), "CC-BY-4.0", "a test"
+        name, tuple(inst.Part(q, p, n, p[:, :2], tri) for q in parts), "CC-BY-4.0", rel.EZ_TREE
     )
 
 
@@ -80,7 +82,7 @@ def _release(
     catalogue: Json = CATALOGUE, textures: inst.TextureSet = TEXTURES,
 ) -> Json:  # fmt: skip
     lock: Json = rel.build_release(
-        ENTRIES, catalogue, models, textures, out, "1.0.0", tag, previous
+        ENTRIES, catalogue, models, textures, SOURCES, out, "1.0.0", tag, previous
     )
     return lock
 
@@ -157,10 +159,26 @@ def test_a_change_needs_a_new_version(models_dir: Path, tmp_path: Path) -> None:
 
 
 def test_the_credits_name_every_source(models_dir: Path, tmp_path: Path) -> None:
-    text = rel.attribution(_release(tmp_path / "a", models_dir))
+    lock = _release(tmp_path / "a", models_dir)
+    text = rel.attribution(lock)
     assert "| made | 1.0.0 | CC-BY-4.0 | made by the tests |" in text
-    assert "<https://x.org/1> | A \\| B | CC BY 4.0 |" in text
+    # the title and the credit are the source's own words
+    assert "| [Pine \\[bark\\] (1).jpg](<https://x.org/1>) | (c) A \\| B, specimen 7 |" in text
+    assert lock["textures"]["bark_pine.png"]["licence"] == "CC BY 3.0 US"
+    drawn = lock["textures"]["bark.png"]
+    assert (drawn["licence"], drawn["credit"]) == ("CC-BY-4.0", "3DGeo-Flora contributors")
+    assert "(https://github.com/dgreenheck/ez-tree), version 1.1.0" in text
     assert "Permission is hereby granted" in text
+    with pytest.raises(ValueError, match="not in texture_sources"):
+        rel.texture_credit("x.png", {"licence": "CC0 1.0", "source": "https://x.org/2"}, SOURCES)
+
+
+def test_another_ez_tree_version_needs_new_credits(
+    models_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(rel, "EZ_TREE", "@dgreenheck/ez-tree@2.0.0")
+    with pytest.raises(ValueError, match="grown: made with @dgreenheck/ez-tree"):
+        _release(tmp_path / "a", models_dir)
 
 
 def test_check_finds_a_generated_model_that_differs(

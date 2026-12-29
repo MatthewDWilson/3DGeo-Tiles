@@ -18,7 +18,8 @@ Usage::
 
 Each model is one zip, ``<model>-<version>.zip``: its ``.json`` and ``.bin`` files and a
 ``LICENCE.txt``. Each texture is one file named by its sha256, as it is drawn: a blossom
-card already has its colour. The lock maps the textures' names to them.
+card already has its colour. The lock maps the textures' names to them. Their titles and
+credits are the ones in ``scripts/spike_instancing/texture_sources.json``.
 
 Exit 0 on success, 1 if a model changed without a new version, or a check fails.
 """
@@ -45,6 +46,10 @@ from three_dgeo_tiles.vegetation.stage import TREE_MODELS
 FORMAT = 1
 DOWNLOADS = "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download"
 CATALOGUE = ("models.json", "taxa.json", "catalogue.json")
+SOURCES = Path(__file__).parent / "spike_instancing" / "texture_sources.json"
+CREDIT = "3DGeo-Flora contributors"
+EZ_TREE = "@dgreenheck/ez-tree@1.1.0"
+EZ_TREE_URL = "https://github.com/dgreenheck/ez-tree"
 #: What GitHub allows in one release.
 MAX_ASSETS = 1000
 _ASSET = ("asset", "url", "sha256", "bytes")
@@ -83,7 +88,8 @@ def notice(name: str, entry: Mapping[str, Any]) -> str:
     )
     if entry["source"] == "ez-tree":
         ez = (inst.LIBRARY_DIR / "EZ-TREE-LICENCE.txt").read_text(encoding="utf-8")
-        text += f"\nThe geometry was generated with EZ-Tree, whose notice follows.\n\n{ez}"
+        made = f"EZ-Tree {EZ_TREE.rpartition('@')[2]} ({EZ_TREE_URL})"
+        text += f"\nThe geometry was generated with {made}, whose notice follows.\n\n{ez}"
     return text
 
 
@@ -117,11 +123,27 @@ def model_dir(entry: Mapping[str, Any], models_dir: Path | None, work: Path) -> 
     return models_dir
 
 
+def texture_credit(
+    name: str, record: Mapping[str, Any], sources: Mapping[str, Mapping[str, Any]]
+) -> Json:
+    """What the lock says of a texture's origin: for a photo or a print its source record,
+    with the title and the credit as the source words them (CC BY asks for both)."""
+    if "source" not in record:
+        return {"licence": "CC-BY-4.0", "credit": CREDIT}
+    if name not in sources:
+        raise ValueError(f"{name}: not in {SOURCES.name}")
+    src = sources[name]
+    out = {k: v for k, v in record.items() if k != "author"}
+    out["licence"] = re.sub(r" us$", " US", out["licence"])
+    return out | {"title": src["title"], "credit": src["author"]}
+
+
 def build_release(
     entries: Sequence[Mapping[str, Any]],
     catalogue: Mapping[str, Mapping[str, Any]],
     models_dir: Path | None,
     textures: inst.TextureSet,
+    sources: Mapping[str, Mapping[str, Any]],
     out: Path,
     library_version: str,
     tag: str,
@@ -154,6 +176,9 @@ def build_release(
             if all(was.get(k) == rec[k] for k in same):
                 return name, rec | {k: was[k] for k in _ASSET}
             files = {f: (src / f).read_bytes() for f in rec["files"]}
+        made = json.loads(files[f"{name}.json"])["generator"]
+        if cat["source"] == "ez-tree" and made != EZ_TREE:
+            raise ValueError(f"{name}: made with {made}, but the credits say {EZ_TREE}")
         files["LICENCE.txt"] = notice(name, cat).encode("utf-8")
         return name, rec | assets.add(f"{name}-{cat['version']}.zip", pack(files))
 
@@ -164,8 +189,7 @@ def build_release(
     texture_locks: Json = {}
     for t in sorted({t for m in models.values() for t in m["textures"]}):
         was = uploaded.get(shas[t])
-        rec = dict(textures.records[t])
-        rec["credit"] = rec.pop("author", "3DGeo-Flora contributors")
+        rec = texture_credit(t, textures.records[t], sources)
         rec |= (
             {k: was[k] for k in _ASSET} if was else assets.add(f"{shas[t]}.png", textures.files[t])
         )
@@ -238,7 +262,9 @@ def attribution(lock: Json) -> str:
         lines.append(f"| {name} | {m['version']} | {cell(m['licence'])} | {cell(m['credit'])} |")
     lines += [
         "",
-        "EZ-Tree's notice, which must be kept with the models made with it:",
+        f"The models that credit EZ-Tree were exported from [EZ-Tree]({EZ_TREE_URL}), version "
+        f"{EZ_TREE.rpartition('@')[2]}, with this project's settings. Its notice must be kept "
+        "with them:",
         "",
         "```",
         ez,
@@ -253,7 +279,8 @@ def attribution(lock: Json) -> str:
         "|---|---|---|---|---|",
     ]
     for name, t in lock["textures"].items():
-        source = f"<{t['source']}>" if "source" in t else "drawn in code"
+        title = re.sub(r"([\[\]])", r"\\\1", cell(t.get("title", "")))
+        source = f"[{title}](<{t['source']}>)" if "source" in t else "drawn in code"
         lines.append(
             f"| {name} | `{t['sha256'][:12]}` | {source} | {cell(t['credit'])} | "
             f"{cell(t['licence'])} |"
@@ -324,6 +351,7 @@ def main(argv: list[str] | None = None) -> int:
             _read(inst.LIBRARY_DIR / "catalogue.json")["models"],
             a.models_dir.expanduser(),
             inst.texture_files(a.textures_dir.expanduser()),
+            {t["file"]: t for t in _read(SOURCES)["textures"]},
             out,
             inst.LIBRARY_VERSION,
             a.tag,
