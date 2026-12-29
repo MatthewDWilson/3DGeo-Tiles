@@ -53,8 +53,9 @@ The manifest's `citymodel` block lists the files.
 **Coordinates:**
 - Each file names the EPSG compound CRS where there is one:
   - 11460: NZTM + NZVD2016;
-  - 9897: LUREF + NG95.
-- Otherwise it names the horizontal CRS (2056 for Zurich).
+  - 9897: LUREF + NG95;
+  - 6661: NAD83(CSRS) UTM 18N + CGVD2013 (Ottawa).
+- Otherwise it names the horizontal CRS, for example 2056 for Zurich.
 - Every file carries `+verticalReferenceSystem`. The XML uses the compound URN.
 
 **Attribution:** each file's `+sources` lists the sources of the layers it holds, with licences and credits, as `attribution.json` does.

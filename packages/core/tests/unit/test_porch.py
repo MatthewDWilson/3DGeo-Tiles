@@ -56,15 +56,17 @@ def test_canopy_is_a_slab_over_the_door_without_posts() -> None:
     assert (part == porch.SLAB).all() and _outward(tris)
     assert tris[..., 0].min() == pytest.approx(4.5) and tris[..., 0].max() == pytest.approx(7.5)
     assert tris[..., 1].min() == pytest.approx(-2.0) and tris[..., 1].max() == pytest.approx(0.0)
-    # under the first floor, a slab thick
-    assert tris[..., 2].max() == pytest.approx(3.0 - porch.HEAD_GAP_M)
-    assert tris[..., 2].min() == pytest.approx(3.0 - porch.HEAD_GAP_M - porch.SLAB_M)
+    # an ordinary 3 m storey: under the storey head, a slab thick, as before
+    top = tris[..., 2].max()
+    assert tris[..., 2].min() == pytest.approx(top - porch.SLAB_M)
+    assert porch.DOOR_HEIGHT_M < top - porch.SLAB_M <= porch.DOOR_HEIGHT_M + porch.OVER_DOOR_M
 
 
 def test_veranda_runs_the_face_on_posts_to_the_ground() -> None:
     tris, part, st = _make({"kind": "veranda"})
     assert st["width_m"] == 12.0 and st["depth_m"] == porch.DEPTH_M["veranda"]
-    assert st["posts"] == 5 and st["triangles"] == 10 + 5 * 8  # about every 3.2 m
+    # an even number, about every 3.2 m: four, with the door in the middle gap
+    assert st["posts"] == 4 and st["triangles"] == 10 + 4 * 8
     posts = tris[part == porch.POST]
     assert posts[..., 2].min() == 0.0
     assert posts[..., 2].max() == pytest.approx(3.0 - porch.HEAD_GAP_M - porch.SLAB_M)
@@ -72,16 +74,25 @@ def test_veranda_runs_the_face_on_posts_to_the_ground() -> None:
     assert posts[..., 1].min() == pytest.approx(-(porch.DEPTH_M["veranda"] - porch.OVERSAIL_M))
     assert posts[..., 0].min() == pytest.approx(porch.OVERSAIL_M)
     assert posts[..., 0].max() == pytest.approx(12.0 - porch.OVERSAIL_M)
-    widths = posts[..., 0].reshape(5, -1)
+    widths = posts[..., 0].reshape(4, -1)
     assert np.allclose(widths.max(axis=1) - widths.min(axis=1), porch.POST_M)
 
 
 def test_porch_is_the_least_width_and_stays_on_the_face() -> None:
     _, _, st = _make({"kind": "porch"})
     assert st["width_m"] == porch.MIN_WIDTH_M and st["posts"] == 2
-    tris, _, _ = _make({"kind": "porch"}, at=0.6)  # a door at the end of the face
-    assert tris[..., 0].min() == pytest.approx(0.0)
-    assert tris[..., 0].max() == pytest.approx(porch.MIN_WIDTH_M)
+    # centred on its door, wherever that is on the face
+    tris, _, _ = _make({"kind": "porch"}, at=1.5)
+    assert tris[..., 0].min() == pytest.approx(1.5 - porch.MIN_WIDTH_M / 2)
+    assert tris[..., 0].max() == pytest.approx(1.5 + porch.MIN_WIDTH_M / 2)
+    # near the face's end it is narrower, never off-centre
+    tris, _, st = _make({"kind": "porch"}, at=1.05)
+    assert st["width_m"] == pytest.approx(2.1)
+    assert tris[..., 0].min() == pytest.approx(0.0) and tris[..., 0].max() == pytest.approx(2.1)
+    # and with no room for the door between two posts, none
+    assert _make({"kind": "porch"}, at=0.6)[2]["why_none"] == "too narrow"
+    # a canopy needs no posts, so a little less room
+    assert _make({"kind": "canopy"}, at=0.85)[2]["width_m"] == pytest.approx(1.7)
 
 
 def test_a_canopy_or_porch_keeps_to_the_entrance_whatever_share_is_asked() -> None:
@@ -105,6 +116,89 @@ def test_a_canopy_or_porch_keeps_to_the_entrance_whatever_share_is_asked() -> No
     assert _make({"kind": "arcade"}, length=30.0)[2]["width_m"] == 30.0
 
 
+def test_a_canopy_or_porch_sits_over_the_door_and_never_above_the_storey_head() -> None:
+    def top(kind: str, storey: float, **kw: float) -> float:
+        tris, _, st = porch.porch_triangles(
+            _box(12.0, 7.0, storey * 2), 0.0, 3.0, storey, _door(6.0), {"kind": kind},
+            cfg=w.DEFAULTS, **kw,
+        )  # fmt: skip
+        assert st["why_none"] is None
+        return float(tris[..., 2].max())
+
+    over = porch.OVER_DOOR_M + porch.SLAB_M
+    for kind in ("canopy", "porch"):
+        # a tall ground storey: over the door, not at the first floor
+        assert top(kind, 5.0) == pytest.approx(porch.DOOR_HEIGHT_M + over)
+        assert top(kind, 5.0, door_height_m=2.6) == pytest.approx(2.6 + over)
+        # a low one: the storey head still limits it
+        assert top(kind, 2.4) == pytest.approx(2.4 - porch.HEAD_GAP_M)
+    # a veranda and an arcade keep to the storey head
+    assert top("veranda", 5.0) == pytest.approx(5.0 - porch.HEAD_GAP_M)
+    assert top("arcade", 5.0) == pytest.approx(5.0 - porch.HEAD_GAP_M)
+
+
+def _post_starts(tris: np.ndarray, part: np.ndarray, st: dict) -> np.ndarray:
+    return np.sort(tris[part == porch.POST][..., 0].reshape(st["posts"], -1).min(axis=1))
+
+
+def test_the_door_is_in_the_exact_middle_of_the_centre_gap() -> None:
+    """The owner's direction (hub #65, 28 December 2026): an even number of posts, to
+    give an odd number of gaps, and the door in the exact centre."""
+    for kind in ("veranda", "porch"):
+        for at in (1.5, 2.0, 4.5, 5.2, 6.0, 9.4, 10.5):
+            for door_w in (1.0, 1.8):
+                tris, part, st = _make({"kind": kind}, at=at, door_s=at, door_width_m=door_w)
+                assert st["why_none"] is None, (kind, at)
+                starts = _post_starts(tris, part, st)
+                n = st["posts"]
+                assert n >= 2 and n % 2 == 0, (kind, at, n)
+                gaps = np.diff(starts)
+                assert gaps.max() - gaps.min() < 1e-9  # evenly spaced
+                # the slab and the posts are centred on the door
+                assert (tris[..., 0].min() + tris[..., 0].max()) / 2 == pytest.approx(at)
+                left, right = starts[n // 2 - 1] + porch.POST_M, starts[n // 2]
+                assert (left + right) / 2 == pytest.approx(at)
+                # and the way in is clear
+                assert right - left >= door_w + 2 * porch.POST_CLEAR_M - 1e-9
+    # a long veranda is a row of posts, not two
+    assert _make({"kind": "veranda"}, at=6.0)[2]["posts"] == 4
+    assert _make({"kind": "veranda"}, length=24.0, at=12.0)[2]["posts"] == 4  # 12 m at most
+    # the door's own middle is used where it is given, not the edge's
+    tris, _, _ = _make({"kind": "porch"}, at=6.0, door_s=7.5)
+    assert (tris[..., 0].min() + tris[..., 0].max()) / 2 == pytest.approx(7.5)
+
+
+def test_a_wider_door_gets_a_wider_porch() -> None:
+    _, _, st = _make({"kind": "canopy"}, door_width_m=1.8)
+    assert st["width_m"] == pytest.approx(1.8 + 2 * porch.BESIDE_DOOR_M)
+
+
+def test_arcade_piers_are_spaced_out_from_the_door() -> None:
+    for at in (3.3, 6.0, 8.1):
+        tris, part, st = _make({"kind": "arcade"}, length=24.0, at=at)
+        assert st["width_m"] == 24.0  # the whole face
+        starts = _post_starts(tris, part, st)
+        mids = starts + porch.PIER_M / 2
+        nearest = np.sort(np.abs(mids - at))[:2]
+        assert nearest == pytest.approx([porch.POST_SPACING_M / 2] * 2), at
+        assert len(starts) <= porch.MAX_POSTS
+
+
+def test_the_height_is_measured_from_the_doors_own_foot() -> None:
+    """Where the ground at the door is above the wall's lowest point, the canopy keeps
+    its clearance over the door."""
+
+    def top(**kw: float) -> float:
+        return float(_make({"kind": "canopy"}, height=10.0, **kw)[0][..., 2].max())
+
+    # 10 m fits as three storeys of 3.33 m: the head of the ground storey is 3.18 m
+    flat = top()
+    assert flat == pytest.approx(porch.DOOR_HEIGHT_M + porch.OVER_DOOR_M + porch.SLAB_M)
+    assert top(door_ground_m=0.03) == pytest.approx(flat + 0.03)
+    # never above the ground storey's head
+    assert top(door_ground_m=1.0) == pytest.approx(10.0 / 3 - porch.HEAD_GAP_M)
+
+
 def test_arcade_has_piers_and_depth_is_capped_by_kind() -> None:
     tris, part, st = _make({"kind": "arcade", "depth_m": 9.0})
     assert st["depth_m"] == porch.MAX_DEPTH_M["arcade"] == 6.0
@@ -121,7 +215,7 @@ def test_a_neighbour_in_the_way_makes_the_porch_narrower_then_shallower() -> Non
     full = porch.DEPTH_M["veranda"]
     _, _, st = _make({"kind": "veranda"}, keep_clear=box(-5.0, -9.0, 50.0, -(full * 0.7)))
     assert st["fitted"] and st["width_m"] == 12.0 and st["depth_m"] == pytest.approx(full * 0.6)
-    assert porch.PORCH_VERSION == "3"
+    assert porch.PORCH_VERSION == "6"
 
 
 @pytest.mark.parametrize(
@@ -193,8 +287,8 @@ def test_the_stage_draws_it_in_the_two_recorded_colours(monkeypatch) -> None:
     args = (walls, origin, 0.0, wall, None, None, None)
     assert stage._porch_parts(row, *args, None) is None and stats == []  # far tiles
     pos, nrm, col = stage._porch_parts(row, *args, stats)
-    assert len(pos) == len(nrm) == len(col) == 3 * (10 + 5 * 8)
-    assert stats[0]["feature_id"] == "building:1" and stats[0]["posts"] == 5
+    assert len(pos) == len(nrm) == len(col) == 3 * (10 + 4 * 8)
+    assert stats[0]["feature_id"] == "building:1" and stats[0]["posts"] == 4
     assert (col[:30] == [0xA0, 0x20, 0x20, 255]).all()  # the slab
     assert (col[30:] == [0xC0, 0xC0, 0xC0, 255]).all()  # the posts
     assert pos[:, 0].min() == pytest.approx(1000.0) and pos[:, 1].max() == pytest.approx(2000.0)

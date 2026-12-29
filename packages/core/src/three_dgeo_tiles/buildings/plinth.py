@@ -22,7 +22,7 @@ from three_dgeo_tiles.buildings import walls as walls_mod
 
 FloatArray = npt.NDArray[np.float64]
 
-PLINTH_VERSION = "1"
+PLINTH_VERSION = "2"  # 2: the gap is at the door as it is drawn, and as wide
 
 #: The band stands this far proud of the wall (m).
 PROUD_M = 0.03
@@ -33,6 +33,9 @@ MAX_STOREY_SHARE = 0.25
 GROUND_REACH_M = 0.3
 #: The band keeps this far from each side of the door's middle beyond half its width (m).
 DOOR_CLEAR_M = 0.5
+#: The band stops this far (m) from each side of a door that is drawn on its wall
+#: face (``door_span``): the width of a door frame.
+DOOR_FRAME_M = 0.08
 #: Faces shorter than this get none (m).
 MIN_LENGTH_M = 0.6
 #: The lightness of a band whose look gives no colour, relative to the wall.
@@ -52,6 +55,7 @@ def plinth_triangles(
     *,
     door_edge: tuple[float, float, float, float] | None = None,
     door_width_m: float = 1.0,
+    door_span: tuple[tuple[float, float], float, float, float] | None = None,
     party: BaseGeometry | None = None,
     cfg: Mapping[str, Any] = walls_mod.DEFAULTS,
 ) -> tuple[FloatArray, dict[str, Any]]:
@@ -63,7 +67,12 @@ def plinth_triangles(
     - **Height:** the look's, at most :data:`MAX_STOREY_SHARE` of the fitted storey.
     - **Faces:** every fitted face that reaches the ground and is not a party wall (its
       middle within ``party_reach_m`` of ``party``).
-    - **Door:** on the door's face the band stops each side of the door.
+    - **Door:** on the door's face the band stops each side of the door. Where the
+      door is drawn on its wall face (ADR 0143 amendment), ``door_span`` gives that
+      face's outward normal and offset and the door's extent along the wall, and the
+      band runs up to :data:`DOOR_FRAME_M` from it. Otherwise the door is on the
+      mapped ``door_edge``, in the middle, ``door_width_m`` wide, and the band keeps
+      :data:`DOOR_CLEAR_M` away, on whichever face that edge lies on.
     """
     stats: dict[str, Any] = {"stretches": 0, "length_m": 0.0, "height_m": 0.0, "triangles": 0}
     stats["capped"] = False
@@ -72,7 +81,30 @@ def plinth_triangles(
     if fit is None:
         return np.zeros((0, 3, 3)), stats
     height = min(float(spec["height_m"]), MAX_STOREY_SHARE / fit.v_scale)
-    front = balcony_mod.front_face(fit, door_edge) if door_edge is not None else None
+    gap: tuple[int, float, float] | None = None  # face index and the door's extent on it
+    if door_span is not None:
+        (nx, ny), offset, d0, d1 = door_span
+        for i, f in enumerate(fit.faces):
+            if (
+                f.normal[0] * nx + f.normal[1] * ny > 0.999
+                and abs(f.offset - offset) <= 0.05
+                and f.lo - 1e-6 <= (d0 + d1) / 2 <= f.hi + 1e-6
+            ):
+                gap = (i, d0 - DOOR_FRAME_M, d1 + DOOR_FRAME_M)
+                break
+    elif door_edge is not None:
+        # the nearest face to the edge's middle, with or without window bays
+        mx, my = (door_edge[0] + door_edge[2]) / 2, (door_edge[1] + door_edge[3]) / 2
+        best: tuple[float, int, float] | None = None
+        for i, f in enumerate(fit.faces):
+            ds = mx * f.along[0] + my * f.along[1]
+            d = abs(mx * f.normal[0] + my * f.normal[1] - f.offset)
+            tol = balcony_mod.FRONT_TOL_M
+            if d <= tol and f.lo - tol <= ds <= f.hi + tol and (best is None or d < best[0]):
+                best = (d, i, ds)
+        if best is not None:
+            half = door_width_m / 2 + DOOR_CLEAR_M
+            gap = (best[1], best[2] - half, best[2] + half)
     reach = float(cfg["party_reach_m"])
     stretches: list[tuple[float, int, float, float]] = []
     for i, f in enumerate(fit.faces):
@@ -84,11 +116,8 @@ def plinth_triangles(
             if mid.distance(party) <= reach:
                 continue
         spans = [(f.lo, f.hi)]
-        if front is not None and f is front and door_edge is not None:
-            mx, my = (door_edge[0] + door_edge[2]) / 2, (door_edge[1] + door_edge[3]) / 2
-            ds = mx * f.along[0] + my * f.along[1]
-            half = door_width_m / 2 + DOOR_CLEAR_M
-            spans = [(f.lo, ds - half), (ds + half, f.hi)]
+        if gap is not None and gap[0] == i:
+            spans = [(f.lo, gap[1]), (gap[2], f.hi)]
         stretches += [(b - a, i, a, b) for a, b in spans if b - a >= MIN_LENGTH_M]
     most = MAX_TRIANGLES // STRETCH_TRIANGLES
     if len(stretches) > most:
