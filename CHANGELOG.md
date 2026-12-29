@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.264.2] — 2026-12-30
+- **Fix: `product_id` in the root `tileset.json`** named the stage's temporary folder (`.partial-<id>`), not the product (found by the docs agent). It now matches the product folder and `latest.json`; an integration test checks it. **Fix: the one-line `credits`** named a user file by its ID prefix ("user"); it now uses the file's title, as `ATTRIBUTION.md` does.
+
 ## [0.264.0] — 2026-12-30
 - **Every product states its licence, credits, software version and commit** (ADR 0150 part 1, V5a; output contract, owner approved 29 December 2026). The root `tileset.json` `asset.extras` gains `licence`, `credits`, `software_version`, `software_commit` and `product_id`. The manifest gains `licence` (with the source IDs that set it), `software_version` and `software_commit`. `attribution.json` and `ATTRIBUTION.md` state the licence.
   - **The licence is worked out from the sources used:** `ODbL-1.0` when any is OpenStreetMap or Overture; the least permissive of CC0, public domain and CC BY 4.0 when all are among those; otherwise `LicenseRef-see-sources`.
