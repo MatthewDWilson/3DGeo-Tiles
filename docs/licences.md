@@ -7,7 +7,8 @@ Every product states one overall licence. The build works it out from the source
 | `ODbL-1.0` | Any source is OpenStreetMap data, directly or through Overture. This is the usual case, because Overture supplies the roads and most footprints | Share the product with credit and under the same licence |
 | `CC-BY-4.0` | Every source is CC BY 4.0, CC0 or public domain, and at least one is CC BY 4.0 | Share it with credit |
 | `CC0-1.0` | Every source is CC0 or public domain | No conditions |
-| `LicenseRef-private-use-only` | A [restricted source](#sources-with-restricted-licences) was used together with ODbL data | Don't share it. The two sets of terms conflict |
+| `ODbL-1.0 AND CC-BY-NC-4.0`, or another non-commercial licence | A [restricted source](#sources-with-restricted-licences) that is only non-commercial was used together with ODbL data | Both licences apply: share it with credit, under the same licences, and not commercially |
+| `LicenseRef-private-use-only` | A share-alike or no-derivatives source was used together with ODbL data | Don't share it. The two sets of terms conflict |
 | `LicenseRef-see-sources` | No ODbL data, and a source has terms of its own, such as a government licence or a restricted one | Read the terms of each source listed in `reason` |
 
 Whatever the overall licence is, keep the credits: `ATTRIBUTION.md` lists every source with its own licence.
@@ -34,8 +35,11 @@ that licence:
 
 An accepted product says so wherever a reader looks: the top of `ATTRIBUTION.md`, the
 `output_licence` field in `attribution.json`, `manifest.json` and the QA report, and the
-first line of the viewer's attribution panel. Use it only on those terms. If it also holds
-OpenStreetMap or Overture data, its overall licence is private use only, so don't share it.
+first line of the viewer's attribution panel. Share or use it only on those terms.
+
+If the restricted source is share-alike or no-derivatives, and the product also holds
+OpenStreetMap or Overture data, as almost every product does, don't share it at all. Its
+overall licence is then private use only.
 
 ### Declaring a licence the gate can't read
 
@@ -59,8 +63,8 @@ the terms of anything you add.
 
 The Global Urban Tree Inventory (Ossola et al. 2020, *Global Ecology and Biogeography*)
 lists the tree species recorded in 473 cities. It is **CC BY-NC 4.0**, so a product
-built with it is non-commercial, and private use only if it also holds OpenStreetMap or
-Overture data. To use it:
+built with it is non-commercial. With OpenStreetMap or Overture data, its overall licence is
+`ODbL-1.0 AND CC-BY-NC-4.0`. To use it:
 
 1. **Download it:** get the spreadsheet from figshare
    (doi:10.6084/m9.figshare.12062634.v1, `Appendix 3_GUTI_v1.0-GEB_4.07.20_FULL.xlsx`).
