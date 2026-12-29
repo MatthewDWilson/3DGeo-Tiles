@@ -233,7 +233,7 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
             "min_rectangularity": MIN_RECTANGULARITY,
         },
         # ADR 0148: a look's base band
-        "plinth": {"version": "1", "max_triangles": 480, "default_lightness": -0.12},
+        "plinth": {"version": "2", "max_triangles": 480, "default_lightness": -0.12},
         # ADR 0147: soffit and fascia under a template's overhang
         "eaves": {"version": "2", "fascia_m": 0.18, "trim_default": 0.25},
         # ADR 0137: the library's generic castle look (ADR 0136) has a parapet, and it
