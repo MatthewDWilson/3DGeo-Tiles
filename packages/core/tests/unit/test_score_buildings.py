@@ -109,3 +109,9 @@ def test_size_classes(score: ModuleType) -> None:
     assert [score.size_class(a) for a in (5, 30, 99.9, 100, 500)] == [
         "under 30 m2", "30 to 100 m2", "30 to 100 m2", "100 to 500 m2", "500 m2 and over"
     ]  # fmt: skip
+
+
+def test_the_number_of_processes_changes_nothing(score: ModuleType) -> None:
+    refs = [solid(score, f"r{i}", 20 * i, 12, 5, 8) for i in range(12)]
+    built = [solid(score, f"b{i}", 20 * i, 12, 5 + i / 10, 8) for i in range(12)]
+    assert score.compare(built, refs, workers=3) == score.compare(built, refs)

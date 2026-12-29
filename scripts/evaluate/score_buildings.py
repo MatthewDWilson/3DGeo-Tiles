@@ -23,6 +23,7 @@ Usage::
 
     pixi run python scripts/evaluate/score_buildings.py PRODUCT --reference-lock LOCK
         [--aoi AOI.geojson] [--surface DSM.tif] [--json OUT] [--per-building OUT.csv]
+        [--workers N]
 
 The reference's files are read from ``$THREEDGEO_DATA_DIR`` and checked against the
 lock's sha256. Nothing is downloaded or written there. The report has no timestamps.
@@ -34,9 +35,11 @@ import argparse
 import csv
 import hashlib
 import json
+import multiprocessing
 import sys
 from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -71,6 +74,21 @@ class Solid:
     tris: npt.NDArray[np.int64]
     footprint: shapely.Geometry
     info: dict[str, Any] = field(default_factory=dict)
+
+
+#: What the worker processes read: set just before they are forked, so that nothing
+#: large is copied to them.
+_SHARED: dict[str, Any] = {}
+
+
+def _map(fn: Callable[[int], Any], n: int, workers: int) -> list[Any]:
+    """``[fn(0), ..., fn(n - 1)]``, in forked processes when ``workers`` is over 1.
+    ``fn`` takes its data from :data:`_SHARED`, and the order is always the same."""
+    if workers <= 1 or n < 2 * workers:
+        return [fn(i) for i in range(n)]
+    context = multiprocessing.get_context("fork")
+    with ProcessPoolExecutor(workers, mp_context=context) as pool:
+        return list(pool.map(fn, range(n), chunksize=max(1, n // (workers * 8))))
 
 
 def size_class(area: float) -> str:
@@ -115,54 +133,61 @@ def tops(solids: Sequence[Solid], x: FloatArray, y: FloatArray) -> FloatArray:
     return out
 
 
+def _row(i: int) -> dict[str, Any]:
+    """The comparison of reference building ``i`` of :data:`_SHARED`."""
+    r, share = _SHARED["reference"][i], _SHARED["shares"][i]
+    built, tree, surface = _SHARED["built"], _SHARED["tree"], _SHARED["surface"]
+    area = float(r.footprint.area)
+    row: dict[str, Any] = {
+        "id": r.id, "area_m2": round(area, 1), "size": size_class(area),
+        "covered": round(float(share), 3), "found": bool(share >= MATCH_SHARE),
+        "lod": "", "points": 0,
+    }  # fmt: skip
+    if tree is None or not row["found"]:
+        return row
+    hits = sorted(int(j) for j in tree.query(r.footprint, predicate="intersects"))
+    near = [built[j] for j in hits]
+    # the built building that covers most of it says how it was made
+    main = max(near, key=lambda b: (shapely.intersection(b.footprint, r.footprint).area, b.id))
+    row["lod"] = str(main.info.get("lod", ""))
+    row["height_source"] = str(main.info.get("height_source", ""))
+    both = shapely.intersection(
+        r.footprint.buffer(-INSET_M),
+        shapely.union_all([b.footprint.buffer(-INSET_M) for b in near]),
+    )
+    x, y = grid_in(both)
+    zb, zr = tops(near, x, y), tops([r], x, y)
+    ok = np.isfinite(zb) & np.isfinite(zr)
+    row["points"] = int(ok.sum())
+    if row["points"] < MIN_POINTS:
+        return row
+    d = zb[ok] - zr[ok]
+    h = float(np.median(d))
+    row["height_m"] = h
+    row["roof_rmse_m"] = float(np.sqrt(np.mean(d**2)))
+    row["roof_shape_rmse_m"] = float(np.sqrt(np.mean((d - h) ** 2)))
+    if surface is not None:
+        zs = np.asarray(surface(x[ok], y[ok]), dtype=np.float64)
+        seen = np.isfinite(zs)
+        if int(seen.sum()) >= MIN_POINTS:
+            row["built_minus_surface_m"] = float(np.median(zb[ok][seen] - zs[seen]))
+            row["reference_minus_surface_m"] = float(np.median(zr[ok][seen] - zs[seen]))
+    return row
+
+
 def compare(
-    built: Sequence[Solid], reference: Sequence[Solid], surface: Any = None
+    built: Sequence[Solid], reference: Sequence[Solid], surface: Any = None, workers: int = 1
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """One row per reference building, and one per built building.
 
     ``surface(x, y)`` gives surface heights (NaN where there are none)."""
     b_fp = [b.footprint for b in built]
     r_fp = [r.footprint for r in reference]
-    tree = shapely.STRtree(b_fp) if b_fp else None
-    shares = covered_share(r_fp, b_fp)
-    rows = []
-    for r, share in zip(reference, shares, strict=True):
-        area = float(r.footprint.area)
-        row: dict[str, Any] = {
-            "id": r.id, "area_m2": round(area, 1), "size": size_class(area),
-            "covered": round(float(share), 3), "found": bool(share >= MATCH_SHARE),
-            "lod": "", "points": 0,
-        }  # fmt: skip
-        rows.append(row)
-        if tree is None or not row["found"]:
-            continue
-        hits = sorted(int(j) for j in tree.query(r.footprint, predicate="intersects"))
-        near = [built[j] for j in hits]
-        # the built building that covers most of it says how it was made
-        main = max(near, key=lambda b: (shapely.intersection(b.footprint, r.footprint).area, b.id))
-        row["lod"] = str(main.info.get("lod", ""))
-        row["height_source"] = str(main.info.get("height_source", ""))
-        both = shapely.intersection(
-            r.footprint.buffer(-INSET_M),
-            shapely.union_all([b.footprint.buffer(-INSET_M) for b in near]),
-        )
-        x, y = grid_in(both)
-        zb, zr = tops(near, x, y), tops([r], x, y)
-        ok = np.isfinite(zb) & np.isfinite(zr)
-        row["points"] = int(ok.sum())
-        if row["points"] < MIN_POINTS:
-            continue
-        d = zb[ok] - zr[ok]
-        h = float(np.median(d))
-        row["height_m"] = h
-        row["roof_rmse_m"] = float(np.sqrt(np.mean(d**2)))
-        row["roof_shape_rmse_m"] = float(np.sqrt(np.mean((d - h) ** 2)))
-        if surface is not None:
-            zs = np.asarray(surface(x[ok], y[ok]), dtype=np.float64)
-            seen = np.isfinite(zs)
-            if int(seen.sum()) >= MIN_POINTS:
-                row["built_minus_surface_m"] = float(np.median(zb[ok][seen] - zs[seen]))
-                row["reference_minus_surface_m"] = float(np.median(zr[ok][seen] - zs[seen]))
+    _SHARED.update(
+        built=built, reference=reference, surface=surface, shares=covered_share(r_fp, b_fp),
+        tree=shapely.STRtree(b_fp) if b_fp else None,
+    )  # fmt: skip
+    rows = _map(_row, len(reference), workers)
     extra = [
         {"id": b.id, "area_m2": round(float(b.footprint.area), 1), "covered": round(float(s), 3)}
         for b, s in zip(built, covered_share(b_fp, r_fp), strict=True)
@@ -291,17 +316,38 @@ def checked_file(entry: Any, asset: Any, cache_root: Path) -> Path:
     return path
 
 
-def read_reference(lock: Any, cache_root: Path, aoi: shapely.Geometry, tr: Any) -> list[Solid]:
+def _tile(i: int) -> dict[str, Any]:
+    """The buildings of official tile ``i`` of :data:`_SHARED`, without their images."""
+    entry, files, tr = _SHARED["entry"], _SHARED["files"], _SHARED["transformer"]
+    _, found = load_entry(entry, [files[i]], tr)
+    return found
+
+
+def _outline(i: int) -> shapely.Geometry:
+    return shapely.make_valid(_SHARED["official"][i].footprint())
+
+
+def read_reference(
+    lock: Any, cache_root: Path, aoi: shapely.Geometry, tr: Any, workers: int = 1
+) -> list[Solid]:
     """The official buildings of ``lock`` whose middle is in ``aoi``."""
     out = []
     for entry in sorted((e for e in lock.entries if e.role == "buildings_3d"),
                         key=lambda e: (int(e.query.get("priority", 1)), e.source_id)):  # fmt: skip
-        files = [(a.id, checked_file(entry, a, cache_root)) for a in entry.assets
-                 if a.role == "data"]  # fmt: skip
-        _, found = load_entry(entry, files, tr)
-        for bid in sorted(found):
+        files = sorted((a.id, checked_file(entry, a, cache_root)) for a in entry.assets
+                       if a.role == "data")  # fmt: skip
+        _SHARED.update(entry=entry, files=files, transformer=tr)
+        found: dict[str, Any] = {}
+        for tile in _map(_tile, len(files), workers):
+            for bid, b in tile.items():  # a building split across tiles keeps all its parts
+                if bid in found:
+                    found[bid].parts.extend(b.parts)
+                else:
+                    found[bid] = b
+        ids = sorted(found)
+        _SHARED["official"] = [found[bid] for bid in ids]
+        for bid, fp in zip(ids, _map(_outline, len(ids), workers), strict=True):
             b = found[bid]
-            fp = shapely.make_valid(b.footprint())
             if fp.is_empty or not aoi.contains(fp.representative_point()):
                 continue
             offsets = np.cumsum([0, *(len(p.xyz) for p in b.parts)])
@@ -339,6 +385,7 @@ def main() -> int:
     ap.add_argument("--reference-lock", type=Path, required=True)
     ap.add_argument("--aoi", type=Path, help="default: aois/<aoi_id>.geojson")
     ap.add_argument("--surface", type=Path, help="surface heights, in the processing CRS")
+    ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--json", type=Path)
     ap.add_argument("--per-building", type=Path, help="one CSV row per official building")
     args = ap.parse_args()
@@ -362,9 +409,9 @@ def main() -> int:
         lambda xy: np.column_stack(crs.to_projected().transform(*xy.T)),
     )
     built = read_product(args.product, transformer)
-    reference = read_reference(lock, data_dir() / "sources", aoi, transformer)
+    reference = read_reference(lock, data_dir() / "sources", aoi, transformer, args.workers)
     sampler = surface_sampler(args.surface) if args.surface else None
-    rows, built_rows = compare(built, reference, sampler)
+    rows, built_rows = compare(built, reference, sampler, args.workers)
     doc_out = {
         "aoi_id": lock.aoi_id,
         "profile": own.profile,
