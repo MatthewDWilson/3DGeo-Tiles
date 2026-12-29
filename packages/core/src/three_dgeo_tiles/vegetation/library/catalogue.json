@@ -14921,6 +14921,7 @@
    "recipe": "three_dgeo_tiles.vegetation.kunzea_models.tree('kanuka')",
    "licence": "CC-BY-4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
    "textures": [
     "bark_kanuka.png",
     "flower_kanuka.png",
@@ -14935,6 +14936,7 @@
    "added_in": "1.43.0",
    "status": "own",
    "seed": 611,
+   "version": "1.0.0",
    "height_m": 12
   },
   "kanuka_young": {
@@ -14957,6 +14959,7 @@
    "recipe": "three_dgeo_tiles.vegetation.kunzea_models.tree('kanuka_young')",
    "licence": "CC-BY-4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
    "textures": [
     "bark_kanuka.png",
     "flower_kanuka.png",
@@ -14971,6 +14974,7 @@
    "added_in": "1.43.0",
    "status": "own",
    "seed": 612,
+   "version": "1.0.0",
    "height_m": 5
   },
   "manuka": {
@@ -14991,6 +14995,7 @@
    "recipe": "three_dgeo_tiles.vegetation.kunzea_models.tree('manuka')",
    "licence": "CC-BY-4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
    "textures": [
     "bark_manuka.png",
     "flower_manuka.png",
@@ -15005,6 +15010,7 @@
    "added_in": "1.43.0",
    "status": "own",
    "seed": 613,
+   "version": "1.0.0",
    "height_m": 4
   },
   "diospyros_medium": {

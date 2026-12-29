@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.263.1] — 2026-12-30
+
+- **Model versions and credits in the tree catalogue** (V1 plan, ADR 0149): every entry in `vegetation/library/catalogue.json` (419 models) now has `version`, the model's own SemVer (1.0.0 for all to start), and `credit`, who to credit. EZ-Tree models read "3DGeo-Flora contributors; geometry generated with EZ-Tree (MIT); notice kept", generated models "3DGeo-Flora contributors", and the jacaranda credits Poly Haven (Rico Cilliers, CC0). A unit test checks that every entry has both.
+  - No change to the models, the lock or the output format.
+
 ## [0.263.0] — 2026-12-30
 
 - **Kānuka and mānuka** (V1 plan, V3s): three generated tree models for New Zealand's native scrub, tree library 1.43.0. The owner approved them on hub #65 (29 December 2026), with flowers at most 1.5 times life size.
