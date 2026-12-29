@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.260.6] — 2026-12-30
+## [0.260.7] — 2026-12-30
 
 - Docs: `CLAUDE.md` records the review, flora and docs agents, which the owner approved on 28 December (hub #65): their folders, data limits, work, labels and how replies reach them. No change to the pipeline or to any product.
 
