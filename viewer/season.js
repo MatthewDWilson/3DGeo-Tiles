@@ -33,11 +33,12 @@
   }
 
   // Profiles as an N x 10 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
-  // flags (autumn window, colour count), row 6 blossom colour (alpha: strength), row 7
-  // the blossom window: start and end as days 0-364 (low bytes in red and green; blue 255:
-  // tints from afar, 128: cards only; alpha 252: from the blossom base, 128: from the
-  // solstice, plus 1 for the start's high bit and 2 for the end's). A window may reach
-  // more than 127 days from its base (pampas: 71 to 254), so a signed byte is too short.
+  // flags (autumn window, colour count, leaf pieces per metre), row 6 blossom colour
+  // (alpha: strength), row 7 the blossom window: start and end as days 0-364 (low bytes
+  // in red and green; blue 255: tints from afar, 128: cards only; alpha 252: from the
+  // blossom base, 128: from the solstice, plus 1 for the start's high bit and 2 for the
+  // end's). A window may reach more than 127 days from its base (pampas: 71 to 254), so
+  // a signed byte is too short.
   // phenology.viewer_table writes the days this packs; blossomDays (GLSL) unpacks them,
   // and test_season_windows.py holds the three together.
   // Row 8 the fruit window (§5.4 amendment, 0.118.0): start and end as days 0-364 (low
@@ -84,7 +85,9 @@
       cols.forEach((c, r) => set(i, r, [...hexRgb(c), 255]));
       set(i, 4, [b(p.colour_start), b(p.peak), b(p.fall_end), b(p.leafout)]);
       const windowed = p.colour_start != null && p.fall_end != null;
-      set(i, 5, [windowed ? 255 : 0, cols.length, 0, 255]);
+      // blue: how many pieces a metre of leaves falls in; 0 is a tree's 4
+      const pieces = p.leaf_piece_m ? Math.min(Math.round(1 / p.leaf_piece_m), 255) : 0;
+      set(i, 5, [windowed ? 255 : 0, cols.length, pieces, 255]);
     });
     return { typedArray: data, width: n, height: ROWS };
   }
@@ -240,7 +243,10 @@
           }
         }
       }
-      vec3 cell = floor(fsInput.attributes.positionMC * 4.0) + jit;
+      float fine = meta.b > 0.5 ? meta.b : 4.0;  // pieces per metre
+      vec3 piece = fsInput.attributes.positionMC * fine;
+      if (fine > 4.0) piece += 0.45 * sin(piece.yzx * 2.3);  // no straight edges up close
+      vec3 cell = floor(piece) + jit;
       float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
       if (bnode > 0.5) {
         // the card keeps its own colour; it shows where the hash falls under the weight

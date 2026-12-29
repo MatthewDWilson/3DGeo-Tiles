@@ -621,6 +621,9 @@ def viewer_table(s: Site, flowers: bool = False) -> dict[str, Any]:
                 "colour_start": p.get("colour_start"),
                 "peak": p.get("peak"),
                 "fall_end": p.get("fall_end"),
+                # only where a profile has one: a shrub's leaves fall in smaller pieces than
+                # the 0.25 m of a tree's
+                **({"leaf_piece_m": float(p["leaf_piece_m"])} if "leaf_piece_m" in p else {}),
                 "blossom": None
                 if not b
                 else {
