@@ -67,6 +67,8 @@
    - **L1 tiles** carry roofer's LoD1.2 block where there is one, else our LOD1 block.
    - **Zero-area surfaces are skipped, not fatal.** A collapsed roofer surface adds nothing to the mesh. Before this change, 33 buildings in the AOI lost LoD2.2 to one such surface.
    - **The converter's own check:** each surface's earcut triangles must reproduce the surface's Newell area within 1%. Otherwise the LoD is rejected (non-planar or self-intersecting rings).
+     - **Amended 30 December 2026 (rounding).** The Newell area was summed about the map origin. At coordinates of millions of metres that rounds to a few cm², so a sliver of about that size failed the 1% test although its triangles were right, and the building fell to one block at one height (LoD1.2). The area is now taken about the ring's first vertex. The 1% limit is unchanged.
+     - **Effect,** by converting roofer's cached output again: of the models this check rejected, those that now pass are Auckland 573 of 665, Zurich 56 of 100 (without the official models), Christchurch 26 of 44, Tucson 18 of 38, Basel tripoint 3 of 7 and Luxembourg 0 of 13. The other 191 have a real mismatch and are still rejected.
 7. **roofer 1.0.0 is not bit-reproducible, and buildings are compared within tolerance (plan §7 allows this).**
    - **What varies:**
      - with `-j 4`, two runs on the same inputs differ;

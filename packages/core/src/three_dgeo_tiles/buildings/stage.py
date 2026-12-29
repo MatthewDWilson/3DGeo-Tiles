@@ -2299,7 +2299,8 @@ class BuildingsStage:
     # 25: roof texture rule matched with the archetype (ADR 0077)
     # 26: facades fitted to the walls (ADR 0078); 27: modelled heights not observed
     # under mode procedural, nor neighbours; 28: style_choices.pack_version (ADR 0149)
-    algorithm_version = "28"
+    # 31: the area check no longer rejects a model for rounding (ADR 0016)
+    algorithm_version = "31"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
