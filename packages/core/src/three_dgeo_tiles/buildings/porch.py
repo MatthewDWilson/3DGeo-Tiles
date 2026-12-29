@@ -11,18 +11,19 @@ Pure functions of the wall triangles, the facade fit and the look's numbers.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 import numpy as np
 import numpy.typing as npt
+import shapely
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 
 #: Bump when the drawing changes, so the buildings fingerprint moves (ADR 0143).
-PORCH_VERSION = "6"  # 6: centred on the door, an even number of posts, height from the door
+PORCH_VERSION = "7"  # 7: a porch keeps out of the carriageway as well as other buildings
 
 #: The kinds that are drawn. ``recessed`` needs a cut into the wall and ``stoop`` a
 #: raised door; neither is drawn.
@@ -75,6 +76,29 @@ MAX_POSTS = 16
 SLAB, POST = 0, 1
 
 FloatArray = npt.NDArray[np.float64]
+
+
+def roads_in_reach(
+    footprint: BaseGeometry,
+    pieces: Sequence[tuple[str, BaseGeometry]],
+    tree: shapely.STRtree | None,
+    reach_m: float,
+) -> BaseGeometry | None:
+    """The carriageways within ``reach_m`` of ``footprint``, less the footprint itself,
+    for a porch to keep clear of (review on #327: 4 of 711 porches at Kaiapoi stood in a
+    road). ``pieces`` are the street parts as ``(feature id, carriageway)`` and ``tree``
+    their index. ``None`` where no road is near, so that a building away from the roads
+    is treated exactly as before.
+
+    The footprint is taken out because a mapped footprint can lap a few centimetres
+    onto a carriageway, and a porch must not be refused for its own wall."""
+    if tree is None or not pieces:
+        return None
+    near = sorted(int(j) for j in tree.query(footprint, predicate="dwithin", distance=reach_m))
+    if not near:
+        return None
+    roads = shapely.difference(shapely.union_all([pieces[j][1] for j in near]), footprint)
+    return None if roads.is_empty else roads
 
 
 def porch_triangles(

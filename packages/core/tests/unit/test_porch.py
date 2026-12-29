@@ -215,7 +215,7 @@ def test_a_neighbour_in_the_way_makes_the_porch_narrower_then_shallower() -> Non
     full = porch.DEPTH_M["veranda"]
     _, _, st = _make({"kind": "veranda"}, keep_clear=box(-5.0, -9.0, 50.0, -(full * 0.7)))
     assert st["fitted"] and st["width_m"] == 12.0 and st["depth_m"] == pytest.approx(full * 0.6)
-    assert porch.PORCH_VERSION == "6"
+    assert porch.PORCH_VERSION == "7"
 
 
 @pytest.mark.parametrize(
@@ -297,3 +297,30 @@ def test_the_stage_draws_it_in_the_two_recorded_colours(monkeypatch) -> None:
     assert stage._porch_parts(blocked, *args, stats) is None
     assert stats[-1]["why_none"] == "not clear"
     assert stage._porch_parts({**row, "_official": True}, *args, stats) is None
+
+
+def test_roads_in_reach_gives_the_carriageway_less_the_buildings_own_footprint() -> None:
+    """Review on #327: a porch keeps out of the road. Away from roads nothing changes."""
+    import shapely
+
+    house = box(0.0, 0.0, 10.0, 8.0)
+    road = box(-50.0, -9.0, 50.0, -0.05)  # laps 5 cm onto nothing, 5 cm from the wall
+    lapping = box(-50.0, -9.0, 50.0, 0.1)  # laps 10 cm onto the footprint
+    far = box(-50.0, -60.0, 50.0, -50.0)
+    for carriageway in (road, lapping):
+        pieces = [("road:a", carriageway), ("road:far", far)]
+        got = porch.roads_in_reach(house, pieces, shapely.STRtree([g for _, g in pieces]), 6.5)
+        assert got is not None and not got.intersects(house.buffer(-0.01))
+        assert got.intersects(box(4.0, -2.0, 6.0, -0.2))  # where a porch would stand
+        assert not got.intersects(far)
+    pieces = [("road:far", far)]
+    assert porch.roads_in_reach(house, pieces, shapely.STRtree([far]), 6.5) is None
+    assert porch.roads_in_reach(house, [], None, 6.5) is None
+
+
+def test_a_road_in_the_way_makes_the_porch_shallower_or_leaves_it_out() -> None:
+    _, _, free = _make({"kind": "veranda"})
+    _, _, st = _make({"kind": "veranda"}, keep_clear=box(-50.0, -9.0, 50.0, -1.0))
+    assert st["depth_m"] < free["depth_m"]
+    tris, _, none = _make({"kind": "veranda"}, keep_clear=box(-50.0, -9.0, 50.0, -0.1))
+    assert len(tris) == 0 and none["why_none"] == "not clear"

@@ -18,7 +18,7 @@ Drawing only: nothing here changes the building's mesh, table or city model.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -30,7 +30,12 @@ from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import walls as walls_mod
 
 #: Bump when the drawing changes, so the buildings fingerprint moves.
-DOOR_VERSION = "5"  # 5: the door and its plain bay keep to the wall's own shape
+DOOR_VERSION = "6"  # 6: a door too close in colour to its wall takes another
+
+#: A door colour is told from its wall when the two are at least this far apart (the
+#: CIE76 colour difference; about 2 is the least an eye can see side by side, and a
+#: door 15 from its wall is plain at street distance). Review on #327.
+MIN_WALL_CONTRAST = 15.0
 
 #: The bay's plain wall stands this far proud of the wall (m); the door at least this
 #: far in front of that, so that neither flickers against the facade at a distance.
@@ -80,6 +85,51 @@ class Placement:
     @property
     def width(self) -> float:
         return self.s1 - self.s0
+
+
+def _lab(colour: str) -> tuple[float, float, float]:
+    """CIE L*a*b* (D65) of ``#rrggbb``."""
+    c = colour.lstrip("#")
+    lin = [_linear(int(c[i : i + 2], 16) / 255.0) for i in (0, 2, 4)]
+    x = (0.4124 * lin[0] + 0.3576 * lin[1] + 0.1805 * lin[2]) / 0.95047
+    y = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    z = (0.0193 * lin[0] + 0.1192 * lin[1] + 0.9505 * lin[2]) / 1.08883
+
+    def f(t: float) -> float:
+        return float(t ** (1 / 3)) if t > 0.008856 else 7.787 * t + 16 / 116
+
+    fx, fy, fz = f(x), f(y), f(z)
+    return 116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)
+
+
+def colour_difference(a: str, b: str) -> float:
+    """The CIE76 difference of two ``#rrggbb`` colours (0 the same, 100 black to white)."""
+    la, lb = _lab(a), _lab(b)
+    return float(sum((p - q) ** 2 for p, q in zip(la, lb, strict=True)) ** 0.5)
+
+
+def colour_clear_of_wall(
+    colour: str,
+    wall: str,
+    palette: Sequence[Mapping[str, Any]],
+    least: float = MIN_WALL_CONTRAST,
+) -> str:
+    """``colour``, or another of the door ``palette`` when it is too close to ``wall``.
+
+    A door picked without looking at the wall can be almost the wall's colour and is
+    then not seen (review on #327). Such a door takes the next colour after its own in
+    the palette's order that is at least ``least`` from the wall, and when none is, the
+    one furthest from the wall. No random number is drawn, so nothing else about the
+    building moves."""
+    if colour_difference(colour, wall) >= least:
+        return colour
+    names = [str(p["colour"]) for p in palette]
+    at = names.index(colour) if colour in names else -1
+    turn = names[at + 1 :] + names[: at + 1]
+    for other in turn:
+        if colour_difference(other, wall) >= least:
+            return other
+    return max(turn, key=lambda c: colour_difference(c, wall)) if turn else colour
 
 
 def _face_outline(face: walls_mod.WallFace, walls: FloatArray) -> Any:
