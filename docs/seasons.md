@@ -13,25 +13,54 @@ pixi run 3dgeo-tiles build --aoi <aoi.geojson> --profile <profile.yml> \
   --config <pipeline.yml> --season time-slider
 ```
 
-The switch does three things:
+The build needs the tree models, which are a separate download.
 
-1. **Detailed trees:** it turns vegetation instancing on. The tree models must be in the
-   folder named by `vegetation.instancing.models_dir` in the pipeline config passed with
-   `--config` (ADR 0082, 0086); without it the build stops at once and says so:
+### Get the tree models
+
+You need these only to *build* a product with the slider, not to view one.
+
+1. **Download the library** from the [3DGeo-Flora releases](https://github.com/MatthewDWilson/3DGeo-Flora/releases), and check that it arrived whole. Use the newest release:
+
+   ```bash
+   V=1.38.0
+   curl -LO https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v$V/3dgeo-flora-trees-$V.zip
+   curl -LO https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v$V/3dgeo-flora-trees-$V.zip.sha256
+   sha256sum -c 3dgeo-flora-trees-$V.zip.sha256
+   unzip 3dgeo-flora-trees-$V.zip -d ~/3dgeo-data/trees
+   ```
+
+   It is 219 MB, and 344 MB unzipped.
+2. **Check that it fits your version of 3DGeo-Tiles:**
+
+   ```bash
+   T=~/3dgeo-data/trees/3dgeo-flora-trees-$V
+   pixi run python scripts/library_build.py --models-dir $T/models --textures-dir $T/textures
+   ```
+
+   The last line should end with `0 errors`. Warnings about triangles are normal. The download's version can be lower than the one shown there: it holds only the exported models and the photo textures, and many library changes don't touch those. If it reports errors, look for a newer release.
+3. **Copy `config/pipeline.yml`** and set these two lines in the copy. Pass the whole file with `--config`: it replaces the standard settings, so a file with only these lines won't work.
 
    ```yaml
    vegetation:
      instancing:
-       models_dir: ~/tree-models      # your folder of exported models
+       models_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.38.0/models
+       textures_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.38.0/textures
    ```
 
-   **These model files will be released** in a repository of their own, `3DGeo-Flora`, and on
-   Zenodo with version 1.0. They are needed only to *build* a product with the slider, not to
-   view one. The build makes the models that
-   are written in Python by itself, but it reads the others, nearly all exported
-   from EZ-Tree, from this folder. It needs all of them, whatever the site. Before the release,
-   you can export them yourself from the settings in the library's `catalogue.json`
-   ([EXTENDING.md](EXTENDING.md#a-tree-model) shows the command for one model).
+**Checked** with the 1.38.0 download on the Kaiapoi sample from [GETTING-STARTED.md](GETTING-STARTED.md): the build took 54 seconds and passed QA, and the trees changed with the slider. The download also fits the library in 0.248.0, which is 1.39.0.
+
+**The product is large:** the build copies the whole library into it, about 350 MB, however small the area.
+
+**Credit:** the models and textures are CC BY 4.0. The download's `ATTRIBUTION.md` lists every source.
+
+### What the switch does
+
+The switch does three things:
+
+1. **Detailed trees:** it turns vegetation instancing on. The build makes some of the tree
+   models itself, and reads the others from the folder named by
+   `vegetation.instancing.models_dir` in the pipeline config (ADR 0082, 0086). Without that
+   setting it stops at once and says so. It needs all the models, whatever the site.
 
 2. **The style:** it sets the style's season mode to the slider. Any `--style` works. A
    style without a season block gets Canterbury's deciduous shares and leaf-off colours;

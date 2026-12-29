@@ -694,9 +694,9 @@ The owner approved a separate agent for plants under about 3 m on agent hub #65 
 - **Grasses and shrubs in the library (1.38.0, 29 December 2026; ADR 0132, second amendment):** five grasses (7 models, 12–64 triangles) and 22 shrubs (296–1,180 triangles), 18 of them with a low version of at most 300 triangles. The owner saw them in Cesium with their triangle counts and approved them for the library (hub #65, 28 December 18:08 UTC). Every model records its real height and footprint radius (`size_m`), and the library check enforces the rules. The lock gains 97 entries, and no existing entry changes. Pictures: `docs/evidence/small-plants/`.
 - **Known limits:**
   - The deciduous shrubs (roses, hydrangeas, guelder rose) stay green in winter. They have no autumn colour or bare form yet.
-  - The season slider cuts flower windows that reach more than 127 days from the solstice: 7 new profiles, and 4 already released (pampas, marram, little bluestem, toetoe). The data is right; the fix is in `viewer/season.js`, in its own PR.
 - **Tip dashes gone (library 1.39.0, 29 December 2026):** the first fifteen tufts' cards stop 2% short of the image's top. Only texture coordinates change. The owner approved it from before and after pictures (hub #65, 28 December 19:17 UTC).
-- **Next:** the slider fix, winter forms for the deciduous shrubs, and leaf textures for the hedges in the barriers stage. The workstream H agent places the shrubs.
+- **The season slider shows long flowering seasons in full (0.247.1, 29 December 2026):** it held a window's ends as at most 127 days from the solstice, and so cut 7 of the new profiles and 4 released ones (pampas, marram, little bluestem, toetoe). `viewer/season.js` now stores the days as they are. A unit test runs its code against `phenology.py` for every profile on every day in both hemispheres, and a viewer test checks pampas on 15 January in the north.
+- **Next:** winter forms for the deciduous shrubs, and leaf textures for the hedges in the barriers stage. The workstream H agent places the shrubs.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.
