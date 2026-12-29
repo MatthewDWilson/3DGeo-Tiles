@@ -2,7 +2,7 @@
 
 ## Source of truth
 - **`docs/V1-PLAN.md` is the roadmap,** and the only live plan.
-- **`docs/IMPLEMENTATION-PLAN.md` is the technical contract** ("the plan" in this file). Its milestones are finished. Read §0–§2 once in full. Treat §3 (verified source facts) and §5 (technical specification) as binding.
+- **`docs/IMPLEMENTATION-PLAN.md` is the technical contract** ("the plan" in this file). Its milestones up to M12 are finished. Read §0–§2 once in full. Treat §3 (verified source facts) and §5 (technical specification) as binding.
 - `docs/DESIGN-ORIGINAL.md` is background. Where it conflicts with the plan, the plan wins. Where the plan is silent, follow the design and record the choice as an ADR in `docs/decisions/`.
 - `docs/STATUS.md` is the live progress log. Update it at every milestone exit and whenever you are blocked.
 

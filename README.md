@@ -82,7 +82,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | `docs/reference/` | Data availability reference: open LiDAR, imagery and 3D buildings by country, and existing 3D building datasets and landmark models, with licences (corrections welcome) |
 | `docs/API.md` | Standalone service API |
 | [`docs/V1-PLAN.md`](docs/V1-PLAN.md) | The plan to version 1.0 |
-| `docs/IMPLEMENTATION-PLAN.md` | Technical contract (sections 3 and 5). Its milestones are finished |
+| `docs/IMPLEMENTATION-PLAN.md` | Technical contract (sections 3 and 5). Its milestones up to M12 are finished |
 | [`docs/STATUS.md`](docs/STATUS.md) | Where the project stands: work in progress, questions waiting for an answer, known problems |
 | `docs/STREET-REALISM-FINDINGS.md` | Street-level realism (workstream H): findings, what was not adopted, limitations and open questions |
 | `docs/decisions/` | Architecture decision records (ADRs), with an [index by topic](docs/decisions/README.md) |
