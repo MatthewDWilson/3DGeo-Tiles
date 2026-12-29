@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.264.3] — 2026-12-30
+
+### Added
+- **Release files for 3DGeo-Flora** (ADR 0149 section 1, with an amendment; v1.0 plan, V3f; PR #354): `scripts/library_release.py` packs the plant library as one zip per model, one file per texture, `library-lock.json` and `ATTRIBUTION.md`, for exported and generated models alike. With `--previous` it packs only what changed, and fails if a model changed but its version didn't. `--check` compares the generated models here with a published lock. Products are unchanged.
+
 ## [0.264.2] — 2026-12-30
 - **Fix: `product_id` in the root `tileset.json`** named the stage's temporary folder (`.partial-<id>`), not the product (found by the docs agent). It now matches the product folder and `latest.json`; an integration test checks it. **Fix: the one-line `credits`** named a user file by its ID prefix ("user"); it now uses the file's title, as `ATTRIBUTION.md` does.
 
