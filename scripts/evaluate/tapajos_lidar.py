@@ -213,11 +213,9 @@ def read(path: Path) -> np.ndarray:
     return a
 
 
-def compare_lidar(prep: Path, ground: Path, surface: Path) -> dict[str, Any]:
-    dem, dsm = read(prep / "dem_1m.tif"), read(prep / "dsm_1m.tif")
-    lg, ls = read(ground), read(surface)
-    # LiDAR ground is sparse under dense forest: fill 1 m holes from the mean of the
-    # ground cells within a 7 m window, as a terrain model would; others stay empty.
+def fill_ground(lg: np.ndarray) -> np.ndarray:
+    """LiDAR ground is sparse under dense forest: fill the empty 1 m cells from the mean of
+    the ground cells within a 7 m window, as a terrain model would; others stay empty."""
     from scipy import ndimage
 
     have = np.isfinite(lg)
@@ -226,7 +224,13 @@ def compare_lidar(prep: Path, ground: Path, surface: Path) -> dict[str, Any]:
     with np.errstate(invalid="ignore", divide="ignore"):
         # count is a mean over 49 cells: under half a cell is filter round-off, not ground
         local = np.where(count * 49 >= 0.5, total / count, np.nan)
-    lg = np.where(have, lg, local)
+    return np.where(have, lg, local)
+
+
+def compare_lidar(prep: Path, ground: Path, surface: Path) -> dict[str, Any]:
+    dem, dsm = read(prep / "dem_1m.tif"), read(prep / "dsm_1m.tif")
+    lg, ls = read(ground), read(surface)
+    lg = fill_ground(lg)
     lchm = ls - lg
     chm = dsm - dem
     forest = lchm >= FOREST_M

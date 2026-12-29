@@ -1,5 +1,7 @@
 # 3DGeo-Tiles — Claude implementation plan
 
+> **Partly current.** Section 3 (source facts) and section 5 (technical specification) are still binding. The milestones up to M12 are finished. For what comes next, read [V1-PLAN.md](V1-PLAN.md).
+
 **Status:** Roadmap for autonomous implementation. Supersedes `3dgeo_tiles_technical_design.md` wherever they conflict.
 **Date:** 8 December 2026. External facts were verified online on this date (see Appendix B).
 **Audience:** a Claude Code agent implementing the system on a dedicated Windows + WSL2 Ubuntu machine, and the project team reviewing its progress.
