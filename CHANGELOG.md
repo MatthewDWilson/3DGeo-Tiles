@@ -2,6 +2,35 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.261.1] — 2026-12-29
+
+- Documentation: `CLAUDE.md` and the README point to the v1.0 plan, `docs/V1-PLAN.md`. The two older plans say at the top which parts are still current.
+
+## [0.261.0] — 2026-12-30
+- **A `landcover` stage: the land map for choosing plants** (ADR 0151, PR 1). It runs only with `vegetation.species_from_land`, which is off by default, so products are unchanged apart from a row in `qa/stages.json`.
+  - **The map:** a 10 m, four-band GeoTIFF (land, origin, leaf type, leaf habit), with a QA file and a preview.
+  - **The mappings:** reviewed mapping files for ESA WorldCover 2021 (land) and the CGLS-LC100 forest type (leaf type and habit, in forest cells only).
+  - **Readers:** no stage reads the map yet.
+  - **Checked** on Northland rural and Franz Josef: about 2 s per site, and deterministic.
+
+## [0.260.9] — 2026-12-30
+
+- **Building scores (V5a of the v1.0 plan):** `scripts/evaluate/score_buildings.py` compares a product's buildings with an official 3D building model that the product did not use: share found, extra buildings, height and roof error, by size and by how each was made. First results, without the official buildings: 96.8% found at Zurich and 94.7% at Luxembourg, with median height differences of +0.10 m and +0.34 m (`docs/METHODS.md` section 12). No change to the pipeline or to any product.
+
+## [0.260.8] — 2026-12-30
+- **ADR 0151 (accepted): plant species from land cover** (V3s). It sets out:
+  - one land map per site, from its own `landcover` stage, with four properties (land, origin, leaf type, leaf habit), filled from a national source, mapped land use, the Copernicus forest type and WorldCover in that order;
+  - species mixes by ecoregion, then country, then biome;
+  - six steps for each tree, recorded as `species_source`;
+  - low plants from the same map;
+  - the switch `vegetation.species_from_land`, off until tested.
+
+  Approved by the owner on 29 December. No code yet.
+
+## [0.260.7] — 2026-12-30
+
+- Docs: `CLAUDE.md` records the review, flora and docs agents, which the owner approved on 28 December (hub #65): their folders, data limits, work, labels and how replies reach them. No change to the pipeline or to any product.
+
 ## [0.260.6] — 2026-12-30
 - **Building style freeze record** (V1 plan, styles): `docs/reference/building-styles/freeze/` lists every one of the 262 style packs with its version, confidence, look counts, lock digest and the photo colour checks that cover it, written by `scripts/catalogue/building_freeze.py` and kept in step with the library by a unit test. All 128 country packs have been photo-checked; 22 of the 134 regional packs have (China, India, New Zealand, the South Aegean). The README sets out what the freeze allows and proposes the order of the regional photo checks, Switzerland first. No pack changes.
 
