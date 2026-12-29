@@ -34,11 +34,11 @@ So a native forest near a city gets street trees, and a pine plantation gets the
 
 ### 1. One land map per site, with four properties
 
-**A prepared raster.** A new module, `three_dgeo_tiles/landcover/`, makes one land map per site:
+**A stage of its own.** A new stage, `landcover` (module `three_dgeo_tiles/landcover/`), makes one land map per site:
 - **grid:** 10 m, on the site's grid;
 - **coverage:** the AOI plus the vegetation halo;
-- **when:** once, in the prepare step;
-- **cache:** in `work/`, keyed by its sources and mapping versions.
+- **where it runs:** after prepare, and upstream of only the vegetation and ground cover stages. A change to a mapping or a land source re-runs this stage and those two, and nothing else;
+- **cache:** in `work/`, under the stage's own fingerprint: its sources, mapping versions and settings.
 
 Each cell holds four codes:
 
@@ -121,8 +121,8 @@ Each row gives:
 | 1 | The tree is inside a user species area (ADR 0104) | `user` |
 | 2 | The tree has a recorded species: an OSM `species`/`genus` tag, or a matched inventory tree (the old V3) | `recorded` |
 | 3 | The tree's context is street, garden or park, or its land is built, and a city mix exists (ADR 0113) | `city` |
-| 4 | A mix exists for its land and origin in its ecoregion, or else in its country. The land comes from a national source | `land_local` |
-| 5 | The same, with the land from global data, or a mix for its biome | `land_global` |
+| 4 | A mix exists for its land and origin in its ecoregion, or else in its country. The land comes from a national source | `local_land_cover` |
+| 5 | The same, with the land from global data, or a mix for its biome | `global_land_cover` |
 | 6 | None of the above: today's choice by shape | `generic` |
 
 **Shape limits the draw.** A tree is drawn only from the taxa in the mix whose form matches its shape class: the archetype from LiDAR, or the no-LiDAR route. If the mix has none, the step is skipped and the next one is tried. QA counts these as `no_shape_match`, for each mix. So every mix should list a candidate for each common shape (round broadleaf, conical conifer, columnar and palm where it applies), or say why not.
@@ -133,7 +133,7 @@ Each row gives:
 
 ### 4. The evidence label
 
-Each tree records `species_source`, one of `user`, `recorded`, `city`, `land_local`, `land_global` or `generic`.
+Each tree records `species_source`, using ADR 0150's values: `user`, `recorded`, `city`, `local_land_cover`, `global_land_cover` or `generic`.
 
 - This is a new output field, so it goes into ADR 0150 (V5a) with the other v1.0 fields, and the sites are rebuilt once.
 - Until ADR 0150 lands, it is written only to `vegetation_qa.json`, as shares of the trees.
@@ -165,11 +165,11 @@ The ground cover stage (ADR 0135) gains a second way to choose its models:
 **Credits:** every land cover and ecoregion source used is credited in `ATTRIBUTION.md`. The existing check for restricted licences (ADR 0105) applies to these sources too.
 
 **What re-runs:**
-- the land map, when its sources or mapping versions change;
-- the vegetation stage, when the map, the mixes or the switch change;
-- the ground cover stage, when it reads the map.
+- **the `landcover` stage,** when its sources, mapping versions or settings change;
+- **the vegetation stage,** when the land map, the mixes or the switch change;
+- **the ground cover stage,** when it reads the land map.
 
-No other stage's fingerprint changes.
+No other stage's fingerprint changes. In particular, prepare doesn't, so terrain and buildings never re-run for a mapping change.
 
 ### 7. A helper for new sources
 
