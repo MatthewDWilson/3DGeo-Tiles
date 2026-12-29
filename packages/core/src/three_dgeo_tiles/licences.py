@@ -228,7 +228,8 @@ def _permissive_key(licence: str) -> str | None:
 
 
 #: Restrictions that conflict with ODbL's terms for produced works: a product with one of
-#: these and ODbL data is kept private. Non-commercial terms don't conflict, and are added.
+#: these and ODbL data is kept private. Non-commercial terms are stated beside ODbL; how
+#: they combine for the feature table is to be confirmed with the OSMF LWG (V1-PLAN §4).
 CONFLICTS_WITH_ODBL = frozenset({"share-alike", "no derivatives"})
 
 

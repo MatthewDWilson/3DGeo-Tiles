@@ -58,7 +58,8 @@ def test_share_alike_with_odbl_is_private_use_only() -> None:
 
 
 def test_non_commercial_with_odbl_adds_its_licence() -> None:
-    """GUTI (CC BY-NC 4.0) with Overture: both apply; NC doesn't conflict with ODbL."""
+    """GUTI (CC BY-NC 4.0) with Overture: both licences are stated (ADR 0150). Whether such
+    a product may be shared is still to be confirmed with the OSMF LWG (V1-PLAN §4)."""
     lic = product_licence(
         [src("overture.buildings", "ODbL-1.0"), src("user.species_areas.guti", "CC-BY-NC-4.0")]
     )
