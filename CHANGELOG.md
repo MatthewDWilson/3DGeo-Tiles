@@ -2,8 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.253.0] — 2026-12-29
+## [0.251.0] — 2026-12-29
 - Fix: at sites without LiDAR, building heights no longer come from noise. A 30 m surface model and canopy heights can't show a building, but whatever they held counted as a measured height, and those heights then fed the neighbours' heights: at a no-LiDAR site, most buildings were under 2.5 m (docs: Emmendingen, median 1.8 m; Basel auto, 51% of the French and German side). With `unobserved: {mode: procedural}`, a building measured only on a modelled surface is now rebuilt like an unobserved one, from LiDAR neighbours, the pack's storeys or the 6 m default, and modelled heights are never used as neighbours. Under `mode: drop` the measured value is kept rather than losing the building. QA gains `heights` (median and the share under 2.5 m). Buildings `algorithm_version` 27.
+
+## [0.250.0] — 2026-12-29
+- Fix: trees no longer stand in living streets. The vegetation stage's street surface left out `living_street`, like the layout's (ADR 0035), so 22 Kaiapoi trees stood 0.5 to 2.5 m inside one (review, #305). `street_surfaces` gains `also`, a set of minor classes to include, and the vegetation stage includes living streets at their own width. Vegetation `algorithm_version` 21.
 
 ## [0.249.0] — 2026-12-29
 
