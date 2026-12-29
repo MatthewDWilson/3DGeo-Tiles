@@ -1,5 +1,7 @@
 # Plan: applying 3DGeo-Tiles in Europe
 
+> **History.** A proposal of 11 December 2026, kept as written. Zurich, Luxembourg and Basel have been built since. To build in a new country, see [ADD-A-LOCATION.md](../ADD-A-LOCATION.md).
+
 - **Status:** proposed (2026-12-11), for the human's review. Nothing here is implemented.
 - **Asked for at R4 (dev issue 16):** after M10, a plan for a European application, focused on source data availability.
 - **Basis:** desk research on 15 countries and the German and Austrian states, plus keyless spikes against the official endpoints (§3). The research notes cite a source for every claim, and the plan marks anything not yet verified as **[verify]**, as CLAUDE.md §8.3 requires.
