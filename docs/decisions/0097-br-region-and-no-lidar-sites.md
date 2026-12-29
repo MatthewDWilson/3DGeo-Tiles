@@ -316,7 +316,11 @@ Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evide
 - **The sites agree.** The explanation above for their difference (canopy heights underestimated more at Tapajós) is no longer needed.
 - **0.85 takes off too little** at both sites, with or without the shift. A share of 1.05 is within 0.03 m of the best mean RMSE in both cases.
 - **The default stays 0.85 for now.** The share is decided in the v1.0 plan's V3 change that brings in GEDTM30, scored with this script against the filtered ground at both sites. The Amazon products then change once, not twice.
-- **The datum shift is still an assumption.** The file states no vertical reference. The shift rests on returns over the river, whose level changes with the season.
+- **The datum shift is still an assumption.** Its size is that of EGM2008 above the ellipsoid here (2.1 to 2.3 m over the site). Whether the file's heights are ellipsoidal could not be settled:
+  - The header gives a horizontal CRS and no height reference.
+  - Over the river, 60 m inside the banks, the LiDAR is at 35.26 m and GLO-30 at 33.50 m (medians). A difference of 1.76 m would suit ellipsoidal heights, but the river's level changes by metres with the season, and the two were measured at different times.
+  - No 30 m block of bare land lies more than 60 m from the water, so there is no steady surface to compare.
+  - Scores at Mamirauá are therefore given with and without the shift.
 
 **Held-out shares.** To compare the corrected model fairly with GEDTM30, each site is scored with the share fitted at the other one. The GEDTM30 brief (hub, 29 December 2026) gives 0.65 for Tapajós, which came from the wrong reference. These values replace it, on the same cells as the first table:
 
