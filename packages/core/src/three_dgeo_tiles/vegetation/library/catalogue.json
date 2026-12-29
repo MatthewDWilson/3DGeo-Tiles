@@ -14592,6 +14592,490 @@
     "https://data.rbge.org.uk/herb/E00751304"
    ],
    "added_in": "1.42.0"
+  },
+  "platycladus_medium": {
+   "genus": "Platycladus",
+   "family": "Cupressaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "South America"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "textures": [
+    "bark_platycladus.png",
+    "leaf_platycladus.png"
+   ],
+   "species": [
+    "Platycladus",
+    "Platycladus orientalis"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides platycladus_medium.json",
+   "references": [
+    "https://www.conifers.org/cu/Platycladus.php",
+    "https://plants.ces.ncsu.edu/plants/platycladus-orientalis/",
+    "https://data.rbge.org.uk/herb/E00069525"
+   ],
+   "added_in": "1.42.0"
+  },
+  "platycladus_small": {
+   "genus": "Platycladus",
+   "family": "Cupressaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "South America"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "textures": [
+    "bark_platycladus.png",
+    "leaf_platycladus.png"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides platycladus_small.json",
+   "references": [
+    "https://www.conifers.org/cu/Platycladus.php",
+    "https://plants.ces.ncsu.edu/plants/platycladus-orientalis/",
+    "https://data.rbge.org.uk/herb/E00069525"
+   ],
+   "added_in": "1.42.0"
+  },
+  "calocedrus_medium": {
+   "genus": "Calocedrus",
+   "family": "Cupressaceae",
+   "form": "columnar_conifer",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America",
+    "Oceania"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "textures": [
+    "bark_calocedrus.png",
+    "leaf_calocedrus.png"
+   ],
+   "species": [
+    "Calocedrus",
+    "Calocedrus decurrens",
+    "Calocedrus formosana",
+    "Calocedrus macrolepis"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides calocedrus_medium.json",
+   "references": [
+    "https://www.conifers.org/cu/Calocedrus_decurrens.php",
+    "https://plants.ces.ncsu.edu/plants/calocedrus-decurrens/",
+    "https://data.rbge.org.uk/herb/E01021587"
+   ],
+   "added_in": "1.42.0"
+  },
+  "calocedrus_small": {
+   "genus": "Calocedrus",
+   "family": "Cupressaceae",
+   "form": "columnar_conifer",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America",
+    "Oceania"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "textures": [
+    "bark_calocedrus.png",
+    "leaf_calocedrus.png"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides calocedrus_small.json",
+   "references": [
+    "https://www.conifers.org/cu/Calocedrus_decurrens.php",
+    "https://plants.ces.ncsu.edu/plants/calocedrus-decurrens/",
+    "https://data.rbge.org.uk/herb/E01021587"
+   ],
+   "added_in": "1.42.0"
+  },
+  "cercidiphyllum_medium": {
+   "genus": "Cercidiphyllum",
+   "family": "Cercidiphyllaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "textures": [
+    "bark_cercidiphyllum.png",
+    "leaf_cercidiphyllum.png"
+   ],
+   "species": [
+    "Cercidiphyllum",
+    "Cercidiphyllum japonicum",
+    "Cercidiphyllum magnificum"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides cercidiphyllum_medium.json",
+   "references": [
+    "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
+    "https://en.wikipedia.org/wiki/Cercidiphyllum_japonicum",
+    "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_JPG01a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_JPG01c.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_in_the_Morris_Arboretum_06.jpg",
+    "https://data.rbge.org.uk/herb/E00424063"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 19762,
+    "triangles_parts": {
+     "branches": 3922,
+     "leaves": 15840
+    },
+    "cover_row": 0.85,
+    "cover_hull": 0.7,
+    "height_m": 12
+   },
+   "added_in": "1.42.0"
+  },
+  "cercidiphyllum_small": {
+   "genus": "Cercidiphyllum",
+   "family": "Cercidiphyllaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "textures": [
+    "bark_cercidiphyllum.png",
+    "leaf_cercidiphyllum.png"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides cercidiphyllum_small.json",
+   "references": [
+    "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
+    "https://en.wikipedia.org/wiki/Cercidiphyllum_japonicum",
+    "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_JPG01a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_JPG01c.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_in_the_Morris_Arboretum_06.jpg",
+    "https://data.rbge.org.uk/herb/E00424063"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 11284,
+    "triangles_parts": {
+     "branches": 2644,
+     "leaves": 8640
+    },
+    "cover_row": 0.89,
+    "cover_hull": 0.67,
+    "height_m": 6
+   },
+   "added_in": "1.42.0"
+  },
+  "gymnocladus_medium": {
+   "genus": "Gymnocladus",
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "textures": [
+    "bark_gymnocladus.png",
+    "leaf_gymnocladus.png"
+   ],
+   "species": [
+    "Gymnocladus",
+    "Gymnocladus dioicus",
+    "Gymnocladus chinensis"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides gymnocladus_medium.json",
+   "references": [
+    "https://plants.ces.ncsu.edu/plants/gymnocladus-dioicus/",
+    "https://en.wikipedia.org/wiki/Gymnocladus_dioicus",
+    "https://www.inaturalist.org/observations/66639235",
+    "https://www.inaturalist.org/observations/36227765",
+    "https://www.gbif.org/occurrence/1929248546"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 15768,
+    "triangles_parts": {
+     "branches": 3672,
+     "leaves": 12096
+    },
+    "cover_row": 0.8,
+    "cover_hull": 0.66,
+    "height_m": 18
+   },
+   "added_in": "1.42.0"
+  },
+  "gymnocladus_small": {
+   "genus": "Gymnocladus",
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "textures": [
+    "bark_gymnocladus.png",
+    "leaf_gymnocladus.png"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides gymnocladus_small.json",
+   "references": [
+    "https://plants.ces.ncsu.edu/plants/gymnocladus-dioicus/",
+    "https://en.wikipedia.org/wiki/Gymnocladus_dioicus",
+    "https://www.inaturalist.org/observations/66639235",
+    "https://www.inaturalist.org/observations/36227765",
+    "https://www.gbif.org/occurrence/1929248546"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 7872,
+    "triangles_parts": {
+     "branches": 2112,
+     "leaves": 5760
+    },
+    "cover_row": 0.91,
+    "cover_hull": 0.7,
+    "height_m": 8
+   },
+   "added_in": "1.42.0"
+  },
+  "elaeagnus_medium": {
+   "genus": "Elaeagnus",
+   "family": "Elaeagnaceae",
+   "form": "small_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "textures": [
+    "bark_elaeagnus.png",
+    "leaf_elaeagnus.png"
+   ],
+   "species": [
+    "Elaeagnus",
+    "Elaeagnus angustifolia"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides elaeagnus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Elaeagnus_angustifolia",
+    "https://www.fs.usda.gov/database/feis/plants/tree/elaang/all.html",
+    "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=281006",
+    "https://data.rbge.org.uk/herb/E00710620",
+    "https://data.rbge.org.uk/herb/E00839833",
+    "https://www.inaturalist.org/observations/41972618"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 18930,
+    "triangles_parts": {
+     "branches": 3810,
+     "leaves": 15120
+    },
+    "cover_row": 0.86,
+    "cover_hull": 0.67,
+    "height_m": 8,
+    "w_over_h_extent": 1.05,
+    "w_over_h_core": 0.81
+   },
+   "added_in": "1.42.0"
+  },
+  "elaeagnus_small": {
+   "genus": "Elaeagnus",
+   "family": "Elaeagnaceae",
+   "form": "small_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "textures": [
+    "bark_elaeagnus.png",
+    "leaf_elaeagnus.png"
+   ],
+   "species": [
+    "Elaeagnus umbellata",
+    "Elaeagnus commutata"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides elaeagnus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Elaeagnus_angustifolia",
+    "https://www.fs.usda.gov/database/feis/plants/tree/elaang/all.html",
+    "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=281006",
+    "https://data.rbge.org.uk/herb/E00710620",
+    "https://data.rbge.org.uk/herb/E00839833",
+    "https://www.inaturalist.org/observations/41972618"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 11496,
+    "triangles_parts": {
+     "branches": 2856,
+     "leaves": 8640
+    },
+    "cover_row": 0.9,
+    "cover_hull": 0.7,
+    "height_m": 4,
+    "w_over_h_extent": 1.04,
+    "w_over_h_core": 0.75
+   },
+   "added_in": "1.42.0"
+  },
+  "cryptomeria_medium": {
+   "genus": "Cryptomeria",
+   "family": "Cupressaceae",
+   "form": "conical_conifer",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "textures": [
+    "bark_cryptomeria.png",
+    "leaf_cryptomeria.png"
+   ],
+   "species": [
+    "Cryptomeria",
+    "Cryptomeria japonica",
+    "Cryptomeria fortunei"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides cryptomeria_medium.json",
+   "references": [
+    "https://www.conifers.org/cu/Cryptomeria.php",
+    "https://data.rbge.org.uk/herb/E00913213",
+    "https://www.inaturalist.org/observations/203461506",
+    "https://en.wikipedia.org/wiki/Cryptomeria"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 19536,
+    "triangles_parts": {
+     "branches": 2256,
+     "leaves": 17280
+    },
+    "cover_row": 0.89,
+    "cover_hull": 0.72,
+    "height_m": 22,
+    "h_over_w_extent": 3.19
+   },
+   "added_in": "1.42.0"
+  },
+  "cryptomeria_small": {
+   "genus": "Cryptomeria",
+   "family": "Cupressaceae",
+   "form": "conical_conifer",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "textures": [
+    "bark_cryptomeria.png",
+    "leaf_cryptomeria.png"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides cryptomeria_small.json",
+   "references": [
+    "https://www.conifers.org/cu/Cryptomeria.php",
+    "https://data.rbge.org.uk/herb/E00913213",
+    "https://www.inaturalist.org/observations/203461506",
+    "https://en.wikipedia.org/wiki/Cryptomeria"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 10900,
+    "triangles_parts": {
+     "branches": 2100,
+     "leaves": 8800
+    },
+    "cover_row": 0.99,
+    "cover_hull": 0.74,
+    "height_m": 5,
+    "h_over_w_extent": 1.77
+   },
+   "added_in": "1.42.0"
   }
  }
 }

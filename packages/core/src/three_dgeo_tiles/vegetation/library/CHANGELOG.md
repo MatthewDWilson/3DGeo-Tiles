@@ -2,6 +2,23 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.42.0]
+### Added
+- **Batch E, 12 models** (EZ-Tree, seed 12345), each a medium and a small:
+
+| Model | Triangles | Cover (row) | Leaf card |
+|---|---:|---:|---|
+| platycladus_medium / small | 17,460 / 11,050 | 0.94 / 0.99 | RBGE E00069525, CC0 |
+| calocedrus_medium / small | 19,096 / 9,456 | 0.93 / 0.98 | RBGE E01021587, CC0 |
+| cercidiphyllum_medium / small | 19,762 / 11,284 | 0.85 / 0.89 | RBGE E00424063, CC0 |
+| gymnocladus_medium / small | 15,768 / 7,872 | 0.80 (open crown) / 0.91 | NYBG 01132371, CC BY 4.0 |
+| elaeagnus_medium / small | 18,930 / 11,496 | 0.86 / 0.90 | RBGE E00710620, CC0 |
+| cryptomeria_medium / small ('Elegans') | 19,536 / 10,900 | 0.89 / 0.99 | RBGE E00913213, CC0 |
+
+- Leaf cards are drawn at most 50% over true size, from each sheet's ruler. Barks are iNaturalist research-grade photos, CC BY 4.0.
+- The katsura medium reaches 0.85 at its 12 m reference height (0.79 measured at 15 m). The coffeetree medium is a sourced open crown (target 0.78).
+- **Taxa 1.31.0:** 21 species fixes for synonyms and inventory spellings (for example *Biota orientalis*, *Libocedrus decurrens*, *Gymnocladus dioica*, *Cupressus japonica*). The genus rows already had the right forms.
+
 ## [1.41.0]
 
 - **Batch D: 12 new models for six of the most-tagged genera without one** (OSM tag survey, ranks 101-121). Each genus has a medium and a small model, and all are within budget:
