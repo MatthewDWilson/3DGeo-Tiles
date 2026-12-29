@@ -137,3 +137,19 @@ on. Validator: 0 errors, 0 warnings in both.
   decides otherwise at the H review.
 - **No site with large template gables was built here.** The Basel building that
   prompted this is in the Phase 2 agent's data; the rule is the same for templates.
+
+## Amendment (30 December 2026): no window cut by the top of a wall
+From the review of the merged facade work (#327), behind the same switch (`gable_plain`, so only with a style pack).
+
+The storeys come from the building's lowest eaves. On a taller wall of the same building, or beside a step in a wall, the top edge cut through a row of windows. A window that the top of its wall would cut is now plain, one bay wide and one storey high. Gables keep their own rules above, and shared walls theirs (ADR 0078). A window cut only from below, by rising ground, stays.
+
+**Results at Kaiapoi** with a style pack, main (0.260.5) against this change:
+
+| | Before | After |
+|---|---|---|
+| Buildings where the rule applies | none | 2,708 of 4,642 |
+| Wall made plain by it | none | 45,301 m² (the gable rule: 49,912 m²) |
+| Building tiles | 25.45 MB | 26.32 MB |
+| Validator errors | 0 | 0 |
+
+`GABLE_VERSION` is 7.
