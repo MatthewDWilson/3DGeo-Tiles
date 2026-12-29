@@ -1122,17 +1122,26 @@ def test_fruit_needs_its_part_and_a_profile_window(tmp_path: Path) -> None:
         "durian": "#7F7A35",
         "fig": "#B8783F",
         "jackfruit": "#A8A040",
+        "persimmon": "#D9731C",
     }
     assert inst.fruit_profiles() == {
         "artocarpus_altilis": "artocarpus-altilis",
         "artocarpus_heterophyllus": "artocarpus-heterophyllus",
         "cassia_fistula": "cassia-fistula",
         "durio_zibethinus": "durio-zibethinus",
+        "diospyros_medium": "diospyros",
         "durio_zibethinus_small": "durio-zibethinus",
         "ficus_sycomorus": "ficus-sycomorus",
     }
     # materials and textures exactly for the kinds the shipped models name
-    kinds = ["fruit_breadfruit", "fruit_cassia_pod", "fruit_durian", "fruit_fig", "fruit_jackfruit"]
+    kinds = [
+        "fruit_breadfruit",
+        "fruit_cassia_pod",
+        "fruit_durian",
+        "fruit_fig",
+        "fruit_jackfruit",
+        "fruit_persimmon",
+    ]
     assert sorted(k for k in inst.MATERIALS if k.startswith(inst.FRUIT_PREFIX)) == kinds
     tex = sorted(k for k in inst.texture_files().files if k.startswith(inst.FRUIT_PREFIX))
     assert tex == [f"{k}.png" for k in kinds]

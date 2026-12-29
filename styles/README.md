@@ -2,6 +2,25 @@
 
 Style profile schema and profiles (plan §5.10).
 
+A style says how generated things look: colours, windows, road surfaces, tree forms and fences. Choose one with `build --style <file>`. [ADD-A-LOCATION.md](../docs/ADD-A-LOCATION.md#choose-a-style) explains the choices, including `--style auto`, which needs no file.
+
+| File | For | Notes |
+|---|---|---|
+| `default.json` | Anywhere | Used when you give no `--style` |
+| `canterbury.json` | Canterbury, New Zealand | Colours measured over Kaiapoi |
+| `switzerland.json` | Switzerland | |
+| `luxembourg.json` | Luxembourg | Colours measured over Luxembourg City |
+| `sonoran.json` | Arizona | Desert trees; adobe areas by rule |
+| `eastern-ontario.json` | Ottawa | Seasons for the time slider |
+| `amazon.json` | The Brazilian Amazon | Tree forms and species of upland forest |
+
+All but the default are provisional.
+
+**To write your own,** copy one of these and change it. A style file is complete in itself: it isn't laid over the default, so every required section must be there. `schema.json` lists all the keys and what they accept.
+
+More about some of the files:
+
+
 - `default.json`: the generic default (M9). It makes no regional claims.
 - `canterbury.json`: a **provisional** Canterbury profile (M10 item 8, ADR 0027).
   - **Measured:** roof fallback, road surface, tree crown and water colours, taken from the open LINZ ortho and LiDAR over the Kaiapoi AOI.
@@ -60,7 +79,7 @@ A `parking` key inside `road.markings` marks parking strips on streets that were
 - **What is drawn:** a dashed line 2.2 m in from each road edge. On tertiary and busier streets, a mark across the strip every 6 m divides it into bays.
 - **Junctions and crossings:** a strip stops 6 m before a junction and 6 m either side of a marked crossing, and is cut where another road joins.
 - **It is a rule, not an observation.** The road's `reconstruction_method` says so. Mapped parking on the road record (`parking_left`, `parking_right`) wins where a source gives it. No source does yet.
-- **Settings:** an object in place of `true` overrides the defaults: `lanes`, `lane_m`, `strip_m`, `min_strip_m`, `max_side_diff_m`, `end_clear_m`, `line` (`dashed` or `solid`), `dash_m`, `gap_m`, `bay_m`, `bay_classes` and `classes`.
+- **Settings:** an object in place of `true` overrides the defaults: `lanes`, `lane_m`, `strip_m`, `min_strip_m`, `max_side_diff_m`, `end_clear_m`, `corner_clear_m` and `stop_clear_m` (the strip keeps this far, 6 m each, from the carriageway of a street that joins and either way from a mapped bus stop), `stop_reach_m`, `corner_skip_classes` (classes of way that are not streets, such as `service` and `footway`), `line` (`dashed` or `solid`), `dash_m`, `gap_m`, `bay_m`, `bay_classes` and `classes`.
 - **QA:** `transport_qa.json` gains `parking_strips`: the roads with strips, the road length by outcome, and the share left out because the gutters are lopsided.
 
 ## Parked cars at the kerb (workstream H, ADR 0134)

@@ -1,6 +1,6 @@
 # 3DGeo-Tiles: methods
 
-This document describes the methods used by the 3DGeo-Tiles pipeline (version 0.1.0) and the code that implements them. It is for technical readers in GIS and 3D graphics who want to know what each stage computes, which parameters it uses, why those values were chosen, and where it falls short.
+This document describes the methods used by the 3DGeo-Tiles pipeline and the code that implements them. It is for technical readers in GIS and 3D graphics who want to know what each stage computes, which parameters it uses, why those values were chosen, and where it falls short.
 
 The pipeline builds **OGC 3D Tiles 1.1** products (glTF 2.0 binary content with per-feature metadata) from open geospatial data: airborne LiDAR, orthophotos, elevation models, and vector data from Overture Maps and OpenStreetMap. Where a region publishes them, it also uses official 3D buildings.
 
@@ -13,23 +13,29 @@ The pipeline builds **OGC 3D Tiles 1.1** products (glTF 2.0 binary content with 
 
 ## Pipeline overview
 
-The command `3dgeo-tiles acquire` resolves the sources for an AOI and a source profile, downloads them, and writes a **source lock**. The command `3dgeo-tiles build` then runs nine stages in a fixed order (`three_dgeo_tiles/pipeline/build.py:default_pipeline`):
+The command `3dgeo-tiles acquire` resolves the sources for an AOI and a source profile, downloads them, and writes a **source lock**. The command `3dgeo-tiles build` then runs 13 stages in a fixed order (`three_dgeo_tiles/pipeline/build.py:default_pipeline`):
 
 | # | Stage | Main output |
 |---|---|---|
 | 1 | `prepare` | Classified, clipped LiDAR; DEM and DSM rasters; orthophoto mosaic |
 | 2 | `features` | Normalised building, transport, water and land-cover features |
 | 3 | `terrain` | Terrain meshes per quadtree level with ground textures |
-| 4 | `buildings` | LoD2.2, LoD1 and official 3D buildings, with textures |
-| 5 | `transport` | Draped road, path and rail surfaces, bridge decks and markings |
-| 6 | `water` | Water surfaces and channels |
-| 7 | `vegetation` | Individual trees and canopy patches |
-| 8 | `barriers` | Fences, hedges and walls |
-| 9 | `tiles` | `tileset.json` hierarchy, GLB content, metadata, companion layer |
+| 4 | `transport` | Draped road, path and rail surfaces, bridge decks and markings |
+| 5 | `water` | Water surfaces, channels and dry beds |
+| 6 | `context` | Labels for neighbourhoods and land, read by buildings and vegetation. Not a layer (section 14) |
+| 7 | `buildings` | LoD2.2, LoD1 and official 3D buildings, with textures |
+| 8 | `vegetation` | Individual trees and canopy patches |
+| 9 | `barriers` | Fences, hedges and walls |
+| 10 | `furniture` | Street furniture, only when the style has a `furniture` section (section 15) |
+| 11 | `groundcover` | Grass tufts, only when the style has a `groundcover` section (section 16) |
+| 12 | `citymodel` | CityJSON and CityGML, only on request (section 13) |
+| 13 | `tiles` | `tileset.json` hierarchy, GLB content, metadata, companion layer |
 
-QA and publishing then run on the result (section 11). Each stage is a pure function of its inputs and its configuration. A stage reruns only when its fingerprint changes (section 12).
+QA and publishing then run on the result (section 11). Each stage is a pure function of its inputs and its configuration. A stage reruns only when its fingerprint changes (section 12). [ARCHITECTURE.md](ARCHITECTURE.md) gives a shorter account of the stages, caching and seeds.
 
-The supported sites are Kaiapoi (the proof-of-concept AOI, `aoi.geojson`), Christchurch, Auckland and Northland rural in New Zealand, central Zurich, and central Luxembourg. Each site has an AOI in `aois/` and a source profile in `config/sources/profiles/`.
+**Not described here yet:** building style packs beyond their first step, and many of the options added since ADR 0100. Until they are, see the [decision index](decisions/README.md).
+
+Each site has a source profile in `config/sources/profiles/`, and most have their area in `aois/`. [ADD-A-LOCATION.md](ADD-A-LOCATION.md) explains how to add one.
 
 ## Contents
 
@@ -46,6 +52,9 @@ The supported sites are Kaiapoi (the proof-of-concept AOI, `aoi.geojson`), Chris
 11. [QA and publishing](#11-qa-and-publishing)
 12. [Cross-cutting: coordinates, stage runner, styles](#12-cross-cutting-coordinates-stage-runner-styles)
 13. [City model (CityJSON, opt-in)](#13-city-model-cityjson-opt-in)
+14. [Context](#14-context)
+15. [Street furniture](#15-street-furniture)
+16. [Ground cover](#16-ground-cover)
 
 ## Third-party tools
 
@@ -81,18 +90,18 @@ A build starts from three inputs: an AOI polygon, a **source profile** that list
 
 #### Descriptors, profiles and overrides
 
-- `config/sources/defaults.yml` holds one descriptor per source id. Each descriptor has an `adapter`, a `role`, a title, a licence, an attribution text, an optional horizontal and vertical CRS, `required` (default true), an optional `credential` and adapter-specific `params`. Descriptors are validated by pydantic models (`extra="forbid"`). `config/sources/schema.json` is the JSON Schema generated from these models.
+- `config/sources/defaults.yml` holds one descriptor per source id. Each descriptor has an `adapter`, a `role`, a title, a licence, an attribution text, an optional horizontal and vertical CRS, `required` (default true), an optional `credential`, optional `licence_terms` (a licence that restricts use, ADR 0105), optional `native_res_m` (the source's own grid spacing, ADR 0128) and adapter-specific `params`. Descriptors are validated by pydantic models (`extra="forbid"`). `config/sources/schema.json` is the JSON Schema generated from these models.
 - A profile (`config/sources/profiles/<name>.yml`) gives `id`, `aoi_id`, `halo_m`, `region` (required; ADR 0079), the list of `sources`, per-source `overrides` and an optional `pipeline:` block.
 - The descriptor that applies is merged in three layers: `defaults.yml` ← profile `overrides` ← `config/sources/user.yml`. `user.yml` is git-ignored and optional. It is meant for machine-local changes, for example replacing a network source with a `local_file` for offline work. The merge is a recursive dictionary merge. If `user.yml` changes a source's adapter, the source's `params` are cleared before the user's are applied. An override for a source that is not in the profile is an error.
-- A profile's `pipeline:` block is merged onto `config/pipeline.yml` when `build` is given `--profile`. The merged config is part of each stage fingerprint, so the profile changes the product id rather than changing the product silently ([ADR 0042](decisions/0042-luxembourg-official-buildings.md)). Only the two Luxembourg profiles use it: they set `buildings.unobserved.dsm_conflict_m: 2.0`.
+- A profile's `pipeline:` block is merged onto `config/pipeline.yml` when `build` is given `--profile`. The merged config is part of each stage fingerprint, so the profile changes the product id rather than changing the product silently ([ADR 0042](decisions/0042-luxembourg-official-buildings.md)). For example, the Luxembourg profiles set `buildings.unobserved.dsm_conflict_m: 2.0`, and `ch-basel-tripoint` sets `buildings.unobserved.mode: procedural`.
 
 #### Roles and how stages select sources
 
-A role says what a source is used for. The roles defined are `lidar`, `dem`, `dsm`, `imagery`, `buildings`, `buildings_3d`, `transport`, `water`, `land_use`, `land_cover`, `infrastructure`, `geoid`, `building_outlines` and `parcels`.
+A role says what a source is used for. The roles defined are `lidar`, `dem`, `dsm`, `imagery`, `buildings`, `buildings_3d`, `transport`, `water`, `land_use`, `land_cover`, `infrastructure`, `geoid`, `building_outlines`, `building_register`, `parcels`, `land_cover_grid`, `lcz_grid`, `forest_type_grid`, `satellite_series`, `canopy_height_grid`, `osm_tags`, `osm_boundaries` and `admin_boundaries`.
 
-Stages look up sources by role (`BuildContext.entry_by_role`). **A lock may hold at most one source per role**: if it holds two, the lookup fails. There is no automatic fallback between sources of one role. For example, `linz.imagery.waimakariri_2025_0.25m` is described as a fallback, but no profile lists it next to the 0.04 m collection. To use an alternative, change the profile.
+Stages look up sources by role (`BuildContext.entry_by_role`). **For most roles, a lock may hold only one source**: if it holds two, the lookup fails. For example, `linz.imagery.waimakariri_2025_0.25m` is described as a fallback, but no profile lists it next to the 0.04 m collection. To use an alternative, change the profile.
 
-The one exception is `buildings_3d`. A lock may hold several such sources (official 3D buildings), and the buildings stage orders them by the `priority` value the `tiles3d` adapter writes into `query.priority` (default 1), then by source id ([ADR 0042](decisions/0042-luxembourg-official-buildings.md), [ADR 0044](decisions/0044-swissbuildings3d-source.md)).
+There are two exceptions. For `lidar`, `dem` and `dsm`, a lock may hold one observed and one modelled source (`BuildContext.entries_by_role`); prepare uses the observed one where it has data and blends the two (ADR 0145). For `buildings_3d`, a lock may hold several sources (official 3D buildings), and the buildings stage orders them by the `priority` value the `tiles3d` adapter writes into `query.priority` (default 1), then by source id ([ADR 0042](decisions/0042-luxembourg-official-buildings.md), [ADR 0044](decisions/0044-swissbuildings3d-source.md)).
 
 | Role | Required by | Notes |
 |---|---|---|
@@ -123,7 +132,7 @@ The registry (`resolve_sources`) runs `resolve` for each descriptor in profile o
 - `acquire_sources` checks that the lock's AOI sha256 matches the AOI and that each entry's adapter matches the descriptor. It then calls `acquire` for every entry.
 - `sources add` resolves and acquires extra sources into an existing lock and leaves the other entries untouched. An added Overture source is pinned to the Overture release already in the lock, so that all Overture extracts of a build come from one release. Before rewriting the lock, the command writes the previous lock to `source_lock.json.bak`.
 
-**Coverage gate.** Most adapters compute the share of the AOI area that lies inside the source's footprint (tile index polygons, STAC capture area or item geometries, tileset regions, or the raster extent) and fail below `min_coverage`. All descriptors that set it use 0.99, which is also the code default. A required source below the threshold stops the run ([ADR 0013](decisions/0013-m3-sources-lock-and-fixtures.md), decision 3).
+**Coverage gate.** Most adapters compute the share of the AOI area that lies inside the source's footprint (tile index polygons, STAC capture area or item geometries, tileset regions, or the raster extent) and fail below `min_coverage`. The code default is 0.99, and nearly all descriptors that set it use the same value. A required source below the threshold stops the run ([ADR 0013](decisions/0013-m3-sources-lock-and-fixtures.md), decision 3).
 
 #### Adapters
 
@@ -138,6 +147,21 @@ The registry (`resolve_sources`) runs `resolve` for each descriptor in profile o
 | `lds_wfs` | LINZ Data Service layers (parcels; building outlines described) | Records the query only: layer, SRS, and a CQL filter combining `BBOX(<geometry>, halo bounds rounded to 0.01)` with the descriptor's `where`. The LDS is live, so there is no release to pin. | Pages through WFS 2.0 `GetFeature` (`sortBy=id`, 1,000 features per page, at most 500 pages). Sorts features by id and writes compact, key-sorted GeoJSON. | sha256 of that file ([ADR 0045](decisions/0045-review-fixes-from-50.md)) |
 | `local_file` | geoid grids, offline overrides | Expands `~`, `${THREEDGEO_DATA_DIR}` and `${PROJ_GRID_DIR}` in each path, which must exist. Records the **unexpanded** template, size and sha256. | Only verifies presence and sha256. Never copies or downloads. | `local_file` |
 | `http_file` | the Swiss building register (GWR, canton extract; ADR 0076) | Downloads the file at `params.url` (the publisher replaces it in place) and locks its sha256 and size. With `params.points`, coverage is the convex hull of the points of a delimited table inside the zip, within the halo. | Reuses the cached file when its sha256 matches; otherwise downloads it again and checks it against the lock. | computed sha256 (`checksum_source: download`) |
+
+These adapters are not in the table yet:
+
+| Adapter | Reads |
+|---|---|
+| `stac_series` | A dated series of satellite scenes (ADR 0067) |
+| `grid_tiles` | Global rasters on a longitude and latitude grid, such as WorldCover |
+| `cog_window` | The part of a cloud-optimised GeoTIFF that covers the AOI, named by a STAC item |
+| `zenodo_cog` | The same, from a file on Zenodo |
+| `url_cog` | The same, from a fixed URL |
+| `ept` | USGS point clouds in Entwine format |
+| `tnm` | USGS 1 m ground-model tiles |
+| `arcgis_image` | Orthophotos from an ArcGIS ImageServer |
+| `modelled_terrain` | Ground, surface and points modelled from global rasters, for sites without LiDAR (ADR 0097) |
+| `overpass` | OpenStreetMap tags and boundaries at a fixed date (ADR 0131, ADR 0142) |
 
 Notes on specific adapters:
 
@@ -175,7 +199,7 @@ Notes on specific adapters:
   - `halo_m`;
   - profile id;
   - `generator` (`3dgeo-tiles <version>`);
-  - `region`, left out when it is `nz` so NZ locks are unchanged ([ADR 0039](decisions/0039-region-profiles.md));
+  - `region`. NZ locks from before 0.16.0 leave it out ([ADR 0039](decisions/0039-region-profiles.md));
   - the entries.
 - **Per entry:**
   - `source_id`, `adapter` and `role`;
@@ -211,13 +235,11 @@ Within a version folder, the Overture extracts are named by type and query-box h
 
 The source profile's `region` selects `config/regions/<id>.yml`. That file sets the horizontal CRS, the vertical CRS, the geoid grid with its sha256, the separation range, a check point and the tile grid. `crs.set_region` activates it in the process and, through `$THREEDGEO_REGION`, in spawned workers. This happens before the AOI is projected ([ADR 0039](decisions/0039-region-profiles.md)).
 
-| Region | Horizontal | Vertical | Geoid grid | Tile grid |
-|---|---|---|---|---|
-| `nz` | EPSG:2193 (NZTM2000) | EPSG:7839 (NZVD2016) | `nz_linz_nzgeoid2016.tif` | `nztm-quadtree` |
-| `ch` | EPSG:2056 (LV95) | EPSG:5728 (LN02) | `ch_swisstopo_chgeo2004_ETRS89_LN02.tif` | `ch-lv95-quadtree` |
-| `lu` | EPSG:2169 (LUREF) | EPSG:5774 (NG95) | `us_nga_egm08_25.tif` (EGM2008 as an approximation of NG95) | `lu-luref-quadtree` |
+Nine regions ship. Section 12 lists them.
 
 #### Sites and profiles
+
+The table describes the first eight profiles. For the others, see the comments in each file of `config/sources/profiles/`.
 
 | Profile | AOI | Region | LiDAR / DEM / DSM | Imagery | Other |
 |---|---|---|---|---|---|
@@ -230,7 +252,7 @@ The source profile's `region` selects `config/regions/<id>.yml`. That file sets 
 | `lu-luxembourg` | `aois/luxembourg-central.geojson` (5.6 km²) | lu | ACT LiDAR 2024; ACT MNT/MNS 0.5 m national COGs | ACT orthophoto summer 2025, 10 cm (JPEG 2000) | ACT BD-L-BATI3D 2023 (`buildings_3d`), Overture ×6, EGM2008; `pipeline:` block |
 | `lu-luxembourg-roofer` | as `lu-luxembourg` | lu | as `lu-luxembourg` | as `lu-luxembourg` | without the official buildings, for comparison |
 
-"Overture ×6" means `overture.buildings`, `transportation`, `water`, `land_use`, `land_cover` and `infrastructure`, all `release: latest` unless a profile override pins one. Every descriptor in `defaults.yml` records its licence and attribution text. Licences are CC BY 4.0 (LINZ, OpenTopography), the swisstopo OGD terms, CC0 1.0 (ACT) and ODbL 1.0 (Overture).
+"Overture ×6" means `overture.buildings`, `transportation`, `water`, `land_use`, `land_cover` and `infrastructure`, all `release: latest` unless a profile override pins one. Every descriptor in `defaults.yml` records its licence and attribution text. Licences include CC BY 4.0 (LINZ, OpenTopography), the swisstopo OGD terms, CC0 1.0 (ACT), ODbL 1.0 (Overture), US public domain (USGS, USDA) and the Copernicus terms.
 
 ### Inputs and outputs
 
@@ -246,7 +268,7 @@ The source profile's `region` selects `config/regions/<id>.yml`. That file sets 
 
 ### Limitations
 
-- **One source per role.** There is no ranked fallback, mosaicking of two imagery or DEM collections, or merging of two LiDAR surveys. A site whose data span two collections needs a profile change or a new source entry. Only `buildings_3d` supports several sources.
+- **One observed source per role.** Two imagery or DEM collections can't be joined, nor two LiDAR surveys. The exceptions are `buildings_3d`, and one modelled source behind an observed `lidar`, `dem` or `dsm` (ADR 0145).
 - **Bounding-box queries.** Overture extracts use the `bbox` struct over the CRS84 bounds of the halo, and LDS queries use a CQL `BBOX`. Exact clipping to the halo polygon happens in the stages.
 - **Live sources.** The LDS layers (updated weekly for parcels), udata datasets and `http_file` sources (the GWR, replaced daily) have no release to pin. The cached extract or file and its sha256 are the replay record. If the cache is lost and the data have changed, `acquire --lock` fails with a checksum error rather than rebuilding from different data.
 - **Overture expiry.** Overture keeps about two releases. A lock is replayable after expiry only while the cached extract exists.
@@ -294,12 +316,12 @@ The source profile's `region` selects `config/regions/<id>.yml`. That file sets 
 
 `prepare` turns the locked raw sources into four products on the processing grid:
 
-- a DEM and, if a DSM source is locked, a DSM;
+- a DEM and a DSM. Without a DSM source, the DSM is made from the LiDAR (ADR 0065);
 - an RGB ortho mosaic, if an imagery source is locked;
 - a buffered building-footprint layer;
 - a cropped and reclassified LiDAR point cloud with height above ground.
 
-It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"3"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
+It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"4"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
 
 Each product is a named, resumable step of the stage workspace: `dem`, `dsm`, `ortho`, `footprints`, and one `lidar/<tile>` step per tile. If a build is killed, the rerun repeats only the unfinished steps.
 
@@ -334,14 +356,16 @@ Elevation sources set to `download: true` are read from the cache. Imagery COGs 
 #### Step 1: DEM and DSM
 
 1. Compute the grid extent from the halo bounds grown by `raster_pad_m` and rounded outward to multiples of `dem_res_m`. The grid is therefore aligned to integer metres in the processing CRS.
-2. Mosaic and warp all source rasters onto this grid with `gdal.Warp`:
+2. Join the source rasters into one mosaic (`gdal.BuildVRT`, when there is more than one) and warp it onto this grid with `gdal.Warp`:
    - bilinear resampling, Float32, source and destination nodata −9999;
    - source SRS set to the region's horizontal CRS;
    - destination SRS set to the region's compound processing CRS: `EPSG:2193+7839` in NZ (PROJ reads it back as EPSG:11460), `EPSG:2056+5728` in Zurich, `EPSG:2169+5774` in Luxembourg.
 
-   No vertical transformation is applied. The source heights are taken to be in the region's vertical datum already, which is true for every configured source. Swiss and Luxembourg 0.5 m sources are resampled to 1 m by this warp.
+   A source in another height system is converted with PROJ's geoid grids (`prepare/vertical.py`; ADR 0093, ADR 0145). Swiss and Luxembourg 0.5 m sources are resampled to 1 m by this warp.
 3. Write the result as a COG: LZW with floating-point predictor (`PREDICTOR=3`), 512 px blocks, no overviews.
-4. Compute the nodata share inside the AOI: of the pixels whose centres fall inside the AOI polygon, the share that are nodata or non-finite. A share above `nodata_max_share` raises `NodataError` and stops the build. The DEM is required. The DSM is processed only if the lock has one.
+4. Compute the nodata share inside the AOI: of the pixels whose centres fall inside the AOI polygon, the share that are nodata or non-finite. A share above `nodata_max_share` raises `NodataError` and stops the build. The DEM is required.
+
+   **Observed over modelled** (ADR 0145): where the lock has both, the two are blended over `prepare.seam_blend_m` (50 m) at the edge of the observed data. A median step there above `prepare.seam_max_step_m` (5.0 m) stops the build.
 
 #### Step 2: Ortho mosaic
 
@@ -404,7 +428,7 @@ The reclassification rule comes from the M3 evidence report. In the Kaiapoi surv
 
 ### Limitations
 
-- **No reprojection of sources.** DEM/DSM warps assign the region's horizontal CRS to the sources, and the LiDAR crop uses the halo in that CRS. A source in a different horizontal CRS, or a different vertical datum, would be read wrongly. All configured sources match their region.
+- **A wrong CRS in a descriptor is not always caught.** Sources in another projection or height system are converted, using the CRS that the file or the descriptor states. If that is wrong, so are the heights.
 - **Resampling to 1 m.** The 0.5 m Swiss and Luxembourg DEMs/DSMs are resampled to 1 m bilinearly, not averaged.
 - **Fixed ortho resolution.** The ortho is always 0.16 m. Sources coarser than that are upsampled: Northland rural's imagery is 0.3 m. For the 0.075 m and 0.1 m sources, `-ovr AUTO` reads the nearest overview, not an exact 4× overview.
 - **Ortho has no QA gate.** No nodata check is made on the ortho. Only the resolve-time coverage gate applies.
@@ -561,7 +585,7 @@ On Kaiapoi (M4): 5,034 buildings (2 dropped under 4 m²), 1,192 transport segmen
 
 The `terrain` stage turns the prepared 1 m DEM into a quadtree of textured, skirted triangle meshes at four levels (L0–L3). Each mesh is one GLB tile holding a single feature. The texture is generated per cell: a procedural ground texture built from OSM land classes, with the orthophoto used only as colour evidence. The stage also checks the leaf meshes against LiDAR ground points, independently of the DEM. Draped layers (transport, water, barriers) are placed against the L3 meshes this stage writes, so terrain is upstream of them.
 
-The stage's algorithm version is `10` (`TerrainStage.algorithm_version`). Its fingerprint includes `config/pipeline.yml` key `terrain`, the `gltf` encoding (ADR 0026), and only the `ground` section of the style profile (`style_sections = ("ground",)`). Changes to other parts of a style therefore do not rebuild the terrain mesh, which every draped layer depends on.
+Its fingerprint includes `config/pipeline.yml` key `terrain`, the `gltf` encoding (ADR 0026), and only the `ground` section of the style profile (`style_sections = ("ground",)`). `extra_fingerprint` adds the versions of contact shadows and ground detail where the style uses them (ADR 0110), and the settings for measured street widths from the `road` section where the ground model is fine enough to measure them (ADR 0128). Changes to other parts of a style do not rebuild the terrain mesh, which every draped layer depends on.
 
 ### Method
 
@@ -831,7 +855,7 @@ Paths are relative to the stage directories under `work/<stage>/<fp16>/`.
 
 ### Implementation
 
-- `three_dgeo_tiles/terrain/stage.py:TerrainStage`: the stage. It reads `terrain` config and the `ground` style section, prepares corridors and ground inputs, builds one job per cell, checks clip areas, sets geometric errors, writes `tileset.json` and `terrain_qa.json`. Algorithm version `9`.
+- `three_dgeo_tiles/terrain/stage.py:TerrainStage`: the stage. It reads `terrain` config and the `ground` style section, prepares corridors and ground inputs, builds one job per cell, checks clip areas, sets geometric errors, writes `tileset.json` and `terrain_qa.json`.
 - `three_dgeo_tiles/terrain/stage.py:terrain_cell`: builds one tile in a worker: DEM window, node grid, RTIN, lowering, error measurement, clip, skirts, ENU positions, texture and GLB, and saves the mesh `.npz`.
 - `three_dgeo_tiles/terrain/stage.py:corridors`: the road and water corridor union for the ADR 0030 lowering.
 - `three_dgeo_tiles/terrain/stage.py:ground_inputs`: land shapes with materials, and the evidence mask.
@@ -869,7 +893,7 @@ Paths are relative to the stage directories under `work/<stage>/<fp16>/`.
 
 ## 5. Buildings
 
-The `buildings` stage turns building footprints and the prepared LiDAR, DEM, DSM and orthophoto into the buildings layer: LoD2.2 models reconstructed with roofer where the point cloud supports it, LoD1 blocks where it does not, and, where the build has a source with role `buildings_3d`, official 3D buildings taken as published. Every building gets a stable `feature_id`, a row in the property table and the companion layer, and a recorded `height_source`, `lod`, `reconstruction_method` and `fallback_reason`. The stage depends on `prepare`, `features` and `terrain`. Its algorithm version is `21` (`BuildingsStage.algorithm_version`); the version, the merged `buildings` config, the style profile, the glTF encoding and the metadata schema version are all part of the stage fingerprint.
+The `buildings` stage turns building footprints and the prepared LiDAR, DEM, DSM and orthophoto into the buildings layer: LoD2.2 models reconstructed with roofer where the point cloud supports it, LoD1 blocks where it does not, and, where the build has a source with role `buildings_3d`, official 3D buildings taken as published. Every building gets a stable `feature_id`, a row in the property table and the companion layer, and a recorded `height_source`, `lod`, `reconstruction_method` and `fallback_reason`. The stage depends on `prepare`, `features`, `terrain` and `context`. Its algorithm version, the merged `buildings` config, the style profile, the glTF encoding and the metadata schema version are all part of the stage fingerprint.
 
 ### Method
 
@@ -1022,13 +1046,13 @@ Each reason has its own action: `mode` for `no_building`, `conflict_mode` for `d
 
 - `drop`: left out of the tiles and the companion;
 - `flag`: kept with `height_source` `not_observed` and `reconstruction_method` prefixed `not_observed (<reason>): `;
-- `procedural`: replaced by an LoD1 block of the footprint, from its base to the median `height_m` of all observed buildings (not `not_observed`, including official ones) whose centroid lies within `procedural_radius_m` of the footprint's centroid. If none is that close, all observed buildings are used; with none at all, 6 m. Recorded as `height_source` `procedural`, `synthetic_appearance` 1, with the count and radius in `reconstruction_method`.
+- `procedural`: replaced by an LoD1 block of the footprint, from its base to the median `height_m` of all observed buildings (not `not_observed`, including official ones) whose centroid lies within `procedural_radius_m` of the footprint's centroid. If none is that close, all observed buildings are used; with none at all, 6 m. Recorded as `height_source` `procedural`, `synthetic_appearance` 1, with the count and radius in `reconstruction_method`. With a building style pack, the building is instead drawn as a typical one, often with a pitched roof (`buildings/templates.py`, ADR 0115).
 
 Every affected `feature_id` is listed in `buildings_qa.json` → `unobserved`, with counts by reason. Roofs left out or replaced are removed from the roofer roof-vs-DSM sample.
 
 **Newer footprint record** (`buildings.newer_footprint`; [ADR 0045](decisions/0045-review-fixes-from-50.md), dev PR 39 "the latest source wins"). `capture_end` is the latest `capture_end` date published in the lock for the LiDAR, DEM and DSM sources (the LINZ STAC collections publish one); without it the rule is off. A footprint record wins when its latest `sources[].update_time` is after `capture_end` and its `height` is at least `min_ratio` times the measured `height_m` (measured floored at 0.1 m). The building becomes an LoD1 extrusion from its base to the record's height, with `height_source` `overture` and both dates in `reconstruction_method`. A lower record height never wins: tags that miss upper floors are common.
 
-**Street conflicts** (`buildings.street_conflict`; [ADR 0035](decisions/0035-m10-streets-guide-layout.md)). Street pieces are the at-grade parts of road segments (level 0, outside `is_bridge`, `is_tunnel` and `is_covered` ranges) excluding the minor classes service, unknown, footway, path, cycleway, steps, pedestrian, track, bridleway, living_street, sidewalk and crosswalk. Each piece is buffered with flat caps to half its width (the segment's `width_m`, else the style's `road.width_by_class`, else `road.default_width_m`), within the AOI buffered by 100 m. A footprint with at least `min_share` of its area on their union is dropped before roofer runs (`mode: drop`) or kept and listed (`mode: keep`).
+**Street conflicts** (`buildings.street_conflict`; [ADR 0035](decisions/0035-m10-streets-guide-layout.md)). Street pieces are the at-grade parts of road segments (level 0, outside `is_bridge`, `is_tunnel` and `is_covered` ranges) excluding the minor classes service, unknown, footway, path, cycleway, steps, pedestrian, track, bridleway, living_street, sidewalk and crosswalk. Each piece is buffered with flat caps to half its width (the segment's `width_m`, else the measured width where there is one (ADR 0128), else the style's `road.width_by_class`, else `road.default_width_m`), within the AOI buffered by 100 m. A footprint with at least `min_share` of its area on their union is dropped before roofer runs (`mode: drop`) or kept and listed (`mode: keep`).
 
 | Parameter (`config/pipeline.yml`) | Value | Meaning / reason |
 |---|---|---|
@@ -1047,7 +1071,7 @@ Profiles override these through their `pipeline:` block, which is deep-merged on
 
 #### 5.8 Facades: colour, groups, variants and doors
 
-Appearance is drawn from the style profile (`styles/default.json`, `default@1.16.0`, unless a regional profile is used: `canterbury`, `luxembourg`, `switzerland`) with a random generator seeded per building: `seed = int(sha256("<feature_id>|<style ref>|<global_seed>")[:16], 16)`, PCG64 ([ADR 0034](decisions/0034-m10-building-variety.md)). A building therefore keeps its appearance between builds. Every choice is stored in the companion column `style_choices` (JSON).
+Appearance is drawn from the style profile (`styles/default.json`, unless `--style` names another; section 12 lists them) with a random generator seeded per building: `seed = int(sha256("<feature_id>|<style ref>|<global_seed>")[:16], 16)`, PCG64 ([ADR 0034](decisions/0034-m10-building-variety.md)). A building therefore keeps its appearance between builds. Every choice is stored in the companion column `style_choices` (JSON).
 
 1. **Facade colour:** a weighted draw from `facade_palette.<group>` (falling back to `other`), then jittered in HLS by uniform offsets up to `facade_jitter` (default lightness 0.08, saturation 0.06, hue 10°). Recorded as `facade_palette_colour` and `facade_colour`.
 2. **Facade texture** (L3 tiles only, when the style has `facade_texture`; [ADR 0022](decisions/0022-m10-building-and-roof-textures.md), [ADR 0029](decisions/0029-m10-facades-by-class.md)): a shared 256 px procedural JPEG of one bay by one storey (`textures.facade`), near white so that it multiplies `COLOR_0` (the facade colour). Patterns: `punched` (one window per bay; houses and the fallback), `glazed` (a continuous glazing band with mullions; commercial), `cladding` (ribbed metal with a high window strip; industrial) and `stands` (ribbed cladding with an open concourse band; stadiums, [ADR 0045](decisions/0045-review-fixes-from-50.md)).
@@ -1069,7 +1093,7 @@ Appearance is drawn from the style profile (`styles/default.json`, `default@1.16
    - Non-vertical triangles (floors) and `fit: false` keep the metre-based coordinates of ADR 0029: `u` along the triangle's tangent in units of `bay_m`, `v` in units of `storey_m`.
 5. **Doors** (style `building.door`; default width 1.0 m, height 2.1 m, 0.05 m proud of the wall, `street_reach_m` 40 m): a door colour is drawn from `door.palette`. The door edge is chosen on the plan outline of the written mesh (roofer can leave out parts such as carports), simplified at 5 cm, among edges at least 1.6 m long. An edge faces a street if a probe along its outward normal meets a street piece within `street_reach_m`; each street faced picks its nearest edge, and the longest of those wins. Without one, the edge nearest a street within reach is used, else the longest edge. The door's bottom is the L3 terrain 0.3 m in front of the edge's midpoint (else `ground_elev_m`), its width is at most the edge length minus 0.4 m, and no door is drawn on a building lower than the door height plus 0.4 m. Doors are drawn in L3 tiles only, for roofer and LoD1 buildings, not for official or procedural ones.
 
-With a building style pack (`building.pack`, ADR 0115; §12), a covered building's facade colour, door colour and unobserved roof fallback come from a look in the pack instead, and `style_choices` records `pack`, `look` and `wall_material`.
+With a building style pack (`building.pack`, ADR 0115; §12), a covered building's facade colour, door colour and unobserved roof fallback come from a look in the pack instead, and `style_choices` records `pack`, `look` and `wall_material`. Later steps add balconies, porches, parapets, plinths, landmark looks, and roof overhangs with their soffits and fascias (ADRs 0133, 0136–0139, 0143, 0147, 0148), and `--style auto` chooses the pack from the building's place (ADR 0142, ADR 0144).
 
 Facades of reconstructed buildings are always style-inferred, so these buildings carry `synthetic_appearance` = 1.
 
@@ -1130,9 +1154,9 @@ The orthophoto is evidence for the roof colour only, never its texture ([ADR 003
 
 #### 5.10 Tiles and QA measurements
 
-**Tiles.** L3 (leaf) tiles carry each building's chosen geometry; L1 tiles carry a block per building owned by their L3 descendants: roofer's LoD1.2 where it exists, else the LoD1 extrusion (REPLACE refinement). Geometric errors: root 60, L1 4.0, L3 0.0 (section 10). Each GLB is flat-shaded: every triangle has its own three vertices, with `COLOR_0` and face normals, and one feature id per vertex into a property table sorted by `feature_id` (schema `three_dgeo_tiles` 1.2.0). Untextured tiles (all L1 tiles, and L3 tiles when the style has no `facade_texture`) have one vertex-coloured primitive (`buildings`, roughness `facade_roughness`, default 0.9), plus the official buildings' primitives. Textured L3 tiles have one primitive per wall texture used (`walls`, `walls-<group>`, `walls-<group>-v<k>`), per roof pattern used (`roofs-<pattern>`, roughness `roof_roughness`, default 0.8), one for doors (roughness 0.6), one for untextured official buildings and one for the official atlas. Encoding follows `gltf` in the pipeline config (KHR_mesh_quantization and EXT_meshopt_compression).
+**Tiles.** L3 (leaf) tiles carry each building's chosen geometry; L1 tiles carry a block per building owned by their L3 descendants: roofer's LoD1.2 where it exists, else the LoD1 extrusion (REPLACE refinement). Geometric errors: root 60, L1 4.0, L3 0.0 (section 10). Each GLB is flat-shaded: every triangle has its own three vertices, with `COLOR_0` and face normals, and one feature id per vertex into a property table sorted by `feature_id` (schema `three_dgeo_tiles`). Untextured tiles (all L1 tiles, and L3 tiles when the style has no `facade_texture`) have one vertex-coloured primitive (`buildings`, roughness `facade_roughness`, default 0.9), plus the official buildings' primitives. Textured L3 tiles have one primitive per wall texture used (`walls`, `walls-<group>`, `walls-<group>-v<k>`), per roof pattern used (`roofs-<pattern>`, roughness `roof_roughness`, default 0.8), one for doors (roughness 0.6), one for untextured official buildings and one for the official atlas. Encoding follows `gltf` in the pipeline config (KHR_mesh_quantization and EXT_meshopt_compression).
 
-**Property table columns** written per building: `feature_id`, `feature_type`, `name`, `class`, `source_provider`, `source_record_id`, `height_m`, `height_confidence`, `height_source`, `lod`, `reconstruction_method`, `synthetic_appearance`, `style_profile`. `height_source` is one of `lidar_roofer`, `lidar_percentile`, `dsm`, `overture`, `osm`, `default`, `not_observed`, `official`, `procedural` (metadata schema 1.2.0, [ADR 0046](decisions/0046-metadata-schema-1-2.md)); this stage writes all except `osm`.
+**Property table columns** written per building: `feature_id`, `feature_type`, `name`, `class`, `source_provider`, `source_record_id`, `height_m`, `height_confidence`, `height_source`, `lod`, `reconstruction_method`, `synthetic_appearance`, `style_profile`. `height_source` is one of `lidar_roofer`, `lidar_percentile`, `dsm`, `overture`, `osm`, `default`, `not_observed`, `official`, `procedural`, `model` ([ADR 0046](decisions/0046-metadata-schema-1-2.md), ADR 0108); this stage writes all except `osm`.
 
 **QA measurements** (`buildings_qa.json`):
 
@@ -1218,7 +1242,7 @@ Written to `work/buildings/<fp16>/`:
 
 ## 6. Transport, bridges and rail
 
-The `transport` stage turns Overture transportation segments (centrelines) into draped road, path and rail surfaces in the `transport` layer, with one GLB per L2 cell. It also builds bridge decks with skirts, railway beds with sleepers and rails, and road markings. Current algorithm version: `10`. Upstream stages: `prepare` (DEM, DSM), `features` (transport GeoParquet) and `terrain` (the leaf terrain meshes the surfaces are draped against).
+The `transport` stage turns Overture transportation segments (centrelines) into draped road, path and rail surfaces in the `transport` layer, with one GLB per L2 cell. It also builds bridge decks with skirts, railway beds with sleepers and rails, and road markings. Upstream stages: `prepare` (DEM, DSM), `features` (transport GeoParquet) and `terrain` (the leaf terrain meshes the surfaces are draped against).
 
 ### Method
 
@@ -1234,9 +1258,9 @@ The `transport` stage turns Overture transportation segments (centrelines) into 
 
 #### Widths, colours and priority
 
-Width and colour come from the style's `road` section (`styles/default.json`, version 1.16.0), merged into the stage config.
+Width and colour come from the style's `road` section (`styles/default.json`), merged into the stage config.
 
-- **Width:** the segment's `width_m` if it is set and positive, else `road.width_by_class[class]`, else `road.default_width_m` (4.0 m).
+- **Width:** the segment's `width_m` if it is set and positive, else the width measured from the ground model where there is one (ADR 0128), else `road.width_by_class[class]`, else `road.default_width_m` (4.0 m).
 - **Colour:** `road.unpaved.colour` (`#8a7b62`) when `road_surface` is one of `unpaved, gravel, dirt, ground, compacted, sand, grass`. Otherwise `road.surface_by_class[class].colour`, else `road.default.colour`.
 - **Materials:** one material, and one primitive, per distinct roughness ([ADR 0052](decisions/0052-transport-roughness.md)). A road surface takes `road.unpaved.roughness` if unpaved, else its class's `road.surface_by_class.<class>.roughness`, else `road.default.roughness`; bridge structures, rail tracks and sleepers take `road.bridge_structure`, `road.rail_track` and `road.rail_sleeper`, and markings the default. The default material is `transport`; others are `transport-r<hundredths>` (default style: `transport` 0.95, `transport-r90` for structures and sleepers, `transport-r60` for rails). Every primitive indexes the tile's one property table. Colours are per-vertex.
 
@@ -1425,7 +1449,7 @@ Dash patterns are centred on each segment, so both ends look alike. A line short
 
 **Writes** (in `work/transport/<fp16>/`):
 
-- `tiles/2/<ix>_<iy>.glb`: one GLB per L2 cell. Per-vertex colours; surfaces, skirts, sleepers, rails and markings in one primitive with feature IDs; encoding from the `gltf` config.
+- `tiles/2/<ix>_<iy>.glb`: one GLB per L2 cell. Per-vertex colours; surfaces, skirts, sleepers, rails and markings, with feature IDs, in one primitive for each roughness; encoding from the `gltf` config.
 - `tileset.json`: the layer tileset.
 - `_companion.parquet`: GeoParquet, zstd, in the region's horizontal CRS.
 - `transport_qa.json`.
@@ -1433,7 +1457,7 @@ Dash patterns are centred on each segment, so both ends look alike. A line short
 
 ### Limitations
 
-- **Widths and lanes:** widths are class defaults unless Overture gives `width_m`. Lane counts for markings come from the width, not from `lanes` tags.
+- **Widths and lanes:** widths are class defaults unless Overture gives `width_m`. By default, lane counts for markings come from the width, not from `lanes` tags (ADR 0131 adds an option).
 - **Junction shapes:** junction surfaces are whatever the priority order leaves. There are no fillets or kerb radii, and a reclassified road changes its neighbours' shapes.
 - **Tunnels:** tunnels are not modelled; their length is only recorded.
 - **Bridges:**
@@ -1447,7 +1471,7 @@ Dash patterns are centred on each segment, so both ends look alike. A line short
   - Each segment has its own profile, so joins can show steps of the local ground noise.
   - The gauge follows Overture's class, even where it is wrong (the NZ network is 1.067 m, but the Main North Line is classified `standard_gauge`).
 - **Markings:**
-  - Not modelled: pedestrian crossings, arrows, parking bays, cycle lanes and stop lines.
+  - Not modelled by default: pedestrian crossings (an option, ADR 0119) and kerbside parking (an option, ADR 0129). Not modelled at all: arrows, cycle lanes and stop lines.
   - Junction analysis uses only LineString centrelines of marked classes.
 - **Drape:** the lift passes raise whole triangles, so a road can sit locally more than 0.15 m above the terrain next to a steep rise. The clearance is guaranteed only at the probe points.
 
@@ -1481,7 +1505,7 @@ The `water` stage builds alpha-blended water surfaces in the `water` layer, with
 - **Polygons:** Overture water polygons, made level at a water level measured from LiDAR class-9 points.
 - **Channels:** Overture water lines, buffered to a class width and draped on the terrain.
 
-Surfaces never go under the rendered terrain. Colour follows a shore-to-deep gradient, with an optional far colour, a river-mouth sediment tint and a ripple texture. Current algorithm version: `8`. Upstream stages: `prepare`, `features`, `terrain`.
+Surfaces never go under the rendered terrain. Colour follows a shore-to-deep gradient, with an optional far colour, a river-mouth sediment tint and a ripple texture. Upstream stages: `prepare`, `features`, `terrain`.
 
 ### Method
 
@@ -1528,7 +1552,7 @@ Each water surface, polygon or channel, is first judged wet or dry from measured
 
 #### Sentinel-2 water evidence (ADR 0067)
 
-Where the profile locks a `satellite_series` source (`copernicus.sentinel2_l2a_2023`; at present only the two US profiles), the water stage adds a third kind of evidence (`water/satellite.py`).
+Where the profile locks a `satellite_series` source (`copernicus.sentinel2_l2a_2023`; at present `us-tucson` and `us-catalina-foothills`), the water stage adds a third kind of evidence (`water/satellite.py`).
 - **Scenes:** one Sentinel-2 L2A scene per 2023 date with at most 30% cloud, whose granule contains the AOI. They come from Earth Search with no keys, and are read as AOI windows (one resumable step per scene).
 - **Water frequency:** on a 10 m grid in the region CRS. A pixel is clear where the scene classification is 2, 4, 5, 6, 7 or 11, and water where it is clear and NDWI (B03, B08) > 0. The frequency is water scenes / clear scenes. A feature's evidence is the highest frequency among the pixels it touches that have at least 5 clear scenes.
 - **Rule:** only where there is no imagery evidence.
@@ -1627,7 +1651,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 - **One level per polygon:** a polygon has a single level. A long river polygon with a real gradient is flat at its median class-9 height, and follows the terrain only where the terrain rises above that level.
 - **DEM P5 fallback:** the fallback level lies below most of an interpolated DEM. Such surfaces depend on the terrain clamp, and their confidence is low (0.4).
 - **Channel widths:** widths are by class, not measured. A channel is not cut where a drain passes under a road in a culvert; the road (+0.15 m) is drawn over it.
-- **Intermittent water:** intermittent bodies (dry basins) still get a water surface. `is_intermittent` is recorded but not styled.
+- **Intermittent water:** an intermittent body gets a water surface unless the evidence shows that it is dry, in which case it is drawn as a dry bed (ADR 0066).
 - **Shading:** the shore gradient measures distance to the polygon edge, not water depth. The sediment tint has no flow direction, so it is also applied where a river flows out of a lake; the Swiss style turns it off for that reason.
 - **No hull fallback:** water is built only where Overture has polygons or lines. A concave-hull fallback from class-9 points is not implemented.
 
@@ -1638,7 +1662,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 - `three_dgeo_tiles/water/stage.py:class9_points`: PDAL worker that extracts class-9 points of one LAZ tile.
 - `three_dgeo_tiles/water/stage.py:water_level`: class-9 median level, else the DEM 5th percentile.
 - `three_dgeo_tiles/water/stage.py:point_counts`, `WaterStage._states`: first-return counts per tile, and the wet-or-dry decision per surface (ADR 0066).
-- `three_dgeo_tiles/water/satellite.py`, `WaterStage._water_frequency`, `sentinel2_check`; `three_dgeo_tiles/sources/stac_series.py`: Sentinel-2 water frequency and the comparison (ADR 0067).
+- `three_dgeo_tiles/water/satellite.py`; `three_dgeo_tiles/water/stage.py:WaterStage._water_frequency`, `sentinel2_check`; `three_dgeo_tiles/sources/stac_series.py`: Sentinel-2 water frequency and the comparison (ADR 0067).
 - `three_dgeo_tiles/water/dryness.py:decide`, `imagery_evidence`, `PointCounts`, `bed_colours`: the rule, its evidence and the dry-bed colours.
 - `three_dgeo_tiles/prepare/dsm.py:ndwi_raster`, `index_raster`: the NDWI raster from the imagery's green and NIR bands.
 - `three_dgeo_tiles/water/stage.py:shore_distance`, `graded_colours`: vertex distance to the banks; shore, deep and far colour ramp.
@@ -1650,7 +1674,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 
 ## 8. Vegetation
 
-The `vegetation` stage turns the classified LiDAR into individual trees and canopy patches, places them on the rendered terrain, and writes the `vegetation` layer: coarse canopy surfaces at L1 and L2, replaced by the trees and patches at L3 (REPLACE refinement, §8.10). Trees are low-poly archetypes generated in code; nothing is taken from third-party model libraries. The stage's algorithm version is `15`. The decisions are in [ADR 0018](decisions/0018-m8-vegetation.md), with later changes in [ADR 0021](decisions/0021-m10-lit-layer-textures-and-foliage.md) (foliage texture), [ADR 0035](decisions/0035-m10-streets-guide-layout.md) (trunks off public streets), [ADR 0045](decisions/0045-review-fixes-from-50.md) (no trees in buildings) and [ADR 0047](decisions/0047-northland-rural-appearance.md) (mangroves, canopy relief) and [ADR 0049](decisions/0049-mid-canopy-option.md) (mid-level canopy).
+The `vegetation` stage turns the classified LiDAR into individual trees and canopy patches, places them on the rendered terrain, and writes the `vegetation` layer: coarse canopy surfaces at L1 and L2, replaced by the trees and patches at L3 (REPLACE refinement, §8.10). Trees are low-poly archetypes generated in code; nothing is taken from third-party model libraries. The decisions are in [ADR 0018](decisions/0018-m8-vegetation.md), with later changes in [ADR 0021](decisions/0021-m10-lit-layer-textures-and-foliage.md) (foliage texture), [ADR 0035](decisions/0035-m10-streets-guide-layout.md) (trunks off public streets), [ADR 0045](decisions/0045-review-fixes-from-50.md) (no trees in buildings) and [ADR 0047](decisions/0047-northland-rural-appearance.md) (mangroves, canopy relief) and [ADR 0049](decisions/0049-mid-canopy-option.md) (mid-level canopy).
 
 ### Method
 
@@ -1754,7 +1778,7 @@ With `canopy_relief.res_m` = 3 m ([ADR 0047](decisions/0047-northland-rural-appe
 Each tree draws its appearance from the style's per-feature random generator (plan §5.10): PCG64 seeded with the first 16 hex digits of `sha256("<feature_id>|<style id>@<version>|<global_seed>")`. The draws are made in a fixed order:
 
 0. **Section** ([ADR 0074](decisions/0074-tree-context-rules.md)): the first of the style's `tree.context_rules` whose `when` matches the tree's vegetation context (§8.13) and context label gives the archetype weights, crown palettes and shape rules used below. The rule ID is recorded as `context_rule` in `style_choices`, and `vegetation_qa.json` counts the trees per rule (`context_rules`). Without a matching rule, the base section applies. This is a lookup, not a draw.
-1. **Archetype** from `tree.archetype_weights`, by height band. In `default@1.16.0` (and the other three shipped styles):
+1. **Archetype** from `tree.archetype_weights`, by height band. In the default style (regional styles have their own weights where they set them):
 
    | Height band | round_broadleaf | conifer | columnar |
    |---|---|---|---|
@@ -1770,14 +1794,14 @@ Each tree draws its appearance from the style's per-feature random generator (pl
    - **Deciduous, in every season** (0.30.0): each tree draws from its own generator, seeded with `<feature_id>/season`, whatever the state drawn. It is deciduous with its archetype's `deciduous_share`. Where a taxon is drawn from the style's species weights (§8.14), the taxon's leaf habit in `vegetation/library/taxa.json` (`D` or `E`) decides instead; the share is drawn either way, so the stream is the same. A tree is therefore deciduous, and its detail model the same, in a leaf-on and a leaf-off build: a deciduous tree never gets an evergreen model (`"evergreen": true` in `tree_models.json`), in either season.
    - **Leaf-off draw:** with a leaf-off state, a deciduous tree is bare and takes a colour from `leaf_off_palette` in place of step 3's, from the same generator.
    - **No other draw changes,** so merged-mesh leaf-on output is the same as without the option; with instancing on, only the choice among detail models differs.
-   - **Known gap:** deciduous conifers (*Taxodium*, *Metasequoia*, *Larix*) have no model of their own, so they are bare pines in a leaf-off build.
+   - **Deciduous conifers** (*Taxodium*, *Metasequoia*, *Larix*) have their own models in the library. Without instancing they are drawn as conifers.
    - **Recorded:** `leaf_off: true` in `style_choices`, and a `season` block in `vegetation_qa.json` (capture window, state, source, `leaf_off_trees`).
    - **Not measured phenology:** Sentinel-2 greenness was tested and rejected (the ADR gives the numbers).
    - **Time slider** (`mode: time_slider`, [ADR 0092](decisions/0092-autumn-phenology-time-slider.md); needs instancing): one tileset, and the viewer draws the season. Trees are drawn in leaf; deciduousness is drawn as above.
      - **Site dates (Model T):** from `vegetation.phenology.monthly_c`, twelve monthly mean temperatures (ERA5 1991–2020, cited in `source`), interpolated to days. The peak of autumn colour is the first day, from 20 July (north-equivalent; southern sites are shifted by 182 days), on which the mean falls to T* = 10.5 + 0.2 (45 − |lat|) °C. The spring base is the day it rises through 10 °C, plus 7 days. The coldest month sets the regime: tropical (≥ 18 °C; no autumn), mild (≥ 10 °C; colour at 0.3 strength, dates spread ×2, bare for 60 days where there is no spring crossing), maritime (≥ 6 °C; 0.7) or continental (1.0). Any of these can be set in the config (`threshold`, `spring_c`, `peak_day`, `spring_day`). Without normals, a latitude-only fit is used and flagged as low confidence.
-     - **Tree profiles:** `phenology_profiles.json` (32 deciduous genus or species groups; built by `scripts/phenology/build_profiles.py`): up to four colours and day offsets from the site's peak (colour start, peak, end of leaf fall) and from the spring base (leaf-out). A tree's profile is its drawn taxon's species group, else its genus, else a generic one.
+     - **Tree profiles:** `phenology_profiles.json` (genus and species groups; built by `scripts/phenology/build_profiles.py`): up to four colours and day offsets from the site's peak (colour start, peak, end of leaf fall) and from the spring base (leaf-out). A tree's profile is its drawn taxon's species group, else its genus, else a generic one.
      - **Per tree:** a deciduous tree gets a code, (profile index + 1) × 64 + jitter + 32, with a jitter of ±6 days drawn from its own generator (`<feature_id>/phenology`); evergreens get 0. The code goes in a second instance feature-ID set (`_FEATURE_ID_1`, label `phenology`) on the leaf nodes; each model's leaves and bark are separate nodes, and the bark carries 0.
-     - **Viewer:** the vegetation layer's `extras.phenology` carries the site's dates and the profiles. `viewer/season.js` runs the sum on the GPU for the chosen day: between colour start and the end of leaf fall the leaves blend through the profile's colours (mixed with summer green by the regime's strength), and after the peak they thin out to bare; they stay bare until leaf-out. Only instanced detail trees change; far trees and the mid-level canopy stay as built.
+     - **Viewer:** the vegetation layer's `extras.phenology` carries the site's dates and the profiles. `viewer/season.js` runs the sum on the GPU for the chosen day: between colour start and the end of leaf fall the leaves blend through the profile's colours (mixed with summer green by the regime's strength), and after the peak they thin out to bare; they stay bare until leaf-out. Merged trees further away carry the season codes too (ADR 0095). The mid-level canopy stays as built.
      - **Recorded:** a `phenology` block in `vegetation_qa.json` (the site's dates, regime and source; trees per profile).
 
 The archetypes are surfaces of revolution (lathed profiles), closed and wound outwards, built in a unit frame (trunk base at the origin, top at z = 1, crown radius 1):
@@ -1822,7 +1846,7 @@ With the style's optional `tree.foliage_texture` ([ADR 0021](decisions/0021-m10-
   - v is metres above the base.
   - Each ring repeats its seam vertex. Poles and cap centres get one vertex per segment, at the segment's middle angle, so a fan triangle never spans the whole texture.
   - Patch caps use plan x and y. Patch walls use arc length and height, keeping the closing vertex so u does not wrap.
-- **Without the key** (`canterbury@0.12.0`), the meshes use the original topology without seam or pole vertices, and the trees are vertex-coloured only.
+- **Without the key** (for example `canterbury`), the meshes use the original topology without seam or pole vertices, and the trees are vertex-coloured only.
 
 The trunk shares the material; on the brown trunk colour the same texture reads as bark.
 
@@ -1877,8 +1901,8 @@ Each tree gets one context, recorded as `vegetation_context` in its `style_choic
 
 #### 8.14 Instanced detail trees (opt-in)
 Off by default (`vegetation.instancing.enabled: false`). The spike is in [ADR 0082](decisions/0082-instanced-detail-trees-spike.md); phase 1 is in [ADR 0086](decisions/0086-instancing-phase1-library-tint.md) , [ADR 0088](decisions/0088-tree-library-a2-pine-and-photo-textures.md), [ADR 0089](decisions/0089-tree-library-a3-desert-plants-and-textures-from-anywhere.md) and [ADR 0090](decisions/0090-tree-library-model-batch.md). Every model, with its source, licence and an example render, is in the [vegetation catalogue](catalogue/vegetation.md).
-- **Detail tiles:** below each L3 cell (or the listed `cells`), the L3 tile refines (REPLACE, `l3_error` 2 m) to detail tiles. Each holds the cell's canopy patches and the trees of archetypes without a model, as merged meshes, plus one `EXT_mesh_gpu_instancing` GLB of every other tree.
-- **Models (data):** `vegetation/library/models.json` has one entry per model: its source (exported or generated), leaf and bark kinds, the crown shapes it stands in for, species, and an optional height range. Now `round_broadleaf` has oak, ash, jacaranda and tī kōuka; `columnar` has aspen; `conifer` has a narrow pine and a mature Monterey pine; and the arid archetypes have desert plants (ADR 0089): `columnar_succulent` a saguaro, `desert_broadleaf` palo verde and mesquite, `desert_shrub` creosote, prickly pear and ocotillo. The saguaro, prickly pear and ocotillo are generated in code (`vegetation/desert_models.py`); entries with `"stretch": false` (the saguaro) are scaled to the tree's height only, since the CHM blurs a narrow column into a wide crown. The model batch (ADR 0090) adds a pōhutukawa spreading dome and a small multi-stem tree (to 8 m) to `round_broadleaf`, and fan and feather palms (`vegetation/rosette_models.py`) to `palm`. Weeping, rain tree, crownshaft palm and tree fern are in the library with `"by_shape": false`: never chosen by crown shape alone, only through a taxon. **Species weights** ([ADR 0091](decisions/0091-species-points-and-style-species-weights.md)): a style's `tree.species_weights` (genus or species → weight, from an inventory's counts) draws a taxon for each tree among those whose crown form (`vegetation/library/taxa.json`, `vegetation/taxa.py`) has the tree's archetype, from the tree's own `species` stream, so no other choice changes; the model is then chosen among that taxon's models. The draw is recorded as `style_choices.taxon_drawn`: a composition prior, not an identification. `canterbury` carries Christchurch City Council counts and `sonoran` City of Tempe counts. `choose_model` picks among a shape's models by crown-radius-to-height ratio: every model within 0.15 (log) of the closest is equally likely, drawn from the tree's seed. A model whose height range excludes the tree is used only when none fits. The model is scaled to the tree's height, and the crown is stretched toward its measured radius by at most 30%. `style_choices.detail_model` records the model.
+- **Detail tiles:** below each L3 cell (or the listed `cells`), the L3 tile refines (REPLACE) to detail tiles. The distance at which they appear is `instancing.detail_distance_m`, 1000 m (ADR 0101). Each holds the cell's canopy patches and the trees of archetypes without a model, as merged meshes, plus one `EXT_mesh_gpu_instancing` GLB of every other tree.
+- **Models (data):** `vegetation/library/models.json` has one entry per model: its source (exported or generated), leaf and bark kinds, the crown shapes it stands in for, species, and an optional height range. The [vegetation catalogue](catalogue/) shows them all. The first ones were these: `round_broadleaf` has oak, ash, jacaranda and tī kōuka; `columnar` has aspen; `conifer` has a narrow pine and a mature Monterey pine; and the arid archetypes have desert plants (ADR 0089): `columnar_succulent` a saguaro, `desert_broadleaf` palo verde and mesquite, `desert_shrub` creosote, prickly pear and ocotillo. The saguaro, prickly pear and ocotillo are generated in code (`vegetation/desert_models.py`); entries with `"stretch": false` (the saguaro) are scaled to the tree's height only, since the CHM blurs a narrow column into a wide crown. The model batch (ADR 0090) adds a pōhutukawa spreading dome and a small multi-stem tree (to 8 m) to `round_broadleaf`, and fan and feather palms (`vegetation/rosette_models.py`) to `palm`. Weeping, rain tree, crownshaft palm and tree fern are in the library with `"by_shape": false`: never chosen by crown shape alone, only through a taxon. **Species weights** ([ADR 0091](decisions/0091-species-points-and-style-species-weights.md)): a style's `tree.species_weights` (genus or species → weight, from an inventory's counts) draws a taxon for each tree among those whose crown form (`vegetation/library/taxa.json`, `vegetation/taxa.py`) has the tree's archetype, from the tree's own `species` stream, so no other choice changes; the model is then chosen among that taxon's models. The draw is recorded as `style_choices.taxon_drawn`: a composition prior, not an identification. `canterbury` carries Christchurch City Council counts and `sonoran` City of Tempe counts. `choose_model` picks among a shape's models by crown-radius-to-height ratio: every model within 0.15 (log) of the closest is equally likely, drawn from the tree's seed. A model whose height range excludes the tree is used only when none fits. The model is scaled to the tree's height, and the crown is stretched toward its measured radius by at most 30%. `style_choices.detail_model` records the model.
 - **Tint:** leaf textures are neutral (mean 0.85). Each crown colour gets one leaf material with `baseColorFactor = colour / 0.85`, so a detail tree has its merged tree's colour, seasonal palettes included. Leaf-off trees draw their bark only.
 - **Budget:** at most `max_triangles` (2 M) per detail tile. A quarter over budget is split into its quarters, up to `max_depth` 2. Tiles still over budget are listed in the QA.
 - **Textures:** generated, or photo textures from `textures_dir` (`scripts/spike_instancing/make_textures.py`, sources from anywhere, CC0, CC BY or public domain, no share-alike without the owner's approval): needle cards from a *Pinus radiata* herbarium scan; oak, aspen and ash leaves from herbarium sheets and a botanical plate; fine leaflets (desert plants and jacaranda) from a velvet mesquite leaf; saguaro skin and prickly pear pads (opaque, made neutral so the crown colour tints them); pine, tī kōuka, broadleaf and mesquite bark. Each is listed with its source, author and licence in `library.json`, and credited in the product's `ATTRIBUTION.md` and `attribution.json` (`assets`). Every material has a generated default.
@@ -1922,8 +1946,8 @@ Outputs, in `work/vegetation/<fp16>/`:
   - **Mapping gaps:** parks, woods and wetlands are only as complete as OpenStreetMap.
   - **Street trees:** without road-reserve boundaries, a street tree is any tree near a carriageway in built ground, so front-garden trees within 6 m of the road count too.
   - **Shelterbelts:** within about 25 m of a sharp corner, a belt is not locally straight and is missed.
-  - **Not used:** canopy patches get no context, and leaf type (CGLS, Copernicus HRL) and the NZ LCDB are not used.
-- **Instancing is opt-in** (§8.14). By default every tree is a full mesh in a merged primitive. This keeps picking simple but makes vegetation GLBs among the larger layers (Kaiapoi: 98 tiles, 36 MB textured; [ADR 0021](decisions/0021-m10-lit-layer-textures-and-foliage.md)). Detail models exist for every archetype except mangroves. Within an archetype the model is chosen by crown shape only, so a regional form (tī kōuka, pōhutukawa) also appears where it does not grow, unless the style carries species weights (ADR 0091). Drawn taxa follow an inventory's composition, not the tree actually standing there; species points (planned) will place observed taxa.
+  - **Not used:** canopy patches get no context, and the NZ LCDB is not used. Leaf type is used only for leaf habit in seasonal products (ADR 0104).
+- **Instancing is opt-in** (§8.14). By default every tree is a full mesh in a merged primitive. This keeps picking simple but makes vegetation GLBs among the larger layers (Kaiapoi: 98 tiles, 36 MB textured; [ADR 0021](decisions/0021-m10-lit-layer-textures-and-foliage.md)). Detail models exist for every archetype; the mangrove model is used only where species weights call for it. Within an archetype the model is chosen by crown shape only, so a regional form (tī kōuka, pōhutukawa) also appears where it does not grow, unless the style carries species weights (ADR 0091). Drawn taxa follow an inventory's composition, not the tree actually standing there; species points (planned) will place observed taxa.
 
 ### Implementation
 
@@ -1938,7 +1962,7 @@ Outputs, in `work/vegetation/<fp16>/`:
 - `three_dgeo_tiles/vegetation/chm.py:tree_tops`: candidates from `peak_local_max`, then the height-dependent window pass.
 - `three_dgeo_tiles/vegetation/chm.py:crowns`: watershed crowns, and trees with crowns of at least 4 m².
 - `three_dgeo_tiles/vegetation/chm.py:canopy_patches`: connected vegetation regions outside tree crowns, with P90 heights.
-- `three_dgeo_tiles/vegetation/archetypes.py:unit_archetype`: the four lathed archetypes at two detail levels, with or without seam vertices (cached).
+- `three_dgeo_tiles/vegetation/archetypes.py:unit_archetype`: the archetypes at two detail levels, with or without seam vertices (cached).
 - `three_dgeo_tiles/vegetation/archetypes.py:place`: scales an archetype to a tree and adds metric UVs.
 - `three_dgeo_tiles/vegetation/archetypes.py:canopy_mesh`: rounded patch mesh (cap and walls), flat or following the relief.
 - `three_dgeo_tiles/vegetation/archetypes.py:choose`: archetype draw by height band.
@@ -1954,7 +1978,7 @@ The `barriers` stage draws fences, hedges and walls ([ADR 0038](decisions/0038-m
 - **Mapped barriers:** OSM barriers from Overture `base/infrastructure`, which keep their type.
 - **Rule lines:** where nothing is mapped, property boundaries are generated by rules from OSM residential land use, building footprints and streets. The aerial photo and the nDSM serve as evidence that turns a rule line into a hedge.
 
-The rules use only inputs that exist worldwide, so the method transfers between regions. A national parcel layer can optionally replace the generated plots ([ADR 0045](decisions/0045-review-fixes-from-50.md), dev PR 46). The output is one optional L3 layer, `barriers` (ADD, root geometric error 20 m, L3 error 0). The stage's algorithm version is `4`.
+The rules use only inputs that exist worldwide, so the method transfers between regions. A national parcel layer can optionally replace the generated plots ([ADR 0045](decisions/0045-review-fixes-from-50.md), dev PR 46). The output is one optional L3 layer, `barriers` (ADD, root geometric error 20 m, L3 error 0).
 
 ### Method
 
@@ -1973,7 +1997,7 @@ From `config/pipeline.yml` → `barriers`:
 | `evidence.share_min` | 0.6 | Share of sample stations that must agree for a hedge. |
 | `evidence.hedge_height_m` | [0.8, 3.0] | Clamp for the measured hedge height. |
 
-From the style profile → `barrier.rules` (`default@1.16.0`; `switzerland` and `luxembourg` differ in the weights, see below):
+From the style profile → `barrier.rules` (default style; `switzerland` and `luxembourg` differ in the weights, see below):
 
 | Parameter | Value | Meaning / reason |
 |---|---|---|
@@ -2095,7 +2119,7 @@ For each line, in feature-ID order, the generator is seeded by its feature ID:
    - else the type's default: `default`, 0.3.
 3. **Colour:** a weighted pick from the type's palette.
 
-Types in `default@1.16.0`:
+Types in the default style:
 
 | Type | Kind (material) | Height (m) | Width (m) | Palette |
 |---|---|---|---|---|
@@ -2118,6 +2142,7 @@ Each line is cut along the L3 cells. Each piece becomes a thin box draped on the
 - **Cross-section:**
   - the box is offset by half the width either side along mitred normals; the mitre is limited by flooring the cosine at 0.5, i.e. at most twice the half width;
   - it runs from ground − 0.15 m to ground + height.
+- **Hedges** have leaf cards around a slightly smaller core (`barriers.hedge_cards`, on by default; ADR 0102).
 - **Faces:** both sides, the top and the two end caps, each quad with its own vertices and a flat normal (flat shading).
 - **Texture coordinates** in metres: along the line and up the face on the sides and caps, along and across on the top. They are divided by the texture's `repeat_m`.
 
@@ -2170,7 +2195,7 @@ For scale (`docs/STATUS.md`, M10): Kaiapoi has 9,407 lines over 156 km (313 mapp
 - **Fences may be drawn where there are none.** Evidence can only turn a line into a hedge, never remove one. Fence and wall types are random draws by weight, not detections.
 - **Evidence is approximate.** A tree crown over the line, or green vegetation of hedge height beside it, can make a false hedge. A trimmed or brown hedge, or one under a tree, can be missed. The photo and the LiDAR (DSM) may differ in date.
 - **Mapped barriers are drawn as OSM maps them,** including approximate lines and lines through buildings (obstacles are applied to rule lines only).
-- **Simple geometry.** A barrier is a thin flat-shaded box with a constant height above the ground. There are no posts, rails, gates or coping, and hedges have straight vertical sides. Guard rails are untextured boxes.
+- **Simple geometry.** A barrier is a thin flat-shaded box with a constant height above the ground. There are no posts, rails or coping. Gaps for gates are an option (`barrier.gate_gap_m`, ADR 0126). Guard rails are untextured boxes.
 - **Geometry robustness.** Real data sometimes trips GEOS (self-intersecting Voronoi cells, overlay dimension errors, duplicate sites). Invalid cells are repaired and overlays retried on a 1 cm grid. This can shift coordinates slightly.
 
 ### Implementation
@@ -2197,11 +2222,11 @@ For scale (`docs/STATUS.md`, M10): Kaiapoi has 9,407 lines over 156 km (313 mapp
 
 ### Method
 
-The pipeline writes every tile, every `tileset.json` and every GLB with its own code. No tiling library or mesh optimiser touches the output: gltfpack, trimesh GLB export and py3dtiles are not used ([ADR 0006](decisions/0006-output-format.md)). The mesh stages (terrain, buildings, transport, water, vegetation, barriers) each write one *layer*: a layer tileset plus its GLBs. The `tiles` stage then puts the layers together into one product directory under a root tileset.
+The pipeline writes every tile, every `tileset.json` and every GLB with its own code. No tiling library or mesh optimiser touches the output: gltfpack, trimesh GLB export and py3dtiles are not used ([ADR 0006](decisions/0006-output-format.md)). The mesh stages (terrain, buildings, transport, water, vegetation, barriers, furniture, groundcover) each write one *layer*: a layer tileset plus its GLBs. The `tiles` stage then puts the layers together into one product directory under a root tileset.
 
 #### Tiling grid
 
-The grid is a fixed quadtree in the region's projected CRS, read from a YAML file named by the region profile (section 12). There are three grid files, one per region. All three use the same levels and differ only in CRS and tile ID prefix:
+The grid is a fixed quadtree in the region's projected CRS, read from a YAML file named by the region profile (section 12). There is one grid file for each region, in `config/tiling/`. All use the same levels and differ only in CRS and tile ID prefix. Three examples:
 
 | Grid file | `id` | CRS | Tile ID format |
 |---|---|---|---|
@@ -2212,9 +2237,10 @@ The grid is a fixed quadtree in the region's projected CRS, read from a YAML fil
 | Level | Cell size | Content in |
 |---|---|---|
 | L0 | 2048 m | terrain |
-| L1 | 1024 m | terrain, buildings (LoD1.2 blocks) |
-| L2 | 512 m | terrain, transport, water |
-| L3 | 256 m | terrain, buildings (LoD2.2), vegetation, barriers |
+| L1 | 1024 m | terrain, buildings (LoD1.2 blocks), canopy surfaces |
+| L2 | 512 m | terrain, transport, water, canopy surfaces |
+| L3 | 256 m | terrain, buildings (LoD2.2), vegetation, barriers, furniture, groundcover |
+| L4 and finer | 128 m and less | detailed trees (when instancing is on); groundcover at L5 |
 
 - **Origin and cells:** the origin is (0, 0). Cell `(level, ix, iy)` covers `[ix·s, (ix+1)·s) × [iy·s, (iy+1)·s)`, where `s` is the cell size of that level. A point goes to the cell `floor((x − ox)/s), floor((y − oy)/s)`.
 - **Validation:** when the grid file is loaded, the levels must be numbered 0…n−1 and each level's cell size must be exactly half that of the level above.
@@ -2233,17 +2259,19 @@ The per-layer rules are the `LAYERS` table in `tiles/tileset.py`:
 | terrain | REPLACE | 1000 (always refines) | L0–L3, the error measured for each tile |
 | buildings | REPLACE | 60 | L1: 4.0 (LoD1.2 blocks), L3: 0.0 (LoD2.2) |
 | transport | ADD | 30 | L2: 0.0 |
-| water | ADD | 60 | L2: 0.0 |
-| vegetation | ADD | 40 | L3: 0.0 |
+| water | ADD | 1000 (always refines) | L2: 0.0 |
+| vegetation | REPLACE | 400 | L1: 100, L2: 40 (canopy surfaces), L3: 0.0. Without the mid-level canopy: ADD, 40, L3: 0.0 (§8.10) |
 | barriers | ADD | 20 | L3: 0.0 ([ADR 0038](decisions/0038-m10-fences-hedges-walls.md)) |
+| furniture | ADD | 15 | L3: 0.0 (ADR 0112) |
+| groundcover | ADD | 8 | L3: 2.0, L5: 0.0 (ADR 0135) |
 | product root | ADD | 1000 | (external layer tilesets only) |
 
-These are the plan §5.3 starting values. M9 kept them after a screen-space-error sweep at SSE 8, 16, 24 and 32 ([ADR 0019](decisions/0019-m9-style-qa-publish.md) item 7). The viewer's `maximumScreenSpaceError` stayed at 16.
+Most are the plan §5.3 starting values. Water's root error was raised to 1000 because, at 60, distant water tiles went missing. M9 kept them after a screen-space-error sweep at SSE 8, 16, 24 and 32 ([ADR 0019](decisions/0019-m9-style-qa-publish.md) item 7). The viewer's `maximumScreenSpaceError` stayed at 16.
 
 - **Terrain:** each tile gets its *measured* error, the largest vertical deviation of the tile mesh from the DEM (section 4). `used_errors` then raises a parent's error wherever a child's is larger, because 3D Tiles requires parent ≥ child. The terrain layer root has no content. If it carried 2× the L0 error, as the plan suggests, a viewer would stop refining at the empty root once its screen-space error fell below the threshold, and would draw no terrain beyond about 0.5 km. So the root takes 1000 and always refines. The 2× L0 value is kept in the layer tileset's `extras.measured_root_error` ([ADR 0015](decisions/0015-m5-terrain.md) item 3).
 - **Error checks:** `_node_json` raises an error if a content node has no error defined for its level, or if its error is larger than its parent's.
 - **Buildings:** L1 tiles hold the LoD1.2 block of every building owned by an L3 descendant. L3 tiles hold the LoD2.2 model, or the per-building fallback. Feature IDs are the same at both levels. Because refinement is REPLACE, the L3 children replace the L1 block tile.
-- **Additive layers:** transport, water, vegetation and barriers hold content at one level only. Their roots carry a non-zero error and their content an error of 0, so each layer appears once the camera is close enough for its root to refine.
+- **Additive layers:** transport, water, barriers and furniture hold content at one level only. Their roots carry a non-zero error and their content an error of 0, so each layer appears once the camera is close enough for its root to refine.
 
 #### Empty nodes are collapsed
 
@@ -2368,9 +2396,9 @@ The draping procedure itself, `drape` in `transport/stage.py`, is shared by tran
 
 #### Product assembly (`tiles` stage)
 
-`TilesStage.run` (algorithm version 8):
+`TilesStage.run`:
 
-1. For each layer in the fixed order terrain, buildings, transport, water, vegetation, barriers, the layer directory is hard-linked (or copied) into `layers/<layer>/`. Paths starting with `_` or `.` (stage internals) are skipped. A layer whose stage produced no tileset (barriers in an AOI with none) is left out.
+1. For each layer in the fixed order terrain, buildings, transport, water, vegetation, barriers, furniture, groundcover, the layer directory is hard-linked (or copied) into `layers/<layer>/`. Paths starting with `_` or `.` (stage internals) are skipped. A layer whose stage produced no tileset (barriers in an AOI with none) is left out.
 2. It writes the root `tileset.json`, using the anchor from the AOI centroid.
 3. It merges the layers' `_companion.parquet` files into `metadata/features.parquet`.
    - The result has one row per `feature_id`, sorted, and is written with zstd compression.
@@ -2380,7 +2408,7 @@ The draping procedure itself, `drape` in `transport/stage.py`, is shared by tran
 4. It copies `source_lock.json` and `style_profile.json` (the resolved profile), and writes `attribution.json` and `ATTRIBUTION.md` for every lock source whose role any layer uses, even an empty layer's.
 5. It writes `manifest.json`, which records:
    - `kind`, `aoi_id`, `aoi_sha256` and `generator`;
-   - `schema` (`three_dgeo_tiles@1.2.0`), `style_profile` (ref and sha256) and `grid` (id and sha256);
+   - `schema` (`three_dgeo_tiles@1.4.0`), `style_profile` (ref and sha256) and `grid` (id and sha256);
    - `anchor`, with region-neutral names ([ADR 0041](decisions/0041-neutral-anchor-names.md)): `projected`, `projected_crs`, `H`, `vertical_crs`, `lon`, `lat` and `h_ellipsoidal`;
    - the layer list, every stage fingerprint, and the sha256 of every product file.
 
@@ -2410,7 +2438,7 @@ attribution.json, ATTRIBUTION.md
 
 ### Limitations
 
-- **Geometric errors are hard-coded:** the per-layer values are constants in `tiles/tileset.py:LAYERS`. The `geometric_error` section of `config/pipeline.yml` holds the same numbers but is not read by the code, so editing it changes neither the output nor any fingerprint.
+- **Geometric errors are hard-coded:** the per-layer values are constants in `tiles/tileset.py:LAYERS`. There is no setting for them.
 - **Buildings have no intermediate LOD:** there is nothing between the L1 blocks (error 4.0) and the L3 models (error 0). The layer root (60 m, no content) means buildings disappear beyond roughly 3 km at SSE 16 (ADR 0025). The QA report lists this among its known limitations.
 - **The quadtree is collapsed:** the explicit quadtree is not strict. A client that expects one node per grid level cannot rely on the node depth matching the grid level. Use `extras.tile_id`.
 - **meshopt geometry is not checked by the validator:** 3d-tiles-validator 0.6.1 cannot decode `EXT_meshopt_compression`. Geometry inside compressed views is checked only by the package's own reader, the round-trip tests, product QA and the viewer suite (ADR 0026).
@@ -2433,7 +2461,7 @@ attribution.json, ATTRIBUTION.md
 - `three_dgeo_tiles/terrain/stage.py:used_errors`: makes measured terrain errors monotone, so that no parent's error is below a child's.
 - `three_dgeo_tiles/gltf/writer.py:build_glb`, `write_glb`: GLB writer (alignment, feature IDs, metadata, textures, encoding).
 - `three_dgeo_tiles/gltf/writer.py:GltfEncoding`, `effective_config`: compression settings, with the meshopt fallback.
-- `three_dgeo_tiles/gltf/metadata.py:feature_schema`, `build_property_table`, `tileset_schema`: the schema `three_dgeo_tiles` 1.2.0 and property-table encoding.
+- `three_dgeo_tiles/gltf/metadata.py:feature_schema`, `build_property_table`, `tileset_schema`: the schema `three_dgeo_tiles` 1.4.0 (1.5.0 in seasonal vegetation tiles) and property-table encoding.
 - `three_dgeo_tiles/gltf/meshopt.py:encode_vertices`, `encode_triangles`, `decode`, `available`: meshoptimizer through `ctypes`, plus the self-test.
 - `three_dgeo_tiles/gltf/reader.py:read_glb`, `read_property_table`: reads back the package's own GLBs, for QA and tests.
 - `three_dgeo_tiles/surfaces.py:non_overlapping`, `split_by_cells`, `triangulate`, `DemSampler`, `TerrainSampler`, `surface_height_at`, `interior_samples`, `surface_glb`: the shared surface toolkit.
@@ -2534,9 +2562,11 @@ The terrain area check measures triangle areas in ENU (true metres on the ground
 - a feature has no `licence_refs`, a malformed one, or names a source that is not in the lock (`_feature_licences`);
 - the validator reports any error;
 - any threshold row has status `fail`;
+- a restricted licence was used and the product doesn't say so (ADR 0105);
+- with a city model, one of its files fails its own checks (section 13);
 - any budget is over 2× its limit.
 
-Warnings, and budgets between 1× and 2× their limit, are reported but do not block. The report is written as `qa/qa-report.json` (schema `3dgeo-tiles-qa@1`) and rendered as `qa/qa-report.md`.
+Warnings, and budgets between 1× and 2× their limit, are reported but do not block. With a modelled point cloud, the checks against LiDAR and the roof checks have the status `info` and cannot fail (ADR 0097). The report is written as `qa/qa-report.json` (schema `3dgeo-tiles-qa@1`) and rendered as `qa/qa-report.md`.
 
 #### Licence provenance (`provenance.py`, dev issue 62)
 
@@ -2566,7 +2596,7 @@ Rules:
 
 1. The tiles stage directory is hard-linked into `<output>/<aoi_id>/.staging-<fp16>-<pid>/`, where `<fp16>` is the first 16 hex digits of the tiles stage fingerprint. The default output is `build/`.
 2. `qa/stages.json` is written, with each stage's fingerprint, seconds, peak RSS and whether it was built in this run. Every stage's `*_qa.json` is copied to `qa/stages/`.
-3. The validator runs, unless `--no-validate` is given. Then the QA report is built and written.
+3. Shared model libraries, if any, are copied to `<output>/libraries/`. Then the validator runs, unless `--no-validate` is given. Then the QA report is built and written.
 4. The staging directory is renamed to `<output>/<aoi_id>/<fp16>/`. If that directory already exists, it has the same fingerprint and therefore the same content, so it is swapped for the fresh copy and only `qa/` changes.
 5. If there are no blockers, `latest.json` (`{"aoi_id", "product"}`) is replaced atomically with a temporary file plus `os.replace`. If there are blockers, the product directory stays for inspection, `latest.json` keeps pointing at the previous product, and `build` exits with status 1.
 
@@ -2600,9 +2630,8 @@ Rules:
 
 - **meshopt views go unvalidated:** the validator cannot see the geometry inside meshopt-compressed views (see section 10).
 - **Validator warnings never block:** only errors block publishing.
-- **Some limits are hard-coded:** the QA limits for `vertical.anchor`, `roads.overlap`, `roads.clearance_low`, the terrain area tolerance and all budgets are constants in `qa/report.py`. The `budgets` section of `config/pipeline.yml` holds the same values but is not read.
+- **Some limits are hard-coded:** the QA limits for `vertical.anchor`, `roads.overlap`, `roads.clearance_low`, the terrain area tolerance and all budgets are constants in `qa/report.py`. There are no settings for them.
 - **The anchor check is a single point:** `vertical.anchor` checks one point, the anchor, and compares the mesh with the DEM there through the same transform. It shows that the vertical chain was applied at all, but it is not an independent check of the geoid model. Independent checks are the geoid guard's separation range (section 12) and the LiDAR comparisons.
-- **The fixed limitations list is partly out of date:** the "Known limitations" list in the report is a constant (`LIMITATIONS`). Its first entry says bridges are skipped, but bridge decks have been built since [ADR 0020](decisions/0020-m10-delivery-and-bridges.md).
 - **Wall time when re-run:** when `qa` is re-run without the original build, the wall-time budget falls back to the sum of stage times, which leaves out time spent in skipped stages.
 - **Building geometry varies between builds:** roofer 1.0.0 is not bit-reproducible. Two builds from the same lock give byte-identical GLBs for every layer except buildings, which differ slightly in vertex count and roof heights ([ADR 0019](decisions/0019-m9-style-qa-publish.md) item 6). Products must be compared for buildings within a tolerance.
 
@@ -2636,6 +2665,12 @@ All processing happens in one projected horizontal CRS combined with a national 
 | `nz` | EPSG:2193 NZTM2000 | EPSG:7839 NZVD2016 | `nz_linz_nzgeoid2016.tif` | 11.9–12.5 m | `nztm-q` |
 | `ch` | EPSG:2056 CH1903+/LV95 | EPSG:5728 LN02 | `ch_swisstopo_chgeo2004_ETRS89_LN02.tif` | 46.8–47.8 m | `ch-lv95-q` |
 | `lu` | EPSG:2169 LUREF/Luxembourg TM | EPSG:5774 NG95 | `us_nga_egm08_25.tif` (EGM2008, composed) | 46.0–49.0 m | `lu-luref-q` |
+| `ch-utm32` | EPSG:32632 WGS 84 / UTM zone 32N | EPSG:3855 EGM2008 | `us_nga_egm08_25.tif` (composed) | 48.5 to 50.5 m | `ch-utm32n-q` |
+| `us-utm12` | EPSG:6341 NAD83(2011) / UTM zone 12N | EPSG:5703 NAVD88 | `us_noaa_g2018u0.tif` (composed) | −30.5 to −28.0 m | `us-utm12n-q` |
+| `us-utm18` | EPSG:6347 NAD83(2011) / UTM zone 18N | EPSG:5703 NAVD88 | `us_noaa_g2018u0.tif` (composed) | −30.0 to −28.0 m | `us-utm18n-q` |
+| `ca-utm18` | EPSG:2959 NAD83(CSRS) / UTM zone 18N | EPSG:6647 CGVD2013 | `ca_nrc_CGG2013n83.tif` | −33.5 to −31.5 m | `ca-utm18n-q` |
+| `br-utm20` | EPSG:31980 SIRGAS 2000 / UTM zone 20S | EPSG:3855 EGM2008 | `us_nga_egm08_25.tif` (composed) | 0.5 to 4.0 m | `br-utm20s-q` |
+| `br-utm21` | EPSG:31981 SIRGAS 2000 / UTM zone 21S | EPSG:3855 EGM2008 | `us_nga_egm08_25.tif` (composed) | −19.0 to −16.5 m | `br-utm21s-q` |
 
 Each profile also gives:
 
@@ -2694,7 +2729,7 @@ All output vertices are local metres about one **anchor**, shared by every layer
 
 #### Stage runner, fingerprints and caching
 
-The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): prepare, features, terrain, transport, water, context, buildings, vegetation, barriers, citymodel, tiles. Context runs before buildings because building styles read its labels ([ADR 0072](decisions/0072-context-rules.md)). Each stage declares:
+The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): prepare, features, terrain, transport, water, context, buildings, vegetation, barriers, furniture, groundcover, citymodel, tiles. Context runs before buildings because building styles read its labels ([ADR 0072](decisions/0072-context-rules.md)). Each stage declares:
 
 - its upstream stages;
 - the lock roles it reads;
@@ -2704,28 +2739,38 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 
 | Stage | Upstream | Algorithm version | Style in fingerprint |
 |---|---|---|---|
-| prepare | – | 3 | no |
+| prepare | – | 4 | no |
 | features | – | 7 | no |
 | terrain | prepare, features | 10 | section `ground` only |
 | transport | prepare, features, terrain | 11 | whole profile |
-| water | prepare, features, terrain | 10 | whole profile |
+| water | prepare, features, terrain | 12 | whole profile |
 | context | prepare, features, terrain, transport, water | 9 | no |
 | buildings | prepare, features, terrain, context | 26 | whole profile |
-| vegetation | prepare, features, terrain, transport, water, context, buildings | 12 | whole profile |
-| barriers | prepare, features, terrain | 4 | sections `barrier`, `road` |
+| vegetation | prepare, features, terrain, transport, water, context, buildings | 20 | whole profile |
+| barriers | prepare, features, terrain | 5 | sections `barrier`, `road` |
+| furniture | prepare, features, terrain; parking bays from transport | 1 | sections `furniture`, `road` |
+| groundcover | prepare, features, terrain | 1 | sections `groundcover`, `road` |
 | citymodel | terrain, buildings, water | 2 | no |
-| tiles | terrain, buildings, transport, water, vegetation, barriers, citymodel | 9 | whole profile (it is copied into the product) |
+| tiles | terrain, buildings, transport, water, vegetation, barriers, citymodel; furniture and groundcover when they wrote a layer | 9 | whole profile (it is copied into the product) |
+
+The versions are those of 0.246.0. The code is authoritative (`algorithm_version` in each `stage.py`).
+
+A stage that lists sections also takes the style's `id`, `version` and `global_seed` into its fingerprint, because its random draws depend on them. Terrain doesn't: it is seeded by `ground.seed`, so a new style version keeps it.
 
 **Fingerprint inputs** (`fingerprint_inputs`; the fingerprint is the sha256 of the canonical JSON, with sorted keys and compact separators):
 
 - the stage name and its algorithm version;
-- the upstream stage fingerprints;
-- the lock entries for the stage's roles, sorted by `source_id`. `retrieved_at` and local asset paths are removed, so re-resolving the same versions or moving the cache invalidates nothing ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md), ADR 0028);
+- the upstream stage fingerprints. An `optional_upstream` stage counts only when it wrote a layer (ADR 0112);
+- the content of side tables that the stage reads from another stage (ADR 0134);
+- the lock entries for the stage's roles, sorted by `source_id`. `retrieved_at`, `native_res_m` and local asset paths are removed, so re-resolving the same versions or moving the cache invalidates nothing ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md), ADR 0028);
 - the stage's own `pipeline.yml` section, after the source profile's `pipeline:` overrides are merged in;
 - the AOI sha256 and the halo;
 - the grid fingerprint;
 - the style hash: the whole profile's sha256 for `consumes_style` stages, or the sha256 of only the listed top-level sections for stages that declare `style_sections`;
-- for stages that write GLBs: the *effective* `gltf` encoding (meshopt off if the library fails its self-test) and the metadata schema version (1.2.0), so a schema change rebuilds every GLB layer ([ADR 0046](decisions/0046-metadata-schema-1-2.md)).
+- for stages that write GLBs: the *effective* `gltf` encoding (meshopt off if the library fails its self-test) and the metadata schema version, so a schema change rebuilds every GLB layer ([ADR 0046](decisions/0046-metadata-schema-1-2.md));
+- for stages that write tilesets: the 3D Tiles version, when it is not the default (ADR 0087);
+- whatever a stage returns from `extra_fingerprint`, such as the versions of opt-in features (ADR 0054);
+- for the tiles stage: the software version (ADR 0051).
 
 The `runtime` section (worker count, default 8, capped at the CPU count) is not fingerprinted: it changes how a run executes, never what it produces.
 
@@ -2770,7 +2815,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 - **Facade group from the archetype** (optional, [ADR 0077](decisions/0077-archetype-facade-groups.md)): `building.facade_group_from_archetype` has a `map` (archetype → facade group) and an optional `min_confidence`.
   - It applies only to buildings whose mapped class gives no group (`other`); a mapped class keeps its group.
   - It is read from the base section only, since context rules match on the group.
-  - The Swiss (0.4.0) and Canterbury (0.13.0) styles map houses and apartments to residential, shop/office, mid-rise and towers to commercial, and industrial sheds and farm buildings to industrial, from confidence 0.5. Civic buildings, outbuildings and `unknown` stay `other`. The default style does not use it.
+  - The Swiss and Canterbury styles map houses and apartments to residential, shop/office, mid-rise and towers to commercial, and industrial sheds and farm buildings to industrial, from confidence 0.5. Civic buildings, outbuildings and `unknown` stay `other`. The default style does not use it.
 - **Building style pack** (optional, [ADR 0115](decisions/0115-building-style-packs.md)): `building.pack` is `{"id": "<pack id>", "min_confidence": <0-1, optional>}` and names a pack in `buildings/library/packs/` (e.g. `nzl-canterbury`). Only a style chosen with `--style` can name one (ADR 0079); no shipped style does.
   - **Loading:** the pack is loaded and validated with the style. An unknown or invalid pack fails style loading. Base section only: context rules cannot set it.
   - **Look list:** the list under the building's archetype, when its confidence reaches the threshold and the pack has one (the threshold is `building.pack.min_confidence`; without it `facade_group_from_archetype.min_confidence`; without either 0.5); else the list under its facade group (`residential`, `commercial`, `industrial`, `other`); else none. A look's `when` (the context-rule matcher) filters the list and the weights are renormalised; if no look matches, the whole list is used.
@@ -2786,11 +2831,13 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 
 | Profile | Version | Scope | Provisional | Notes |
 |---|---|---|---|---|
-| `default.json` | 1.16.0 | global | no | generic, no regional claims |
-| `canterbury.json` | 0.13.0 | NZ, NZ-CAN | yes | calibrated over Kaiapoi ([ADR 0027](decisions/0027-m10-canterbury-style.md)); rule `shelterbelt-conifers` ([ADR 0074](decisions/0074-tree-context-rules.md)); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
+| `default.json` | 1.17.0 | global | no | generic, no regional claims |
+| `canterbury.json` | 0.15.0 | NZ, NZ-CAN | yes | calibrated over Kaiapoi ([ADR 0027](decisions/0027-m10-canterbury-style.md)); rule `shelterbelt-conifers` ([ADR 0074](decisions/0074-tree-context-rules.md)); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
 | `switzerland.json` | 0.4.0 | CH, CH-ZH | yes | [ADR 0040](decisions/0040-zurich-poc.md); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
 | `luxembourg.json` | 0.1.1 | LU | yes | calibrated over Luxembourg City with the Swiss profile as the base ([ADR 0048](decisions/0048-luxembourg-style.md)) |
-| `sonoran.json` | 0.1.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
+| `sonoran.json` | 0.2.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
+| `eastern-ontario.json` | 0.2.0 | CA, CA-ON | yes | Ottawa |
+| `amazon.json` | 0.3.0 | BR | yes | the two Amazon sites, without LiDAR |
 
 #### Style calibration from open data (`stylecal`)
 
@@ -2874,7 +2921,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 
 - **Luxembourg heights:** they rest on EGM2008 as an approximation of NG95, about 0.20 m above the official separation (ADR 0042).
 - **Swiss absolute heights:** PROJ's results differ from swisstopo's REFRAME `lv95towgs84` heights by 0.08–0.22 m at Zurich points. Which one is right was not settled ([ADR 0039](decisions/0039-region-profiles.md)). Within a product this does not matter, because all inputs and the anchor use the same transform.
-- **Only some config is fingerprinted:** each stage's own `pipeline.yml` section, plus `gltf` for GLB writers. Top-level keys and unused sections (`geometric_error`, `budgets`) are not. The tiles stage fingerprints the lock entries of every credited role and the software version, because it copies the lock and attribution into the product and records the version as the manifest's `generator` ([ADR 0051](decisions/0051-tiles-stage-fingerprint.md)).
+- **Only some config is fingerprinted:** each stage's own `pipeline.yml` section, plus `gltf` for GLB writers. Other sections are not. The tiles stage fingerprints the lock entries of every credited role and the software version, because it copies the lock and attribution into the product and records the version as the manifest's `generator` ([ADR 0051](decisions/0051-tiles-stage-fingerprint.md)).
 - **Calibrated profiles are colour distributions only:** they cover one AOI and one survey date, under the survey's lighting, and are not materials. Facades, tree forms and road widths are not observed, and stay those of the base profile.
 - **Roofer is not reproducible:** builds are deterministic except for the buildings layer (roofer 1.0.0).
 
@@ -2935,3 +2982,97 @@ Every file is checked with val3dity. Each building gets `lod22_valid` and `lod12
 Scripts:
 - `scripts/install_citymodel_tools.sh` installs the QA tools;
 - `scripts/citydb_roundtrip.sh` does the 3DCityDB round trip.
+
+## 14. Context
+
+### Method
+The `context` stage labels the kind of place that each part of the AOI is ([ADR 0055](decisions/0055-context-layer.md)). Buildings and vegetation use the labels to choose looks and tree types. It draws nothing itself.
+
+1. **Units.** The AOI is divided twice: into 100 m cells aligned with the tiling grid, and into street blocks. The blocks are what remains when the AOI is cut along the street centrelines, without paths and tracks. Blocks under 500 m² are left out.
+2. **Metrics.** Each unit is measured from the footprints, the prepared DEM and DSM, roads, water and mapped land use: for example building coverage, median height, median footprint area and canopy cover. Building heights come from the DEM and DSM, because the buildings aren't built yet at this point ([ADR 0071](decisions/0071-context-before-buildings.md)).
+3. **Optional grids.** Where the profile has them, the stage also reads WorldCover land cover (ADR 0057), Local Climate Zones and forest type. The Local Climate Zones serve as a comparison, reported as `lcz_agreement`.
+4. **Labels.** Each label has a score from 0 to 1, made from sloping limits, so that a unit near a limit is a mixture and doesn't jump from one label to another. The scores are divided by their sum. If they are all very small, the unit is `unknown`.
+
+The labels are `compact_highrise`, `compact_midrise`, `compact_lowrise`, `open_midrise`, `open_lowrise`, `large_lowrise`, `sparse_built`, `green_open`, `woodland`, `agricultural`, `scrub_bare`, `water` and `paved_open`.
+
+A building or tree takes the label of the block that it stands in, or else of its cell (`context/lookup.py:labels_at`).
+
+### Parameters
+`config/pipeline.yml` → `context`:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `cell_m` | 100.0 | Size of the cells |
+| `block_min_area_m2` | 500.0 | Smallest street block |
+
+The limits behind the scores are constants in `context/labels.py`.
+
+### Outputs
+All are in the stage's work folder, not in the product: `context_cells` and `context_blocks` (GeoParquet and GeoPackage) with the metrics, the mixture (`p_<label>`), `label`, `label_2` and `confidence`; `context_report.md`; `context_sheet.png` with maps; and `context_qa.json`. `3dgeo-tiles analyze-context` runs the stages up to this one and copies the results out.
+
+### Limitations
+- The labels are this project's own. They resemble Local Climate Zones, but they are not the same.
+- They are only as good as the footprints and land use of the map data.
+
+## 15. Street furniture
+
+### Method
+The `furniture` stage runs only when the style has a `furniture` section ([ADR 0112](decisions/0112-street-furniture-and-kerbs.md)). No shipped style has one. Each part below is also a separate choice in that section.
+
+| Part | Placed | ADR |
+|---|---|---|
+| Mapped objects: lamps, poles, benches, bollards, bins, bus stops and more | Where OpenStreetMap has them, through Overture | 0112 |
+| `signs`: give-way and stop signs | Beside the road at the mapped point, facing the drivers | 0121 |
+| `signals`: traffic signals | One pole for each approach, with the model used in that country | 0122 |
+| `gates` | At mapped gates, across the path or road | 0125 |
+| `rule_lamps` | **By rule**, along streets with no mapped lamp nearby | 0112 |
+| `parked_cars` | **By rule**, in a share of the car-park bays and, as an option, in kerbside strips | 0116, 0134 |
+| `wires` | Between mapped poles that are joined by a mapped line | 0123 |
+
+- **Position.** An object mapped on the carriageway is moved to its edge. If that is further than `max_move_m`, it is dropped. Objects stand on the drawn terrain.
+- **Direction.** The mapped direction, if there is one. Otherwise an object faces the nearest street.
+- **Side of the road** comes from the region's `traffic_side`.
+- **Out of the way (ADR 0112, amendment of 29 December 2026).** A sign or signal never stands in a carriageway: it moves back along its own road, else outwards, and is left out when no place is clear. A lamp placed by rule keeps to the road side of a footpath. A bus shelter across the edge of a raised footpath moves off it when a clear place is within 3 m. Kerbside cars and parking strips keep `corner_clear_m` (6 m) clear of joining streets and `stop_clear_m` (6 m) of bus stops.
+- **Models** are plain shapes with flat colours, made in code (`furniture/models.py`) and stored once in the layer. The tiles place them with `EXT_mesh_gpu_instancing`. Some objects have a national version, chosen by the region's country (ADR 0124).
+- **Repeatable.** Each random choice depends only on the object's or the bay's id.
+
+[`styles/README.md`](../styles/README.md) explains every key.
+
+### Outputs
+One GLB for each L3 cell, the models in `assets/furniture/<version>/`, rows in the companion table, and `furniture_qa.json`. `reconstruction_method` begins with `mapped` or `rule` for each object.
+
+### Limitations
+- Mapped objects are only as complete as OpenStreetMap, which varies widely.
+- Objects placed by rule are plausible, not real. No parked car is an observation.
+- A bus shelter with no clear place within 3 m still stands across the edge of a raised footpath, and a sign or signal with no clear place is not drawn.
+- Wires are drawn only between two poles that are both mapped and placed. Lines on towers are left out.
+
+## 16. Ground cover
+
+### Method
+The `groundcover` stage places grass, tussock and similar tufts for close views, only when the style has a `groundcover` section ([ADR 0135](decisions/0135-grass-tufts-on-open-ground.md)). No shipped style has one.
+
+1. **Where.** The style lists plant models for each class of land, and for `water_edge`, a strip beside water. The tufts are placed in the mapped land of those classes, clear of buildings, streets, paths and water.
+2. **Placing.** Each plant has its own lattice with the spacing that the style gives, starting at the origin of the map projection. A hash of the lattice cell decides whether a tuft stands there, where in the cell, how it is turned and how big it is. So a tuft's place doesn't depend on the tile or the AOI. `clump` sets the pattern: `single`, `grid`, `drift` or `group`.
+3. **Tall plants** such as toetoe and harakeke are kept away from carriageways and junctions.
+4. **Limits.** The numbers of tufts and triangles in a tile, and of tufts in the product, are capped. Where there are too many, the tufts are thinned.
+5. **Levels.** An L3 tile holds the tall plants and a small share of the others. The rest are in L5 tiles, 64 m wide, which load only near the viewer.
+
+### Parameters
+In the style, under `groundcover.tufts`:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `by_land` | required | For each class of land: `model`, `spacing_m`, `weight` and `clump` |
+| `flowering_share` | none | Share of a plant's tufts that are drawn in flower |
+| `max_per_tile`, `max_per_site`, `max_triangles_per_tile` | 400, 60,000, 12,000 | Limits |
+| `clear_m`, `tall_clear_m`, `junction_clear_m` | 0.4, 1.5, 12 | Clear distances in metres |
+| `water_edge_m` | 3 | Width of the strip beside water |
+| `far_share` | 0.1 | Share of low tufts in the L3 tile |
+| `scale` | 0.8 to 1.2 | Smallest and largest size against the model |
+
+### Outputs
+GLBs at L3 and L5, the models used in `assets/groundcover/<version>/`, and `groundcover_qa.json`. The companion table has one row for each combination of tile, land class and model, with its tufts as a multipoint.
+
+### Limitations
+Every tuft is placed by rule. None is an observation, and the mapped land class may be coarse or out of date.

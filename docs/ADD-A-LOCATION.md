@@ -1,144 +1,313 @@
-# Add your own location
+# Build your own area
 
-The work depends on what already exists for your area. Find your case below.
+This guide is for building a site of your own. If you haven't installed the software yet, or want to see one build work first, start with [GETTING-STARTED.md](GETTING-STARTED.md).
+
+How much work it takes depends on the data that exists for your area:
 
 | Case | Example | What you write | Effort |
 |---|---|---|---|
-| **A. Inside an existing profile's area** | Another suburb of Christchurch | An AOI GeoJSON | Minutes |
-| **B. A new area in a supported region** | Dunedin (NZ), Bern (CH) | An AOI, 3–4 source descriptors, a profile | 1–2 hours |
-| **C. A new country with open LiDAR** | Denmark, the Netherlands | All of B, plus a region profile and a tiling grid; perhaps an adapter | 1–3 days |
-| **D. No open LiDAR** | Most of the world | Not supported yet (plan M14) | — |
+| **[A. Inside a shipped profile's area](#a-inside-a-shipped-profiles-area)** | Another suburb of Christchurch | An area file | Minutes |
+| **[B. A new area in a supported region](#b-a-new-area-in-a-supported-region)** | Dunedin (NZ), Bern (CH) | An area file, 3–4 source descriptors, a profile | 1–2 hours |
+| **[C. A new country or map zone](#c-a-new-country-or-map-zone)** | Denmark, the Netherlands | All of B, plus a region profile and a tiling grid; perhaps an adapter | 1–3 days |
+| **[D. No LiDAR, or LiDAR for only part of the area](#d-no-lidar-or-only-some)** | Much of the world | As B, with global sources in place of the missing ones | As B, or as C in a new region |
 
-Nothing in the pipeline assumes a country (ADR 0079). Every source profile names its **region**, which fixes the CRS, the height system and the geoid. The supported regions are listed in `config/regions/`:
+## Your area
 
-| Region | Country | CRS | Heights |
+Draw one polygon in longitude and latitude, for example in QGIS or at geojson.io, and save it as GeoJSON. We call this file the AOI (area of interest).
+
+- **One polygon only.** A multi-polygon, or a file with several features, is refused.
+- **Size:** most sites so far are 3–50 km². Build time and disk use grow with the area.
+- **Don't edit the file after `acquire`.** The source lock records its checksum, so even saving it again unchanged can mean running `acquire` again.
+- **Name it with `--aoi-id`:** lower-case letters, digits, `-` and `_`. The name is used for the work folder and the product folder. Without it, the profile's own name is used, so two areas built with one profile would overwrite each other's `latest.json`. Give the same `--aoi-id` to every command.
+
+## A. Inside a shipped profile's area
+
+The example is Riccarton, a suburb of Christchurch. To try it, save this as `riccarton.geojson`:
+
+```json
+{"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [[
+  [172.590, -43.535], [172.605, -43.535], [172.605, -43.527], [172.590, -43.527], [172.590, -43.535]
+]]}}
+```
+
+It uses the New Zealand geoid grid. If you haven't fetched it, run `pixi run fetch-geoid --region nz` first.
+
+**1. Choose a profile.** Each file in `config/sources/profiles/` starts with a comment or description that says what it covers.
+
+**2. Check that the data covers your area:**
+
+```bash
+pixi run 3dgeo-tiles sources check --aoi riccarton.geojson \
+    --profile config/sources/profiles/nz-christchurch.yml --aoi-id riccarton
+```
+
+```text
+| Source | Role | Version | Assets | Coverage |
+|---|---|---|---|---|
+| `linz.elevation.christchurch_2020-2021_dem_1m` | dem | `01HQREEBV79GH7Y7YGR103KRGT` | 1 | 100.00% |
+| `linz.imagery.christchurch_2020-2021_0.075m` | imagery | `01GSY1N10TQEPGS0MK8G1TVJZK` | 21 | 100.00% |
+| `opentopography.nz20_canterbury` | lidar | `NZ20_Canterbury` | 8 | 100.00% |
+| `overture.buildings` | buildings | `2026-12-16.0` | 1 | n/a |
+...
+Skipped optional sources:
+
+- `linz.parcels`: MissingCredentialError: LINZ_DATA_SERVICE_API_KEY is not set
+```
+
+It writes no lock and doesn't fetch the LiDAR or imagery, though it may download small index files.
+
+- A required source that covers too little stops the command. Choose another profile or a smaller area.
+- `n/a` means that the source publishes no footprint. Overture Maps is global.
+- A skipped optional source is not a problem. This one needs a key.
+- A source with the `url_cog` adapter always shows 100%. Check the extent of such an image yourself.
+
+**3. Download, build and look:**
+
+```bash
+pixi run 3dgeo-tiles acquire --aoi riccarton.geojson \
+    --profile config/sources/profiles/nz-christchurch.yml --aoi-id riccarton
+pixi run 3dgeo-tiles build --aoi riccarton.geojson \
+    --profile config/sources/profiles/nz-christchurch.yml --aoi-id riccarton --output build/
+pixi run 3dgeo-tiles serve build/riccarton
+```
+
+For this area of 1.1 km², `acquire` downloads about 300 MB in two minutes. The build takes about four minutes with four workers, and gives 1,636 buildings and 4,421 trees. The last line should end with `(QA pass); latest.json updated`.
+
+Then [check the result](#check-the-result).
+
+**Build it again** with the same `build` command. It uses the lock that `acquire` wrote, so the sources stay the same. Don't repeat `acquire` unless you want newer data: without `--lock`, it looks up the latest versions and rewrites the lock.
+
+## B. A new area in a supported region
+
+A **region** fixes the map projection, the height system and the geoid grid. No region is assumed: every source profile names one. Fetch its geoid grid once, with `pixi run fetch-geoid --region <id>`.
+
+| Region | Where | Map projection | Heights |
 |---|---|---|---|
 | `nz` | New Zealand | NZTM2000 | NZVD2016 |
 | `ch` | Switzerland | LV95 | LN02 |
+| `ch-utm32` | Across the Swiss, French and German border at Basel | UTM 32N | EGM2008 |
 | `lu` | Luxembourg | LUREF | NG95 |
 | `us-utm12` | United States, UTM zone 12 (Arizona) | NAD83(2011) / UTM 12N | NAVD88 |
+| `us-utm18` | United States, UTM zone 18 (Vermont) | NAD83(2011) / UTM 18N | NAVD88 |
+| `ca-utm18` | Canada, UTM zone 18 (Ottawa) | NAD83(CSRS) / UTM 18N | CGVD2013 |
+| `br-utm20` | Brazil, UTM zone 20 south | SIRGAS 2000 / UTM 20S | EGM2008 |
+| `br-utm21` | Brazil, UTM zone 21 south | SIRGAS 2000 / UTM 21S | EGM2008 |
 
-## Before you start
-- Run `pixi install`, `pixi run node-install` and `pixi run install-roofer` once.
-- Fetch your region's geoid grid once: `pixi run fetch-geoid --region <id>`.
-- `pixi run doctor` checks the grids you have fetched.
+**1. Find the data.** You need LiDAR, a ground model (DEM) and aerial imagery. A surface model (DSM) helps, and is made from the LiDAR if there is none.
+- **New Zealand:** LINZ lists its [elevation](https://nz-elevation.s3.ap-southeast-2.amazonaws.com/catalog.json) and [imagery](https://nz-imagery.s3.ap-southeast-2.amazonaws.com/catalog.json) collections. The point clouds are on OpenTopography.
+- **Switzerland:** the swisstopo descriptors already cover the whole country, so you need only a profile. The building register `bfs.gwr_zh` covers canton Zurich only.
+- **United States:** USGS 3DEP projects for LiDAR and ground models, and NAIP for imagery.
+- **Elsewhere:** the [data availability reference](reference/README.md) lists open LiDAR and imagery by country.
 
-## Your AOI
-- Draw a polygon in CRS84 (longitude and latitude), for example in QGIS or geojson.io. Save it as GeoJSON, a `Feature` or a one-feature `FeatureCollection`.
-- **Size:** most sites so far are 5–20 km². Build time and disk grow with the area.
-- **Naming:** give each AOI its own `--aoi-id`: lower-case letters, digits, `-` and `_`. It names the work folder (`$THREEDGEO_DATA_DIR/work/<aoi_id>`) and the product folder (`build/<aoi_id>`). Without it, the profile's `aoi_id` is used, so two AOIs built with one profile would share folders. The second would then replace the first's `latest.json`.
+Use one survey for the LiDAR, the ground model and the surface model. Where you can, take imagery from the same season.
 
-## A. Inside an existing profile's area
-1. Find a profile that covers your AOI.
-   - In `config/sources/profiles/`, the comment at the top of each file says what it covers.
-   - Or, with the service API running, `GET /api/v1/sources?bbox=minlon,minlat,maxlon,maxlat` lists the profiles that cover a box (`docs/API.md`).
-2. Check coverage before downloading anything:
-   ```bash
-   pixi run 3dgeo-tiles sources check --aoi my-aoi.geojson \
-       --profile config/sources/profiles/nz-christchurch.yml --aoi-id riccarton
-   ```
-   It prints each source's coverage of the AOI. A required source below its `min_coverage` stops the run, so choose another profile or a smaller AOI.
-3. Download, then build:
-   ```bash
-   pixi run 3dgeo-tiles acquire --aoi my-aoi.geojson \
-       --profile config/sources/profiles/nz-christchurch.yml --aoi-id riccarton
-   pixi run 3dgeo-tiles build --aoi my-aoi.geojson \
-       --profile config/sources/profiles/nz-christchurch.yml --aoi-id riccarton \
-       --style styles/canterbury.json --output build/
-   pixi run 3dgeo-tiles serve build/riccarton
-   ```
-   - **Style:** styles are opt-in. Without `--style` you get `styles/default.json`; the regional ones are listed in `styles/`. A style can also name a regional building style pack; see `docs/ADD-A-STYLE-PACK.md`.
-   - **Repeat a build:** pass `--lock $THREEDGEO_DATA_DIR/work/riccarton/resolve/source_lock.json` to `acquire` and `build`.
+**2. Describe each source** in `config/sources/defaults.yml`. Copy a neighbour's entry, then change the `id`, `title`, `attribution` and URLs. This is the ground model for Christchurch:
 
-## B. A new area in a supported region
-Each survey area has its own LiDAR, DEM, DSM and imagery collections. Copy the descriptors of a neighbouring site and change them.
+```yaml
+- id: linz.elevation.christchurch_2020-2021_dem_1m
+  adapter: stac_static
+  role: dem
+  native_res_m: 1.0
+  title: "Canterbury - Christchurch LiDAR 1m DEM (2020-2021)"
+  crs: EPSG:2193
+  vertical_crs: EPSG:7839
+  licence: CC-BY-4.0
+  attribution: "... via Toitū Te Whenua LINZ, CC BY 4.0"
+  params:
+    collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021/dem_1m/2193/collection.json
+    sheet_scale: 10000
+    asset_key: visual
+    download: true
+    min_coverage: 0.99
+```
 
-1. **Find the collections.**
-   - **NZ:** LINZ publishes elevation and imagery as static STAC catalogues:
-     - <https://nz-elevation.s3.ap-southeast-2.amazonaws.com/catalog.json>
-     - <https://nz-imagery.s3.ap-southeast-2.amazonaws.com/catalog.json>
+| Field | Meaning |
+|---|---|
+| `adapter` | How the data is fetched. `config/sources/schema.json` lists the choices. |
+| `role` | What the data is used for, such as `lidar`, `dem`, `dsm` or `imagery` |
+| `native_res_m` | On a `dem`: the grid spacing of the original data, in metres. Without it, street widths are not measured from the ground and the build uses standard widths. |
+| `licence`, `attribution` | Copy them from the provider's page. They go into every product. If the licence restricts use, see `licence_terms` in `schema.json`. |
+| `min_coverage` | The share of your area that the source must cover |
+| `required: false` | Carry on without this source if it isn't available |
 
-     The point clouds are on OpenTopography (`https://opentopography.s3.sdsc.edu/pc-bulk/<collection>/`).
-   - **Switzerland:** the swisstopo descriptors (LiDAR, DEM, DSM and imagery from the STAC API, and swissBUILDINGS3D) cover the whole country, so a new Swiss site needs only a profile and an AOI. The building register `bfs.gwr_zh` covers canton Zurich only.
-   - **US:** USGS 3DEP projects.
-2. **Write the descriptors** in `config/sources/defaults.yml`, one per collection, copying a neighbour's.
+**3. Write a profile,** `config/sources/profiles/<region>-<site>.yml`:
 
-   Example: the Christchurch DEM.
+```yaml
+id: nz-dunedin
+description: Dunedin central
+aoi_id: dunedin-central
+region: nz
+halo_m: 50               # data is read this far beyond the edge, so that the edge is right
+sources:
+  - opentopography.<your lidar>
+  - linz.elevation.<your dem>
+  - linz.elevation.<your dsm>
+  - linz.imagery.<your imagery>
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.nzgeoid2016
+```
+
+The Overture and `esa.worldcover_2021` sources work anywhere. A profile may also have:
+- `overrides:` to change a descriptor for this site only;
+- `pipeline:` to change a build setting from `config/pipeline.yml` for this site only.
+
+**4. Build it** as in case A: `sources check`, then `acquire`, then `build`.
+
+**Files you already have.** To use a local file in place of a download, change that source's adapter to `local_file` and give its path. [`examples/kaiapoi-small.yml`](examples/kaiapoi-small.yml) does this for every source. For a change that only your machine needs, use `config/sources/user.yml`, which git ignores; `user.example.yml` shows the form. Every source named there must be in the profile you build, or the command stops.
+
+**A worked example** is Porirua: `aois/porirua.geojson` and `nz-porirua.yml`. It needed four descriptors and a profile, and nothing else.
+
+## C. A new country or map zone
+
+This is developer work. Read [ADR 0039](decisions/0039-region-profiles.md) on regions first, then [ADR 0042](decisions/0042-luxembourg-official-buildings.md) (Luxembourg) or [ADR 0065](decisions/0065-us-region-and-tucson.md) (United States) as an example. A country that uses UTM needs one region for each zone.
+
+**1. The region profile,** `config/regions/<id>.yml`. Copy an existing one and set every field:
+
+| Field | Value |
+|---|---|
+| `id` | The file name without `.yml` |
+| `country` | Two-letter ISO code. It also chooses the models for signs and signals. |
+| `horizontal_crs`, `horizontal_name` | The map projection: EPSG code and name |
+| `vertical_crs`, `vertical_name` | The height system: EPSG code and name |
+| `geoid_grid`, `geoid_sha256` | The geoid grid file in PROJ-data, and its checksum |
+| `geoid_operation` | `proj` if PROJ can convert the two systems together with the grid, otherwise `compose` |
+| `check_point`, `separation_range` | A point in the country, and the range that the geoid separation must fall in there. Measure it; don't guess. The build stops if it is outside. |
+| `grid` | The tiling grid file from step 2 |
+| `traffic_side` | `left` or `right`. Always set it: a missing value means `left`, with no warning. |
+
+**2. The tiling grid,** `config/tiling/<country>-<projection>-quadtree.yml`. Copy one, then change `id`, `crs` and `tile_id_format`.
+
+**3. The geoid source.** Add a `proj.<name>` entry to `defaults.yml`, unless one exists for the same grid. List it in your profile. Then run `pixi run fetch-geoid --region <id>` and `pixi run doctor`.
+
+**4. Descriptors and a profile,** as in case B. If the national portal works like none of the existing adapters, it needs a new one in `three_dgeo_tiles/sources/`.
+
+**5. A test** like `packages/core/tests/unit/test_br_region.py`, and an ADR that records what you checked.
+
+**6. Check the heights** in the finished product against a published benchmark. An error of a few metres here is usually a mistake in the height system.
+
+## D. No LiDAR, or only some
+
+Where there is no LiDAR, the pipeline can model the ground and the trees from two global datasets: the Copernicus 30 m surface model (GLO-30) and the Meta/WRI 1 m canopy heights ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md)).
+
+**What to expect.** This is much less accurate than LiDAR.
+- **Ground:** checked against LiDAR under forest at the two Amazon test sites, the median error was +3.4 m at one and −2.8 m at the other, with an RMSE of 6.5 m and 7.7 m.
+- **Trees:** tall forest comes out too low.
+- **Buildings:** a 30 m surface model can't show a building, so heights and roof shapes are estimated from the building's neighbours or its style.
+- **Labels:** heights measured on the modelled data have the `height_source` value `model`, so a user of the product can tell.
+
+### A site with no LiDAR
+
+Copy a shipped example: `br-tapajos.yml` for forest, or the modelled sources of `ch-basel-tripoint.yml` for a town.
+
+1. **Three modelled sources** in `defaults.yml`, with the adapter `modelled_terrain`. They have the roles `dem`, `dsm` and `lidar`, and the `output` values `dtm`, `dsm` and `points`. Copy the three `model.tap_a03_...` entries. Change `crs` to your region's projection, and the two URLs to the tiles that hold your area:
+   - `dsm_url`: GLO-30 tiles are named by the latitude and longitude of their south-west corner, for example `Copernicus_DSM_COG_10_S04_00_W055_00_DEM`.
+   - `chm_url`: canopy-height tiles are named by zoom-9 quadkey, for example `210110201.tif`.
+
+   Keep the Copernicus notice in `attribution`; its licence requires it.
+2. **Imagery:** a cloud-free Sentinel-2 true-colour scene, with the adapter `url_cog`. Copy `copernicus.sentinel2_tci_21mys_20240714`.
+3. **A region whose heights are EGM2008,** the height system of GLO-30: today `br-utm20`, `br-utm21` or `ch-utm32`. Elsewhere, add one as in case C.
+4. **The profile,** with the Overture sources, `proj.egm2008` and these settings:
    ```yaml
-   - id: linz.elevation.christchurch_2020-2021_dem_1m
-     adapter: stac_static
-     role: dem
-     title: "Canterbury - Christchurch LiDAR 1m DEM (2020-2021)"
-     crs: EPSG:2193
-     vertical_crs: EPSG:7839
-     licence: CC-BY-4.0
-     attribution: "... via Toitū Te Whenua LINZ, CC BY 4.0"
-     params:
-       collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021/dem_1m/2193/collection.json
-       sheet_scale: 10000
-       asset_key: visual
-       download: true
-       min_coverage: 0.99
+   pipeline:
+     prepare:
+       ortho: {res_m: 2.0}                 # 10 m imagery needs no finer image
+     buildings:
+       unobserved: {mode: procedural}      # estimate buildings instead of leaving them out
    ```
-   - **Fields to change:** `id`, `title`, `attribution` and the URLs. Copy the licence and attribution text from the provider's page.
-   - **Same epoch:** use one survey for the LiDAR, the DEM and the DSM. Where you can, take imagery from the same season.
-   - **Local overrides:** edits that only you need go in `config/sources/user.yml` (git-ignored), for example a `local_file` copy for offline work.
-3. **Write a profile** in `config/sources/profiles/<region>-<site>.yml`. Copy a neighbour's, and keep `region:`.
+   Without `mode: procedural`, buildings that the data can't show are left out. `br-tapajos.yml` has further settings for closed forest.
+
+### A site with LiDAR for part of the area
+
+A profile may list one measured and one modelled source for each of `lidar`, `dem` and `dsm`. The measured source is used where it has data, and the modelled one fills the rest ([ADR 0145](decisions/0145-partial-lidar-mosaic.md)). `ch-basel-tripoint.yml` is the example: Swiss LiDAR on the Swiss side, modelled data in France and Germany.
+
+1. List the modelled sources as above, and the measured ones beside them. If you list both kinds of `lidar`, list both kinds of `dem` too.
+2. Lower the coverage that the measured sources must have:
    ```yaml
-   id: nz-dunedin
-   description: Dunedin central
-   aoi_id: dunedin-central
-   region: nz          # required: no region is assumed
-   halo_m: 50
-   sources:
-     - opentopography.<your lidar>
-     - linz.elevation.<your dem>
-     - linz.elevation.<your dsm>
-     - linz.imagery.<your imagery>
-     - overture.buildings
-     - overture.transportation
-     - overture.water
-     - proj.nzgeoid2016
+   overrides:
+     swisstopo.swisssurface3d: {params: {min_coverage: 0.2}}
    ```
-   The global sources (Overture, ESA WorldCover, Sentinel-2, LCZ) work anywhere. Copy the optional ones from a neighbouring profile.
-4. **Build:** run `sources check`, then `acquire` and `build`, as in case A.
+3. Fetch the geoid grids of both height systems. Basel needs `fetch-geoid --region ch-utm32` and `fetch-geoid --region ch`, and both `proj.` sources in the profile.
 
-**Worked example: Porirua** (`aois/porirua.geojson`, `nz-porirua`). No existing profile covered it, so it needed the four Porirua descriptors (NZ23_Porirua LiDAR, the 2023 DEM and DSM, the 2025 0.075 m imagery; found in the LINZ STAC catalogues and OpenTopography) and a profile copied from Southland's. Nothing else changed.
+The two ground models are blended over 50 m where they meet. If they differ there by more than 5 m (the median), the build stops, because that usually means a wrong height system.
 
-## C. A new country with open LiDAR
-This is developer work. The Swiss, Luxembourg and US regions each took one to three days, fixes included. Read ADR 0039 (regions), then ADR 0042 (Luxembourg) and ADR 0065 (US) as worked examples.
+## Choose a style
 
-1. **Region profile:** `config/regions/<id>.yml`.
-   - The national CRS and height system (EPSG codes).
-   - The geoid grid PROJ uses, with its sha256.
-   - `geoid_operation`:
-     - `proj` when PROJ has a grid-based transformation for the compound CRS;
-     - `compose` when it does not (Luxembourg).
-   - A check point in the country and the expected separation range there. Measure them; don't guess them.
-   - `traffic_side` and the tiling grid.
+Data gives the shapes. A style gives the look: wall and roof colours, windows, road surfaces and tree forms. Choose one with `--style`:
 
-   Countries that use UTM need one region per zone (`us-utm12`).
-2. **Tiling grid:** `config/tiling/<cc>-<crs>-quadtree.yml`, a copy of an existing one in the new CRS. The ID prefix rule is ISO country code, CRS name, `q`.
-3. **Descriptors and a profile,** as in case B.
-   - The 14 adapters cover STAC APIs, static STAC, bulk tile indexes, EPT, USGS TNM, udata portals, 3D Tiles, WFS and plain files.
-   - A national portal of another kind needs a new adapter in `three_dgeo_tiles/sources/` with unit tests.
-4. **Style (optional):** `pixi run 3dgeo-tiles style-calibrate` measures roof, road, tree and water colours from your orthophoto and writes a provisional style. Facades and tree forms are written by hand.
-5. **Check:** build, then check the result.
-   - The QA report must pass.
-   - Compare the terrain heights with a published benchmark or the national DEM.
-   - Open the viewer and look at it. Record what you find in an ADR.
+| Option | Result |
+|---|---|
+| None | `styles/default.json`, a neutral look for anywhere |
+| `--style styles/canterbury.json` | A regional style. The folder also has `switzerland`, `luxembourg`, `sonoran`, `eastern-ontario` and `amazon`. |
+| `--style auto` | Each building takes the building style pack for the place it stands in, found from OpenStreetMap boundaries ([ADR 0144](decisions/0144-style-auto.md)). Everything else is as in the default style. |
+| `--style auto-naturalearth` | The same, with Natural Earth boundaries |
 
-## D. No open LiDAR
-Not yet. `prepare` needs a LiDAR point cloud and a DEM: they give the building heights, the vegetation and the terrain checks. A fallback is planned (plan M14):
-- the Copernicus GLO-30 DEM;
-- canopy height from a global model;
-- building heights or storeys from Overture;
-- colour from Sentinel-2.
+**Give `--style auto` to `acquire` as well as `build`,** because it needs the boundary data:
 
-Until then, an area without LiDAR can't be built.
+```bash
+pixi run 3dgeo-tiles acquire --style auto --aoi ... --profile ... --aoi-id ...
+pixi run 3dgeo-tiles build --style auto --aoi ... --profile ... --aoi-id ... --output build/
+```
+
+If you have already run `acquire` without it, add only the boundaries:
+
+```bash
+pixi run 3dgeo-tiles acquire --only osm.boundaries --style auto --aoi ... --profile ... --aoi-id ...
+```
+
+On the Kaiapoi sample, all 51 buildings then take the `nzl-canterbury` pack.
+
+**To make a style** from your own imagery, `style-calibrate` measures roof, road, tree and water colours and writes a draft. Run it after `acquire`:
+
+```bash
+pixi run 3dgeo-tiles style-calibrate --aoi my-area.geojson --aoi-id my-area \
+    --id my-region --scope NZ --description "Trial style for my region" \
+    --out styles/my-region.json
+```
+
+**Always give `--id` and `--out`.** Their defaults are the Canterbury style, so without them the command overwrites `styles/canterbury.json`. For building style packs, see [ADD-A-STYLE-PACK.md](ADD-A-STYLE-PACK.md).
+
+## Check the result
+
+**1. Read the last line of the build.**
+- `published ... (QA pass); latest.json updated` means that the product passed.
+- `QA blockers, latest.json not updated: ...` means that it did not. The product and its report are still written, but `serve build/<aoi_id>` goes on showing the previous product. To see the new one, serve its own folder.
+
+**2. Read `qa/qa-report.md`** in the product folder. Any of these blocks a product:
+
+| Check | Limit |
+|---|---|
+| Ground against LiDAR ground points within 1 m of it, RMSE | 0.15 m |
+| The same, 95th percentile | 0.35 m |
+| LiDAR ground points more than 1 m from the ground surface | 1% |
+| Buildings over 30 m² with a measured roof shape (LoD2.2) | Fails below 70%; warns below 80% |
+| Measured roofs against the surface model, median difference | 0.5 m (official 3D buildings: 1.0 m) |
+| Height conversion, checked at the centre of the area | 0.15 m |
+| Terrain area against your area | 0.5% |
+| Roads that overlap each other or sink into the ground | None |
+| 3D Tiles validator errors | None |
+| Sources, licences and feature records | All present and matching |
+| Time, memory, disk or file size | More than twice the budget |
+
+- **The time, disk and product-size budgets** are 2 hours, 30 GB and 1.5 GB for 5.28 km², and grow with the area above that.
+- **With any modelled source,** the first five checks are for information only, across the whole product. A pass then says little about accuracy.
+- **What QA can't tell you:** heights are compared with the LiDAR they were made from, not with an independent survey.
+
+**3. Look at it in the viewer.** Check that buildings sit on the ground, roads follow the terrain, and trees and houses are where the imagery shows them.
 
 ## When something goes wrong
-- **`profile ... has no region:`**: add `region: <id>` to the profile. Since 0.16.0, no region is assumed.
-- **`no geoid grid`**: run `pixi run fetch-geoid --region <id>`.
-- **A required source below `min_coverage`**: the AOI runs past the survey's edge. Shrink the AOI or choose another survey.
-- **`--aoi-id ... does not match the lock's AOI`**: the lock was made for another AOI. Run `acquire` with the same `--aoi-id` first.
+
+| Message | What to do |
+|---|---|
+| `profile ... has no region:` | Add `region: <id>` to the profile. |
+| `no geoid grid` | Run `pixi run fetch-geoid --region <id>`. |
+| A required source is below its coverage | Your area runs past the edge of the survey. Shrink it, choose another survey, or see [case D](#d-no-lidar-or-only-some). |
+| `AOI must be a single Polygon` | Save one polygon, not a multi-polygon. |
+| The AOI doesn't match the lock | The AOI file or the `--aoi-id` has changed. Run `acquire` again with the same `--aoi-id`. |
+| `--style auto needs the osm.boundaries source in the lock` | Run the `--only osm.boundaries` command in [Choose a style](#choose-a-style). |
+| `lock has more than one observed source with role ...` | List one measured source for each role. Only `lidar`, `dem` and `dsm` may also have a modelled one. |
+| `another run holds .../.lock` | Another command is working on the same `--aoi-id`. Wait for it to finish. |

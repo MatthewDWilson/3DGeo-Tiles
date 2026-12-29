@@ -2,6 +2,73 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.41.0]
+
+- **Batch D: 12 new models for six of the most-tagged genera without one** (OSM tag survey, ranks 101-121). Each genus has a medium and a small model, and all are within budget:
+
+  | Genus | Medium cover | Small cover | Target |
+  |---|---|---|---|
+  | *Diospyros* (persimmon) | 0.87 | 0.96 | 0.85 |
+  | *Lagunaria* (Norfolk Island hibiscus) | 0.86 | 0.94 | 0.85 |
+  | *Broussonetia* (paper mulberry) | 0.91 | 0.90 | 0.85 |
+  | *Handroanthus* and *Tabebuia* (ipê, pink poui) | 0.84 | 0.89 | 0.78, a sourced open crown |
+  | *Angophora* (*A. costata*; small *A. hispida*) | 0.80 | 0.94 | 0.78, a sourced open crown |
+  | *Toona* (Chinese toon) | 0.79 | 0.93 | 0.78, a sourced half-open crown |
+
+  - **Cards:** leaf cards are herbarium sheets: Naturalis, RBGE and NSW (CC0, and CC BY 4.0 for *A. hispida*), each at most 50% over true size. Barks are CC0, CC BY or public domain.
+  - **Persimmon:** carries 30 fruit (`fruit_persimmon`).
+  - **Taxa 1.30.0:**
+    - 41 species fixes for synonyms and inventory spellings, checked against the GBIF Backbone (for example *Lagunaria patersonii*, old *Tabebuia* names, *Cedrela sinensis*);
+    - *Lagunaria* becomes `broad_round`;
+    - *Handroanthus* and *Tabebuia* become evergreen, with a dry-season bare spell;
+    - a species rule for *Angophora hispida* (`small_multistem`).
+  - **Phenology profiles 1.9.0:** `diospyros` gives autumn colour, and fruit from solstice +100 to +177. `handroanthus` gives the dry-season bare spell.
+- **The default licence string for exported models** now reads "textures: see their own credits" instead of "textures generated here". Many of them use photo textures, and their credits were already right. The jacaranda keeps its own string. Only that field of `library.json` changes for existing models.
+- **Batch A rework: fuller crowns for the six genera of 27 December.** Their leaf cards were too sparse or too small, so the crowns read as twigs. The rework has new cards, more cards per twig and fewer triangles in the finest branches. Shapes and budgets are unchanged.
+  - **Cards:**
+    - *Zelkova*: Naturalis L.3986576, CC0, a vigorous leafy shoot, alpha fill 0.34.
+    - *Koelreuteria*: RBGE E01358452, CC0.
+    - *Styphnolobium*: the existing sheet refit to the card (`fit: bottom`).
+    - Each card is drawn at most 50% over the leaves' true size, measured from the sheet's ruler.
+  - **Cover** (row envelope, target 0.85), medium / small:
+
+    | Genus | Medium | Small |
+    |---|---|---|
+    | *Koelreuteria* | 0.87 | 0.93 |
+    | *Chamaecyparis* | 0.88 | 0.91 (unchanged) |
+    | *Styphnolobium* | 0.87 | 0.89 |
+    | *Zelkova* | 0.76 (was 0.42) | 0.92 |
+    | *Cinnamomum* | 0.80 | 0.86 |
+    | *Persea* | 0.76 | 0.87 |
+
+    The three mediums below 0.85 are the best reached within the budget and the card limit.
+- `make_textures.py`: cards can be fitted to the frame (`fit: bottom`), and the minimum blob area can be set for herbarium sheets (`min_area`).
+- `library_build.py` builds each model with `build_model`, as the vegetation stage does, so a `foliage_normals` entry is applied and checked there too. The output is unchanged.
+- **Small fixes:** the ʻōhiʻa catalogue entry moves inside `models`, where the checks see it. Six texture licences read "CC0 1.0" like the rest.
+- **Autumn and winter forms for the five deciduous shrubs** (owner, hub #65, 28 Dec 2026: "Yes, this is good [...] Please go ahead with the PR and merge."): bush rose, *Rosa rugosa*, mophead and panicle hydrangea and guelder rose, with their low versions. The leaves colour and fall by the plant's profile. Bare twigs stand inside the leaves all year and show when they have gone, and the hydrangeas keep some dead heads.
+- **Fuller shrubs when they stand alone** (same approval). Fourteen of the 22 shrubs showed a smooth dark core with leaves stuck on and some flowers in the air: ten evergreens, and all the deciduous ones but the bush rose. They now have:
+  - back faces on the leaf cards of the upper crown, so the far side shows;
+  - an uneven core in the plant's own leaf colours, lit like the crown;
+  - flowers set further into the leaves.
+- **Triangles:** bush rose 592 to 616, hydrangea 1,060 to 1,160, panicle hydrangea 512 to 636, rugosa rose 744 to 872, guelder rose 972 to 1,278, and the ten evergreens from 540–868 to 674–1,106. Low versions stay at 300 or fewer. Heights are unchanged, and footprint radii change by 2 cm at most.
+- **Catalogue:** the first fifteen tufts now have entries (the checks passed them over until now), and the shrubs' texture lists are complete.
+- The lavenders, the clipped balls, the agaves, the aloe, the grasses and every tree model are unchanged.
+
+## [1.40.0]
+
+- **Autumn and winter forms for the five deciduous shrubs** (owner, hub #65, 28 Dec 2026: "Yes, this is good [...] Please go ahead with the PR and merge."): bush rose, *Rosa rugosa*, mophead and panicle hydrangea and guelder rose, with their low versions. The leaves colour and fall by the plant's profile. Bare twigs stand inside the leaves all year and show when they have gone, and the hydrangeas keep some dead heads.
+- **Fuller shrubs when they stand alone** (same approval). Fourteen of the 22 shrubs showed a smooth dark core with leaves stuck on and some flowers in the air: ten evergreens, and all the deciduous ones but the bush rose. They now have:
+  - back faces on the leaf cards of the upper crown, so the far side shows;
+  - an uneven core in the plant's own leaf colours, lit like the crown;
+  - flowers set further into the leaves.
+- **Triangles:** bush rose 592 to 616, hydrangea 1,060 to 1,160, panicle hydrangea 512 to 636, rugosa rose 744 to 872, guelder rose 972 to 1,278, and the ten evergreens from 540–868 to 674–1,106. Low versions stay at 300 or fewer. Heights are unchanged, and footprint radii change by 2 cm at most.
+- **Catalogue:** the first fifteen tufts now have entries (the checks passed them over until now), and the shrubs' texture lists are complete.
+- The lavenders, the clipped balls, the agaves, the aloe, the grasses and every tree model are unchanged.
+
+## [1.39.0]
+
+- **No more dashes above the first fifteen grass tufts** (owner, hub #65, 28 Dec 2026, from before and after pictures). Textures repeat, so a card that reached the very top of its image showed the image's opaque foot as thin dashes in the air above the plant. These cards now stop 2% short, as the newer grasses' already did. Only the texture coordinates of the 15 models change: their shapes, normals, triangles and textures do not.
+
 ## [1.38.0]
 
 - **Small plants: grasses, garden shrubs and succulents** (owner, hub #65, 28 Dec 2026: "Yes, they are to go in the library"). 47 generated models by the small-plants agent (`flora`), from its own sourced reports. Leaves, flowers and seed heads are drawn in code, so there is no photo and no credit. ADR 0132, second amendment.

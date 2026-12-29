@@ -91,10 +91,11 @@ def test_the_bay_table_round_trips_sorted(tmp_path: Path) -> None:
     assert path.read_bytes() == first
 
     res = SimpleNamespace(dir=tmp_path, outputs={"parking_bays": {"file": path.name}})
-    got = FurnitureStage._kerbside_bays(res)
+    got, road_of = FurnitureStage._kerbside_bays(res)
     assert len(got) == 28 and got[0][2] == cars.KERBSIDE and len(got[0]) == 4
-    assert FurnitureStage._kerbside_bays(None) == []
-    assert FurnitureStage._kerbside_bays(SimpleNamespace(dir=tmp_path, outputs={})) == []
+    assert set(road_of) == {b[0] for b in got} and len(set(road_of.values())) == 1
+    assert FurnitureStage._kerbside_bays(None) == ([], {})
+    assert FurnitureStage._kerbside_bays(SimpleNamespace(dir=tmp_path, outputs={})) == ([], {})
 
 
 def test_the_fingerprint_counts_the_table_by_content_and_only_when_it_exists(
@@ -153,3 +154,39 @@ def test_the_furniture_stage_wants_the_bays_only_with_the_kerbside_key(
         assert FurnitureStage().side_tables_wanted(None) is want
     monkeypatch.setattr(fstage, "enabled", lambda ctx: False)
     assert FurnitureStage().side_tables_wanted(None) is False
+
+
+def test_no_kerbside_car_at_a_corner_or_a_bus_stop() -> None:
+    """The review agent's finding (#305): cars stood in bays where a side street joins
+    and at bus stops."""
+    kerb: list[cars.Bay] = [(f"r1:{k}", rect, cars.KERBSIDE, f) for k, rect, f in _bays()]
+    road_of = {b[0]: "r1" for b in kerb}
+    main = LINE.buffer(6.5, cap_style="flat")
+    # the same street carries on under another feature id: not a corner
+    on = LineString([(100, 0), (200, 0)]).buffer(6.5, cap_style="flat")
+    # a side street joins from the north at x = 50, 6 m wide
+    side = LineString([(50, 6.5), (50, 80)]).buffer(3.0, cap_style="flat")
+    streets = [("r1", "High Street", main), ("r2", "High Street", on), ("r3", "Mill Lane", side)]
+    kept = cars.kerbside_clear(kerb, road_of, streets, [])
+    gone = {b[0] for b in kerb} - {b[0] for b in kept}
+    # only bays on the north side, within 6 m of the side street (x from 47 to 53)
+    assert gone and all(k.startswith("r1:L") for k in gone)
+    for b in kerb:
+        x0, _, x1, _ = b[1].bounds
+        near = b[0].startswith("r1:L") and x1 > 41.0 and x0 < 59.0
+        assert (b[0] in gone) == near
+    # a street with no name counts by its feature id
+    close = LineString([(97, 0), (200, 0)]).buffer(6.5, cap_style="flat")
+    assert (
+        cars.kerbside_clear(kerb, road_of, [streets[0], ("r2", "High Street", close)], []) == kerb
+    )
+    unnamed = cars.kerbside_clear(kerb, road_of, [("r1", None, main), ("r2", None, close)], [])
+    assert len(unnamed) == len(kerb) - 2  # the last bay on each side
+    # a bus stop on the south side clears the bays within 6 m of it
+    at_stop = cars.kerbside_clear(kerb, road_of, streets[:1], [(20.0, -7.0)])
+    lost = {b[0] for b in kerb} - {b[0] for b in at_stop}
+    assert lost and all(k.startswith("r1:R") for k in lost)
+    assert all(b[1].distance(shapely.Point(20.0, -7.0)) >= cars.KERB_STOP_M for b in at_stop)
+    # nothing near: nothing changes, in the same order
+    assert cars.kerbside_clear(kerb, road_of, streets[:2], []) == kerb
+    assert cars.kerbside_clear([], {}, streets, []) == []

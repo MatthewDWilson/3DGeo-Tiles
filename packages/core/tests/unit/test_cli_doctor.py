@@ -32,7 +32,9 @@ def test_help_lists_commands() -> None:
 def test_qa_rejects_non_product(tmp_path: Path) -> None:
     result = runner.invoke(app, ["qa", str(tmp_path)])
     assert result.exit_code == 2
-    assert "neither a product dir" in result.output
+    # rich wraps the message to the terminal width, inside a box: compare words only
+    words = " ".join(result.output.replace("│", " ").split())
+    assert "neither a product dir" in words
 
 
 def test_ver_parse() -> None:

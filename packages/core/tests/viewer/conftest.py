@@ -332,7 +332,8 @@ def season_fruit_product(out: Path) -> Path:
 #: colour, cut by an alpha mask) hanging round a test tree's trunk. Left to right: the
 #: flowering tree, the same model on a tree with no seasons (code 0: no flowers), a plain
 #: tree. Temperate: the pōhutukawa's blossom window at Christchurch; tropical: Cassia
-#: fistula's at a peakless northern site with no blossom base (13.7° N).
+#: fistula's at a peakless northern site with no blossom base (13.7° N); long: pampas's
+#: plumes, late August to early March, at Christchurch's latitude and climate in the north.
 FLOWER_TREES = [("cabbage_flower", -10.0), ("cabbage_flower", None), ("cabbage_tree", 10.0)]
 FLOWER_COLOUR = (255, 0, 255)
 FLOWER_SITES: dict[str, tuple[str, list[float], float]] = {
@@ -342,6 +343,8 @@ FLOWER_SITES: dict[str, tuple[str, list[float], float]] = {
         [26.5, 28.0, 29.5, 30.5, 30.0, 29.5, 29.0, 29.0, 28.5, 28.0, 27.5, 26.0],
         13.7,
     ),
+    # a window that ends 254 days after the solstice, in the northern winter
+    "long": ("grass-pampas", CHRISTCHURCH[6:] + CHRISTCHURCH[:6], -LAT),
 }
 
 
@@ -538,3 +541,8 @@ def season_flower_page(tmp_path: Path) -> Iterator[ViewerPage]:
 @pytest.fixture  # one test each; a second sync Playwright cannot nest
 def season_flower_tropical_page(tmp_path: Path) -> Iterator[ViewerPage]:
     yield from _season_viewer(season_flower_product(tmp_path, "tropical"))
+
+
+@pytest.fixture  # one test each; a second sync Playwright cannot nest
+def season_flower_long_page(tmp_path: Path) -> Iterator[ViewerPage]:
+    yield from _season_viewer(season_flower_product(tmp_path, "long"))

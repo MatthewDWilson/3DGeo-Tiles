@@ -270,3 +270,10 @@ def test_season_flower_node_tropical(season_flower_tropical_page: ViewerPage) ->
     sol = ph.solstice_day(13.7)
     _flower_check(season_flower_tropical_page, (sol - 42) % ph.YEAR, (sol - 120) % ph.YEAR,
                   (sol + 30) % ph.YEAR)  # fmt: skip
+
+
+def test_season_flower_node_long_window(season_flower_long_page: ViewerPage) -> None:
+    """A window that ends more than 127 days from the solstice: pampas plumes (71 to 254
+    days after it) still stand in January in the north. The slider used to end them in
+    late October."""
+    _flower_check(season_flower_long_page, 14, (171 + 30) % ph.YEAR, 90)  # 15 Jan, 20 Jul, 1 Apr
