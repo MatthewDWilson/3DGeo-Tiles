@@ -85,25 +85,26 @@ Each site report covers these settings: the defaults, the `detailed` preset, and
    - the new sites;
    - the input-removal experiment;
    - the validation table.
-4. **Freeze and release:**
+4. **More 0.x releases:** the owner tests the products, then styles and vegetation work continues, including items from section 7 marked "later 0.x" (owner, hub #65, 12:17Z 29 December).
+5. **Release candidate:**
    - V6;
    - V7, V8 and V9;
-   - release 1.0.0;
-   - the web page and the paper.
+   - `v1.0-rc.1`, which goes for further independent review;
+   - then 1.0.0, the web page and the paper.
 
 ## 6. Checkpoints
 
 - **V1-R1,** after step 2: the defaults table, the preset and the output fields, all in one baseline build.
 - **V1-R2,** after step 3: the site reports and the validation table.
-- **V1-R3,** after V6: the contract freeze, then 1.0.0 and the Zenodo records.
+- **V1-R3,** after V6: the contract freeze and `v1.0-rc.1`, which goes for independent review before 1.0.0 and the Zenodo records.
 
-## 7. v1.x list
+## 7. Later 0.x releases, and v1.x
 
-These are parked, or noted for after 1.0:
-- Indonesian style packs (#324);
-- the building gallery's porch and balcony renders (#272);
-- shrubs on open ground (#310), and placing low plants by land cover;
-- kānuka and mānuka, and the wetland plants (raupō, rushes, sedges), unless the owner wants them in v1.0;
+These are parked. Items marked "later 0.x" come back after the owner's testing and before `v1.0-rc.1`. The rest are for after 1.0:
+- later 0.x: Indonesian style packs (#324);
+- later 0.x: the building gallery's porch and balcony renders (#272);
+- later 0.x: shrubs on open ground (#310), and placing low plants by land cover (after m12's land map);
+- later 0.x: kānuka and mānuka, and the wetland plants (raupō, rushes, sedges);
 - the street backlog, including the shelter pad, objects on raised footpaths and #318;
 - KTX2 texture compression test;
 - crown detection that adapts to forest type;
@@ -121,6 +122,6 @@ These are parked, or noted for after 1.0:
 4. Species from land cover: opt-in while tested, then on by default for v1.0 (recommended).
 5. One `detailed` preset for the optional features (recommended).
 6. Forest sites: Waipoua built in 3D for v1.0, and the others scored first and built if time allows (recommended).
-7. Low plants: models only in v1.0, and placement by land cover in v1.x (recommended).
+7. Low plants: the models first, and placement by land cover in a later 0.x release (recommended).
 8. The citation file needs the authors and their order. The AI-use statement needs a description of how people reviewed the agents' work.
 9. The Tapajós LiDAR needs a NASA Earthdata login. Is the token in `.env` still valid, or can you renew it?
