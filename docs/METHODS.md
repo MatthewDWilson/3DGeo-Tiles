@@ -2642,7 +2642,7 @@ Rules:
 - Product-wide inputs (the geoid grid, used by every height conversion) are credited once, in `ATTRIBUTION.md`.
 - An Overture record's own upstream licence stays in its `source_properties`.
 
-**Open-licence note for data releases:** products built from Overture/OSM contain ODbL data. The 3D tiles are most likely a *Produced Work*, which may carry another licence with an ODbL notice. The companion GeoParquet is a *Derivative Database*, so ODbL share-alike applies to it.
+**Overall licence:** `licences.product_licence` works it out from the sources used, and the tiles stage writes it into the manifest, `attribution.json`, `ATTRIBUTION.md` and the root `tileset.json` (ADR 0150). It is ODbL-1.0 as soon as any source is ODbL. [licences.md](licences.md) has the full table.
 
 #### Atomic publish (`publish.py:publish`)
 

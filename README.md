@@ -98,7 +98,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | `aoi.geojson` | Authoritative POC boundary; do not modify |
 
 ## Licence
-Software: **AGPL-3.0-or-later** (see `LICENSE`). Source data and generated products carry their own licences and attribution requirements, which every build records in `ATTRIBUTION.md`:
+Software: **AGPL-3.0-or-later** (see `LICENSE`). Every product states its own overall licence, which is ODbL-1.0 whenever it holds OpenStreetMap or Overture data ([licences.md](docs/licences.md)). The source data has its own licences and credits, which every build records in `ATTRIBUTION.md`:
 - CC BY 4.0: OpenTopography/LINZ and Environment Canterbury
 - CC BY 4.0: LINZ imagery and elevation
 - ODbL-1.0: Overture and OpenStreetMap contributors

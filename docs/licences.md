@@ -1,11 +1,27 @@
+# Licences of your products
+
+Every product states one overall licence. The build works it out from the sources it used (ADR 0150). You find it in the first lines of `ATTRIBUTION.md`, in `manifest.json` and `attribution.json` under `licence`, and in `tileset.json` under `asset.extras`. The two JSON files also give the `reason`: the sources that led to it.
+
+| Overall licence | When | What it means |
+|---|---|---|
+| `ODbL-1.0` | Any source is OpenStreetMap data, directly or through Overture. This is the usual case, because Overture supplies the roads and most footprints | Share the product with credit and under the same licence |
+| `CC-BY-4.0` | Every source is CC BY 4.0, CC0 or public domain, and at least one is CC BY 4.0 | Share it with credit |
+| `CC0-1.0` | Every source is CC0 or public domain | No conditions |
+| `LicenseRef-private-use-only` | A [restricted source](#sources-with-restricted-licences) was used together with ODbL data | Don't share it. The two sets of terms conflict |
+| `LicenseRef-see-sources` | No ODbL data, and a source has terms of its own, such as a government licence or a restricted one | Read the terms of each source listed in `reason` |
+
+Whatever the overall licence is, keep the credits: `ATTRIBUTION.md` lists every source with its own licence.
+
+This is how we read the licences, not legal advice. How some of them combine with ODbL is still to be confirmed.
+
 # Sources with restricted licences
 
 Most data the pipeline reads (LINZ, OpenStreetMap, Overture, Copernicus, national
-mapping agencies) lets you use and share the output freely, with credit. Some data
-doesn't: a **non-commercial** licence (CC BY-NC), a **share-alike** one (CC BY-SA) or a
-**no-derivatives** one (CC BY-ND) also binds the 3D tiles built from it. ODbL
-(OpenStreetMap, Overture) binds only the database, not the tiles, so it is allowed
-without asking.
+mapping agencies) lets you use and share the output, with credit. Some data adds
+restrictions: a **non-commercial** licence (CC BY-NC), a **share-alike** one (CC BY-SA)
+or a **no-derivatives** one (CC BY-ND) also binds the 3D tiles built from it. ODbL is
+share-alike too, but it is allowed without asking, because the product carries it as its
+overall licence.
 
 A build that would use a restricted source or user file stops and tells you which data,
 which licence and what it restricts (ADR 0105). You choose whether the product may carry
@@ -18,7 +34,8 @@ that licence:
 
 An accepted product says so wherever a reader looks: the top of `ATTRIBUTION.md`, the
 `output_licence` field in `attribution.json`, `manifest.json` and the QA report, and the
-first line of the viewer's attribution panel. Share or use it only on those terms.
+first line of the viewer's attribution panel. Use it only on those terms. If it also holds
+OpenStreetMap or Overture data, its overall licence is private use only, so don't share it.
 
 ## Declaring a licence the gate can't read
 
@@ -42,7 +59,8 @@ the terms of anything you add.
 
 The Global Urban Tree Inventory (Ossola et al. 2020, *Global Ecology and Biogeography*)
 lists the tree species recorded in 473 cities. It is **CC BY-NC 4.0**, so a product
-built with it is non-commercial. To use it:
+built with it is non-commercial, and private use only if it also holds OpenStreetMap or
+Overture data. To use it:
 
 1. **Download it:** get the spreadsheet from figshare
    (doi:10.6084/m9.figshare.12062634.v1, `Appendix 3_GUTI_v1.0-GEB_4.07.20_FULL.xlsx`).
