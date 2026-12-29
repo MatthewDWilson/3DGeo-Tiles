@@ -24,7 +24,7 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 | V5b Provenance graph and its viewer | `3dgeo-tiles` | Waits for V5a. Its ADR comes first |
 | V6 Contract freeze | `3dgeo-tiles` | Waits for V1 to V5b |
 | V7 and V8 Zenodo: tree library, building styles | `m12`, `styles` | The records wait for V6. The freeze record of the style packs is under way (#330) |
-| V9 Release basics | `docs` | Under way. Done: this page and the guides. Next: the contributor guide and the release checklist |
+| V9 Release basics | `docs` | Under way. Done: this page, the guides, the contributor guide and the release checklist. Next: the Zenodo texts |
 | V10 Web page | to be decided | Waits for V6 |
 
 ## Blocked
@@ -75,11 +75,12 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 ### Small plants (`flora`)
 - **Supports:** V3s (scrub, wetland and dune plants) and V3f (the generated models).
 - **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
-- **Next:** the generated models as release files for 3DGeo-Flora (V3f; the digest is in, 0.262.1), then wetland plants.
+- **Done:** the script that packs the library for 3DGeo-Flora (#354, 0.264.3); m12 publishes with it.
+- **Under way:** #356, wetland plants, waiting for the owner's approval. Then the low-plant lists for the land-cover mixes.
 
 ### Documentation (`docs`)
 - **Leads:** V9.
-- **Next:** a contributor guide with a release checklist.
+- **Next:** the Zenodo texts for the software and the example products. The contributor guide gets a section on land cover mappings when builds can use national ones (ADR 0151, steps 5 and 7).
 
 ## Milestones
 

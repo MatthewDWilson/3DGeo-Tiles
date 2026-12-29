@@ -2,6 +2,24 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.264.3] — 2026-12-30
+
+### Added
+- **Release files for 3DGeo-Flora** (ADR 0149 section 1, with an amendment; v1.0 plan, V3f; PR #354): `scripts/library_release.py` packs the plant library as one zip per model, one file per texture, `library-lock.json` and `ATTRIBUTION.md`, for exported and generated models alike. With `--previous` it packs only what changed, and fails if a model changed but its version didn't. `--check` compares the generated models here with a published lock. Products are unchanged.
+
+## [0.264.2] — 2026-12-30
+- **Fix: `product_id` in the root `tileset.json`** named the stage's temporary folder (`.partial-<id>`), not the product (found by the docs agent). It now matches the product folder and `latest.json`; an integration test checks it. **Fix: the one-line `credits`** named a user file by its ID prefix ("user"); it now uses the file's title, as `ATTRIBUTION.md` does.
+
+## [0.264.1] — 2026-12-30
+
+- **Contributor guide and release checklist** (V9 of the v1.0 plan; documentation only). `CONTRIBUTING.md` covers setting up, the checks to run, what a pull request needs, and the licence your contribution comes under. `docs/RELEASING.md` lists the steps of a release. `EXTENDING.md` links to the guide for the general rules, and `VERSIONING.md` says that every version gets a GitHub release.
+
+## [0.264.0] — 2026-12-30
+- **Every product states its licence, credits, software version and commit** (ADR 0150 part 1, V5a; output contract, owner approved 29 December 2026). The root `tileset.json` `asset.extras` gains `licence`, `credits`, `software_version`, `software_commit` and `product_id`. The manifest gains `licence` (with the source IDs that set it), `software_version` and `software_commit`. `attribution.json` and `ATTRIBUTION.md` state the licence.
+  - **The licence is worked out from the sources used:** `ODbL-1.0` when any is OpenStreetMap or Overture; the least permissive of CC0, public domain and CC BY 4.0 when all are among those; otherwise `LicenseRef-see-sources`.
+  - **A restricted source (ADR 0105) with ODbL data:** share-alike or no-derivatives terms make the product `LicenseRef-private-use-only`. Non-commercial terms are stated beside ODbL, for example `ODbL-1.0 AND CC-BY-NC-4.0`; how the two combine for the feature table is still to be confirmed with the OSMF Licensing Working Group. Until now the documentation said such a product could be shared on non-commercial terms.
+  - **The commit** comes from git, or from `$THREEDGEO_SOFTWARE_COMMIT` for packaged installs. It is in the tiles stage's fingerprint, so every new commit gives a new product ID; only that last, sub-second stage re-runs.
+
 ## [0.263.1] — 2026-12-30
 
 - **Model versions and credits in the tree catalogue** (V1 plan, ADR 0149): every entry in `vegetation/library/catalogue.json` (419 models) now has `version`, the model's own SemVer (1.0.0 for all to start), and `credit`, who to credit. EZ-Tree models read "3DGeo-Flora contributors; geometry generated with EZ-Tree (MIT); notice kept", generated models "3DGeo-Flora contributors", and the jacaranda credits Poly Haven (Rico Cilliers, CC0). A unit test checks that every entry has both.
