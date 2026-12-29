@@ -35,7 +35,12 @@ Follow [GETTING-STARTED.md](docs/GETTING-STARTED.md) as far as the sample build.
    pixi run test               # unit tests
    pixi run test-integration   # the pipeline, on the sample data
    ```
-   `pixi run fmt` corrects the formatting. For a change to the viewer, run `pixi run playwright-install` once, and then `pixi run test-viewer`.
+   `pixi run fmt` corrects the formatting. For a change to the viewer, install the test browser once and then run its tests:
+   ```bash
+   pixi run playwright-install
+   sudo "$(pixi run which python)" -m playwright install-deps chromium   # its system libraries
+   pixi run test-viewer
+   ```
 5. **Open the pull request.** Say what changed and why, and how you checked it. If a scene looks different, add pictures from the viewer, before and after.
 
 CI runs the same checks and the viewer tests. A pull request is merged only when they all pass.
