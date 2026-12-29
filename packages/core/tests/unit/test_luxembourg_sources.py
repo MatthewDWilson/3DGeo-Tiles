@@ -179,6 +179,24 @@ def test_b3dm_buildings_keep_orthometric_heights() -> None:
     assert a.footprint().area == pytest.approx(100.0, rel=1e-3)
 
 
+@pytest.mark.parametrize("region", ["nz", "ch", "lu"])
+def test_b3dm_ellipsoidal_heights_become_the_regions_heights(
+    monkeypatch: pytest.MonkeyPatch, region: str
+) -> None:
+    """Ordinary 3D Tiles: the content's height is ellipsoidal, and the geoid gives H."""
+    monkeypatch.setenv(crs.REGION_ENV, region)
+    reg = crs.region()
+    if not (crs.proj_grid_dir() / reg.geoid_grid).is_file():
+        pytest.skip(f"geoid grid not fetched (pixi run fetch-geoid --region {region})")
+    vertical = crs.vertical_transformer()
+    x, y = reg.check_point
+    xyh = np.array([[x, y, 40.0], [x + 10, y, 40.0], [x + 10, y + 10, 46.5]])
+    lon, lat, h = vertical.transform(xyh[:, 0], xyh[:, 1], xyh[:, 2])
+    data = _b3dm(np.column_stack([lon, lat, h]), np.zeros(3, dtype=int), {"id": ["A"]})
+    (a,) = decode_tile(data, "0/t.b3dm", "id", orthometric=False, vertical=vertical).buildings
+    np.testing.assert_allclose(a.xyz, xyh, atol=0.02)
+
+
 @pytest.mark.usefixtures("lu")
 def test_buildings_split_across_tiles_are_joined(tmp_path: Path) -> None:
     to_geo = crs.to_projected("EPSG:4326")
