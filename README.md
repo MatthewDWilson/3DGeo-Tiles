@@ -82,14 +82,14 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | `docs/reference/` | Data availability reference: open LiDAR, imagery and 3D buildings by country, and existing 3D building datasets and landmark models, with licences (corrections welcome) |
 | `docs/API.md` | Standalone service API |
 | `docs/IMPLEMENTATION-PLAN.md` | Roadmap and technical contract |
-| `docs/STATUS.md` | Live progress log |
+| [`docs/STATUS.md`](docs/STATUS.md) | Where the project stands: work in progress, questions waiting for an answer, known problems |
 | `docs/STREET-REALISM-FINDINGS.md` | Street-level realism (workstream H): findings, what was not adopted, limitations and open questions |
 | `docs/decisions/` | Architecture decision records (ADRs), with an [index by topic](docs/decisions/README.md) |
 | `packages/core/` | Core package `three_dgeo_tiles` and the `3dgeo-tiles` CLI |
 | `config/` | Tiling grid, pipeline parameters, source descriptors |
 | `tools/node/` | Pinned Node tools (validator, glTF Transform) |
 | `docs/DESIGN-ORIGINAL.md` | Original technical design (background) |
-| `docs/REVIEW-NEMOTRON.md` | Earlier review of the design |
+| [`docs/history/`](docs/history/) | Earlier plans, reports and the status log to 30 December 2026 |
 | `reference/spikes/` | Research spike scripts (not production code) |
 | `aois/`, `config/regions/` | Other sites and the region profiles (CRS, height system, geoid, tile grid) |
 | `styles/` | Style profiles (colours, textures, archetypes) |

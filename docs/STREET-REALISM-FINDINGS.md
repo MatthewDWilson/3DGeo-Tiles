@@ -1,6 +1,6 @@
 # Street-level realism: findings and limitations
 
-This document records what workstream H, street-level realism, has built and measured, what it tried and did not adopt, and what is still limited or undecided. It was written on 26 December 2026 at the owner's request, so that the findings and the open questions are in one place for the review at the end of the workstream. Every number comes from `docs/STATUS.md`, the decision records (ADRs) in `docs/decisions/`, or `docs/evidence/street-realism/README.md`.
+This document records what workstream H, street-level realism, has built and measured, what it tried and did not adopt, and what is still limited or undecided. It was written on 26 December 2026 at the owner's request, so that the findings and the open questions are in one place for the review at the end of the workstream. Every number comes from `docs/history/status-log.md`, the decision records (ADRs) in `docs/decisions/`, or `docs/evidence/street-realism/README.md`.
 
 The companion document for building styles is `reference/building-styles/FINDINGS.md`. This document is kept up to date as the open pull requests merge.
 

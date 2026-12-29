@@ -1987,7 +1987,7 @@ Outputs, in `work/vegetation/<fp16>/`:
 
 - **No ground truth.** Detection is tested on synthetic data (recall ≥ 0.9, at most 10% extra tops) and by screenshot review ([ADR 0018](decisions/0018-m8-vegetation.md)). Plan §6.8 sets no accuracy threshold.
 - **The class-1 fallback is coarser.** Without vegetation classes, the trees are unclassified points on green NDVI, minus wires and poles (ADR 0065, ADR 0068). Shade sails over planting, or a pole in a hedge, can still pass.
-- **A single-scale detector.** Multi-stemmed trees and dense stands are split or merged according to the local-maximum window. Tall objects of classes 3–5 that are not trees (masts misclassified as vegetation) can become trees. In Kaiapoi only 6 objects over 20 m had crowns under 8 m² (`docs/STATUS.md`, M8).
+- **A single-scale detector.** Multi-stemmed trees and dense stands are split or merged according to the local-maximum window. Tall objects of classes 3–5 that are not trees (masts misclassified as vegetation) can become trees. In Kaiapoi only 6 objects over 20 m had crowns under 8 m² (`docs/history/status-log.md`, M8).
 - **Generic shapes.** Trees are one of eight archetypes, scaled to the crown height and the radius of an equal-area circle: round broadleaf, conifer, columnar, mangrove, and the arid palm, desert broadleaf, desert shrub and columnar succulent ([ADR 0068](decisions/0068-arid-vegetation.md)). Crown shape, asymmetry and species are not measured. The archetype and colour are random draws by height band, not a classification (`synthetic_appearance = 1`). The exception is a style's `shape_rules`: the Sonoran profile makes a tree at least 8 m tall with crown/height under 0.15 a palm. Saguaros (0.4 m wide) are rarely detected; where they appear, they are drawn.
 - **Crowns of at most the margin.** A crown that reaches more than 15 m beyond its L2 cell is cut at the window edge, so its area, and therefore its crown radius, is underestimated.
 - **Time mismatch.** Positions follow the LiDAR epoch, not the aerial photo or newer footprints. The building check removes trees where newer buildings stand, but not trees felled for other reasons.
@@ -2238,7 +2238,7 @@ Outputs, in `work/barriers/<fp16>/`:
   - the parcels source and the plots taken from it;
   - tile count and GLB sizes.
 
-For scale (`docs/STATUS.md`, M10): Kaiapoi has 9,407 lines over 156 km (313 mapped; 1,885 front, 6,603 side, 606 edge), of which 1,268 are hedges from evidence. Auckland has 102,513 lines over 1,702 km, and its barriers stage takes 430 s.
+For scale (`docs/history/status-log.md`, M10): Kaiapoi has 9,407 lines over 156 km (313 mapped; 1,885 front, 6,603 side, 606 edge), of which 1,268 are hedges from evidence. Auckland has 102,513 lines over 1,702 km, and its barriers stage takes 430 s.
 
 ### Limitations
 
