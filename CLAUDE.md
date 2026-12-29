@@ -1,7 +1,8 @@
 # CLAUDE.md — instructions for agents working in this repository
 
 ## Source of truth
-- **`docs/IMPLEMENTATION-PLAN.md` is the roadmap and the technical contract.** Read §0–§2 once in full. Treat §3 (verified source facts) and §5 (technical specification) as binding.
+- **`docs/V1-PLAN.md` is the roadmap,** and the only live plan.
+- **`docs/IMPLEMENTATION-PLAN.md` is the technical contract** ("the plan" in this file). Its milestones up to M12 are finished. Read §0–§2 once in full. Treat §3 (verified source facts) and §5 (technical specification) as binding.
 - `docs/DESIGN-ORIGINAL.md` is background. Where it conflicts with the plan, the plan wins. Where the plan is silent, follow the design and record the choice as an ADR in `docs/decisions/`.
 - `docs/STATUS.md` is the live progress log. Update it at every milestone exit and whenever you are blocked.
 
@@ -28,7 +29,7 @@ At the human's request, **Phase 2, M12, workstream H and workstream I run in par
 | Signs comments as | `[3dgeo-tiles]` | `[m12]` | `[procgen]` | `[styles]` |
 | Folder | `~/src/3dgeo-tiles-public` (the working clone) | `~/src/3dgeo-tiles-m12` (a `git worktree` of the working clone) | `~/src/3dgeo-tiles-procgen` (a `git worktree` of the working clone) | `~/src/3dgeo-tiles-styles` (a `git worktree` of the working clone) |
 | `THREEDGEO_DATA_DIR` | `~/3dgeo-data` (default) | `~/3dgeo-data-m12`; it may read sources cached in `~/3dgeo-data` but never writes there | `~/3dgeo-data-procgen`, at most 50 GB; it may read sources cached in `~/3dgeo-data` but never writes there | `~/3dgeo-data-styles`, at most 50 GB; it may read sources cached in `~/3dgeo-data` but never writes there |
-| Work | Phase 2 (`docs/PHASE2-PLAN.md`): vegetation, seasons, regions and profiles, new sites, performance | M12, the EDDIE v5 plugin; data scans; the catalogue | Workstream H (`docs/PHASE2-PLAN.md` section H): ground materials, the glTF writer's material additions, street furniture, kerbs, the water surface, facade detail | Workstream I (`docs/PHASE2-PLAN.md` section I): the building-style survey, style packs and template buildings, the building gallery, the landmark policy |
+| Work | Phase 2 (`docs/V1-PLAN.md`): vegetation, seasons, regions and profiles, new sites, performance | M12, the EDDIE v5 plugin; data scans; the catalogue | Workstream H (`docs/V1-PLAN.md`): ground materials, the glTF writer's material additions, street furniture, kerbs, the water surface, facade detail | Workstream I (`docs/V1-PLAN.md`): the building-style survey, style packs and template buildings, the building gallery, the landmark policy |
 | GitHub | everything that is not M12, H or I | issues and PRs in the **M12** milestone or labelled `m12` | issues and PRs labelled `procgen`, or in an **H** milestone | issues and PRs labelled `styles` |
 
 **The review agent** (from 29 December 2026; the human approved it on hub #65 on 28 December, 11:36Z) works beside the workstream H agent:
