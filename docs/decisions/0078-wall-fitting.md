@@ -58,4 +58,6 @@ From the review of the merged facade work (#327) and the v1.0 plan's list of bug
 | Building tiles | 20.94 MB | 20.97 MB |
 | Validator errors | 0 | 0 |
 
-The change is drawing only. The two products still differ in the height or LoD of 3 buildings, because roofer does not repeat exactly from run to run (ADR 0016, decision 7).
+**At Basel** (2,013 buildings, many in terraces), 1,382 buildings have a plain shared wall and the building tiles grow from 7.47 to 7.55 MB. Every value in the table of buildings is the same before and after, and the validator finds 0 errors.
+
+The change is drawing only. The two Kaiapoi products still differ in the height or LoD of a few buildings (one by more than 0.1 m), because roofer does not repeat exactly from run to run (ADR 0016, decision 7).
