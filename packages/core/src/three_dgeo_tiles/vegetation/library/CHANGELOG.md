@@ -4,6 +4,26 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 
 ## [1.41.0]
 
+- **Batch D: 12 new models for six of the most-tagged genera without one** (OSM tag survey, ranks 101-121). Each genus has a medium and a small model, and all are within budget:
+
+  | Genus | Medium cover | Small cover | Target |
+  |---|---|---|---|
+  | *Diospyros* (persimmon) | 0.87 | 0.96 | 0.85 |
+  | *Lagunaria* (Norfolk Island hibiscus) | 0.86 | 0.94 | 0.85 |
+  | *Broussonetia* (paper mulberry) | 0.91 | 0.90 | 0.85 |
+  | *Handroanthus* and *Tabebuia* (ipê, pink poui) | 0.84 | 0.89 | 0.78, a sourced open crown |
+  | *Angophora* (*A. costata*; small *A. hispida*) | 0.80 | 0.94 | 0.78, a sourced open crown |
+  | *Toona* (Chinese toon) | 0.79 | 0.93 | 0.78, a sourced half-open crown |
+
+  - **Cards:** leaf cards are herbarium sheets: Naturalis, RBGE and NSW (CC0, and CC BY 4.0 for *A. hispida*), each at most 50% over true size. Barks are CC0, CC BY or public domain.
+  - **Persimmon:** carries 30 fruit (`fruit_persimmon`).
+  - **Taxa 1.30.0:**
+    - 41 species fixes for synonyms and inventory spellings, checked against the GBIF Backbone (for example *Lagunaria patersonii*, old *Tabebuia* names, *Cedrela sinensis*);
+    - *Lagunaria* becomes `broad_round`;
+    - *Handroanthus* and *Tabebuia* become evergreen, with a dry-season bare spell;
+    - a species rule for *Angophora hispida* (`small_multistem`).
+  - **Phenology profiles 1.9.0:** `diospyros` gives autumn colour, and fruit from solstice +100 to +177. `handroanthus` gives the dry-season bare spell.
+- **The default licence string for exported models** now reads "textures: see their own credits" instead of "textures generated here". Many of them use photo textures, and their credits were already right. The jacaranda keeps its own string. Only that field of `library.json` changes for existing models.
 - **Batch A rework: fuller crowns for the six genera of 27 December.** Their leaf cards were too sparse or too small, so the crowns read as twigs. The rework has new cards, more cards per twig and fewer triangles in the finest branches. Shapes and budgets are unchanged.
   - **Cards:**
     - *Zelkova*: Naturalis L.3986576, CC0, a vigorous leafy shoot, alpha fill 0.34.

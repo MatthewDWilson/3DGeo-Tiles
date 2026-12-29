@@ -4,7 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.249.0] — 2026-12-29
 
-- Tree library 1.40.0: fuller crowns for zelkova, pagoda tree, golden rain tree, Lawson cypress, camphor laurel and avocado. They have new herbarium leaf cards (CC0) drawn at most 50% over true size, and more cards per twig within the same budgets. Crown cover rises to 0.86–0.93 on nine models, and to 0.76–0.80 on the zelkova, camphor and avocado mediums. `library_build.py` now applies `foliage_normals` like the stage.
+- **Tree library 1.41.0, part 1: batch D,** 12 new models for persimmon, Norfolk Island hibiscus, ipê and pink poui, paper mulberry, *Angophora* and Chinese toon. The persimmon has autumn colour and fruit, and the ipê a dry-season bare spell. Taxa 1.30.0 adds 41 synonym fixes, and phenology profiles go to 1.9.0.
+- **Tree library 1.41.0, part 2: the batch A rework.** Zelkova, pagoda tree, golden rain tree, Lawson cypress, camphor laurel and avocado get fuller crowns, with new herbarium leaf cards (CC0) drawn at most 50% over true size, within the same budgets. Cover rises to 0.86–0.93 on nine of those models, and to 0.76–0.80 on the zelkova, camphor and avocado mediums.
+- `library_build.py` applies `foliage_normals` as the stage does. The exported models' default licence string now points to the texture credits.
+
 ## [0.253.0] — 2026-12-29
 
 - Garden shrubs change with the seasons and look fuller on their own (tree library 1.40.0):

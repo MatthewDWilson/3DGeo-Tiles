@@ -2225,7 +2225,7 @@
    "fall_end": 24,
    "colour_words": "'yellow, orange and scarlet' autumn colour (D. kaki)",
    "colour_source": "Morton, Fruits of Warm Climates; NC State Plant Toolbox [V]",
-   "notes": "[U] hex colours and offsets estimated. Fruit: orange persimmons hang on into early winter, often on the bare tree; ripening October to mid-December in the northern hemisphere (Morton), drawn as solstice +100 to +177. The model carries 30 fruit (a triangle-budget choice; an orchard tree holds 750-1,250).",
+   "notes": "[U] hex colours and offsets estimated. Fruit: orange persimmons hang on into early winter, often on the bare tree; ripening October to mid-December in the northern hemisphere (Morton), drawn as solstice +100 to +177. The model carries 30 fruit (a triangle-budget choice; an orchard tree holds 750-1,250). Fruit colour #D9731C: ripe persimmon orange [U].",
    "sources": [
     "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html",
     "https://plants.ces.ncsu.edu/plants/diospyros-kaki/"
@@ -2233,7 +2233,8 @@
    "fruit": {
     "start": 100,
     "end": 177,
-    "anchor": "solstice"
+    "anchor": "solstice",
+    "colour": "#D9731C"
    }
   },
   "handroanthus": {
