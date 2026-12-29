@@ -33,11 +33,12 @@
   }
 
   // Profiles as an N x 10 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
-  // flags (autumn window, colour count, leaf pieces per metre), row 6 blossom colour (alpha: strength), row 7
-  // the blossom window: start and end as days 0-364 (low bytes in red and green; blue 255:
-  // tints from afar, 128: cards only; alpha 252: from the blossom base, 128: from the
-  // solstice, plus 1 for the start's high bit and 2 for the end's). A window may reach
-  // more than 127 days from its base (pampas: 71 to 254), so a signed byte is too short.
+  // flags (autumn window, colour count, leaf pieces per metre), row 6 blossom colour
+  // (alpha: strength), row 7 the blossom window: start and end as days 0-364 (low bytes
+  // in red and green; blue 255: tints from afar, 128: cards only; alpha 252: from the
+  // blossom base, 128: from the solstice, plus 1 for the start's high bit and 2 for the
+  // end's). A window may reach more than 127 days from its base (pampas: 71 to 254), so
+  // a signed byte is too short.
   // phenology.viewer_table writes the days this packs; blossomDays (GLSL) unpacks them,
   // and test_season_windows.py holds the three together.
   // Row 8 the fruit window (§5.4 amendment, 0.118.0): start and end as days 0-364 (low
