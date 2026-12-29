@@ -465,6 +465,7 @@ The reclassification rule comes from the M3 evidence report. In the Kaiapoi surv
 | Parameter | Value | Meaning |
 |---|---|---|
 | `features.min_building_area_m2` | 4.0 | buildings smaller than this after repair are dropped and listed in `drops.json` |
+| `features.leave_out_route_flags` | `is_abandoned`, `is_indoor`, `is_under_construction` | stretches of roads, paths and railways with one of these Overture flags are left out (ADR 0152); an empty list draws everything |
 
 #### Reading Overture
 
@@ -552,7 +553,7 @@ The companion-only columns of plan §5.6 (tile ids, derived heights, style choic
   - `buildings.parquet`, `transport.parquet`, `water.parquet`: GeoParquet 1.1, zstd, WKB in the region CRS, sorted by `feature_id`;
   - `land.parquet`: only when a land role is locked;
   - `drops.json`: the dropped features as `{feature_id, reason[, area_m2]}`, sorted by `feature_id`;
-  - `_stage.json`: per-class count and Overture release.
+  - `_stage.json`: per-class count and Overture release, and `route_flags`: the segments and metres left out for each feature type and flag, the segments kept whole because only their middle is flagged, and the disused railway drawn.
 
 On Kaiapoi (M4): 5,034 buildings (2 dropped under 4 m²), 1,192 transport segments, 30 water features.
 
@@ -562,6 +563,7 @@ On Kaiapoi (M4): 5,034 buildings (2 dropped under 4 m²), 1,192 transport segmen
 - **Halo, not AOI.** Features are kept if they intersect the halo. They are not clipped, so long segments and large polygons extend beyond it.
 - **Minimal repair.** Repair only runs on invalid geometries. Valid but degenerate shapes, such as slivers or self-touching rings that are valid, pass unchanged.
 - **First value only.** Transport `width_m`, `road_surface` and `level` take the first rule value only. Parts of a segment with other values are reflected only in `linear_ranges` (level and flags).
+- **Route flags (ADR 0152).** A stretch flagged as abandoned, under construction or indoor is left out: a wholly flagged segment is dropped (`drops.json`, reason `route flag`), and one flagged at an end is cut to the rest under the same `feature_id`. A segment flagged only in its middle is kept whole, and a disused railway is drawn. A street that has opened since the map was edited is left out until the map catches up.
 - **Silent land drops.** Land features with no polygon part and skipped infrastructure records are not written to `drops.json`.
 - **Building parts unused.** `has_parts` is carried over, but Overture `building_part` records are not read.
 
@@ -2987,6 +2989,28 @@ Results from version 0.260.2, both sites built without their official buildings 
 - **Large errors:** 194 buildings at Zurich and 55 at Luxembourg are more than 1 m off in height. Where only one of the two disagrees with the LiDAR surface by more than 1 m, it is ours 65 and 21 times, and the official model 70 and 15 times. One building of ours at each site among those is a full LiDAR roof (LoD2.2). The others are simpler fallback shapes.
 - **Known fault:** a plain block (LoD1) takes its height from the points classed as building. Where those cover only a small, tall part of the footprint, the whole block gets that height. 46 buildings at Zurich and 71 at Luxembourg stand more than 3 m above the median LiDAR surface in their footprint.
 - **Code:** `scripts/evaluate/score_buildings.py`; tests in `packages/core/tests/unit/test_score_buildings.py`.
+
+#### Terrain scored against LiDAR ground
+
+`scripts/evaluate/score_terrain.py` scores any terrain raster at any site ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), last amendment). Every candidate is warped to the reference's 1 m grid, and EGM2008 heights are converted to the region's height system through both geoid grids. A missing grid stops the run. The error is candidate minus LiDAR ground, on the cells that every candidate and the reference share, as 1 m cells and as means over 30 m blocks.
+
+Under forest (LiDAR canopy of at least 10 m), 1 m cells, median / RMSE in metres:
+
+| | Tapajós | Mamirauá |
+|---|---|---|
+| Copernicus GLO-30, uncorrected | +17.83 / 17.56 | +17.34 / 17.58 |
+| GEDTM30 v1.2 | +3.16 / 4.36 | +6.37 / 7.53 |
+| Corrected model as built (share 0.85) | +3.14 / 5.40 | +4.89 / 6.07 |
+| Corrected model, share fitted at the other site (1.15; 1.05) | −1.95 / 5.15 | +2.15 / 4.39 |
+| Cells | 2,014,724 | 1,254,041 |
+
+- **Tuning:** the share of 0.85 was fitted on these two sites, so its row is not an independent score. The row below it is the fair comparison with GEDTM30.
+- **GEDTM30 in the open** (canopy under 2 m): +0.26 / 3.43 m at Tapajós and +2.31 / 4.19 m at Mamirauá.
+- **GEDTM30's version and scale:** its v1.3.1 record links to v1.2 for the 30 m files, so v1.2 is scored. The files carry a scale tag of 0.1, but their values are already metres; the scores use a scale of 1.
+- **GEDTM30's uncertainty layer** does not predict its error at these sites: over 30 m blocks, the rank correlation with the absolute error is 0.19 at Tapajós and −0.20 at Mamirauá.
+- **Check of the reference:** the report gives the spread of the LiDAR ground within 30 m blocks. At Mamirauá the file's own ground class holds canopy, so the ground is filtered from the last returns (`--filter-ground`).
+- **Height datum at Mamirauá:** the LiDAR file states none. The scores assume that its heights are 2.26 m too high (ellipsoidal). Without that, every median error there is 2.26 m lower.
+- **Code:** `scripts/evaluate/score_terrain.py`; tests in `packages/core/tests/unit/test_score_terrain.py`.
 
 #### Logging and secrets
 

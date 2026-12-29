@@ -2,6 +2,24 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.262.0] — 2026-12-30
+
+### Changed
+- **Route flags (ADR 0152; v1.0 plan, gap 4; PR #341).** Roads, paths and railways that Overture flags as abandoned, under construction or indoor are left out in the features stage, so every later stage sees the same roads. A segment flagged at one end keeps its built part under the same feature ID; one flagged only in its middle is kept whole and counted; a disused railway is drawn and counted. New setting `features.leave_out_route_flags` (an empty list draws everything) and QA block `route_flags` in the features stage result. The features stage's algorithm version is 8, so every site rebuilds from features once. Kaiapoi: 13 of 1,196 segments touched, 833 m of 206.9 km left out. The OpenStreetMap coverage list's entries for these tags are updated.
+
+## [0.261.6] — 2026-12-30
+- **Luxembourg building styles checked against photographs** (V1 plan, styles; building style library 0.46.3): the three Luxembourg regional packs and the national looks they share were checked against 120 Wikimedia Commons photos, 40 a region. Render adds yellow ochre and pink or salmon across the country, the Minett's rows add coral, tan and oxblood, brick reads more orange and sandstone yellower. Slate roofs are unchanged. Palettes only; notes in `docs/reference/building-styles/photos/LUX-*.md`, and the freeze record shows the three packs as checked.
+
+## [0.261.5] — 2026-12-30
+
+- **Terrain from global data scored against LiDAR** (V1 plan, validation): `scripts/evaluate/score_terrain.py` scores any terrain raster against LiDAR ground, by land cover and slope. Products are unchanged.
+  - **Correction:** the published Mamirauá error was measured against canopy, because the LiDAR file's ground class is not ground. The corrected figure under forest is +4.89 m median and 6.07 m RMSE (ADR 0097, METHODS.md section 12).
+  - **GEDTM30** is scored at Tapajós and Mamirauá.
+
+## [0.261.4] — 2026-12-30
+
+- Fix: supplied buildings read from 3D Tiles with ellipsoidal heights came out with infinite heights, because the height conversion was given projected coordinates instead of longitude and latitude. A conversion that fails now stops the build with an error. No current product used this path: Zurich and Luxembourg record sea-level heights.
+
 ## [0.261.3] — 2026-12-30
 - **Emmendingen is a baseline site** (V1 plan, V0): its profile `de-emmendingen`, the four sources it uses (terrain, surface and points modelled from GLO-30 and the Meta/WRI canopy height, and one Sentinel-2 true-colour scene) and its AOI (`aois/emmendingen.geojson`) are in the repository, so later releases can repeat the build without LiDAR. The baseline at 0.260.5: 801 buildings, QA pass, validator 0 errors, 17 MB. Config only; no product changes.
 

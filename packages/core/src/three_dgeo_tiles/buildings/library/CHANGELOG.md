@@ -1,5 +1,14 @@
 # Building style library: changelog
 
+## 0.46.3 — 2026-12-30
+
+- **Luxembourg regional packs checked against photographs** (120 Wikimedia Commons photos, 40 a region; notes `docs/reference/building-styles/photos/LUX-<REGION>.md` and `LUX-NATIONAL.md`). Palettes only; no look added or removed, no weight changed.
+  - `national/lux.json`: 11 national looks. Village houses, farmhouses, mansard town houses and flats, older town flats and the main-street and mansard shop houses add a stronger yellow ochre and pink or salmon render (of 147 fronts counted, 12% ochre and 11% pink or salmon; the palettes had neither); farmhouses also add terracotta and oxblood; sandstone shop fronts are yellower.
+  - `lux-capital` 0.1.2: town and terrace houses and the villa add ochre and salmon or pale pink; the sandstone town house is yellower; the shop-street and village-house overrides follow the national change.
+  - `lux-minett` 0.1.2: rendered workers' rows, pairs and colony houses add coral, tan, oxblood and pale blue; brick reads more orange in sun; the staff house adds ochre and salmon.
+  - `lux-gutland-eislek` 0.1.2: village houses and cafés add pink, ochre and pale blue; the Moselle town house more pink; the row farmhouse follows the national farmhouse; Éislek stone is greyer.
+  - Not changed: slate roofs (street photos cannot choose between the street and aerial readings the packs use), post-war and estate houses, flat-roofed residences, offices, sheds and towers (too few photos).
+
 ## 0.46.2 — 2026-12-30
 
 - **Swiss regional packs checked against photographs** (280 Wikimedia Commons photos, 40 a region; notes `docs/reference/building-styles/photos/CHE-<REGION>.md` and `CHE-NATIONAL.md`). Palettes only; no look added or removed, no weight changed.

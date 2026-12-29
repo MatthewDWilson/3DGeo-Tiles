@@ -15,10 +15,12 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
 from typing import Any
 
 import geopandas as gpd
 import shapely
+import shapely.ops
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance
@@ -126,6 +128,92 @@ def map_segment(rec: dict[str, Any], release: str, source_id: str = "") -> dict[
     }
 
 
+@dataclass
+class RouteCount:
+    """What the route flags did to the roads, paths and railways of an area."""
+
+    #: (feature type, flag) -> [segments touched, metres left out]
+    left_out: dict[tuple[str, str], list[float]] = field(default_factory=dict)
+    #: Disused railways: drawn (the track is usually still there), and counted.
+    disused: list[float] = field(default_factory=lambda: [0, 0.0])
+    #: Segments flagged in the middle, kept whole: [segments, flagged metres drawn].
+    kept_mid_flag: list[float] = field(default_factory=lambda: [0, 0.0])
+
+    def summary(self, flags: list[str]) -> dict[str, Any]:
+        return {
+            "left_out_flags": flags,
+            "left_out": {
+                f"{t}/{f}": {"segments": int(n), "length_m": round(m, 1)}
+                for (t, f), (n, m) in sorted(self.left_out.items())
+            },
+            "kept_mid_flag": {
+                "segments": int(self.kept_mid_flag[0]),
+                "length_m": round(self.kept_mid_flag[1], 1),
+            },
+            "disused_rail_drawn": {
+                "segments": int(self.disused[0]),
+                "length_m": round(self.disused[1], 1),
+            },
+        }
+
+
+def route_rows(
+    row: dict[str, Any], geom: BaseGeometry, leave_out: frozenset[str], count: RouteCount
+) -> list[dict[str, Any]]:
+    """The transport rows of one mapped segment once the stretches carrying a flag of
+    ``leave_out`` are taken out (abandoned, not built yet, indoors): none, the row
+    itself, or one row for each stretch that stays.
+
+    Overture puts a flag on a fraction of a segment, so a road that is under
+    construction at one end keeps its built part, under the same ``feature_id`` and
+    with the ``linear_ranges`` of that part. A segment flagged in the middle would need
+    two rows, and so a new form of ``feature_id`` (plan §5.5): it is kept whole and
+    counted (``kept_mid_flag``). A geometry that cannot be measured along (a repaired
+    multi-line) is left out only when every range is flagged."""
+    ranges = json.loads(row["linear_ranges"])
+    spans, gone = ov.kept_spans(ranges, leave_out)
+    kind = str(row["feature_type"])
+    if gone and spans and geom.geom_type != "LineString":
+        spans, gone = [(0.0, 1.0, ranges)], {}
+    if len(spans) > 1:  # flagged in the middle: kept whole, and counted
+        count.kept_mid_flag[0] += 1
+        count.kept_mid_flag[1] += sum(gone.values()) * geom.length
+        spans, gone = [(0.0, 1.0, ranges)], {}
+    for flag, share in gone.items():
+        n = count.left_out.setdefault((kind, flag), [0, 0.0])
+        n[0] += 1
+        n[1] += share * geom.length
+    if kind == "rail":
+        share = sum(
+            (b - a) * (float(r["to"]) - float(r["from"]))
+            for a, b, rs in spans
+            for r in rs
+            if "is_disused" in r["flags"]
+        )
+        if share > 0:
+            count.disused[0] += 1
+            count.disused[1] += share * geom.length
+    if not gone:
+        return [{**row, "geometry": geom, "length_m": geom.length}]
+    out = []
+    for a, b, rs in spans:
+        part = shapely.ops.substring(geom, a, b, normalized=True)
+        if part.geom_type != "LineString" or part.length <= 0:
+            continue
+        fl = {f for r in rs for f in r["flags"]}
+        out.append(
+            {
+                **row,
+                "is_bridge": "is_bridge" in fl,
+                "is_tunnel": "is_tunnel" in fl,
+                "linear_ranges": json.dumps(rs, sort_keys=True, separators=(",", ":")),
+                "geometry": part,
+                "length_m": part.length,
+            }
+        )
+    return out
+
+
 def map_water(rec: dict[str, Any], release: str, source_id: str = "") -> dict[str, Any]:
     return {
         **_common(rec, "water", "water", release, source_id),
@@ -185,7 +273,8 @@ class FeaturesStage:
     # 2: transport ``linear_ranges`` (M10 bridges); 3: ``rail:`` IDs (ADR 0024);
     # 4: optional ``land`` polygons (ADR 0033); 5: car parks from base/infrastructure
     # (issue #31); 6: rail tunnels and bridges from Overture ``rail_flags`` (#22)
-    algorithm_version = "7"  # 7: licence_refs are lock source IDs (provenance, #62)
+    # 7: licence_refs are lock source IDs (provenance, #62)
+    algorithm_version = "8"  # 8: abandoned, unbuilt and indoor routes are left out
     upstream: tuple[str, ...] = ()
     # ``osm_tags`` (ADR 0131) and ``osm_boundaries`` (ADR 0142) are optional: a lock
     # without them leaves the fingerprint as it was, and the stage writes no side table.
@@ -234,6 +323,8 @@ class FeaturesStage:
         drops: list[dict[str, Any]] = []
         props: dict[str, list[str | None]] = {}  # for the OpenStreetMap join counts
         wcw = _worldcover(ctx, cfg, halo)
+        leave_out = frozenset(cfg.get("leave_out_route_flags", ov.LEAVE_OUT_FLAGS))
+        routes = RouteCount()
         for kind, (role, mapper) in CLASSES.items():
             entry = ctx.entry_by_role(role)
             assert entry is not None
@@ -259,10 +350,14 @@ class FeaturesStage:
                     )  # fmt: skip
                     continue
                 row["repaired"] = repaired
+                if kind == "transport":
+                    pieces = route_rows(row, fixed, leave_out, routes)
+                    if not pieces:
+                        drops.append({"feature_id": row["feature_id"], "reason": "route flag"})
+                    rows += pieces
+                    continue
                 if kind == "buildings":
                     row["area_m2"] = fixed.area
-                elif kind == "transport":
-                    row["length_m"] = fixed.length
                 else:
                     poly = kinds == POLY
                     row["geometry_kind"] = "polygon" if poly else "line"
@@ -300,6 +395,9 @@ class FeaturesStage:
                 _write(table, tmp)
             check_file(kind, str(dest))
             out[kind] = {"file": dest.name, "count": len(rows), "release": release}
+            if kind == "transport":
+                out["route_flags"] = routes.summary(sorted(leave_out))
+                log.info("route flags", **out["route_flags"])
         extra_land: list[dict[str, Any]] = []
         if wcw is not None:
             parts = wc.wet_bank(
