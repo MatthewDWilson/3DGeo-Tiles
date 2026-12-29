@@ -58,8 +58,12 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
         "lcz_grid",
         "forest_type_grid",
         "building_register",  # ADR 0076
+        "osm_tags",  # ADR 0131/0133: landmark looks match on OpenStreetMap tags
+        "osm_boundaries",  # ADR 0142: the regional style is chosen by these codes
+        "admin_boundaries",  # ADR 0144: --style auto places buildings by Natural Earth
     ),
-    "transport": ("transport", "dem", "geoid"),
+    # ADR 0131: lane counts and kerbside parking read from OpenStreetMap tags.
+    "transport": ("transport", "dem", "geoid", "osm_tags"),
     # ADR 0066/0067: the wet-or-dry decision and the dry-bed colour read the imagery
     # and, where locked, the Sentinel-2 series.
     "water": ("water", "lidar", "dem", "geoid", "imagery", "satellite_series"),
@@ -217,7 +221,8 @@ class TilesStage:
     upstream: tuple[str, ...] = (*LAYER_SOURCES, "citymodel")
     # ADR 0112: layers that exist only when the style asks for them. Such a stage enters
     # this stage's fingerprint, the product and the manifest only when it wrote a tileset.
-    optional_upstream: tuple[str, ...] = ("furniture",)
+    # Groundcover (ADR 0135) reads land and water, which other layers already credit.
+    optional_upstream: tuple[str, ...] = ("furniture", "groundcover")
     # ADR 0051: the product's lock copy and attribution come from these entries, so a
     # change to their titles, licences or credits re-runs this stage.
     lock_roles: tuple[str, ...] = tuple(sorted(credited_roles()))
@@ -234,7 +239,7 @@ class TilesStage:
         for layer in (*LAYER_SOURCES, *self.optional_upstream):
             res = upstream[layer]
             if "tileset" not in res.outputs:
-                continue  # an optional layer with no content (barriers, furniture)
+                continue  # an optional layer with no content (barriers, furniture, groundcover)
             layers.append(layer)
             _link_tree(res.dir, ws.path / "layers" / layer)
             box = Box(tuple(res.outputs["box"][0]), tuple(res.outputs["box"][1]))

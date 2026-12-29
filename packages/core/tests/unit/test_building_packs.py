@@ -270,3 +270,91 @@ def test_an_unobserved_outbuilding_gets_a_template(tmp_path: Path) -> None:
     _mesh, values = made
     assert values["height_m"] >= 2.6 - 1e-9
     assert "no_lidar.outbuilding" in values["reconstruction_method"]
+
+
+# --- P2-57: where each pack applies, for --style auto -------------------------------------
+
+
+def _geo_library(tmp_path: Path, edit: Any) -> Path:
+    lib = tmp_path / "library"
+    shutil.copytree(packs.LIBRARY_DIR, lib)
+    path = lib / packs.GEOGRAPHY_FILE
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    edit(doc["packs"])
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    return lib
+
+
+def test_geography_matches_the_survey_tables() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "building_geography", REPO / "scripts" / "catalogue" / "building_geography.py"
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.main(["--check"]) == 0
+
+
+def test_shipped_geography() -> None:
+    geo = packs.load_geography()
+    assert sorted(geo) == packs.pack_ids()
+    assert geo["deu-southwest"] == {"iso3166_1": "DE", "iso3166_2": ["DE-BW"]}
+    assert "CH-BS" in geo["che-mittelland"]["iso3166_2"]  # Basel, the cross-border test
+    assert geo["fra-country"] == {"iso3166_1": "FR"}
+    london = geo["gbr-london"]["gss"]
+    assert "E12000007" in london and "E09000001" in london  # the region and the City
+    assert "E06000065" in geo["gbr-northern-england"]["gss"]  # North Yorkshire unitary (2023)
+    assert "E10000023" in geo["gbr-northern-england"]["gss"]  # its former county
+    assert not any("GB-ENG" in e.get("iso3166_2", []) for e in geo.values())
+    assert geo["aus-arid-interior"]["auto"] is False
+
+
+@pytest.mark.parametrize(
+    ("edit", "message"),
+    [
+        (lambda p: p["deu-bavaria"].update(iso3166_2=["DE-BY", "DE-BW"]), "claimed by"),
+        (lambda p: p["gbr-midlands"]["gss"].append("E09000001"), "claimed by"),
+        (lambda p: p["deu-bavaria"].update(iso3166_2=["AT-9"]), "is not in DE"),
+        (lambda p: p.pop("fra-country"), "packs missing"),
+        (lambda p: p["deu-bavaria"].pop("iso3166_2"), "needs codes or auto false"),
+    ],
+)
+def test_geography_rejects(tmp_path: Path, edit: Any, message: str) -> None:
+    lib = _geo_library(tmp_path, edit)
+    with pytest.raises(packs.PackError, match=message):
+        packs.load_geography(lib)
+
+
+def test_geography_allows_overlap_for_packs_reached_only_by_name(tmp_path: Path) -> None:
+    lib = _geo_library(
+        tmp_path, lambda p: p["aus-arid-interior"].update(iso3166_2=["AU-NT", "AU-WA"])
+    )
+    assert packs.load_geography(lib)["aus-arid-interior"]["auto"] is False
+
+
+def test_geography_does_not_change_pack_hashes(tmp_path: Path) -> None:
+    lib = _geo_library(tmp_path, lambda p: p["fra-country"].update(note="x"))
+    packs.pack_sha256.cache_clear()
+    try:
+        assert packs.pack_sha256("fra-country", lib) == packs.pack_sha256("fra-country")
+    finally:
+        packs.pack_sha256.cache_clear()
+
+
+def test_every_look_gives_its_eaves() -> None:
+    """Library 0.39.0: every look of every pack has ``roof.eaves_m``, for the eaves drawing
+    (hub #65, 28 December 2026)."""
+    for pid in packs.pack_ids():
+        for group in packs.load_pack(pid)["looks"].values():
+            for look in group:
+                if not look.get("shared"):
+                    assert "eaves_m" in look["roof"], (pid, look["id"])
+
+
+def test_steep_farm_roofs_keep_their_ridge() -> None:
+    """Library 0.39.0: Black Forest and Bernese farmhouses may rise above the 6 m default."""
+    assert packs.load_pack("deu-southwest")["no_lidar"]["farm_building"]["max_ridge_rise_m"] == 10.0
+    assert packs.load_pack("che-mittelland")["no_lidar"]["farm_building"]["max_ridge_rise_m"] == 9.0
+    assert "max_ridge_rise_m" not in packs.load_pack("che-prealps")["no_lidar"]["farm_building"]

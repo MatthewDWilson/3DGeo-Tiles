@@ -125,6 +125,12 @@ Before: the same code and style without the key. After: `occupancy` 0.55, mapped
 - **Limits:** see ADR 0116.
 - `cars/report.json` holds the poses and frame times.
 
+### Reshaped cars (ADR 0140; furniture library 0.7.0; 28 December 2026)
+
+- `cars-reshaped/pairs.jpg`: three views of the same parked cars at Christchurch 500 m, with furniture library 0.6.0 and with 0.7.0. Built on the development workstation from `main` (0.203.0) and the branch `h13-smooth-cars`, and rendered through the real viewer.
+
+![Parked cars, before and after](cars-reshaped/pairs.jpg)
+
 ## Raised footpaths (H2, ADR 0112)
 
 Before is the kerbs set above. After adds `road.footpath` (`footway` and `pedestrian`, 0.12 m) to the same style.
@@ -233,6 +239,66 @@ Porirua with the gates of ADR 0125 drawn, without and with the opening in the ma
 Porirua without and with wires between mapped power poles, three views from the street. The poles that carry wires have turned so that the cross-arm lies across the line.
 
 ![Overhead wires, without and with](wires/pairs.jpg)
+
+## Kerbside parking strips (ADR 0129; `road.markings.parking`; 27 December 2026)
+
+- `parking/pairs.jpg`: four views, each without the key and with `"parking": true`. Kaiapoi (a residential street measured 15.0 m, from 14 m and from eye height), Christchurch (13.5 m) and Porirua (a tertiary street measured 12.0 m, with bay marks and a zebra crossing the strips stop at).
+- Products: built on the development workstation on 27 December 2026 from the pull request's code, Christchurch 500 m, Porirua and Kaiapoi. Validator: 0 errors, 0 warnings.
+
+## Parked cars at the kerb (ADR 0134; `furniture.parked_cars.kerbside`; 27 December 2026)
+
+- `kerbside-cars/pairs.jpg`: four views, each with strips only and with `"kerbside": 0.6`. Porirua (a street measured 11.5 m, from 14 m and from eye height; a tertiary street with bay marks and a crossing) and Kaiapoi (a residential street measured 15.0 m).
+- Products: built on the development workstation on 27 December 2026 from the branch's code. Validator: 0 errors, 0 warnings.
+
+## Crenellated parapets (ADR 0137; a landmark look's `parapet`; 27 December 2026)
+
+- `parapets/pairs.jpg`: three views at Christchurch 500 m, each with the pack's ordinary look and with the castle look and its parapet. No castle site is built yet, so a temporary test entry (never committed) gave the castle look to mapped offices, hotels, civic buildings and churches.
+- Products: built on the development workstation on 27 December 2026 from the branch's code, with the OpenStreetMap tags source in the lock. Validator: 0 errors, 0 warnings.
+
+![Parapets, without and with](parapets/pairs.jpg)
+
+## Balconies on the street front (ADR 0139; a look's `balcony`; 28 December 2026)
+
+- `balconies/pairs.jpg`: three views at Christchurch 500 m in the Malta pack, without and with the balcony renderer. This is a stress test, not a real place: the pack was chosen because its looks have high balcony shares.
+- Products: built on the development workstation on 28 December 2026 from the branches `h9-parapet` (without) and `h12-balconies` (with), and rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Balconies, without and with](balconies/pairs.jpg)
+
+## Plinth band (ADR 0148; 28 December 2026)
+
+- `plinth/pairs.jpg`: four views in central Christchurch with the Uruguay style pack. Left main (0.229.0), right with the plinth band of each building's look.
+- Products: built on the development workstation on 28 December 2026 from `origin/main` and from the branch `h21-plinth`, same style file. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Plinth band, before and after](plinth/pairs.jpg)
+## Eaves soffit and fascia (ADR 0147; 28 December 2026)
+
+- `eaves/pairs.jpg`: six views of template houses at the Basel tripoint (`--style auto`, global sources). Left the roof overhang alone (the Phase 2 agent's PR #276), right with soffit and fascia.
+- Products: built by the Phase 2 agent on the development workstation on 28 December 2026, from `eaves-overhang` and from `h19-eaves-soffit`. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Eaves, before and after](eaves/pairs.jpg)
+
+## Gable ends (ADR 0146; 28 December 2026)
+
+- `gables/pairs.jpg`: five views at Kaiapoi in the Canterbury pack, with the rule off (left) and on (right), as built on 29 December 2026: no window is above the eaves, and the edges beside each cut are split so the walls do not crack. Rows 1 and 2 are large buildings, row 3 a two-storey gable end, rows 4 and 5 houses.
+- Products: built on the development workstation on 29 December 2026 from the branch `h18-gable-windows`, the left one with `buildings.walls.gable_plain: false` in a copy of the pipeline config. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Gable ends, before and after](gables/pairs.jpg)
+
+## Porches (ADR 0143)
+
+- `porches/pairs.jpg`: four views at Christchurch 500 m in the Canterbury pack, without (left) and with (right) the porch renderer, with porches held to the entrance area. Row 1 is a veranda (12 m), rows 2 to 4 canopies over the door.
+- Products: built on the development workstation on 28 December 2026 from the branches `h12-balconies` (without) and `h14-porches` (with), rendered through the real viewer with `scripts/evaluate/street_views.py` from sampled ground heights.
+
+![Porches, without and with](porches/pairs.jpg)
+
+- `porches/doors-corrected.jpg`: the owner's corrections (ADR 0143 amendment). Left 0.224.0; right corrected, built from the branch `h17-canopy-height` on 29 December 2026. Christchurch 500 m, Canterbury pack: row 1 a veranda with four posts and the door in the middle gap; rows 2, 4 and 5 canopies over glass double doors on glazed fronts; row 3 a door in plain wall on a punched front. Same site and pack, seen from in front of each door; validator 0 errors, 0 warnings.
+
+![Doors and porches, before and after](porches/doors-corrected.jpg)
+
+## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
+
+- `groundcover/pairs.jpg`: five views, each without and with tufts. Kaiapoi (a river edge, grassland, and scrub from 8 m), Christchurch 500 m (a river edge) and Porirua (a wetland).
+- Products: built on the development workstation on 27 December 2026 with library 1.29.0 (tufts lit evenly, 0.198.0), each with a style that lists the species for its site. Validator: 0 errors, 0 warnings.
 
 ## Orthophoto detail on paved and bare ground: not adopted (ADR 0127; 26 December 2026)
 

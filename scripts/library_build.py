@@ -30,24 +30,13 @@ import zipfile
 from pathlib import Path
 
 from three_dgeo_tiles.vegetation import instancing as inst
+from three_dgeo_tiles.vegetation import taxa
 from three_dgeo_tiles.vegetation.stage import TREE_MODELS
 
 
 def build(models_dir: Path, textures_dir: Path | None, out: Path) -> dict:
-    models = [
-        inst.load_exported(
-            models_dir,
-            m["name"],
-            m["leaf"],
-            m["bark"],
-            m.get("base", "lowest"),
-            fruit_part=inst.fruit_part_of(m),
-            flower_part=inst.flower_part_of(m),
-        )
-        if m["source"] == "exported"
-        else inst.GENERATED_MODELS[m["name"]]()
-        for m in TREE_MODELS
-    ]
+    # build_model, as the stage does: it also applies and checks foliage_normals.
+    models = [inst.build_model(m, models_dir, inst.GENERATED_MODELS) for m in TREE_MODELS]
     inst.write_library(models, out, inst.LIBRARY_VERSION, inst.texture_files(textures_dir))
     return json.loads((out / "library.json").read_text(encoding="utf-8"))
 
@@ -68,6 +57,9 @@ def problems(built: dict, lock: dict, catalogue: dict) -> tuple[list[str], list[
     names = {m["name"] for m in TREE_MODELS}
     states = frozenset(m["name"] for m in TREE_MODELS if "state" in m)
     errors += inst.check_catalogue(catalogue, names, states)
+    errors += taxa.check_plants(taxa.load_table(), TREE_MODELS)
+    built_tris = {n: int(m["triangles"]) for n, m in built["models"].items()}
+    errors += inst.check_small_plants(TREE_MODELS, built_tris)
     for name, entry in sorted(catalogue.get("models", {}).items()):
         tri = built["models"].get(name, {}).get("triangles")
         size = entry.get("size")

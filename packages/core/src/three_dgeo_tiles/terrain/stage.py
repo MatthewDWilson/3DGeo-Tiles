@@ -204,6 +204,8 @@ def measured_street_widths(
         "feature_id": "string",
         "width_m": "float64",
         "class_width_m": "float64",
+        "left_m": "float64",
+        "right_m": "float64",
         "parts": "int32",
         "sections": "int32",
     }
@@ -637,6 +639,8 @@ class TerrainStage:
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
     #: ``global_seed``, seeds the ground noise).
     style_sections: tuple[str, ...] = ("ground",)
+    #: No Style.seed or style_profile here, so a style version bump keeps the terrain.
+    style_seeded = False
     upstream: tuple[str, ...] = ("prepare", "features")
     lock_roles: tuple[str, ...] = ()
     config_key = "terrain"
@@ -747,8 +751,8 @@ class TerrainStage:
         if ground is not None:
             shapes, mask, tree = ground["shapes"], ground["mask"], ground["tree"]
         anchor = anchor_for(ctx)
-        dem_entry = ctx.entry_by_role("dem")
-        assert dem_entry is not None
+        # ADR 0145: the observed source when there are two (the record names the first)
+        dem_entry = ctx.entries_by_role("dem")[0]
         aoi_wkt = ctx.aoi.nztm.wkt
 
         jobs: dict[str, dict[str, Any]] = {}

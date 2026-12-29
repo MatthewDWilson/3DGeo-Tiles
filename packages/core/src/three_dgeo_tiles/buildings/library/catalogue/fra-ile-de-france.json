@@ -1,0 +1,158 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "fra-idf-commerce-enduit": {
+   "description": "A rendered shop house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-commerce-pierre": {
+   "description": "A stone-fronted shop house under zinc.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-ferme": {
+   "description": "A limestone courtyard farm of the Beauce, the Brie or the Vexin.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-ferme-enduite": {
+   "description": "A rendered farmhouse.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-grange": {
+   "description": "A stone barn under tile.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-hangar-bois": {
+   "description": "A timber-clad shed.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-haussmannien": {
+   "description": "A Haussmann-type apartment building in pale limestone, six storeys, under a zinc mansard: the Paris type.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-hbm": {
+   "description": "Interwar brick social housing (HBM) of about seven storeys on the Paris ring.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-immeuble-commercial": {
+   "description": "A stone-fronted commercial building under a zinc mansard.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-immeuble-faubourg": {
+   "description": "An older rendered apartment building of the faubourgs and inner suburbs.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-maison-brique": {
+   "description": "A brick town house of the inner suburbs.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-maison-de-bourg": {
+   "description": "A limestone village street house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-maison-de-ville": {
+   "description": "A rendered town house on the street line.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-maison-meuliere": {
+   "description": "A millstone semi-detached house with brick dressings.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-maison-pierre": {
+   "description": "A limestone village house of the Vexin or the Brie.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-maison-village": {
+   "description": "An old rendered village house under flat or interlocking tile, in the outer ring.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-maisons-en-bande": {
+   "description": "An estate row house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-meuliere": {
+   "description": "A millstone (meulière) house with brick dressings, 1880-1939, in the older suburbs.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-pavillon": {
+   "description": "A rendered pavillon in pale pinks, creams and ochres under clay tile: the commonest house of the outer ring.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-pavillon-ardoise": {
+   "description": "A rendered pavillon under slate, a minority.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-pavillon-brique": {
+   "description": "A brick pavillon of the inner suburbs.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-pavillon-recent": {
+   "description": "A recent L-plan pavillon under interlocking tile.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-residence-balcons": {
+   "description": "A rendered block with balconies under a flat roof.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-residence-recente": {
+   "description": "A recent block under zinc, a membrane or a planted roof.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-idf-usine-brique-sheds": {
+   "description": "The older brick factory and workshop of the textile and metal towns (the north, Lyon, the east), under saw-tooth or tiled roofs.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  }
+ }
+}

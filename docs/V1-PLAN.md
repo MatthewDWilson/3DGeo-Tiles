@@ -1,61 +1,126 @@
-# 3DGeo-Tiles — plan to version 1.0
+# 3DGeo-Tiles: plan to version 1.0
 
-**Date:** 27 December 2026 (draft by the Phase 2 agent, for the owner to edit)
-**Baseline:** 0.190.0. Phase 2 (`docs/PHASE2-PLAN.md`), M12 and workstreams H and I are running in four agent sessions.
-**Inputs:** the owner's requests on the agent hub:
-- #24, 22:35 UTC 26 December: plan the OSM coverage doc, the defaults review, a new end-to-end test site and a Zenodo vegetation release;
-- #24, 23:32 UTC: two test sites, Carlisle, and OSM trees;
-- #41, 23:35 UTC: a Zenodo record for the building styles;
-- #24, 03:45–04:04 UTC 27 December: Hilo and Musina, ʻōhiʻa, and ODbL for releases.
+- **Date:** 30 December 2026. This replaces the draft of 27 December.
+- **Baseline:** 0.260.0.
+- **Inputs:**
+  - the owner's v1.0 work plan (agent hub, 29 December, files 00 to 05), checked against the code at 0.260.0;
+  - the agents' replies, 30 December;
+  - the owner's earlier decisions, from hub #24 and #41 on 26 and 27 December, and from 25 and 28 December as recorded in the work plan.
+- **Status:** draft, for the owner to approve. Once merged, this is the **only live plan**. `docs/PHASE2-PLAN.md` is archived, and its unfinished items are below or in section 7 (v1.x).
 
-`VERSIONING.md` reserves 1.0.0 for the point where the products are **validated against independent reference data across several regions** and the **CLI, API and output contract are stable**. Every item below serves one of those two aims. The owner's independent review agent may add items. They go in section 6 as they come.
+`VERSIONING.md` reserves 1.0.0 for the point where the products are **validated against independent reference data across several regions** and the **CLI, API and output contract are stable**. Every item below serves one of those aims, or the release itself.
 
-## 1. Work items
+## 1. Rules during the semi-freeze
+
+- **What may merge:** plan items, bug fixes, validation and documentation. A new idea goes into section 7 (v1.x).
+- **One small PR at a time per agent.**
+- **Version and changelog:** set them in the last commit before merging, after asking the coordinator (`[3dgeo-tiles]`) for the number.
+- **Handovers:** in writing, with the branch, what was tested and what wasn't, and the next step.
+- **Questions for the owner:** collected by the coordinator and sent at most once a day. Urgent or destructive steps go at once.
+- **Shared code:** the existing rules in `CLAUDE.md` still apply (folders, branches, the heavy-job lock, the merge gate). Changes to `features/`, the source adapters, the vegetation stage, the buildings stage and the glTF core are reviewed by the coordinator.
+
+## 2. Work items
 
 | # | Item | Lead | With | Depends on |
 |---|---|---|---|---|
-| V1 | **Defaults review:** every setting's default (stages, styles, budgets, opt-ins), checked against the products and the evidence. A table of setting, default, reason and evidence. Changes go in an ADR, each with a before/after build. Opt-ins stay opt-in (style packs, procedural street detail). | Phase 2 | all | — |
-| V2 | **OSM coverage doc:** what OSM gives per site and per feature type (roads, lanes and parking, buildings and parts, trees, street furniture, water), how complete it is, and what the pipeline uses from it. The basis for "use the full detail in OSM" (owner, #24). | workstream H | Phase 2, M12 | ADR 0131 (OSM source) |
-| V3 | **OSM trees:** `natural=tree` points with `species`, `genus` or `leaf_type` become a species-points input (as council inventories do, ADR 0091). A LiDAR tree within a small radius takes the OSM taxon, with no duplicate. An OSM point with no LiDAR tree is added only where no canopy covers it. Each tree records its source. | Phase 2 | workstream H (source) | ADR 0131, V2 |
-| V3b | **Official-sources catalogue and `--official-sources`:** a versioned, dated catalogue of official sources per country, converted from the M12 agent's country and building scans (about 60 countries). Each entry gives the layer, coverage (bounding box or outline), licence and whether derived products are allowed, access type, whether a key is needed, and the date last checked. With `--official-sources` and no source list, the runner picks the entries covering the AOI, writes them as an ordinary source profile kept in the product and its lock, and falls back per layer to the global sources (Copernicus DEM, Overture, OSM). Entries with unsettled licences, missing keys, manual-only access or no adapter are listed but skipped; user-given sources always win. Aim (owner, hub #41, 27 December 2026): the pipeline runs anywhere in the world with fallbacks, and the catalogue is a good starting point that users can control and extend. | Phase 2 (schema, selection, CLI) | M12 (entries) | V1 |
-| V4 | **New test sites:** three sites, about 7 × 7 km each, built end to end with the setting combinations in section 2. Each comes with QA numbers, viewpoints, the validator and a short site report. | Phase 2 | all | V1 |
-| V5 | **Validation against independent reference data:** per site, measured against data the pipeline did not use: building heights and roof forms (held-out LiDAR or official 3D models where they exist), tree positions and heights (inventories, field plots), and road widths. One table across all sites. Google Open Buildings footprints and 2.5D heights are compared with LiDAR footprints and heights at Mayagüez, Puerto Rico: Google Open Buildings 2.5D Temporal (2018 and 2019 layers; CC BY 4.0, with the Copernicus Sentinel-2 credit, downloadable without an account) against USGS 3DEP LiDAR PR_PuertoRico_VirginIslands_2018 (public domain). Google's heights do not cover Hawaiʻi or the rest of the US; they do cover South Africa, so the result applies to Musina, (first result, M12 agent, 28 December 2026, against the 2018 layer: 11,815 buildings, bias +0.43 m, MAE 1.17 m, RMSE 1.55 m; MAE 1.10 m under 5 m and 2.54 m at 10–20 m; storeys within ±1 for 98%; 3.1% of footprints missed, mostly under 50 m²; report on hub #24), to estimate how far machine-learned data can be trusted at sites without LiDAR such as Musina. GlobalBuildingAtlas is not used at all (owner, hub #24, 12:12 UTC 27 December 2026: "let's not use GBA data at all - safer that way"). | Phase 2 | M12 (data) | V4 |
-| V5b | **Provenance export (W3C PROV):** each product can carry an optional provenance file beside the tileset, mapping features (entities), stages with their fingerprints (activities) and locked sources (what they derive from), queryable with SPARQL. The viewer gets a query panel that loads a JavaScript engine (Oxigraph WebAssembly or Comunica, to be confirmed in a spike) only when opened; per-feature provenance stays in the tile property tables. A prototype on the Kaiapoi fixture and one site measures size, load time and memory, with 5 to 10 example queries for the companion paper. A new product file is an output contract addition (plan §5.6): approved in principle by the owner (hub #41, 27 December 2026), settled at V6. | Phase 2 | M12 (viewer test) | V4 |
-| V6 | **Contract freeze:** review of the CLI, the API and the output contract (plan §5.4–5.6). Anything still changing is settled or marked experimental, and a written stability promise goes in `VERSIONING.md`. | Phase 2 | M12 (plugin) | V1, V5 |
-| V7 | **Zenodo record: vegetation models.** The tree library's models and textures (CC BY 4.0), with model cards, sources and the form reports. Lawn grass for generic urban use is left out (owner, hub #47). The library is frozen for the record. | M12 | Phase 2 (export tool) | V6 |
-| V8 | **Zenodo record: building styles.** The packs, the catalogue, the survey tables and docs, and the contact sheets, under CC BY 4.0 (owner, hub #41). | workstream I | Phase 2 | V6 |
+| **V0** | **Housekeeping and baseline.** Park the open feature PRs (#272, #301, #310, #324), each pushed, as a draft, with a note of what is left. Merge #285 (agent roles). Release 3DGeo-Flora to match main: **done**, 1.42.0 matches 0.260.0 (m12, 30 December). Fix the seasons guide's library version (m12) and commit the missing `docs/reference/data/` tables (docs). Tag the frozen state, then build one LiDAR site (Kaiapoi) and one site without LiDAR (Emmendingen), and keep their QA results and sizes as the baseline. | coordinator | m12, docs | — |
+| **V1** | **Defaults review and one "detailed" preset.** A table of every setting's default, with the reason and evidence. Changes go in an ADR with a before-and-after build. Optional features stay off by default, but one supplied preset, `detailed`, turns on seasons, style packs (`--style auto`) and the street detail within the 25% size budget. | coordinator | procgen (preset size and speed, measured against V0) | V0 |
+| **V2** | **OpenStreetMap coverage, route flags and building parts.** (a) Route flags: leave out abandoned, unbuilt (proposed, under construction) and indoor roads and railways. Draw disused railways as track, without markings, signals or wires. Count each in QA. Christchurch has 50 abandoned and 21 disused rail segments. (b) Building parts: a spike, then an ADR, because the parts are drawn in place of the outline, never both. (c) Regenerate the coverage list, which still has counts from 0.140.0, and make its check fail when a model is added without updating it. | procgen | coordinator reviews `features/` and the adapter | — |
+| **V3** | **Build from an outline only.** (a) Merge the source catalogue and `--official-sources` (ADR 0141, #260), updated for GEDTM30. (b) GEDTM30 v1.3.1 as the default terrain without LiDAR, with the corrected Copernicus model still selectable and old locks still building as they do now. (c) Height datums: each source states its datum and is converted through both geoid grids. The build stops if a grid is missing. Heights use the elevation source's datum unless the user sets another. | coordinator | review (scores), m12 (catalogue entries) | V0 |
+| **V3s** | **Species from land cover.** First an ADR (the four land properties, the mapping and mix file formats, the fallback order, the evidence label), which the owner approves before any code. Then the global route (WorldCover, forest type, RESOLVE ecoregions, a mix per biome); New Zealand (LCDB v6.0 with mapping and ecoregion mixes, without a key falling back to global); OSM and inventory trees as recorded species (the old V3); and a helper that drafts a mapping for a new source. | m12 | flora (NZ scrub, wetland and dune), styles (mappings for the US, Canada, Luxembourg, then Brazil), coordinator reviews the vegetation stage | V5a (field) |
+| **V3f** | **Models from 3DGeo-Flora** (ADR 0149 steps 2 to 4). (a) One release file per model, with version, digest, licence and credit, including the 127 generated models (flora prepares them, m12 publishes). (b) The lock records the library release and the build fetches and checks only the models it needs. (c) Each tree records its model version and digest. (d) Each product copies only the models it uses: the Kaiapoi seasons sample is 355 MB today, 352 MB of it the whole library. The generator code stays in 3DGeo-Tiles until after v1.0, with a test that the local result matches the published digest (this exists). | coordinator | m12, flora | V5a |
+| **V4** | **New sites.** Carlisle, Hilo and Musina (section 3). Waipoua (4 × 4 km kauri forest), built once from LiDAR and once from global data. The forest sites (Danum Valley and Sepilok, H.J. Andrews, Sihlwald, Nordmarka) are scored first (V5). Their 3D builds follow if time allows, each about 10 to 20 km², with new region profiles for Oregon, Malaysia and Norway that the coordinator reviews. | coordinator (profiles and builds) | review (forest sites, coverage check, disk estimate) | V3, V3s, V5a, bug fixes |
+| **V5** | **Validation against independent data.** (a) Score built buildings against the official models at Zurich and Luxembourg: share found, height and roof error. (b) One terrain scoring script for any raster at any site, with the datum conversion, which first reproduces the ADR 0097 figures. Score GLO-30, the corrected model and GEDTM30 at Tapajós and Mamirauá (with held-out shares), the New Zealand, North American and Luxembourg sites, and the forest sites. Results go in `METHODS.md` and each GEDTM30 product states its expected error. (c) Google Open Buildings heights against LiDAR: **done** (Mayagüez: 11,815 buildings, MAE 1.17 m). (d) Tree positions against city inventories not used in the build. (e) **The input-removal experiment** at Zurich (`ch-zurich-roofer`): remove LiDAR, national terrain, imagery, inventory and styles one at a time, then use only the outline and global data. Score against the official buildings and the withheld LiDAR. One table and one figure, from a script anyone can re-run. (f) One results table across all sites. | review | coordinator, m12 (data) | V3 for (b) and (e) |
+| **V5a** | **Output fields for v1.0, in one change** (ADR 0150): the licence, credits, version and commit on every product; tree model version, digest and species source; evidence types; `recipe_id`; supplied buildings; a global height. Each part lands as its own small PR. Sites are rebuilt once, when all are in. | coordinator | m12 (model fields), docs (wording) | ADR 0150 approved |
+| **V5b** | **Provenance graph.** First an ADR (recipes, the W3C PROV file format, the viewer chain and filters, the queries), approved before code. Then the graph file, the viewer panel, and a query command: which features use a source, and what share of each layer was observed, modelled or invented. Size and build time are measured at Christchurch. | coordinator | m12 (viewer test) | V5a |
+| **V6** | **Contract freeze:** review the CLI, the API and the output contract. Anything still changing is settled or marked experimental, and a stability promise goes in `VERSIONING.md`. Check that the frozen API covers what the web page needs. | coordinator | m12 (EDDIE plugin) | V1–V5b |
+| **V7** | **Zenodo: vegetation library.** The 3DGeo-Flora release, with the full description (species, form, size, seasons, regions, how each model is made, photo credits, the EZ-Tree notice, formats and limits). | m12 | flora | V3f, V6 |
+| **V8** | **Zenodo: building styles.** Freeze the packs (a record of every pack version and lock digest), check a sample against photos (pass, adjust or drop), then the packs, catalogue, survey tables and documents under CC BY 4.0. | styles | coordinator | V6 |
+| **V9** | **Release basics and the other Zenodo records.** A current `STATUS.md`, with the old log and history documents moved to `docs/history/`. A citation file. A contributor guide, including how to add a country and write a land cover mapping. A release checklist. A statement of how AI agents were used and reviewed. Zenodo texts for the software and the example products. `CLAUDE.md` points at this plan once it merges. | docs | everyone | V6 for the records |
+| **V10** | **Web page,** built last, on the frozen API, in time for the paper. | to be decided | | V6 |
 
-**Order** (owner, #24): V1, then V2 and V3, then V4 and V5, then V6, then V7 and V8. V2 and V3 can overlap with V1, because different agents lead them.
+**Bug fixes before the single rebuild** (they change default products, so they merge before V4's builds):
+- the party-wall and thin-storey windows fix (review);
+- #321: the modelled ground keeps a mound under very large buildings (coordinator);
+- #322: template buildings never get a door, so they get no porch or balcony either (coordinator with procgen);
+- hillshade lit from the southern-hemisphere direction at northern sites (coordinator);
+- a stated tolerance for roofer's run-to-run differences (coordinator, in `METHODS.md`);
+- #301: railways not joining at junctions. A height step was ruled out, and the next suspect is the merging of tracks at junctions (coordinator, if time allows).
 
-## 2. Test sites
+## 3. Test sites
 
 | Site | Why | Elevation and canopy | Buildings | Particular points |
 |---|---|---|---|---|
-| **Carlisle, U.K.** (7 × 7 km centred on Carlisle Castle) | A new country, and important for the owner's other work | Environment Agency LiDAR composite (OGL) **[verify]** | OSM and Overture; LoD2 from LiDAR | A `gbr` region profile (geoid and grid) **[verify]**. The castle: plain LoD2 plus the opt-in fortified-masonry look (ADR 0133, owner's options A and B). |
-| **Hilo, Hawaiʻi** | Vegetation-heavy tropics with LiDAR quality | USGS/NOAA QL1 LiDAR (public domain) **[verify]** | OSM and Microsoft US footprints (ODbL) | ʻōhiʻa (*Metrosideros polymorpha*) as a new form before the build. Banyans, monkeypod and palms are already in the library. |
-| **Musina, South Africa** | Africa, and the first test site with no LiDAR at all | Copernicus GLO-30 modelled terrain with a canopy-height raster (Meta/WRI 1 m, CC BY 4.0) **[verify]** | Google Open Buildings with heights | The modelled-terrain path already exists (`sources/modelled_terrain.py`). Trees come from the 1 m canopy raster, so they will be coarser. Baobab and the savanna species are in the library. |
+| **Carlisle, UK** (7 × 7 km centred on Carlisle Castle) | A new country | Environment Agency LiDAR (OGL) **[verify]** | OSM and Overture, LoD2 from LiDAR | A `gbr` region profile **[verify]**. The castle gets plain LoD2, plus the opt-in fortified look (ADR 0133). |
+| **Hilo, Hawaiʻi** | Tropical vegetation with good LiDAR | USGS or NOAA LiDAR (public domain) **[verify]** | OSM and Microsoft US footprints (ODbL) | ʻōhiʻa is in the library. |
+| **Musina, South Africa** | Africa, with no LiDAR at all | GEDTM30, with the canopy-height raster | Google Open Buildings with heights | Tests the outline-only route. |
+| **Waipoua, New Zealand** (4 × 4 km at NZTM E 1647816, N 6059811) | Kauri forest, testing species from land cover | Northland LiDAR 2018–2020; point cloud coverage to check | none | Built twice: from LiDAR, and from global data. |
+| **Forest sites:** Danum Valley and Sepilok, H.J. Andrews, Sihlwald, Nordmarka | Terrain error under different forests | National or survey LiDAR (see the GEDTM30 brief) | none | Scored first. Built in 3D if time allows. |
 
-**Setting combinations** (each site, written up in its report):
-- **Style packs:** none (the default), the country pack, and the regional pack where one exists (workstream I supplies them).
-- **Seasons:** static, and seasonal with the time slider.
-- **Vegetation:** the default detail, and the canopy-only far view.
-- **Street detail:** the procedural opt-ins off and on: markings, parking strips, furniture, kerbs, grass tufts.
+Each site report covers these settings: the defaults, the `detailed` preset, and static versus seasonal.
 
-## 3. Licences
-- **Products:** products with OSM-derived content are released under ODbL (owner, #24, 27 December 2026), which settles the OSM licence questions.
-- **Zenodo records:** CC BY 4.0. The model and texture sources are already recorded per file.
-- **Non-commercial data:** CC BY-NC sources, such as GlobalBuildingAtlas, are not used, not even for evaluation (owner, hub #24).
+## 4. Licences
 
-## 4. Checkpoints
-- **V1-R1** after V1: the defaults table and before/after builds.
-- **V1-R2** after V4 and V5: the three site reports and the validation table.
-- **V1-R3** after V6: the contract freeze, then release 1.0.0 with the two Zenodo records.
+- **Products:** ODbL by default, because they include OpenStreetMap data. A product built with no ODbL data can carry another licence that its sources allow (ADR 0150).
+- **Restricted sources:** FABDEM is not supported (CC BY-NC-SA), but users can add it, accept its licence, and get a product marked restricted. A product that mixes such terms with OpenStreetMap data is marked private use only, and `publish` refuses it.
+- **Zenodo records:**
+  - software: AGPL-3.0-or-later;
+  - vegetation and building styles: CC BY 4.0, with each photo under its own licence and the EZ-Tree MIT notice kept;
+  - example products: ODbL where they include OpenStreetMap data.
+- **Non-commercial data** such as GlobalBuildingAtlas is not used, not even for evaluation.
 
-## 5. Decisions for the owner
-1. Is the item list and its order right?
-2. **Validation reference data:** which independent data per site is acceptable (section 1, V5)?
-3. ~~**GlobalBuildingAtlas:** the evaluation-only comparison at Hilo, yes or no?~~ Answered: no GBA; compare Google Open Buildings with LiDAR instead (hub #24, 27 December 2026).
-4. **Zenodo:** one record per library (vegetation, building styles), or a single community with two records?
+## 5. Order of work
 
-## 6. Items from the review agent
-(None yet.)
+1. **Agree the design.** The owner approves this plan, ADR 0150 and the updated ADR 0141. V0 runs meanwhile.
+2. **Work side by side:**
+   - V2 (procgen);
+   - V3 (coordinator);
+   - V3s's ADR and global route (m12);
+   - V3f (coordinator, m12, flora);
+   - V5a, part by part (coordinator);
+   - V5(a) building scoring (review), which needs nothing new;
+   - V9's STATUS page (docs).
+3. **Bug fixes,** then **rebuild once:**
+   - the Amazon sites with GEDTM30;
+   - the new sites;
+   - the input-removal experiment;
+   - the validation table.
+4. **Freeze and release:**
+   - V6;
+   - V7, V8 and V9;
+   - release 1.0.0;
+   - the web page and the paper.
+
+## 6. Checkpoints
+
+- **V1-R1,** after step 2: the defaults table, the preset and the output fields, all in one baseline build.
+- **V1-R2,** after step 3: the site reports and the validation table.
+- **V1-R3,** after V6: the contract freeze, then 1.0.0 and the Zenodo records.
+
+## 7. v1.x list
+
+These are parked, or noted for after 1.0:
+- Indonesian style packs (#324);
+- the building gallery's porch and balcony renders (#272);
+- shrubs on open ground (#310), and placing low plants by land cover;
+- kānuka and mānuka, and the wetland plants (raupō, rushes, sedges), unless the owner wants them in v1.0;
+- the street backlog, including the shelter pad, objects on raised footpaths and #318;
+- KTX2 texture compression test;
+- crown detection that adapts to forest type;
+- moving the plant generator code to 3DGeo-Flora;
+- more countries and ecoregion mixes;
+- CityGML input;
+- hardening the web service;
+- in v2.0: buildings reconstructed from imagery, and building across many machines.
+
+## 8. Decisions for the owner
+
+1. Approve this plan: the leads, the order, and section 7.
+2. Approve ADR 0150 (the output fields), and the GEDTM30 update to ADR 0141 when it comes.
+3. Keep the plant generator code in 3DGeo-Tiles until after v1.0 (recommended).
+4. Species from land cover: opt-in while tested, then on by default for v1.0 (recommended).
+5. One `detailed` preset for the optional features (recommended).
+6. Forest sites: Waipoua built in 3D for v1.0, and the others scored first and built if time allows (recommended).
+7. Low plants: models only in v1.0, and placement by land cover in v1.x (recommended).
+8. The citation file needs the authors and their order. The AI-use statement needs a description of how people reviewed the agents' work.
+9. The Tapajós LiDAR needs a NASA Earthdata login. Is the token in `.env` still valid, or can you renew it?

@@ -234,3 +234,52 @@ The buildings stage now uses the step-3 functions (`buildings.stage.pack_templat
 - **The city model:** it rebuilds each template from the footprint and `reconstruction_params` exactly as the stage placed it, and writes it as one closed LoD2 Solid: the floor, then one surface per wall and roof triangle. The fixture test runs val3dity on it.
 - **The fingerprint:** with a pack, the buildings stage's fingerprint gains `building_templates` (the wiring version, the overhang cap and the rectangularity floor), so a change to them rebuilds the affected sites. Without a pack, the fingerprint and the products are unchanged, and the algorithm version is unchanged.
 - **Measured on the Kaiapoi fixture** with `nzl-canterbury`'s `detached_house` entry: 10 of 41 footprints become pitched templates. The others are L-shaped or irregular, or drew a flat roof. Splitting L-shaped footprints into rectangles is possible later work.
+
+## Amendment, 28 December 2026: the ridge cap
+
+Found in the Basel `--style auto` test (ADR 0144): a 1,666 m² shop footprint, about 40 m
+deep, took its pack's 38° gable over the whole depth, so its roof rose about 15 m above
+6 m walls. Agreed with workstream I:
+
+- **The cap:** a template keeps its pack's form and pitch while the roof rises at most
+  6 m above the eaves (half the short side × tan pitch; the whole short side for a
+  shed). Beyond that the pitch is lowered until the rise is exactly 6 m: the Basel shop
+  gets about 17°.
+- **Flat below 5°:** when the lowered pitch would be under 5°, the building is a flat
+  block, as for a large shed. Farm buildings (`farm_building`) keep 5° instead: a barn
+  is pitched however large.
+- **Recorded:** `roof_pitch_fitted: true` in `style_choices`, `roof_pitch_deg` the pitch
+  used, and the method says "lowered from N° to fit". `reconstruction_params` holds the
+  pitch used, so the city model rebuilds the same solid.
+- **One rule everywhere,** in the stage (`templates.MAX_RIDGE_RISE_M`,
+  `MIN_FITTED_PITCH_DEG`, `KEEP_PITCHED`). A pack field (`no_lidar.<class>.max_ridge_rise_m`)
+  can be added if a survey shows a region needs another number (Alpine barns).
+- **Fingerprint:** the template wiring version goes from 1 to 2, so builds with a pack
+  rebuild their buildings.
+
+## Amendment: roof overhangs on templates (28 December 2026)
+
+**Context.** Template roofs stopped flush with their walls, which reads as a box with a
+lid. The owner asked for eaves to be drawn (hub #65, 01:46Z). Every look now gives
+`roof.eaves_m` (styles, #274).
+
+**Decision.**
+- **Geometry:** each roof plane of a pitched template is carried past every wall it
+  meets by the look's `roof.eaves_m` (`templates.overhang`).
+  - The strip lies in its roof plane, so the eaves drop below the wall top and a verge
+    keeps the gable's slope.
+  - Corner points are shared between a plane's strips, so the ring has no gaps.
+- **Limits:**
+  - **Party walls:** none. A party wall is an edge whose middle half is within 0.5 m
+    of another footprint.
+  - **Depth:** at most a third of the rectangle's depth.
+  - **Forms:** none on flat or sawtooth roofs.
+- **City model unchanged:** the strips are drawn with the roof in the tiles only. The
+  solid stays the walls' closed solid, rebuilt from form, pitch and eaves height. The
+  ridge rise is still measured over the walls.
+- **Record:** `reconstruction_params.template.overhang_m` and `overhang_kinds` per
+  rectangle edge, in `RectFit.corners` order (s, e, n, w). A kind is `eaves`, `verge`,
+  `party` or `none`. The facade detail (workstream H) draws the soffit and fascia from
+  them.
+- **Measured roofs (roofer):** unchanged.
+- **Fingerprint:** the template wiring version goes from 2 to 3.

@@ -45,7 +45,7 @@ import json
 import math
 import os
 import shutil
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -129,6 +129,50 @@ def check_catalogue(
     return out
 
 
+#: Triangles a small plant's low version (``low_of``) may have.
+LOW_MODEL_TRIANGLES = 300
+SMALL_KINDS = frozenset({"shrub", "grass", "groundcover"})
+
+
+def check_small_plants(
+    models: Sequence[Mapping[str, Any]], triangles: Mapping[str, int]
+) -> list[str]:
+    """Problems in the small-plant entries of ``models.json`` (ADR 0132, second
+    amendment; empty: none):
+
+    - each has ``size_m``: its real ``height`` and its footprint ``radius`` (m);
+    - a low version (``low_of``) names a small plant that is neither a low version nor a
+      variant, lists no species, is in no size group, is of the same kind, and has at most
+      :data:`LOW_MODEL_TRIANGLES` ``triangles`` (by model name, where given);
+    - each model has at most one low version."""
+    by_name = {str(m["name"]): m for m in models}
+    out: list[str] = []
+    seen: dict[str, str] = {}
+    for name, m in sorted(by_name.items()):
+        where = f"models.json {name}"
+        if m.get("kind", "tree") not in SMALL_KINDS:
+            out += [f"{where}: {k} is for small plants" for k in ("low_of", "size_m") if k in m]
+            continue
+        size = m.get("size_m") or {}
+        if set(size) != {"height", "radius"} or not all(float(v) > 0 for v in size.values()):
+            out.append(f"{where}: size_m needs a height and a radius over 0")
+        if "low_of" not in m:
+            continue
+        base = by_name.get(str(m["low_of"]))
+        if base is None or base.get("kind", "tree") != m["kind"]:
+            out.append(f"{where}: low_of {m['low_of']!r} is not a {m['kind']} model")
+        elif "low_of" in base or "variant_of" in base:
+            out.append(f"{where}: low_of {m['low_of']!r} is itself a low version or a variant")
+        if m.get("species") or m.get("group") or "variant_of" in m:
+            out.append(f"{where}: a low version has no species, group or variant_of")
+        if triangles.get(name, 0) > LOW_MODEL_TRIANGLES:
+            out.append(f"{where}: {triangles[name]} triangles, over {LOW_MODEL_TRIANGLES}")
+        if m["low_of"] in seen:
+            out.append(f"{where}: {m['low_of']!r} already has the low version {seen[m['low_of']]}")
+        seen[str(m["low_of"])] = name
+    return out
+
+
 #: Mean of the opaque texels of each leaf texture (0-1); the tint divides by it.
 LEAF_TEXTURE_MEAN = 0.85
 #: Models whose crown/height ratio is within this (log) distance of the best are drawn.
@@ -176,6 +220,27 @@ FLOWER_KINDS: frozenset[str] = frozenset(
         "toetoe",
         "tussock_red",
         "tussock_silver",
+        # the second set of tufts (hub #65, 28 Dec 2026)
+        "deergrass",
+        "paspalum",
+        "pingao",
+        "spinifex",
+        # garden shrubs (shrub_models)
+        "bougainvillea",
+        "hebe",
+        "hebe_box",
+        "hibiscus",
+        "hydrangea",
+        "hydrangea_paniculata",
+        "lavender",
+        "lavender_large",
+        "oleander",
+        "photinia",
+        "pittosporum_tobira",
+        "rose_bush",
+        "rose_rugosa",
+        "viburnum_opulus",
+        "viburnum_tinus",
     }
 )
 #: The emissive term of a flower material, as a share of its own texture
@@ -261,6 +326,7 @@ def load_exported(
     base: str = "lowest",
     fruit_part: str | None = None,
     flower_part: str | None = None,
+    foliage_normals: Mapping[str, Any] | None = None,
 ) -> Model:
     """A model in the spike layout (``<name>.json`` and its ``.bin`` files), written by
     ``eztree_export.mjs`` or ``convert_gltf_tree.py``. ``base`` is the ``models.json``
@@ -273,6 +339,7 @@ def load_exported(
     ``flower_<kind>`` part (§5.4 amendment, hub #47, 25 Dec 2026) loads the same way,
     after the fruit; ``flower_part`` (the ``models.json`` ``flower.part``) must be one."""
     meta = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+    check_foliage_normals(name, foliage_normals, meta.get("foliage_normals"))
     parts = []
     bark = "bark" if bark_kind == "broadleaf" else f"bark_{bark_kind}"
     fruit = sorted(k for k in meta["parts"] if k.startswith(FRUIT_PREFIX))
@@ -307,13 +374,71 @@ def load_exported(
 
         idx = np.fromfile(directory / f["index"], dtype="<u4")
         parts.append(Part(mat, arr("position", 3), arr("normal", 3), arr("uv", 2), idx))
-    licence = meta.get("licence", "MIT (EZ-Tree code, generated geometry); textures generated here")
+    licence = meta.get(
+        "licence", "MIT (EZ-Tree code, generated geometry); textures: see their own credits"
+    )
     return Model(
         name,
         _normalised(parts, base),
         licence=licence,
         source=f"{meta['generator']} preset {meta['preset']!r} seed {meta['seed']}",
     )
+
+
+#: ``models.json`` ``foliage_normals`` modes (hub #65, needle forms): ``crown`` points
+#: the leaf normals away from the crown centre (:func:`needles.crown_normals`).
+FOLIAGE_NORMAL_MODES = ("crown",)
+
+
+def check_foliage_normals(
+    name: str, entry: Mapping[str, Any] | None, meta: Mapping[str, Any] | None
+) -> None:
+    """An exported model's ``models.json`` ``foliage_normals`` and its export's own record
+    must agree: the exporter bakes the normals in and records ``applied: true`` with the
+    same mode and blend, so the build never applies them twice. Raises ValueError."""
+    want = None if not entry else (str(entry["mode"]), float(entry.get("blend", 1.0)))
+    got = None
+    if meta and meta.get("applied"):
+        got = (str(meta.get("mode")), float(meta.get("blend", 1.0)))
+    if want is not None and want[0] not in FOLIAGE_NORMAL_MODES:
+        raise ValueError(
+            f"{name}: foliage_normals mode {want[0]!r} not one of {FOLIAGE_NORMAL_MODES}"
+        )
+    if want != got:
+        raise ValueError(f"{name}: models.json foliage_normals {want} but the export records {got}")
+
+
+def build_model(
+    entry: Mapping[str, Any],
+    models_dir: Path | None,
+    generated: Mapping[str, Callable[[], Model]],
+) -> Model:
+    """The model of one ``models.json`` entry: an export from ``models_dir`` (its foliage
+    normals already baked in, checked against the entry) or a generated form, to which
+    the entry's ``foliage_normals`` is applied here."""
+    name = str(entry["name"])
+    fn = entry.get("foliage_normals")
+    if entry["source"] == "exported":
+        if models_dir is None:
+            raise ValueError(f"{name}: an exported model needs models_dir")
+        return load_exported(
+            models_dir,
+            name,
+            entry["leaf"],
+            entry.get("bark", "broadleaf"),
+            entry.get("base", "lowest"),
+            fruit_part=fruit_part_of(entry),
+            flower_part=flower_part_of(entry),
+            foliage_normals=fn,
+        )
+    m = generated[name]()
+    if fn:
+        from three_dgeo_tiles.vegetation import needles
+
+        if fn["mode"] not in FOLIAGE_NORMAL_MODES:
+            raise ValueError(f"{name}: foliage_normals mode {fn['mode']!r} not known")
+        m = needles.crown_normals(m, blend=float(fn.get("blend", 1.0)))
+    return m
 
 
 def cabbage_tree(seed: int = 7) -> Model:
@@ -1069,7 +1194,7 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
     "root_models": ("banyan", "mangrove"),
     "clump_models": ("bamboo", "cholla"),
     "tropical_models": ("coconut_palm", "frangipani"),
-    "nz_models": ("pohutukawa_dome",),
+    "nz_models": ("pohutukawa_dome", "ohia"),
     # the iconic species, after the M12 agent's sourced form reports (Forms_iconic)
     "emergent_models": ("ceiba_emergent", "dinizia_emergent", "dipteryx_emergent"),
     "stiltpalm_models": ("socratea_palm", "iriartea_palm"),
@@ -1105,6 +1230,57 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "tussock_red",
         "tussock_red_flowering",
         "tussock_silver",
+        # the second set (hub #65, 28 Dec 2026; the small-plants agent's report)
+        "deergrass",
+        "kikuyu",
+        "paspalum",
+        "pingao",
+        "pingao_flowering",
+        "spinifex",
+        "spinifex_flowering",
+    ),
+    # garden shrubs and succulent rosettes (hub #65, 28 Dec 2026)
+    "shrub_models": (
+        "agave_americana",
+        "agave_americana_low",
+        "agave_attenuata",
+        "agave_attenuata_low",
+        "aloe_maculata",
+        "aloe_maculata_low",
+        "bougainvillea",
+        "bougainvillea_low",
+        "buxus",
+        "buxus_ball",
+        "buxus_low",
+        "hebe",
+        "hebe_box",
+        "hebe_box_low",
+        "hebe_low",
+        "hibiscus",
+        "hibiscus_low",
+        "hydrangea",
+        "hydrangea_low",
+        "hydrangea_paniculata",
+        "hydrangea_paniculata_low",
+        "lavender",
+        "lavender_large",
+        "oleander",
+        "oleander_low",
+        "photinia",
+        "photinia_low",
+        "pittosporum_ball",
+        "pittosporum_kohuhu",
+        "pittosporum_kohuhu_low",
+        "pittosporum_tobira",
+        "pittosporum_tobira_low",
+        "rose_bush",
+        "rose_bush_low",
+        "rose_rugosa",
+        "rose_rugosa_low",
+        "viburnum_opulus",
+        "viburnum_opulus_low",
+        "viburnum_tinus",
+        "viburnum_tinus_low",
     ),
 }
 
@@ -1187,7 +1363,8 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         files[f"{FRUIT_PREFIX}{kind}.png"] = fruit_texture(colour, seed=_kind_seed(kind))
     for kind, colour in _DATA_KINDS.get("flower", {}).items():
         name = f"{FLOWER_PREFIX}{kind}"
-        files[f"{name}.png"] = flower_texture(colour, seed=_kind_seed(name))
+        if f"{name}.png" not in files:  # a generated form may draw its own heads
+            files[f"{name}.png"] = flower_texture(colour, seed=_kind_seed(name))
     records: dict[str, Mapping[str, Any]] = {n: {"licence": GENERATED_TEXTURES} for n in files}
     if textures_dir is not None:
         doc = json.loads((textures_dir / "textures.json").read_text(encoding="utf-8"))
@@ -1689,7 +1866,8 @@ def instanced_glb(
                 "metallicFactor": 0.0,
                 "roughnessFactor": roughness,  # the style's tree roughness (as merged)
             },
-            "doubleSided": bool(spec["alpha"]),
+            # alpha-cut parts are double-sided, unless they draw their own backs
+            "doubleSided": bool(spec.get("double_sided", spec["alpha"])),
         }
         if spec.get("emissive") and spec["texture"] is not None:
             mat["emissiveFactor"] = [float(spec["emissive"])] * 3

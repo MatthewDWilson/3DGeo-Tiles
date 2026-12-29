@@ -144,7 +144,8 @@
             "cog_window",
             "arcgis_image",
             "url_cog",
-            "modelled_terrain"
+            "modelled_terrain",
+            "overpass"
           ],
           "title": "Adapter",
           "type": "string"
@@ -238,7 +239,10 @@
             "forest_type_grid",
             "satellite_series",
             "building_register",
-            "canopy_height_grid"
+            "canopy_height_grid",
+            "osm_tags",
+            "osm_boundaries",
+            "admin_boundaries"
           ],
           "title": "Role",
           "type": "string"

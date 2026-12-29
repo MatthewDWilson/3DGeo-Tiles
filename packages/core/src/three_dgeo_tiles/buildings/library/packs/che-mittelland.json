@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "che-mittelland",
- "version": "0.1.1",
+ "version": "0.2.0",
  "region": "che-mittelland",
  "name": "Mittelland, Basel and the northern lowlands, Switzerland",
  "description": "The Swiss plateau and its cities (Zurich, Bern, Basel, Lucerne, St. Gallen): rendered masonry houses and blocks under clay-tile gables, flat-roofed blocks and cubes since about 1960, and large hipped timber or half-timbered farmhouses in the countryside.",
@@ -11,7 +11,7 @@
   "measured": [
    "Roof colours of one Zurich product (2,027 sampled roofs, all building types together; survey source che-55), used for flat and grey roofs."
   ],
-  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by literature. All non-residential looks are judgement. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by literature. All non-residential looks are judgement. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Ridge rise for unobserved buildings (library 0.39.0): Bernese and Emmental farmhouses carry very large hipped roofs at about 42-45 degrees over 16 m or more (CHE.md), so farm buildings may rise 9 m before the pitch is lowered; the value is the compiler's, from the survey's pitches and the looks' typical sizes."
  },
  "looks": {
   "detached_house": [
@@ -1277,7 +1277,8 @@
    "pitch_deg": [
     30,
     50
-   ]
+   ],
+   "max_ridge_rise_m": 9.0
   },
   "outbuilding": {
    "storeys": {

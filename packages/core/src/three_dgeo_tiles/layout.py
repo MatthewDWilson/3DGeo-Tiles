@@ -96,6 +96,23 @@ def street_widths(terrain: Any) -> dict[str, float]:
     return dict(zip(df["feature_id"].astype(str), df["width_m"].astype(float), strict=True))
 
 
+def street_sides(terrain: Any) -> dict[str, tuple[float, float]]:
+    """The measured gutter offsets (left, right of the mapped centreline, m) of a terrain
+    stage result's measured streets (ADR 0128), by road feature id. Empty where streets
+    are not measured, or were measured before the offsets were kept."""
+    name = terrain.outputs.get("street_widths") if terrain is not None else None
+    if not name:
+        return {}
+    df = pd.read_parquet(terrain.dir / name)
+    if "left_m" not in df.columns or "right_m" not in df.columns:
+        return {}
+    df = df.dropna(subset=["left_m", "right_m"])
+    return {
+        str(f): (float(a), float(b))
+        for f, a, b in zip(df["feature_id"], df["left_m"], df["right_m"], strict=True)
+    }
+
+
 def apply_street_widths(transport: Any, widths: Mapping[str, float]) -> Any:
     """``transport`` (the road features, a data frame) with the measured widths filled
     in as ``width_m`` where a road has none: a mapped width wins. The same object when
@@ -115,9 +132,11 @@ def street_surfaces(
     width_by_class: Mapping[str, float],
     default_width_m: float,
     clip: BaseGeometry | None = None,
+    also: frozenset[str] = frozenset(),
 ) -> BaseGeometry:
-    """The union of at-grade public street carriageways (flat caps)."""
-    polys = [g for _, g in street_pieces(transport, width_by_class, default_width_m, clip)]
+    """The union of at-grade public street carriageways (flat caps). ``also``: minor
+    classes to include anyway (``living_street`` for trees, which must keep off it)."""
+    polys = [g for _, g in street_pieces(transport, width_by_class, default_width_m, clip, also)]
     if not polys:
         return shapely.Polygon()
     u = shapely.union_all(polys)
@@ -129,6 +148,7 @@ def street_pieces(
     width_by_class: Mapping[str, float],
     default_width_m: float,
     clip: BaseGeometry | None = None,
+    also: frozenset[str] = frozenset(),
 ) -> list[tuple[str, BaseGeometry]]:
     """``(road feature_id, carriageway polygon)`` of each at-grade public street part,
     sorted by id."""
@@ -137,7 +157,7 @@ def street_pieces(
         if row.get("feature_type") != "road" or row.get("subtype") not in (None, "road"):
             continue
         cls = row.get("class")
-        if cls in MINOR_CLASSES:
+        if cls in MINOR_CLASSES and cls not in also:
             continue
         w = row.get("width_m")
         if w is None or pd.isna(w) or float(w) <= 0:

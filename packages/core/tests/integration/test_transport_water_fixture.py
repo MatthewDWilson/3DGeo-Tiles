@@ -207,9 +207,12 @@ def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: 
     res = default_pipeline().run(ctx)
     rebuilt = {n for n, r in res.items() if not r.skipped}
     # citymodel (ADR 0054) follows its upstream stages, but is off by default: a no-op.
-    # context (ADR 0072) reads the transport and water companions.
+    # context (ADR 0072) reads the transport and water companions. barriers, furniture
+    # and groundcover hash only their own style sections, plus the style's id, version
+    # and global seed, which their placement uses (0.243.0): a new id and seed rerun them.
     assert rebuilt == {
-        "transport", "water", "context", "buildings", "vegetation", "citymodel", "tiles"
+        "transport", "water", "context", "buildings", "vegetation", "citymodel", "tiles",
+        "barriers", "furniture", "groundcover",
     }  # fmt: skip
     assert res["citymodel"].outputs["enabled"] is False
     for name in ("prepare", "features", "terrain"):
@@ -869,8 +872,10 @@ def test_roof_normal_maps_only_with_the_style_key(built: dict[str, Any], tmp_pat
         for name, (normal, tangent, count) in prims.items():
             want = name in ("buildings-roofs-corrugated", "buildings-roofs-tile")
             assert normal == tangent == want, (tile, name)
-            # the same geometry; roofer's output differs a little run to run (ADR 0016)
-            assert abs(count - was[tile][name][2]) <= 0.02 * was[tile][name][2]
+            # the same geometry; roofer's output differs a little run to run (ADR 0016).
+            # A door's bay is cut from its wall face (ADR 0143), so one wall that
+            # differs can move a few triangles in a small primitive: allow 24 vertices.
+            assert abs(count - was[tile][name][2]) <= max(0.02 * was[tile][name][2], 24)
             mapped += want
     assert mapped >= 1
     grew = sum(p.stat().st_size for p in res["buildings"].dir.rglob("*.glb")) - sum(
@@ -880,3 +885,30 @@ def test_roof_normal_maps_only_with_the_style_key(built: dict[str, Any], tmp_pat
     if validator_main() is not None:
         rep = run_validator(res["buildings"].dir / "tileset.json")
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+
+def test_style_auto_gives_each_building_its_pack_with_doors_on(
+    built: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """P2-57, ADR 0144: under ``--style auto`` every building records the pack its
+    boundary piece chose, with the default profile's doors on (the stage's door step
+    once read the boundary pieces in place of the street pieces)."""
+    import dataclasses
+
+    from three_dgeo_tiles.buildings import stage as bstage
+    from three_dgeo_tiles.style import load_style
+
+    ctx = built["ctx"]
+    whole = shapely.box(-1e7, -1e7, 1e7, 1e7)
+    monkeypatch.setattr(
+        bstage, "_boundary_pieces",
+        lambda c, s, f: [(whole, {"iso3166_1": "NZ", "iso3166_2": "NZ-CAN"})],
+    )  # fmt: skip
+    style = load_style(Path("auto"))
+    assert style.section("building").get("door")
+    res = default_pipeline().run(dataclasses.replace(ctx, style=style), until="buildings")
+    rows = gpd.read_parquet(res["buildings"].dir / "_companion.parquet")
+    sc = [json.loads(s) for s in rows["style_choices"]]
+    assert sc and all(c["pack"] == "nzl-canterbury" for c in sc)
+    assert all(c["pack_by"] == "subdivision" and c["iso3166_2"] == "NZ-CAN" for c in sc)
+    assert set(rows["style_profile"]) == {style.ref}

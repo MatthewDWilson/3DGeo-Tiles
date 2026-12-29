@@ -1,0 +1,73 @@
+{
+ "_note": "Re-tuned 28 Dec for the spray card (leaf_tipuana.png from iNaturalist photo 719651747, alpha fill 0.35): from m23 + radius.0 0.34, leaves.size 0.21 -> 0.50 and leaves.count 13 -> 8, branch.length.1 13.5 -> 14.5 and branch.angle.1 72 -> 73 for a wider crown. Leaflets are about 0.12 of the card, so 0.50 m draws them at about 6 cm (+33 % on 4.5 cm). Seed 12345: 13,052 triangles (3,196 branches + 9,856 leaves), H 10.4 m, leaf-extent W/H 1.20, side-view cover 0.92. Earlier: Tipu tree (Tipuana tipu), a mature street or park tree about 10 m (commonly 8-10 m in streets, to 20 m: Botany Brisbane, ICRAF): EZ-Tree 'Oak Medium' in evergreen growth mode, a short trunk (radius 0.34: ~0.63 m at the base) dividing at about 3-4 m (limbs from 40% of the stem) into 11 long limbs spread at 72 deg, 7 short branches per limb and 4 twigs each with 13 pinnate-leaf cards over the whole twig at 0.21 m (leaflets drawn ~6.7 cm, +49% on the 4.5 cm mid of 4-5 cm), branch mesh thinned (sections 6/4/2/1): a broad, flat-domed, light crown wider than tall (extent W/H ~1.1; side-view leaf cover 0.77, a light crown: ICRAF). Seed 12345 (top-100 batch B, ADR 0111).",
+ "type": "evergreen",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 8,
+   "1": 14.5,
+   "2": 3.8,
+   "3": 1.5
+  },
+  "start": {
+   "1": 0.4,
+   "2": 0.0,
+   "3": 0.0
+  },
+  "angle": {
+   "1": 73,
+   "2": 40,
+   "3": 45
+  },
+  "children": {
+   "0": 11,
+   "1": 7,
+   "2": 4
+  },
+  "radius": {
+   "0": 0.34,
+   "1": 0.6,
+   "2": 0.6,
+   "3": 0.6
+  },
+  "sections": {
+   "0": 6,
+   "1": 4,
+   "2": 2,
+   "3": 1
+  },
+  "segments": {
+   "0": 6,
+   "1": 4,
+   "2": 3,
+   "3": 3
+  },
+  "gnarliness": {
+   "0": 0.06,
+   "1": 0.15,
+   "2": 0.18,
+   "3": 0.1
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0
+  }
+ },
+ "leaves": {
+  "count": 8,
+  "size": 0.5,
+  "start": 0.0,
+  "angle": 35,
+  "sizeVariance": 0.3
+ }
+}

@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "gbr-northern-england",
- "version": "0.1.1",
+ "version": "0.2.1",
  "region": "gbr-northern-england",
  "name": "Northern England",
  "description": "North East, North West and Yorkshire and the Humber: long red-brick by-law terraces under Welsh slate, soot-darkened gritstone terraces and mills in the Pennine towns, brick and pebbledash semis, stone farmsteads with stone-slate roofs.",
@@ -168,15 +168,23 @@
      "palette": [
       {
        "colour": "#8a7f6a",
-       "weight": 0.6
+       "weight": 0.53
       },
       {
        "colour": "#a3977e",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#c2a070",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#94503f",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a5634c",
+       "weight": 0.04
       }
      ]
     },
@@ -267,7 +275,8 @@
       4.5,
       4.0
      ]
-    }
+    },
+    "note": "Red sandstone (Carlisle, Eden Valley, Furness) at 0.12, judgement."
    },
    {
     "id": "soot-darkened-stone-house",
@@ -614,15 +623,23 @@
      "palette": [
       {
        "colour": "#8a7f6a",
-       "weight": 0.65
+       "weight": 0.57
       },
       {
        "colour": "#a3977e",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#c2a070",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#94503f",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a5634c",
+       "weight": 0.04
       }
      ]
     },
@@ -698,7 +715,8 @@
      "depth_m": 8.0,
      "roof_form": "gable",
      "pitch_deg": 28
-    }
+    },
+    "note": "Red sandstone (Carlisle, Eden Valley, Furness) at 0.12, judgement."
    },
    {
     "id": "soot-darkened-stone-terrace",
@@ -1198,15 +1216,23 @@
      "palette": [
       {
        "colour": "#8a7f6a",
-       "weight": 0.5
+       "weight": 0.44
       },
       {
        "colour": "#5e574c",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#a3977e",
-       "weight": 0.2
+       "weight": 0.18
+      },
+      {
+       "colour": "#94503f",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a5634c",
+       "weight": 0.04
       }
      ]
     },
@@ -1277,7 +1303,8 @@
      "depth_m": 13.0,
      "roof_form": "gable",
      "pitch_deg": 30
-    }
+    },
+    "note": "Red sandstone (Carlisle, Eden Valley, Furness) at 0.12, judgement."
    },
    {
     "use": "intl-metal-clad-retail-shed",
@@ -2126,5 +2153,128 @@
     40
    ]
   }
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "fortified-masonry",
+   "match": {
+    "building": [
+     "castle"
+    ],
+    "historic": [
+     "castle",
+     "city_gate"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ],
+    "castle_type": [
+     "motte",
+     "earthworks",
+     "ringwork",
+     "stately",
+     "manor",
+     "palace"
+    ]
+   },
+   "look": {
+    "id": "fortified-masonry",
+    "label": "Fortified masonry with battlements",
+    "weight": 1.0,
+    "eras": "1100-1600",
+    "note": "Generic castle look given by OSM tag (ADR 0133), never a model of one building. Red sandstone of the Carlisle and Eden Valley castles, with the buff and grey stone of the north-east and Yorkshire castles; colours are judgement, not photo-checked. Few, small windows; battlements on flat roof parts.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#94503f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a5634c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b49a78",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a8070",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6e665a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 6.0,
+     "storey_m": 4.0,
+     "width": 0.12,
+     "height": 0.35,
+     "sill_m": 1.2,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3628",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.5,
+      "stone_slab": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6a6a68",
+       "weight": 0.6
+      },
+      {
+       "colour": "#5f6368",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 20.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "parapet": {
+     "form": "crenellated",
+     "height_m": 1.2,
+     "thickness_m": 0.6,
+     "merlon_m": 1.5,
+     "gap_m": 0.8,
+     "max_roof_slope_deg": 10
+    }
+   }
+  }
+ ]
 }

@@ -2,6 +2,25 @@
 
 Style profile schema and profiles (plan §5.10).
 
+A style says how generated things look: colours, windows, road surfaces, tree forms and fences. Choose one with `build --style <file>`. [ADD-A-LOCATION.md](../docs/ADD-A-LOCATION.md#choose-a-style) explains the choices, including `--style auto`, which needs no file.
+
+| File | For | Notes |
+|---|---|---|
+| `default.json` | Anywhere | Used when you give no `--style` |
+| `canterbury.json` | Canterbury, New Zealand | Colours measured over Kaiapoi |
+| `switzerland.json` | Switzerland | |
+| `luxembourg.json` | Luxembourg | Colours measured over Luxembourg City |
+| `sonoran.json` | Arizona | Desert trees; adobe areas by rule |
+| `eastern-ontario.json` | Ottawa | Seasons for the time slider |
+| `amazon.json` | The Brazilian Amazon | Tree forms and species of upland forest |
+
+All but the default are provisional.
+
+**To write your own,** copy one of these and change it. A style file is complete in itself: it isn't laid over the default, so every required section must be there. `schema.json` lists all the keys and what they accept.
+
+More about some of the files:
+
+
 - `default.json`: the generic default (M9). It makes no regional claims.
 - `canterbury.json`: a **provisional** Canterbury profile (M10 item 8, ADR 0027).
   - **Measured:** roof fallback, road surface, tree crown and water colours, taken from the open LINZ ortho and LiDAR over the Kaiapoi AOI.
@@ -47,6 +66,34 @@ A street without a mapped width is drawn at its class width (`road.width_by_clas
 - **Tune it:** an object in its place overrides the measuring settings, for example `"measured_width": {"agree_m": 0.5}`. The settings and their defaults are in `street_width.py` and ADR 0128.
 - **What stays:** a mapped width wins, a street is never drawn narrower than its class width, and service roads, footpaths and cycleways keep their class widths.
 - **Where it does nothing:** sites on a coarse ground model, and streets whose gutters do not show (about 70% to 85% of street length at the three evidence sites).
+
+## Kerbside parking strips (workstream H, ADR 0129)
+
+A `parking` key inside `road.markings` marks parking strips on streets that were measured kerb to kerb (ADR 0128) and are wide enough. **No profile in this folder has it.**
+
+```json
+"parking": true
+```
+
+- **Where:** a measured street with at least 2.0 m to spare on each side beside two traffic lanes of 3.25 m (so 10.5 m or wider), whose two gutters lie within 1 m of evenly either side of the mapped centreline.
+- **What is drawn:** a dashed line 2.2 m in from each road edge. On tertiary and busier streets, a mark across the strip every 6 m divides it into bays.
+- **Junctions and crossings:** a strip stops 6 m before a junction and 6 m either side of a marked crossing, and is cut where another road joins.
+- **It is a rule, not an observation.** The road's `reconstruction_method` says so. Mapped parking on the road record (`parking_left`, `parking_right`) wins where a source gives it. No source does yet.
+- **Settings:** an object in place of `true` overrides the defaults: `lanes`, `lane_m`, `strip_m`, `min_strip_m`, `max_side_diff_m`, `end_clear_m`, `corner_clear_m` and `stop_clear_m` (the strip keeps this far, 6 m each, from the carriageway of a street that joins and either way from a mapped bus stop), `stop_reach_m`, `corner_skip_classes` (classes of way that are not streets, such as `service` and `footway`), `line` (`dashed` or `solid`), `dash_m`, `gap_m`, `bay_m`, `bay_classes` and `classes`.
+- **QA:** `transport_qa.json` gains `parking_strips`: the roads with strips, the road length by outcome, and the share left out because the gutters are lopsided.
+
+## Parked cars at the kerb (workstream H, ADR 0134)
+
+A `kerbside` key inside `furniture.parked_cars` puts cars in the kerbside parking strips. **No profile in this folder has it.**
+
+```json
+"parked_cars": {"occupancy": 0.55, "kerbside": 0.6}
+```
+
+- **What it is:** the share of the strips' bays that get a car, from 0 to 1. `occupancy` stays the share for car parks.
+- **It needs `road.markings.parking`,** which draws the strips. A street without strips gets no cars.
+- **Each car** stands in a 6 m bay, parallel to the kerb, and points the way the traffic beside it goes. The same bays get the same cars on every build.
+- **Every car is placed by rule.** Its metadata gives its bay as `kerbside`.
 
 ## Water waves (workstream H, ADR 0117)
 
@@ -263,6 +310,36 @@ A style option inside `furniture`; without it there are none.
 - **Poles turn:** a pole that carries wires faces along its line.
 - **In the data:** each span is a furniture feature whose `reconstruction_method` contains "generated wires".
 - **Limit:** a wire is under a pixel beyond about 80 m and breaks into dashes.
+
+## Grass tufts on open ground (workstream H, ADR 0135)
+
+A `groundcover` section places grass, tussock and flax tufts for close views. **No profile in this folder has it:** without the section there is no groundcover layer.
+
+```json
+"groundcover": {
+  "tufts": {
+    "by_land": {
+      "water_edge": [
+        {"model": "harakeke", "weight": 0.5, "spacing_m": 2.5, "clump": "group"},
+        {"model": "tussock_silver", "weight": 0.2, "spacing_m": 1.0, "clump": "grid"}
+      ],
+      "scrub": [{"model": "grass_rough", "weight": 0.6, "spacing_m": 0.8, "clump": "drift"}]
+    },
+    "flowering_share": {"harakeke": 0.35}
+  }
+}
+```
+
+- **`by_land`:** a land class to the tuft models that grow there. The key is the class of a land feature (`scrub`, `grassland`, `garden`, `wetland`, `dune`), or `water_edge` for the ground beside mapped water.
+  - **`model`:** a tuft model of the tree library (ADR 0132). Name the base model, not its `_flowering` variant.
+  - **`weight`:** the share of the entry's lattice cells that hold a tuft, from 0 to 1.
+  - **`spacing_m`:** the usual distance between neighbouring tufts.
+  - **`clump`:** `single` (scattered), `grid` (nearly regular, as planted), `drift` (patches with bare ground between) or `group` (loose groups of 3 to 7).
+- **`flowering_share`:** for a model with a flowering variant, the share of its tufts that take it.
+- **Budgets:** `max_per_tile` (400), `max_triangles_per_tile` (12,000) and `max_per_site` (60,000). Over a budget, tufts are thinned evenly.
+- **Other keys:** `tall_clear_m` (1.5) and `junction_clear_m` (12) keep tall models back from carriageways and junctions; `clear_m` (0.4), `water_edge_m` (3), `scale` (0.8 to 1.2) and `far_share` (0.1).
+- **Lawn is not planted.** Mown grass (`grass`) is better left to the ground texture: do not list it.
+- **Every tuft is placed by rule.** The metadata has one feature for each tile, land class and model.
 
 ## Pedestrian crossings (workstream H, ADR 0119)
 

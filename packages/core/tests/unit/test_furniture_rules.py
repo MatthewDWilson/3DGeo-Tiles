@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import itertools
 import math
+from dataclasses import replace
 
 import pytest
 import shapely
@@ -467,3 +468,121 @@ def test_style_schema_checks_gates_and_no_style_sets_them() -> None:
         doc["furniture"]["gates"] = bad
         with pytest.raises(jsonschema.ValidationError):
             jsonschema.validate(doc, schema)
+
+
+def test_a_sign_or_signal_near_a_junction_never_stands_in_the_crossing_road() -> None:
+    """The review agent's finding (#305): a sign is set back from its own road only, so
+    near a junction it could land in the road that crosses it. It moves back along its
+    own road until it is clear, keeping its side and its facing."""
+    streets = _signal_streets()
+    tall = box(-10, -300, 510, 100)
+    # the south arm (6 m wide) meets the east-west road (8 m wide, so its south edge is
+    # at y = -4); drivers on it go north, and their side (left) is west: x = 246.4
+    surfaces = shapely.union_all([g.buffer(w / 2, cap_style="flat") for _, _, w, g in streets])
+    stop = _rec("s1", "stop", 250, -1.0)  # mapped 1 m from the junction: in the main road
+    (plain,) = rules.sign_items([stop], SIGNS, tall, streets)
+    assert (plain.x, plain.y) == pytest.approx((246.4, -1.0)) and surfaces.contains(
+        Point(plain.x, plain.y)
+    )
+    (moved,) = rules.sign_items([stop], SIGNS, tall, streets, surfaces=surfaces)
+    assert moved.x == pytest.approx(246.4) and moved.facing == plain.facing
+    assert -5.0 <= moved.y <= -4.3 and surfaces.distance(Point(moved.x, moved.y)) >= 0.3 - 1e-9
+    # a sign already clear stays where it was
+    clear = _rec("s2", "stop", 250, -30.0)
+    assert rules.sign_items([clear], SIGNS, tall, streets, surfaces=surfaces) == rules.sign_items(
+        [clear], SIGNS, tall, streets
+    )
+    # a signal with a direction, the same
+    sig = _rec("t1", "traffic_signals", 250, -2.0, direction="forward")
+    (before,) = rules.signal_items([sig], SIGNALS, tall, streets, "traffic_signal")
+    (after,) = rules.signal_items(
+        [sig], SIGNALS, tall, streets, "traffic_signal", surfaces=surfaces
+    )
+    assert surfaces.contains(Point(before.x, before.y))
+    assert after.x == pytest.approx(before.x) and after.facing == before.facing
+    assert after.y < -4.2 and surfaces.distance(Point(after.x, after.y)) >= 0.25 - 1e-9
+    # nowhere clear within reach (the whole area is carriageway): left out
+    assert rules.sign_items([stop], SIGNS, tall, streets, surfaces=tall) == []
+
+
+def test_a_rule_lamp_keeps_to_the_road_side_of_a_footpath() -> None:
+    """The review agent's finding (#305): lamps stood in the middle of footpaths."""
+    streets = rules.street_lines([_road()], {}, 6.0)
+    spec = {**LAMPS, "setback_m": 2.5}
+    lamps = rules.rule_lamps(streets, spec, AOI, [], Polygon())
+    off = abs(lamps[0].y)
+    assert off == pytest.approx(6.5)
+    # a 2 m path on each side of the road, its middle where the lamps would stand
+    paths = shapely.union_all(
+        [LineString([(0, s * off), (500, s * off)]).buffer(1.0, cap_style="flat") for s in (1, -1)]
+    )
+    moved = rules.rule_lamps(streets, spec, AOI, [], Polygon(), paths)
+    assert len(moved) == len(lamps)
+    for a, b in zip(lamps, moved, strict=True):
+        assert b.x == pytest.approx(a.x) and b.facing == a.facing and b.feature_id == a.feature_id
+        # between the kerb (4 m) and the path's road edge (5.5 m)
+        assert not paths.contains(Point(b.x, b.y)) and 5.0 <= abs(b.y) <= 5.5 + 1e-9
+    # a path that runs to the kerb: the lamp stands at the path's road side
+    wide = ROAD.buffer(12.0, cap_style="flat").difference(STREETS)
+    at_kerb = rules.rule_lamps(streets, spec, AOI, [], Polygon(), wide)
+    assert len(at_kerb) == len(lamps)
+    assert all(abs(it.y) == pytest.approx(4.0 + rules.LAMP_KERB_M) for it in at_kerb)
+    # no footpath there: nothing changes
+    assert rules.rule_lamps(streets, spec, AOI, [], Polygon(), box(0, 50, 500, 60)) == lamps
+    # the surfaces come from the mapped foot classes, at their own or their class's width
+    foot = {
+        **_road("road:f", "footway"),
+        "geometry": LineString([(0, 10), (100, 10)]),
+        "width_m": None,
+    }
+    surf = rules.foot_surfaces([_road(), foot], {"footway": 2.0}, 6.0)
+    assert surf.bounds == pytest.approx((0, 9, 100, 11))
+
+
+def test_a_shelter_across_a_raised_footpath_edge_moves_off_the_path() -> None:
+    """The review agent's finding (#305): the raised footpath ran through the shelter."""
+    path = LineString([(0, 6), (500, 6)]).buffer(1.0, cap_style="flat")  # y from 5 to 7
+    blocked = STREETS  # the road, y from -4 to 4
+    shelter = rules.Item("f:s", "bus_stop", "bus_shelter", 100.0, 7.5, (0.0, -1.0), rules.MAPPED)
+    pole = rules.Item("f:p", "bus_stop", "bus_stop", 120.0, 6.0, (0.0, -1.0), rules.MAPPED)
+    moved, same = rules.off_raised_paths([shelter, pole], path, blocked)
+    assert same == pole  # a pole can stand on the path
+    # straight back, away from the road it faces: its front edge clear of the path
+    assert moved.x == 100.0 and moved.facing == shelter.facing and moved.feature_id == "f:s"
+    assert 7.95 <= moved.y <= 8.25
+    # a building behind it: it moves forwards, between the road and the path
+    wall = box(0, 8.6, 500, 20)
+    narrow = LineString([(0, 7.5), (500, 7.5)]).buffer(0.5, cap_style="flat")  # y from 7 to 8
+    (fwd,) = rules.off_raised_paths([shelter], narrow, shapely.union_all([blocked, wall]))
+    assert fwd.x == 100.0 and 4.95 <= fwd.y <= 6.05
+    # nowhere to go: it stays; already clear: it stays; no raised path: nothing changes
+    assert rules.off_raised_paths([shelter], path, box(-10, -100, 510, 100)) == [shelter]
+    clear = replace(shelter, y=12.0)
+    assert rules.off_raised_paths([clear], path, blocked) == [clear]
+    assert rules.off_raised_paths([shelter], Polygon(), blocked) == [shelter]
+    # never onto another item (the review agent, #307: a shelter moved onto a cycle
+    # rack): with a rack behind it and the road in front, it stays for its pad
+    rack = rules.Item("f:r", "bicycle_parking", "bike_rack", 100.5, 9.2, (0.0, -1.0), rules.MAPPED)
+    stay, same = rules.off_raised_paths([shelter, rack], path, blocked)
+    assert stay == shelter and same == rack
+    # a rack well to the side is no obstacle
+    aside = replace(rack, x=110.0)
+    moved2, _ = rules.off_raised_paths([shelter, aside], path, blocked)
+    assert moved2 == moved
+
+
+def test_a_sign_on_a_short_street_part_moves_outwards() -> None:
+    """Kaiapoi, 29 December 2026: 6 of 17 signals were left out, because the short
+    street part between two junctions ended before a place back along it was clear."""
+    line = LineString([(0, 0), (6, 0)])  # a 6 m part, 7 m wide, running east
+    # a slip road beside it covers the first place and every place back along it
+    slip = LineString([(-5, 5), (11, 5)]).buffer(2.0, cap_style="flat")
+    surfaces = shapely.union_all([line.buffer(3.5, cap_style="flat"), slip])
+    first = rules._beside(line, 5.0, True, 7.0, 1.0, 1.0)
+    assert first is not None and first[:2] == pytest.approx((5.0, 4.5))
+    x, y, way = rules._beside_clear(line, 5.0, True, 7.0, 1.0, 1.0, surfaces)  # type: ignore[misc]
+    assert (x, way) == (pytest.approx(5.0), (1.0, 0.0))
+    assert y == pytest.approx(7.5)  # the first place 0.5 m beyond the slip road's far edge
+    assert shapely.distance(surfaces, Point(x, y)) >= 0.5 - 1e-9
+    # with roads everywhere it is still left out
+    assert rules._beside_clear(line, 5.0, True, 7.0, 1.0, 1.0, box(-50, -50, 50, 50)) is None

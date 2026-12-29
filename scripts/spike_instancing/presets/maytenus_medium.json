@@ -1,0 +1,73 @@
+{
+ "_note": "Mait\u00e9n (Maytenus boaria), a mature street or park tree, exported at about 36 model units and used at about 10 m (usual 8-15 m, to 20 m in the wild): EZ-Tree 'Ash Medium' in evergreen growth mode, starting from the library's pepper tree recipe (schinus_medium), with every length doubled (16/18/10/12 -> 32/36/20/24) at the same radii, so the trunk is half as thick for its height (EZ-Tree's growth force and gnarliness act per section on the absolute radius, so the droop is unchanged): a straight trunk (radius 0.8; about 0.42 m at the base at 10 m) clear for about a fifth of the height, 14 limbs from 30% of the trunk at 45 deg, 4 branches per limb and 3 long thin branchlets per branch that hang under a downward force (0.06), giving an oval to rounded crown with pendulous curtains at its rim (leaf-extent W/H 0.71 at the 2-98% core, 0.96 overall). 20 shoot-spray cards per branchlet at 2.6 units (0.72 m at 10 m: true scale for the spray, leaves drawn about 3.9 cm against 2.5-5 cm). Seed 12345: 19,436 triangles (5,996 branches + 13,440 leaves); corrected side-view cover 0.91 (row envelope), 0.75 (+-0.5 m hull). Top-100 batch C, ADR 0111.",
+ "type": "evergreen",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 32,
+   "1": 36,
+   "2": 20,
+   "3": 24
+  },
+  "start": {
+   "1": 0.3,
+   "2": 0.25,
+   "3": 0.15
+  },
+  "angle": {
+   "1": 38,
+   "2": 45,
+   "3": 20
+  },
+  "children": {
+   "0": 14,
+   "1": 4,
+   "2": 3
+  },
+  "radius": {
+   "0": 0.8,
+   "1": 1.0,
+   "2": 0.6,
+   "3": 0.5
+  },
+  "gnarliness": {
+   "0": 0.04,
+   "1": 0.1,
+   "2": 0.15,
+   "3": 0.05
+  },
+  "taper": {
+   "0": 0.7,
+   "1": 0.7,
+   "2": 0.7,
+   "3": 0.7
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": -1,
+    "z": 0
+   },
+   "strength": 0.06
+  },
+  "sections": {
+   "0": 5,
+   "1": 5,
+   "2": 4,
+   "3": 4
+  },
+  "segments": {
+   "0": 6,
+   "1": 4,
+   "2": 3,
+   "3": 3
+  }
+ },
+ "leaves": {
+  "size": 2.6,
+  "count": 20,
+  "start": 0.1,
+  "angle": 25,
+  "sizeVariance": 0.3
+ }
+}

@@ -715,10 +715,11 @@ TREE_MODELS: list[dict[str, Any]] = json.loads(MODELS_PATH.read_text(encoding="u
 #: The detail models that stand in for each archetype (crown shape), in file order.
 #: Archetypes not listed keep their merged mesh in the detail tiles. Models with
 #: ``"by_shape": false`` are in the library but not here: only species input (a later
-#: ADR) selects them (ADR 0090).
+#: ADR) selects them (ADR 0090). Nor are the small plants (``kind`` other than "tree"):
+#: no tree is ever drawn as one.
 DETAIL_MODELS: dict[str, list[str]] = {}
 for _m in TREE_MODELS:
-    if _m.get("by_shape", True):
+    if _m.get("by_shape", True) and taxa.model_kind(_m) == "tree":
         for _shape in _m["shapes"]:
             DETAIL_MODELS.setdefault(_shape, []).append(_m["name"])
 
@@ -1005,6 +1006,14 @@ def tree_mean_colour(trees: tuple[Any, Any, Any], points: Any, res_m: float) -> 
     return np.clip(np.rint(out), 0, 255).astype(np.uint8), have
 
 
+def grass_flowers(style: Any) -> bool:
+    """Whether the style gives grass tufts flowering heads (ADR 0135:
+    ``groundcover.tufts.flowering_share`` with a share above 0)."""
+    gc = style.doc.get("groundcover") or {}
+    share = (gc.get("tufts") or {}).get("flowering_share") or {}
+    return any(float(v) > 0 for v in share.values())
+
+
 class VegetationStage:
     name = "vegetation"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
@@ -1018,7 +1027,8 @@ class VegetationStage:
     # 14: seasonal palette, tree.season (ADR 0081)
     # 16: species weights (ADR 0091); 17: deciduous in every season; 18: time slider (0092)
     # 19: leaf-card gain, so detailed and far trees match (ADR 0101)
-    algorithm_version = "20"
+    # 21: trees keep off living streets too (review #305)
+    algorithm_version = "21"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",
@@ -1051,6 +1061,7 @@ class VegetationStage:
         inst_cfg = ctx.config["vegetation"].get("instancing") or {}
         if inst_cfg.get("enabled"):
             out["tree_library"] = library_inputs(inst_cfg)
+            out["taxa_resolve"] = taxa.RESOLVE_VERSION  # ADR 0091 amendment
             if (inst_cfg.get("patch_shrubs") or {}).get("models"):
                 out["patch_shrubs"] = PATCH_SHRUBS_ALGORITHM
             if season_cfg.get("mode") == season_mod.TIME_SLIDER:
@@ -1071,11 +1082,17 @@ class VegetationStage:
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         bldg = upstream["buildings"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
-        lidar_src = next((e.source_id for e in ctx.lock.entries if e.role == "lidar"), None)
-        # P2-23, ADR 0108: heights from a modelled point cloud are labelled "model"
-        veg_hs = provenance.height_source(
-            "lidar_percentile", provenance.is_modelled(ctx.lock, "lidar")
+        lidar_src = next(
+            iter(e.source_id for e in ctx.entries_by_role("lidar", required=False)), None
         )
+        # P2-23, ADR 0108: heights from a modelled point cloud are labelled "model"; with
+        # an observed footprint (ADR 0145), by where the tree or patch stands
+        observed_fp = provenance.observed_footprint(prep)
+
+        def veg_hs(x: float, y: float) -> str:
+            m = provenance.modelled_at(observed_fp, ctx.lock, "lidar", x, y)
+            return provenance.height_source("lidar_percentile", m)
+
         if lidar_src is None:
             raise StageError("the lock has no lidar source")
         lidar = prep.outputs["lidar"]
@@ -1130,6 +1147,9 @@ class VegetationStage:
                 road["width_by_class"],
                 float(road["default_width_m"]),
                 clip=aoi.buffer(margin),
+                # living streets are left out of the layout's streets (ADR 0035), but a
+                # tree must not stand in one either (review #305)
+                also=frozenset({"living_street"}),
             )
         # The footprints of the buildings in the product (#39).
         comp = bldg.dir / "_companion.parquet"
@@ -1377,7 +1397,7 @@ class VegetationStage:
                     "source_record_id": "",
                     "height_m": t["height"],
                     "height_confidence": CONFIDENCE,
-                    "height_source": veg_hs,
+                    "height_source": veg_hs(t["x"], t["y"]),
                     "lod": "n/a",
                     "reconstruction_method": (
                         f"CHM peak + watershed crown; archetype {kind} ({detail})"
@@ -1466,7 +1486,7 @@ class VegetationStage:
                     "source_record_id": "",
                     "height_m": p["height"],
                     "height_confidence": CONFIDENCE,
-                    "height_source": veg_hs,
+                    "height_source": veg_hs(geom.centroid.x, geom.centroid.y),
                     "lod": "n/a",
                     "reconstruction_method": "CHM region outside crowns, P90 height, rounded"
                     + (f", outline smoothed {p['smooth_m']:g} m" if p.get("smooth_m") else ""),
@@ -1519,6 +1539,7 @@ class VegetationStage:
                 _tree_colours(companion),
                 footprints,
                 pheno_pts if far else None,
+                observed_fp,
             )
             if mid_on
             else ({}, {})
@@ -1585,6 +1606,9 @@ class VegetationStage:
         if pheno_site is not None and detail_tiles:
             # flower_flag only where a near tree's model has flowers (§5.4 amendment)
             flowers = any(m in FLOWER_PROFILES for m in chosen.values()) if inst_trees else False
+            # ADR 0135: flowering grass tufts are drawn with the same code layout, so
+            # the viewer needs the flag when the style gives tufts a flowering share
+            flowers = flowers or grass_flowers(style_of(ctx))
             doc["extras"]["phenology"] = phenology.viewer_table(pheno_site, flowers=flowers)
             # the style's dimming of autumn colours (owner, hub #24); absent at 1.0
             value = float((season_cfg or {}).get("autumn_value", 1.0))
@@ -1720,14 +1744,23 @@ class VegetationStage:
         trees: tuple[Any, Any, Any] | None = None,
         footprints: BaseGeometry | None = None,
         pheno: Sequence[tuple[float, float, float, int]] | None = None,
+        observed_fp: Any = None,
     ) -> tuple[dict[Cell, tuple[FeatureMesh, dict[str, Any]]], dict[str, Any]]:
         """Canopy height fields per L1/L2 cell (#52, ADR 0049): one feature per tile,
         ``canopy:<lidar>:<tile id>:0``. With ``pheno`` (tree x, y, crown radius, season
         code), each vertex carries the code of the nearest tree whose crown reaches it
         (ADR 0095)."""
-        veg_hs = provenance.height_source(
-            "lidar_percentile", provenance.is_modelled(ctx.lock, "lidar")
-        )
+
+        def tile_hs(cell: Cell) -> str:
+            """A canopy tile is observed when the observed footprint holds most of it
+            (ADR 0145); otherwise as the lock's source."""
+            if observed_fp is None:
+                m = provenance.is_modelled(ctx.lock, "lidar")
+            else:
+                box = shapely.box(*ctx.grid.bounds(cell))
+                m = observed_fp.intersection(box).area < 0.5 * box.area
+            return provenance.height_source("lidar_percentile", m)
+
         grid, aoi = ctx.grid, ctx.aoi.nztm
         style = style_of(ctx)
         tree_style = style.section("tree")
@@ -1802,7 +1835,7 @@ class VegetationStage:
                     "source_record_id": "",
                     "height_m": round(sm.mean_height, 3),
                     "height_confidence": CONFIDENCE,
-                    "height_source": veg_hs,
+                    "height_source": tile_hs(cell),
                     "lod": "n/a",
                     "reconstruction_method": (
                         f"smoothed CHM on a {lv['res_m']} m grid over the DEM (L{level})"
@@ -1877,20 +1910,7 @@ class VegetationStage:
         from three_dgeo_tiles.vegetation import instancing as inst
 
         mdir = Path(str(cfg["models_dir"])).expanduser()
-        models = [
-            inst.load_exported(
-                mdir,
-                m["name"],
-                m["leaf"],
-                m["bark"],
-                m.get("base", "lowest"),
-                fruit_part=inst.fruit_part_of(m),
-                flower_part=inst.flower_part_of(m),
-            )
-            if m["source"] == "exported"
-            else inst.GENERATED_MODELS[m["name"]]()
-            for m in TREE_MODELS
-        ]
+        models = [inst.build_model(m, mdir, inst.GENERATED_MODELS) for m in TREE_MODELS]
         mr_cfg = cfg.get("mid_range") or {}
         mid_range = bool(mr_cfg.get("enabled"))
         if mid_range:  # low-poly twins for the mid-range level (ADR 0101)

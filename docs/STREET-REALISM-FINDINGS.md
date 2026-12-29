@@ -40,10 +40,15 @@ The companion document for building styles is `reference/building-styles/FINDING
 | LiDAR intensity for markings | research, not used yet | ADR 0119, under Alternatives |
 | Kerbs from ground LiDAR points | research, no code in the repository | none |
 | Street widths measured from the ground model | merged (0.170.0); on by default at the owner's direction | ADR 0128 |
-| Facade detail | not started (it is step 4 of the building style packs) | ADR 0115, ADR 0118 |
+| Facade detail | started: crenellated parapets, open pull request waiting for the owner; balconies and the base band next | ADR 0115, ADR 0118, ADR 0137 (proposed) |
+| Kerbside parking strips | merged (0.196.0); step 1 of four the owner approved | ADR 0129 |
+| OpenStreetMap tags read directly | approved by the owner (P2-50), merging as 0.197.0; step 3 | ADR 0131 |
+| Roads reading mapped lanes and parking | pull request follows the source; steps 2 and 3 | ADR 0131 |
+| Parked cars at the kerb | pull request follows the lanes; step 4 | ADR 0134 (proposed) |
 | Driveways | not started: waits for the owner's key for the land parcels source | none |
 | Small ground relief and kerbs from LiDAR breaklines | research, see the two sections on kerbs and street widths | none |
 | Opt-in budget of 25% | owner's decision, in force | ADR 0120 |
+| Grass tufts on open ground | merged (0.195.0) | ADR 0135 |
 
 ## Evidence views and the "before" set
 
@@ -233,6 +238,13 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **There is no dropped kerb.** Where a footpath crosses a road it ends in a full-height face.
 - **Footpaths by rule,** where none is mapped, were named in ADR 0112 as a later decision and are not built.
 
+### Objects that stood in the wrong place (PR #307, 29 December 2026)
+
+The review agent's audit of Kaiapoi (issue #305) counted objects against the roads and paths. Fixed: signs and signals in a road (21 to 0), rule lamps in the middle third of a footpath (46 to 2), kerbside cars and parking bays within 6 m of a joining street or a bus stop (27 cars to 0; 828 m of strip kept clear). The rules and the full table are in ADR 0112, amendment of 29 December 2026.
+
+- **Still wrong:** 4 of 5 bus shelters stand across the edge of a raised footpath (a pad follows); 14 kerbside cars stand across mapped driveways; 4 signals and 1 give-way sign are left out because no place near them is clear.
+- **Lesson:** a count of objects against surfaces finds what pictures miss. The first fix for signs left out 6 of 17 signals, and the first fix for shelters moved one onto a cycle rack; both were found by counting, not by looking.
+
 ## Parked cars in car parks
 
 ### What it does
@@ -262,6 +274,13 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **No car is evidence of a real vehicle.** Each is marked as placed by rule with a synthetic appearance.
 - **Hatchbacks are over their weight.** At Porirua they are 39% against a weight of 30%, because they replace shapes too long for short mapped bays.
 - **Open question for the review:** whether any shipped style turns cars on.
+
+### Reshaped cars (ADR 0140, furniture library 0.7.0)
+
+- **Why:** the owner asked on 27 December 2026 for less boxy cars that stay generic.
+- **What changed:** a bonnet that slopes to a chamfered nose, a chamfered tail, windows between painted pillars, a chamfered roof edge, and eight-sided wheels in dark arches. Sizes, colours and the two materials are as before.
+- **Measured** (Christchurch 500 m, 28 cars): 182 or 186 triangles a car, from 70. The furniture layer grew from 445 KB to 556 KB. Validator clean.
+- **Limits:** still angular up close. The tyre and its arch share one dark material, so together they read as one large wheel. No lamps, mirrors or door lines.
 
 ## Water waves
 
@@ -589,7 +608,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 
 - **Most street length is not measured:** 69% to 85% at the three sites keeps its class width. No gutter shows in the 1 m ground model on rural roads, embankments, streets that fall to one side and streets with low kerbs. A town therefore still has streets drawn too narrow. Outside New Zealand the share measured is lower still.
 - **The width is centred on the mapped centreline.** Where the centreline is off-centre, or a street has parking on one side, the street is the right width in the wrong place by up to a metre or two. Offsets for each side are the planned second step and need a change in every stage that draws a road edge.
-- **Lane markings do not follow.** A street now 13 m wide still carries one centre line. The owner asked (26 December 2026) whether the extra width is kerbside parking, and whether parking bays could be marked from mapped data. The assessment is to follow.
+- **Lane markings do not follow.** A street now 13 m wide still carries one centre line. Much of the extra width is kerbside parking. See "Kerbside parking strips" below.
 - **Kerb to kerb includes parking bays and painted medians.**
 - **A footpath mapped inside the real carriageway disappears** under the wider street (3 footpaths and 1 cycleway at Kaiapoi).
 - **The settings are first values,** checked by eye against the photo, not fitted to surveyed kerb lines.
@@ -597,22 +616,182 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **The widest measured street (19.0 m, Kaiapoi) lies outside the orthophoto** and could not be checked.
 - **Existing sites keep their old source locks.** For those the build reads the ground model's grid from the shipped source list. A copy of the software installed without that list measures nothing from an old lock until the sources are fetched again.
 
-## Facade detail (not started)
+## Kerbside parking strips
 
 ### What it does
 
-- Plan section H lists facade detail as the last part of H3. Nothing is built.
+- With `road.markings.parking` in the style, a street that was measured kerb to kerb and is 10.5 m or wider gets a dashed line 2.2 m in from each edge, between the traffic lanes and the parking. Tertiary and busier streets also get a mark across the strip every 6 m.
+- The owner asked for it on 26 December 2026, and approved four steps: the strip by rule, mapped tags winning, lanes and parking tags read from OpenStreetMap directly, and parked cars in the strips. This is the first.
+
+### Findings
+
+- **The extra width of measured streets is kerbside parking** on the streets checked against the orthophotos: marked bays with parked cars in Christchurch (tertiary, 13.0 m), painted edge lines with a 3 m strip at Kaiapoi (tertiary, 13.0 m), and unmarked kerbside parking at Kaiapoi (residential, 12.5 m).
+- **The mapped data hardly shows it.** In OpenStreetMap, 1 street in 675 at the three sites has a `parking:` tag. The lane count is mapped on 57% to 86% of streets. The road source (Overture) passes on neither.
+- **Each Overture road carries its OpenStreetMap way id,** so tags can be joined by id without matching geometry.
+- **Strips drawn (three sites, built without and with the key, validator clean):** 4, 34 and 15 roads, 0.7 km, 6.3 km and 2.9 km. Transport layer +12 KB, +162 KB and +76 KB.
+- **Most measured streets are evenly placed about the mapped centreline:** the two gutters are within 1 m of each other on 83%, 79% and 92% of measured street length. Of the length that would otherwise get strips, 0%, 14% and 3% is left out as lopsided.
+- **A dated Overpass query is repeatable:** the same query 7 minutes apart returned identical content after the live data had moved on.
+
+### Limitations and open questions
+
+- **Two lines at the kerb.** The strip line runs beside the solid edge line, which is not how every street is marked.
+- **A strip is inferred.** It says the street has room for parking, not that parking is allowed. No-parking lines, bus stops, loading zones and driveways are not known, and marks run across driveways.
+- **Only measured streets get strips,** which is 15% to 31% of street length at the three sites before the width test.
+- **Lopsided streets get none** until a road can be drawn with a separate offset on each side.
+- **Two traffic lanes are assumed** until the mapped lane count is read.
+- **One strip width.** Angle parking is drawn as a parallel strip.
+- **The marking follows New Zealand practice** as seen at the three sites.
+
+## OpenStreetMap tags read directly
+
+### What it does
+
+- An optional source fetches the tags that Overture drops (lane counts, kerbside parking, landmark tags such as `historic=castle`) from the Overpass API, and joins them to the Overture roads and buildings by the OpenStreetMap id each record names.
+- With parking strips on, a road takes its mapped lane count in place of the two-lane assumption, and mapped parking tags decide each side.
+
+### Findings
+
+- **The join by id works.** At Christchurch 500 m every road and path record that names a way found it, and all 183 buildings with an id found their area. The only records without a match are tram tracks, which are not fetched.
+- **A record can name several objects.** A road segment may name a route relation before its way, and more than one way. Taking the first id joined only 91% of roads.
+- **A way is returned only for the nodes it has inside the query box,** so ways that cross the edge of the area were missed until the box was widened by 100 m.
+- **A dated query is repeatable,** and the cleaned content has the same checksum whenever it is fetched.
+- **Responses carry contributors' names and ids.** They are dropped before anything is cached.
+- **Mapped lanes change little at one small site:** 51 roads took a lane count, and one 120 m street lost its strips because its lanes leave no room.
+
+### Limitations and open questions
+
+- **Kerbside parking is hardly mapped** at the New Zealand sites (1 street in 675), so the mapped parking rule is tested by unit tests and not yet seen in a product.
+- **A mapped lane count that does not fit the width** is set aside (7 at Christchurch 500 m, all on streets that were not measured). Lane lines are still drawn by road class, not by the mapped count.
+- **Not verified:** how far back the Overpass service serves a dated query, and how it behaves for a large city.
+- **Left and right** are taken by the direction of the way, on the understanding that an Overture segment keeps it. This has not been checked against a street with parking mapped on one side.
+
+## Parked cars at the kerb (written, follows the strips)
+
+### What it does
+
+- With `furniture.parked_cars.kerbside` in the style, a share of the 6 m bays in the kerbside strips gets a car, parallel to the kerb and pointing the way the traffic beside it goes.
+
+### Findings
+
+- **Cars at the kerb change a wide street more than the lines do.** With six bays in ten filled, the streets read as lived-in.
+- **Counts at 60%:** 72, 894 and 311 cars at Christchurch 500 m, Kaiapoi and Porirua. The furniture layer grows by 0.15 MB, 1.1 MB and 0.16 MB.
+- **One place works out the strips.** The transport stage writes the bays to a side table and the furniture stage reads it, so a car always stands in a bay that is drawn.
+
+### Limitations and open questions
+
+- **The cars are the simple box models** used in car parks. From eye height the nearest ones look blocky.
+- **Cars ignore driveways,** as the bays do.
+- **One share for the whole site.** A shopping street and a cul-de-sac fill equally.
+- **Which way each car faces** is covered by a unit test and was not judged from the views.
+
+## Grass tufts on open ground
+
+### What it does
+
+- With a `groundcover` section in the style, a new layer places grass, tussock and flax tufts from the tree library in the land classes the style lists, and beside water. The style chooses the species.
+- Evidence: `evidence/street-realism/groundcover/pairs.jpg`.
+
+### Findings
+
+- **Wet edges gain the most.** Flax and toetoe above low tussock turn a bare painted bank into a planted one.
+- **A leaf tile is too large a unit for small plants.** Level-3 tiles are 256 m wide. A budget of 400 tufts there cut 823 of 2,011 at the smallest site. Tiles two levels finer (64 m) hold the full density and load only within about 120 m.
+- **Budgets still bind on large natural areas:** 10,096 of 28,234 tufts were cut at Kaiapoi and 27,657 of 78,730 at Porirua, where four in five are rough grass in scrub.
+- **The cost is small:** 0.45 MB, 3.6 MB and 5.6 MB at the three sites, and 3 to 15 seconds.
+- **A lattice tied to the map keeps placement stable.** A tuft's place depends on its lattice cell, land class and model only, so it does not move when the AOI, the tiles or other entries change.
+- **A model preview is not a viewer check.** The first real views showed the library's tufts upside down, because the preview that had been used reads textures the other way up. They also showed that the library stores each tuft 10 m tall.
+- **Flat cards need even lighting.** Lit by their own face directions, the tufts went close to black on the side away from the viewer's fixed sun. Lighting every card the same (library 1.29.0) fixed it.
+
+### Limitations and open questions
+
+- **The tufts are not tinted to the ground beneath them,** so green grass stands out on pale, dry ground. (They rendered dark at first; the even card lighting of library 1.29.0 fixed that, and the evidence views were redone with it.)
+- **From 8 m the low tussocks read as dots.** They are meant for eye height.
+- **Verges are not planted:** there is no mapped verge polygon. Dunes need a mapped `dune` or `sand` class, and none of the three sites has one.
+- **Gardens are planted as the style says,** whatever really grows in them.
+- **Not seen in a product yet:** seasonal heads, the photo cards, and any site outside New Zealand.
+- **Rings** of hummock grass are not a clump form yet.
+
+## Facade detail (started: parapets)
+
+### What it does
+
+- Plan section H lists facade detail as the last part of H3.
+- **Parapets (ADR 0137, open pull request):** a landmark look's `parapet` is drawn as battlements along the level outer wall tops of flat roof parts, in the near tiles, in the wall colour. Evidence: `evidence/street-realism/parapets/pairs.jpg` (on the pull request's branch).
 - Since then the building style packs (ADR 0115, workstream I) have set the order: this workstream writes the facade renderer as step 4, after the pack format and the packs themselves.
 
 ### Findings
 
 - **From the roof trial (ADR 0118):** relief finer than about 0.5 m is invisible from the street. Tangents are required by the validator and cost as much as the maps. The tangent derivation from texture coordinates on branch `h3-roof-normals` works for walls as it stands.
 
+- **Parapets are cheap.** Tried on 39 real buildings at Christchurch 500 m: 1,600 merlons on 3.6 km of wall top cost 22,654 triangles and 381 KB, about 17 KB per 1,000 triangles. No building reached the cap of 4,000.
+- **Real roof meshes split a wall top into many short edges.** Joining them into runs before fitting merlons is what makes the battlements even.
+- **Adding to the drawing, not to the mesh,** keeps the measured height, the storey fitting and the city model unchanged.
+
 ### Limitations and open questions
 
+- **No castle has been built yet.** The parapet was tried with a test entry on city buildings. A site with a mapped castle and LiDAR is needed to see the real case.
+- **Broken roofs look busy:** many small roof parts give many short runs and plain blocks.
+- **Party walls** are known only in textured styles, and sloping wall tops get no parapet.
+- **A measured roof edge may already be the top of a real parapet,** so drawn battlements can stand up to their own height too tall there. Accepted for castles; plain parapets will be drawn only where the roof is not measured (ADR 0138, proposed).
 - **A compact tangent encoding** is to be proposed to the Phase 2 agent first.
 - **Measure first:** the facade renderer gets the same before and after views and size table before any normal map is proposed to the owner.
 - **What the packs ask of the renderer** is listed in the building styles findings, `reference/building-styles/FINDINGS.md`, section 5: the contrasting base band, balconies, cladding patterns, a stone material generator, Sana'a's gypsum tracery, and the owner's two window rules (no window above the line where the roof slope begins unless it is whole, and no window against the front door). Those items are this workstream's to build.
+
+### Balconies (ADR 0139)
+
+- **What it does:** a building whose look has a `balcony.share` draws once whether it has balconies. They go on the door's wall face, on the upper storeys, one to a window bay (a house gets one over the door). Open ones are a slab with a solid rail; enclosed ones are a closed box. Near, textured tiles only; the mesh and the city model are unchanged.
+- **Measured** (Christchurch 500 m in the Malta pack, a stress test): 43 of 142 buildings drew balconies and 18 got them (280 single, 17 full-width storeys); 7,650 triangles; the buildings layer grew 8.2%. In the Canterbury pack only 1 building got them.
+- **Limits:**
+  - The door's face is not always the main front, so some balconies sit on an end wall.
+  - A balcony may hang over a road or footpath; only other footprints are kept clear.
+  - Buildings without a door, one-storey buildings and untextured styles get none.
+  - The rail is a solid panel: no balusters, glass, corbels or loggias.
+  - How many balconies a building has follows one rule; the packs' free-text `kind` is not read.
+  - The triangle cap was measured on a 500 m square of central Auckland: 23 buildings got balconies, 56 storeys fell back to the full-width form, the largest building used 1,820 of 2,000 triangles, and the largest tile grew 7.9%.
+
+### Plinth band (ADR 0148)
+
+- **What it does:** a look's `base` (657 looks in the library have one) is drawn as a band along the foot of the walls, in its own colour per building.
+- **Finding (central Christchurch):** 24 of 142 buildings with the Uruguay pack, 3 with the Canterbury pack; about 1% on the buildings layer. The band gives house walls a foot and separates them from the ground.
+- **Limitation:** a base taller than a quarter storey is drawn a quarter storey high, so a ground floor in another colour (about 80 looks) is not shown yet.
+- **Limitation:** flat colour; the base's material is not drawn. On sloping ground the band is partly buried uphill.
+- **Finding (the review agent, after the doors moved into window bays):** the band's gap was taken from the mapped door edge, so on about half of Kaiapoi's banded houses it was no longer at the door. The band now takes the door's drawn place and width and runs up to its frame. A door on a wall without window bays gets its gap too.
+
+- **Plain parapets (ADR 0138, merged 0.229.0):** the parapet renderer draws a plain upstand with a 5 cm coping in the trim tone; nothing uses it until the stage change (the Phase 2 agent's PR #280) and a pack ask for it.
+### Eaves soffit and fascia (ADR 0147)
+
+- **What it does:** a template building's roof overhang gets an underside (soffit) and an edge board (fascia; a bargeboard on a gable), in the trim tone.
+- **Finding (Basel, `--style auto`):** the overhang alone hardly shows from the street, because its underside is not drawn. With the soffit and the board the roof edge has depth. 561 of 2,013 buildings; 11,528 triangles; buildings layer +3.4%.
+- **Limitation:** templates only; measured roofs have no overhang.
+- **Limitation:** the colour is the default trim tone off the wall colour, not a look's own trim colour.
+- **Limitation:** near tiles only; no gutters.
+
+### Gable ends (ADR 0146)
+
+- **What it does:** with a style pack, the wall above the eaves of a gable end is plain. Before, the window rows continued up into the gable and were cut by the roof line.
+- **Finding (Kaiapoi, Canterbury pack):** 2,937 of 4,642 buildings have a gable end that changed; 49,228 m² of wall became plain. On houses the piece of window in the apex is gone. On large buildings the rows that shrank towards the ridge are gone.
+- **Finding:** cutting exactly at the eaves left slit windows where the eaves fell inside a window row. The cut now goes on a storey line.
+- **Finding (the owner's review):** moving the cut up to the next storey line kept rows whose windows reached above the eaves, on 1,752 buildings. The cut is now at or below the eaves, so no window is above them. This leaves a large plain area on a gable end, which the owner judged realistic.
+- **Finding (the review agent's check):** where a gable covers only part of a wall, the plain area ended at the gable's edge and sliced a window there (570 walls at Kaiapoi). It now ends upright beside a window or on a bay line.
+- **Finding:** a steep gable that is more than half the wall's height holds real storeys. It keeps its windows (189 of 16,024 gables at Kaiapoi).
+- **Finding (the review agent's check):** in a gable kept by the exception, the roof line still cut 495 windows. A window that the wall does not wholly hold is now left out, and none is cut.
+- **Finding (the review agent's check):** a cut put new corners on the edges of the triangles beside it. Tiles round positions to about 1.6 cm, so those edges opened as hairline cracks (1,781 on 1,216 buildings at Kaiapoi). The edges beside a cut are now split at its corners, and no new crack is left.
+- **Limitation:** the cost at Kaiapoi is +9% on the buildings layer (22.8 MB to 24.8 MB), +1.7% on the whole product and +13% building triangles over all detail levels; the heaviest tile is unchanged. A wall under a single slope is plain above its low end.
+- **Limitation:** default products are unchanged; the rule is on only with a style pack.
+
+### Porches at the door (ADR 0143)
+
+- **What it does:** where a style pack's look names a canopy, porch, veranda or arcade, the building gets one on its door face: a flat slab, on posts or piers except for a canopy.
+- **Finding (Christchurch 500 m, Canterbury pack):** 49 of 105 buildings got one, for 586 triangles in all. Verandas on posts read clearly from the street; canopies read as a shelter over the door.
+- **Finding (the owner's direction, hub #65, 28 December 2026):** the style packs often ask for a canopy across the whole face, which drew canopies of 15 to 38 m. A canopy or porch is now held to the entrance area (at most 4.5 m and 60% of its face) and a veranda to a house front (12 m); only an arcade runs the whole face.
+- **Limitation:** 50 buildings got none because their door edge is on a wall shared with a neighbour. Making the porch smaller where a neighbour is in the way rescued only 3. The cause is door placement on enclosed units, which is outside this work.
+- **Finding:** hung under the storey head, a canopy sat well above the door on a tall ground storey. A first correction to 0.3 m over the door was too low (the owner, 28 December 2026). A canopy or porch now has its underside at most 0.9 m over the door's head (0.6 m also read as low); verandas and arcades keep to the storey head.
+- **Finding (the owner, 28 December 2026):** doors were drawn over the facade texture's windows, and on the mapped footprint edge, up to 0.5 m from a measured wall. The door now goes on its wall face. At Christchurch 135 of 136 doors are on the wall. This is in the door drawing, so it reaches every product.
+- **Finding (the owner's second look):** a plain panel of wall behind the door read as painted over the windows. A real building has no window where its door is. The door now stands in the middle of a window bay and takes the window's place: plain wall on a punched front, a glass double door on a glazed front.
+- **Finding (the owner):** a veranda post could stand in front of the door, and moving posts aside left the door off-centre between them. A porch is now centred on its door with an even number of evenly spaced posts.
+- **Finding:** an untextured part beside a textured wall needs the texture's tone as linear light, or it comes out too light (the first glass doors did).
+- **Limitation:** a glass door's head does not line up with the glazing's transom. A veranda on a door away from the middle of its wall is shorter than before.
+- **Limitation:** the door's height is one value per style, so the canopy can be a little high or low over a real door.
+- **Limitation:** before and after sizes are not comparable between two builds, because the building reconstruction itself varies slightly from run to run.
 
 ## Cross-cutting limitations
 
@@ -659,6 +838,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 **Open technical questions**
 
 - [ ] Street widths: 69% to 85% of street length is still at its class width at the New Zealand sites, and more elsewhere. Next steps are offsets for each side, lane markings that follow the width, a full build on a site outside New Zealand, and a rule for streets with a dished profile and no kerb step (Burlington).
+- [ ] Parking strips: a separate offset for each side of a road, a street with parking mapped on one side to check left and right, better car models, and how other countries mark kerbside parking.
 - [ ] Kerbs stay at the modelled edge. Kerb steps in LiDAR are not a basis for placing them.
 - [ ] Whether central Christchurch has low or flush kerbs (not checked).
 - [ ] Contact shadows do not reach the road layer.
@@ -674,7 +854,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - [ ] Wires: break into dashes beyond about 80 m, measured on one site, no transmission towers.
 - [ ] Gates: one width per model, always closed, gates in parcel-inferred fences are not opened, opening width kept in step with the gate model by hand.
 - [ ] Compact tangent encoding, to be proposed to the Phase 2 agent before facade normal maps.
-- [ ] Facade detail is not started. Its list of wanted features is in `reference/building-styles/FINDINGS.md`, section 5.
+- [ ] Facade detail: parapets are written (ADR 0137). Balconies, the base band and the ground floor are not. The list of wanted features is in `reference/building-styles/FINDINGS.md`, section 5.
 - [ ] Driveways are not started. They wait for the owner's key for the land parcels source. Until then a kerb has no opening and a rule lamp can stand at an unmapped driveway.
 - [ ] Paved-ground detail from LiDAR intensity (dense surveys only) and from mapped surface tags: named as better sources, not built.
 - [ ] Orthophoto detail was not tested on a site with large, clean paved areas.

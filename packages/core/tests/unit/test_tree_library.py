@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 
@@ -60,6 +61,21 @@ def test_catalogue_is_valid() -> None:
     names = {m["name"] for m in stage.TREE_MODELS}
     states = frozenset(m["name"] for m in stage.TREE_MODELS if "state" in m)
     assert inst.check_catalogue(_json("catalogue.json"), names, states) == []
+
+
+def test_every_small_plant_is_catalogued() -> None:
+    """With the textures it draws: the first fifteen tufts had no entry until library
+    1.40.0, so the catalogue and budget checks passed them over."""
+    cat = _json("catalogue.json")["models"]
+    files = _json("library.lock")["files"]
+    for m in _json("models.json")["models"]:
+        if m.get("kind", "tree") == "tree":
+            continue
+        entry = cat[m["name"]]
+        assert entry["textures"] and set(entry["textures"]) <= set(files), m["name"]
+        base = m.get("low_of") or m.get("variant_of")
+        if base:
+            assert entry["species"] == cat[base]["species"], m["name"]
 
 
 def test_state_models_may_leave_genus_out() -> None:
@@ -158,6 +174,17 @@ def test_library_build_reports_lock_and_budget_problems() -> None:
     assert any(e.startswith("cabbage_tree: 9000 triangles") for e in errors)
     assert any(w.startswith("fan_palm: 7500 triangles") for w in warnings)
     assert lb._ver("1.10.0") > lb._ver("1.5.0")
+
+
+def test_library_build_checks_the_plants_table(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A renamed small-plant model fails the build check (ADR 0132 amendment)."""
+    lb = _library_build()
+    built = {"version": "1", "files": {}, "models": {}}
+    args = (built, {"version": "1", "files": {}}, _json("catalogue.json"))
+    assert not [e for e in lb.problems(*args)[0] if e.startswith("plants")]
+    table = dataclasses.replace(taxa.load_table(), plants={"Phormium": "flax"})
+    monkeypatch.setattr(taxa, "load_table", lambda: table)
+    assert "plants 'Phormium': no model 'flax' in models.json" in lb.problems(*args)[0]
 
 
 def test_leaf_and_bark_kinds_from_models_json() -> None:

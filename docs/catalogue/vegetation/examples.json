@@ -1,0 +1,204 @@
+{
+ "_note": "The example pictures of docs/catalogue/vegetation.md, with the site and height of the tree in each. Written once from the page of library 1.3.0; scripts/evaluate/vegetation_catalogue.py reads it.",
+ "library": "1.3.0",
+ "archetypes": {
+  "round_broadleaf": {
+   "image": "christchurch-archetype-round_broadleaf.jpg",
+   "site": "christchurch-central",
+   "height_m": 6.5
+  },
+  "conifer": {
+   "image": "christchurch-archetype-conifer.jpg",
+   "site": "christchurch-central",
+   "height_m": 7.7
+  },
+  "columnar": {
+   "image": "christchurch-archetype-columnar.jpg",
+   "site": "christchurch-central",
+   "height_m": 6.6
+  },
+  "mangrove": {
+   "image": "northland-archetype-mangrove.jpg",
+   "site": "northland-rural",
+   "height_m": 6.1
+  },
+  "palm": {
+   "image": "tucson-archetype-palm.jpg",
+   "site": "tucson-central",
+   "height_m": 11.5
+  },
+  "desert_broadleaf": {
+   "image": "tucson-archetype-desert_broadleaf.jpg",
+   "site": "tucson-central",
+   "height_m": 7.2
+  },
+  "desert_shrub": {
+   "image": "tucson-archetype-desert_shrub.jpg",
+   "site": "tucson-central",
+   "height_m": 3.3
+  },
+  "columnar_succulent": {
+   "image": "tucson-archetype-columnar_succulent.jpg",
+   "site": "tucson-central",
+   "height_m": 5.3
+  }
+ },
+ "models": {
+  "ash_medium": {
+   "title": "Ash (EZ-Tree)",
+   "image": "christchurch-detail_model-ash_medium.jpg",
+   "site": "christchurch-central",
+   "height_m": 5.5
+  },
+  "aspen_medium": {
+   "title": "Aspen (EZ-Tree)",
+   "image": "christchurch-detail_model-aspen_medium.jpg",
+   "site": "christchurch-central",
+   "height_m": 4.5
+  },
+  "cabbage_tree": {
+   "title": "Tī kōuka, cabbage tree (generated)",
+   "image": "christchurch-detail_model-cabbage_tree.jpg",
+   "site": "christchurch-central",
+   "height_m": 7.1
+  },
+  "creosote": {
+   "title": "Creosote bush (EZ-Tree, retuned)",
+   "image": "tucson-detail_model-creosote.jpg",
+   "site": "tucson-central",
+   "height_m": 3.7
+  },
+  "crownshaft_palm": {
+   "title": "Crownshaft palm (generated)",
+   "image": "show-crownshaft_palm-detail_model-crownshaft_palm.jpg",
+   "site": "tucson-central",
+   "height_m": 5.7,
+   "showcase": true
+  },
+  "fan_palm": {
+   "title": "Fan palm (generated)",
+   "image": "tucson-detail_model-fan_palm.jpg",
+   "site": "tucson-central",
+   "height_m": 17.7
+  },
+  "feather_palm": {
+   "title": "Feather palm (generated)",
+   "image": "tucson-detail_model-feather_palm.jpg",
+   "site": "tucson-central",
+   "height_m": 17.1
+  },
+  "jacaranda": {
+   "title": "Jacaranda (Poly Haven)",
+   "image": "christchurch-detail_model-jacaranda.jpg",
+   "site": "christchurch-central",
+   "height_m": 6.6
+  },
+  "mesquite": {
+   "title": "Mesquite (EZ-Tree, retuned)",
+   "image": "tucson-detail_model-mesquite.jpg",
+   "site": "tucson-central",
+   "height_m": 7.4
+  },
+  "multistem": {
+   "title": "Small multi-stem tree (EZ-Tree, retuned)",
+   "image": "christchurch-detail_model-multistem.jpg",
+   "site": "christchurch-central",
+   "height_m": 5.3
+  },
+  "oak_medium": {
+   "title": "Oak (EZ-Tree)",
+   "image": "christchurch-detail_model-oak_medium.jpg",
+   "site": "christchurch-central",
+   "height_m": 5.7
+  },
+  "ocotillo": {
+   "title": "Ocotillo (generated)",
+   "image": "tucson-detail_model-ocotillo.jpg",
+   "site": "tucson-central",
+   "height_m": 3.6
+  },
+  "palo_verde": {
+   "title": "Palo verde (EZ-Tree, retuned)",
+   "image": "tucson-detail_model-palo_verde.jpg",
+   "site": "tucson-central",
+   "height_m": 5.9
+  },
+  "pine_mature": {
+   "title": "Mature Monterey pine (EZ-Tree, retuned)",
+   "image": "christchurch-detail_model-pine_mature.jpg",
+   "site": "christchurch-central",
+   "height_m": 7.7
+  },
+  "pine_medium": {
+   "title": "Narrow pine (EZ-Tree)",
+   "image": "christchurch-detail_model-pine_medium.jpg",
+   "site": "christchurch-central",
+   "height_m": 6.8
+  },
+  "pohutukawa": {
+   "title": "Pōhutukawa, spreading dome (EZ-Tree, retuned; retired in library 1.16.0)",
+   "image": "christchurch-detail_model-pohutukawa.jpg",
+   "site": "christchurch-central",
+   "height_m": 6.8,
+   "retired": true
+  },
+  "prickly_pear": {
+   "title": "Prickly pear (generated)",
+   "image": "tucson-detail_model-prickly_pear.jpg",
+   "site": "tucson-central",
+   "height_m": 3.3
+  },
+  "raintree": {
+   "title": "Rain tree / flame tree umbrella (EZ-Tree, retuned)",
+   "image": "show-raintree-detail_model-raintree.jpg",
+   "site": "tucson-central",
+   "height_m": 5.7,
+   "showcase": true
+  },
+  "saguaro": {
+   "title": "Saguaro (generated)",
+   "image": "tucson-detail_model-saguaro.jpg",
+   "site": "tucson-central",
+   "height_m": 4.8
+  },
+  "tree_fern": {
+   "title": "Tree fern (generated)",
+   "image": "show-tree_fern-detail_model-tree_fern.jpg",
+   "site": "tucson-central",
+   "height_m": 5.7,
+   "showcase": true
+  },
+  "weeping": {
+   "title": "Weeping tree (EZ-Tree, retuned)",
+   "image": "christchurch-detail_model-weeping.jpg",
+   "site": "christchurch-central",
+   "height_m": 6.9
+  }
+ },
+ "seasons": {
+  "ash_medium": {
+   "leaf_on": "leafon-detail_model-ash_medium.jpg",
+   "leaf_off": "leafoff-detail_model-ash_medium.jpg"
+  },
+  "aspen_medium": {
+   "leaf_on": "leafon-detail_model-aspen_medium.jpg",
+   "leaf_off": "leafoff-detail_model-aspen_medium.jpg"
+  },
+  "jacaranda": {
+   "leaf_on": "leafon-detail_model-jacaranda.jpg",
+   "leaf_off": "leafoff-detail_model-jacaranda.jpg"
+  },
+  "multistem": {
+   "leaf_on": "leafon-detail_model-multistem.jpg",
+   "leaf_off": "leafoff-detail_model-multistem.jpg"
+  },
+  "oak_medium": {
+   "leaf_on": "leafon-detail_model-oak_medium.jpg",
+   "leaf_off": "leafoff-detail_model-oak_medium.jpg"
+  },
+  "weeping": {
+   "leaf_on": "leafon-detail_model-weeping.jpg",
+   "leaf_off": "leafoff-detail_model-weeping.jpg"
+  }
+ }
+}

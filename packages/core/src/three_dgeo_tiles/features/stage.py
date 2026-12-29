@@ -22,6 +22,7 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance
+from three_dgeo_tiles.features import osm
 from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features import worldcover as wc
 from three_dgeo_tiles.features.schema import SCHEMAS, arrow_schema, check_file
@@ -186,7 +187,11 @@ class FeaturesStage:
     # (issue #31); 6: rail tunnels and bridges from Overture ``rail_flags`` (#22)
     algorithm_version = "7"  # 7: licence_refs are lock source IDs (provenance, #62)
     upstream: tuple[str, ...] = ()
-    lock_roles: tuple[str, ...] = ("buildings", "transport", "water", *LAND_ROLES)
+    # ``osm_tags`` (ADR 0131) and ``osm_boundaries`` (ADR 0142) are optional: a lock
+    # without them leaves the fingerprint as it was, and the stage writes no side table.
+    lock_roles: tuple[str, ...] = (
+        "buildings", "transport", "water", *LAND_ROLES, "osm_tags", "osm_boundaries",
+    )  # fmt: skip
     config_key = "features"
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
@@ -227,6 +232,7 @@ class FeaturesStage:
         shapely.prepare(halo)
         out: dict[str, Any] = {}
         drops: list[dict[str, Any]] = []
+        props: dict[str, list[str | None]] = {}  # for the OpenStreetMap join counts
         wcw = _worldcover(ctx, cfg, halo)
         for kind, (role, mapper) in CLASSES.items():
             entry = ctx.entry_by_role(role)
@@ -281,6 +287,7 @@ class FeaturesStage:
                 ]
                 out["worldcover_water"] = nums
             rows.sort(key=lambda r: r["feature_id"])
+            props[kind] = [r.get("source_properties") for r in rows]
             cols = [c for c in SCHEMAS[kind] if c != "geometry"]
             gdf = gpd.GeoDataFrame(
                 {c: [r.get(c) for r in rows] for c in cols},
@@ -312,10 +319,83 @@ class FeaturesStage:
                 _write(_to_arrow(land, "land"), tmp)
             check_file("land", str(dest))
             out["land"] = {"file": dest.name, "count": len(land)}
+        out.update(_osm_tables(ctx, ws, props))
+        out.update(_boundary_table(ctx, ws))
         drops.sort(key=lambda d: d["feature_id"])
         (ws.path / "drops.json").write_text(json.dumps(drops, indent=1) + "\n", encoding="utf-8")
         out["drops"] = {"file": "drops.json", "count": len(drops)}
         return out
+
+
+def _boundary_table(ctx: BuildContext, ws: Workspace) -> dict[str, Any]:
+    """``osm_boundaries.parquet`` (ADR 0142), where the lock has the ``osm_boundaries``
+    source: the pieces of the area by country, subdivision and region code. Nothing is
+    written, and nothing returned, without the source."""
+    from three_dgeo_tiles.sources import overpass
+
+    entry = ctx.entry_by_role("osm_boundaries", required=False)
+    if entry is None:
+        return {}
+    files = {a.id: ctx.asset_file(entry, i) for i, a in enumerate(entry.assets)}
+    rows = osm.boundary_rows(
+        overpass.read(files["boundaries"]),
+        overpass.read(files["cells"]),
+        entry.query["bbox_crs84"],
+    )
+    for r in rows:
+        r["geometry"] = ov.to_nztm(r["geometry"])
+    table = osm.boundaries_table(rows, crs.horizontal_crs())
+    dest = ws.path / "osm_boundaries.parquet"
+    with atomic_output(dest) as tmp:
+        _write(table, tmp)
+    info = {
+        "file": dest.name,
+        "count": table.num_rows,
+        "date": str(entry.query.get("date", "")),
+        "codes": [
+            [r[k] for k in ("iso3166_1", "iso3166_2", "iso3166_2_local", "gss")] for r in rows
+        ],
+        "cells_left_out": int(entry.query.get("cells_left_out", 0)),
+    }
+    log.info("osm boundaries", **info)
+    return {"osm_boundaries": info}
+
+
+def _osm_tables(
+    ctx: BuildContext, ws: Workspace, props: Mapping[str, list[str | None]]
+) -> dict[str, Any]:
+    """The OpenStreetMap side tables (ADR 0131), where the lock has the ``osm_tags``
+    source: ``osm_tags.parquet`` (road tags by way id) and ``osm_areas.parquet``
+    (landmark areas with outlines, ADR 0133), with how the Overture records join to
+    them. Nothing is written, and nothing returned, without the source."""
+    from three_dgeo_tiles.sources import overpass
+
+    entry = ctx.entry_by_role("osm_tags", required=False)
+    if entry is None:
+        return {}
+    files = {a.id: ctx.asset_file(entry, i) for i, a in enumerate(entry.assets)}
+    roads = overpass.read(files["roads"])
+    areas, left_out = osm.area_rows(overpass.read(files["areas"]))
+    for r in areas:
+        r["geometry"] = ov.to_nztm(r["geometry"])
+    date = str(entry.query.get("date", ""))
+    out: dict[str, Any] = {}
+    tables = (
+        ("osm_tags", osm.tags_table(roads)),
+        ("osm_areas", osm.areas_table(areas, crs.horizontal_crs())),
+    )
+    for name, table in tables:
+        dest = ws.path / f"{name}.parquet"
+        with atomic_output(dest) as tmp:
+            _write(table, tmp)
+        out[name] = {"file": dest.name, "count": table.num_rows, "date": date}
+    road_versions = {("w", int(e["id"])): int(e["version"]) for e in roads if e["type"] == "w"}
+    area_versions = {(r["osm_type"], r["osm_id"]): r["osm_version"] for r in areas}
+    out["osm_tags"]["join"] = osm.join_stats(props.get("transport", []), road_versions, "w")
+    out["osm_areas"]["join"] = osm.join_stats(props.get("buildings", []), area_versions)
+    out["osm_areas"]["left_out"] = left_out
+    log.info("osm tags", roads=out["osm_tags"], areas=out["osm_areas"])
+    return out
 
 
 def _extensions_table(extensions: list[tuple[str, BaseGeometry]]) -> Any:

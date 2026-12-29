@@ -1161,6 +1161,12 @@
       "exclusiveMinimum": 0,
       "maximum": 70
      }
+    },
+    "max_ridge_rise_m": {
+     "type": "number",
+     "minimum": 2,
+     "maximum": 25,
+     "description": "The highest a template roof of this class may rise above its eaves before its pitch is lowered to fit (ADR 0115 ridge cap); 6 m when absent. For regions whose deep buildings keep steep roofs, such as Black Forest and Emmental farmhouses."
     }
    }
   },
@@ -1374,6 +1380,10 @@
        "maximum": 3
       }
      }
+    },
+    "parapet": {
+     "$ref": "#/$defs/parapet",
+     "description": "Overrides the shared look's parapet, merged key by key as roof is (ADR 0138)."
     }
    }
   },
@@ -1383,11 +1393,12 @@
    "required": [
     "form"
    ],
-   "description": "A parapet along the outer edges of flat roof parts (ADR 0133; rendered by the facade code). Absent: none.",
+   "description": "A parapet along the outer edges of flat roof parts (ADR 0133; rendered by the facade code). crenellated: merlons and gaps (castles); plain: a low upstand with a 5 cm coping, drawn on template buildings only (ADR 0138). Absent: none.",
    "properties": {
     "form": {
      "enum": [
-      "crenellated"
+      "crenellated",
+      "plain"
      ]
     },
     "height_m": {
@@ -1419,6 +1430,39 @@
      "minimum": 0,
      "maximum": 20,
      "default": 10
+    },
+    "share": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "default": 1,
+     "description": "The share of buildings with the look that get the parapet, drawn per building from <feature_id>/pack-parapet (ADR 0138). A landmark look's parapet is always drawn."
+    }
+   },
+   "if": {
+    "properties": {
+     "form": {
+      "const": "plain"
+     }
+    },
+    "required": [
+     "form"
+    ]
+   },
+   "then": {
+    "not": {
+     "anyOf": [
+      {
+       "required": [
+        "merlon_m"
+       ]
+      },
+      {
+       "required": [
+        "gap_m"
+       ]
+      }
+     ]
     }
    }
   },

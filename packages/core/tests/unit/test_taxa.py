@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import dataclasses
+
 import numpy as np
 import pytest
 
@@ -140,7 +142,11 @@ def test_tables_are_consistent() -> None:
     # a variant (``variant_of``, the grass tufts with heads all year) through its base
     reach |= {m["name"] for m in TREE_MODELS if m.get("variant_of") in reach}
     states = {m["name"] for m in TREE_MODELS if m.get("state")}
-    assert reach | states == names and not reach & states
+    # a small plant is never reached that way: only taxa.json ``plants`` names one, for a
+    # name the model itself lists (ADR 0132 amendment)
+    plants = {m["name"] for m in TREE_MODELS if taxa.model_kind(m) != "tree"}
+    assert reach | states | plants == names and not reach & states and not reach & plants
+    assert taxa.check_plants(TABLE, TREE_MODELS) == []
     for m in TREE_MODELS:  # a variant names a model, never another variant
         v = m.get("variant_of")
         assert v is None or (v in names and not BY_NAME[v].get("variant_of")), m["name"]
@@ -155,6 +161,99 @@ def test_a_name_listed_by_two_models_is_an_error() -> None:
                 {"name": "b", "species": ["Quercus robur"]},
             ]
         )
+
+
+def test_a_small_plant_is_never_a_tree_candidate() -> None:
+    """``kind``: a shrub, grass or ground cover model is outside every route a tree takes
+    to its model (species, genus, genus model, size group)."""
+    models = [
+        {"name": "t", "shapes": ["round_broadleaf"], "species": ["Ulmus minor"], "group": "u"},
+        {
+            "name": "s",
+            "kind": "shrub",
+            "shapes": ["desert_shrub"],
+            "species": ["Ulmus", "Ulmus minor", "Ulmus pumila"],
+        },
+    ]
+    shapes = {str(m["name"]): tuple(m["shapes"]) for m in models}
+    index = taxa.model_index(models)
+    assert index == {"Ulmus minor": "t"}
+    assert taxa.model_index(models, "shrub") == {
+        "Ulmus": "s", "Ulmus minor": "s", "Ulmus pumila": "s"
+    }  # fmt: skip
+    for epithet in (None, "minor", "pumila"):
+        r = taxa.resolve(
+            taxa.Taxon("Ulmus", epithet), TABLE, index, shapes, taxa.size_groups(models)
+        )
+        assert "s" not in r.models and r.model != "s", epithet
+
+
+def test_only_an_explicit_mapping_draws_a_tree_record_as_a_small_plant() -> None:
+    """ADR 0132: a flax or toetoe in a tree inventory is drawn as its tuft, because
+    taxa.json ``plants`` says so; its genus relatives are not swept along."""
+    for name, model in (
+        ("Phormium", "harakeke"),
+        ("Phormium tenax", "harakeke"),
+        ("Cortaderia selloana", "pampas"),
+        ("Cortaderia fulvida", "toetoe"),
+    ):
+        r = res(name)
+        assert (r.model, r.models, r.archetype) == (model, (model,), "desert_shrub"), name
+    assert res("Cortaderia jubata") == taxa.NONE  # no mapping, no genus fallback
+
+
+def test_a_plants_entry_comes_before_the_genus_form() -> None:
+    """The order in ``resolve``: a tree model that lists the name, then ``plants``, then
+    the genus's form. The rest of a genus with only a species entry keeps its form."""
+    models = [
+        {"name": "t", "shapes": ["round_broadleaf"], "species": ["Ulmus minor"]},
+        {"name": "s", "kind": "shrub", "shapes": ["desert_shrub"], "species": ["Tilia"]},
+    ]
+    shapes = {str(m["name"]): tuple(m["shapes"]) for m in models}
+    index = taxa.model_index(models)
+
+    def got(name: str, plants: dict[str, str]) -> tuple[str | None, str]:
+        table = dataclasses.replace(TABLE, plants=plants)
+        r = taxa.resolve(taxa.parse(name), table, index, shapes)
+        return r.model, r.via
+
+    assert "Tilia" in TABLE.genera and "Ulmus" in TABLE.genera
+    assert got("Tilia", {}) == (None, "form")
+    assert got("Tilia", {"Tilia": "s"}) == ("s", "genus")
+    assert got("Tilia zzunknown", {"Tilia": "s"}) == ("s", "genus")
+    assert got("Tilia zzunknown", {"Tilia zzother": "s"}) == (None, "form")
+    assert got("Ulmus minor", {"Ulmus minor": "s"}) == ("t", "species")
+
+
+@pytest.mark.parametrize(
+    ("key", "model", "want"),
+    [
+        ("Phormium", "harakeke", ""),
+        ("Phormium", "harakeka", "no model 'harakeka'"),  # a typo, or a renamed model
+        ("Phormium", "oak_medium", "is a tree model"),
+        ("Phormium", "toetoe", "does not list it"),
+        ("phormium", "harakeke", "not an accepted"),
+        ("Phormium tenax 'Purpureum'", "harakeke", "not an accepted"),
+        ("Cerasus", "harakeke", "not an accepted"),  # a genus the fixes rename
+        ("Sophora japonica", "harakeke", "not an accepted"),  # and a species
+        ("Metrosideros polymorpha", "harakeke", "takes this name first"),
+    ],
+)
+def test_the_library_check_reports_a_bad_plants_entry(key: str, model: str, want: str) -> None:
+    problems = taxa.check_plants(dataclasses.replace(TABLE, plants={key: model}), TREE_MODELS)
+    assert any(want in p for p in problems) if want else problems == []
+
+
+def test_an_unknown_kind_is_an_error() -> None:
+    with pytest.raises(ValueError, match="kind 'bush'"):
+        taxa.model_index([{"name": "a", "kind": "bush", "species": ["Ulmus"]}])
+
+
+def test_no_small_plant_is_drawn_by_shape() -> None:
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS
+
+    by_shape = {n for ns in DETAIL_MODELS.values() for n in ns}
+    assert all(taxa.model_kind(BY_NAME[n]) == "tree" for n in by_shape)
 
 
 # -- style species weights (ADR 0091, step 2) --------------------------------------------
@@ -372,3 +471,34 @@ def test_authors_and_plain_names_are_unchanged() -> None:
 def test_iconic_species_resolve(name: str, model: str | None) -> None:
     """Library 1.16.0 (hub #47): the owner's iconic species, and their close relatives."""
     assert res(name).model == model
+
+
+@pytest.mark.parametrize(
+    ("name", "models"),
+    [
+        ("Fraxinus", ("ash_medium",)),  # hub #41: a bare genus takes its modelled species
+        ("Fraxinus americana", ("ash_medium",)),  # an unmodelled species of the genus
+        ("Metrosideros", ("pohutukawa_dome",)),  # the form's own list wins: not the ohia
+        ("Euterpe edulis", ("acai_palm", "euterpe_palm")),
+    ],
+)
+def test_a_genus_takes_its_modelled_species(name: str, models: tuple[str, ...]) -> None:
+    r = res(name)
+    assert (r.via, r.models) == ("genus_model", models)
+    assert all(r.archetype in SHAPES[m] for m in models)
+
+
+def test_the_genus_model_step_keeps_to_the_genus_form_archetype() -> None:
+    # taxa 1.23.0: Agathis is a tall emergent (round_broadleaf), so the kauri stands in
+    r = res("Agathis robusta")
+    assert (r.via, r.form) == ("genus_model", "tall_emergent")
+    assert "kauri_mature" in r.models
+    # a synthetic index: an unmodelled species never reaches another archetype's model
+    index = {"Fraxinus excelsior": "fan_palm"}
+    r = taxa.resolve(taxa.parse("Fraxinus ornus"), TABLE, index, SHAPES)
+    assert r.via == "form" and "fan_palm" not in r.models
+
+
+def test_genus_models_lists_only_species_entries() -> None:
+    got = taxa.genus_models({"Quercus robur": "a", "Quercus rubra": "b", "Acer": "c"})
+    assert got == {"Quercus": ("a", "b")}

@@ -1,0 +1,53 @@
+{
+ "_note": "Chamaecyparis medium (Lawson cypress, C. lawsoniana and allies), EZ-Tree 1.1.0 'Pine Small' + these overrides, seed 12345, units metres. Narrow dense cone furnished to the ground, nodding leader (weak sideways-down force x 0.3, y -1, 0.0008 on the tapering trunk), trunk sections 8, segments 6. Rework v2 (29 Dec, corrected cover): 180 level-1 branches of 3.2 m (was 160) with 2 sections (was 3), 24 spray cards per branch from the base (was 26), card 0.44 m = true 0.295 m spray +49% (limit +50%; was 0.40, +36%). 19,536 triangles; corrected cover 0.88 (row envelope) at 18.4 m; H/W extent 2.87. Variant cm2 in work-v2/ov.",
+ "branch": {
+  "levels": 1,
+  "length": {
+   "0": 18,
+   "1": 3.2
+  },
+  "radius": {
+   "0": 0.3,
+   "1": 0.25
+  },
+  "angle": {
+   "1": 75
+  },
+  "children": {
+   "0": 180
+  },
+  "start": {
+   "1": 0.02
+  },
+  "taper": {
+   "0": 0.95
+  },
+  "gnarliness": {
+   "0": 0,
+   "1": 0.05
+  },
+  "force": {
+   "direction": {
+    "x": 0.3,
+    "y": -1,
+    "z": 0
+   },
+   "strength": 0.0008
+  },
+  "sections": {
+   "0": 8,
+   "1": 2
+  },
+  "segments": {
+   "0": 6,
+   "1": 3
+  }
+ },
+ "leaves": {
+  "count": 24,
+  "size": 0.44,
+  "angle": 40,
+  "start": 0.0,
+  "sizeVariance": 0.3
+ }
+}

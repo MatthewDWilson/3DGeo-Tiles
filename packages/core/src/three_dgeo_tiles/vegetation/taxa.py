@@ -9,7 +9,11 @@ model in, from data only:
 2. an exact species in a model's ``species`` list in ``library/models.json``, then a
    species rule in ``library/taxa.json``;
 3. the genus in a model's ``species`` list;
-4. the genus's form in ``library/taxa.json``.
+4. a model that lists another species of the same genus, kept only when it belongs to
+   the genus form's archetype (so an unmodelled ash takes the ash model, but a genus
+   whose crown differs from its modelled species falls through), and narrowed to the
+   form's own models where it names some of them;
+5. the genus's form in ``library/taxa.json``.
 
 Names are normalised first (:func:`parse`): genus capitalised, epithet lower case,
 hybrid sign, author and cultivar removed (the cultivar is kept apart: it can make a
@@ -27,6 +31,10 @@ from pathlib import Path
 from typing import Any
 
 TAXA_PATH = Path(__file__).parent / "library" / "taxa.json"
+
+#: The resolution order's version, in the fingerprint of products that draw tree models:
+#: 2 adds the genus-model step (ADR 0091 amendment, 28 December 2026).
+RESOLVE_VERSION = 2
 
 _QUOTED = re.compile(r"['‘’\"“”]([^'‘’\"“”]+)['‘’\"“”]")
 _RANKS = {"subsp.", "ssp.", "var.", "f.", "cv.", "subsp", "ssp", "var"}
@@ -60,7 +68,7 @@ class Resolution:
     models: tuple[str, ...]
     #: Leaf habit: "E" evergreen, "D" deciduous, "" unknown.
     leaf: str
-    #: Which rule decided: species, rule, genus, form or none.
+    #: Which rule decided: species, rule, genus, genus_model, form or none.
     via: str
 
 
@@ -141,6 +149,10 @@ class TaxaTable:
     #: ``species_fixes``), applied before any lookup: a name that moved genus, such as
     #: Sophora japonica -> Styphnolobium japonicum, must not take the old genus's model.
     species_fixes: Mapping[str, str] = field(default_factory=dict)
+    #: Species or bare genus -> the small-plant model an inventory record of it is drawn
+    #: as (taxa.json ``plants``; ADR 0132 amendment). Models of a ``kind`` other than
+    #: "tree" are in no index a tree uses, so this is the only way to one.
+    plants: Mapping[str, str] = field(default_factory=dict)
 
 
 @lru_cache(maxsize=4)
@@ -154,14 +166,35 @@ def load_table(path: Path = TAXA_PATH) -> TaxaTable:
         fixes=d["genus_fixes"],
         version=str(d["version"]),
         species_fixes=d.get("species_fixes", {}),
+        plants=d.get("plants", {}),
     )
 
 
-def model_index(models: Iterable[Mapping[str, Any]]) -> dict[str, str]:
-    """Species (or bare genus) → model, from the ``species`` lists of
-    ``library/models.json``. A name listed by two models is an error."""
+#: What a library model is for (``kind`` in ``library/models.json``, "tree" when not
+#: given). A tree, measured or from an inventory, is drawn as a "tree" model, or as a
+#: small plant only where taxa.json ``plants`` names that model for its taxon (a flax in
+#: an inventory; ADR 0132 amendment). Other small plants are placed by their kind.
+MODEL_KINDS: tuple[str, ...] = ("tree", "shrub", "grass", "groundcover")
+
+
+def model_kind(m: Mapping[str, Any]) -> str:
+    """The ``kind`` of a ``library/models.json`` entry, checked."""
+    kind = str(m.get("kind", "tree"))
+    if kind not in MODEL_KINDS:
+        raise ValueError(
+            f"models.json {m.get('name')!r}: kind {kind!r} is not one of {', '.join(MODEL_KINDS)}"
+        )
+    return kind
+
+
+def model_index(models: Iterable[Mapping[str, Any]], kind: str = "tree") -> dict[str, str]:
+    """Species (or bare genus) → model, from the ``species`` lists of the models of
+    ``kind`` in ``library/models.json``. A name listed by two models of one kind is an
+    error; a tree and a shrub model may both list it (a *Pittosporum* is either)."""
     out: dict[str, str] = {}
     for m in models:
+        if model_kind(m) != kind:
+            continue
         for s in m.get("species", ()):
             t = parse(s)
             if t is None:
@@ -171,6 +204,44 @@ def model_index(models: Iterable[Mapping[str, Any]]) -> dict[str, str]:
                 raise ValueError(f"models.json: {key} listed by {out[key]} and {m['name']}")
             out[key] = str(m["name"])
     return out
+
+
+def check_plants(table: TaxaTable, models: Iterable[Mapping[str, Any]]) -> list[str]:
+    """Problems in taxa.json ``plants`` against ``library/models.json`` (empty: none), so
+    that a typo or a renamed model fails the library check rather than quietly drawing the
+    record as a tree. Each value is a model that exists, is not of kind "tree" and lists
+    the name itself; each key is a species or bare genus in the form :func:`resolve` looks
+    up (after the genus and species fixes), and is not taken first by a tree model or a
+    species rule."""
+    models = list(models)
+    by_name = {str(m["name"]): m for m in models}
+    trees = model_index(models)
+    out = []
+    for key, name in sorted(table.plants.items()):
+        t = parse(key, fixes=table.fixes)
+        if t is None or t.species != key or key in table.species_fixes:
+            out.append(f"plants {key!r}: not an accepted species or genus name")
+        elif key in trees or (t.epithet and key in table.species):
+            out.append(f"plants {key!r}: a tree model or species rule takes this name first")
+        m = by_name.get(name)
+        if m is None:
+            out.append(f"plants {key!r}: no model {name!r} in models.json")
+        elif model_kind(m) == "tree":
+            out.append(f"plants {key!r}: {name!r} is a tree model")
+        elif key not in m.get("species", ()):
+            out.append(f"plants {key!r}: {name!r} does not list it in its species")
+    return out
+
+
+def genus_models(index: Mapping[str, str]) -> dict[str, tuple[str, ...]]:
+    """Genus → the models that list one of its species (not the bare genus), sorted:
+    the candidates for a species of that genus with no model of its own."""
+    out: dict[str, set[str]] = {}
+    for key, model in index.items():
+        g, _, epithet = key.partition(" ")
+        if epithet:
+            out.setdefault(g, set()).add(model)
+    return {g: tuple(sorted(ms)) for g, ms in out.items()}
 
 
 def size_groups(models: Iterable[Mapping[str, Any]]) -> dict[str, tuple[str, ...]]:
@@ -223,13 +294,41 @@ def resolve(
                 return by_form(form, "rule")
     if taxon.epithet and taxon.species in index:
         return by_model(index[taxon.species], "species")
+    if taxon.epithet and taxon.species in table.plants:
+        return by_model(table.plants[taxon.species], "species")
     if taxon.epithet and taxon.species in table.species:
         return by_form(str(table.species[taxon.species]["form"]), "rule")
     if taxon.genus in index:
         return by_model(index[taxon.genus], "genus")
+    if taxon.genus in table.plants:
+        return by_model(table.plants[taxon.genus], "genus")
+    kin = _genus_models(index).get(taxon.genus, ())
+    if kin and genus:
+        form = str(genus["form"])
+        arch = table.forms[form]["archetype"]
+        kin = tuple(m for m in kin if arch is not None and arch in shapes.get(m, ()))
+        # the form's own list is curated: where it names some of them, keep only those
+        # (a bare Metrosideros stays pohutukawa, not the Hawaiian ohia)
+        kin = tuple(m for m in kin if m in table.forms[form]["models"]) or kin
+        if kin:
+            ms = tuple(sorted({s for m in kin for s in (groups or {}).get(m, (m,))}))
+            one = kin[0] if len(kin) == 1 else None
+            return Resolution(one, form, arch, ms, leaf, "genus_model")
     if genus:
         return by_form(str(genus["form"]), "form")
     return NONE
+
+
+_GENUS_MODELS: dict[int, tuple[Mapping[str, str], dict[str, tuple[str, ...]]]] = {}
+
+
+def _genus_models(index: Mapping[str, str]) -> dict[str, tuple[str, ...]]:
+    """:func:`genus_models`, cached per index object (resolve runs once per taxon)."""
+    hit = _GENUS_MODELS.get(id(index))
+    if hit is None or hit[0] is not index:
+        hit = (index, genus_models(index))
+        _GENUS_MODELS[id(index)] = hit
+    return hit[1]
 
 
 # -- style species weights (ADR 0091, step 2) --------------------------------------------

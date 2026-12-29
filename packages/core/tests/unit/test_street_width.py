@@ -144,6 +144,8 @@ def test_measure_streets_one_width_a_street():
         ("road:b", 10.0, 1),
     ]
     assert rows[0]["class_width_m"] == 7.0 and rows[0]["sections"] == 30
+    # the gutter offsets either side of the centreline are kept for the parking strips
+    assert rows[0]["left_m"] + rows[0]["right_m"] == pytest.approx(rows[0]["width_m"])
     assert summary == {
         "streets": 4,
         "measured": 2,
@@ -178,7 +180,9 @@ def test_terrain_fingerprint_has_the_widths_only_where_they_are_measured():
     def extra(road, dem="linz.elevation.dem_1m", res=None):
         style = SimpleNamespace(section=lambda name: road if name == "road" else {})
         entry = SimpleNamespace(source_id=dem, native_res_m=res) if dem else None
-        ctx = SimpleNamespace(style=style, entry_by_role=lambda role, required=True: entry)
+        ctx = SimpleNamespace(
+            style=style, entries_by_role=lambda role, required=True: [entry] if entry else []
+        )
         return TerrainStage().extra_fingerprint(ctx)  # type: ignore[arg-type]
 
     assert extra(ROAD) == {"street_widths": sw.fingerprint(ROAD)}
@@ -301,3 +305,16 @@ def test_native_res_m_in_the_lock_moves_no_dump_and_no_fingerprint():
     assert SourceLock.model_validate_json(new.dumps()).entries[0].native_res_m == 1.0
     inputs = [_lock_inputs(SimpleNamespace(lock=k), ("dem",)) for k in (old, new)]  # type: ignore[arg-type]
     assert inputs[0] == inputs[1] and "native_res_m" not in inputs[0][0]
+
+
+def test_widths_need_every_ground_model_fine_with_an_observed_one_over_a_fallback() -> None:
+    """ADR 0145: widths on a 30 m fallback would be noise, so none are measured."""
+    from types import SimpleNamespace
+
+    from three_dgeo_tiles import street_width as sw
+
+    fine = SimpleNamespace(source_id="a.lidar", native_res_m=0.5)
+    coarse = SimpleNamespace(source_id="b.model", native_res_m=30.0)
+    assert sw.measurable(SimpleNamespace(entries_by_role=lambda r, required=True: [fine]))
+    two = SimpleNamespace(entries_by_role=lambda r, required=True: [fine, coarse])
+    assert not sw.measurable(two)

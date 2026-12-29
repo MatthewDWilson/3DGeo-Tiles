@@ -1,0 +1,59 @@
+{
+ "_note": "Norfolk Island hibiscus (Lagunaria patersonia), a mature street tree, exported at about 39 model units and used at about 12 m (10-15 m, Wikipedia; to 20 m, VicFlora; to 50 ft tall and 20 ft wide, dense rounded canopy, SelecTree, Cal Poly): EZ-Tree 'Pine Medium' switched to 2 levels in evergreen growth mode (limbs shorten up the stem) with a straight central leader, 42 limbs at 62 deg (length 18) from 8% of the trunk, each with 10 single-section side shoots (length 6): a dense, pyramidal-to-oval crown branched low, widest at about 0.4 H, 0.48 as wide as tall at the core and 0.63 at full crown width. 9 shoot cards per shoot (a herbarium sheet of two flowering shoots, RBGE E00788842) at 1.15 units, spread 45 deg (0.355 m at 12 m: leaves drawn about 9 cm against 5-9(-15) cm). Batch D, ADR 0111.",
+ "type": "evergreen",
+ "branch": {
+  "levels": 2,
+  "length": {
+   "0": 34,
+   "1": 18,
+   "2": 6
+  },
+  "radius": {
+   "0": 0.75,
+   "1": 0.55,
+   "2": 0.6
+  },
+  "angle": {
+   "1": 62,
+   "2": 50
+  },
+  "children": {
+   "0": 42,
+   "1": 10
+  },
+  "start": {
+   "1": 0.08,
+   "2": 0.0
+  },
+  "gnarliness": {
+   "0": 0.04,
+   "1": 0.12,
+   "2": 0.15
+  },
+  "force": {
+   "strength": 0.004
+  },
+  "sections": {
+   "0": 6,
+   "1": 3,
+   "2": 1
+  },
+  "segments": {
+   "0": 7,
+   "1": 3,
+   "2": 3
+  },
+  "taper": {
+   "0": 0.8,
+   "1": 0.7,
+   "2": 0.7
+  }
+ },
+ "leaves": {
+  "count": 9,
+  "size": 1.15,
+  "angle": 45,
+  "start": 0.0,
+  "sizeVariance": 0.3
+ }
+}

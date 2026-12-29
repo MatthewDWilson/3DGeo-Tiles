@@ -16,7 +16,11 @@ from typing import Any
 import pytest
 
 from three_dgeo_tiles import style as style_mod
+from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import packs
+from three_dgeo_tiles.buildings.door import DOOR_VERSION
+from three_dgeo_tiles.buildings.parapet import MAX_TRIANGLES as PARAPET_MAX_TRIANGLES
+from three_dgeo_tiles.buildings.parapet import PARAPET_VERSION
 from three_dgeo_tiles.buildings.stage import (
     ROOF_NORMAL_PX,
     TEMPLATE_MAX_OVERHANG,
@@ -178,25 +182,49 @@ def test_style_without_a_pack_is_byte_identical(tmp_path: Path) -> None:
 
 
 def test_fingerprint_without_a_pack_is_unchanged() -> None:
-    """Every shipped style (none names a pack): the buildings stage's extra fingerprint is
-    what it was before step 2, None, or the roof-relief entry alone (ADR 0118)."""
+    """Every shipped style (none names a pack): the buildings stage's extra fingerprint
+    has nothing from the packs. It holds the roof-relief entry (ADR 0118) where the style
+    has relief, and the door renderer's version where the style draws doors on a facade
+    texture: the owner asked for doors clear of the windows in every product (hub #65,
+    28 December 2026; ADR 0143 amendment)."""
     stage = BuildingsStage()
     for path in sorted(STYLES.glob("*.json")):
         if path.name == "schema.json":
             continue
         style = load_style(path)
         assert style.pack_id is None, path.name
-        extra = stage.extra_fingerprint(SimpleNamespace(style=style))  # type: ignore[arg-type]
-        if (style.section("building").get("roof_texture") or {}).get("relief"):
-            assert extra is not None and set(extra) == {"roof_normal", "roof_normal_px"}
+        extra = stage.extra_fingerprint(SimpleNamespace(style=style)) or {}  # type: ignore[arg-type]
+        building = style.section("building")
+        want = set()
+        if (building.get("roof_texture") or {}).get("relief"):
+            want |= {"roof_normal", "roof_normal_px"}
             assert extra["roof_normal_px"] == dict(ROOF_NORMAL_PX)
-        else:
-            assert extra is None, path.name
+        if building.get("door") and building.get("facade_texture"):
+            want.add("door")
+            assert extra["door"] == DOOR_VERSION
+        assert set(extra) == want, path.name
 
 
 def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None:
     style = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-canterbury"})))
     extra = BuildingsStage().extra_fingerprint(SimpleNamespace(style=style))  # type: ignore[arg-type]
+    # ADR 0137, 0139: the parapet and balcony renderers enter only where the pack (or a
+    # generic landmark look) has such a look; nzl-canterbury has balconies.
+    assert style.pack_has_balcony
+    assert extra.pop("balcony") == {
+        "version": balcony_mod.BALCONY_VERSION,
+        "max_triangles": balcony_mod.MAX_TRIANGLES,
+        "fallback_shade": 0.72,
+        "reach_m": 2.0,
+        "overlap_m": 0.3,
+    }
+    assert style.pack_has_porch  # ADR 0143: likewise for porches
+    assert extra.pop("porch") == {
+        "version": "6",
+        "reach_m": 6.5,
+        "overlap_m": 0.3,
+        "trim_default": 0.25,
+    }
     assert extra == {
         "building_pack": {"id": "nzl-canterbury", "sha256": packs.pack_sha256("nzl-canterbury")},
         "building_templates": {  # ADR 0115 step 3
@@ -204,6 +232,15 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
             "max_overhang": TEMPLATE_MAX_OVERHANG,
             "min_rectangularity": MIN_RECTANGULARITY,
         },
+        # ADR 0148: a look's base band
+        "plinth": {"version": "2", "max_triangles": 480, "default_lightness": -0.12},
+        # ADR 0147: soffit and fascia under a template's overhang
+        "eaves": {"version": "2", "fascia_m": 0.18, "trim_default": 0.25},
+        # ADR 0137: the library's generic castle look (ADR 0136) has a parapet, and it
+        # can apply under any pack
+        "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},
+        "gable": "6",  # ADR 0146: gable ends without window rows, with a pack
+        "door": DOOR_VERSION,  # the pinned style draws doors on a facade texture
     }
     other = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-otago-southland"}), "b.json"))
     assert other.pack_sha256 != style.pack_sha256
@@ -374,6 +411,8 @@ def test_real_pack_loads_with_the_style(tmp_path: Path) -> None:
     _, _, ch = appearance(style, "bldg:x:1", "other", (90, 90, 90, 255), False, None,
                           ("detached_house", 0.9, "land_use"))  # fmt: skip
     assert ch["pack"] == "nzl-canterbury" and ch["look"] in ids
+    # ADR 0149: the building records the exact pack version too
+    assert ch["pack_version"] == packs.load_pack("nzl-canterbury")["version"]
 
 
 # --------------------------------------------------------------- appearance() hook
@@ -391,7 +430,7 @@ def test_pack_look_choices_and_own_streams(synth: SimpleNamespace) -> None:
     )
     assert ch1["pack"] == PACK_ID and ch1["look"] == "villa"
     assert ch1["wall_material"] == "villa-wall"
-    assert set(ch1) - set(ch0) == {"pack", "look", "wall_material"}
+    assert set(ch1) - set(ch0) == {"pack", "pack_version", "look", "wall_material"}
     assert ch1["facade_variant"] == ch0["facade_variant"]
     s = synth.pack
     wrng = s.rng(f"{fid}/pack-wall")
@@ -588,6 +627,7 @@ def test_landmark_look_by_tags_before_the_class_draw(
     f, r, ch = appearance(s, *args, {"historic": "castle"})
     assert ch["look"] == "keep" and ch["look_by"] == "landmark" and ch["landmark_index"] == 0
     assert ch["landmark_id"] == "fortified-masonry" and ch["wall_material"] == "keep-wall"
+    assert ch["landmark_source"] == "pack"
     assert ch["parapet"] == {"form": "crenellated", "height_m": 1.2, "thickness_m": 0.6}
     assert f == (0x8A, 0x3B, 0x2E, 255) or "facade_palette_colour" in ch  # jitter allowed
     assert r == (0x5A, 0x5A, 0x5A, 255)
@@ -600,3 +640,161 @@ def test_landmark_look_by_tags_before_the_class_draw(
     assert house["look"] == "keep"
     # without a pack the tags change nothing
     assert appearance(synth.plain, *args, {"historic": "castle"}) == appearance(synth.plain, *args)
+
+
+def test_generic_landmark_looks_after_the_packs_own(
+    synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR 0136: the library's generic list is tried after the pack's own entries; the
+    first match wins, recorded with its source and its index within that source."""
+    church = {"id": "church", "match": {"building": ["church", "chapel"]},
+              "look": _look("nave", 1.0, ["#8c8a84"], "#4a4f55")}  # fmt: skip
+    generic_castle = {**CASTLE, "id": "castle",
+                      "look": _look("grey-keep", 1.0, ["#8e8e86"], "#55585c")}  # fmt: skip
+    monkeypatch.setitem(
+        style_mod._PACKS,
+        (PACK_ID, SYNTH_SHA),
+        {**SYNTH_PACK, "landmark_looks": [CASTLE], "generic_landmarks": [church, generic_castle]},
+    )
+    s = synth.pack
+    assert s.pack_has_landmarks()
+    args = ("bldg:g:1", "industrial", (9, 9, 9, 255), False, None, None)
+    _, _, ch = appearance(s, *args, {"historic": "castle"})  # the pack's own wins
+    assert (ch["landmark_source"], ch["landmark_index"], ch["look"]) == ("pack", 0, "keep")
+    _, _, ch = appearance(s, *args, {"building": "chapel"})  # only the generic list has it
+    assert (ch["landmark_source"], ch["landmark_index"], ch["landmark_id"]) == (
+        "generic",
+        0,
+        "church",
+    )
+    assert ch["look"] == "nave" and ch["look_by"] == "landmark"
+    for tags in ({"building": "house"}, None):  # no match: the class draw, as before
+        assert appearance(s, *args, tags) == appearance(s, *args)
+
+
+def test_no_landmark_lookup_without_entries_or_a_pack(
+    synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setitem(style_mod._PACKS, (PACK_ID, SYNTH_SHA), dict(SYNTH_PACK))
+    assert not synth.pack.pack_has_landmarks()
+    assert synth.pack.pack_landmark({"historic": "castle"}) is None
+    monkeypatch.setitem(
+        style_mod._PACKS, (PACK_ID, SYNTH_SHA), {**SYNTH_PACK, "generic_landmarks": [CASTLE]}
+    )
+    assert synth.pack.pack_has_landmarks()
+
+
+def test_balcony_is_drawn_on_its_own_stream(
+    synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR 0139: a look's ``balcony.share`` is the share of its buildings that have
+    balconies. The draw uses ``<fid>/pack-balcony`` only, so every other choice of every
+    building is as it was without the field."""
+    import copy
+
+    from three_dgeo_tiles.buildings.stage import BALCONY_FALLBACK_SHADE, balcony_fallback_colour
+
+    house = ("detached_house", 0.9, "land_use")
+    fids = [f"bldg:test:{i}" for i in range(200)]
+
+    def run(pack: dict[str, Any]) -> list[dict[str, Any]]:
+        monkeypatch.setitem(style_mod._PACKS, (PACK_ID, SYNTH_SHA), pack)
+        return [
+            appearance(synth.pack, f, "residential", (9, 9, 9, 255), False, None, house)[2]
+            for f in fids
+        ]
+
+    before = run(SYNTH_PACK)
+    assert not any("balcony" in c for c in before)
+
+    def with_balcony(spec: dict[str, Any]) -> dict[str, Any]:
+        pack = copy.deepcopy(SYNTH_PACK)
+        pack["looks"]["detached_house"][0]["balcony"] = spec  # the villa
+        return pack
+
+    half = run(with_balcony({"share": 0.5, "kind": "over the door"}))
+    villas = [c for c in half if c["look"] == "villa"]
+    got = [c for c in villas if "balcony" in c]
+    assert 0.35 * len(villas) < len(got) < 0.65 * len(villas)
+    assert not any("balcony" in c for c in half if c["look"] != "villa")
+    for c in got:  # absent form is open; absent palette is the wall colour darkened
+        assert c["balcony"] == {
+            "form": "open",
+            "colour": balcony_fallback_colour(c["facade_colour"]),
+        }
+    assert balcony_fallback_colour("#646464") == "#484848" and BALCONY_FALLBACK_SHADE == 0.72
+    # nothing else moved
+    assert [{k: v for k, v in c.items() if k != "balcony"} for c in half] == before
+
+    every = run(
+        with_balcony(
+            {
+                "share": 1.0,
+                "form": "enclosed",
+                "palette": [
+                    {"colour": "#2f5d3a", "weight": 0.5},
+                    {"colour": "#6b1f2a", "weight": 0.5},
+                ],
+            }
+        )
+    )
+    villas = [c for c in every if c["look"] == "villa"]
+    assert all(c["balcony"]["form"] == "enclosed" for c in villas)
+    assert {c["balcony"]["colour"] for c in villas} == {"#2f5d3a", "#6b1f2a"}
+    assert not any("balcony" in c for c in run(with_balcony({"share": 0.0})))
+    assert run(with_balcony({"share": 0.5})) == half  # the same buildings every time
+
+
+def test_balcony_fingerprint_flag(synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch) -> None:
+    import copy
+
+    assert synth.plain.pack_has_balcony is False
+    assert synth.pack.pack_has_balcony is False
+    pack = copy.deepcopy(SYNTH_PACK)
+    pack["looks"]["residential"][0]["balcony"] = {"share": 0.2}
+    monkeypatch.setitem(style_mod._PACKS, (PACK_ID, SYNTH_SHA), pack)
+    fresh = load_style(_write(synth.tmp, _pin_doc(pack={"id": PACK_ID}), "pack2.json"))
+    assert fresh.pack_has_balcony is True
+    pack["looks"]["residential"][0]["balcony"] = {"share": 0.0}
+    pack["generic_landmarks"] = [{"id": "g", "look": {"balcony": {"share": 0.4}}}]
+    again = load_style(_write(synth.tmp, _pin_doc(pack={"id": PACK_ID}), "pack3.json"))
+    assert again.pack_has_balcony is True
+
+
+def test_porch_is_recorded_without_a_draw(
+    synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR 0143: every building of a look with a drawn kind of ``porch`` records it, with
+    no draw, so every other choice is as it was; ``stoop`` and ``recessed`` are not
+    recorded, and the fingerprint flag follows."""
+    house = ("detached_house", 0.9, "land_use")
+    fids = [f"bldg:test:{i}" for i in range(60)]
+
+    def run(pack: dict[str, Any]) -> list[dict[str, Any]]:
+        monkeypatch.setitem(style_mod._PACKS, (PACK_ID, SYNTH_SHA), pack)
+        return [
+            appearance(synth.pack, f, "residential", (9, 9, 9, 255), False, None, house)[2]
+            for f in fids
+        ]
+
+    before = run(SYNTH_PACK)
+    assert not any("porch" in c for c in before) and synth.pack.pack_has_porch is False
+
+    def with_porch(spec: dict[str, Any]) -> dict[str, Any]:
+        pack = copy.deepcopy(SYNTH_PACK)
+        pack["looks"]["detached_house"][0]["porch"] = spec  # the villa
+        return pack
+
+    got = run(with_porch({"kind": "veranda", "depth_m": 1.8, "width_share": 1.0}))
+    villas = [c for c in got if c["look"] == "villa"]
+    assert villas and all(c["porch"]["kind"] == "veranda" for c in villas)
+    assert all(c["porch"]["depth_m"] == 1.8 and c["porch"]["width_share"] == 1.0 for c in villas)
+    assert all(len(c["porch"]["slab"]) == 7 and len(c["porch"]["post"]) == 7 for c in villas)
+    assert not any("porch" in c for c in got if c["look"] != "villa")
+    assert [{k: v for k, v in c.items() if k != "porch"} for c in got] == before
+    assert not any("porch" in c for c in run(with_porch({"kind": "stoop"})))
+    fresh = load_style(_write(synth.tmp, _pin_doc(pack={"id": PACK_ID}), "porch.json"))
+    assert fresh.pack_has_porch is False  # a stoop is not drawn
+    monkeypatch.setitem(style_mod._PACKS, (PACK_ID, SYNTH_SHA), with_porch({"kind": "canopy"}))
+    again = load_style(_write(synth.tmp, _pin_doc(pack={"id": PACK_ID}), "porch2.json"))
+    assert again.pack_has_porch is True

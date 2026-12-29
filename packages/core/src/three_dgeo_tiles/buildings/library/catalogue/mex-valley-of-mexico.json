@@ -1,0 +1,200 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mex-vdm-autoconstruida": {
+   "description": "A self-built house of concrete block and slab raised a storey at a time, the top floor often bare block with rebar standing: the commonest house of the city's colonias populares.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-bodega-rural": {
+   "description": "A store or animal house of bare block with a sheet roof and a wide steel door. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casa-adobe-teja": {
+   "description": "The older village house of the highlands and the south: thick adobe walls, bare or limewashed, few small openings, a clay-tile gable roof with deep eaves. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casa-block-aparente": {
+   "description": "A self-built house left unrendered: grey concrete block between concrete posts and beams, a slab or sheet roof. Common on the edges of every city and in villages. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casa-centro-una-planta": {
+   "description": "The traditional town house of historic centres and old barrios: one tall storey on the street line, tall windows with iron grilles, a painted front with a contrasting base band, rooms around a patio behind. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casa-contemporanea": {
+   "description": "A newer architect- or developer-built house in gated estates: plain cubic volumes, large openings, white or grey render; a share are charcoal or black. This is the pack's dark house. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casa-lamina": {
+   "description": "A small one-storey house of block, sometimes painted, under a single slope of corrugated sheet. Common in the hot lowlands, the south and the poorest edges of cities. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casa-losa-dos-plantas": {
+   "description": "The ordinary Mexican house: confined masonry of concrete block or brick, rendered and painted in a strong colour, with a flat slab roof carrying a water tank. Built in stages, so a room added at the front or side gives an L plan. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casa-losa-una-planta": {
+   "description": "The same house before its second storey: one storey, a flat slab with starter bars left for the next floor. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casa-palma": {
+   "description": "The traditional house of the hot lowlands of the south-east: walls of poles and daub, limewashed or bare, under a steep palm-thatch roof; in Yucatan the plan is oval, which cannot be drawn. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casa-rural-adobe": {
+   "description": "The older farmhouse of the highlands: adobe on a stone footing, a tile gable roof carried forward over a porch on posts, a kitchen wing at one end. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casa-rural-block": {
+   "description": "The farm or village house of today: one storey of concrete block, bare or painted, under a slab or sheet roof. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-casco-hacienda": {
+   "description": "The main house and stores of an old estate: thick stone and rubble walls rendered and limewashed, one tall storey around a court, an arcade along the front. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-colonia-block-aparente": {
+   "description": "The same house left in grey block and concrete, with bars standing from the roof for another storey. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-colonia-popular-aplanado": {
+   "description": "A house filling its lot wall to wall in a self-built district: two or three storeys, a steel garage door at street level, a strongly coloured front, bare side walls. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-comercio-portal": {
+   "description": "A two-storey building on a town's main square or market street, with shops behind an arcade (portal) and tall balconied windows above. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-duplex-interes-social": {
+   "description": "A pair of small two-storey houses, or one home above another with an outside stair, in state-financed estates. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-edificio-autoconstruido": {
+   "description": "A family house grown to three or four storeys of flats, with a shop or garage below and a painted front. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-edificio-contemporaneo": {
+   "description": "A six- to eight-storey block of recent years in the central districts of the big cities: white, grey or charcoal render, floor-to-ceiling openings, deep balconies. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-edificio-departamentos": {
+   "description": "A four- to six-storey block on a city lot, concrete frame with rendered infill, wide steel or aluminium windows, some balconies, a garage entrance at street level. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-edificio-tabique-aparente": {
+   "description": "A block with red facing brick between exposed concrete floor bands, typical of the 1960s to 1980s estates and middle-class districts. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-fraccionamiento-teja": {
+   "description": "A middle-class row or semi-detached house in a gated estate: two storeys, cream or terracotta render, clay tiles on short slopes at the front over a slab. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-interes-social-hilera": {
+   "description": "One house of a row in a large estate of state-financed housing: 4 to 6 m wide, one or two storeys, identical fronts painted in two or three estate colours, a car space in front. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-local-con-vivienda": {
+   "description": "Two or three storeys on a commercial street: roller shutters below, the family's rooms above behind square windows and a small balcony. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-local-cortina": {
+   "description": "The small shop or workshop of every street: a rendered box with one or two steel roller shutters, the wall painted with the trade's name or a brand's colours. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-multifamiliar": {
+   "description": "A four- or five-storey walk-up block of a housing estate (unidad habitacional): rendered masonry, repeated square windows, painted in the estate's colours, water tanks on the roof. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-nave-block-lamina": {
+   "description": "A warehouse or workshop (bodega, nave) with walls of concrete block, bare or painted, and a low steel roof of corrugated sheet, often arched. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-oficinas-aplanado": {
+   "description": "A five- to eight-storey concrete-frame building of offices over shops, rendered and painted, with bands of steel-framed windows; the ordinary building of city-centre streets. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-plaza-comercial": {
+   "description": "A one- or two-storey row of glazed shop units with a covered walk in front, set back behind parking; built along main roads since the 1990s. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-tejaban": {
+   "description": "A shelter for animals, fodder or machinery: posts and a single slope of sheet or tile, open on one or more sides. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-tezontle": {
+   "description": "A colonial building faced with red-black tezontle volcanic stone, framed in grey chiluca, as in Mexico City's historic centre.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  },
+  "mex-vdm-torre-residencial": {
+   "description": "A 15- to 30-storey apartment tower of painted concrete with glazed balconies, as in Santa Fe, Polanco, Guadalajara's west and Monterrey's San Pedro. In the region's own colours and weights.",
+   "evidence": "Weights from the regional survey's census shares; colours judgement guided by its sources (MEX.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MEX.md"
+  }
+ }
+}

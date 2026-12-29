@@ -1,0 +1,53 @@
+{
+ "_note": "Japanese cedar (Cryptomeria japonica), a mature park or avenue tree, EZ-Tree 1.1.0 'Pine Small' + these overrides, units metres (exported 22.5 m, used at 22 m; up to 50(-65) m wild, Gymnosperm Database): a straight, slender, single leader (no nod), 180 near-horizontal branches (80 deg, length 4.0, 2 sections) from 12% of the trunk, branch radius 0.25, a narrow regular cone, H/W 3.2 (leaf extent), crown base 0.15 H. 24 spray cards per branch at 0.385 (0.377 m at 22 m = true 0.253 m spray +49%; cap +50%). Seed 12345: 19,536 triangles (2,256 + 17,280); corrected cover 0.89 (row envelope), 0.72 (+-0.5 m hull). Batch E, ADR 0111.",
+ "branch": {
+  "levels": 1,
+  "length": {
+   "0": 22,
+   "1": 4.0
+  },
+  "radius": {
+   "0": 0.35,
+   "1": 0.25
+  },
+  "angle": {
+   "1": 80
+  },
+  "children": {
+   "0": 180
+  },
+  "start": {
+   "1": 0.12
+  },
+  "taper": {
+   "0": 0.95
+  },
+  "gnarliness": {
+   "0": 0,
+   "1": 0.05
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.0005
+  },
+  "sections": {
+   "0": 8,
+   "1": 2
+  },
+  "segments": {
+   "0": 6,
+   "1": 3
+  }
+ },
+ "leaves": {
+  "count": 24,
+  "size": 0.385,
+  "angle": 40,
+  "start": 0.05,
+  "sizeVariance": 0.3
+ }
+}

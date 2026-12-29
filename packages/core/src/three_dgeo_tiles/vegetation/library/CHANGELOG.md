@@ -2,6 +2,177 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.42.0]
+### Added
+- **Batch E, 12 models** (EZ-Tree, seed 12345), each a medium and a small:
+
+| Model | Triangles | Cover (row) | Leaf card |
+|---|---:|---:|---|
+| platycladus_medium / small | 17,460 / 11,050 | 0.94 / 0.99 | RBGE E00069525, CC0 |
+| calocedrus_medium / small | 19,096 / 9,456 | 0.93 / 0.98 | RBGE E01021587, CC0 |
+| cercidiphyllum_medium / small | 19,762 / 11,284 | 0.85 / 0.89 | RBGE E00424063, CC0 |
+| gymnocladus_medium / small | 15,768 / 7,872 | 0.80 (open crown) / 0.91 | NYBG 01132371, CC BY 4.0 |
+| elaeagnus_medium / small | 18,930 / 11,496 | 0.86 / 0.90 | RBGE E00710620, CC0 |
+| cryptomeria_medium / small ('Elegans') | 19,536 / 10,900 | 0.89 / 0.99 | RBGE E00913213, CC0 |
+
+- Leaf cards are drawn at most 50% over true size, from each sheet's ruler. Barks are iNaturalist research-grade photos, CC BY 4.0.
+- The katsura medium reaches 0.85 at its 12 m reference height (0.79 measured at 15 m). The coffeetree medium is a sourced open crown (target 0.78).
+- **Taxa 1.31.0:** 21 species fixes for synonyms and inventory spellings (for example *Biota orientalis*, *Libocedrus decurrens*, *Gymnocladus dioica*, *Cupressus japonica*). The genus rows already had the right forms.
+
+## [1.41.0]
+
+- **Batch D: 12 new models for six of the most-tagged genera without one** (OSM tag survey, ranks 101-121). Each genus has a medium and a small model, and all are within budget:
+
+  | Genus | Medium cover | Small cover | Target |
+  |---|---|---|---|
+  | *Diospyros* (persimmon) | 0.87 | 0.96 | 0.85 |
+  | *Lagunaria* (Norfolk Island hibiscus) | 0.86 | 0.94 | 0.85 |
+  | *Broussonetia* (paper mulberry) | 0.91 | 0.90 | 0.85 |
+  | *Handroanthus* and *Tabebuia* (ipê, pink poui) | 0.84 | 0.89 | 0.78, a sourced open crown |
+  | *Angophora* (*A. costata*; small *A. hispida*) | 0.80 | 0.94 | 0.78, a sourced open crown |
+  | *Toona* (Chinese toon) | 0.79 | 0.93 | 0.78, a sourced half-open crown |
+
+  - **Cards:** leaf cards are herbarium sheets: Naturalis, RBGE and NSW (CC0, and CC BY 4.0 for *A. hispida*), each at most 50% over true size. Barks are CC0, CC BY or public domain.
+  - **Persimmon:** carries 30 fruit (`fruit_persimmon`).
+  - **Taxa 1.30.0:**
+    - 41 species fixes for synonyms and inventory spellings, checked against the GBIF Backbone (for example *Lagunaria patersonii*, old *Tabebuia* names, *Cedrela sinensis*);
+    - *Lagunaria* becomes `broad_round`;
+    - *Handroanthus* and *Tabebuia* become evergreen, with a dry-season bare spell;
+    - a species rule for *Angophora hispida* (`small_multistem`).
+  - **Phenology profiles 1.9.0:** `diospyros` gives autumn colour, and fruit from solstice +100 to +177. `handroanthus` gives the dry-season bare spell.
+- **The default licence string for exported models** now reads "textures: see their own credits" instead of "textures generated here". Many of them use photo textures, and their credits were already right. The jacaranda keeps its own string. Only that field of `library.json` changes for existing models.
+- **Batch A rework: fuller crowns for the six genera of 27 December.** Their leaf cards were too sparse or too small, so the crowns read as twigs. The rework has new cards, more cards per twig and fewer triangles in the finest branches. Shapes and budgets are unchanged.
+  - **Cards:**
+    - *Zelkova*: Naturalis L.3986576, CC0, a vigorous leafy shoot, alpha fill 0.34.
+    - *Koelreuteria*: RBGE E01358452, CC0.
+    - *Styphnolobium*: the existing sheet refit to the card (`fit: bottom`).
+    - Each card is drawn at most 50% over the leaves' true size, measured from the sheet's ruler.
+  - **Cover** (row envelope, target 0.85), medium / small:
+
+    | Genus | Medium | Small |
+    |---|---|---|
+    | *Koelreuteria* | 0.87 | 0.93 |
+    | *Chamaecyparis* | 0.88 | 0.91 (unchanged) |
+    | *Styphnolobium* | 0.87 | 0.89 |
+    | *Zelkova* | 0.76 (was 0.42) | 0.92 |
+    | *Cinnamomum* | 0.80 | 0.86 |
+    | *Persea* | 0.76 | 0.87 |
+
+    The three mediums below 0.85 are the best reached within the budget and the card limit.
+- `make_textures.py`: cards can be fitted to the frame (`fit: bottom`), and the minimum blob area can be set for herbarium sheets (`min_area`).
+- `library_build.py` builds each model with `build_model`, as the vegetation stage does, so a `foliage_normals` entry is applied and checked there too. The output is unchanged.
+- **Small fixes:** the ʻōhiʻa catalogue entry moves inside `models`, where the checks see it. Six texture licences read "CC0 1.0" like the rest.
+- **Autumn and winter forms for the five deciduous shrubs** (owner, hub #65, 28 Dec 2026: "Yes, this is good [...] Please go ahead with the PR and merge."): bush rose, *Rosa rugosa*, mophead and panicle hydrangea and guelder rose, with their low versions. The leaves colour and fall by the plant's profile. Bare twigs stand inside the leaves all year and show when they have gone, and the hydrangeas keep some dead heads.
+- **Fuller shrubs when they stand alone** (same approval). Fourteen of the 22 shrubs showed a smooth dark core with leaves stuck on and some flowers in the air: ten evergreens, and all the deciduous ones but the bush rose. They now have:
+  - back faces on the leaf cards of the upper crown, so the far side shows;
+  - an uneven core in the plant's own leaf colours, lit like the crown;
+  - flowers set further into the leaves.
+- **Triangles:** bush rose 592 to 616, hydrangea 1,060 to 1,160, panicle hydrangea 512 to 636, rugosa rose 744 to 872, guelder rose 972 to 1,278, and the ten evergreens from 540–868 to 674–1,106. Low versions stay at 300 or fewer. Heights are unchanged, and footprint radii change by 2 cm at most.
+- **Catalogue:** the first fifteen tufts now have entries (the checks passed them over until now), and the shrubs' texture lists are complete.
+- The lavenders, the clipped balls, the agaves, the aloe, the grasses and every tree model are unchanged.
+
+## [1.40.0]
+
+- **Autumn and winter forms for the five deciduous shrubs** (owner, hub #65, 28 Dec 2026: "Yes, this is good [...] Please go ahead with the PR and merge."): bush rose, *Rosa rugosa*, mophead and panicle hydrangea and guelder rose, with their low versions. The leaves colour and fall by the plant's profile. Bare twigs stand inside the leaves all year and show when they have gone, and the hydrangeas keep some dead heads.
+- **Fuller shrubs when they stand alone** (same approval). Fourteen of the 22 shrubs showed a smooth dark core with leaves stuck on and some flowers in the air: ten evergreens, and all the deciduous ones but the bush rose. They now have:
+  - back faces on the leaf cards of the upper crown, so the far side shows;
+  - an uneven core in the plant's own leaf colours, lit like the crown;
+  - flowers set further into the leaves.
+- **Triangles:** bush rose 592 to 616, hydrangea 1,060 to 1,160, panicle hydrangea 512 to 636, rugosa rose 744 to 872, guelder rose 972 to 1,278, and the ten evergreens from 540–868 to 674–1,106. Low versions stay at 300 or fewer. Heights are unchanged, and footprint radii change by 2 cm at most.
+- **Catalogue:** the first fifteen tufts now have entries (the checks passed them over until now), and the shrubs' texture lists are complete.
+- The lavenders, the clipped balls, the agaves, the aloe, the grasses and every tree model are unchanged.
+
+## [1.39.0]
+
+- **No more dashes above the first fifteen grass tufts** (owner, hub #65, 28 Dec 2026, from before and after pictures). Textures repeat, so a card that reached the very top of its image showed the image's opaque foot as thin dashes in the air above the plant. These cards now stop 2% short, as the newer grasses' already did. Only the texture coordinates of the 15 models change: their shapes, normals, triangles and textures do not.
+
+## [1.38.0]
+
+- **Small plants: grasses, garden shrubs and succulents** (owner, hub #65, 28 Dec 2026: "Yes, they are to go in the library"). 47 generated models by the small-plants agent (`flora`), from its own sourced reports. Leaves, flowers and seed heads are drawn in code, so there is no photo and no credit. ADR 0132, second amendment.
+  - *Grasses* (7 models, 12–64 triangles): pīngao and spinifex, each also `_flowering`, deergrass, kikuyu and paspalum.
+  - *Flowering shrubs* (11, 296–1,060): oleander, bougainvillea, hibiscus, bush rose, *Rosa rugosa*, mophead and panicle hydrangea, two lavenders, laurustinus and guelder rose.
+  - *Evergreen and hedge shrubs* (8, 296–836): kohuhu, its dwarf ball, tobira, a broad-leaved and a box-leaved hebe, box, a clipped box ball and red robin.
+  - *Succulents* (3, 448–1,180): *Agave attenuata*, *Agave americana* and *Aloe maculata*.
+  - *Low versions* (18 `_low` models, 192–298) of the shrubs over 300 triangles, tied to the full model by `low_of`.
+- **Real sizes:** every small plant, the first fifteen tufts included, has `size_m` (height and footprint radius in metres). The build checks sizes and low versions (`instancing.check_small_plants`).
+- **Seasons:** 19 new phenology profiles (4 grass, 15 shrub). Flowers and seed heads show only in their windows. Many exact dates and colours are estimates, marked so. Leaves do not change with the season yet, so the deciduous shrubs (roses, hydrangeas, guelder rose) stay green in winter.
+- **Where they appear:** no shrub is used in a product until a placement asks for it. Taxa 1.29.0 adds seven grass names to the `plants` table, so an inventory record of one of those grasses is drawn as its tuft.
+- The existing models are unchanged.
+
+## [1.37.0]
+
+- Taxa 1.27.0: genus fixes for 25 names that OpenStreetMap trees carry in the `genus` tag but that are not genera, found by extending the QLever tag survey (26 Dec 2026) to the 300 most-tagged values. Common names: Mango, Birch, Linden, Basswood, Ash, Elm, Walnut, Chestnut, Beech, Fir, Cottonwood, Poplar, Mulberry and Mullberry, German *Apfel*, French *Chêne*, Portuguese *Coqueiro* and *Jambalão*, and Pindo. Misspellings: *Thuya*, *Cypressus*. Segregate genera, mapped to the library's genus: *Hesperotropsis* to *Hesperocyparis*, *Hedlundia* and *Scandosorbus* to *Sorbus*, *Macromeles* to *Malus*. About 3,900 tagged trees that resolved to nothing now get their genus's model or form. Ambiguous names (Cedar, *Kastanie*, *Palmera*) are left alone. No model changes.
+
+## [1.36.0]
+
+- **Top-100 genera, batch C** (owner, hub #41: models for the 100 genera most tagged on OpenStreetMap trees). Six more genera that had no model, each with a medium and a small EZ-Tree model (seed 12345), species-true textures and a sourced form report. Side-view leaf cover is the corrected measure (1 cm pixels at true height, texels with alpha ≥ 0.5, row envelope). Several are Santiago de Chile street trees. The she-oaks (*Casuarina* and *Allocasuarina*) were left out after the gallery review: flat branchlet cards read as slabs, so they wait for the fine-needle form (owner, hub #65, 28 Dec 2026); their name fixes are in taxa 1.26.0. OSM tag counts are from the QLever survey (26 Dec 2026).
+  - *Lophostemon* (brush box, *L. confertus*, 2.8k): `lophostemon_medium` (18,832, a dense dark oval on a clean trunk, 0.86); `lophostemon_small` (11,208, 0.89). Leaf whorl: iNaturalist photo 395632842 (Scott W. Gavins), CC BY 4.0; salmon-pink bark: Forest and Kim Starr, CC BY 3.0.
+  - *Nothofagus* (southern beech, 3.0k): `nothofagus_medium` (evergreen coigüe *N. dombeyi* and the NZ and Australian beeches, 18,728, an ovoid crown of level limbs, 0.85); `nothofagus_small` (deciduous ñire *N. antarctica* and the other deciduous species, 11,176, 0.78, sparse tiers on near-vertical stems). No shared group, so short evergreen beeches do not draw the deciduous model. Leaves: Sydney Parkinson's *N. betuloides* watercolour and Hooker's *Flora Antarctica* plate (W. H. Fitch), public domain; bark: Krzysztof Ziarnek (Kenraiz), CC BY 4.0.
+  - *Luma* (arrayán, *L. apiculata*, 3.5k): `luma_medium` (16,674, a multi-stemmed dense crown, bare to about 2 m so the bark shows, 0.88); `luma_small` (11,064, 0.91). Leaf: Daderot, CC0; cinnamon bark peeling to cream: Jamesjhawkins, CC0.
+  - *Maytenus* (maitén, *M. boaria*, 2.5k): `maytenus_medium` (19,436, a weeping evergreen of fine pendulous twigs, 0.91); `maytenus_small` (10,788, 0.92). Leaf: Herbario SQF, CC BY 4.0; bark: iNaturalist photo 90416139 (Chris Ecroyd), CC BY 4.0.
+  - *Parrotia* (Persian ironwood, *P. persica*, 2.2k): `parrotia_medium` (16,392, a broad low dome, 0.91); `parrotia_small` (the upright 'Vanessa', 9,570, 0.95). Leaf: iNaturalist photo 645806018 (jamie-aa), CC BY 4.0; bark: iNaturalist photo 295311992 (anneleen_kool), CC0. Red, orange and yellow autumn palette proposed for a phenology profile.
+  - *Quillaja* (quillay, *Q. saponaria*, 1.9k): `quillaja_medium` (19,680, a dense rounded evergreen, 0.87); `quillaja_small` (11,700, 0.92). Leaf: a pressed shoot, Royal Botanic Garden Edinburgh herbarium E00822498 (wild, Tiltil, Chile), CC0; bark: Krzysztof Ziarnek (Kenraiz), CC BY 4.0.
+- Taxa 1.26.0: deciduous southern beeches as species rules with leaf `D`; name fixes for the seven genera, synonyms checked against the GBIF backbone (old *Tristania* names → *Lophostemon*, *Casuarina* names now in *Allocasuarina*, *Nothofagus procera* and *nervosa* → *N. alpina*, *Quillaja smegmadermos* → *Q. saponaria*, *Maytenus chilensis* → *M. boaria*, and misspellings).
+
+## [1.35.0]
+
+- **Top-100 genera, batch B** (owner, hub #41: models for the 100 genera most tagged on OpenStreetMap trees). Six more genera that had no model, each with a medium and a small EZ-Tree model (seed 12345, `group` per genus), species-true leaf and bark textures, and a sourced form report. Side-view leaf cover was measured on every model with the corrected measure (1 cm pixels at true height, only texels with alpha ≥ 0.5), after the first gallery review found the earlier measure overcounted sparse cards; four mediums were reworked with denser leaf cards. OSM tag counts are from the QLever survey (26 Dec 2026).
+  - *Larix* (larch, *L. decidua*, 6.1k OSM trees): `larix_medium` (19,692 triangles, 22 m, an open tiered cone of downswept branches, cover 0.78); `larix_small` (11,136, 0.87). Leaf: iNaturalist photo 271945156 (Stephen James McWilliam), CC0, a spring long shoot; bark: MONGO, public domain. Deciduous (gold autumn: the existing `larix` phenology profile).
+  - *Metasequoia* (dawn redwood, *M. glyptostroboides*, 2.7k): `metasequoia_medium` (19,512, 25 m, a dense narrow feathery cone, cover 0.90); `metasequoia_small` (11,888, 0.87). Leaf: Wouter Hagens, public domain, a spray of branchlets; bark: Darij & Ana, CC BY 2.0. Deciduous (the existing red-bronze `metasequoia` profile).
+  - *Paulownia* (*P. tomentosa*, 4.3k): `paulownia_medium` (19,680, a broad rounded crown of very large heart-shaped leaves, cover 0.82; the leaf draws within +50% of true size up to about 12 m); `paulownia_small` (4,836, 0.85). Leaf: Siebold and Zuccarini, *Flora Japonica* plate 10, public domain; bark: Alex Abair, CC BY 4.0.
+  - *Pterocarya* (wingnut, *P. fraxinifolia*, 3.5k): `pterocarya_medium` (18,312, a broad low dome on heavy limbs, cover 0.88); `pterocarya_small` (4,464, 0.92). Leaf: a pressed *P. stenoptera* shoot (no free *P. fraxinifolia* leaf on a plain background was found), iNaturalist, CC0; bark: Sascha Haberkorn, iNaturalist, CC0.
+  - *Azadirachta* (neem, *A. indica*, 4.0k): `azadirachta_medium` (16,872, a dense rounded evergreen crown, cover 0.88); `azadirachta_small` (8,736, 0.91). Leaf: iNaturalist photo 763370938 (Mitul and Vijul Singh), CC BY 4.0, a young shoot crowded with pinnate leaves; bark: Biswarup Ganguly, CC BY 3.0.
+  - *Tipuana* (tipu tree, *T. tipu*, 3.5k): `tipuana_medium` (13,052, a broad flat-topped canopy wider than tall, cover 0.85); `tipuana_small` (6,084, 0.90). Leaf: iNaturalist photo 719651747 (Wallace Carneiro Almeida), CC BY 4.0, a spray of young leaves; bark: CamaraDeLobos, CC BY 4.0. Evergreen here, with a short spring leaf drop left to a phenology profile.
+- Taxa 1.25.0: *Tipuana* leaf habit `E`; name fixes for the six genera, with synonyms checked against the GBIF backbone (*Larix leptolepis* → *L. kaempferi*, *L. russica* → *L. sibirica*, *L. dahurica* → *L. gmelinii*, *Paulownia imperialis* → *P. tomentosa*, *Pterocarya caucasica* → *P. fraxinifolia*, *Melia azadirachta* → *Azadirachta indica*, *Tipuana speciosa* → *T. tipu*, and misspellings).
+
+## [1.34.0]
+
+- **Top-100 genera, batch A** (owner, hub #41, 27 Dec 2026: models for the 100 genera most tagged on OpenStreetMap trees). Six genera that had no model, each with a medium and a small EZ-Tree model (seed 12345, `group` per genus), a leaf and a bark texture, and a sourced form report by the M12 agent's genus agents. OSM tag counts are from the QLever survey (26 Dec 2026).
+  - *Styphnolobium* (pagoda tree, *S. japonicum*, 22k OSM trees): `styphnolobium_medium` (16,600 triangles), a broad, rounded, fairly open crown on a short trunk; `styphnolobium_small` (7,648). Leaf: Loudon, *Arboretum et Fruticetum Britannicum* (1838), public domain; bark: Commons, public domain (MONGO).
+  - *Cinnamomum* (camphor laurel, *C. camphora*, tagged as *Camphora officinarum*, 10.5k): `cinnamomum_medium` (19,486), a dense broad dome wider than tall; `cinnamomum_small` (10,792). Leaf: Auckland Museum herbarium AK355617 (A. E. Wright), CC BY 4.0; bark: John Tann, CC BY 2.0.
+  - *Zelkova* (*Z. serrata*, 8.7k): `zelkova_medium` (18,844), an elm-like vase of steep limbs; `zelkova_small` (10,430). Leaf: iNaturalist photo 444800206 (WATANABE Hitoshi), CC BY 4.0; bark: iNaturalist photo 171156091 (Marco Mussita), CC BY 4.0.
+  - *Chamaecyparis* (Lawson cypress, *C. lawsoniana*, 8.6k): `chamaecyparis_medium` (19,616), a narrow dense cone furnished to the ground with a nodding top, about three times as tall as wide; `chamaecyparis_small` (11,180; *C. obtusa*, *C. pisifera*). Leaf: Auckland Museum herbarium AK375029 (Ewen Cameron), CC BY 4.0, drawn 36% over true scale on the medium for a closed crown; bark: iNaturalist photo 10985511 (John Brew), CC BY 4.0.
+  - *Koelreuteria* (golden rain tree, *K. paniculata*, 7.7k): `koelreuteria_medium` (10,396), a spreading crown wider than tall; `koelreuteria_small` (4,630). Leaf: *The Floral World and Garden Guide* (BHL scan), public domain; bark: Chhe, public domain.
+  - *Persea* (avocado, *P. americana*, 7k): `persea_medium` (19,176), a dense low-branched evergreen; `persea_small` (11,616). Leaf: Auckland Museum herbarium AK347201 (Steve Benham), CC BY 4.0; bark: iNaturalist photo 397857946 (Patricio Novoa), CC BY 4.0.
+- Taxa 1.24.0: *Koelreuteria* genus form `small_round` → `broad_round` (mature trees 9–13 m, about as wide as tall); misspelling fixes for the six genera (*Koelreutaria*, *Cinnamomun*, *Zelkova seratta* and others) and synonyms checked against the GBIF backbone (*Zelkova crenata* → *Z. carpinifolia*, *Koelreuteria henryi* and *K. formosana* → *K. elegans*, *Cinnamomum zeylanicum* → *C. verum*, *Persea gratissima* → *P. americana*, *Chamaecyparis funebris* → *Cupressus funebris*).
+
+## [1.33.0]
+
+- **Taxa 1.23.0: three genera fixed for the genus-model step** (ADR 0091 amendment, 0.210.0). No model changes.
+  - *Agathis*: `conical_conifer` → `tall_emergent`. Kauri are broad-leaved emergents, so *A. robusta* (Queensland kauri) and the bare genus now draw the kauri models instead of pines.
+  - *Vachellia*: `desert_broadleaf` → `umbrella_spreading`. Most are savanna umbrella thorns (*tortilis*, *erioloba*, *karroo*, *nilotica*), so the genus now draws the umbrella thorn and fever tree models. Species rules keep the American *V. farnesiana* and *V. constricta* on the desert models.
+  - *Hesperocyparis*: a genus entry the same as *Cupressus*, so species without a model of their own draw the cypress models.
+
+## [1.32.0]
+
+- **Tree leaves stand the right way up in glTF viewers.** glTF puts texture v = 0 at the image's top row; the leaf images have their stem at the bottom. Before this, leaf cards drew upside down in CesiumJS, with the leaf tips at the twig (found by the procgen agent on the grass cards, 1.28.0, and checked on trees with marked textures in the gallery).
+  - **Generated models (35):** the Phase 2 agent's `card()`, clump spray, ocotillo tufts, `ribbon()` fronds and `fan_blade()` now run v from 1 at the base to 0 at the tip (palms, tree ferns, Norfolk pine, baobabs, pōhutukawa, ʻōhiʻa and others).
+  - **Exported models (all 229):** the EZ-Tree exporter writes the leaf part as 1 − v (EZ-Tree's quad has v = 0 at the stem, for three.js's flipped textures), and the jacaranda converter puts v = 0 at the card's top. Only the leaf UVs change, each exactly 1 − v of before; branches, fruit, flowers and textures are unchanged.
+
+## [1.31.0]
+
+- **More OSM tree tags resolve** (owner, hub #41, 27 Dec 2026: "it would be good to have the fallback and additional genera coverage"). Taxa 1.22.0, from the M12 agent's survey of OpenStreetMap `natural=tree` tags worldwide (QLever `osm-planet`, planet of 14 Dec with updates to 26 Dec 2026; 2.14 M species tags and 1.67 M genus tags). No model changes.
+  - Crown forms for 21 tagged genera that resolved to nothing, so their trees get a stand-in of the right shape: *Allocasuarina*, *Areca*, *Averrhoa*, *Azadirachta*, *Buxus*, *Cananga*, *Cedrela*, *Chionanthus*, *Cladrastis*, *Cotinus*, *Elaeagnus*, *Gevuina*, *Litchi*, *Mespilus*, *Myrica*, *Phillyrea*, *Psidium*, *Spondias*, *Tetradium*, *Toona* and *Triadica*.
+  - Genus fixes for synonyms: *Cerasus* → *Prunus* (Japanese cherries, 17k tags), *Camphora* → *Cinnamomum* (10k), and *Aria* and *Cormus* → *Sorbus*.
+  - Genus fixes for common names used as tags: Pear, Apple, Crabapple, Cherry, Olive, Oak, Willow, Maple, Pine, Spruce, Hackberry, Coconut, and Linde, Tilla, Platane, Mangueira and Abacateiro.
+  - Tags that resolve to nothing fall from 2.9% to 1.5% of species tags and from 2.5% to 0.9% of genus tags.
+
+## [1.30.0]
+
+- **ʻŌhiʻa lehua (*Metrosideros polymorpha*) for the Hilo test site** (owner, hub #24, 27 Dec 2026: "Can we add the ʻōhiʻa species to our inventory?"): impl's generated form `ohia` (`nz_models.ohia`, seed 7), species-only (`by_shape: false`), built to the M12 agent's sourced form report (USDA Silvics of North America; Little & Skolmen, *Common Forest Trees of Hawaii*; NPS Hawaiʻi Volcanoes; Cole et al. 2025 and others).
+  - About 18 m tall on one upright trunk (2-3 stems in about one tree in five), with an open, irregular crown of leaf tufts on stiff, ascending, much-forked limbs, a few dead lower stubs and occasional aerial roots. Narrower and less dense than the pōhutukawa dome, with no limbs on the ground.
+  - Lehua blossom card `ohia` (profile `metrosideros-polymorpha`): scarlet-red, #C83C3A (median of Commons photos of lehua: a CC0 close-up from Kauaʻi and Forest and Kim Starr's Hawaiʻi Volcanoes photos, CC BY 3.0), redder and less blue than the pōhutukawa's crimson, mid-March to June in Hawaiʻi.
+  - Crown colours (`crown_palette`) photo-sampled from the same sources: glabrous leaf #536130 (weight 2), crown at distance #465036 (1), and a lighter grey-leaved crown #6E7856 (1), standing in for the pubescent form (photo median #828A71, darkened because the tint multiplies the card). Not drawn yet: the red liko flush on new shoots (#C8564F in photos), which needs a per-tree seasonal flush.
+  - *M. polymorpha* now draws `ohia`, not `pohutukawa_dome`, through the model's species list; taxa 1.21.0 adds a species rule (`broad_round`, evergreen) in place of the genus's `umbrella_spreading`.
+
+## [1.29.0]
+
+- **Grass tufts lit from above** (owner, hub #47, 27 Dec 2026: lighting option (b)): every grass leaf card gets a back twin 2 cm behind it, and both cards' normals lean 60% upwards. The `leaves_grass_*` materials are single-sided, so CesiumJS no longer negates the normal on the back face of a double-sided card. Before this, the vertical cards caught little light under a high sun and drew dark olive. Heads and flowers are unchanged. Only the 15 grass models' geometry changes; their textures are unchanged.
+
+## [1.28.0]
+
+- **Grass tufts stand upright in glTF viewers:** the tuft cards and strips (`grass_models`) now run texture v from 1 at the base to 0 at the tip, matching glTF's convention (v = 0 is the image's top row) and the grass cards, whose bases are at the bottom of the image. Before this they drew upside down in CesiumJS, with the tips at the ground and the heads at the base (found by the procgen agent). Only the 15 grass models' geometry changes; their textures are unchanged.
+
 ## [1.27.0]
 
 - **Grass and tussock tufts for close views** (owner, hub #47, 26 Dec 2026: "Can we generate some grasses for use in very close views?"; species approved 21:46Z): impl's 15 generated tuft models (`grass_models`), registered species-only, with forms from the M12 agent's sourced reports.

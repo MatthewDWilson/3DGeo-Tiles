@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "tha-country",
- "version": "0.3.1",
+ "version": "0.4.0",
  "region": "tha-country",
  "name": "Thailand",
  "description": "Thailand as a whole, weighted by where people live: seven households in ten are in detached houses, three fifths of them rendered masonry houses of one and two storeys under coloured concrete tile or metal sheet, the rest half-masonry houses and timber houses on stilts; rows of two-storey townhouses and single-storey rented rooms, concrete shophouses of three and four storeys along every main street, five-storey rental apartment blocks, eight-storey condominiums and painted concrete condominium towers in Greater Bangkok, and steel or block sheds.",
@@ -3878,5 +3878,124 @@
     38
    ]
   }
- }
+ },
+ "landmark_looks": [
+  {
+   "id": "temple-theravada",
+   "match": {
+    "building": [
+     "temple",
+     "shrine",
+     "pagoda"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "look": {
+    "id": "temple-theravada",
+    "label": "Theravada temple",
+    "weight": 1.0,
+    "eras": "1000-now",
+    "note": "White and cream stucco with gold, under steep orange-red, gold and green tiered roofs: Thai, Burmese, Lao, Khmer and Sri Lankan temples. Landmark look given by OSM tag (ADR 0133), never a model of one building. Colours from the Commons photo check of the generic look (refs lm-temple), the readings for this region, with judgement.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ece8df",
+       "weight": 0.45
+      },
+      {
+       "colour": "#c5c0b9",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d3ca90",
+       "weight": 0.15
+      },
+      {
+       "colour": "#908e7f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d09653",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.5,
+     "storey_m": 5.0,
+     "width": 0.25,
+     "height": 0.5,
+     "sill_m": 1.2,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c2a1e",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c08a2e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3628",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.6,
+      "plain_clay_tile": 0.25,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8562e",
+       "weight": 0.35
+      },
+      {
+       "colour": "#a6774f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b08e4f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f6b4f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8e4dc",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 24.0,
+     "roof_form": "gable",
+     "pitch_deg": 45.0
+    }
+   }
+  }
+ ]
 }

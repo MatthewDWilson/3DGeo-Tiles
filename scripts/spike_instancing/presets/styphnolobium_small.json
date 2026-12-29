@@ -1,0 +1,79 @@
+{
+  "_note": "Japanese pagoda tree, young street tree (Styphnolobium japonicum nursery standard of 5-8 m, cf. Arnold Arboretum IMG 6050): EZ-Tree 'Oak Medium' (deciduous growth mode). Batch A rework (29 Dec, v2): branches unchanged from v1 (straight slender clear stem to about 0.21 of the height, DBH about 0.018 x H, 8 ascending limbs at 48 degrees, 5 branches per limb, 3 twigs per branch; upright oval, H : full crown width 1.36). Density only: new leaf card leaf_styphnolobium.png, 5 cards per twig (was 3) at size 3.57 = true 2.38 x 1.5 (the +50% limit; 0.42 m card at 7 m, sizeVariance 0.3). Corrected cover 0.89 (row envelope), 0.67 (+-0.5 m hull). 9,376 triangles. Seed 12345. Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 48,
+      "2": 45,
+      "3": 45
+    },
+    "children": {
+      "0": 8,
+      "1": 5,
+      "2": 3
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.12,
+      "2": 0.18,
+      "3": 0.1
+    },
+    "length": {
+      "0": 28,
+      "1": 18,
+      "2": 7,
+      "3": 3
+    },
+    "radius": {
+      "0": 0.6,
+      "1": 0.6,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 3.57,
+    "angle": 50,
+    "start": 0.1,
+    "sizeVariance": 0.3
+  }
+}

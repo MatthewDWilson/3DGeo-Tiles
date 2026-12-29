@@ -13,6 +13,7 @@ that does (``credential_env``).
 from __future__ import annotations
 
 import copy
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, Literal
 
@@ -41,6 +42,7 @@ AdapterName = Literal[
     "arcgis_image",
     "url_cog",
     "modelled_terrain",
+    "overpass",
 ]
 Role = Literal[
     "lidar",
@@ -69,6 +71,12 @@ Role = Literal[
     "building_register",
     #: A canopy-height raster (Meta/WRI 1 m; ADR 0097): vegetation where there is no LiDAR.
     "canopy_height_grid",
+    #: OpenStreetMap tags joined to Overture records by id (ADR 0131).
+    "osm_tags",
+    #: Country, subdivision and region codes of the area from OpenStreetMap (ADR 0142).
+    "osm_boundaries",
+    #: Natural Earth admin-1 boundaries (ADR 0144): --style auto without OSM data.
+    "admin_boundaries",
 ]
 
 
@@ -174,13 +182,30 @@ def load_descriptors(path: Path | None = None) -> dict[str, dict[str, Any]]:
     return out
 
 
+#: The boundary source each ``--style auto`` name reads (P2-57, ADR 0142 and 0144); it
+#: is added to the profile's sources when the build's style asks for it.
+STYLE_SOURCES = {"auto": "osm.boundaries", "auto-naturalearth": "naturalearth.admin1_10m"}
+
+
+def style_sources(style: str | None) -> list[str]:
+    """The sources a style name needs beyond the profile's (``--style auto``)."""
+    sid = STYLE_SOURCES.get(str(style)) if style is not None else None
+    return [sid] if sid else []
+
+
 def resolve_profile(
     profile_path: Path,
     defaults_path: Path | None = None,
     user_path: Path | None = None,
+    *,
+    extra: Sequence[str] = (),
 ) -> tuple[Profile, list[SourceDescriptor]]:
-    """Profile plus the fully merged descriptors it selects (defaults <- profile <- user)."""
+    """Profile plus the fully merged descriptors it selects (defaults <- profile <- user).
+    ``extra``: source ids added to the profile's (e.g. :func:`style_sources`)."""
     profile = Profile.model_validate(_read_yaml(profile_path))
+    more = [s for s in extra if s not in profile.sources]
+    if more:
+        profile = profile.model_copy(update={"sources": [*profile.sources, *more]})
     raw = load_descriptors(defaults_path)
     if user_path is None:
         root = repo_root()

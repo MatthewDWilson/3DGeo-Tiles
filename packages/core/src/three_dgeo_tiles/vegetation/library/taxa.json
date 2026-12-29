@@ -1,7 +1,7 @@
 {
- "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
- "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon).",
- "version": "1.20.0",
+ "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'plants' names, for a species or a bare genus, the small-plant model (kind shrub, grass or groundcover in models.json) that an inventory record of it is drawn as: the only way a tree record reaches such a model (ADR 0132 amendment). 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
+ "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon). Added in 1.22.0 (OSM tree-tag survey, QLever osm-planet snapshot to 2026-12-26; owner, hub #41): crown forms for 21 tagged genera that resolved to nothing, and genus fixes for synonyms (Cerasus, Aria, Cormus, Camphora) and common names mapped as genus tags (Pear, Apple, Oak, Linde and others). Changed in 1.23.0 (with the genus-model step, ADR 0091 amendment): Agathis to tall_emergent (kauri are broad-leaved emergents, not cones), Vachellia to umbrella_spreading (mostly savanna umbrella thorns; the American V. farnesiana and V. constricta keep desert_broadleaf as species rules), and a Hesperocyparis entry as Cupressus. Changed in 1.24.0 (top-100 batch A): Koelreuteria small_round -> broad_round (mature trees 9-13 m, about as wide as tall), and name fixes for the six new genera (synonyms checked against the GBIF backbone). Changed in 1.25.0 (top-100 batch B): Tipuana leaf E (semi-evergreen; a short spring leaf drop is a phenology profile, not a bare winter), and name fixes for Larix, Metasequoia, Paulownia, Pterocarya, Azadirachta and Tipuana (synonyms checked against the GBIF backbone; Larix europaea DC. is an old name for L. decidua). Changed in 1.26.0 (top-100 batch C): deciduous southern beeches as species rules with leaf D (N. antarctica, obliqua, alpina, pumilio, glauca, alessandrii, gunnii and their Lophozonia and Fuscospora names), and name fixes for Casuarina and Allocasuarina, Lophostemon (old Tristania names), Nothofagus, Luma, Maytenus, Parrotia and Quillaja (synonyms checked against the GBIF backbone; names GBIF treats as separate or ambiguous, such as Myrtus luma and Casuarina stricta, are left alone). Changed in 1.27.0 (OSM tag survey, genera ranked to 300): genus fixes for common names tagged as a genus (Mango, Birch, Linden, Basswood, Ash, Elm, Walnut, Chestnut, Beech, Fir, Cottonwood, Poplar, Mulberry and Mullberry, German Apfel, French Chêne, Portuguese Coqueiro and Jambalão, Pindo), misspellings (Thuya, Cypressus) and segregate genera mapped to the library's genus (Hesperotropsis to Hesperocyparis; Hedlundia and Scandosorbus to Sorbus; Macromeles to Malus). Ambiguous names (Cedar, Kastanie, Palmera) are left alone. Changed in 1.28.0: the plants table (ADR 0132 amendment): the names an inventory record is drawn as a grass tuft for, which until now came from the tufts' own species lists; every name resolves as before. Changed in 1.29.0: seven more names in the plants table, for the second set of tufts (ADR 0132, second amendment); none of them resolved before. Changed in 1.30.0 (tree library batch D): species fixes for synonyms and inventory spellings of Diospyros, Lagunaria, Handroanthus/Tabebuia, Broussonetia, Angophora and Toona (GBIF Backbone); Lagunaria to broad_round; Handroanthus and Tabebuia evergreen with a dry-season bare spell in their phenology profile (the dry-season rule); Angophora hispida small_multistem. Changed in 1.31.0 (tree library batch E): species fixes for synonyms and inventory spellings of Platycladus, Calocedrus, Cercidiphyllum, Gymnocladus, Elaeagnus and Cryptomeria (GBIF Backbone).",
+ "version": "1.31.0",
  "forms": {
   "araucaria_tiered": {
    "description": "Symmetric conifer with horizontal whorled tiers",
@@ -405,6 +405,10 @@
   "Metrosideros excelsa": {
    "form": "umbrella_spreading"
   },
+  "Metrosideros polymorpha": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
   "Pinus pinea": {
    "form": "umbrella_pine"
   },
@@ -565,6 +569,66 @@
   "Pinus thunbergii": {
    "form": "pinus_radiata",
    "leaf": "E"
+  },
+  "Vachellia farnesiana": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Vachellia constricta": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Nothofagus antarctica": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Nothofagus gunnii": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Fuscospora gunnii": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Nothofagus obliqua": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Nothofagus alpina": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Nothofagus pumilio": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Nothofagus glauca": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Nothofagus alessandrii": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Lophozonia obliqua": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Lophozonia alpina": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Lophozonia glauca": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Fuscospora alessandrii": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Angophora hispida": {
+   "form": "small_multistem",
+   "leaf": "E"
   }
  },
  "genera": {
@@ -597,7 +661,7 @@
    "leaf": "E"
   },
   "Agathis": {
-   "form": "conical_conifer",
+   "form": "tall_emergent",
    "leaf": "E"
   },
   "Agonis": {
@@ -1198,7 +1262,7 @@
   },
   "Handroanthus": {
    "form": "flame_tree",
-   "leaf": "D"
+   "leaf": "E"
   },
   "Harpullia": {
    "form": "broad_round",
@@ -1269,7 +1333,7 @@
    "leaf": "E"
   },
   "Koelreuteria": {
-   "form": "small_round",
+   "form": "broad_round",
    "leaf": "D"
   },
   "Koompassia": {
@@ -1297,7 +1361,7 @@
    "leaf": "D"
   },
   "Lagunaria": {
-   "form": "small_multistem",
+   "form": "broad_round",
    "leaf": "E"
   },
   "Larix": {
@@ -1830,7 +1894,7 @@
   },
   "Tabebuia": {
    "form": "flame_tree",
-   "leaf": "D"
+   "leaf": "E"
   },
   "Taiwania": {
    "form": "conical_conifer",
@@ -1878,7 +1942,7 @@
   },
   "Tipuana": {
    "form": "broad_round",
-   "leaf": "D"
+   "leaf": "E"
   },
   "Toronia": {
    "form": "small_multistem",
@@ -1905,7 +1969,7 @@
    "leaf": "E"
   },
   "Vachellia": {
-   "form": "desert_broadleaf",
+   "form": "umbrella_spreading",
    "leaf": "D"
   },
   "Vauquelinia": {
@@ -2103,7 +2167,134 @@
   "Cotylelobium": {
    "form": "tall_emergent",
    "leaf": "E"
+  },
+  "Azadirachta": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Areca": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Toona": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Elaeagnus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Averrhoa": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Chionanthus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Gevuina": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Cedrela": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cotinus": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Litchi": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Mespilus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Tetradium": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Spondias": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Allocasuarina": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Buxus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Phillyrea": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Triadica": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cladrastis": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cananga": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Myrica": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Psidium": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Hesperocyparis": {
+   "form": "conical_conifer",
+   "leaf": "E"
   }
+ },
+ "plants": {
+  "Ammophila arenaria": "marram",
+  "Andropogon gerardii": "bluestem_little",
+  "Austroderia": "toetoe",
+  "Austroderia fulvida": "toetoe",
+  "Austroderia richardii": "toetoe",
+  "Austroderia splendens": "toetoe",
+  "Austroderia toetoe": "toetoe",
+  "Calamagrostis arenaria": "marram",
+  "Cenchrus clandestinus": "kikuyu",
+  "Chionochloa": "tussock_red",
+  "Chionochloa flavescens": "tussock_red",
+  "Chionochloa rigida": "tussock_red",
+  "Chionochloa rubra": "tussock_red",
+  "Cortaderia fulvida": "toetoe",
+  "Cortaderia richardii": "toetoe",
+  "Cortaderia selloana": "pampas",
+  "Cortaderia toetoe": "toetoe",
+  "Dactylis glomerata": "grass_rough",
+  "Desmoschoenus spiralis": "pingao",
+  "Festuca arundinacea": "grass_rough",
+  "Ficinia spiralis": "pingao",
+  "Imperata": "alang_alang",
+  "Imperata cylindrica": "alang_alang",
+  "Lolium arundinaceum": "grass_rough",
+  "Muhlenbergia rigens": "deergrass",
+  "Paspalum dilatatum": "paspalum",
+  "Pennisetum clandestinum": "kikuyu",
+  "Phormium": "harakeke",
+  "Phormium colensoi": "harakeke",
+  "Phormium cookianum": "harakeke",
+  "Phormium tenax": "harakeke",
+  "Poa cita": "tussock_silver",
+  "Schizachyrium scoparium": "bluestem_little",
+  "Spinifex sericeus": "spinifex",
+  "Triodia": "triodia_hummock",
+  "Triodia basedowii": "triodia_hummock",
+  "Triodia pungens": "triodia_hummock"
  },
  "genus_fixes": {
   "Beilschmedia": "Beilschmiedia",
@@ -2124,7 +2315,57 @@
   "Colophosperum": "Colophospermum",
   "Embotrium": "Embothrium",
   "Embothryum": "Embothrium",
-  "Rheedia": "Garcinia"
+  "Rheedia": "Garcinia",
+  "Cerasus": "Prunus",
+  "Aria": "Sorbus",
+  "Cormus": "Sorbus",
+  "Camphora": "Cinnamomum",
+  "Pear": "Pyrus",
+  "Apple": "Malus",
+  "Crabapple": "Malus",
+  "Cherry": "Prunus",
+  "Olive": "Olea",
+  "Oak": "Quercus",
+  "Willow": "Salix",
+  "Maple": "Acer",
+  "Pine": "Pinus",
+  "Spruce": "Picea",
+  "Hackberry": "Celtis",
+  "Platane": "Platanus",
+  "Linde": "Tilia",
+  "Tilla": "Tilia",
+  "Mangueira": "Mangifera",
+  "Abacateiro": "Persea",
+  "Coconut": "Cocos",
+  "Koelreutaria": "Koelreuteria",
+  "Cinnamomun": "Cinnamomum",
+  "Cinnamonum": "Cinnamomum",
+  "Azadiracta": "Azadirachta",
+  "Mango": "Mangifera",
+  "Birch": "Betula",
+  "Linden": "Tilia",
+  "Basswood": "Tilia",
+  "Ash": "Fraxinus",
+  "Elm": "Ulmus",
+  "Walnut": "Juglans",
+  "Chestnut": "Castanea",
+  "Beech": "Fagus",
+  "Fir": "Abies",
+  "Cottonwood": "Populus",
+  "Poplar": "Populus",
+  "Mullberry": "Morus",
+  "Mulberry": "Morus",
+  "Apfel": "Malus",
+  "Chêne": "Quercus",
+  "Thuya": "Thuja",
+  "Cypressus": "Cupressus",
+  "Coqueiro": "Cocos",
+  "Jambalão": "Syzygium",
+  "Pindo": "Butia",
+  "Hesperotropsis": "Hesperocyparis",
+  "Hedlundia": "Sorbus",
+  "Scandosorbus": "Sorbus",
+  "Macromeles": "Malus"
  },
  "species_fixes": {
   "Abies banksiana": "Pinus banksiana",
@@ -2537,6 +2778,139 @@
   "Shoria robusta": "Shorea robusta",
   "Aloe dichotoma": "Aloidendron dichotomum",
   "Chorisia speciosa": "Ceiba speciosa",
-  "Acacia tortilis": "Vachellia tortilis"
+  "Acacia tortilis": "Vachellia tortilis",
+  "Styphnolobium japonica": "Styphnolobium japonicum",
+  "Koelreuteria paniculatum": "Koelreuteria paniculata",
+  "Koelreuteria henryi": "Koelreuteria elegans",
+  "Koelreuteria formosana": "Koelreuteria elegans",
+  "Cinnamomum camphorum": "Cinnamomum camphora",
+  "Cinnamomum officinarum": "Cinnamomum camphora",
+  "Cinnamomum zeylanicum": "Cinnamomum verum",
+  "Persea gratissima": "Persea americana",
+  "Persea drymifolia": "Persea americana",
+  "Zelkova crenata": "Zelkova carpinifolia",
+  "Zelkova serrulata": "Zelkova serrata",
+  "Zelkova seratta": "Zelkova serrata",
+  "Chamaecyparis nootkensis": "Chamaecyparis nootkatensis",
+  "Chamaecyparis psifera": "Chamaecyparis pisifera",
+  "Chamaecyparis squarrosa": "Chamaecyparis pisifera",
+  "Chamaecyparis lawsonia": "Chamaecyparis lawsoniana",
+  "Chamaecyparis funebris": "Cupressus funebris",
+  "Larix leptolepis": "Larix kaempferi",
+  "Larix eurolepsis": "Larix eurolepis",
+  "Larix russica": "Larix sibirica",
+  "Larix europaea": "Larix decidua",
+  "Larix dahurica": "Larix gmelinii",
+  "Metasequoia glyplostroboides": "Metasequoia glyptostroboides",
+  "Metasequoia glypotostroboides": "Metasequoia glyptostroboides",
+  "Metasequoia glyptostoboides": "Metasequoia glyptostroboides",
+  "Metasequoia glyptostrobioides": "Metasequoia glyptostroboides",
+  "Metasequoia glyptostroboide": "Metasequoia glyptostroboides",
+  "Paulownia imperialis": "Paulownia tomentosa",
+  "Paulownia fortunie": "Paulownia fortunei",
+  "Pterocarya caucasica": "Pterocarya fraxinifolia",
+  "Pterocarya frassinifolia": "Pterocarya fraxinifolia",
+  "Pterocarya stepnotera": "Pterocarya stenoptera",
+  "Pterocarya rehderana": "Pterocarya rehderiana",
+  "Melia azadirachta": "Azadirachta indica",
+  "Antelaea azadirachta": "Azadirachta indica",
+  "Tipuana speciosa": "Tipuana tipu",
+  "Machaerium tipa": "Tipuana tipu",
+  "Azadirachta indika": "Azadirachta indica",
+  "Tipuana tipa": "Tipuana tipu",
+  "Tipuana tippu": "Tipuana tipu",
+  "Allocasuarina verticulata": "Allocasuarina verticillata",
+  "Casuarina verticillata": "Allocasuarina verticillata",
+  "Casuarina quadrivalvis": "Allocasuarina verticillata",
+  "Allocasuarina stricta": "Allocasuarina verticillata",
+  "Casuarina littoralis": "Allocasuarina littoralis",
+  "Casuarina torulosa": "Allocasuarina torulosa",
+  "Allocasuarina leuhmannii": "Allocasuarina luehmannii",
+  "Allocasuarina luehannii": "Allocasuarina luehmannii",
+  "Casuarina luehmannii": "Allocasuarina luehmannii",
+  "Allocasuarina cunninghamiana": "Casuarina cunninghamiana",
+  "Allocasuarina cunninghami": "Casuarina cunninghamiana",
+  "Allocasuarina cunninghamii": "Casuarina cunninghamiana",
+  "Casuarina cunninghamii": "Casuarina cunninghamiana",
+  "Allocasuarina glauca": "Casuarina glauca",
+  "Tristania conferta": "Lophostemon confertus",
+  "Tristania suaveolens": "Lophostemon suaveolens",
+  "Lophostemon confertusersica": "Lophostemon confertus",
+  "Lophostemon confertusting": "Lophostemon confertus",
+  "Lophostemon conferta": "Lophostemon confertus",
+  "Lophostemon confertis": "Lophostemon confertus",
+  "Nothofagus antartica": "Nothofagus antarctica",
+  "Nothofagus nervosa": "Nothofagus alpina",
+  "Nothofagus procera": "Nothofagus alpina",
+  "Nothofagus dombeyii": "Nothofagus dombeyi",
+  "Nothofagus obliquua": "Nothofagus obliqua",
+  "Myrceugenella apiculata": "Luma apiculata",
+  "Luma apiculatum": "Luma apiculata",
+  "Maytenus chilensis": "Maytenus boaria",
+  "Parrotia persicaum": "Parrotia persica",
+  "Quillaja smegmadermos": "Quillaja saponaria",
+  "Quillaja molinae": "Quillaja saponaria",
+  "Ailanthus flavescens": "Toona sinensis",
+  "Angophora cordifolia": "Angophora hispida",
+  "Angophora intermedia": "Angophora floribunda",
+  "Angophora lanceolata": "Angophora costata",
+  "Broussonetia papirifera": "Broussonetia papyrifera",
+  "Cedrela sinensis": "Toona sinensis",
+  "Diospyros chinensis": "Diospyros kaki",
+  "Diospyros kaempferi": "Diospyros kaki",
+  "Diospyros roxburghii": "Diospyros kaki",
+  "Diospyros schi-tse": "Diospyros kaki",
+  "Diospyros schitze": "Diospyros kaki",
+  "Diospyros sinensis": "Diospyros kaki",
+  "Diospyros virginiaca": "Diospyros virginiana",
+  "Handroanthus impetiginosum": "Handroanthus impetiginosus",
+  "Hibiscus patersonii": "Lagunaria patersonia",
+  "Hibiscus patersonius": "Lagunaria patersonia",
+  "Laguna patersonia": "Lagunaria patersonia",
+  "Lagunaea patersonia": "Lagunaria patersonia",
+  "Lagunaria partesonii": "Lagunaria patersonia",
+  "Lagunaria patersonii": "Lagunaria patersonia",
+  "Lagunaria pattersonia": "Lagunaria patersonia",
+  "Lagunaria pattersonii": "Lagunaria patersonia",
+  "Lagunaria petersonii": "Lagunaria patersonia",
+  "Metrosideros hispida": "Angophora hispida",
+  "Morus papyrifera": "Broussonetia papyrifera",
+  "Papyrius papyrifera": "Broussonetia papyrifera",
+  "Tabebuia alba": "Handroanthus albus",
+  "Tabebuia argentea": "Tabebuia aurea",
+  "Tabebuia avellanedae": "Handroanthus impetiginosus",
+  "Tabebuia caraiba": "Tabebuia aurea",
+  "Tabebuia chrysantha": "Handroanthus chrysanthus",
+  "Tabebuia chrysotricha": "Handroanthus chrysotrichus",
+  "Tabebuia guayacan": "Handroanthus guayacan",
+  "Tabebuia heptaphylla": "Handroanthus heptaphyllus",
+  "Tabebuia impetiginosa": "Handroanthus impetiginosus",
+  "Tabebuia ipe": "Handroanthus heptaphyllus",
+  "Tabebuia ochracea": "Handroanthus ochraceus",
+  "Tabebuia serratifolia": "Handroanthus serratifolius",
+  "Tabebuia umbellata": "Handroanthus umbellatus",
+  "Tecoma rosea": "Tabebuia rosea",
+  "Toona serrata": "Toona sinensis",
+  "Biota orientalis": "Platycladus orientalis",
+  "Platycladus stricta": "Platycladus orientalis",
+  "Thuja chengii": "Platycladus orientalis",
+  "Platycladus orientale": "Platycladus orientalis",
+  "Libocedrus decurrens": "Calocedrus decurrens",
+  "Heyderia decurrens": "Calocedrus decurrens",
+  "Thuja decurrens": "Calocedrus decurrens",
+  "Calocedrus decurens": "Calocedrus decurrens",
+  "Cercidiphyllum japonica": "Cercidiphyllum japonicum",
+  "Cercidiphyllum japonicus": "Cercidiphyllum japonicum",
+  "Cercidiphyllum sinense": "Cercidiphyllum japonicum",
+  "Gymnocladus dioica": "Gymnocladus dioicus",
+  "Gymnocladus dioicum": "Gymnocladus dioicus",
+  "Gymnocladus canadensis": "Gymnocladus dioicus",
+  "Guilandina dioica": "Gymnocladus dioicus",
+  "Elaeagnus angustifolius": "Elaeagnus angustifolia",
+  "Elaeagnus angustifolium": "Elaeagnus angustifolia",
+  "Elaeagnus orientalis": "Elaeagnus angustifolia",
+  "Cryptomeria japonicum": "Cryptomeria japonica",
+  "Cryptomeria japonika": "Cryptomeria japonica",
+  "Cupressus japonica": "Cryptomeria japonica"
  }
 }

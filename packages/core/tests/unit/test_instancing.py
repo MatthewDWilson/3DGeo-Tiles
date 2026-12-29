@@ -389,6 +389,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
     base = extra()
     assert base["tree_library"]["version"] == inst.LIBRARY_VERSION
     assert base["tree_library"]["textures"] == "generated"
+    assert base["taxa_resolve"] == 2  # ADR 0091 amendment: the genus-model step
     assert extra(library={"version": "9.0.0"}) != base
     assert extra(textures_dir=str(_photo_dir(tmp_path))) != base
     (mdir / "pine_mature.p.bin").write_bytes(b"retuned")
@@ -416,6 +417,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "pandanus_models.py",
         "malaysia_models.py",
         "grass_models.py",
+        "shrub_models.py",
     }
     # ADR 0095: the far season codes re-run seasonal products only
     assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
@@ -477,6 +479,7 @@ def test_detail_models_are_data() -> None:
             or grouped
             or by_shape
             or m.get("variant_of")
+            or m.get("low_of")
         ), m["name"]
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
@@ -609,6 +612,9 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
         "khaya_senegalensis",
         "shorea_robusta",
     }  # 1.21.0
+    # 1.36.0: southern beech (evergreen and deciduous) are species models with no
+    # shared group
+    genus |= {"nothofagus_medium", "nothofagus_small"}
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
@@ -1116,17 +1122,26 @@ def test_fruit_needs_its_part_and_a_profile_window(tmp_path: Path) -> None:
         "durian": "#7F7A35",
         "fig": "#B8783F",
         "jackfruit": "#A8A040",
+        "persimmon": "#D9731C",
     }
     assert inst.fruit_profiles() == {
         "artocarpus_altilis": "artocarpus-altilis",
         "artocarpus_heterophyllus": "artocarpus-heterophyllus",
         "cassia_fistula": "cassia-fistula",
         "durio_zibethinus": "durio-zibethinus",
+        "diospyros_medium": "diospyros",
         "durio_zibethinus_small": "durio-zibethinus",
         "ficus_sycomorus": "ficus-sycomorus",
     }
     # materials and textures exactly for the kinds the shipped models name
-    kinds = ["fruit_breadfruit", "fruit_cassia_pod", "fruit_durian", "fruit_fig", "fruit_jackfruit"]
+    kinds = [
+        "fruit_breadfruit",
+        "fruit_cassia_pod",
+        "fruit_durian",
+        "fruit_fig",
+        "fruit_jackfruit",
+        "fruit_persimmon",
+    ]
     assert sorted(k for k in inst.MATERIALS if k.startswith(inst.FRUIT_PREFIX)) == kinds
     tex = sorted(k for k in inst.texture_files().files if k.startswith(inst.FRUIT_PREFIX))
     assert tex == [f"{k}.png" for k in kinds]
@@ -1338,7 +1353,8 @@ def test_flower_needs_its_part_and_a_blossom_window(tmp_path: Path) -> None:
     assert grass <= inst.FLOWER_KINDS
     profiles = inst.flower_profiles()
     assert profiles["cassia_fistula"] == "cassia-fistula"
-    assert all(v.startswith("grass-") for k, v in profiles.items() if k != "cassia_fistula")
+    small = {k: v for k, v in profiles.items() if k != "cassia_fistula"}
+    assert all(v.startswith(("grass-", "shrub-")) for v in small.values())
     flower_mats = {k for k in inst.MATERIALS if k.startswith(inst.FLOWER_PREFIX)}
     assert flower_mats == {inst.FLOWER_PREFIX + k for k in shipped}
     flower_tex = [k for k in inst.texture_files().files if k.startswith(inst.FLOWER_PREFIX)]

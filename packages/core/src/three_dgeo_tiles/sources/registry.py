@@ -27,6 +27,7 @@ from three_dgeo_tiles.sources.lds_wfs import LdsWfs
 from three_dgeo_tiles.sources.local_file import LocalFile
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
 from three_dgeo_tiles.sources.modelled_terrain import ModelledTerrain
+from three_dgeo_tiles.sources.overpass import Overpass
 from three_dgeo_tiles.sources.overture import Overture
 from three_dgeo_tiles.sources.stac_api import StacApi
 from three_dgeo_tiles.sources.stac_series import StacSeries
@@ -47,6 +48,7 @@ ADAPTERS: dict[str, Adapter] = {
     "udata": Udata(),
     "tiles3d": Tiles3d(),
     "overture": Overture(),
+    "overpass": Overpass(),
     "local_file": LocalFile(),
     "lds_wfs": LdsWfs(),
     "grid_tiles": GridTiles(),
@@ -125,6 +127,30 @@ def acquire_sources(
             raise SourceError(f"{entry.source_id}: lock adapter {entry.adapter} != {desc.adapter}")
         out.append(_adapter(desc).acquire(entry, desc, ctx))
     return lock.model_copy(update={"entries": out})
+
+
+def resolve_and_acquire(
+    profile: Profile, descs: list[SourceDescriptor], ctx: Context
+) -> ResolveResult:
+    """A new lock: resolve, then acquire. An optional source that resolves but then fails
+    to download (an HTTP 504, a timeout) is left out of the lock with a warning, as one
+    that fails to resolve already is; a required source still stops the run. Acquiring
+    an existing lock (:func:`acquire_sources`) stays strict: the lock pins the product."""
+    res = resolve_sources(profile, descs, ctx)
+    by_id = {d.id: d for d in descs}
+    skipped = dict(res.skipped)
+    kept = []
+    for entry in res.lock.entries:
+        one = res.lock.model_copy(update={"entries": [entry]})
+        try:
+            kept.extend(acquire_sources(one, by_id, ctx).entries)
+        except Exception as exc:
+            if by_id[entry.source_id].required:
+                raise
+            reason = redact(f"{type(exc).__name__}: {exc}")
+            log.warning("optional source skipped", source=entry.source_id, reason=reason)
+            skipped[entry.source_id] = reason
+    return ResolveResult(res.lock.model_copy(update={"entries": kept}), skipped)
 
 
 def add_sources(

@@ -470,6 +470,17 @@ def test_unobserved_reasons() -> None:
     assert unobserved_reason(shed, {"max_height_m": 1.0}) is None  # no limit set
 
 
+def test_modelled_heights_count_as_unobserved_only_under_procedural() -> None:
+    """A height measured on a modelled surface (GLO-30, canopy heights) is noise: under
+    mode procedural the building is rebuilt like an unobserved one (docs, 29 Dec 2026)."""
+    from three_dgeo_tiles.buildings.stage import modelled_unobserved
+
+    model = {"height_source": "model"}
+    assert modelled_unobserved(model, {"mode": "procedural"})
+    assert not modelled_unobserved(model, {"mode": "drop"})  # kept rather than lost
+    assert not modelled_unobserved({"height_source": "lidar"}, {"mode": "procedural"})
+
+
 def test_procedural_height_uses_neighbours() -> None:
     from three_dgeo_tiles.buildings.stage import procedural_height
 

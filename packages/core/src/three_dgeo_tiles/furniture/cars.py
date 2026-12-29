@@ -29,8 +29,10 @@ from three_dgeo_tiles.furniture.rules import RULE, Item
 from three_dgeo_tiles.terrain import parking
 
 CLASS = "parked_car"
+#: The kind of a bay in a kerbside parking strip (ADR 0129, 0134).
+KERBSIDE = "kerbside"
 #: Bump when the cars or their models change, so that cached layers are rebuilt.
-CARS_VERSION = "3"
+CARS_VERSION = "4"  # 4: no kerbside car at a corner or a bus stop
 #: Bay geometry when the style gives none: the default style's ``ground.parking``.
 BAY_DEFAULTS: dict[str, float] = {
     "bay_w_m": 2.5,
@@ -47,7 +49,9 @@ MIN_BAY_L_M = 4.2
 OVERHANG_M = 0.3
 
 Lot = tuple[str, BaseGeometry, str, bool]  # feature_id, polygon, land class, large vehicle
-Bay = tuple[str, BaseGeometry, str]  # key, rectangle, "mapped" or "generated"
+# key, rectangle, "mapped", "generated" or "kerbside"; a kerbside bay also carries the
+# direction a car in it faces (ADR 0134)
+Bay = tuple[str, BaseGeometry, str] | tuple[str, BaseGeometry, str, tuple[float, float]]
 
 
 def _stable(key: str) -> float:
@@ -135,10 +139,55 @@ def _axis(rect: BaseGeometry) -> tuple[tuple[float, float], float, float, tuple[
     )
 
 
+#: No car stands in a kerbside bay within this of another street's carriageway (a
+#: corner), or of a bus stop or shelter (m).
+KERB_CORNER_M = 6.0
+KERB_STOP_M = 6.0
+
+
+def kerbside_clear(
+    kerb_bays: Sequence[Bay],
+    road_of: Mapping[str, str],
+    streets: Sequence[tuple[str, str | None, BaseGeometry]],
+    stops: Sequence[tuple[float, float]],
+) -> list[Bay]:
+    """The kerbside bays a car may stand in: not at a corner and not at a bus stop.
+
+    - ``road_of``: bay key to the feature id of the bay's road.
+    - ``streets``: ``(feature id, name, carriageway)`` of each street part. Another
+      street is one with another name; a part with no name counts by its feature id.
+    - ``stops``: the bus stops and shelters placed.
+
+    The painted bays stay as the transport stage drew them."""
+    if not kerb_bays:
+        return []
+    polys = [g for *_, g in streets]
+    label = [str(name) if name else fid for fid, name, _ in streets]
+    own: dict[str, str] = {}
+    for fid, name, _ in streets:
+        own.setdefault(fid, str(name) if name else fid)
+    tree = shapely.STRtree(polys) if polys else None
+    pts = shapely.MultiPoint([shapely.Point(x, y) for x, y in stops]) if stops else None
+    out = []
+    for bay in kerb_bays:
+        key, rect = bay[0], bay[1]
+        if pts is not None and float(rect.distance(pts)) < KERB_STOP_M:
+            continue
+        mine = own.get(road_of.get(key, ""), road_of.get(key, ""))
+        if tree is not None and any(
+            label[int(j)] != mine
+            for j in tree.query(rect, predicate="dwithin", distance=KERB_CORNER_M)
+        ):
+            continue
+        out.append(bay)
+    return out
+
+
 def parked_cars(
     all_bays: Sequence[Bay], spec: Mapping[str, Any], within: BaseGeometry
 ) -> tuple[list[Item], dict[str, str]]:
-    """The cars: ``(items, {feature_id: "mapped" | "generated"})`` (the kind of bay).
+    """The cars: ``(items, {feature_id: "mapped" | "generated" | "kerbside"})`` (the kind
+    of bay). Kerbside bays take ``kerbside`` as their share in place of ``occupancy``.
 
     A bay inside ``within`` gets a car when its own number falls under ``occupancy``.
     The car's shape and colour are drawn from ``shapes`` and ``colours`` (weights); a
@@ -149,8 +198,11 @@ def parked_cars(
     shapely.prepare(within)
     items: list[Item] = []
     kinds: dict[str, str] = {}
-    for key, rect, kind in sorted(all_bays, key=lambda t: t[0]):
-        if rect.is_empty or _stable(f"{key}/occupied") >= occupancy:
+    for bay in sorted(all_bays, key=lambda t: t[0]):
+        key, rect, kind = bay[0], bay[1], bay[2]
+        facing = bay[3] if len(bay) > 3 else None
+        share = float(spec.get("kerbside", occupancy)) if kind == KERBSIDE else occupancy
+        if rect.is_empty or _stable(f"{key}/occupied") >= share:
             continue
         (cx, cy), length, wide, (ux, uy) = _axis(rect)
         if wide < MIN_BAY_W_M or length < MIN_BAY_L_M:
@@ -165,6 +217,8 @@ def parked_cars(
         colour = _pick(colours, _stable(f"{key}/colour"))
         # nose in or out, a little off centre and a degree or two off line
         sign = 1.0 if _stable(f"{key}/way") < 0.5 else -1.0
+        if facing is not None:  # beside the kerb a car points the way the traffic goes
+            sign = 1.0 if ux * facing[0] + uy * facing[1] >= 0 else -1.0
         slack = max(0.0, (length - CAR_SHAPES[shape]["l"]) / 2)
         along = (2 * _stable(f"{key}/along") - 1) * min(slack, 0.25)
         across = (2 * _stable(f"{key}/across") - 1) * min((wide - CAR_SHAPES[shape]["w"]) / 2, 0.12)
