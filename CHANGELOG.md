@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.261.1] — 2026-12-29
+
+- Documentation: `CLAUDE.md` and the README point to the v1.0 plan, `docs/V1-PLAN.md`. The two older plans say at the top which parts are still current.
+
 ## [0.261.0] — 2026-12-30
 - **A `landcover` stage: the land map for choosing plants** (ADR 0151, PR 1). It runs only with `vegetation.species_from_land`, which is off by default, so products are unchanged apart from a row in `qa/stages.json`.
   - **The map:** a 10 m, four-band GeoTIFF (land, origin, leaf type, leaf habit), with a QA file and a preview.
