@@ -35,20 +35,8 @@ from three_dgeo_tiles.vegetation.stage import TREE_MODELS
 
 
 def build(models_dir: Path, textures_dir: Path | None, out: Path) -> dict:
-    models = [
-        inst.load_exported(
-            models_dir,
-            m["name"],
-            m["leaf"],
-            m["bark"],
-            m.get("base", "lowest"),
-            fruit_part=inst.fruit_part_of(m),
-            flower_part=inst.flower_part_of(m),
-        )
-        if m["source"] == "exported"
-        else inst.GENERATED_MODELS[m["name"]]()
-        for m in TREE_MODELS
-    ]
+    # build_model, as the stage does: it also applies and checks foliage_normals.
+    models = [inst.build_model(m, models_dir, inst.GENERATED_MODELS) for m in TREE_MODELS]
     inst.write_library(models, out, inst.LIBRARY_VERSION, inst.texture_files(textures_dir))
     return json.loads((out / "library.json").read_text(encoding="utf-8"))
 
