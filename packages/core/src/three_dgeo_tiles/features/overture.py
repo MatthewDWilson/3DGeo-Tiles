@@ -124,6 +124,49 @@ def linear_ranges(level_rules: Any, road_flags: Any) -> list[dict[str, Any]]:
     return out
 
 
+#: Route flags that mean a road, path or railway is not there to be drawn: given up
+#: and gone or going (``is_abandoned``), not built yet (``is_under_construction``), or
+#: inside a building (``is_indoor``). A disused railway still has its track and stays.
+LEAVE_OUT_FLAGS = ("is_abandoned", "is_indoor", "is_under_construction")
+
+
+def kept_spans(
+    ranges: list[dict[str, Any]], leave_out: frozenset[str] | set[str]
+) -> tuple[list[tuple[float, float, list[dict[str, Any]]]], dict[str, float]]:
+    """The stretches of a segment that stay when the ranges carrying a flag of
+    ``leave_out`` are taken out, and the share of the segment taken out for each flag.
+
+    ``ranges`` is :func:`linear_ranges`. Each stretch is ``(from, to, ranges)``: its
+    fractions of the whole segment, and its own ranges rescaled to run from 0 to 1.
+    A segment with nothing left out comes back as one stretch ``(0, 1, ranges)``; one
+    that is left out whole as no stretch. A range with two such flags counts under the
+    first in name order."""
+    spans: list[tuple[float, float, list[dict[str, Any]]]] = []
+    gone: dict[str, float] = {}
+    run: list[dict[str, Any]] = []
+
+    def close() -> None:
+        if not run:
+            return
+        a, b = float(run[0]["from"]), float(run[-1]["to"])
+        scaled = [
+            {**r, "from": (float(r["from"]) - a) / (b - a), "to": (float(r["to"]) - a) / (b - a)}
+            for r in run
+        ]
+        spans.append((a, b, scaled))
+        run.clear()
+
+    for r in ranges:
+        hit = sorted(set(r["flags"]) & set(leave_out))
+        if hit:
+            gone[hit[0]] = gone.get(hit[0], 0.0) + float(r["to"]) - float(r["from"])
+            close()
+        else:
+            run.append(r)
+    close()
+    return spans, gone
+
+
 def primary_dataset(rec: dict[str, Any]) -> str | None:
     src = rec.get("sources") or []
     return src[0].get("dataset") if src else None

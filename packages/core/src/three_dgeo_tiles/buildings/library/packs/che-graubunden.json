@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "che-graubunden",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "che-graubunden",
  "name": "Graubünden, Switzerland",
  "description": "Three looks in one canton: thick-walled white Engadine houses with small funnel windows and sgraffito, dark Walser log houses and barns on masonry bases in the north and centre, and the rendered houses and blocks of the Chur Rhine valley and the resorts, under gable roofs of fibre cement, metal sheet, tile or stone slab.",
@@ -11,7 +11,7 @@
   "measured": [
    "Roof colours of one Zurich product (2,027 sampled roofs, all building types together; survey source che-55), used only for flat and grey roofs of looks copied from che-mittelland. Nothing is measured in this region."
   ],
-  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025, by canton). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by the survey's literature. The survey has no regional evidence for shops, offices or industry: those classes follow che-mittelland. Batch 2: written without web requests, from the survey and the agent's own knowledge. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025, by canton). The survey has no statistics on roof form, roof or wall material or colour, so every look weight and material share here, and every colour before the photo check below, is judgement guided by the survey's literature. The survey has no regional evidence for shops, offices or industry: those classes follow che-mittelland. Batch 2: written without web requests, from the survey and the agent's own knowledge. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of its own looks and of the national Swiss looks were checked against 40 Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/CHE-GRAUBUNDEN.md)."
  },
  "looks": {
   "detached_house": [
@@ -25,15 +25,23 @@
      "palette": [
       {
        "colour": "#f3efe4",
-       "weight": 0.52
+       "weight": 0.45
       },
       {
        "colour": "#e5dcc8",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#d8c9a8",
        "weight": 0.18
+      },
+      {
+       "colour": "#c9907f",
+       "weight": 0.06
+      },
+      {
+       "colour": "#b7aa9e",
+       "weight": 0.06
       }
      ]
     },
@@ -113,7 +121,11 @@
       },
       {
        "colour": "#8a4b38",
-       "weight": 0.15
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a7c71",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.8
@@ -147,19 +159,35 @@
      "palette": [
       {
        "colour": "#f3efe4",
-       "weight": 0.55
+       "weight": 0.32
       },
       {
        "colour": "#e5dcc8",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
-       "colour": "#d8c9a8",
+       "colour": "#b0a495",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d0cdc6",
        "weight": 0.12
       },
       {
-       "colour": "#e3bf9a",
+       "colour": "#a89c84",
+       "weight": 0.1
+      },
+      {
+       "colour": "#bcaca4",
        "weight": 0.08
+      },
+      {
+       "colour": "#b07a6c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d8c9a8",
+       "weight": 0.05
       }
      ]
     },
@@ -225,7 +253,11 @@
       },
       {
        "colour": "#8a4b38",
-       "weight": 0.15
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a7c71",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.6
@@ -253,16 +285,24 @@
      "material": "timber_log",
      "palette": [
       {
-       "colour": "#4a362a",
-       "weight": 0.45
+       "colour": "#6b5444",
+       "weight": 0.25
       },
       {
        "colour": "#7a5a40",
-       "weight": 0.35
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.3
       },
       {
        "colour": "#2e2520",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a6c58",
+       "weight": 0.05
       }
      ]
     },
@@ -329,7 +369,11 @@
       },
       {
        "colour": "#8a4b38",
-       "weight": 0.15
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a7c71",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.9
@@ -440,7 +484,11 @@
       },
       {
        "colour": "#8a4b38",
-       "weight": 0.15
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a7c71",
+       "weight": 0.1
       }
      ],
      "eaves_m": 1.2
@@ -525,19 +573,27 @@
      "palette": [
       {
        "colour": "#f3efe4",
-       "weight": 0.55
+       "weight": 0.45
       },
       {
        "colour": "#e5dcc8",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
-       "colour": "#d8c9a8",
+       "colour": "#d0cdc6",
        "weight": 0.12
       },
       {
-       "colour": "#e3bf9a",
+       "colour": "#b0a495",
+       "weight": 0.1
+      },
+      {
+       "colour": "#bcaca4",
        "weight": 0.08
+      },
+      {
+       "colour": "#d8c9a8",
+       "weight": 0.05
       }
      ]
     },
@@ -599,7 +655,11 @@
       },
       {
        "colour": "#8a4b38",
-       "weight": 0.15
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a7c71",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.6
@@ -642,15 +702,23 @@
      "palette": [
       {
        "colour": "#f3efe4",
-       "weight": 0.52
+       "weight": 0.45
       },
       {
        "colour": "#e5dcc8",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#d8c9a8",
        "weight": 0.18
+      },
+      {
+       "colour": "#c9907f",
+       "weight": 0.06
+      },
+      {
+       "colour": "#b7aa9e",
+       "weight": 0.06
       }
      ]
     },
@@ -730,7 +798,11 @@
       },
       {
        "colour": "#8a4b38",
-       "weight": 0.15
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a7c71",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.5
@@ -845,7 +917,11 @@
       },
       {
        "colour": "#8a4b38",
-       "weight": 0.15
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a7c71",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.6
@@ -872,15 +948,23 @@
      "palette": [
       {
        "colour": "#f3efe4",
-       "weight": 0.52
+       "weight": 0.45
       },
       {
        "colour": "#e5dcc8",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#d8c9a8",
        "weight": 0.18
+      },
+      {
+       "colour": "#c9907f",
+       "weight": 0.06
+      },
+      {
+       "colour": "#b7aa9e",
+       "weight": 0.06
       }
      ]
     },
@@ -960,7 +1044,11 @@
       },
       {
        "colour": "#8a4b38",
-       "weight": 0.15
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a7c71",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.6
@@ -992,16 +1080,20 @@
      "material": "stone_rubble",
      "palette": [
       {
-       "colour": "#8f8a80",
-       "weight": 0.45
+       "colour": "#9a9790",
+       "weight": 0.35
       },
       {
-       "colour": "#a39a8c",
-       "weight": 0.3
+       "colour": "#a89e92",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8f8a80",
+       "weight": 0.2
       },
       {
        "colour": "#6f685e",
-       "weight": 0.25
+       "weight": 0.1
       }
      ]
     },
@@ -1044,20 +1136,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#6f6a62",
-       "weight": 0.45
-      },
-      {
-       "colour": "#5a5653",
+       "colour": "#8b8880",
        "weight": 0.3
       },
       {
-       "colour": "#8b8880",
-       "weight": 0.15
+       "colour": "#a0948a",
+       "weight": 0.2
       },
       {
-       "colour": "#6e4a3c",
-       "weight": 0.1
+       "colour": "#6f6a62",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.4
@@ -1382,19 +1474,27 @@
      "palette": [
       {
        "colour": "#f3efe4",
-       "weight": 0.55
+       "weight": 0.45
       },
       {
        "colour": "#e5dcc8",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
-       "colour": "#d8c9a8",
+       "colour": "#d0cdc6",
        "weight": 0.12
       },
       {
-       "colour": "#e3bf9a",
+       "colour": "#b0a495",
+       "weight": 0.1
+      },
+      {
+       "colour": "#bcaca4",
        "weight": 0.08
+      },
+      {
+       "colour": "#d8c9a8",
+       "weight": 0.05
       }
      ]
     },
@@ -1652,19 +1752,35 @@
      "palette": [
       {
        "colour": "#f3efe4",
-       "weight": 0.55
+       "weight": 0.32
       },
       {
        "colour": "#e5dcc8",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
-       "colour": "#d8c9a8",
+       "colour": "#b0a495",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d0cdc6",
        "weight": 0.12
       },
       {
-       "colour": "#e3bf9a",
+       "colour": "#a89c84",
+       "weight": 0.1
+      },
+      {
+       "colour": "#bcaca4",
        "weight": 0.08
+      },
+      {
+       "colour": "#b07a6c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d8c9a8",
+       "weight": 0.05
       }
      ]
     },
@@ -2103,16 +2219,24 @@
      "material": "timber_log",
      "palette": [
       {
-       "colour": "#4a362a",
-       "weight": 0.45
+       "colour": "#6b5444",
+       "weight": 0.25
       },
       {
        "colour": "#7a5a40",
-       "weight": 0.35
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.3
       },
       {
        "colour": "#2e2520",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a6c58",
+       "weight": 0.05
       }
      ]
     },
@@ -2194,19 +2318,35 @@
      "palette": [
       {
        "colour": "#f3efe4",
-       "weight": 0.55
+       "weight": 0.32
       },
       {
        "colour": "#e5dcc8",
-       "weight": 0.25
+       "weight": 0.13
       },
       {
-       "colour": "#d8c9a8",
+       "colour": "#b0a495",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d0cdc6",
        "weight": 0.12
       },
       {
-       "colour": "#e3bf9a",
+       "colour": "#a89c84",
+       "weight": 0.1
+      },
+      {
+       "colour": "#bcaca4",
        "weight": 0.08
+      },
+      {
+       "colour": "#b07a6c",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d8c9a8",
+       "weight": 0.05
       }
      ]
     },
@@ -2300,16 +2440,24 @@
      "material": "timber_log",
      "palette": [
       {
-       "colour": "#4a362a",
-       "weight": 0.45
+       "colour": "#6b5444",
+       "weight": 0.25
       },
       {
        "colour": "#7a5a40",
-       "weight": 0.35
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.3
       },
       {
        "colour": "#2e2520",
-       "weight": 0.2
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a6c58",
+       "weight": 0.05
       }
      ]
     },

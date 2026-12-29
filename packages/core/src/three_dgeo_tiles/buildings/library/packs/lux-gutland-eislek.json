@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lux-gutland-eislek",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "lux-gutland-eislek",
  "name": "Gutland, Moselle and Éislek, Luxembourg",
  "description": "Luxembourg outside the capital and the steel towns: villages and small towns of rendered stone houses in off-white, cream and ochre with stone surrounds under steep dark slate roofs, long farmhouses with dwelling and barn under one ridge, small blocks of flats, and metal-clad sheds in the activity zones.",
  "evidence": {
   "survey": "docs/reference/building-styles/LUX.md",
   "confidence": "low",
-  "note": "No statistics on materials or colours exist for Luxembourg. Era shares come from the national 2011 census and are not regional; sizes of new houses and flats from STATEC completions. Materials, roof forms and pitch follow communal rules and the survey's reading of a few photographs. Colours, windows, doors, porches, balconies and every non-residential look are the compiler's judgement, not yet checked by a person. In no_lidar, half-hipped and complex roofs are counted as gable and mansards as hip, because no_lidar takes only four forms; the commercial_midrise entry is judgement because the survey's office row is empty. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "No statistics on materials or colours exist for Luxembourg. Era shares come from the national 2011 census and are not regional; sizes of new houses and flats from STATEC completions. Materials, roof forms and pitch follow communal rules and the survey's reading of a few photographs. Windows, doors, porches, balconies and every non-residential look are the compiler's judgement, not yet checked by a person. In no_lidar, half-hipped and complex roofs are counted as gable and mansards as hip, because no_lidar takes only four forms; the commercial_midrise entry is judgement because the survey's office row is empty. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of its own looks and of the national Luxembourg looks were checked against 40 Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/LUX-GUTLAND-EISLEK.md)."
  },
  "looks": {
   "detached_house": [
@@ -27,23 +27,35 @@
      "palette": [
       {
        "colour": "#f1efe6",
-       "weight": 0.38
+       "weight": 0.32
       },
       {
        "colour": "#e6dcc6",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#e6d2a3",
-       "weight": 0.14
+       "weight": 0.12
       },
       {
-       "colour": "#d2c0a0",
+       "colour": "#cecbc3",
        "weight": 0.1
       },
       {
-       "colour": "#cfccb9",
+       "colour": "#d2c0a0",
+       "weight": 0.07
+      },
+      {
+       "colour": "#d9b2a6",
        "weight": 0.08
+      },
+      {
+       "colour": "#d8bc84",
+       "weight": 0.06
+      },
+      {
+       "colour": "#b9c6d8",
+       "weight": 0.05
       }
      ]
     },
@@ -167,27 +179,35 @@
      "palette": [
       {
        "colour": "#e6dcc6",
-       "weight": 0.28
-      },
-      {
-       "colour": "#e6d2a3",
-       "weight": 0.22
+       "weight": 0.2
       },
       {
        "colour": "#f1efe6",
        "weight": 0.18
       },
       {
-       "colour": "#c9a877",
-       "weight": 0.12
+       "colour": "#e6d2a3",
+       "weight": 0.16
       },
       {
        "colour": "#b9c6d8",
+       "weight": 0.12
+      },
+      {
+       "colour": "#d9b2a6",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c9a877",
        "weight": 0.1
       },
       {
        "colour": "#a8503f",
-       "weight": 0.1
+       "weight": 0.07
+      },
+      {
+       "colour": "#cecbc3",
+       "weight": 0.05
       }
      ]
     },
@@ -300,23 +320,39 @@
      "palette": [
       {
        "colour": "#f1efe6",
-       "weight": 0.38
-      },
-      {
-       "colour": "#e6dcc6",
        "weight": 0.3
       },
       {
-       "colour": "#e6d2a3",
-       "weight": 0.14
+       "colour": "#e6dcc6",
+       "weight": 0.24
       },
       {
-       "colour": "#d2c0a0",
+       "colour": "#e6d2a3",
        "weight": 0.1
       },
       {
-       "colour": "#cfccb9",
+       "colour": "#d8bc84",
        "weight": 0.08
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#cecbc3",
+       "weight": 0.06
+      },
+      {
+       "colour": "#a96749",
+       "weight": 0.06
+      },
+      {
+       "colour": "#b8a38a",
+       "weight": 0.04
+      },
+      {
+       "colour": "#803839",
+       "weight": 0.04
       }
      ]
     },
@@ -422,16 +458,20 @@
      "material": "stone_rubble",
      "palette": [
       {
-       "colour": "#a89c84",
+       "colour": "#8a8478",
        "weight": 0.4
       },
       {
-       "colour": "#8a8478",
-       "weight": 0.35
+       "colour": "#a89c84",
+       "weight": 0.3
+      },
+      {
+       "colour": "#75756f",
+       "weight": 0.2
       },
       {
        "colour": "#c2b08c",
-       "weight": 0.25
+       "weight": 0.1
       }
      ]
     },
@@ -673,23 +713,35 @@
      "palette": [
       {
        "colour": "#f1efe6",
-       "weight": 0.38
+       "weight": 0.32
       },
       {
        "colour": "#e6dcc6",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#e6d2a3",
-       "weight": 0.14
+       "weight": 0.12
       },
       {
-       "colour": "#d2c0a0",
+       "colour": "#cecbc3",
        "weight": 0.1
       },
       {
-       "colour": "#cfccb9",
+       "colour": "#d2c0a0",
+       "weight": 0.07
+      },
+      {
+       "colour": "#d9b2a6",
        "weight": 0.08
+      },
+      {
+       "colour": "#d8bc84",
+       "weight": 0.06
+      },
+      {
+       "colour": "#b9c6d8",
+       "weight": 0.05
       }
      ]
     },

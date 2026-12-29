@@ -642,6 +642,30 @@ The review agent's audit of Kaiapoi (issue #305) counted objects against the roa
 - **One strip width.** Angle parking is drawn as a parallel strip.
 - **The marking follows New Zealand practice** as seen at the three sites.
 
+## Routes that are not there (ADR 0152)
+
+### What it does
+
+- **Left out:** a stretch of road, path or railway that Overture flags as abandoned, under construction or indoor. It is taken out in the features stage, so the terrain, the road surfaces, the kerbs, the street objects and the plants all see the same roads.
+- **Kept:** the built part of a road flagged at one end, and a disused railway (its track is usually still there).
+
+### What the pictures show
+
+`docs/evidence/street-realism/route-flags/kaiapoi-above.jpg`, Kaiapoi from 320 m above, the rule off on the left and on on the right.
+
+- **Top:** a subdivision whose streets are mapped as under construction. With the rule off, a grid of sealed streets with centre lines lies on bare earth. With the rule on they are gone, and the earthworks in the aerial photograph show through. The abandoned track across the block is gone too. Trees stand in slightly different places, because trees keep off roads.
+- **Bottom:** a cycleway of which the southern half is under construction. Its built half stays.
+
+### Numbers
+
+- **Kaiapoi:** 13 of 1,196 segments touched, 833 m of 206.9 km left out. The road network has the same two connected parts before and after, so no kept piece is cut off.
+- **Porirua** (counted from its table, not built): 69 segments, 1,672 m of 188.4 km, of which 61 are indoor footways; 590 m of disused railway stays drawn.
+
+### Limits
+
+- **The map can be behind.** A street that has opened since the last edit is left out. `features.leave_out_route_flags: []` draws everything.
+- **A segment flagged only in its middle is drawn whole** (4 at Porirua), because cutting it in two would need a new form of feature ID.
+
 ## OpenStreetMap tags read directly
 
 ### What it does

@@ -264,6 +264,13 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Balconies, without and with](balconies/pairs.jpg)
 
+## Routes that are not there (ADR 0152)
+
+- `route-flags/kaiapoi-above.jpg`: Kaiapoi from 320 m above, default style. Left with `features.leave_out_route_flags: []`, right with the default (abandoned, under construction and indoor stretches left out). Top: a subdivision that is not built. Bottom: a cycleway whose southern half is under construction.
+- Products: built on the development workstation on 30 December 2026 from the branch `h25-route-flags`. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Routes left out, before and after](route-flags/kaiapoi-above.jpg)
+
 ## Plinth band (ADR 0148; 28 December 2026)
 
 - `plinth/pairs.jpg`: four views in central Christchurch with the Uruguay style pack. Left main (0.229.0), right with the plinth band of each building's look.
