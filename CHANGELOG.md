@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.254.0] — 2026-12-29
+
+- Doors and porches, the owner's corrections (ADR 0143 amendment, hub #65): in textured near tiles the door is drawn on its wall face instead of the mapped footprint edge, in the middle of a window bay, and takes that window's place: on a punched front the bay's ground storey is plain wall, and on a glazed (commercial or office) front the door is a glass double door in the glazing's tones. A canopy, porch or veranda is centred on its door, and a porch or veranda stands on an even number of evenly spaced posts, so the door is in the exact middle of the centre gap. A canopy or porch has its underside at most 0.9 m above the door's head, measured from the door's own foot, never above the ground storey's head. **The door change reaches every product, the default style included:** the buildings stage rebuilds once and near building tiles change. Stage QA gains `doors`.
+
 ## [0.251.0] — 2026-12-29
 
 - Nine Turkish regional building style packs (workstream I). Building style library 0.46.0:
