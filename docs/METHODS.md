@@ -3035,6 +3035,46 @@ In the open, with the EGM2008 to region height conversion used:
 - **North America:** its geoid grids are made for the NAD83 ellipsoid, whose heights are 1.13 m greater than the global one's at Burlington, 1.11 m at Ottawa and 0.40 m in Oregon. PROJ treats the two as equal, so the script takes that step itself (`ellipsoid_step`).
 - **Check of the conversion:** at Christchurch, on 161 flat blocks clear of buildings, trees and water, the median of GLO-30 minus LiDAR is −0.04 m.
 
+**Ten forests, and a rule that uses both models.** `scripts/evaluate/forest_terrain_rules.py` compares the models over 30 m blocks where more than 80% of the LiDAR cells have something above 2 m and the mean canopy is over 3 m. The rule takes the lower of GEDTM30 and the corrected model where the canopy map, averaged over 30 m, is above 10 m, and GEDTM30 elsewhere. Median / RMSE in metres:
+
+| | Blocks | Canopy, LiDAR / map (m) | GEDTM30 v1.2 | Corrected, share 0.85 | Corrected, share 1.05 | Lower of GEDTM30 and corrected 1.05 |
+|---|---|---|---|---|---|---|
+| Danum Valley, Malaysia | 18,341 | 33.9 / 19.5 | +13.37 / 16.32 | +12.61 / 16.20 | +8.88 / 13.70 | +6.94 / 11.89 |
+| Sepilok, Malaysia | 30,855 | 31.2 / 21.7 | +11.18 / 15.02 | +7.93 / 13.09 | +3.86 / 10.82 | +3.01 / 9.99 |
+| H.J. Andrews, US | 39,492 | 34.4 / 20.9 | +7.48 / 13.32 | +9.65 / 14.78 | +5.40 / 12.33 | +3.63 / 10.32 |
+| Franz Josef, NZ | 75,169 | 12.0 / 9.4 | +1.98 / 11.14 | +2.74 / 11.56 | +0.87 / 11.18 | −0.26 / 10.82 |
+| Sihlwald, Switzerland | 19,502 | 25.0 / 18.9 | +8.53 / 10.28 | +7.19 / 9.41 | +3.64 / 7.10 | +3.42 / 6.88 |
+| Mamirauá, Brazil | 1,659 | 19.9 / 15.1 | +6.24 / 7.36 | +4.95 / 6.85 | +2.22 / 5.47 | +2.22 / 4.41 |
+| Nordmarka, Norway | 14,948 | 9.3 / 14.0 | −5.12 / 6.34 | −4.53 / 5.53 | −7.11 / 7.83 | −7.64 / 8.26 |
+| Waipoua, NZ | 17,203 | 15.1 / 8.6 | +4.24 / 5.57 | +5.06 / 6.21 | +3.39 / 5.19 | +2.65 / 4.72 |
+| Northland, NZ | 12,481 | 8.1 / 8.5 | −0.51 / 4.00 | −0.86 / 3.63 | −2.41 / 4.36 | −2.17 / 4.38 |
+| Tapajós, Brazil | 2,476 | 17.7 / 13.8 | +1.77 / 3.83 | +2.46 / 6.86 | −0.35 / 6.65 | −0.93 / 3.47 |
+| **Mean RMSE** | | | **9.32** | **9.41** | **8.46** | **7.51** |
+
+- **Result:** the rule has a lower RMSE than GEDTM30 at 8 of the 10 forests and a higher one at 2 (Nordmarka and Northland). The mean gain is 1.8 m; resampling the ten sites gives a 95% range of 0.5 to 3.1 m.
+- **Why it works:** both global models still hold part of the canopy in tall forest, and the canopy map is too low there, so subtracting it removes too little.
+- **Expected error:** 3.5 to 12 m RMSE in closed forest, even with the rule.
+- **What is independent:** the rule was thought of after seeing these sites, so its form is not independently tested. The share was tested: chosen without the site being scored, it comes out at 1.10 to 1.20 and the mean RMSE is 7.61 m.
+- **Block size and mask** differ from the 1 m tables above, so the figures are not the same.
+
+Where there is little or no forest:
+
+| RMSE (m) | Open ground, GEDTM30 | Open ground, lower | Whole site, GEDTM30 | Whole site, lower |
+|---|---|---|---|---|
+| Nordmarka | 3.31 | 4.11 | 6.14 | 7.21 |
+| Burlington | 2.86 | 3.10 | 2.82 | 3.19 |
+| Ottawa | 4.43 | 4.43 | 3.19 | 3.24 |
+| Luxembourg | 3.11 | 3.11 | 4.06 | 4.18 |
+| Zurich | 1.89 | 1.89 | 5.55 | 5.54 |
+| Christchurch | 1.47 | 1.47 | 1.99 | 1.81 |
+| Northland | 1.73 | 1.73 | 2.68 | 2.83 |
+| Sihlwald | 1.47 | 1.46 | 7.02 | 4.92 |
+
+- **References:** swissALTI3D (2019 and 2020) and swissSURFACE3D (2018); Kartverket's national terrain and surface models; USGS 1 m terrain and the same survey's first returns (2021), thinned to 8 m spacing at H.J. Andrews; LINZ Northland LiDAR (2018–2020); and the 2020 Sabah survey at the UK's CEDA archive.
+- **Sabah heights:** the survey states no height reference. Its lowest surface is 53 m at Sepilok, which reaches the coast. That fits ellipsoid heights, so EGM2008 is subtracted, and the lowest surface becomes 1.3 m.
+- **No independent check of the height conversion** was possible at H.J. Andrews, which has no open, flat land.
+- **Tests:** `packages/core/tests/unit/test_forest_terrain_rules.py`.
+
 #### Logging and secrets
 
 - **Logging:** logs are structured with structlog, written to stderr, as console or JSON.
