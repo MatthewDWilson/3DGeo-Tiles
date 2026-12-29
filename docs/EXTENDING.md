@@ -74,7 +74,7 @@ To improve the match for a species, edit `core/vegetation/library/taxa.json`:
 - `species` does the same for a species that differs from its genus.
 - `genus_fixes` and `species_fixes` correct spellings and old names.
 
-Raise the `version` in that file. Then update the library's version, changelog and lock. The lock step is under [Lock the library](#lock-the-library) and needs a maintainer. The test is `test_taxa.py`.
+Raise the `version` in that file. Then update the library's version, changelog and lock. The lock step is under [Lock the library](#lock-the-library). The test is `test_taxa.py`.
 
 ## A tree model
 
@@ -131,7 +131,14 @@ For autumn colour, blossom or fruit, add a profile to `core/vegetation/phenology
 pixi run python scripts/library_build.py --models-dir <models-dir> --textures-dir <textures-dir> --update-lock
 ```
 
-**This needs every EZ-Tree model and texture in the library, not only yours.** They will be released in a repository of their own, `3DGeo-Flora`, and on Zenodo with version 1.0. A single model can't be locked alone. If you are an outside contributor, do the other steps and attach your exported files to the pull request. A maintainer will run this one. `--out <dir>` keeps the built library, for the gallery; without it, the command uses a temporary folder.
+**This needs every exported model and texture in the library, not only yours.** Download them as described in [seasons.md](seasons.md#get-the-tree-models), then:
+- **your model:** copy its `.json` and `.bin` files into the download's `models` folder, and give that folder as `<models-dir>`;
+- **no new texture:** give the download's `textures` folder as `<textures-dir>`;
+- **a new texture:** give the folder that `make_textures.py` made.
+
+The command takes about half a minute. It prints `0 errors` when all is well; a warning about triangles means that a model is near its limit. `--out <dir>` keeps the built library, for the gallery; without it, the command uses a temporary folder.
+
+**In your pull request,** attach your exported model files, because they aren't kept in this repository. A maintainer adds them to the next [3DGeo-Flora](https://github.com/MatthewDWilson/3DGeo-Flora) release.
 
 Then run the tests `test_tree_library.py`, `test_taxa.py` and `test_instancing.py`, and look at the tree in the [vegetation gallery](catalogue/vegetation-gallery.md).
 
@@ -162,10 +169,11 @@ Small plants are written in Python, and their leaf and flower pictures are usual
    - Add `"size": "tall"` for a shrub over 1 m, or a grass of about 1.8 m or more. It marks plants to keep back from streets and junctions.
    - A flowering form has `variant_of` and an empty `species` list.
 5. **Make a low version of a shrub over 300 triangles.** The generator makes `<name>_low` for every shrub that isn't named as an exception in `LOW`. If yours has 300 triangles or fewer, add it to the exceptions. Otherwise register the low version as well, and describe it with `low_of` and an empty `species` list. It may have at most 300 triangles.
-6. **Update the library's version, changelog and lock,** as for trees.
-7. **Run the tests** `test_grass_models.py`, `test_shrub_models.py`, `test_phenology.py`, `test_groundcover.py`, `test_taxa.py` and `test_tree_library.py`.
+6. **Give a shrub that loses its leaves its bare twigs:** `wood` in its `SHRUBS` entry, and an entry in `WOOD` for how the twigs look. Its profile also needs `colours`, the autumn days (`colour_start`, `peak`, `fall_end`, `leafout`) and `leaf_piece_m`, the size of the pieces its leaves fall in. Copy `hydrangea`.
+7. **Update the library's version, changelog and lock,** as for trees.
+8. **Run the tests** `test_grass_models.py`, `test_shrub_models.py`, `test_phenology.py`, `test_season_windows.py`, `test_groundcover.py`, `test_taxa.py` and `test_tree_library.py`.
 
-**Look at it in the real viewer,** not only in a drawing. Dark leaf backs and stalks that vanish at a distance show up only there.
+**Look at it in the real viewer,** not only in a drawing. Dark leaf backs and stalks that vanish at a distance show up only there. Look at a shrub standing alone, too: in a crowd, its neighbours hide a dark centre. Three settings help: `back_from` (back faces for the upper leaves), `core_rough` (an uneven centre) and `flower_in` (flowers set further in).
 
 **To see it in a build,** use a style with a `groundcover` section that names the plant for a kind of land. No shipped style has one. [ADR 0135](decisions/0135-grass-tufts-on-open-ground.md) and `styles/schema.json` describe the section. Name the plain form there; `flowering_share` brings in the flowering one. Shrubs aren't placed in any build yet.
 

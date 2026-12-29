@@ -12230,6 +12230,492 @@
    "seed": 918,
    "height_m": 0.4
   },
+  "alang_alang": {
+   "genus": "Imperata",
+   "species": [
+    "Imperata cylindrica"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "Africa",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('alang_alang')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_alang_alang.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 900,
+   "height_m": 0.9
+  },
+  "alang_alang_flowering": {
+   "genus": "Imperata",
+   "species": [
+    "Imperata cylindrica"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "Africa",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('alang_alang_flowering')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_alang_alang.png",
+    "heads_grass_alang_alang.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 901,
+   "height_m": 0.9
+  },
+  "bluestem_little": {
+   "genus": "Schizachyrium",
+   "species": [
+    "Schizachyrium scoparium",
+    "Andropogon gerardii"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('bluestem_little')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_bluestem_little.png",
+    "flower_bluestem_little.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 902,
+   "height_m": 0.9
+  },
+  "grass_rough": {
+   "genus": "Dactylis",
+   "species": [
+    "Dactylis glomerata",
+    "Lolium arundinaceum",
+    "Festuca arundinacea"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('grass_rough')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_grass_rough.png",
+    "flower_grass_rough.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 903,
+   "height_m": 0.6
+  },
+  "harakeke": {
+   "genus": "Phormium",
+   "species": [
+    "Phormium tenax",
+    "Phormium colensoi",
+    "Phormium cookianum"
+   ],
+   "family": "Asphodelaceae",
+   "form": "grass_fan",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('harakeke')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_harakeke.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 904,
+   "height_m": 2.0
+  },
+  "harakeke_flowering": {
+   "genus": "Phormium",
+   "species": [
+    "Phormium tenax",
+    "Phormium colensoi",
+    "Phormium cookianum"
+   ],
+   "family": "Asphodelaceae",
+   "form": "grass_fan",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('harakeke_flowering')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_harakeke.png",
+    "flower_harakeke.png",
+    "heads_grass_harakeke.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://commons.wikimedia.org/wiki/File:New_Zealand_flax_(Phormium_tenax)_flower_spike_against_blue_sky.jpg",
+    "https://commons.wikimedia.org/wiki/File:Phormium_tenax_Piha01.jpg"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 905,
+   "height_m": 2.0
+  },
+  "marram": {
+   "genus": "Ammophila",
+   "species": [
+    "Ammophila arenaria",
+    "Calamagrostis arenaria"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('marram')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_marram.png",
+    "flower_marram.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 906,
+   "height_m": 1.1
+  },
+  "pampas": {
+   "genus": "Cortaderia",
+   "species": [
+    "Cortaderia selloana"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('pampas')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_pampas.png",
+    "flower_pampas.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://commons.wikimedia.org/wiki/File:Plumeiro_da_pampa_-_Alvedro_(Galicia).JPG"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 907,
+   "height_m": 2.0
+  },
+  "toetoe": {
+   "genus": "Austroderia",
+   "species": [
+    "Austroderia richardii",
+    "Austroderia fulvida",
+    "Austroderia toetoe",
+    "Austroderia splendens",
+    "Cortaderia richardii",
+    "Cortaderia fulvida",
+    "Cortaderia toetoe"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('toetoe')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_toetoe.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 908,
+   "height_m": 1.8
+  },
+  "toetoe_flowering": {
+   "genus": "Austroderia",
+   "species": [
+    "Austroderia richardii",
+    "Austroderia fulvida",
+    "Austroderia toetoe",
+    "Austroderia splendens",
+    "Cortaderia richardii",
+    "Cortaderia fulvida",
+    "Cortaderia toetoe"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('toetoe_flowering')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_toetoe.png",
+    "flower_toetoe.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://commons.wikimedia.org/wiki/File:Austroderia.(commonly_known_as_toetoe_or_toitoi)_(35217479544).jpg"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 909,
+   "height_m": 1.8
+  },
+  "triodia_hummock": {
+   "genus": "Triodia",
+   "species": [
+    "Triodia basedowii",
+    "Triodia pungens"
+   ],
+   "family": "Poaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('triodia_hummock')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_triodia_hummock.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 910,
+   "height_m": 0.45
+  },
+  "triodia_hummock_flowering": {
+   "genus": "Triodia",
+   "species": [
+    "Triodia basedowii",
+    "Triodia pungens"
+   ],
+   "family": "Poaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('triodia_hummock_flowering')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_triodia_hummock.png",
+    "heads_grass_triodia_hummock.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 911,
+   "height_m": 0.45
+  },
+  "tussock_red": {
+   "genus": "Chionochloa",
+   "species": [
+    "Chionochloa rubra",
+    "Chionochloa rigida",
+    "Chionochloa flavescens"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('tussock_red')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_tussock_red.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 912,
+   "height_m": 1.0
+  },
+  "tussock_red_flowering": {
+   "genus": "Chionochloa",
+   "species": [
+    "Chionochloa rubra",
+    "Chionochloa rigida",
+    "Chionochloa flavescens"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('tussock_red_flowering')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_tussock_red.png",
+    "flower_tussock_red.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 913,
+   "height_m": 1.0
+  },
+  "tussock_silver": {
+   "genus": "Poa",
+   "species": [
+    "Poa cita"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('tussock_silver')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "leaf_grass_tussock_silver.png",
+    "flower_tussock_silver.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md"
+   ],
+   "added_in": "1.27.0",
+   "status": "own",
+   "seed": 914,
+   "height_m": 0.6
+  },
   "agave_americana": {
    "genus": "Agave",
    "species": [
@@ -12348,8 +12834,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_bougainvillea.png",
-    "flower_bougainvillea.png",
-    "bark.png"
+    "leaf_shrub_core_bougainvillea.png",
+    "bark.png",
+    "flower_bougainvillea.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12381,8 +12868,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hibiscus.png",
-    "flower_hibiscus.png",
-    "bark.png"
+    "leaf_shrub_core_hibiscus.png",
+    "bark.png",
+    "flower_hibiscus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12415,8 +12903,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_oleander.png",
-    "flower_oleander.png",
-    "bark.png"
+    "leaf_shrub_core_oleander.png",
+    "bark.png",
+    "flower_oleander.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12450,8 +12939,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hydrangea.png",
+    "leaf_shrub_core_hydrangea.png",
     "flower_hydrangea.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_hydrangea.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12484,8 +12975,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hydrangea_paniculata.png",
+    "leaf_shrub_core_hydrangea_paniculata.png",
     "flower_hydrangea_paniculata.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_hydrangea_paniculata.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12517,8 +13010,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_lavender.png",
-    "flower_lavender.png",
-    "bark.png"
+    "leaf_shrub_core_grey.png",
+    "bark.png",
+    "flower_lavender.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12550,8 +13044,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_lavender.png",
-    "flower_lavender_large.png",
-    "bark.png"
+    "leaf_shrub_core_grey.png",
+    "bark.png",
+    "flower_lavender_large.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12585,8 +13080,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_rose_bush.png",
+    "bark.png",
     "flower_rose_bush.png",
-    "bark.png"
+    "twigs_shrub_rose_bush.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12620,8 +13116,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_rose_rugosa.png",
+    "leaf_shrub_core_rose_rugosa.png",
+    "bark.png",
     "flower_rose_rugosa.png",
-    "bark.png"
+    "twigs_shrub_rose_rugosa.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12654,8 +13152,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_viburnum_opulus.png",
+    "leaf_shrub_core_viburnum_opulus.png",
     "flower_viburnum_opulus.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_viburnum_opulus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12686,8 +13186,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_viburnum_tinus.png",
-    "flower_viburnum_tinus.png",
-    "bark.png"
+    "leaf_shrub_core_viburnum_tinus.png",
+    "bark.png",
+    "flower_viburnum_tinus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12815,8 +13316,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_bougainvillea.png",
-    "flower_bougainvillea.png",
-    "bark.png"
+    "leaf_shrub_core_bougainvillea.png",
+    "bark.png",
+    "flower_bougainvillea.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12848,8 +13350,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hibiscus.png",
-    "flower_hibiscus.png",
-    "bark.png"
+    "leaf_shrub_core_hibiscus.png",
+    "bark.png",
+    "flower_hibiscus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12883,8 +13386,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hydrangea.png",
+    "leaf_shrub_core_hydrangea.png",
     "flower_hydrangea.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_hydrangea.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12917,8 +13422,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hydrangea_paniculata.png",
+    "leaf_shrub_core_hydrangea_paniculata.png",
     "flower_hydrangea_paniculata.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_hydrangea_paniculata.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12951,8 +13458,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_oleander.png",
-    "flower_oleander.png",
-    "bark.png"
+    "leaf_shrub_core_oleander.png",
+    "bark.png",
+    "flower_oleander.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -12986,8 +13494,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_rose_bush.png",
+    "bark.png",
     "flower_rose_bush.png",
-    "bark.png"
+    "twigs_shrub_rose_bush.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13021,8 +13530,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_rose_rugosa.png",
+    "leaf_shrub_core_rose_rugosa.png",
+    "bark.png",
     "flower_rose_rugosa.png",
-    "bark.png"
+    "twigs_shrub_rose_rugosa.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13055,8 +13566,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_viburnum_opulus.png",
+    "leaf_shrub_core_viburnum_opulus.png",
     "flower_viburnum_opulus.png",
-    "bark.png"
+    "stem_shrub_pale.png",
+    "twigs_shrub_viburnum_opulus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13087,8 +13600,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_viburnum_tinus.png",
-    "flower_viburnum_tinus.png",
-    "bark.png"
+    "leaf_shrub_core_viburnum_tinus.png",
+    "bark.png",
+    "flower_viburnum_tinus.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13119,6 +13633,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_pittosporum_kohuhu.png",
+    "leaf_shrub_core_pittosporum_kohuhu.png",
     "bark.png"
    ],
    "references": [
@@ -13150,6 +13665,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_pittosporum_kohuhu.png",
+    "leaf_shrub_core_pittosporum_kohuhu.png",
     "bark.png"
    ],
    "references": [
@@ -13181,6 +13697,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_pittosporum_ball.png",
+    "leaf_shrub_core_bright.png",
     "bark.png"
    ],
    "references": [
@@ -13214,8 +13731,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_pittosporum_tobira.png",
-    "flower_pittosporum_tobira.png",
-    "bark.png"
+    "leaf_shrub_core_pittosporum_tobira.png",
+    "bark.png",
+    "flower_pittosporum_tobira.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13248,8 +13766,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_pittosporum_tobira.png",
-    "flower_pittosporum_tobira.png",
-    "bark.png"
+    "leaf_shrub_core_pittosporum_tobira.png",
+    "bark.png",
+    "flower_pittosporum_tobira.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13281,8 +13800,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hebe.png",
-    "flower_hebe.png",
-    "bark.png"
+    "leaf_shrub_core_hebe.png",
+    "bark.png",
+    "flower_hebe.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13314,8 +13834,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hebe.png",
-    "flower_hebe.png",
-    "bark.png"
+    "leaf_shrub_core_hebe.png",
+    "bark.png",
+    "flower_hebe.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13348,8 +13869,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hebe_box.png",
-    "flower_hebe_box.png",
-    "bark.png"
+    "leaf_shrub_core_hebe_box.png",
+    "bark.png",
+    "flower_hebe_box.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13382,8 +13904,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_hebe_box.png",
-    "flower_hebe_box.png",
-    "bark.png"
+    "leaf_shrub_core_hebe_box.png",
+    "bark.png",
+    "flower_hebe_box.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13415,6 +13938,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_buxus.png",
+    "leaf_shrub_core_buxus.png",
     "bark.png"
    ],
    "references": [
@@ -13447,6 +13971,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_buxus.png",
+    "leaf_shrub_core_buxus.png",
     "bark.png"
    ],
    "references": [
@@ -13479,6 +14004,7 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_buxus_ball.png",
+    "leaf_shrub_core_box.png",
     "bark.png"
    ],
    "references": [
@@ -13511,8 +14037,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_photinia.png",
-    "flower_photinia.png",
-    "bark.png"
+    "leaf_shrub_core_photinia.png",
+    "bark.png",
+    "flower_photinia.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"
@@ -13544,8 +14071,9 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "textures": [
     "leaf_shrub_photinia.png",
-    "flower_photinia.png",
-    "bark.png"
+    "leaf_shrub_core_photinia.png",
+    "bark.png",
+    "flower_photinia.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md"

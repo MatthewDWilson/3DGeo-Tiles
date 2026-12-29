@@ -2,7 +2,7 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
-## [1.40.0]
+## [1.41.0]
 
 - **Batch A rework: fuller crowns for the six genera of 27 December.** Their leaf cards were too sparse or too small, so the crowns read as twigs. The rework has new cards, more cards per twig and fewer triangles in the finest branches. Shapes and budgets are unchanged.
   - **Cards:**
@@ -25,6 +25,14 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 - `make_textures.py`: cards can be fitted to the frame (`fit: bottom`), and the minimum blob area can be set for herbarium sheets (`min_area`).
 - `library_build.py` builds each model with `build_model`, as the vegetation stage does, so a `foliage_normals` entry is applied and checked there too. The output is unchanged.
 - **Small fixes:** the ʻōhiʻa catalogue entry moves inside `models`, where the checks see it. Six texture licences read "CC0 1.0" like the rest.
+- **Autumn and winter forms for the five deciduous shrubs** (owner, hub #65, 28 Dec 2026: "Yes, this is good [...] Please go ahead with the PR and merge."): bush rose, *Rosa rugosa*, mophead and panicle hydrangea and guelder rose, with their low versions. The leaves colour and fall by the plant's profile. Bare twigs stand inside the leaves all year and show when they have gone, and the hydrangeas keep some dead heads.
+- **Fuller shrubs when they stand alone** (same approval). Fourteen of the 22 shrubs showed a smooth dark core with leaves stuck on and some flowers in the air: ten evergreens, and all the deciduous ones but the bush rose. They now have:
+  - back faces on the leaf cards of the upper crown, so the far side shows;
+  - an uneven core in the plant's own leaf colours, lit like the crown;
+  - flowers set further into the leaves.
+- **Triangles:** bush rose 592 to 616, hydrangea 1,060 to 1,160, panicle hydrangea 512 to 636, rugosa rose 744 to 872, guelder rose 972 to 1,278, and the ten evergreens from 540–868 to 674–1,106. Low versions stay at 300 or fewer. Heights are unchanged, and footprint radii change by 2 cm at most.
+- **Catalogue:** the first fifteen tufts now have entries (the checks passed them over until now), and the shrubs' texture lists are complete.
+- The lavenders, the clipped balls, the agaves, the aloe, the grasses and every tree model are unchanged.
 
 ## [1.39.0]
 

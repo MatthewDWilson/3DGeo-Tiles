@@ -1,6 +1,6 @@
 {
- "version": "1.7.0",
- "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia, metrosideros, crataegus and sophora (hawthorn and kōwhai, both from the solstice: their dates do not follow spring warmth) checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent). Dry-season leaf-off (1.3.0, ADR 0092 amendment): an optional 'dry' per profile, a leafless (or thinned) window, start and end in days from the site's summer solstice (a climatological stand-in for the dry season), cover (0 bare, 0.7 light thinning) and ramp (days at each end, default 21); no autumn colour. Baobabs (Adansonia), kapok (Ceiba), Dinizia and big-leaf mahogany (Swietenia macrophylla; length [judgement]) from the M12 agent's sourced reports (25 Dec 2026); [inferred] and [weak source] as marked. Dipteryx: no source on its leaf habit, so evergreen (no profile). Profiles 1.4.0: the dry-season windows above merged with the fruit windows (1.2.x on main); profile texture rows 9-10 in the viewer. Profiles 1.5.0: eight grass-<id> head windows (ADR 0132), solstice-anchored, up to 300 days (grass heads stand for months as seed heads). Profiles 1.7.0: four grass-<id> head windows for the second set of tufts (ADR 0132, second amendment).",
+ "version": "1.8.0",
+ "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia, metrosideros, crataegus and sophora (hawthorn and kōwhai, both from the solstice: their dates do not follow spring warmth) checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent). Dry-season leaf-off (1.3.0, ADR 0092 amendment): an optional 'dry' per profile, a leafless (or thinned) window, start and end in days from the site's summer solstice (a climatological stand-in for the dry season), cover (0 bare, 0.7 light thinning) and ramp (days at each end, default 21); no autumn colour. Baobabs (Adansonia), kapok (Ceiba), Dinizia and big-leaf mahogany (Swietenia macrophylla; length [judgement]) from the M12 agent's sourced reports (25 Dec 2026); [inferred] and [weak source] as marked. Dipteryx: no source on its leaf habit, so evergreen (no profile). Profiles 1.4.0: the dry-season windows above merged with the fruit windows (1.2.x on main); profile texture rows 9-10 in the viewer. Profiles 1.5.0: eight grass-<id> head windows (ADR 0132), solstice-anchored, up to 300 days (grass heads stand for months as seed heads). Profiles 1.7.0: four grass-<id> head windows for the second set of tufts (ADR 0132, second amendment). Leaf pieces (1.8.0): an optional 'leaf_piece_m' is the size in metres of the pieces the leaves fall in, for a shrub; a tree's are 0.25.",
  "profiles": {
   "acer-red-orange": {
    "genus": "Acer",
@@ -1880,14 +1880,18 @@
   "shrub-hydrangea": {
    "genus": "",
    "group": "Hydrangea macrophylla flowers",
-   "habit": "evergreen",
-   "colours": [],
-   "leafout": null,
-   "colour_start": null,
-   "peak": null,
-   "fall_end": null,
-   "colour_words": "",
-   "colour_source": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C9B04A",
+    "#A89A4E"
+   ],
+   "leafout": -7,
+   "colour_start": -4,
+   "peak": 6,
+   "fall_end": 16,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "yellow, often poor",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
    "sources": [
     "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
    ],
@@ -1901,19 +1905,23 @@
     "words": "blue mophead heads (pink on lime soils)",
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
-   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES; leafless 10 Nov to 31 Mar in the north (report)"
   },
   "shrub-hydrangea-paniculata": {
    "genus": "",
    "group": "Hydrangea paniculata flowers",
-   "habit": "evergreen",
-   "colours": [],
-   "leafout": null,
-   "colour_start": null,
-   "peak": null,
-   "fall_end": null,
-   "colour_words": "",
-   "colour_source": "",
+   "habit": "deciduous",
+   "colours": [
+    "#D6B54C",
+    "#C9A03E"
+   ],
+   "leafout": -7,
+   "colour_start": -6,
+   "peak": 4,
+   "fall_end": 16,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "yellow",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
    "sources": [
     "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
    ],
@@ -1927,7 +1935,7 @@
     "words": "blunt cream cones at the shoot ends",
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
-   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES; leafless 10 Nov to 31 Mar in the north (report)"
   },
   "shrub-lavender": {
    "genus": "",
@@ -1984,14 +1992,18 @@
   "shrub-rose-bush": {
    "genus": "",
    "group": "Rosa flowers",
-   "habit": "evergreen",
-   "colours": [],
-   "leafout": null,
-   "colour_start": null,
-   "peak": null,
-   "fall_end": null,
-   "colour_words": "",
-   "colour_source": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B98A35",
+    "#8F7A3A"
+   ],
+   "leafout": -10,
+   "colour_start": -4,
+   "peak": 10,
+   "fall_end": 28,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "patchy ochre; many leaves drop green or brown",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
    "sources": [
     "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
    ],
@@ -2005,19 +2017,23 @@
     "words": "clusters of full pink roses in flushes",
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
-   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES"
   },
   "shrub-rose-rugosa": {
    "genus": "",
    "group": "Rosa rugosa flowers",
-   "habit": "evergreen",
-   "colours": [],
-   "leafout": null,
-   "colour_start": null,
-   "peak": null,
-   "fall_end": null,
-   "colour_words": "",
-   "colour_source": "",
+   "habit": "deciduous",
+   "colours": [
+    "#D9A32E",
+    "#C4622A"
+   ],
+   "leafout": -5,
+   "colour_start": -8,
+   "peak": 2,
+   "fall_end": 18,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "yellow to orange-red",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
    "sources": [
     "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
    ],
@@ -2031,19 +2047,24 @@
     "words": "single magenta flowers with yellow stamens",
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
-   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES"
   },
   "shrub-viburnum-opulus": {
    "genus": "",
    "group": "Viburnum opulus flowers",
-   "habit": "evergreen",
-   "colours": [],
-   "leafout": null,
-   "colour_start": null,
-   "peak": null,
-   "fall_end": null,
-   "colour_words": "",
-   "colour_source": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C98A3A",
+    "#A5402F",
+    "#7A3040"
+   ],
+   "leafout": -5,
+   "colour_start": -12,
+   "peak": 0,
+   "fall_end": 14,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "yellow to red-purple, uneven",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
    "sources": [
     "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
    ],
@@ -2057,7 +2078,7 @@
     "words": "white snowball heads",
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
-   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES"
   },
   "shrub-viburnum-tinus": {
    "genus": "",
