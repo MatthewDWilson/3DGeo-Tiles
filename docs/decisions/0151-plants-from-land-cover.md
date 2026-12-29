@@ -112,7 +112,7 @@ Each row gives:
 - **`evidence`:** a citation, or `estimate` when there isn't one;
 - **author and status:** the same draft and reviewed rule as the mappings.
 
-**Ecoregions:** RESOLVE Ecoregions 2017 (Dinerstein et al. 2017, CC BY 4.0) becomes a source role, `ecoregion`. It's a global vector file of 846 ecoregions in 14 biomes, fetched once and cached. Its download URL, size and licence are **[verify]** in the first code PR.
+**Ecoregions:** RESOLVE Ecoregions 2017 (Dinerstein et al. 2017, CC BY 4.0) becomes a source role, `ecoregion`. It's a global vector file of 846 ecoregions in 14 biomes, fetched once and cached. Its download URL, size and licence are **[verify]** in the first code PR. The role gets an attribution entry in `licences.py`, and a source catalogue entry once ADR 0141 merges.
 
 **Species for each tree:** the first of these that applies.
 
@@ -204,6 +204,7 @@ The brief's checklist (hub inbox `05-vegetation-from-land-cover.md`):
 - [ ] **QA:** reports each tree's `species_source` share and `no_shape_match`.
 - [ ] **Credits:** every source is credited, and the restricted-licence check covers them.
 - [ ] **Swapping WorldCover for Copernicus LCM-10** needs only a source entry and a mapping file.
+- [ ] **With `species_from_land` off,** the vegetation and ground cover outputs are byte-identical to today's.
 - [ ] **Independent check:** a sample is scored against records not used in the build (a city inventory or vegetation plots), with V5(d).
 
 ## Alternatives
