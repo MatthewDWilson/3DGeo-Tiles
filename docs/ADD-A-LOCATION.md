@@ -195,7 +195,7 @@ This is developer work. Read [ADR 0039](decisions/0039-region-profiles.md) on re
 Where there is no LiDAR, the pipeline can model the ground and the trees from two global datasets: the Copernicus 30 m surface model (GLO-30) and the Meta/WRI 1 m canopy heights ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md)).
 
 **What to expect.** This is much less accurate than LiDAR.
-- **Ground:** checked against LiDAR under forest at the two Amazon test sites, the median error was +3.4 m at one and −2.8 m at the other, with an RMSE of 6.5 m and 7.7 m.
+- **Ground:** checked against LiDAR under forest at the two Amazon test sites, the median error was +3.4 m at one and −2.8 m at the other, with an RMSE of 6.5 m and 7.7 m. A very large building leaves a mound in the ground under it, which can show through its roof: in the example below, the ground rises 9.6 m under a hall of 1.9 ha.
 - **Trees:** tall forest comes out too low.
 - **Buildings:** a 30 m surface model can't show a building, so none of their heights or roof shapes is measured. They come from the building style pack, or are a standard 6 m block.
 - **Labels:** `height_source` is `procedural` for an estimated building, and `model` for a height measured on the modelled data, such as a tree's. A user of the product can tell them from surveyed heights.
@@ -253,6 +253,10 @@ Copy a shipped example: `br-tapajos.yml` for forest, or the modelled sources of 
 |---|---|---|
 | default | 6.0 m (all the same) | None |
 | `--style auto` | 6.5 m (most between 3.5 and 12.6 m) | 507 |
+
+![The same town twice. Left: the default style, where every building is a flat-roofed block of the same height. Right: with --style auto, buildings of different heights, many with pitched and tiled roofs](img/no-lidar-town.jpg)
+
+*Left: the default style. Right: `--style auto`. Contains modified Copernicus Sentinel data (2025); terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA, all rights reserved; canopy heights by Meta and World Resources Institute, CC BY 4.0; map data © OpenStreetMap contributors, Overture Maps Foundation.*
 
 These are typical heights for the region, not the real height of any building.
 
