@@ -3003,6 +3003,38 @@ Under forest (LiDAR canopy of at least 10 m), 1 m cells, median / RMSE in metres
 - **Height datum at Mamirauá:** the LiDAR file states none. The scores assume that its heights are 2.26 m too high (ellipsoidal). Without that, every median error there is 2.26 m lower.
 - **Code:** `scripts/evaluate/score_terrain.py`; tests in `packages/core/tests/unit/test_score_terrain.py`.
 
+**Seven sites with LiDAR, none of them used to fit the corrected model.** The reference is each site's national LiDAR terrain and surface, without mapped buildings, and without mapped water and the 30 m around it. Median / RMSE in metres.
+
+Under forest:
+
+| | Cells | GLO-30 | GEDTM30 v1.2 | Corrected, share 0.85 | Corrected, share 1.05 |
+|---|---|---|---|---|---|
+| Franz Josef, NZ (2 m cells) | 9.6 M | +12.48 / 17.10 | +2.83 / 11.67 | +3.16 / 12.07 | +1.12 / 11.65 |
+| Northland, NZ (2 m cells) | 1.1 M | +8.27 / 9.97 | +1.31 / 4.48 | +0.94 / 4.08 | −0.63 / 4.17 |
+| Ottawa | 1.3 M | +4.98 / 8.03 | −1.25 / 3.42 | +0.19 / 2.20 | −0.95 / 2.87 |
+| Burlington, US | 0.8 M | +10.22 / 12.33 | −0.16 / 3.64 | +0.80 / 3.60 | −1.14 / 4.22 |
+| Luxembourg | 1.4 M | +6.60 / 10.46 | +1.50 / 4.65 | +1.43 / 5.18 | +0.24 / 5.53 |
+| Zurich | 1.1 M | +6.32 / 7.14 | +4.39 / 5.45 | +4.95 / 5.95 | +4.67 / 5.79 |
+| Christchurch | 1.2 M | +4.34 / 7.24 | +2.51 / 4.64 | +2.08 / 3.20 | +1.63 / 2.64 |
+
+In the open, with the EGM2008 to region height conversion used:
+
+| | Conversion (m) | GLO-30 | GEDTM30 v1.2 |
+|---|---|---|---|
+| Franz Josef, NZ (2 m cells) | −0.80 to −0.43 | −0.05 / 9.29 | −0.22 / 7.98 |
+| Northland, NZ (2 m cells) | −0.41 to −0.35 | +0.42 / 2.23 | +0.18 / 2.32 |
+| Ottawa | +0.01 to +0.02 | +0.26 / 2.81 | −2.12 / 3.35 |
+| Burlington, US | +0.41 to +0.41 | +2.92 / 7.08 | −1.49 / 2.88 |
+| Luxembourg | +0.00 to +0.00 | +2.28 / 5.18 | +0.64 / 3.54 |
+| Zurich | +0.47 to +0.50 | +4.94 / 6.23 | +3.55 / 5.16 |
+| Christchurch | −0.42 to −0.40 | +1.57 / 2.28 | +0.79 / 1.57 |
+
+- **No model is best everywhere.** Under forest, GEDTM30 has a lower RMSE than the corrected model at Tapajós, Burlington, Luxembourg and Zurich, and a higher one at Mamirauá, Northland, Ottawa and Christchurch. Franz Josef is a tie. The corrected model is taken here with the share of 1.05 (1.15 at Tapajós).
+- **Steep ground:** at Franz Josef every model's RMSE is over 14 m on 30 m blocks steeper than 30°, and about 2 m on flat ones for GEDTM30 and the corrected model.
+- **Cities:** Christchurch, Ottawa, Burlington, Luxembourg and Zurich are urban. Their "forest" is street and park trees, and a 30 m cell there also holds roofs, which raise all the models.
+- **North America:** its geoid grids are made for the NAD83 ellipsoid, whose heights are 0.9 to 1.1 m greater than the global one's. PROJ treats the two as equal, so the script takes that step itself (`ellipsoid_step`).
+- **Check of the conversion:** at Christchurch, on 161 flat blocks clear of buildings, trees and water, the median of GLO-30 minus LiDAR is −0.04 m.
+
 #### Logging and secrets
 
 - **Logging:** logs are structured with structlog, written to stderr, as console or JSON.
