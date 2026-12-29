@@ -119,7 +119,9 @@ def model_files(model_dir: Path, name: str) -> dict[str, str]:
 
 
 def model_textures(model_dir: Path, entry: Mapping[str, Any]) -> list[str]:
-    """The names of the textures the model draws with: of its parts, and its blossom card."""
+    """The names of the textures the model draws with. Its flower and fruit cards are parts
+    named by their material, so they are covered as the bark and leaves are; only the
+    blossom card, which the build adds from the entry, is not a part."""
     from three_dgeo_tiles.vegetation.instancing import MATERIALS
 
     name = str(entry["name"])

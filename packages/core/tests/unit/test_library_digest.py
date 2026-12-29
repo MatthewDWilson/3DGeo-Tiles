@@ -69,6 +69,17 @@ def test_drawing_fields_change_it_and_the_others_dont(toy: Path) -> None:
     assert _digest(toy, {**ENTRY, "species": [], "height_m": [0, 30], "group": "toys"}) == before
 
 
+@pytest.mark.parametrize(
+    ("field", "part"), [("flower", "flower_cassia"), ("fruit", "fruit_durian")]
+)
+def test_a_flower_or_fruit_texture_alone_changes_it(tmp_path: Path, field: str, part: str) -> None:
+    ld.write_generated(_toy(names=("bark", part)), tmp_path)
+    entry = {**ENTRY, field: {"part": part, "profile": "toy"}}
+    texture = str(inst.MATERIALS[part]["texture"])
+    before = _digest(tmp_path, entry, **{texture: "d" * 64})
+    assert _digest(tmp_path, entry, **{texture: "e" * 64}) != before
+
+
 def test_a_blossom_card_brings_its_texture(toy: Path) -> None:
     entry = {**ENTRY, "blossom_card": "jacaranda"}
     assert "leaf_jacaranda_blossom.png" in ld.model_textures(toy, entry)
