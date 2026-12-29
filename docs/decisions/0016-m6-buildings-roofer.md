@@ -139,3 +139,25 @@
   - 8 were `lod11_fallback`;
   - 31 were standard but had no geometry.
   - All of these use our LOD1, with heights from class-6 P70 (112) or the DSM (265).
+
+## Amendment (30 December 2026): the height of a plain block must fit its footprint (#335)
+
+**The fault:** a plain block took the P70 of the building points however little of the footprint they covered. Points on a small tall part, or on a taller neighbour, then gave the whole block that height.
+
+**The rule** is in [METHODS.md](../METHODS.md), section 5.4: the points and the DSM are combined into one height per square metre, and a P70 that less than 30% of the footprint reaches is replaced by the P70 of the combined heights. The 30% follows from the P70 itself. Limits of 40% and 50% gave nearly the same scores.
+
+**Scores** against the official 3D buildings, which the rule does not use. Plain blocks with a height from LiDAR points, where an official roof covers at least 60% of the block:
+
+| | Zurich, before | Zurich, after | Luxembourg, before | Luxembourg, after |
+|---|---|---|---|---|
+| Blocks compared | 123 | 123 | 114 | 114 |
+| Mean height error (m) | 3.09 | 1.86 | 2.15 | 1.27 |
+| More than 3 m too tall | 27 | 9 | 12 | 5 |
+| More than 3 m too low | 7 | 8 | 2 | 2 |
+
+**Considered and rejected:**
+- **The DSM alone:** it is wrong where Luxembourg has glass canopies and dark slate roofs, and makes 7 blocks there more than 3 m too low instead of 2.
+- **A least share of the footprint covered by points:** it leaves 14 blocks too tall at Zurich, and it has a limit to choose.
+- **Dropping a block whose combined height is under 1 m:** in 21 such cases at Zurich, Luxembourg and Kaiapoi, aerial photos show no building at about half. The rest are buildings newer than the LiDAR. They keep their old height, and the QA counts them.
+
+**Limit:** at the two sites the error falls by more than 0.5 m for 29 blocks and rises by more than 0.5 m for 5. Those 5 were too low already: the official building there is taller than anything in the LiDAR.

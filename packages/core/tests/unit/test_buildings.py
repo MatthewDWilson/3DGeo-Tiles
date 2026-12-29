@@ -28,7 +28,12 @@ from three_dgeo_tiles.buildings.cityjson import (
     read_cityjsonseq,
     triangulate_surface,
 )
-from three_dgeo_tiles.buildings.lod1 import extrude, lod1_heights, raster_values
+from three_dgeo_tiles.buildings.lod1 import (
+    combined_heights,
+    extrude,
+    lod1_heights,
+    raster_values,
+)
 from three_dgeo_tiles.buildings.roofer import RooferError, laz_for, run_batch
 from three_dgeo_tiles.buildings.stage import (
     roof_height_at,
@@ -280,6 +285,62 @@ def test_lod1_drops_lidar_noise_above_the_dsm(rasters: tuple[Any, Any]) -> None:
     # Without a DSM nothing can be checked, as before.
     h = lod1_heights(SQUARE, dem, None, noise, None, None)
     assert h.roof == pytest.approx(239.0)
+
+
+def _with(ds: Any, points: np.ndarray, value: float) -> Any:
+    """A copy of ``ds`` with ``value`` in the cells the points are in."""
+    data = ds.read(1)
+    col, row = ~ds.transform * (points[:, 0], points[:, 1])
+    data[np.floor(row).astype(int), np.floor(col).astype(int)] = value
+    out = Path(ds.name)
+    out = out.with_name(out.stem + "x.tif")
+    with rasterio.open(out, "w", **ds.profile) as new:
+        new.write(data, 1)
+    return rasterio.open(out)
+
+
+def _points(x0: float, y0: float, w: int, h: int, z: float) -> np.ndarray:
+    """Four points in each 1 m cell of a ``w`` by ``h`` patch."""
+    q = np.arange(0.25, 1.0, 0.5)
+    x, y = np.meshgrid((np.arange(w)[:, None] + q).ravel(), (np.arange(h)[:, None] + q).ravel())
+    return np.column_stack([X0 + x0 + x.ravel(), Y0 + y0 + y.ravel(), np.full(x.size, z)])
+
+
+def test_a_small_tall_part_does_not_set_the_height(rasters: tuple[Any, Any]) -> None:
+    """Issue #335: building points on 10% of the footprint, 20 m above the rest."""
+    dem, dsm = rasters
+    p = _points(0, 0, 4, 10, 29.0)
+    dsm = _with(dsm, p, 29.0)
+    alone = lod1_heights(SQUARE, dem, dsm, p[:, 2], None, None)
+    assert alone.roof == pytest.approx(29.0)  # as before, where the places aren't given
+    h = lod1_heights(SQUARE, dem, dsm, p[:, 2], None, None, lidar_xy=p[:, :2])
+    assert (h.source, h.reach) == ("dsm", "replaced")
+    assert h.roof == pytest.approx(9.0)
+
+
+def test_points_over_a_glass_roof_keep_their_height(rasters: tuple[Any, Any]) -> None:
+    """The surface model leaves out a glass canopy; the points on it are right."""
+    dem, dsm = rasters
+    p = _points(0, 0, 20, 14, 11.5)  # 70% of the footprint, 2.5 m above the DSM
+    h = lod1_heights(SQUARE, dem, dsm, p[:, 2], None, None, lidar_xy=p[:, :2])
+    assert (h.source, h.reach, h.roof) == ("lidar_percentile", None, pytest.approx(11.5))
+
+
+def test_an_empty_footprint_with_stray_points_is_left_alone(rasters: tuple[Any, Any]) -> None:
+    """Nothing there, or a building newer than the LiDAR: the height stays and is counted."""
+    dem, dsm = rasters
+    p = _points(0, 0, 4, 5, 5.0)
+    ground = _with(dsm, _points(-5, -5, 30, 30, 0.0), 2.0)
+    ground = _with(ground, p, 5.0)
+    h = lod1_heights(SQUARE, dem, ground, p[:, 2], None, None, lidar_xy=p[:, :2])
+    assert (h.source, h.reach, h.roof) == ("lidar_percentile", "kept", pytest.approx(5.0))
+
+
+def test_combined_heights_take_the_points_first() -> None:
+    cells = np.array([[0.5, 0.5, 1.0], [1.5, 0.5, 2.0], [0.5, 1.5, 3.0]])
+    points = np.array([[1.2, 0.3, 7.0], [1.9, 0.9, 9.0], [1.5, 0.5, 8.0], [5.0, 5.0, 99.0]])
+    assert combined_heights(cells, points, 1.0).tolist() == [1.0, 8.0, 3.0]
+    assert combined_heights(cells, np.zeros((0, 3)), 1.0).tolist() == [1.0, 2.0, 3.0]
 
 
 # ------------------------------------------------------------------ roof colour

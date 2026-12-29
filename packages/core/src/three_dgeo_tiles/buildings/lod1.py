@@ -9,6 +9,13 @@
   around the footprint are dropped first. Survey noise (birds, aircraft) is sometimes
   classified as building: 22 such points at 239 m made a 234 m tower on bare ground
   in Christchurch (issue #31). The DSM does not contain them.
+- Points on a small part (issue #335): the points can lie on a small tall part of the
+  footprint only, or on something taller beside it, and the whole block then got that
+  height. Each square metre now has one height, the points' median where there are
+  points and the DSM elsewhere. When less than ``MIN_REACH`` of them come up to the
+  points' P70, the roof is the P70 of those heights instead. The DSM is not used alone:
+  it leaves out glass canopies, and falls to the ground in dark roofs that return few
+  points.
 """
 
 from __future__ import annotations
@@ -34,6 +41,13 @@ FloatArray = npt.NDArray[np.float64]
 MIN_LIDAR_POINTS = 10
 #: Class-6 points this far above the DSM maximum around the footprint are noise (m).
 DSM_OUTLIER_M = 3.0
+#: Least share of the footprint that must come up to the points' P70 (issue #335). A P70
+#: over the whole footprint is reached by 30% of it.
+MIN_REACH = 0.3
+REACH_TOLERANCE_M = 2.0
+#: The combined heights are not used below this height above ground (m): there the
+#: footprint is empty, or its building is newer than the LiDAR, and the DSM can't tell.
+MIN_COMBINED_M = 1.0
 FLOOR_HEIGHT_M = 3.0
 DEFAULT_HEIGHT_M = 6.0
 #: height_source -> confidence (plan §6.5 fixes only "default": 0.2).
@@ -47,6 +61,10 @@ class Heights:
     source: str  # lidar_percentile | dsm | overture | default
     confidence: float
     n_points: int
+    #: How the points' P70 was checked against the whole footprint (issue #335): None
+    #: when it holds, ``replaced`` when the combined heights gave the roof, and ``kept``
+    #: when they are under ``MIN_COMBINED_M``.
+    reach: str | None = None
 
 
 def geom_window(ds: Any, geom: BaseGeometry) -> tuple[Any, Any]:
@@ -114,6 +132,29 @@ def class6_points(job: dict[str, Any]) -> dict[str, Any]:
     return {"z": out}
 
 
+def combined_heights(cells: FloatArray, points: FloatArray, cell_m: float) -> FloatArray:
+    """One height per cell of ``cells`` (x, y, value of the DSM): the median of the
+    ``points`` (x, y, z) in it, or its own value where there are none."""
+    out = cells[:, 2].copy()
+    if not len(points) or not len(cells):
+        return out
+    x0, y0 = cells[:, 0].min(), cells[:, 1].min()
+
+    def key(xy: FloatArray) -> npt.NDArray[np.int64]:
+        q: npt.NDArray[np.int64] = np.floor((xy - (x0, y0)) / cell_m + 0.5).astype(np.int64)
+        return q
+
+    where = {(int(c), int(r)): i for i, (c, r) in enumerate(key(cells[:, :2]))}
+    at = np.array([where.get((int(c), int(r)), -1) for c, r in key(points[:, :2])])
+    order = np.lexsort((points[:, 2], at))
+    at, z = at[order], points[order, 2]
+    ids, first = np.unique(at, return_index=True)
+    for i, group in zip(ids, np.split(z, first[1:]), strict=True):
+        if i >= 0:
+            out[i] = np.median(group)
+    return out
+
+
 def lod1_heights(
     footprint: BaseGeometry,
     dem: Any,
@@ -121,7 +162,10 @@ def lod1_heights(
     lidar_z: FloatArray,
     overture_height: float | None,
     num_floors: int | None,
+    lidar_xy: FloatArray | None = None,
 ) -> Heights:
+    """The block's heights (module docstring). ``lidar_xy`` places the class-6 points
+    ``lidar_z``; without it their P70 is not checked against the footprint."""
     g = raster_values(dem, footprint.buffer(1.0))
     if not len(g):
         raise ValueError("no DEM cells around the footprint")
@@ -131,16 +175,22 @@ def lod1_heights(
         top = raster_values(dsm, footprint.buffer(1.0))
         top = top[np.isfinite(top)]
         if len(top):
-            lidar_z = lidar_z[lidar_z <= float(top.max()) + DSM_OUTLIER_M]
+            keep = lidar_z <= float(top.max()) + DSM_OUTLIER_M
+            lidar_z = lidar_z[keep]
+            lidar_xy = None if lidar_xy is None else lidar_xy[keep]
     n = len(lidar_z)
     if n >= MIN_LIDAR_POINTS:
-        return Heights(
-            ground,
-            float(np.percentile(lidar_z, 70)),
-            "lidar_percentile",
-            CONFIDENCE["lidar_percentile"],
-            n,
-        )
+        roof, source, reach = float(np.percentile(lidar_z, 70)), "lidar_percentile", None
+        if dsm is not None and lidar_xy is not None:
+            cells = raster_cells(dsm, footprint)
+            points = np.column_stack([lidar_xy, lidar_z])
+            z = combined_heights(cells, points, abs(dsm.transform.a))
+            if len(z) and float(np.mean(z >= roof - REACH_TOLERANCE_M)) < MIN_REACH:
+                combined = float(np.percentile(z, 70))
+                reach = "kept"
+                if combined - ground >= MIN_COMBINED_M:
+                    roof, source, reach = combined, "dsm", "replaced"
+        return Heights(ground, roof, source, CONFIDENCE[source], n, reach)
     if dsm is not None:
         d = raster_values(dsm, footprint)
         if len(d):

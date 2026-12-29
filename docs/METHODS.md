@@ -977,6 +977,13 @@ Every footprint also gets LoD1 heights, used as the fallback and to classify uno
 | Overture `num_floors` × 3.0 m above ground | `overture` | 0.4 |
 | 6.0 m above ground | `default` | 0.2 |
 
+- **Check of the first rule** ([#335](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/335)): the building points can lie on a small tall part of the footprint, or on something taller beside it.
+  - Each 1 m cell of the footprint gets one height: the median of its class-6 points, or the DSM where it has none.
+  - If less than `MIN_REACH` = 0.3 of the cells come within 2 m of the points' P70 or above it, the roof is the P70 of the cell heights instead, with `height_source` `dsm`.
+  - If that would be less than 1 m above ground, the points' P70 stays. The footprint is then empty, or its building is newer than the LiDAR.
+  - `buildings_qa.json` counts both cases for plain blocks (`lod1_reach`: `replaced`, `kept`).
+  - The DSM is not used alone, because it leaves out glass canopies and falls to the ground in dark roofs that return few points.
+
 Plan §6.5 fixes only the `default` confidence; the others are the project's choice ([ADR 0016](decisions/0016-m6-buildings-roofer.md) item 10).
 
 - **Extrusion** (`lod1.extrude`): a flat-roofed prism, roof cap triangulated with earcut (faces up), one quad of two triangles per ring edge for the walls (outward-facing by ring orientation), no floor. A roof at or below the base is raised to base + 0.5 m.
