@@ -278,6 +278,9 @@ prepare:            # plan §6.2
 
 features:           # plan §6.3
   min_building_area_m2: 4.0
+  # Roads, paths and railways are left out where the map flags them as abandoned, not
+  # built yet or inside a building (ADR 0152). A disused railway is drawn. [] draws all.
+  leave_out_route_flags: [is_abandoned, is_indoor, is_under_construction]
 
 tiles:              # plan §5.6
   gpkg: false         # also write metadata/features.gpkg (build --gpkg)

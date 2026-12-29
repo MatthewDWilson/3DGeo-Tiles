@@ -465,6 +465,7 @@ The reclassification rule comes from the M3 evidence report. In the Kaiapoi surv
 | Parameter | Value | Meaning |
 |---|---|---|
 | `features.min_building_area_m2` | 4.0 | buildings smaller than this after repair are dropped and listed in `drops.json` |
+| `features.leave_out_route_flags` | `is_abandoned`, `is_indoor`, `is_under_construction` | stretches of roads, paths and railways with one of these Overture flags are left out (ADR 0152); an empty list draws everything |
 
 #### Reading Overture
 
@@ -552,7 +553,7 @@ The companion-only columns of plan §5.6 (tile ids, derived heights, style choic
   - `buildings.parquet`, `transport.parquet`, `water.parquet`: GeoParquet 1.1, zstd, WKB in the region CRS, sorted by `feature_id`;
   - `land.parquet`: only when a land role is locked;
   - `drops.json`: the dropped features as `{feature_id, reason[, area_m2]}`, sorted by `feature_id`;
-  - `_stage.json`: per-class count and Overture release.
+  - `_stage.json`: per-class count and Overture release, and `route_flags`: the segments and metres left out for each feature type and flag, the segments kept whole because only their middle is flagged, and the disused railway drawn.
 
 On Kaiapoi (M4): 5,034 buildings (2 dropped under 4 m²), 1,192 transport segments, 30 water features.
 
@@ -562,6 +563,7 @@ On Kaiapoi (M4): 5,034 buildings (2 dropped under 4 m²), 1,192 transport segmen
 - **Halo, not AOI.** Features are kept if they intersect the halo. They are not clipped, so long segments and large polygons extend beyond it.
 - **Minimal repair.** Repair only runs on invalid geometries. Valid but degenerate shapes, such as slivers or self-touching rings that are valid, pass unchanged.
 - **First value only.** Transport `width_m`, `road_surface` and `level` take the first rule value only. Parts of a segment with other values are reflected only in `linear_ranges` (level and flags).
+- **Route flags (ADR 0152).** A stretch flagged as abandoned, under construction or indoor is left out: a wholly flagged segment is dropped (`drops.json`, reason `route flag`), and one flagged at an end is cut to the rest under the same `feature_id`. A segment flagged only in its middle is kept whole, and a disused railway is drawn. A street that has opened since the map was edited is left out until the map catches up.
 - **Silent land drops.** Land features with no polygon part and skipped infrastructure records are not written to `drops.json`.
 - **Building parts unused.** `has_parts` is carried over, but Overture `building_part` records are not read.
 
