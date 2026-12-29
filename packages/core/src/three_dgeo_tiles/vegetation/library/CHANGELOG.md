@@ -2,6 +2,10 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.44.0]
+### Changed
+- **Texture credits as the source words them, with the source's title** (ADR 0150 part 1): `textures.json` (written by `scripts/spike_instancing/make_textures.py`) gives each photo or print texture its `title` and `credit`, and `library.json` carries both. CC BY 2.0 and 3.0, the licences of about a hundred of the textures, ask for the work's title where one is given. iNaturalist asks for "(c) Name, some rights reserved (CC BY)", and herbarium credits keep their specimen numbers. The texture images are byte-identical to 1.43.0; only the records change.
+
 ## [1.43.0]
 ### Added
 - **Kānuka and mānuka, 3 generated trees** (`kunzea_models.py`), for New Zealand's native scrub (V1-PLAN V3s). They are of kind `tree`, because LiDAR trees start at 3 m:
