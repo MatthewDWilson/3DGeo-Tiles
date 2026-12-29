@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.262.1] — 2026-12-30
+
+### Added
+- **One digest for each library model** (ADR 0149 section 1, with an amendment; v1.0 plan, V3f; PR #343): `model_sha256` in `vegetation/library_digest.py` covers a model's files, the textures it draws with and its catalogue fields that change what is drawn. `write_generated` writes a model made in code in the layout of the exported ones, so that both kinds can be released and checked the same way. Nothing uses it yet, so products are unchanged.
+
 ## [0.262.0] — 2026-12-30
 
 ### Changed
