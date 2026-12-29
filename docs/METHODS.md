@@ -1987,7 +1987,7 @@ Outputs, in `work/vegetation/<fp16>/`:
 
 - **No ground truth.** Detection is tested on synthetic data (recall ≥ 0.9, at most 10% extra tops) and by screenshot review ([ADR 0018](decisions/0018-m8-vegetation.md)). Plan §6.8 sets no accuracy threshold.
 - **The class-1 fallback is coarser.** Without vegetation classes, the trees are unclassified points on green NDVI, minus wires and poles (ADR 0065, ADR 0068). Shade sails over planting, or a pole in a hedge, can still pass.
-- **A single-scale detector.** Multi-stemmed trees and dense stands are split or merged according to the local-maximum window. Tall objects of classes 3–5 that are not trees (masts misclassified as vegetation) can become trees. In Kaiapoi only 6 objects over 20 m had crowns under 8 m² (`docs/STATUS.md`, M8).
+- **A single-scale detector.** Multi-stemmed trees and dense stands are split or merged according to the local-maximum window. Tall objects of classes 3–5 that are not trees (masts misclassified as vegetation) can become trees. In Kaiapoi only 6 objects over 20 m had crowns under 8 m² (`docs/history/status-log.md`, M8).
 - **Generic shapes.** Trees are one of eight archetypes, scaled to the crown height and the radius of an equal-area circle: round broadleaf, conifer, columnar, mangrove, and the arid palm, desert broadleaf, desert shrub and columnar succulent ([ADR 0068](decisions/0068-arid-vegetation.md)). Crown shape, asymmetry and species are not measured. The archetype and colour are random draws by height band, not a classification (`synthetic_appearance = 1`). The exception is a style's `shape_rules`: the Sonoran profile makes a tree at least 8 m tall with crown/height under 0.15 a palm. Saguaros (0.4 m wide) are rarely detected; where they appear, they are drawn.
 - **Crowns of at most the margin.** A crown that reaches more than 15 m beyond its L2 cell is cut at the window edge, so its area, and therefore its crown radius, is underestimated.
 - **Time mismatch.** Positions follow the LiDAR epoch, not the aerial photo or newer footprints. The building check removes trees where newer buildings stand, but not trees felled for other reasons.
@@ -2238,7 +2238,7 @@ Outputs, in `work/barriers/<fp16>/`:
   - the parcels source and the plots taken from it;
   - tile count and GLB sizes.
 
-For scale (`docs/STATUS.md`, M10): Kaiapoi has 9,407 lines over 156 km (313 mapped; 1,885 front, 6,603 side, 606 edge), of which 1,268 are hedges from evidence. Auckland has 102,513 lines over 1,702 km, and its barriers stage takes 430 s.
+For scale (`docs/history/status-log.md`, M10): Kaiapoi has 9,407 lines over 156 km (313 mapped; 1,885 front, 6,603 side, 606 edge), of which 1,268 are hedges from evidence. Auckland has 102,513 lines over 1,702 km, and its barriers stage takes 430 s.
 
 ### Limitations
 
@@ -2947,6 +2947,39 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
   - `report.json` and `report.md`, with per product the style, size and build time (`qa/stages.json`), and per context the features, the style variants drawn, and the fallbacks taken (archetype without evidence, roof colour not observed, geometry fallback, catch-all context).
 - **Notes:** buildings with no style choices (official 3D models used as given) count as "style not applied", not as fallbacks. `--report-only` recomputes the summaries without rendering again.
 - **Code:** `three_dgeo_tiles/stylecal/review.py:pick_views`, `summarise`; `scripts/evaluate/render_compare.py`.
+
+#### Buildings against official 3D models (V5a of the v1.0 plan)
+
+`scripts/evaluate/score_buildings.py <product> --reference-lock <lock> [--surface <dsm.tif>] [--json <out>] [--per-building <csv>] [--workers N]` scores a product's buildings against an official 3D building model that the product did not use. It refuses a product whose own lock holds that model, and two locks with different outlines.
+
+- **Read:** our buildings come from the finished tiles (the finest level), so everything after the reconstruction is included. The official ones come from the reference lock's `buildings_3d` sources, checked against their sha256. Official buildings count when a point inside them lies in the outline.
+- **Found:** at least half of the official footprint is covered by ours. A building of ours is extra when less than half of it is covered by official ones.
+- **Height and roof:** both roofs are read on a 0.5 m grid, at least 0.5 m inside both footprints. A building's height difference is the median of ours minus official. The roof error is the RMSE of the difference, and the roof shape error is the same with the height difference removed.
+- **Whose error it is:** with `--surface`, each roof is also compared with a LiDAR surface model. That surface is not independent of our roofs, which are built from the same survey.
+
+Results from version 0.260.2, both sites built without their official buildings (30 December 2026):
+
+| | Zurich | Luxembourg |
+| --- | --- | --- |
+| Reference | swissBUILDINGS3D | BATI3D 2023 |
+| Official buildings found | 4,827 of 4,985 (96.8%) | 4,959 of 5,235 (94.7%) |
+| Found, by size: under 30 m² | 157 of 228 | 94 of 194 |
+| 30 to 100 m² | 605 of 657 | 1,584 of 1,700 |
+| 100 to 500 m² | 3,449 of 3,479 | 2,853 of 2,896 |
+| 500 m² and over | 616 of 621 | 428 of 445 |
+| Extra buildings | 142 of 4,976 (2.9%) | 225 of 5,412 (4.2%) |
+| Footprints, intersection over union | 0.89 | 0.82 |
+| Height difference, median | +0.10 m | +0.34 m |
+| Height difference, 5% to 95% | −0.22 to +0.59 m | +0.04 to +0.67 m |
+| Height difference, RMSE | 1.32 m | 0.86 m |
+| Roof error, median building | 0.50 m | 0.56 m |
+| Roof shape error, median building | 0.44 m | 0.37 m |
+| Ours minus LiDAR surface, median | −0.03 m | −0.13 m |
+| Official minus LiDAR surface, median | −0.16 m | −0.46 m |
+
+- **Large errors:** 194 buildings at Zurich and 55 at Luxembourg are more than 1 m off in height. Where only one of the two disagrees with the LiDAR surface by more than 1 m, it is ours 65 and 21 times, and the official model 70 and 15 times. One building of ours at each site among those is a full LiDAR roof (LoD2.2). The others are simpler fallback shapes.
+- **Known fault:** a plain block (LoD1) takes its height from the points classed as building. Where those cover only a small, tall part of the footprint, the whole block gets that height. 46 buildings at Zurich and 71 at Luxembourg stand more than 3 m above the median LiDAR surface in their footprint.
+- **Code:** `scripts/evaluate/score_buildings.py`; tests in `packages/core/tests/unit/test_score_buildings.py`.
 
 #### Logging and secrets
 

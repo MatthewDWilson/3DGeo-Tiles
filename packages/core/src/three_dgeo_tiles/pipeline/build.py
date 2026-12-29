@@ -16,6 +16,7 @@ from three_dgeo_tiles.context.stage import ContextStage
 from three_dgeo_tiles.features.stage import FeaturesStage
 from three_dgeo_tiles.furniture.stage import FurnitureStage
 from three_dgeo_tiles.groundcover.stage import GroundcoverStage
+from three_dgeo_tiles.landcover.stage import LandcoverStage
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -45,6 +46,7 @@ def default_pipeline() -> Pipeline:
             TransportStage(),
             WaterStage(),
             ContextStage(),  # ADR 0072: buildings read its labels
+            LandcoverStage(),  # ADR 0151: a land map only when species_from_land is on
             BuildingsStage(),
             VegetationStage(),
             BarriersStage(),

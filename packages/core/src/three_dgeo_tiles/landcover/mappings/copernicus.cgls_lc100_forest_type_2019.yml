@@ -1,0 +1,18 @@
+# CGLS-LC100 Collection 3 (2019) forest type -> the land map's properties (ADR 0151 §2).
+# Codes from the product user manual (Collection 3). It is read for leaf type and leaf
+# habit only, and only in cells whose land is forest: at 100 m its cells overrun
+# forest edges, so it never sets the land class itself.
+source_id: copernicus.cgls_lc100_forest_type_2019
+source_version: V3.0.1
+author: m12
+date: '2026-12-30'
+status: reviewed
+nodata: 255
+where_land: [forest]
+classes:
+  0: {name: Unknown}
+  1: {name: Evergreen needle leaf, leaf_type: needleleaf, leaf_habit: evergreen}
+  2: {name: Evergreen broad leaf, leaf_type: broadleaf, leaf_habit: evergreen}
+  3: {name: Deciduous needle leaf, leaf_type: needleleaf, leaf_habit: deciduous}
+  4: {name: Deciduous broad leaf, leaf_type: broadleaf, leaf_habit: deciduous}
+  5: {name: Mixed forest, leaf_type: mixed, leaf_habit: mixed}
