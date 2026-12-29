@@ -541,7 +541,7 @@ def foot_surfaces(
 
 #: Version of the rule that keeps a shelter off a raised footpath's edge. It enters the
 #: furniture fingerprint only where a style sets ``road.footpath``.
-SHELTERS_VERSION = "1"
+SHELTERS_VERSION = "2"
 
 #: The ground a model covers, ``(across, deep)`` in metres with a margin, for the
 #: models that are large enough to straddle a footpath's edge.
@@ -549,6 +549,8 @@ LARGE_FOOTPRINTS: dict[str, tuple[float, float]] = {"bus_shelter": (3.5, 1.9)}
 
 #: Such a model moves at most this far, in steps of :data:`LAMP_STEP_M` (m).
 SHELTER_MOVE_M = 3.0
+#: A moved shelter keeps this far (m) from every other item (a cycle rack, a bench).
+SHELTER_ITEM_CLEAR_M = 0.5
 
 
 def _footprint(x: float, y: float, facing: tuple[float, float], size: tuple[float, float]) -> Any:
@@ -571,15 +573,18 @@ def off_raised_paths(
     A raised footpath is a step up, so a shelter across its edge has some posts on the
     path and some on the lower ground. The shelter moves straight back (away from the
     way it faces), or else forwards, to the nearest place within
-    :data:`SHELTER_MOVE_M` where it covers no raised path and nothing of ``blocked``
-    (carriageways, buildings, water). With no such place it stays."""
+    :data:`SHELTER_MOVE_M` where it covers no raised path, nothing of ``blocked``
+    (carriageways, buildings, water) and no other item (within
+    :data:`SHELTER_ITEM_CLEAR_M` of its footprint). With no such place it stays."""
     if raised.is_empty:
         return list(items)
     shapely.prepare(raised)
     shapely.prepare(blocked)
     steps = int(SHELTER_MOVE_M / LAMP_STEP_M)
+    places = shapely.points([(i.x, i.y) for i in items])
+    tree = shapely.STRtree(places)
     out = []
-    for it in items:
+    for at, it in enumerate(items):
         size = LARGE_FOOTPRINTS.get(it.model)
         n = math.hypot(*it.facing)
         if size is None or n == 0 or not raised.intersects(_footprint(it.x, it.y, it.facing, size)):
@@ -589,7 +594,12 @@ def off_raised_paths(
         for d in [s * k * LAMP_STEP_M for k in range(1, steps + 1) for s in (-1.0, 1.0)]:
             x, y = it.x + d * fx, it.y + d * fy
             box = _footprint(x, y, (fx, fy), size)
-            if not raised.intersects(box) and not blocked.intersects(box):
+            near = tree.query(box, predicate="dwithin", distance=SHELTER_ITEM_CLEAR_M)
+            if (
+                not raised.intersects(box)
+                and not blocked.intersects(box)
+                and not any(int(k) != at for k in near)
+            ):
                 it = replace(it, x=float(x), y=float(y))
                 break
         out.append(it)

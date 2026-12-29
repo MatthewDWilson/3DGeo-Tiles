@@ -560,6 +560,15 @@ def test_a_shelter_across_a_raised_footpath_edge_moves_off_the_path() -> None:
     clear = replace(shelter, y=12.0)
     assert rules.off_raised_paths([clear], path, blocked) == [clear]
     assert rules.off_raised_paths([shelter], Polygon(), blocked) == [shelter]
+    # never onto another item (the review agent, #307: a shelter moved onto a cycle
+    # rack): with a rack behind it and the road in front, it stays for its pad
+    rack = rules.Item("f:r", "bicycle_parking", "bike_rack", 100.5, 10.0, (0.0, -1.0), rules.MAPPED)
+    stay, same = rules.off_raised_paths([shelter, rack], path, blocked)
+    assert stay == shelter and same == rack
+    # a rack well to the side is no obstacle
+    aside = replace(rack, x=110.0)
+    moved2, _ = rules.off_raised_paths([shelter, aside], path, blocked)
+    assert moved2 == moved
 
 
 def test_a_sign_on_a_short_street_part_moves_outwards() -> None:
