@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.264.2] — 2026-12-30
+- **Fix: `product_id` in the root `tileset.json`** named the stage's temporary folder (`.partial-<id>`), not the product (found by the docs agent). It now matches the product folder and `latest.json`; an integration test checks it. **Fix: the one-line `credits`** named a user file by its ID prefix ("user"); it now uses the file's title, as `ATTRIBUTION.md` does.
+
 ## [0.264.1] — 2026-12-30
 
 - **Contributor guide and release checklist** (V9 of the v1.0 plan; documentation only). `CONTRIBUTING.md` covers setting up, the checks to run, what a pull request needs, and the licence your contribution comes under. `docs/RELEASING.md` lists the steps of a release. `EXTENDING.md` links to the guide for the general rules, and `VERSIONING.md` says that every version gets a GitHub release.
