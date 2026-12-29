@@ -1,0 +1,58 @@
+licence_id,name,url,spdx,attribution_required,share_alike,non_commercial,derived_allowed,registration_or_key,notes,n_layers
+AR-IGN-terms,IGN Argentina Términos y Condiciones,https://www.ign.gob.ar/,,yes,no,no,yes,no,"Reuse, modification and combination allowed",3
+BE-VL-DHMV-source,Flanders DHMV II source-data licence,https://www.vlaanderen.be/digitaal-vlaanderen,,yes,no,conditional,conditional,yes,"Raw LiDAR: tasks of general interest only, after registration",1
+BE-VL-free-reuse,Flanders model licence for free reuse / Vlaamse open data licentie,https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie,,yes,no,no,yes,no,,2
+BSD-2-Clause,BSD 2-Clause,https://opensource.org/license/bsd-2-clause,BSD-2-Clause,yes,no,no,yes,no,Geoid grids as redistributed in PROJ-data,2
+CC-BY-2.5-AR,Creative Commons Attribution 2.5 Argentina,https://creativecommons.org/licenses/by/2.5/ar/,CC-BY-2.5-AR,yes,no,no,yes,no,,4
+CC-BY-3.0-AU,Creative Commons Attribution 3.0 Australia,https://creativecommons.org/licenses/by/3.0/au/,CC-BY-3.0-AU,yes,no,no,yes,no,,3
+CC-BY-3.0-GR,Creative Commons Attribution 3.0 Greece,https://creativecommons.org/licenses/by/3.0/gr/,CC-BY-3.0-GR,yes,no,no,yes,no,,1
+CC-BY-4.0,Creative Commons Attribution 4.0,https://creativecommons.org/licenses/by/4.0/,CC-BY-4.0,yes,no,no,yes,no,"Includes national licences declared equivalent to CC BY 4.0 (e.g. Spain Orden FOM/2807/2015, Latvia LGIA, BEV standard licence)",221
+CC-BY-4.0-OR-ODbL-1.0,"CC BY 4.0 or ODbL 1.0, user's choice",https://sites.research.google/gr/open-buildings/,CC-BY-4.0 OR ODbL-1.0,yes,no,no,yes,no,Google Open Buildings,16
+CC-BY-NC-SA-4.0,Creative Commons Attribution-NonCommercial-ShareAlike 4.0,https://creativecommons.org/licenses/by-nc-sa/4.0/,CC-BY-NC-SA-4.0,yes,yes,yes,conditional,no,Includes the SPREP Public Licence,5
+CC-BY-SA-4.0,Creative Commons Attribution-ShareAlike 4.0,https://creativecommons.org/licenses/by-sa/4.0/,CC-BY-SA-4.0,yes,yes,no,conditional,no,Derived products must carry the same licence,6
+CC0-1.0,Creative Commons Zero 1.0,https://creativecommons.org/publicdomain/zero/1.0/,CC0-1.0,no,no,no,yes,no,,15
+CDLA-Permissive-2.0,Community Data License Agreement - Permissive 2.0,https://cdla.dev/permissive-2-0/,CDLA-Permissive-2.0,yes,no,no,yes,no,Microsoft ML footprints; Overture places,0
+CK-GDLA,"Geospatial Dataset Licence Agreement (Cook Islands, permissive)",,,yes,no,no,conditional,unknown,,5
+CPN-DEM,Copernicus DEM licence (GLO-30/GLO-90),https://spacedata.copernicus.eu/documents/20123/121286/CSCDA_ESA_Mission-specific+Annex_31_Oct_22.pdf,,yes,no,no,yes,no,Global fallback DEM,6
+CPN-data-policy,Copernicus data policy (Reg. (EU) 1159/2013) / CLMS data policy,https://land.copernicus.eu/en/data-policy,,yes,no,no,yes,no,"Full, free and open",2
+DK-free-data,Danish terms for free geographic data (GeoDanmark / SDFI),https://dataforsyningen.dk/,,yes,no,no,yes,yes,Equivalent to CC BY 4.0 in the 2024 terms; key/login for downloads,3
+DL-DE-BY-2.0,Datenlizenz Deutschland - Namensnennung 2.0,https://www.govdata.de/dl-de/by-2-0,DL-DE-BY-2.0,yes,no,no,yes,no,Changes must be marked,7
+DL-DE-ZERO-2.0,Datenlizenz Deutschland - Zero 2.0,https://www.govdata.de/dl-de/zero-2-0,DL-DE-ZERO-2.0,no,no,no,yes,no,,3
+EE-MaRu-2025,Maa- ja Ruumiamet open data licence (01.01.2025),https://www.maaruum.ee/,,yes,no,no,yes,no,Estonia,8
+Etalab-2.0,Licence Ouverte / Open Licence 2.0 (Etalab),https://www.etalab.gouv.fr/licence-ouverte-open-licence/,etalab-2.0,yes,no,no,yes,no,Compatible with CC BY 4.0 and ODC-BY,18
+HK-CSDI-terms,CSDI Portal Terms and Conditions (Hong Kong),https://portal.csdi.gov.hk/,,yes,no,no,unknown,no,Commercial use allowed; derived works not mentioned,8
+HR-NN-56-2023,Croatian open reuse (NN 56/2023 art. 19; Otvorena dozvola),https://narodne-novine.nn.hr/clanci/sluzbeni/2023_05_56_955.html,,yes,no,no,conditional,yes,Some products by request with an OIB and a display clause,8
+IL-data-gov,data.gov.il licence for use of data (other-open),https://data.gov.il/,,yes,no,no,yes,no,,4
+JP-GSI-survey-act,GSI basic survey results under the Survey Act,https://www.gsi.go.jp/LAW/2930-index.html,,yes,no,no,conditional,yes,Registration to download; arts. 29/30 approval to reproduce or use,2
+JP-GSI-terms,GSI Content Terms of Use (based on Public Data License 1.0),https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html,,yes,no,no,conditional,no,Survey Act approval may apply to products from basic survey results,2
+KOGL-1,Korea Open Government Licence Type 1,https://www.kogl.or.kr/info/licenseType1.do,,yes,no,no,yes,no,Attribution only,2
+KOGL-3,Korea Open Government Licence Type 3,https://www.kogl.or.kr/info/licenseType3.do,,yes,no,no,no,no,No derivatives,1
+KOGL-4,Korea Open Government Licence Type 4,https://www.kogl.or.kr/info/licenseType4.do,,yes,no,yes,no,no,"Non-commercial, no derivatives",1
+KR-data-go-unrestricted,"data.go.kr free, no restriction on scope of use",https://www.data.go.kr/,,unknown,no,no,conditional,yes,Subject to the Spatial Information Act export rules,3
+LT-geoportal,geoportal.lt general conditions for the use of spatial data,https://www.geoportal.lt/,,yes,no,conditional,no,yes,"Lithuania: no redistribution, no derivative works; some 'not for commercial use'",4
+MX-INEGI-free-use,INEGI Términos de Libre Uso de la Información,https://www.inegi.org.mx/inegi/terminos.html,,yes,no,no,yes,no,,7
+NASA-ESDS,NASA Earth Science Data and Information Policy,https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-policy,,conditional,no,no,yes,no,Open; citation requested or required,0
+NLOD-2.0,Norwegian Licence for Open Government Data 2.0,https://data.norge.no/nlod/en/2.0,NLOD-2.0,yes,no,no,yes,no,Also NLOD 1.0 for older records,1
+NO-Norge-digitalt,Norge digitalt licence (restricted),https://www.kartverket.no/,,yes,no,n/a,no,yes,Free for Norwegian public parties only,2
+ODbL-1.0,Open Database Licence 1.0,https://opendatacommons.org/licenses/odbl/1-0/,ODbL-1.0,yes,yes,no,conditional,no,Produced works need attribution; derived databases stay ODbL,6
+OGL-BC-2.0,Open Government Licence - British Columbia 2.0,https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc,,yes,no,no,yes,no,,1
+OGL-Canada-2.0,Open Government Licence - Canada 2.0,https://open.canada.ca/en/open-government-licence-canada,OGL-Canada-2.0,yes,no,no,yes,no,,8
+OGL-Ontario-1.0,Open Government Licence - Ontario,https://www.ontario.ca/page/open-government-licence-ontario,,yes,no,no,yes,no,Licence page not read (403),1
+OGL-UK-3.0,Open Government Licence v3.0 (UK),https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/,OGL-UK-3.0,yes,no,no,yes,no,,11
+PDM-1.0,Public Domain Mark 1.0,https://creativecommons.org/publicdomain/mark/1.0/,,no,no,no,yes,no,NLD BAG,1
+RO-open-licence,Romanian open information licence (ANCPI; adapted from OGL),,,yes,no,no,yes,no,Read from a third-party copy; verify,1
+SG-ODL-1.0,Singapore Open Data Licence v1.0,https://data.gov.sg/open-data-licence,,yes,no,no,yes,no,,3
+TW-OGDL-1.0,"Open Government Data License, version 1.0 (Taiwan)",https://data.gov.tw/license,OGDL-Taiwan-1.0,yes,no,no,yes,no,,3
+UK-UKCEH-LCM,UKCEH Land Cover Map licence,https://www.ceh.ac.uk/,,yes,no,yes,no,yes,No internet redistribution,1
+US-PD,US Government public domain,https://www.usa.gov/government-works,,no,no,no,yes,no,"USGS 3DEP, NOAA, USDA, FEMA",9
+UY-open-data,Licencia de Datos Abiertos - Uruguay (v0.1),https://visualizador.ide.uy/descargas/datos/00_Licencia_de_datos_abiertos.pdf,,yes,no,no,yes,no,Commercial use and derived works allowed; source note required,6
+no-licence-stated,Data reachable but no licence stated,,,unknown,unknown,unknown,unknown,unknown,Treat as all rights reserved until settled,56
+not-found,No dataset found,,,n/a,n/a,n/a,n/a,n/a,,246
+not-open,"Not open: sold, fee-based, restricted, classified or on request",,,n/a,n/a,n/a,no,yes,,74
+swisstopo-OGD,swisstopo OGD terms of use,https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices,,yes,no,no,yes,no,Free use incl. commercial; source must be cited,8
+terms-as-is,Portal terms of use without an explicit reuse grant,,,unknown,unknown,unknown,unknown,unknown,"e.g. City of Cape Town, NYC Open Data (not checked)",7
+terms-attribution-only,Agency terms: free use with attribution (no named licence),,,yes,no,no,unknown,unknown,"Terms text found but no standard licence; e.g. IDE Chile, GeoNB, Nova Scotia",1
+terms-no-restrictions,Metadata states no conditions / no restrictions (no named licence),,,unknown,no,no,unknown,no,INSPIRE 'no conditions apply' and similar,7
+unknown,Licence not determined,,,unknown,unknown,unknown,unknown,unknown,,23
+varies,"Varies by state, region, project or dataset",,,unknown,unknown,unknown,unknown,unknown,See the subunit rows,21
+view-only,"Viewing-only terms (no derivatives, no redistribution)",,,n/a,n/a,n/a,no,unknown,"e.g. Bhuvan, OneMap basemap, authorised-institution services",6
