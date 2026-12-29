@@ -2948,6 +2948,39 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 - **Notes:** buildings with no style choices (official 3D models used as given) count as "style not applied", not as fallbacks. `--report-only` recomputes the summaries without rendering again.
 - **Code:** `three_dgeo_tiles/stylecal/review.py:pick_views`, `summarise`; `scripts/evaluate/render_compare.py`.
 
+#### Buildings against official 3D models (V5a of the v1.0 plan)
+
+`scripts/evaluate/score_buildings.py <product> --reference-lock <lock> [--surface <dsm.tif>] [--json <out>] [--per-building <csv>] [--workers N]` scores a product's buildings against an official 3D building model that the product did not use. It refuses a product whose own lock holds that model, and two locks with different outlines.
+
+- **Read:** our buildings come from the finished tiles (the finest level), so everything after the reconstruction is included. The official ones come from the reference lock's `buildings_3d` sources, checked against their sha256. Official buildings count when a point inside them lies in the outline.
+- **Found:** at least half of the official footprint is covered by ours. A building of ours is extra when less than half of it is covered by official ones.
+- **Height and roof:** both roofs are read on a 0.5 m grid, at least 0.5 m inside both footprints. A building's height difference is the median of ours minus official. The roof error is the RMSE of the difference, and the roof shape error is the same with the height difference removed.
+- **Whose error it is:** with `--surface`, each roof is also compared with a LiDAR surface model. That surface is not independent of our roofs, which are built from the same survey.
+
+Results from version 0.260.2, both sites built without their official buildings (30 December 2026):
+
+| | Zurich | Luxembourg |
+| --- | --- | --- |
+| Reference | swissBUILDINGS3D | BATI3D 2023 |
+| Official buildings found | 4,827 of 4,985 (96.8%) | 4,959 of 5,235 (94.7%) |
+| Found, by size: under 30 m² | 157 of 228 | 94 of 194 |
+| 30 to 100 m² | 605 of 657 | 1,584 of 1,700 |
+| 100 to 500 m² | 3,449 of 3,479 | 2,853 of 2,896 |
+| 500 m² and over | 616 of 621 | 428 of 445 |
+| Extra buildings | 142 of 4,976 (2.9%) | 225 of 5,412 (4.2%) |
+| Footprints, intersection over union | 0.89 | 0.82 |
+| Height difference, median | +0.10 m | +0.34 m |
+| Height difference, 5% to 95% | −0.22 to +0.59 m | +0.04 to +0.67 m |
+| Height difference, RMSE | 1.32 m | 0.86 m |
+| Roof error, median building | 0.50 m | 0.56 m |
+| Roof shape error, median building | 0.44 m | 0.37 m |
+| Ours minus LiDAR surface, median | −0.03 m | −0.13 m |
+| Official minus LiDAR surface, median | −0.16 m | −0.46 m |
+
+- **Large errors:** 194 buildings at Zurich and 55 at Luxembourg are more than 1 m off in height. Where only one of the two disagrees with the LiDAR surface by more than 1 m, it is ours 65 and 21 times, and the official model 70 and 15 times. One building of ours at each site among those is a full LiDAR roof (LoD2.2). The others are simpler fallback shapes.
+- **Known fault:** a plain block (LoD1) takes its height from the points classed as building. Where those cover only a small, tall part of the footprint, the whole block gets that height. 46 buildings at Zurich and 71 at Luxembourg stand more than 3 m above the median LiDAR surface in their footprint.
+- **Code:** `scripts/evaluate/score_buildings.py`; tests in `packages/core/tests/unit/test_score_buildings.py`.
+
 #### Logging and secrets
 
 - **Logging:** logs are structured with structlog, written to stderr, as console or JSON.

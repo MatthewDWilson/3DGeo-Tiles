@@ -1,0 +1,21 @@
+# ESA WorldCover 10 m 2021 v200 -> the land map's properties (ADR 0151 §2).
+# Class codes and names from the WorldCover product user manual (v2). WorldCover says
+# nothing about origin, leaf type or leaf habit: those stay unknown here.
+source_id: esa.worldcover_2021
+source_version: v200-2021
+author: m12
+date: '2026-12-30'
+status: reviewed
+nodata: 0
+classes:
+  10: {name: Tree cover, land: forest}
+  20: {name: Shrubland, land: scrub}
+  30: {name: Grassland, land: grassland}
+  40: {name: Cropland, land: cropland}
+  50: {name: Built-up, land: built}
+  60: {name: Bare / sparse vegetation, land: bare}
+  70: {name: Snow and ice, land: bare}
+  80: {name: Permanent water bodies, land: water}
+  90: {name: Herbaceous wetland, land: wetland}
+  95: {name: Mangroves, land: mangrove}
+  100: {name: Moss and lichen, land: bare}
