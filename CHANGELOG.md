@@ -2,9 +2,8 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.260.1] — 2026-12-29
-
-- Documentation: the country and 3D building tables that four reference pages link to are now in the repository (`docs/reference/data/`). They had been left out, because git ignored every `data/` folder.
+## [0.260.1] — 2026-12-30
+- **Seasons guide:** points to the 3DGeo-Flora 1.42.0 download (241 MB, 381 MB unzipped), which matches this version's tree library. Re-checked on the Kaiapoi sample: the library check gives 0 errors, and the time-slider build passes QA in 70 seconds. The product is about 390 MB.
 
 ## [0.260.0] — 2026-12-29
 - **Tree library 1.42.0, batch E:** 12 new models for six of the most-tagged tree genera without one: oriental arborvitae (*Platycladus*), incense cedar (*Calocedrus*), katsura (*Cercidiphyllum*), Kentucky coffeetree (*Gymnocladus*), Russian olive (*Elaeagnus*) and Japanese cedar (*Cryptomeria*, with a bushy 'Elegans' small model). Leaf cards are CC0 herbarium sheets (and one CC BY 4.0), barks CC BY 4.0; taxa 1.31.0 adds 21 synonym and spelling fixes.
