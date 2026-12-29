@@ -227,6 +227,8 @@ FLOWER_KINDS: frozenset[str] = frozenset(
         "paspalum",
         "pingao",
         "spinifex",
+        # wetland plants (wetland_models)
+        "raupo",
         # garden shrubs (shrub_models)
         "bougainvillea",
         "hebe",
@@ -1243,6 +1245,8 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "spinifex",
         "spinifex_flowering",
     ),
+    # wetland plants (V1-PLAN V3s, ADR 0151 section 5)
+    "wetland_models": ("kuawa", "oioi", "purei", "raupo", "raupo_flowering", "wiwi"),
     # garden shrubs and succulent rosettes (hub #65, 28 Dec 2026)
     "shrub_models": (
         "agave_americana",

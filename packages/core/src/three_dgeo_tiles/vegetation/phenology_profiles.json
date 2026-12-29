@@ -1827,6 +1827,32 @@
    },
    "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
   },
+  "grass-raupo": {
+   "genus": "",
+   "group": "raupō and other reedmaces (Typha) spikes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://www.nzpcn.org.nz/flora/species/typha-orientalis/ (flowers December to February, fruit March to June; read 30 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#6A4326",
+    "start": -20,
+    "end": 191,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "brown, sausage-shaped spikes",
+    "notes": "from the first flowers (December) to the last fruit (June), counted from the summer solstice; the northern window is the same six months on; colour ESTIMATE"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
   "grass-spinifex": {
    "genus": "",
    "group": "kōwhangatara (Spinifex sericeus) female heads",
