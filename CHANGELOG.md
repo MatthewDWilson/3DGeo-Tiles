@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.264.4] — 2026-12-30
+
+- **Licence pages** (V9 of the v1.0 plan; documentation only). `docs/licences.md` explains the overall licence that every product now states, and what it lets you do. `docs/PRODUCTS.md` describes the new licence, version and commit fields. The Global Urban Tree Inventory is cited as a paper that helped to find sources; the credit goes to the city tree inventories used. The pages on product IDs say that a new commit gives a new ID.
+
 ## [0.264.3] — 2026-12-30
 
 ### Added
