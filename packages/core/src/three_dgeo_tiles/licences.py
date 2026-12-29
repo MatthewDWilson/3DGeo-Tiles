@@ -270,11 +270,16 @@ def product_licence(
     return {"licence": SEE_SOURCES, "reason": sorted(i for i, k in keys.items() if not k)}
 
 
-def short_credits(source_ids: Iterable[str]) -> str:
-    """The one-line credits for ``source_ids``: each provider once, in table order;
-    an unknown prefix is credited by its own name."""
-    prefixes = {s.split(".", 1)[0] for s in source_ids}
-    order = list(SHORT_CREDITS)
-    known = [SHORT_CREDITS[p] for p in order if p in prefixes]
-    other = sorted(p for p in prefixes if p not in SHORT_CREDITS)
+def short_credits(sources: Iterable[Mapping[str, Any]]) -> str:
+    """The one-line credits for ``sources`` (``source_id``, optional ``title``): each
+    provider once, in table order; a source whose ID prefix isn't in the table (a user
+    file) is credited by its title."""
+    sources = list(sources)
+    prefixes = {str(s["source_id"]).split(".", 1)[0] for s in sources}
+    known = [SHORT_CREDITS[p] for p in SHORT_CREDITS if p in prefixes]
+    other = sorted(
+        str(s.get("title") or s["source_id"])
+        for s in sources
+        if str(s["source_id"]).split(".", 1)[0] not in SHORT_CREDITS
+    )
     return "; ".join(dict.fromkeys([*known, *other]))

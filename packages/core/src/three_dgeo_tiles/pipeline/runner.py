@@ -186,6 +186,11 @@ class StageResult:
 class Workspace:
     """The partial output directory of one stage run, with resumable steps."""
 
+    @property
+    def fingerprint16(self) -> str:
+        """The stage run's fingerprint (16 hex), which names its final directory."""
+        return self.path.name.removeprefix(".partial-")
+
     def __init__(self, stage: str, path: Path) -> None:
         self.stage = stage
         self.path = path
