@@ -32,6 +32,10 @@ from three_dgeo_tiles.buildings import walls as walls_mod
 #: Bump when the drawing changes, so the buildings fingerprint moves.
 DOOR_VERSION = "6"  # 6: a door too close in colour to its wall takes another
 
+#: Bump when :func:`colour_clear_of_wall` changes. It enters the buildings fingerprint
+#: of a style that has doors and no facade texture, where ``DOOR_VERSION`` does not.
+DOOR_COLOUR_VERSION = "1"
+
 #: A door colour is told from its wall when the two are at least this far apart (the
 #: CIE76 colour difference; about 2 is the least an eye can see side by side, and a
 #: door 15 from its wall is plain at street distance). Review on #327.

@@ -2340,6 +2340,10 @@ class BuildingsStage:
         if bstyle.get("door") and bstyle.get("facade_texture"):
             # the door on its wall face with a plain surround (ADR 0143 amendment)
             extra["door"] = door_mod.DOOR_VERSION
+        elif bstyle.get("door"):
+            # Without a facade texture only the door's colour depends on the door code
+            # (held clear of the wall's, review on #327), so only that version counts.
+            extra["door_colour"] = door_mod.DOOR_COLOUR_VERSION
         if style.pack_auto:  # P2-57, ADR 0144: any pack may be chosen, so the whole library
             from three_dgeo_tiles.buildings import packs
 

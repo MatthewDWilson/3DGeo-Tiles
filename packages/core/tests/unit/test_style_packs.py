@@ -203,6 +203,10 @@ def test_fingerprint_without_a_pack_is_unchanged() -> None:
         if building.get("door") and building.get("facade_texture"):
             want.add("door")
             assert extra["door"] == DOOR_VERSION
+        elif building.get("door"):
+            # no facade texture: only the door's colour depends on the door code (#327)
+            want.add("door_colour")
+            assert extra["door_colour"] == door_mod.DOOR_COLOUR_VERSION
         assert set(extra) == want, path.name
 
 
