@@ -480,6 +480,7 @@ def test_iconic_species_resolve(name: str, model: str | None) -> None:
         ("Fraxinus americana", ("ash_medium",)),  # an unmodelled species of the genus
         ("Metrosideros", ("pohutukawa_dome",)),  # the form's own list wins: not the ohia
         ("Euterpe edulis", ("acai_palm", "euterpe_palm")),
+        ("Leptospermum laevigatum", ("manuka",)),  # the other tea trees: mānuka stands in
     ],
 )
 def test_a_genus_takes_its_modelled_species(name: str, models: tuple[str, ...]) -> None:

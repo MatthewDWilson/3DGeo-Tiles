@@ -29,7 +29,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 
 ## The tree library's models (library 1.42.0)
 
-416 models of 213 genera in 70 families: 354 trees, 40 shrubs and 22 grasses and other tufts.
+419 models of 215 genera in 70 families: 357 trees, 40 shrubs and 22 grasses and other tufts.
 
 - **Kind:** `tree`, `shrub` or `grass`, as in `models.json`.
 - **Made:** *exported* models are made with EZ-Tree, apart from the jacaranda, which is from Poly Haven. *Generated* models come from this project's own code.
@@ -300,6 +300,9 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Myrtaceae | *Eucalyptus* | `eucalyptus_small` | tree | eucalypt open | small | Oceania, South America | exported | MIT | 1.7.0 |
 | Myrtaceae | *Eugenia* | `eugenia_medium` | tree | small round | medium | – | exported | MIT | 1.13.0 |
 | Myrtaceae | *Eugenia* | `eugenia_small` | tree | small multistem | small | – | exported | MIT | 1.13.0 |
+| Myrtaceae | *Kunzea* | `kanuka` | tree | small multistem | medium | Oceania | generated | CC-BY-4.0 | 1.43.0 |
+| Myrtaceae | *Kunzea* | `kanuka_young` | tree | small multistem | small | Oceania | generated | CC-BY-4.0 | 1.43.0 |
+| Myrtaceae | *Leptospermum* | `manuka` | tree | small multistem | small | Oceania | generated | CC-BY-4.0 | 1.43.0 |
 | Myrtaceae | *Lophostemon* | `lophostemon_medium` | tree | broad round | medium | Oceania, North America | exported | MIT | 1.36.0 |
 | Myrtaceae | *Lophostemon* | `lophostemon_small` | tree | broad round | small | Oceania, North America | exported | MIT | 1.36.0 |
 | Myrtaceae | *Luma* | `luma_medium` | tree | small multistem | medium | South America | exported | MIT | 1.36.0 |
