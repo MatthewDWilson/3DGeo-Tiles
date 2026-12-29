@@ -76,6 +76,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the pipeline works: stages, caching, seeds, and where the code is |
 | `docs/METHODS.md` | Methods, parameters and the code that implements them |
 | `docs/ADD-A-LOCATION.md` | How to build for your own area |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to report a problem or send in a change |
 | [`docs/EXTENDING.md`](docs/EXTENDING.md) | How to add a data source, tree, small plant or street furniture |
 | [`docs/ADD-A-STYLE-PACK.md`](docs/ADD-A-STYLE-PACK.md) | How to add a building style pack |
 | `docs/catalogue/` | What a product contains, layer by layer, with example renders (buildings, vegetation) |
@@ -84,6 +85,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | `docs/IMPLEMENTATION-PLAN.md` | Roadmap and technical contract |
 | [`docs/STATUS.md`](docs/STATUS.md) | Where the project stands: work in progress, questions waiting for an answer, known problems |
 | `docs/STREET-REALISM-FINDINGS.md` | Street-level realism (workstream H): findings, what was not adopted, limitations and open questions |
+| [`docs/RELEASING.md`](docs/RELEASING.md) | Release checklist, for maintainers |
 | `docs/decisions/` | Architecture decision records (ADRs), with an [index by topic](docs/decisions/README.md) |
 | `packages/core/` | Core package `three_dgeo_tiles` and the `3dgeo-tiles` CLI |
 | `config/` | Tiling grid, pipeline parameters, source descriptors |
