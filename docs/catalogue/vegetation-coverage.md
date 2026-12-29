@@ -19,8 +19,8 @@ A genus is listed for a **region** (continent) when it is at least 1% of the gen
 
 | Status | Genera | Trees | Share |
 |---|---:|---:|---:|
-| own | 161 | 8,494,281 | 96.6% |
-| stand-in | 186 | 271,360 | 3.1% |
+| own | 168 | 8,532,194 | 97.0% |
+| stand-in | 179 | 233,447 | 2.7% |
 | form only | 0 | 0 | 0.0% |
 | unmapped | 456 | 31,277 | 0.4% |
 
@@ -79,7 +79,7 @@ A genus is listed for a **region** (continent) when it is at least 1% of the gen
 | 49 | *Morus* | Moraceae | 0.28% | 90.6% | 68 |  | own | morus_medium, morus_small |  |
 | 50 | *Washingtonia* | Arecaceae | 0.28% | 90.9% | 30 |  | own | fan_palm |  |
 | 51 | *Thuja* | Cupressaceae | 0.28% | 91.2% | 69 | North America | own | thuja_medium, thuja_small |  |
-| 52 | *Angophora* | Myrtaceae | 0.27% | 91.4% | 21 | Oceania | stand-in | eucalypt_open → ash_medium | own model |
+| 52 | *Angophora* | Myrtaceae | 0.27% | 91.4% | 21 | Oceania | own | angophora_medium, angophora_small |  |
 | 53 | *Tristaniopsis* | Myrtaceae | 0.27% | 91.7% | 18 | Oceania | stand-in | small_round → multistem, ash_medium, oak_medium | own model |
 | 54 | *Allocasuarina* | Casuarinaceae | 0.26% | 92.0% | 21 | Oceania | stand-in | conical_conifer → pine_medium, pine_mature | own model |
 | 55 | *Phoenix* | Arecaceae | 0.25% | 92.2% | 31 |  | own | feather_palm |  |
@@ -108,7 +108,7 @@ A genus is listed for a **region** (continent) when it is at least 1% of the gen
 | 78 | *Schinus* | Anacardiaceae | 0.11% | 96.3% | 28 |  | own | schinus_medium, schinus_small |  |
 | 79 | *Sambucus* | Viburnaceae | 0.11% | 96.4% | 44 |  | own | sambucus_medium, sambucus_small |  |
 | 80 | *Metrosideros* | Myrtaceae | 0.10% | 96.5% | 23 |  | own | ohia, pohutukawa_dome |  |
-| 81 | *Lagunaria* | Malvaceae | 0.09% | 96.6% | 25 |  | stand-in | small_multistem → multistem | own model |
+| 81 | *Lagunaria* | Malvaceae | 0.09% | 96.6% | 25 |  | own | lagunaria_medium |  |
 | 82 | *Abies* | Pinaceae | 0.08% | 96.7% | 59 |  | own | abies_medium, abies_small |  |
 | 83 | *Syagrus* | Arecaceae | 0.08% | 96.8% | 18 | South America | stand-in | palm_feather → feather_palm | own model |
 | 84 | *Laurus* | Lauraceae | 0.07% | 96.9% | 34 |  | stand-in | small_multistem → multistem | own model |

@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.259.1] — 2026-12-29
+
+- Documentation: how building style packs work, from choosing a pack to the details drawn on a building (`docs/METHODS.md` section 5.8b); the steps for a site with no LiDAR, tested on a small town; and a vegetation catalogue that lists every model of the tree library in one table, generated from files in the repository.
+
 ## [0.259.0] — 2026-12-29
 
 - Each building's `style_choices` records `pack_version` next to `pack`: the version of the style pack it was drawn from, so a tile can be traced to the exact pack (ADR 0149, approved by the owner on hub #65). Buildings `algorithm_version` 27.

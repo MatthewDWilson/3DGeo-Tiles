@@ -279,7 +279,8 @@ This column records what the style chose for each feature. Only keys that apply 
 
 | Key | Meaning |
 |---|---|
-| `pack`, `look`, `wall_material` | The pack, the look chosen from it, and its wall material |
+| `pack`, `pack_version` | The pack, and its version (from 0.259.0) |
+| `look`, `wall_material` | The look chosen from the pack, and its wall material |
 | `pack_by` | With `--style auto`: how the pack was found. `gss`, `subdivision`, `local`, `country`, `generic` or `none` |
 | `iso3166_1`, `iso3166_2`, `iso3166_2_local`, `gss` | With `--style auto`: the codes of the place |
 | `look_by`, `landmark_source`, `landmark_index`, `landmark_id` | The look was chosen because of what the building is, such as a castle |
