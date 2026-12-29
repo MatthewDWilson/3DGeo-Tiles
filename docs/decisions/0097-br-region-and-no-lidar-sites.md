@@ -304,7 +304,7 @@ Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evide
 | Tapajós, GLO-30 uncorrected | not published | +17.83 / 17.56 |
 | Tapajós, algorithm 6 (share 0.85) | +3.14 / 5.40 | unchanged |
 
-**The share, fitted again** under forest, k from 0.60 to 1.60 in steps of 0.05:
+**The share, fitted again** under forest, k from 0.60 to 1.60 in steps of 0.05, over all the LiDAR (it reaches past the built area, so the figures at 0.85 differ from the table above):
 
 | | Best k | RMSE at the best k | RMSE at 0.85 |
 |---|---|---|---|
@@ -315,5 +315,14 @@ Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evide
 
 - **The sites agree.** The explanation above for their difference (canopy heights underestimated more at Tapajós) is no longer needed.
 - **0.85 takes off too little** at both sites, with or without the shift. A share of 1.05 is within 0.03 m of the best mean RMSE in both cases.
-- **The default stays 0.85 in this change.** Changing it alters the two Amazon products, so it is a decision of its own.
+- **The default stays 0.85 for now.** The share is decided in the v1.0 plan's V3 change that brings in GEDTM30, scored with this script against the filtered ground at both sites. The Amazon products then change once, not twice.
 - **The datum shift is still an assumption.** The file states no vertical reference. The shift rests on returns over the river, whose level changes with the season.
+
+**Held-out shares.** To compare the corrected model fairly with GEDTM30, each site is scored with the share fitted at the other one. The GEDTM30 brief (hub, 29 December 2026) gives 0.65 for Tapajós, which came from the wrong reference. These values replace it, on the same cells as the first table:
+
+| Under forest | Held-out share | Median / RMSE (m) |
+|---|---|---|
+| Tapajós | 1.15 (Mamirauá with the datum shift) | −1.95 / 5.15 |
+| Tapajós | 1.00 (Mamirauá without the shift) | +0.62 / 4.69 |
+| Mamirauá, with the datum shift | 1.05 (Tapajós) | +2.15 / 4.39 |
+| Mamirauá, without the shift | 1.05 (Tapajós) | −0.11 / 3.73 |
