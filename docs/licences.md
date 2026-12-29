@@ -67,7 +67,7 @@ the terms of anything you add.
 - **Credit:** the command writes the credit for the inventories behind your city into the config it prints. The build then puts it in the product's `ATTRIBUTION.md`.
 - **No inventory nearby:** `--layer gbif` uses species records from GBIF instead (CC0 and CC BY 4.0), credited with GBIF's own citation.
 
-**The Global Urban Tree Inventory (GUTI)** is cited here, not used as a source. Its list of data sources helped us find which cities publish tree data. We then went to each publisher, checked the licence and took the data from there. None of GUTI's own data is in these tables.
+**The Global Urban Tree Inventory (GUTI)** is cited here, not used as a source. Its list of data sources helped us find which cities publish tree data. We then went to each publisher, checked the licence and took the data from there. The city names in the GBIF layer also come from GUTI's source list. None of its species records, counts or coordinates are in our tables.
 
 > Ossola, A., Hoeppner, M. J., Burley, H. M., Gallagher, R. V., Beaumont, L. J. and Leishman, M. R. (2020). The Global Urban Tree Inventory: A database of the diverse tree flora that inhabits the world's cities. *Global Ecology and Biogeography* 29(11), 1907–1914. [doi:10.1111/geb.13169](https://doi.org/10.1111/geb.13169)
 
