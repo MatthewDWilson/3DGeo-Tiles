@@ -22,14 +22,14 @@ You need these only to *build* a product with the slider, not to view one.
 1. **Download the library** from the [3DGeo-Flora releases](https://github.com/MatthewDWilson/3DGeo-Flora/releases), and check that it arrived whole. Use the newest release:
 
    ```bash
-   V=1.38.0
+   V=1.42.0
    curl -LO https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v$V/3dgeo-flora-trees-$V.zip
    curl -LO https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v$V/3dgeo-flora-trees-$V.zip.sha256
    sha256sum -c 3dgeo-flora-trees-$V.zip.sha256
    unzip 3dgeo-flora-trees-$V.zip -d ~/3dgeo-data/trees
    ```
 
-   It is 219 MB, and 344 MB unzipped.
+   It is 241 MB, and 381 MB unzipped.
 2. **Check that it fits your version of 3DGeo-Tiles:**
 
    ```bash
@@ -43,13 +43,13 @@ You need these only to *build* a product with the slider, not to view one.
    ```yaml
    vegetation:
      instancing:
-       models_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.38.0/models
-       textures_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.38.0/textures
+       models_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.42.0/models
+       textures_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.42.0/textures
    ```
 
-**Checked** with the 1.38.0 download on the Kaiapoi sample from [GETTING-STARTED.md](GETTING-STARTED.md): the build took 54 seconds and passed QA, and the trees changed with the slider. The download also fits the library in 0.248.0, which is 1.39.0.
+**Checked** with the 1.42.0 download on the Kaiapoi sample from [GETTING-STARTED.md](GETTING-STARTED.md), on 0.260.0: the library check gave `trees 1.42.0: 853 files, 0 errors`, and the build with `--season time-slider` took 70 seconds and passed QA. (The 1.38.0 check also confirmed in the viewer that the trees change with the slider.)
 
-**The product is large:** the build copies the whole library into it, about 350 MB, however small the area.
+**The product is large:** the build copies the whole library into it, about 390 MB, however small the area.
 
 **Credit:** the models and textures are CC BY 4.0. The download's `ATTRIBUTION.md` lists every source.
 
