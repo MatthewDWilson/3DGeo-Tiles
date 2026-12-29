@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.47.0 — 2026-12-30
+
+- **Eleven Indonesian regional packs** covering all 38 provinces (opt-in through `--style`, or chosen by `--style auto` from the ISO 3166-2 province code), all 0.1.0, 335 new looks: `idn-jakarta`, `idn-java-west` (with Banten), `idn-java-central-east` (with Yogyakarta), `idn-bali-ntb` (Bali and West Nusa Tenggara), `idn-ntt` (East Nusa Tenggara), `idn-sumatra` (north and centre, with Bangka-Belitung and the Riau Islands), `idn-sumatra-south` (South Sumatra and Lampung), `idn-kalimantan`, `idn-sulawesi`, `idn-maluku-papua` (Maluku, North Maluku and coastal Papua) and `idn-papua-highlands` (Highland and Central Papua). Each copies the `idn-country` looks under regional ids and weights its rendered-under-tile, rendered-under-sheet, timber and brick houses from BPS household shares of roof and wall materials by province (SUSENAS 2018 tables as reprinted on the Ministry of Public Works' perkim.id portal, and later SUSENAS and 2022 census figures at second hand). It adds the region's own looks: Sundanese and Javanese joglo and limasan houses, the Balinese brick-and-paras house and alang-alang pavilions, Sumba's peaked clan houses and Timor's round houses, the Minangkabau house and the Palembang rumah limas, the Banjar house under ironwood shingle, the Bugis stilt house and the Toraja tongkonan, and the honai of the Baliem valley. Curved, horned and conical roofs are drawn as steep gables or hips. Survey: IDN.md "Regional packs". Roof forms, storeys and colours are judgement, not yet checked against photographs. `idn-country` is unchanged.
+
 ## 0.46.1 — 2026-12-29
 
 - `tur-southeast` 0.1.1: the Diyarbakır black basalt courtyard house (`tur-gda-bazalt-ev`), named in 0.46.0 but cut from the pack's seven row-house looks by weight, is now in (weight 0.06); row villas, rare in the region, drop to 0.03 and out of the seven.

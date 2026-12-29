@@ -994,8 +994,101 @@
   "hun-country": {
    "iso3166_1": "HU"
   },
+  "idn-bali-ntb": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-BA",
+    "ID-NB"
+   ]
+  },
   "idn-country": {
    "iso3166_1": "ID"
+  },
+  "idn-jakarta": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-JK"
+   ]
+  },
+  "idn-java-central-east": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-JI",
+    "ID-JT",
+    "ID-YO"
+   ]
+  },
+  "idn-java-west": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-BT",
+    "ID-JB"
+   ]
+  },
+  "idn-kalimantan": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-KB",
+    "ID-KI",
+    "ID-KS",
+    "ID-KT",
+    "ID-KU"
+   ]
+  },
+  "idn-maluku-papua": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-MA",
+    "ID-MU",
+    "ID-PA",
+    "ID-PB",
+    "ID-PD",
+    "ID-PS"
+   ]
+  },
+  "idn-ntt": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-NT"
+   ]
+  },
+  "idn-papua-highlands": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-PE",
+    "ID-PT"
+   ]
+  },
+  "idn-sulawesi": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-GO",
+    "ID-SA",
+    "ID-SG",
+    "ID-SN",
+    "ID-SR",
+    "ID-ST"
+   ]
+  },
+  "idn-sumatra": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-AC",
+    "ID-BB",
+    "ID-BE",
+    "ID-JA",
+    "ID-KR",
+    "ID-RI",
+    "ID-SB",
+    "ID-SU"
+   ]
+  },
+  "idn-sumatra-south": {
+   "iso3166_1": "ID",
+   "iso3166_2": [
+    "ID-LA",
+    "ID-SS"
+   ]
   },
   "ind-central": {
    "iso3166_1": "IN",

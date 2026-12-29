@@ -1,7 +1,7 @@
 {
  "files": {
-  "VERSION": "5e2c51f8063fe4679feeff0d1aa602277955e92d531c166c4b4b6031945a01d5",
-  "geography.json": "ae83ae42a8bafac98307b2bec5fa9e920cf2ccdb1c4a7e42f6b1d3e471520e87",
+  "VERSION": "ce0ae25b92cad1efa474eb0605bcb1160f6913aed259c1057035987a67f31ae4",
+  "geography.json": "80eb3dcb80e1eca305b63d63d2017618018a78b189deff7ef1ceec02d1bdc55f",
   "landmarks.json": "09507b85c55268557f7fa1662a65ddd1bf843494acde9e6cd8bd49821d623d00",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
@@ -125,7 +125,18 @@
   "packs/hrv-country.json": "18b13b91b6e276525eafc29c293f8b9cc9529e4805299625425c62bdf4ef7025",
   "packs/hti-country.json": "4c855055a3fd78b81903c2098541dff706c3ec04f4aea321ff02af89008fcc95",
   "packs/hun-country.json": "78865b00db0f14d64caee1d00fbc8cf82f46923d62d682550a85894d5a26471b",
+  "packs/idn-bali-ntb.json": "f4ee7d5007687fb61f31cb521bdd70009d602dcce742b00f5b2458dce4519791",
   "packs/idn-country.json": "663b7044b3a9cc595522ebc4885ea011dd26759b555d9e276ce923e47dffd1e5",
+  "packs/idn-jakarta.json": "3b4ea0361dbdd4425d79720058808b6466e3484c56555ca32f19649dbdf84bde",
+  "packs/idn-java-central-east.json": "b22631015468618d4cac8e5052c07f801ed8dd843c6848a197a8b80134a5081c",
+  "packs/idn-java-west.json": "72f540494f4534fdaa88af7b3025ac702a2c7530c66b16de62d4831a15a5f511",
+  "packs/idn-kalimantan.json": "e44d7c7efa4055521b97176d615d9a7c2ea2d93d7106554c3a62ff1cfe621164",
+  "packs/idn-maluku-papua.json": "f742a4a186a28727bccc54a1220e9679fda4e9c71081050dda9e6bf2e42eed50",
+  "packs/idn-ntt.json": "fd0c1279bddb6f89398a67b821dd3a31878fd6b459661dfffdc0c49e4af10ace",
+  "packs/idn-papua-highlands.json": "3019ba3b9dfe19a5d12f51e472cd541cc3e9e78e17a7c44f5f42d3ddb0165904",
+  "packs/idn-sulawesi.json": "901e2f6a7de13b45cde3c6ef0f5f154c6772300849513dfb11f6f2f899daf9ff",
+  "packs/idn-sumatra-south.json": "b998841b1d7f771ad6e5c7733ad3ea6f5b50952b7fffe7f7739579b93bb183e5",
+  "packs/idn-sumatra.json": "e6ceb9708e76cf46445ea0a6b4f66038f26066a263a009ff3d2c15c427d45d35",
   "packs/ind-central.json": "84aa436e55e0d772d4639327d90552d1b2cb7022e86b8aa99c096aa787ae934e",
   "packs/ind-country.json": "fecb5f1d4a16b2aed0abf79316014fcc0c498680ccde47ae90c29b28aa4f3cdc",
   "packs/ind-east.json": "31cacb03424e38060e55826eb3edfc1eb66e4ffa58ac8169382ff68c7d4dc0b3",
@@ -279,5 +290,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.46.1"
+ "version": "0.47.0"
 }
