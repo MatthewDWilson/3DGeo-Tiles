@@ -25,6 +25,7 @@ Candidates:
 
 - ``--candidate NAME=PATH[,heights=egm2008|region][,scale=F]``: any raster that states its
   CRS. ``region`` heights are already in the region's height system, as a build's are.
+  GEDTM30 needs ``scale=1``: its files carry a scale tag of 0.1 but hold metres.
 - ``--glo30`` and ``--canopy``: the uncorrected GLO-30, and with ``--share`` (repeatable) the
   corrected model of ADR 0097 with that share of the canopy height taken off. A share fitted
   at another site is the held-out test.
