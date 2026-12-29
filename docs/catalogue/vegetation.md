@@ -27,9 +27,9 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | **Desert shrub** (`desert_shrub`) | A mound from the ground. | `sonoran`: 0–4 m 45% | 40 / 80 | `creosote`, `prickly_pear`, `ocotillo` | ![desert_shrub](vegetation/tucson-archetype-desert_shrub.jpg)<br>tucson-central, 3.3 m |
 | **Columnar succulent** (`columnar_succulent`) | Saguaro: a green column with two arms, 0.035 × height wide (0.2–0.4 m). | `sonoran`: 0–4 m 10%, 4–10 m 5% | 124 / 160 | `saguaro` | ![columnar_succulent](vegetation/tucson-archetype-columnar_succulent.jpg)<br>tucson-central, 5.3 m |
 
-## The tree library's models (library 1.41.0)
+## The tree library's models (library 1.42.0)
 
-404 models of 207 genera in 68 families: 342 trees, 40 shrubs and 22 grasses and other tufts.
+416 models of 213 genera in 70 families: 354 trees, 40 shrubs and 22 grasses and other tufts.
 
 - **Kind:** `tree`, `shrub` or `grass`, as in `models.json`.
 - **Made:** *exported* models are made with EZ-Tree, apart from the jacaranda, which is from Poly Haven. *Generated* models come from this project's own code.
@@ -112,13 +112,19 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Cannabaceae | *Celtis* | `celtis_small` | tree | vase upright | small | Europe, North America, Oceania | exported | MIT | 1.8.0 |
 | Celastraceae | *Maytenus* | `maytenus_medium` | tree | weeping | medium | – | exported | MIT | 1.36.0 |
 | Celastraceae | *Maytenus* | `maytenus_small` | tree | weeping | small | – | exported | MIT | 1.36.0 |
+| Cercidiphyllaceae | *Cercidiphyllum* | `cercidiphyllum_medium` | tree | broad round | medium | – | exported | MIT | 1.42.0 |
+| Cercidiphyllaceae | *Cercidiphyllum* | `cercidiphyllum_small` | tree | broad round | small | – | exported | MIT | 1.42.0 |
 | Clusiaceae | *Garcinia* | `garcinia_mangostana` | tree | broad round | medium | Asia, Oceania, South America, North America | exported | MIT | 1.21.0 |
 | Combretaceae | *Combretum* | `combretum_imberbe` | tree | broad round | medium | Africa | exported | MIT | 1.20.0 |
 | Combretaceae | *Terminalia* | `terminalia` | tree | tiered broadleaf | medium | South America, North America, Oceania | generated | CC-BY-4.0 | 1.15.0 |
 | Cornaceae | *Cornus* | `cornus_medium` | tree | small round | medium | North America, Europe, Oceania | exported | MIT | 1.10.0 |
 | Cornaceae | *Cornus* | `cornus_small` | tree | small multistem | small | North America, Europe, Oceania | exported | MIT | 1.10.0 |
+| Cupressaceae | *Calocedrus* | `calocedrus_medium` | tree | columnar conifer | medium | Europe, North America, South America, Oceania | exported | MIT | 1.42.0 |
+| Cupressaceae | *Calocedrus* | `calocedrus_small` | tree | columnar conifer | small | Europe, North America, South America, Oceania | exported | MIT | 1.42.0 |
 | Cupressaceae | *Chamaecyparis* | `chamaecyparis_medium` | tree | conical conifer | medium | Europe, North America, Oceania | exported | MIT | 1.34.0 |
 | Cupressaceae | *Chamaecyparis* | `chamaecyparis_small` | tree | conical conifer | small | Europe, North America, Oceania | exported | MIT | 1.34.0 |
+| Cupressaceae | *Cryptomeria* | `cryptomeria_medium` | tree | conical conifer | medium | – | exported | MIT | 1.42.0 |
+| Cupressaceae | *Cryptomeria* | `cryptomeria_small` | tree | conical conifer | small | – | exported | MIT | 1.42.0 |
 | Cupressaceae | *Cupressus* | `cupressus_medium` | tree | conical conifer | medium | Oceania | exported | MIT | 1.10.0 |
 | Cupressaceae | *Cupressus* | `cupressus_sempervirens` | tree | columnar | medium | – | exported | MIT | 1.10.0 |
 | Cupressaceae | *Cupressus* | `cupressus_small` | tree | conical conifer | small | Oceania | exported | MIT | 1.10.0 |
@@ -127,6 +133,8 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Cupressaceae | *Juniperus* | `juniperus_small` | tree | conical conifer | small | North America, Europe, Oceania | exported | MIT | 1.10.0 |
 | Cupressaceae | *Metasequoia* | `metasequoia_medium` | tree | conical conifer | medium | Europe, North America, Oceania | exported | MIT | 1.35.0 |
 | Cupressaceae | *Metasequoia* | `metasequoia_small` | tree | conical conifer | small | Europe, North America, Oceania | exported | MIT | 1.35.0 |
+| Cupressaceae | *Platycladus* | `platycladus_medium` | tree | conical conifer | medium | Europe, Oceania, South America | exported | MIT | 1.42.0 |
+| Cupressaceae | *Platycladus* | `platycladus_small` | tree | conical conifer | small | Europe, Oceania, South America | exported | MIT | 1.42.0 |
 | Cupressaceae | *Sequoia* | `sequoia_medium` | tree | conical conifer | medium | Europe, North America, Oceania | exported | MIT | 1.13.0 |
 | Cupressaceae | *Sequoia* | `sequoia_small` | tree | conical conifer | small | Europe, North America, Oceania | exported | MIT | 1.13.0 |
 | Cupressaceae | *Sequoiadendron* | `sequoiadendron_giganteum` | tree | conical conifer | large | North America | exported | MIT | 1.19.0 |
@@ -146,6 +154,8 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Dipterocarpaceae | *Shorea* | `shorea_robusta` | tree | broad round | large | Asia | exported | MIT | 1.21.0 |
 | Ebenaceae | *Diospyros* | `diospyros_medium` | tree | broad round | medium | – | exported | MIT | 1.42.0 |
 | Ebenaceae | *Diospyros* | `diospyros_small` | tree | broad round | small | – | exported | MIT | 1.42.0 |
+| Elaeagnaceae | *Elaeagnus* | `elaeagnus_medium` | tree | small round | medium | – | exported | MIT | 1.42.0 |
+| Elaeagnaceae | *Elaeagnus* | `elaeagnus_small` | tree | small round | small | – | exported | MIT | 1.42.0 |
 | Ericaceae | *Arbutus* | `arbutus_medium` | tree | small round | medium | North America, Europe, Oceania | exported | MIT | 1.11.0 |
 | Ericaceae | *Arbutus* | `arbutus_small` | tree | small round | small | North America, Europe, Oceania | exported | MIT | 1.11.0 |
 | Euphorbiaceae | *Hevea* | `hevea_brasiliensis` | tree | broad round | large | South America | exported | MIT | 1.16.0 |
@@ -168,6 +178,8 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Fabaceae | *Erythrina* | `erythrina_small` | tree | broad round | small | South America, Europe, Oceania | exported | MIT | 1.13.0 |
 | Fabaceae | *Gleditsia* | `gleditsia_medium` | tree | vase upright | medium | North America | exported | MIT | 1.9.0 |
 | Fabaceae | *Gleditsia* | `gleditsia_small` | tree | vase upright | small | North America | exported | MIT | 1.9.0 |
+| Fabaceae | *Gymnocladus* | `gymnocladus_medium` | tree | broad round | medium | – | exported | MIT | 1.42.0 |
+| Fabaceae | *Gymnocladus* | `gymnocladus_small` | tree | broad round | small | – | exported | MIT | 1.42.0 |
 | Fabaceae | *Inga* | `canopy_filler_3` | tree | broad round | medium | South America | generated | CC-BY-4.0 | 1.4.0 |
 | Fabaceae | *Koompassia* | `tualang` | tree | tall emergent | large | Asia | generated | CC-BY-4.0 | 1.24.0 |
 | Fabaceae | *Parkia* | `umbrella_emergent` | tree | tall emergent | large | South America | generated | CC-BY-4.0 | 1.4.0 |

@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.260.0] — 2026-12-29
+- **Tree library 1.42.0, batch E:** 12 new models for six of the most-tagged tree genera without one: oriental arborvitae (*Platycladus*), incense cedar (*Calocedrus*), katsura (*Cercidiphyllum*), Kentucky coffeetree (*Gymnocladus*), Russian olive (*Elaeagnus*) and Japanese cedar (*Cryptomeria*, with a bushy 'Elegans' small model). Leaf cards are CC0 herbarium sheets (and one CC BY 4.0), barks CC BY 4.0; taxa 1.31.0 adds 21 synonym and spelling fixes.
+
 ## [0.259.1] — 2026-12-29
 
 - Documentation: how building style packs work, from choosing a pack to the details drawn on a building (`docs/METHODS.md` section 5.8b); the steps for a site with no LiDAR, tested on a small town; and a vegetation catalogue that lists every model of the tree library in one table, generated from files in the repository.
