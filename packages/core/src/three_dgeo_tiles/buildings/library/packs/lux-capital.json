@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "lux-capital",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "lux-capital",
  "name": "Luxembourg City and its canton",
  "description": "The capital and its suburbs: streets of rendered, slate-roofed terrace and town houses in the older quarters, apartment buildings from mansarded town blocks to flat-roofed residences with a set-back top floor, the glass and pale stone offices and towers of Kirchberg, and suburban communes of detached houses.",
@@ -11,7 +11,7 @@
   "measured": [
    "Roof fallback colours of the pitched-roof looks in attached_house, apartment_block and shop_office_lowrise: the orthophoto roof palette of the Luxembourg City site (styles/luxembourg.json), pooled over all buildings and seen from above."
   ],
-  "note": "The class mix rests on statistics of completions (90% of dwellings completed in the city 1992-2012 were flats, 10.5 per building). The terrace looks rest on one photograph and one aerial view, the offices on one distant aerial view; no photograph of a detached house, a post-1960 block or a shopping street in the canton was read. No statistics on materials or colours exist for Luxembourg; era shares are from the national 2011 census and are not regional. Colours, windows, doors, porches, balconies and every non-residential look are the compiler's judgement, not yet checked by a person. Looks with a gutland- or moselle- id are copies of looks of the country's first pack, lux-gutland-eislek, and keep its ids. In no_lidar, half-hipped and complex roofs are counted as gable and mansards as hip. Written on 24 December 2026 without web requests, from the survey in the repository and the compiler's general knowledge. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "The class mix rests on statistics of completions (90% of dwellings completed in the city 1992-2012 were flats, 10.5 per building). The terrace looks rest on one photograph and one aerial view, the offices on one distant aerial view; no photograph of a detached house, a post-1960 block or a shopping street in the canton was read. No statistics on materials or colours exist for Luxembourg; era shares are from the national 2011 census and are not regional. Windows, doors, porches, balconies and every non-residential look are the compiler's judgement, not yet checked by a person. Looks with a gutland- or moselle- id are copies of looks of the country's first pack, lux-gutland-eislek, and keep its ids. In no_lidar, half-hipped and complex roofs are counted as gable and mansards as hip. Written on 24 December 2026 without web requests, from the survey in the repository and the compiler's general knowledge. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of its own looks and of the national Luxembourg looks were checked against 40 Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/LUX-CAPITAL.md)."
  },
  "looks": {
   "detached_house": [
@@ -63,27 +63,31 @@
      "palette": [
       {
        "colour": "#f1efe6",
-       "weight": 0.32
+       "weight": 0.3
       },
       {
        "colour": "#e6dcc6",
-       "weight": 0.25
-      },
-      {
-       "colour": "#d2c0a0",
-       "weight": 0.13
-      },
-      {
-       "colour": "#cecbc3",
-       "weight": 0.12
+       "weight": 0.2
       },
       {
        "colour": "#e6d2a3",
+       "weight": 0.12
+      },
+      {
+       "colour": "#d8bc84",
        "weight": 0.1
       },
       {
-       "colour": "#b8a38a",
+       "colour": "#cecbc3",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e0c2b4",
        "weight": 0.08
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.1
       }
      ]
     },
@@ -191,27 +195,31 @@
     "wall_palette": [
      {
       "colour": "#f1efe6",
-      "weight": 0.32
+      "weight": 0.3
      },
      {
       "colour": "#e6dcc6",
-      "weight": 0.25
-     },
-     {
-      "colour": "#d2c0a0",
-      "weight": 0.13
-     },
-     {
-      "colour": "#cecbc3",
-      "weight": 0.12
+      "weight": 0.2
      },
      {
       "colour": "#e6d2a3",
+      "weight": 0.12
+     },
+     {
+      "colour": "#d8bc84",
       "weight": 0.1
      },
      {
-      "colour": "#b8a38a",
+      "colour": "#cecbc3",
+      "weight": 0.1
+     },
+     {
+      "colour": "#e0c2b4",
       "weight": 0.08
+     },
+     {
+      "colour": "#d2c0a0",
+      "weight": 0.1
      }
     ]
    },
@@ -230,28 +238,36 @@
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#e6dcc6",
-       "weight": 0.3
-      },
-      {
        "colour": "#f1efe6",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
-       "colour": "#d2c0a0",
-       "weight": 0.15
+       "colour": "#e6dcc6",
+       "weight": 0.17
       },
       {
        "colour": "#e6d2a3",
-       "weight": 0.1
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8bc84",
+       "weight": 0.12
       },
       {
        "colour": "#cecbc3",
-       "weight": 0.1
+       "weight": 0.12
       },
       {
        "colour": "#c9a877",
        "weight": 0.1
+      },
+      {
+       "colour": "#d9a58e",
+       "weight": 0.07
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.07
       }
      ]
     },
@@ -412,28 +428,36 @@
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#e6dcc6",
-       "weight": 0.3
-      },
-      {
        "colour": "#f1efe6",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
-       "colour": "#d2c0a0",
-       "weight": 0.15
+       "colour": "#e6dcc6",
+       "weight": 0.17
       },
       {
        "colour": "#e6d2a3",
-       "weight": 0.1
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8bc84",
+       "weight": 0.12
       },
       {
        "colour": "#cecbc3",
-       "weight": 0.1
+       "weight": 0.12
       },
       {
        "colour": "#c9a877",
        "weight": 0.1
+      },
+      {
+       "colour": "#d9a58e",
+       "weight": 0.07
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.07
       }
      ]
     },
@@ -545,12 +569,16 @@
        "weight": 0.4
       },
       {
-       "colour": "#cdbf9f",
-       "weight": 0.35
+       "colour": "#b8a37c",
+       "weight": 0.3
       },
       {
-       "colour": "#b5a98f",
-       "weight": 0.25
+       "colour": "#cdbf9f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a09469",
+       "weight": 0.1
       }
      ]
     },
@@ -695,28 +723,36 @@
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#e6dcc6",
-       "weight": 0.3
-      },
-      {
        "colour": "#f1efe6",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
-       "colour": "#d2c0a0",
-       "weight": 0.15
+       "colour": "#e6dcc6",
+       "weight": 0.17
       },
       {
        "colour": "#e6d2a3",
-       "weight": 0.1
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8bc84",
+       "weight": 0.12
       },
       {
        "colour": "#cecbc3",
-       "weight": 0.1
+       "weight": 0.12
       },
       {
        "colour": "#c9a877",
        "weight": 0.1
+      },
+      {
+       "colour": "#d9a58e",
+       "weight": 0.07
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.07
       }
      ]
     },
@@ -901,23 +937,31 @@
     "wall_palette": [
      {
       "colour": "#e6dcc6",
-      "weight": 0.3
-     },
-     {
-      "colour": "#f1efe6",
       "weight": 0.25
      },
      {
+      "colour": "#f1efe6",
+      "weight": 0.21
+     },
+     {
       "colour": "#c9a877",
-      "weight": 0.15
+      "weight": 0.13
      },
      {
       "colour": "#cecbc3",
-      "weight": 0.18
+      "weight": 0.15
      },
      {
       "colour": "#d2c0a0",
-      "weight": 0.12
+      "weight": 0.1
+     },
+     {
+      "colour": "#d8bc84",
+      "weight": 0.08
+     },
+     {
+      "colour": "#d9b2a6",
+      "weight": 0.08
      }
     ],
     "roof": {
