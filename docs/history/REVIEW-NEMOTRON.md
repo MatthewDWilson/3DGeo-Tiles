@@ -1,5 +1,7 @@
 # Plan Review: 3DGeo-Tiles Technical Design
 
+> **History.** A review of the first design, from before any code was written.
+
 **Subject:** `3dgeo_tiles_technical_design.md` (1,178 lines, "Draft for technical review", dated 8 December 2026)  
 **Reviewer:** Nemotron-2.5-Super-Vi plan review  
 **Working directory:** `f:\OneDrive - University of Canterbury\Open3D-geo`  

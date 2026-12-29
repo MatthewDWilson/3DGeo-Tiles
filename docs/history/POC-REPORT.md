@@ -1,5 +1,7 @@
 # 3DGeo-Tiles proof of concept: Kaiapoi
 
+> **History.** The proof of concept as delivered on 10 December 2026. For today's products, see [PRODUCTS.md](../PRODUCTS.md).
+
 - **Status:** ready for the human visual sign-off (review checkpoint **R4**).
 - **Date:** 2026-12-10
 - **Product:** `2dc5db84fc596a27` (`build/kaiapoi-poc/latest.json`).
