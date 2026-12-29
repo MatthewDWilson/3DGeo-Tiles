@@ -92,3 +92,5 @@ Builds of the three evidence sites with every workstream H option on (ADR 0120),
 - **Signs through `furniture.classes`,** with the existing move-to-nearest-edge rule: rejected, because the side and the facing would be wrong for about half of them.
 - **A `direction` taken from the road's traffic direction only:** not enough; most streets are two-way and the tag says which approach the sign controls.
 - **Signs by rule at every minor-road junction:** not done. The map has the signs in all three areas, and a rule would put signs where there are none.
+
+**Note, 29 December 2026:** the rule that keeps signs out of the wrong place (PR #307) is recorded in ADR 0112, amendment of 29 December 2026.
