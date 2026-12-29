@@ -16,8 +16,10 @@ Each merged pull request is a new version.
   - `packages/core/src/three_dgeo_tiles/__init__.py`
   - `packages/eddie-plugin/pyproject.toml`
   - `packages/eddie-plugin/src/eddie_3dgeo_tiles/__init__.py`
+- [ ] If the change touches the output format (sections 5.4 to 5.6 of the [implementation plan](IMPLEMENTATION-PLAN.md)), the owner's approval is quoted on the pull request.
 - [ ] CI is green on the commit that will be merged.
 - [ ] After merging: tag the merge commit `v<version>`, push the tag, and publish the GitHub release with the changelog entry as its notes.
+- [ ] For a notable version: post a short summary on [issue #38](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/38), with pictures if products look different.
 
 ## A new release of the tree library
 
