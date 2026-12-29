@@ -74,7 +74,7 @@ To improve the match for a species, edit `core/vegetation/library/taxa.json`:
 - `species` does the same for a species that differs from its genus.
 - `genus_fixes` and `species_fixes` correct spellings and old names.
 
-Raise the `version` in that file. Then update the library's version, changelog and lock. The lock step is under [Lock the library](#lock-the-library) and needs a maintainer. The test is `test_taxa.py`.
+Raise the `version` in that file. Then update the library's version, changelog and lock. The lock step is under [Lock the library](#lock-the-library). The test is `test_taxa.py`.
 
 ## A tree model
 
@@ -131,7 +131,14 @@ For autumn colour, blossom or fruit, add a profile to `core/vegetation/phenology
 pixi run python scripts/library_build.py --models-dir <models-dir> --textures-dir <textures-dir> --update-lock
 ```
 
-**This needs every EZ-Tree model and texture in the library, not only yours.** They will be released in a repository of their own, `3DGeo-Flora`, and on Zenodo with version 1.0. A single model can't be locked alone. If you are an outside contributor, do the other steps and attach your exported files to the pull request. A maintainer will run this one. `--out <dir>` keeps the built library, for the gallery; without it, the command uses a temporary folder.
+**This needs every exported model and texture in the library, not only yours.** Download them as described in [seasons.md](seasons.md#get-the-tree-models), then:
+- **your model:** copy its `.json` and `.bin` files into the download's `models` folder, and give that folder as `<models-dir>`;
+- **no new texture:** give the download's `textures` folder as `<textures-dir>`;
+- **a new texture:** give the folder that `make_textures.py` made.
+
+The command takes about half a minute. It prints `0 errors` when all is well; a warning about triangles means that a model is near its limit. `--out <dir>` keeps the built library, for the gallery; without it, the command uses a temporary folder.
+
+**In your pull request,** attach your exported model files, because they aren't kept in this repository. A maintainer adds them to the next [3DGeo-Flora](https://github.com/MatthewDWilson/3DGeo-Flora) release.
 
 Then run the tests `test_tree_library.py`, `test_taxa.py` and `test_instancing.py`, and look at the tree in the [vegetation gallery](catalogue/vegetation-gallery.md).
 

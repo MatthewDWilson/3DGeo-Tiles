@@ -1190,8 +1190,95 @@
   "jor-country": {
    "iso3166_1": "JO"
   },
+  "jpn-chubu": {
+   "iso3166_1": "JP",
+   "iso3166_2": [
+    "JP-15",
+    "JP-16",
+    "JP-17",
+    "JP-18",
+    "JP-19",
+    "JP-20",
+    "JP-21",
+    "JP-22",
+    "JP-23"
+   ]
+  },
+  "jpn-chugoku-shikoku": {
+   "iso3166_1": "JP",
+   "iso3166_2": [
+    "JP-31",
+    "JP-32",
+    "JP-33",
+    "JP-34",
+    "JP-35",
+    "JP-36",
+    "JP-37",
+    "JP-38",
+    "JP-39"
+   ]
+  },
   "jpn-country": {
    "iso3166_1": "JP"
+  },
+  "jpn-hokkaido": {
+   "iso3166_1": "JP",
+   "iso3166_2": [
+    "JP-01"
+   ]
+  },
+  "jpn-kanto": {
+   "iso3166_1": "JP",
+   "iso3166_2": [
+    "JP-08",
+    "JP-09",
+    "JP-10",
+    "JP-11",
+    "JP-12",
+    "JP-13",
+    "JP-14"
+   ]
+  },
+  "jpn-kinki": {
+   "iso3166_1": "JP",
+   "iso3166_2": [
+    "JP-24",
+    "JP-25",
+    "JP-26",
+    "JP-27",
+    "JP-28",
+    "JP-29",
+    "JP-30"
+   ]
+  },
+  "jpn-kyushu": {
+   "iso3166_1": "JP",
+   "iso3166_2": [
+    "JP-40",
+    "JP-41",
+    "JP-42",
+    "JP-43",
+    "JP-44",
+    "JP-45",
+    "JP-46"
+   ]
+  },
+  "jpn-okinawa": {
+   "iso3166_1": "JP",
+   "iso3166_2": [
+    "JP-47"
+   ]
+  },
+  "jpn-tohoku": {
+   "iso3166_1": "JP",
+   "iso3166_2": [
+    "JP-02",
+    "JP-03",
+    "JP-04",
+    "JP-05",
+    "JP-06",
+    "JP-07"
+   ]
   },
   "kaz-country": {
    "iso3166_1": "KZ"
@@ -1265,8 +1352,75 @@
   "mdg-country": {
    "iso3166_1": "MG"
   },
+  "mex-centre": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-HID",
+    "MX-MOR",
+    "MX-PUE",
+    "MX-TLA"
+   ]
+  },
   "mex-country": {
    "iso3166_1": "MX"
+  },
+  "mex-gulf": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-TAB",
+    "MX-VER"
+   ]
+  },
+  "mex-north": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-BCN",
+    "MX-BCS",
+    "MX-CHH",
+    "MX-COA",
+    "MX-DUR",
+    "MX-NLE",
+    "MX-SIN",
+    "MX-SON",
+    "MX-TAM"
+   ]
+  },
+  "mex-south-pacific": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-CHP",
+    "MX-GRO",
+    "MX-OAX"
+   ]
+  },
+  "mex-valley-of-mexico": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-CMX",
+    "MX-MEX"
+   ]
+  },
+  "mex-west-bajio": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-AGU",
+    "MX-COL",
+    "MX-GUA",
+    "MX-JAL",
+    "MX-MIC",
+    "MX-NAY",
+    "MX-QUE",
+    "MX-SLP",
+    "MX-ZAC"
+   ]
+  },
+  "mex-yucatan": {
+   "iso3166_1": "MX",
+   "iso3166_2": [
+    "MX-CAM",
+    "MX-ROO",
+    "MX-YUC"
+   ]
   },
   "mkd-country": {
    "iso3166_1": "MK"
@@ -1441,8 +1595,134 @@
   "tun-country": {
    "iso3166_1": "TN"
   },
+  "tur-aegean": {
+   "iso3166_1": "TR",
+   "iso3166_2": [
+    "TR-03",
+    "TR-09",
+    "TR-20",
+    "TR-35",
+    "TR-43",
+    "TR-45",
+    "TR-48",
+    "TR-64"
+   ]
+  },
+  "tur-central-anatolia": {
+   "iso3166_1": "TR",
+   "iso3166_2": [
+    "TR-06",
+    "TR-38",
+    "TR-40",
+    "TR-42",
+    "TR-50",
+    "TR-51",
+    "TR-58",
+    "TR-66",
+    "TR-68",
+    "TR-70",
+    "TR-71"
+   ]
+  },
   "tur-country": {
    "iso3166_1": "TR"
+  },
+  "tur-east-anatolia": {
+   "iso3166_1": "TR",
+   "iso3166_2": [
+    "TR-04",
+    "TR-12",
+    "TR-13",
+    "TR-23",
+    "TR-24",
+    "TR-25",
+    "TR-30",
+    "TR-36",
+    "TR-44",
+    "TR-49",
+    "TR-62",
+    "TR-65",
+    "TR-69",
+    "TR-75",
+    "TR-76"
+   ]
+  },
+  "tur-east-black-sea": {
+   "iso3166_1": "TR",
+   "iso3166_2": [
+    "TR-08",
+    "TR-28",
+    "TR-29",
+    "TR-52",
+    "TR-53",
+    "TR-61"
+   ]
+  },
+  "tur-istanbul": {
+   "iso3166_1": "TR",
+   "iso3166_2": [
+    "TR-34"
+   ]
+  },
+  "tur-marmara": {
+   "iso3166_1": "TR",
+   "iso3166_2": [
+    "TR-10",
+    "TR-11",
+    "TR-14",
+    "TR-16",
+    "TR-17",
+    "TR-22",
+    "TR-26",
+    "TR-39",
+    "TR-41",
+    "TR-54",
+    "TR-59",
+    "TR-77",
+    "TR-81"
+   ]
+  },
+  "tur-mediterranean": {
+   "iso3166_1": "TR",
+   "iso3166_2": [
+    "TR-01",
+    "TR-07",
+    "TR-15",
+    "TR-31",
+    "TR-32",
+    "TR-33",
+    "TR-46",
+    "TR-80"
+   ]
+  },
+  "tur-southeast": {
+   "iso3166_1": "TR",
+   "iso3166_2": [
+    "TR-02",
+    "TR-21",
+    "TR-27",
+    "TR-47",
+    "TR-56",
+    "TR-63",
+    "TR-72",
+    "TR-73",
+    "TR-79"
+   ]
+  },
+  "tur-west-black-sea": {
+   "iso3166_1": "TR",
+   "iso3166_2": [
+    "TR-05",
+    "TR-18",
+    "TR-19",
+    "TR-37",
+    "TR-55",
+    "TR-57",
+    "TR-60",
+    "TR-67",
+    "TR-74",
+    "TR-78"
+   ]
   },
   "twn-country": {
    "iso3166_1": "TW"
