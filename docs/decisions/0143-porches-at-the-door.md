@@ -192,5 +192,7 @@ Rows 1 and 2: a fence stood between the porch's posts and the door; the piece un
 
 - **The gap is as wide as the porch,** not as wide as a path to the street: a front fence beyond the porch stays whole.
 - **A porch in a road is left out,** not moved to another wall.
+- **Service lanes are not counted as road** for the porch. At Kaiapoi five porches still stand on a drawn road surface: four on service roads (1.5 to 8.5 m²) and one on a road of unknown class that also crosses its own building's footprint (the review agent's check on #348).
+- **Trees are not moved.** Seven tree trunks stand 0.1 to 0.5 m inside a porch at Kaiapoi.
 - **Default style:** counted from an existing table before the change, about 637 of 4,643 Kaiapoi doors change colour (14%). The default style was not rebuilt for this change.
 - **The colour difference is CIE76,** which is simple and overstates differences between saturated colours. 15 is a judgement, from the pictures.
