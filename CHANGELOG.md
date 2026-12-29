@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.260.3] — 2026-12-30
+- **Tree catalogue licences:** the 288 exported EZ-Tree models are now labelled `CC-BY-4.0`, with the credit "geometry generated with EZ-Tree (MIT); notice kept", matching their 3DGeo-Flora release. They were labelled `MIT`, which is the generator's licence. The licence text inside built products follows with the ADR 0149 credits.
+
 ## [0.260.2] — 2026-12-29
 
 - Documentation: the country and 3D building tables that four reference pages link to are now in the repository (`docs/reference/data/`). They had been left out, because git ignored every `data/` folder.
