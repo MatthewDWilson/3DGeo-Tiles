@@ -696,8 +696,10 @@ def test_a_flower_model_codes_a_tree_without_an_autumn(monkeypatch: pytest.Monke
 
     # the shipped library (library 1.23.0): the golden shower tree's racemes
     assert stage.FLOWER_PROFILES["cassia_fistula"] == "cassia-fistula"
+    # so are kānuka's and mānuka's white flowers (library 1.43.0)
+    trees = {"cassia_fistula", "kanuka", "kanuka_young", "manuka"}
     # the rest are small plants (heads and flowers on a flower node, their own profiles)
-    rest = {k: v for k, v in stage.FLOWER_PROFILES.items() if k != "cassia_fistula"}
+    rest = {k: v for k, v in stage.FLOWER_PROFILES.items() if k not in trees}
     assert all(v.startswith(("grass-", "shrub-")) for v in rest.values())
     monkeypatch.setattr(stage, "FLOWER_PROFILES", {"a": "ulmus", "b": "cassia-fistula"})
     assert stage._evergreen_flower_profile(["x", "a", "b"]) == "cassia-fistula"

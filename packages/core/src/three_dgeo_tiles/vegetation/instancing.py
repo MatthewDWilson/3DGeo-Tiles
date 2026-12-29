@@ -211,6 +211,8 @@ FLOWER_PREFIX = "flower_"
 FLOWER_KINDS: frozenset[str] = frozenset(
     {
         "cassia",
+        "kanuka",
+        "manuka",
         # the grass heads (grass_models), drawn in their windows
         "bluestem_little",
         "grass_rough",
@@ -1195,6 +1197,8 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
     "clump_models": ("bamboo", "cholla"),
     "tropical_models": ("coconut_palm", "frangipani"),
     "nz_models": ("pohutukawa_dome", "ohia"),
+    # kānuka and mānuka, for New Zealand's native scrub (V1-PLAN V3s)
+    "kunzea_models": ("kanuka", "kanuka_young", "manuka"),
     # the iconic species, after the M12 agent's sourced form reports (Forms_iconic)
     "emergent_models": ("ceiba_emergent", "dinizia_emergent", "dipteryx_emergent"),
     "stiltpalm_models": ("socratea_palm", "iriartea_palm"),
