@@ -1,0 +1,17 @@
+dataset_id,access,attribution,buildings_2026,land,licence_id,licence_url,licence_verified,note,url
+deu-lod2-laender,bulk 2x2 km ZIP tiles (opengeodata.lgl-bw.de); INSPIRE WFS,,6482992,Baden-Württemberg (BW),DL-DE-BY-2.0,,false,,https://opengeodata.lgl-bw.de/
+deu-lod2-laender,bulk 2x2 km tiles,Bayerische Vermessungsverwaltung – www.geodaten.bayern.de,10094553,Bayern (BY),CC-BY-4.0,https://www.geodaten.bayern.de/odd/m/3/html/nutzungsbedingungen.html,true,,https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=lod2
+deu-lod2-laender,bulk tiles via Atom feed (gdi.berlin.de),,641916,Berlin (BE),DL-DE-ZERO-2.0,,false,dl-de/zero stated in metadata per search snippet; record not opened,https://gdi.berlin.de/geonetwork/srv/api/records/3c7c49af-00a4-3bcd-bc00-20e7f0f1b7bf
+deu-lod2-laender,bulk 1x1 km ZIP tiles,,2404381,Brandenburg (BB),DL-DE-BY-2.0,,false,,https://data.geobasis-bb.de/geobasis/daten/3d_gebaeude/
+deu-lod2-laender,"two ZIPs (Bremen, Bremerhaven)",,331804,Bremen (HB),CC-BY-4.0,,false,Bremen 2024 HVD notice: open-data products under CC BY 4.0,https://gdi2.geo.bremen.de/
+deu-lod2-laender,one city-wide ZIP,,388729,Hamburg (HH),DL-DE-BY-2.0,,false,,https://daten-hamburg.de/
+deu-lod2-laender,26 county packages (gds.hessen.de),,5002701,Hessen (HE),DL-DE-BY-2.0,,false,third-party says LoD2 dl-de/by while ALKIS/DGM1 are dl-de/zero; check,https://gds.hessen.de/
+deu-lod2-laender,2x2 km ZIP tiles via Atom feed,,1332053,Mecklenburg-Vorpommern (MV),CC-BY-4.0,,false,,https://www.geodaten-mv.de/
+deu-lod2-laender,1x1 km tiles in object storage with STAC catalog; LoD1 too,,7324012,Niedersachsen (NI),CC-BY-4.0,,false,,https://ni-lod2.s3.eu-de.cloud-object-storage.appdomain.cloud/
+deu-lod2-laender,1x1 km GML tiles with JSON/XML index; OGC API Features + 3D Tiles,,11870213,Nordrhein-Westfalen (NW),DL-DE-ZERO-2.0,https://www.govdata.de/dl-de/zero-2-0,true,,https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/
+deu-lod2-laender,2x2 km GML tiles with Metalink and SHA-256,,3295692,Rheinland-Pfalz (RP),DL-DE-BY-2.0,,false,open.rlp.de lists dl-de/by-2-0 but also a cc-zero reference,https://geobasis-rlp.de/data/geb3dlo/
+deu-lod2-laender,six county packages,,738006,Saarland (SL),DL-DE-BY-2.0,,false,AdV page has no Open Data label for SL,https://geoportal.saarland.de/
+deu-lod2-laender,2x2 km ZIP tiles (UTM33),,2277103,Sachsen (SN),DL-DE-BY-2.0,,false,not listed on AdV page,https://www.landesvermessung.sachsen.de/
+deu-lod2-laender,four state-wide ZIPs (~10 GB each),,1772265,Sachsen-Anhalt (ST),DL-DE-BY-2.0,,false,,https://www.geodatenportal.sachsen-anhalt.de/
+deu-lod2-laender,"1x1 km tiles, mass download",,2334090,Schleswig-Holstein (SH),CC-BY-4.0,,false,AdV page has no Open Data label for SH,https://geodaten.schleswig-holstein.de/
+deu-lod2-laender,2x2 km ZIP tiles,,2333333,Thüringen (TH),DL-DE-BY-2.0,,false,,https://geoportal.geoportal-th.de/
