@@ -12,28 +12,26 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 
 | Item | Lead | State |
 |---|---|---|
-| V0 Housekeeping and baseline | `3dgeo-tiles` | Under way. Done: tree library 1.42.0 released, the seasons guide and the reference tables. To do: the baseline builds |
+| V0 Housekeeping and baseline | `3dgeo-tiles` | Under way. Done: tree library 1.42.0 released, its licence labels, the seasons guide and the reference tables. To do: the baseline builds |
 | V1 Defaults and one "detailed" preset | `3dgeo-tiles` | Not started |
 | V2 OpenStreetMap coverage, route flags, building parts | `procgen` | Not started |
 | V3 Build from an outline only | `3dgeo-tiles` | ADR 0141 is a draft (#260), to be updated for GEDTM30 |
-| V3s Species from land cover | `m12` | Not started. Its ADR comes first |
+| V3s Species from land cover | `m12` | ADR 0151 is approved (#331). Next: the code for the global route |
 | V3f Tree models fetched from 3DGeo-Flora | `3dgeo-tiles` | Designed (ADR 0149). The version of each building's style pack is recorded since 0.259.0 |
 | V4 New sites | `3dgeo-tiles` | Waits for V3, V3s, V5a and the bug fixes |
-| V5 Validation | `review` | Google Open Buildings heights are done. Scoring the Zurich and Luxembourg buildings can start |
-| V5a Output fields | `3dgeo-tiles` | Waits for the owner's yes to ADR 0150 |
+| V5 Validation | `review` | Google Open Buildings heights are done. Scoring the Zurich and Luxembourg buildings is under way (#332) |
+| V5a Output fields | `3dgeo-tiles` | ADR 0150 is approved. Each part comes as its own small PR |
 | V5b Provenance graph and its viewer | `3dgeo-tiles` | Waits for V5a. Its ADR comes first |
 | V6 Contract freeze | `3dgeo-tiles` | Waits for V1 to V5b |
-| V7 and V8 Zenodo: tree library, building styles | `m12`, `styles` | Wait for V6 |
+| V7 and V8 Zenodo: tree library, building styles | `m12`, `styles` | The records wait for V6. The freeze record of the style packs is under way (#330) |
 | V9 Release basics | `docs` | Under way. Done: this page and the guides. Next: the contributor guide and the release checklist |
 | V10 Web page | to be decided | Waits for V6 |
 
 ## Blocked
 
 Waiting for the owner:
-- **ADR 0150, the v1.0 output fields:** approval. It blocks V5a, and the single rebuild of the sites after it.
-- **LCDB, the New Zealand land cover database:** a key for the LRIS portal. It blocks only the New Zealand part of V3s.
-- **Citation file and AI-use statement:** the owner is drafting the authors, their order and the statement.
-- **Checkpoint R5, the EDDIE plugin:** approval ([#21](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/21)). It blocks nothing in the plan.
+- **LCDB, the New Zealand land cover database:** a key for the LRIS portal, expected on 5 January 2027. It blocks only the New Zealand part of V3s.
+- **Citation file and AI-use statement:** the owner is drafting the authors, their order and the statement. They block only those two parts of V9.
 
 ## Known problems
 
@@ -54,7 +52,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### M12, the EDDIE plugin and the tree library (`m12`)
 - **Leads:** V3s, V7.
-- **Under way:** #328, the licence labels of the EZ-Tree models.
+- **Under way:** #331, the design for species from land cover (ADR 0151).
+- **Later:** more testing and development of the EDDIE plugin, after the v1.0 work.
 
 ### Workstream H, street-level realism (`procgen`)
 - **Leads:** V2, and the building-front fixes in #327.
@@ -62,13 +61,16 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Workstream I, regional building styles (`styles`)
 - **Leads:** V8. Supports V3s with land cover mappings.
+- **Under way:** #330, the freeze record of the style packs.
 - **Parked:** #324, Indonesian style packs, and #272, porches and balconies in the building gallery. Both are for a later 0.x release.
 
 ### Review (`review`)
 - **Leads:** V5, and the fix for shared walls, thin storeys and wall tops.
+- **Under way:** #332, scoring buildings against official 3D buildings.
 
 ### Small plants (`flora`)
 - **Supports:** V3s (scrub, wetland and dune plants) and V3f (the generated models).
+- **Under way:** #333, kānuka and mānuka models.
 
 ### Documentation (`docs`)
 - **Leads:** V9.
@@ -80,7 +82,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 |---|---|
 | M0 to M9, proof of concept at Kaiapoi | Done 10 December 2026, approved by the owner (R4) |
 | M10 Quality and scale, M11 Service API | Done 14 December 2026 |
-| M12 EDDIE v5 plugin | Done 17 December 2026. Checkpoint R5 is open |
+| M12 EDDIE v5 plugin | Done 17 December 2026, approved by the owner (R5) |
 | Phase 2, workstreams H and I | Merged step by step since 17 December 2026. What is left is in the v1.0 plan |
 
 The results behind these are in the [status log](history/status-log.md).
