@@ -19,7 +19,7 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 | V3s Species from land cover | `m12` | ADR 0151 is approved (#331). Its first part, the land cover stage, is in review (#334) |
 | V3f Tree models fetched from 3DGeo-Flora | `3dgeo-tiles` | Designed (ADR 0149). The version of each building's style pack is recorded since 0.259.0 |
 | V4 New sites | `3dgeo-tiles` | Waits for V3, V3s, V5a and the bug fixes |
-| V5 Validation | `review` | Google Open Buildings heights are done. Scoring the Zurich and Luxembourg buildings is under way (#332) |
+| V5 Validation | `review` | Google Open Buildings heights are done. Zurich and Luxembourg buildings are scored (#332; table in [METHODS.md](METHODS.md), section 12). The terrain scoring script reproduces ADR 0097, corrects its Mamirauá figures, and scores GEDTM30 at both Amazon sites (#346). Next: the other LiDAR sites and the forest sites |
 | V5a Output fields | `3dgeo-tiles` | ADR 0150 is approved. Each part comes as its own small PR |
 | V5b Provenance graph and its viewer | `3dgeo-tiles` | Waits for V5a. Its ADR comes first |
 | V6 Contract freeze | `3dgeo-tiles` | Waits for V1 to V5b |
@@ -37,6 +37,7 @@ Waiting for the owner:
 
 The plan lists the bugs that must be fixed before the sites are rebuilt. The ones a user is most likely to see:
 - **Sites without LiDAR:** the ground can rise into very large buildings ([#321](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/321)), and template buildings have no doors, porches or balconies ([#322](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/322)).
+- **Plain block buildings:** a few stand far too tall, where the LiDAR points cover only a small part of the building ([#335](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/335)).
 - **Building fronts:** some porches cross fences or reach into roads, some doors are the colour of their wall, and some windows are cut off or drawn as stripes ([#327](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/327)).
 - **Railways:** tracks don't always join at junctions ([#301](https://github.com/MatthewDWilson/3DGeo-Tiles/pull/301)).
 
@@ -57,7 +58,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Workstream H, street-level realism (`procgen`)
 - **Leads:** V2, and the building-front fixes in #327.
-- **Under way:** the #327 fixes (ADR 0143 amendment): a porch keeps out of the carriageway, no fence runs through a porch, and a door too close in colour to its wall takes another. Kaiapoi, Canterbury pack, main against the change: doors closer than 15 to their wall 573 to 2 of 4,642; 96 fence lines cut (213 m); validator 0 errors and 0 warnings for both. Default products change (door colours), so it waits for the owner's look.
+- **Done (0.262.0):** #341, route flags (ADR 0152): roads, paths and railways that Overture flags as abandoned, under construction or indoor are left out. Kaiapoi: 13 of 1,196 segments, 833 m of 206.9 km; validator 0 errors and 0 warnings with the rule off and on.
+- **Done (0.265.0):** #348, the #327 fixes (ADR 0143 amendment): a porch keeps out of the carriageway, no fence runs through a porch, and a door too close in colour to its wall takes another. Kaiapoi, Canterbury pack, main against the change: doors closer than 15 to their wall 573 to 2 of 4,642; 96 fence lines cut (213 m); validator 0 errors and 0 warnings for both. Default products change (door colours).
 - **Parked:** #310, shrubs on open ground. It returns as part of V3s.
 
 ### Workstream I, regional building styles (`styles`)
@@ -67,11 +69,14 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Review (`review`)
 - **Leads:** V5, and the fix for shared walls, thin storeys and wall tops.
-- **Under way:** #332, scoring buildings against official 3D buildings.
+- **Done:** scoring buildings against official 3D models (#332). Built without the official buildings, version 0.260.2 has 96.8% of them at Zurich (median height difference +0.10 m) and 94.7% at Luxembourg (+0.34 m).
+- **Under way:** infinite heights for official buildings with ellipsoidal heights (#336), then shared walls, thin storeys and wall tops.
+- **Next:** block buildings that are too tall (#335), the terrain scoring script, and the forest sites, one at a time within 50 GB.
 
 ### Small plants (`flora`)
 - **Supports:** V3s (scrub, wetland and dune plants) and V3f (the generated models).
-- **Under way:** #333, kānuka and mānuka models.
+- **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
+- **Next:** the generated models as release files for 3DGeo-Flora (V3f; the digest is in, 0.262.1), then wetland plants.
 
 ### Documentation (`docs`)
 - **Leads:** V9.

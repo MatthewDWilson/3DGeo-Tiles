@@ -2628,13 +2628,13 @@
   },
   {
    "tag": "highway=construction",
-   "status": "partial",
+   "status": "not_drawn",
    "overture": {
     "type": "segment",
     "class": "unknown"
    },
    "layer": "transport",
-   "note": "Drawn as if it were in use. The project does not read Overture’s flag for this.",
+   "note": "Left out: Overture flags it as under construction (ADR 0152). A road built at one end keeps its built part.",
    "evidence": "overture docs"
   },
   {
@@ -5609,13 +5609,13 @@
   },
   {
    "tag": "railway=abandoned",
-   "status": "partial",
+   "status": "not_drawn",
    "overture": {
     "type": "segment",
     "class": "unknown (rail)"
    },
    "layer": "transport",
-   "note": "Drawn as if it were in use. The project does not read Overture’s flag for this.",
+   "note": "Left out: Overture flags it as abandoned, and the track is usually gone (ADR 0152).",
    "evidence": "overture docs"
   },
   {
@@ -5628,13 +5628,13 @@
   },
   {
    "tag": "railway=construction",
-   "status": "partial",
+   "status": "not_drawn",
    "overture": {
     "type": "segment",
     "class": "unknown (rail)"
    },
    "layer": "transport",
-   "note": "Drawn as if it were in use. The project does not read Overture’s flag for this.",
+   "note": "Left out: Overture flags it as under construction (ADR 0152).",
    "evidence": "overture docs"
   },
   {
@@ -5658,13 +5658,13 @@
   },
   {
    "tag": "railway=disused",
-   "status": "partial",
+   "status": "drawn",
    "overture": {
     "type": "segment",
     "class": "unknown (rail)"
    },
    "layer": "transport",
-   "note": "Drawn as if it were in use. The project does not read Overture’s flag for this.",
+   "note": "Drawn as track (bed, sleepers and rails), because the track is usually still there. Counted in the features QA (ADR 0152).",
    "evidence": "overture docs"
   },
   {
@@ -9181,8 +9181,8 @@
   },
   {
    "tags": "indoor, construction, abandoned, disused (roads and railways)",
-   "status": "not_read",
-   "note": "These parts are drawn as if they were outdoors and in use."
+   "status": "used",
+   "note": "Indoor, unbuilt and abandoned stretches are left out. A disused railway is drawn. A segment flagged only in its middle is kept whole (ADR 0152)."
   },
   {
    "tags": "width",

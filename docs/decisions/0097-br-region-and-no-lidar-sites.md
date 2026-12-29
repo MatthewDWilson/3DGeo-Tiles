@@ -195,6 +195,8 @@ The owner approved the follow-up above ("Ground share yes", hub #24, 2026-12-23 
 - **The open fill** of algorithms 4 and 5 (ground from open cells, filled under the forest) stays available as `open_fill: 1`. On both comparisons it was worse: Tapajós's clearings sit above the forest floor, and Mamirauá's only open ground is the sand bars at low water.
 - **Old locks:** a lock resolved before algorithm 6 has no `canopy_share` in its parameters and keeps the open fill, so it rebuilds byte for byte. To move a site to algorithm 6, re-resolve its modelled sources (`3dgeo-tiles acquire --only ...`).
 
+> **Corrected on 30 December 2026:** the Mamirauá figures in this amendment were measured against canopy, not ground. See the last amendment.
+
 **The fit** (`smooth(GLO-30 − k × smooth(CHM))` against the LiDAR ground, k from 0 to 1.5 in steps of 0.05):
 
 | Under forest | Best k | Error at k = 0.85: median / RMSE (m) |
@@ -285,3 +287,46 @@ Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evide
 - **Christchurch AOI:** neither the Heathcote nor the estuary is inside `aois/christchurch-central.geojson`, so they were not checked.
 - **Seeds:** the version bump changes the style reference `default@1.17.0`. That reference is part of every §5.10 seed, so every product built with the default style also gets new generated choices, such as facade colours and window variants. This is visible in the evidence, for example as one building's new facade.
 - **Fingerprints:** the style hash changes, so the transport, water, context, buildings, vegetation and tiles stages re-run for every default-style product. Prepare, features and terrain keep their fingerprints.
+
+## Amendment: the Mamirauá comparison was against canopy (v1.0 plan V5b, 2026-12-30)
+
+`scripts/evaluate/score_terrain.py` scores any terrain raster at any site. It first reproduced this ADR's figures for both sites exactly. Its check of the reference then showed that the Mamirauá figures were wrong.
+
+**The fault:** in INPE's file (`NP_T-1012.laz`, level L1A), class 2 is not ground. It holds the last return of every pulse: 19.4 million points whose average return number equals their average number of returns (1.39). Under forest, many last returns are in the canopy.
+- The "ground" heights spread over 18.7 m (p95 − p5, median) within a 30 m block of this floodplain. At Tapajós the figure is 1.3 m.
+
+**The correction:** the ground is filtered from the same last returns (PDAL's SMRF; settings in `filter_ground`). It spreads over 1.0 m within a block. As a check, its median differs from the lowest 2% of the last returns in the same blocks by 0.06 m (median of 2,335 blocks).
+
+| Under forest, candidate minus LiDAR ground: median / RMSE (m) | Published | Corrected |
+|---|---|---|
+| Mamirauá, GLO-30 uncorrected | not published | +17.34 / 17.58 |
+| Mamirauá, algorithm 6 (share 0.85) | −3.28 / 7.59 | **+4.89 / 6.07** |
+| Tapajós, GLO-30 uncorrected | not published | +17.83 / 17.56 |
+| Tapajós, algorithm 6 (share 0.85) | +3.14 / 5.40 | unchanged |
+
+**The share, fitted again** under forest, k from 0.60 to 1.60 in steps of 0.05, over all the LiDAR (it reaches past the built area, so the figures at 0.85 differ from the table above):
+
+| | Best k | RMSE at the best k | RMSE at 0.85 |
+|---|---|---|---|
+| Tapajós | 1.05 | 5.50 | 6.16 |
+| Mamirauá, with the 2.26 m datum shift | 1.15 | 4.89 | 6.68 |
+| Mamirauá, without the shift | 1.00 | 4.39 | 5.01 |
+| Mean of the two sites, with / without the shift | 1.10 / 1.00–1.05 | 5.30 / 4.95 | 6.42 / 5.58 |
+
+- **The sites agree.** The explanation above for their difference (canopy heights underestimated more at Tapajós) is no longer needed.
+- **0.85 takes off too little** at both sites, with or without the shift. A share of 1.05 is within 0.03 m of the best mean RMSE in both cases.
+- **The default stays 0.85 for now.** The share is decided in the v1.0 plan's V3 change that brings in GEDTM30, scored with this script against the filtered ground at both sites. The Amazon products then change once, not twice.
+- **The datum shift is still an assumption.** Its size is that of EGM2008 above the ellipsoid here (2.1 to 2.3 m over the site). Whether the file's heights are ellipsoidal could not be settled:
+  - The header gives a horizontal CRS and no height reference.
+  - Over the river, 60 m inside the banks, the LiDAR is at 35.26 m and GLO-30 at 33.50 m (medians). A difference of 1.76 m would suit ellipsoidal heights, but the river's level changes by metres with the season, and the two were measured at different times.
+  - No 30 m block of bare land lies more than 60 m from the water, so there is no steady surface to compare.
+  - Scores at Mamirauá are therefore given with and without the shift.
+
+**Held-out shares.** To compare the corrected model fairly with GEDTM30, each site is scored with the share fitted at the other one. The GEDTM30 brief (hub, 29 December 2026) gives 0.65 for Tapajós, which came from the wrong reference. These values replace it, on the same cells as the first table:
+
+| Under forest | Held-out share | Median / RMSE (m) |
+|---|---|---|
+| Tapajós | 1.15 (Mamirauá with the datum shift) | −1.95 / 5.15 |
+| Tapajós | 1.00 (Mamirauá without the shift) | +0.62 / 4.69 |
+| Mamirauá, with the datum shift | 1.05 (Tapajós) | +2.15 / 4.39 |
+| Mamirauá, without the shift | 1.05 (Tapajós) | −0.11 / 3.73 |

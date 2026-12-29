@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "che-mittelland",
- "version": "0.2.0",
+ "version": "0.2.1",
  "region": "che-mittelland",
  "name": "Mittelland, Basel and the northern lowlands, Switzerland",
  "description": "The Swiss plateau and its cities (Zurich, Bern, Basel, Lucerne, St. Gallen): rendered masonry houses and blocks under clay-tile gables, flat-roofed blocks and cubes since about 1960, and large hipped timber or half-timbered farmhouses in the countryside.",
@@ -11,7 +11,7 @@
   "measured": [
    "Roof colours of one Zurich product (2,027 sampled roofs, all building types together; survey source che-55), used for flat and grey roofs."
   ],
-  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by literature. All non-residential looks are judgement. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Ridge rise for unobserved buildings (library 0.39.0): Bernese and Emmental farmhouses carry very large hipped roofs at about 42-45 degrees over 16 m or more (CHE.md), so farm buildings may rise 9 m before the pitch is lowered; the value is the compiler's, from the survey's pitches and the looks' typical sizes."
+  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025). The survey has no statistics on roof form, roof or wall material or colour, so every look weight and material share here, and every colour before the photo check below, is judgement guided by literature. All non-residential looks are judgement. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Ridge rise for unobserved buildings (library 0.39.0): Bernese and Emmental farmhouses carry very large hipped roofs at about 42-45 degrees over 16 m or more (CHE.md), so farm buildings may rise 9 m before the pitch is lowered; the value is the compiler's, from the survey's pitches and the looks' typical sizes. Wall and roof colours of its own looks and of the national Swiss looks were checked against 40 Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/CHE-MITTELLAND.md)."
  },
  "looks": {
   "detached_house": [
@@ -838,16 +838,20 @@
      "material": "timber_board_vertical",
      "palette": [
       {
-       "colour": "#6b4f3a",
-       "weight": 0.5
+       "colour": "#54382a",
+       "weight": 0.4
       },
       {
-       "colour": "#8a6f55",
-       "weight": 0.25
+       "colour": "#6b4f3a",
+       "weight": 0.3
       },
       {
        "colour": "#4d4038",
-       "weight": 0.25
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a6f55",
+       "weight": 0.1
       }
      ]
     },
@@ -900,19 +904,23 @@
      "fallback_palette": [
       {
        "colour": "#8a4b38",
-       "weight": 0.4
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6a5c",
+       "weight": 0.3
       },
       {
        "colour": "#6e4a3c",
-       "weight": 0.25
+       "weight": 0.15
       },
       {
        "colour": "#5a5653",
-       "weight": 0.2
+       "weight": 0.12
       },
       {
        "colour": "#4d4038",
-       "weight": 0.15
+       "weight": 0.08
       }
      ],
      "eaves_m": 2.0
@@ -1002,19 +1010,23 @@
      "fallback_palette": [
       {
        "colour": "#8a4b38",
-       "weight": 0.4
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6a5c",
+       "weight": 0.3
       },
       {
        "colour": "#6e4a3c",
-       "weight": 0.25
+       "weight": 0.15
       },
       {
        "colour": "#5a5653",
-       "weight": 0.2
+       "weight": 0.12
       },
       {
        "colour": "#4d4038",
-       "weight": 0.15
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.8
@@ -1113,19 +1125,23 @@
      "fallback_palette": [
       {
        "colour": "#8a4b38",
-       "weight": 0.4
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a6a5c",
+       "weight": 0.3
       },
       {
        "colour": "#6e4a3c",
-       "weight": 0.25
+       "weight": 0.15
       },
       {
        "colour": "#5a5653",
-       "weight": 0.2
+       "weight": 0.12
       },
       {
        "colour": "#4d4038",
-       "weight": 0.15
+       "weight": 0.08
       }
      ],
      "eaves_m": 1.2

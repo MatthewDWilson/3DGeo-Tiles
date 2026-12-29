@@ -278,6 +278,9 @@ prepare:            # plan §6.2
 
 features:           # plan §6.3
   min_building_area_m2: 4.0
+  # Roads, paths and railways are left out where the map flags them as abandoned, not
+  # built yet or inside a building (ADR 0152). A disused railway is drawn. [] draws all.
+  leave_out_route_flags: [is_abandoned, is_indoor, is_under_construction]
 
 tiles:              # plan §5.6
   gpkg: false         # also write metadata/features.gpkg (build --gpkg)
@@ -291,6 +294,10 @@ citymodel:          # ADR 0053, ADR 0054: CityJSON 2.0 (+ CityGML 3.0) per level
   material_palette: null  # e.g. 192: at most this many colours per file (median cut), for ninja
   include_procedural: true  # procedural buildings, flagged procedural: true
   validity: true      # val3dity on every file; lod22_valid/lod12_valid attributes (option (a))
+
+landcover:          # ADR 0151: the land map for choosing plants; runs only with vegetation.species_from_land
+  res_m: 10.0       # cell size of the land map (WorldCover's own)
+  drafts: false     # true: also use mapping files marked draft (testing new sources)
 
 context:            # Phase 2 plan B1, ADR 0055: analysis only (3dgeo-tiles analyze-context)
   cell_m: 100.0           # analysis cells, aligned to the tiling grid's origin

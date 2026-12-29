@@ -1,0 +1,147 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""The land map (ADR 0151): mapping files, the fill order, and the stage's off switch."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+from pydantic import ValidationError
+
+from three_dgeo_tiles.landcover import landmap
+from three_dgeo_tiles.landcover import mapping as lcm
+from three_dgeo_tiles.landcover.stage import LandcoverStage, enabled
+from three_dgeo_tiles.pipeline.build import default_pipeline
+
+WC = lcm.load(lcm.MAPPINGS_DIR / "esa.worldcover_2021.yml")
+FT = lcm.load(lcm.MAPPINGS_DIR / "copernicus.cgls_lc100_forest_type_2019.yml")
+
+
+def _m(**kw: object) -> lcm.SourceMapping:
+    doc = {"source_id": "x", "source_version": "1", "author": "t", "date": "2026-12-30",
+           "status": "reviewed", "classes": {1: {"name": "a", "land": "forest"}}} | kw  # fmt: skip
+    return lcm.SourceMapping.model_validate(doc)
+
+
+def test_shipped_mappings_are_reviewed_and_cover_their_products() -> None:
+    found = lcm.shipped()
+    assert set(found) == {"esa.worldcover_2021", "copernicus.cgls_lc100_forest_type_2019"}
+    # every WorldCover class of the product user manual, and every forest type code
+    assert set(WC.classes) == {10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100}
+    assert set(FT.classes) == {0, 1, 2, 3, 4, 5}
+    assert FT.where_land == ("forest",)
+    # the shipped sources the context layer reads are the ones mapped
+    from three_dgeo_tiles.context import metrics
+
+    assert set(WC.classes) == set(metrics.WORLDCOVER)
+    assert set(FT.classes) == set(metrics.FOREST_TYPE)
+
+
+def test_mapping_rejects_unknown_values_and_misnamed_files(tmp_path: Path) -> None:
+    with pytest.raises(ValidationError):
+        _m(classes={1: {"name": "a", "land": "jungle"}})
+    with pytest.raises(ValidationError):
+        _m(classes={1: {"name": "a", "colour": "red"}})
+    with pytest.raises(ValidationError):
+        _m(nodata=1)
+    p = tmp_path / "wrong.yml"
+    p.write_text((lcm.MAPPINGS_DIR / "esa.worldcover_2021.yml").read_text(encoding="utf-8"))
+    with pytest.raises(ValueError, match="named after"):
+        lcm.load(p)
+
+
+def test_drafts_are_used_only_when_asked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "x.yml").write_text(
+        "source_id: x\nsource_version: '1'\nauthor: t\ndate: '2026-12-30'\nstatus: draft\n"
+        "classes:\n  1: {name: a, land: forest}\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(lcm, "MAPPINGS_DIR", tmp_path)
+    assert lcm.shipped() == {}
+    assert set(lcm.shipped(drafts=True)) == {"x"}
+
+
+def test_worldcover_sets_land_and_forest_type_only_leaf_in_forest() -> None:
+    wc = np.array([[10, 10, 30], [50, 0, 99]], dtype=np.uint8)  # 0 nodata, 99 unmapped
+    ft = np.array([[1, 4, 2], [2, 255, 5]], dtype=np.uint8)  # 100 m cells overrun the edge
+    lm = landmap.build([(FT, ft), (WC, wc)])
+    names = lm.at(np.array([0, 0, 0, 1, 1, 1]), np.array([0, 1, 2, 0, 1, 2]))
+    assert names["land"] == ["forest", "forest", "grassland", "built", "unknown", "unknown"]
+    # leaf type and habit only where the land is forest, never on the grassland or road
+    assert names["leaf_type"] == [
+        "needleleaf",
+        "broadleaf",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+    ]
+    assert names["leaf_habit"] == [
+        "evergreen",
+        "deciduous",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+    ]
+    # global data cannot say native or planted
+    assert set(names["origin"]) == {"unknown"}
+    assert lm.unmapped == {"esa.worldcover_2021": {99: 1}}
+    assert lm.filled["esa.worldcover_2021"]["land"] == 4
+    assert lm.filled["copernicus.cgls_lc100_forest_type_2019"]["leaf_type"] == 2
+
+
+def test_an_earlier_source_wins_and_a_later_one_fills_its_gaps() -> None:
+    local = _m(source_id="local", nodata=0, classes={
+        1: {"name": "native forest", "land": "forest", "origin": "native"},
+        2: {"name": "plantation", "land": "forest", "origin": "planted", "leaf_type": "needleleaf"},
+    })  # fmt: skip
+    g_local = np.array([[1, 2, 0]], dtype=np.int32)
+    g_wc = np.array([[30, 10, 40]], dtype=np.uint8)
+    g_ft = np.array([[2, 2, 2]], dtype=np.uint8)
+    lm = landmap.build([(local, g_local), (FT, g_ft), (WC, g_wc)])
+    n = lm.at(np.array([0, 0, 0]), np.array([0, 1, 2]))
+    assert n["land"] == ["forest", "forest", "cropland"]  # local beats WorldCover's grass
+    assert n["origin"] == ["native", "planted", "unknown"]
+    # the plantation keeps its own needleleaf; the native forest takes the forest type
+    assert n["leaf_type"] == ["broadleaf", "needleleaf", "unknown"]
+    assert n["leaf_habit"] == ["evergreen", "evergreen", "unknown"]
+
+
+def test_off_the_map_is_unknown_and_shares_add_up() -> None:
+    lm = landmap.build([(WC, np.array([[10, 30], [30, 30]], dtype=np.uint8))])
+    assert lm.at(np.array([-1, 5]), np.array([0, 0]))["land"] == ["unknown", "unknown"]
+    assert lm.shares()["land"] == {"forest": 0.25, "grassland": 0.75}
+
+
+def test_grids_must_share_a_shape() -> None:
+    with pytest.raises(ValueError, match="shape"):
+        landmap.build([(FT, np.zeros((2, 2), np.uint8)), (WC, np.zeros((3, 2), np.uint8))])
+    with pytest.raises(ValueError, match="no land cover"):
+        landmap.build([])
+
+
+def test_stage_is_off_by_default_and_fingerprints_nothing_extra(tmp_path: Path) -> None:
+    ctx = SimpleNamespace(config={"vegetation": {}})
+    stage = LandcoverStage()
+    assert not enabled(ctx)  # type: ignore[arg-type]
+    assert stage.extra_fingerprint(ctx) is None  # type: ignore[arg-type]
+    assert stage.run(ctx, {}, SimpleNamespace(path=tmp_path)) == {}  # type: ignore[arg-type]
+    assert list(tmp_path.iterdir()) == []
+    on = SimpleNamespace(config={"vegetation": {"species_from_land": True}})
+    fp = stage.extra_fingerprint(on)  # type: ignore[arg-type]
+    assert fp is not None and set(fp["mappings"]) == set(lcm.shipped())
+
+
+def test_landcover_is_upstream_of_no_stage_yet() -> None:
+    """PR 1 is QA only: no stage reads the map, so every product is unchanged."""
+    stages = default_pipeline().stages
+    names = [s.name for s in stages]
+    assert names.index("landcover") > names.index("prepare")
+    for s in stages:
+        assert "landcover" not in (
+            *s.upstream, *getattr(s, "optional_upstream", ()),
+            *getattr(s, "optional_upstream_outputs", {}),
+        )  # fmt: skip
