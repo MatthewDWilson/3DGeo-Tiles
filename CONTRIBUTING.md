@@ -49,12 +49,20 @@ CI runs the same checks and the viewer tests. A pull request is merged only when
 - **Leave the software version alone.** Every merged pull request gets a new one, but the number depends on the merge order, so a maintainer sets it.
 - **Never commit** downloaded data, build results, keys or large files.
 
-## Licences
+## Licence of your contribution
 
-- **Code** is AGPL-3.0-or-later, and so is what you contribute to it. New dependencies must be compatible with it.
-- **Building style packs** are CC BY 4.0.
+By sending in a contribution, you agree that:
+
+- your **code** is licensed under [AGPL-3.0-or-later](LICENSE), like the rest of the software;
+- your **building style packs** are licensed under CC BY 4.0;
+- the work is your own, or you have the right to contribute it under that licence.
+
+**If you don't agree, please don't contribute.** There is no separate agreement to sign, and you keep the copyright in your work.
+
+For material from others:
 - **Photographs** must be CC0, CC BY or public domain, with the author and source recorded.
-- **Sources:** write in your own words and link to the source. Don't copy text, tables or images from it.
+- **Dependencies** must have a licence that is compatible with the AGPL.
+- **Text, tables and images** from a source must not be copied. Write in your own words and link to the source.
 
 ## Who does what
 
