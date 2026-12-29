@@ -14,7 +14,7 @@ Whatever the overall licence is, keep the credits: `ATTRIBUTION.md` lists every 
 
 This is how we read the licences, not legal advice. How some of them combine with ODbL is still to be confirmed.
 
-# Sources with restricted licences
+## Sources with restricted licences
 
 Most data the pipeline reads (LINZ, OpenStreetMap, Overture, Copernicus, national
 mapping agencies) lets you use and share the output, with credit. Some data adds
@@ -37,7 +37,7 @@ An accepted product says so wherever a reader looks: the top of `ATTRIBUTION.md`
 first line of the viewer's attribution panel. Use it only on those terms. If it also holds
 OpenStreetMap or Overture data, its overall licence is private use only, so don't share it.
 
-## Declaring a licence the gate can't read
+### Declaring a licence the gate can't read
 
 Creative Commons ids (`CC-BY-NC-SA-4.0`, `CC BY-NC 4.0`) are read from the id. For any
 other licence text, declare what it restricts, on the source descriptor or the user
@@ -55,7 +55,7 @@ vegetation:
 Without `licence_terms`, free-text licences are treated as unrestricted, so check
 the terms of anything you add.
 
-## GUTI (urban tree species, non-commercial)
+### GUTI (urban tree species, non-commercial)
 
 The Global Urban Tree Inventory (Ossola et al. 2020, *Global Ecology and Biogeography*)
 lists the tree species recorded in 473 cities. It is **CC BY-NC 4.0**, so a product
