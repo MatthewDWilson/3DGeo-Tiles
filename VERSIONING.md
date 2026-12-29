@@ -10,7 +10,7 @@ Adopted for the first public release (0.1.0), following the policy of the sister
   - a bug fix that does not alter default products;
   - a new *opt-in* option (for example `vegetation.mid_canopy` while it is off by default);
   - diagnostics, tests, documentation, or a performance change with identical products.
-- **MINOR:** a change to default behaviour or products (geometry, colours, layer content, LOD rules), a change to the **output contract** (plan §5.4–5.6: tileset layout, GLB conventions, the metadata schema, feature IDs, the companion layer, the manifest), a new required input, or the removal of an option. Under semver's rule for `0.x`, a MINOR bump may break compatibility while the project is pre-1.0; that is expected. MINOR versions get a GitHub release.
+- **MINOR:** a change to default behaviour or products (geometry, colours, layer content, LOD rules), a change to the **output contract** (plan §5.4–5.6: tileset layout, GLB conventions, the metadata schema, feature IDs, the companion layer, the manifest), a new required input, or the removal of an option. Under semver's rule for `0.x`, a MINOR bump may break compatibility while the project is pre-1.0; that is expected.
 - **MAJOR (1.0.0):** reserved for the point at which the products have been validated against independent reference data across several regions, and the CLI, API and output contract are stable enough that users should expect breaking changes only at major versions. **Not yet reached.**
 
 ### The metadata schema has its own version
@@ -47,4 +47,4 @@ Earlier commits and milestone tags (`m1-done` … `m11-done`, `m10-exit`) are no
 1. Decide PATCH or MINOR with the rules above. The test is whether default products or the output contract change; when in doubt, choose MINOR.
 2. **Every merged PR bumps the version** (usually PATCH). Update all the places under "Where the version lives", and `CHANGELOG.md`, together in the PR's **final** commit, not when the branch starts, so parallel branches do not conflict.
 3. Give the version its own `CHANGELOG.md` entry (`## [0.1.1] — 2026-12-20`); `## [Unreleased]` collects work on branches not yet merged.
-4. Tag the merge commit (`git tag -a v0.1.1 -m ...`), so every version string can be traced to its code. Publish a GitHub release, with notes from the CHANGELOG entry, for MINOR versions only.
+4. Tag the merge commit (`git tag -a v0.1.1 -m ...`), so every version string can be traced to its code. Publish a GitHub release for every version, with notes from the CHANGELOG entry. [docs/RELEASING.md](docs/RELEASING.md) has the full checklist.
