@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.261.6] — 2026-12-30
+- **Luxembourg building styles checked against photographs** (V1 plan, styles; building style library 0.46.3): the three Luxembourg regional packs and the national looks they share were checked against 120 Wikimedia Commons photos, 40 a region. Render adds yellow ochre and pink or salmon across the country, the Minett's rows add coral, tan and oxblood, brick reads more orange and sandstone yellower. Slate roofs are unchanged. Palettes only; notes in `docs/reference/building-styles/photos/LUX-*.md`, and the freeze record shows the three packs as checked.
+
 ## [0.261.2] — 2026-12-30
 - **Swiss building styles checked against photographs** (V1 plan, styles; building style library 0.46.2): the seven Swiss regional packs and the national Swiss looks they share were checked against 280 Wikimedia Commons photos, 40 a region. Clay-tile roofs now lean to weathered brown, render adds yellow ochre, peach and pink (most strongly in Ticino, the Jura and Romandie), and old timber is lighter on its sunlit side in the Alps. Palettes only; notes in `docs/reference/building-styles/photos/CHE-*.md`, and the freeze record (`docs/reference/building-styles/freeze/`) shows the seven packs as checked.
 

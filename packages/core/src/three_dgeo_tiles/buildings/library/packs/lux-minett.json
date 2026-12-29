@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lux-minett",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "lux-minett",
  "name": "Minett (Red Lands) industrial south, Luxembourg",
  "description": "The steel towns along the French border: long rows of workers' and town houses in plain render or red brick with pale stone bands, slate mansards on the town houses and shop streets of 1900 to 1930, semi-detached pairs and company houses, the largest apartment buildings outside the capital, and brown tile beside the slate.",
  "evidence": {
   "survey": "docs/reference/building-styles/LUX.md",
   "confidence": "low",
-  "note": "The survey's confidence for this region is low: the row, brick and mansard looks rest on three photographs of Esch and one commune's rules (Kayl); the brick shares are its judgement. The class mix rests on statistics of completions (74% of dwellings completed in the canton 1992-2012 were flats). The survey's office row is empty, so commercial_midrise and tower are judgement throughout. No statistics on materials or colours exist for Luxembourg; era shares are from the national 2011 census and are not regional. Colours, windows, doors, porches, balconies and every non-residential look are the compiler's judgement, not yet checked by a person. Looks with a gutland- or moselle- id are copies of looks of the country's first pack, lux-gutland-eislek, and keep its ids. In no_lidar, half-hipped and complex roofs are counted as gable and mansards as hip. Written on 24 December 2026 without web requests, from the survey in the repository and the compiler's general knowledge. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "The survey's confidence for this region is low: the row, brick and mansard looks rest on three photographs of Esch and one commune's rules (Kayl); the brick shares are its judgement. The class mix rests on statistics of completions (74% of dwellings completed in the canton 1992-2012 were flats). The survey's office row is empty, so commercial_midrise and tower are judgement throughout. No statistics on materials or colours exist for Luxembourg; era shares are from the national 2011 census and are not regional. Windows, doors, porches, balconies and every non-residential look are the compiler's judgement, not yet checked by a person. Looks with a gutland- or moselle- id are copies of looks of the country's first pack, lux-gutland-eislek, and keep its ids. In no_lidar, half-hipped and complex roofs are counted as gable and mansards as hip. Written on 24 December 2026 without web requests, from the survey in the repository and the compiler's general knowledge. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of its own looks and of the national Luxembourg looks were checked against 40 Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/LUX-MINETT.md)."
  },
  "looks": {
   "detached_house": [
@@ -21,28 +21,44 @@
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#f1efe6",
-       "weight": 0.3
-      },
-      {
        "colour": "#e6dcc6",
-       "weight": 0.28
+       "weight": 0.2
       },
       {
-       "colour": "#d2c0a0",
-       "weight": 0.16
+       "colour": "#f1efe6",
+       "weight": 0.17
       },
       {
        "colour": "#e6d2a3",
-       "weight": 0.11
+       "weight": 0.12
+      },
+      {
+       "colour": "#cf9a80",
+       "weight": 0.12
+      },
+      {
+       "colour": "#d8bc84",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a28875",
+       "weight": 0.08
       },
       {
        "colour": "#cecbc3",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
-       "colour": "#b8a38a",
+       "colour": "#d2c0a0",
+       "weight": 0.06
+      },
+      {
+       "colour": "#96403a",
        "weight": 0.05
+      },
+      {
+       "colour": "#b9c6d8",
+       "weight": 0.04
       }
      ]
     },
@@ -224,16 +240,20 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#8e4a3c",
-       "weight": 0.5
+       "colour": "#9a5443",
+       "weight": 0.35
       },
       {
-       "colour": "#9a5443",
+       "colour": "#a65d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8e4a3c",
        "weight": 0.25
       },
       {
        "colour": "#7a3f34",
-       "weight": 0.25
+       "weight": 0.15
       }
      ]
     },
@@ -343,26 +363,30 @@
      "palette": [
       {
        "colour": "#f1efe6",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e6dcc6",
        "weight": 0.28
       },
       {
-       "colour": "#d2c0a0",
-       "weight": 0.16
+       "colour": "#e6dcc6",
+       "weight": 0.22
       },
       {
        "colour": "#e6d2a3",
-       "weight": 0.11
+       "weight": 0.12
+      },
+      {
+       "colour": "#d8bc84",
+       "weight": 0.12
+      },
+      {
+       "colour": "#cf9a80",
+       "weight": 0.12
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.09
       },
       {
        "colour": "#cecbc3",
-       "weight": 0.1
-      },
-      {
-       "colour": "#b8a38a",
        "weight": 0.05
       }
      ]
@@ -462,14 +486,10 @@
      "palette": [
       {
        "colour": "#e6dcc6",
-       "weight": 0.33
+       "weight": 0.2
       },
       {
        "colour": "#f1efe6",
-       "weight": 0.24
-      },
-      {
-       "colour": "#d2c0a0",
        "weight": 0.17
       },
       {
@@ -477,12 +497,32 @@
        "weight": 0.12
       },
       {
-       "colour": "#cecbc3",
-       "weight": 0.09
+       "colour": "#cf9a80",
+       "weight": 0.12
       },
       {
-       "colour": "#b8a38a",
+       "colour": "#d8bc84",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a28875",
+       "weight": 0.08
+      },
+      {
+       "colour": "#cecbc3",
+       "weight": 0.08
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.06
+      },
+      {
+       "colour": "#96403a",
        "weight": 0.05
+      },
+      {
+       "colour": "#b9c6d8",
+       "weight": 0.04
       }
      ]
     },
@@ -592,16 +632,20 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#8e4a3c",
-       "weight": 0.5
+       "colour": "#9a5443",
+       "weight": 0.35
       },
       {
-       "colour": "#9a5443",
+       "colour": "#a65d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8e4a3c",
        "weight": 0.25
       },
       {
        "colour": "#7a3f34",
-       "weight": 0.25
+       "weight": 0.15
       }
      ]
     },
@@ -739,14 +783,10 @@
      "palette": [
       {
        "colour": "#e6dcc6",
-       "weight": 0.33
+       "weight": 0.2
       },
       {
        "colour": "#f1efe6",
-       "weight": 0.24
-      },
-      {
-       "colour": "#d2c0a0",
        "weight": 0.17
       },
       {
@@ -754,12 +794,32 @@
        "weight": 0.12
       },
       {
-       "colour": "#cecbc3",
-       "weight": 0.09
+       "colour": "#cf9a80",
+       "weight": 0.12
       },
       {
-       "colour": "#b8a38a",
+       "colour": "#d8bc84",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a28875",
+       "weight": 0.08
+      },
+      {
+       "colour": "#cecbc3",
+       "weight": 0.08
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.06
+      },
+      {
+       "colour": "#96403a",
        "weight": 0.05
+      },
+      {
+       "colour": "#b9c6d8",
+       "weight": 0.04
       }
      ]
     },
@@ -869,15 +929,31 @@
      "palette": [
       {
        "colour": "#e6dcc6",
-       "weight": 0.45
-      },
-      {
-       "colour": "#f1efe6",
        "weight": 0.3
       },
       {
+       "colour": "#f1efe6",
+       "weight": 0.22
+      },
+      {
        "colour": "#e6d2a3",
-       "weight": 0.25
+       "weight": 0.16
+      },
+      {
+       "colour": "#d8bc84",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cecbc3",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cf9a80",
+       "weight": 0.06
+      },
+      {
+       "colour": "#c9a877",
+       "weight": 0.06
       }
      ]
     },
@@ -995,16 +1071,20 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#8e4a3c",
-       "weight": 0.5
+       "colour": "#9a5443",
+       "weight": 0.35
       },
       {
-       "colour": "#9a5443",
+       "colour": "#a65d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8e4a3c",
        "weight": 0.25
       },
       {
        "colour": "#7a3f34",
-       "weight": 0.25
+       "weight": 0.15
       }
      ]
     },
@@ -1199,23 +1279,31 @@
     "wall_palette": [
      {
       "colour": "#e6dcc6",
-      "weight": 0.38
+      "weight": 0.32
      },
      {
       "colour": "#f1efe6",
-      "weight": 0.25
+      "weight": 0.21
      },
      {
       "colour": "#cecbc3",
-      "weight": 0.19
+      "weight": 0.16
      },
      {
       "colour": "#d2c0a0",
-      "weight": 0.12
+      "weight": 0.1
      },
      {
       "colour": "#e6d2a3",
-      "weight": 0.06
+      "weight": 0.05
+     },
+     {
+      "colour": "#d8bc84",
+      "weight": 0.08
+     },
+     {
+      "colour": "#d9b2a6",
+      "weight": 0.08
      }
     ],
     "roof": {
@@ -1280,16 +1368,20 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#8e4a3c",
-       "weight": 0.5
+       "colour": "#9a5443",
+       "weight": 0.35
       },
       {
-       "colour": "#9a5443",
+       "colour": "#a65d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8e4a3c",
        "weight": 0.25
       },
       {
        "colour": "#7a3f34",
-       "weight": 0.25
+       "weight": 0.15
       }
      ]
     },
