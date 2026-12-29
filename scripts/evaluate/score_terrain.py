@@ -30,7 +30,10 @@ Candidates:
   at another site is the held-out test.
 
 The reference is ``--ground`` and ``--surface`` (rasters on one grid in the region's CRS), or
-``--laz`` with ``--laz-crs`` and ``--like``, gridded into ``--reference-dir``.
+``--laz`` with ``--laz-crs`` and ``--like``, gridded into ``--reference-dir``. With
+``--filter-ground LOW HIGH`` the files' own ground class is not trusted: the ground is
+filtered from the last returns between those two heights (PDAL's SMRF; about 7 minutes for
+41 M points).
 
 Usage (Tapajós)::
 
@@ -46,6 +49,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -237,6 +241,38 @@ def ground_spread(ground: np.ndarray, res: float) -> dict[str, float]:
     }
 
 
+def filter_ground(laz: list[Path], out: Path, low: float, high: float) -> Path:
+    """Ground points from the last returns of ``laz`` between ``low`` and ``high`` metres:
+    low noise out, then SMRF with a 40 m window, wide enough for closed forest."""
+    if out.exists():
+        return out
+    pipe = [
+        *[{"type": "readers.las", "filename": str(p)} for p in laz],
+        {"type": "filters.merge"},
+        {
+            "type": "filters.expression",
+            "expression": f"ReturnNumber == NumberOfReturns && Z > {low} && Z < {high}",
+        },
+        {"type": "filters.assign", "value": ["Classification = 0"]},
+        {"type": "filters.elm"},
+        {
+            "type": "filters.smrf",
+            "ignore": "Classification[7:7]",
+            "cell": 2.0,
+            "window": 40.0,
+            "slope": 0.15,
+            "threshold": 0.5,
+            "scalar": 1.0,
+        },
+        {"type": "filters.expression", "expression": "Classification == 2"},
+        {"type": "writers.las", "filename": str(out), "forward": "all"},
+    ]
+    spec = out.with_suffix(".json")
+    spec.write_text(json.dumps({"pipeline": pipe}), encoding="utf-8")
+    subprocess.run(["pdal", "pipeline", str(spec)], check=True)
+    return out
+
+
 def slope_deg(ground: np.ndarray, cell_m: float) -> np.ndarray:
     dy, dx = np.gradient(ground, cell_m)
     return np.degrees(np.arctan(np.hypot(dx, dy)))
@@ -294,6 +330,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--laz-crs", help="the files' horizontal CRS")
     ap.add_argument("--like", type=Path, help="a raster whose grid to use for --laz")
     ap.add_argument("--reference-dir", type=Path, help="where to keep the gridded LiDAR")
+    ap.add_argument("--filter-ground", type=float, nargs=2, metavar=("LOW", "HIGH"),
+                    help="filter the ground from last returns between these heights")  # fmt: skip
     ap.add_argument("--reference-shift-m", type=float, default=0.0,
                     help="subtracted from the LiDAR heights; scored without it too")  # fmt: skip
     ap.add_argument("--candidate", type=parse_candidate, action="append", default=[])
@@ -312,6 +350,13 @@ def main(argv: list[str] | None = None) -> int:
         args.ground, args.surface = tl.grid_lidar(
             args.laz, args.like, args.reference_dir, args.laz_crs, crs.horizontal_crs()
         )
+        if args.filter_ground:
+            own = args.reference_dir / "filtered"
+            own.mkdir(exist_ok=True)
+            points = filter_ground(args.laz, own / "ground.laz", *args.filter_ground)
+            args.ground, _ = tl.grid_lidar(
+                [points], args.like, own, args.laz_crs, crs.horizontal_crs()
+            )
     if not args.ground:
         ap.error("give --ground or --laz")
     if args.share and not (args.glo30 and args.canopy):
