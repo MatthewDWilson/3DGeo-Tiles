@@ -211,7 +211,7 @@ Ids from map data stay the same while the source keeps its id. Ids of trees and 
 | `dsm` | From the surface model | 0.6 (hedges 0.5) |
 | `overture` | From the map record's height or storeys | 0.4 (barriers 0.7) |
 | `official` | A published official 3D building | 1.0 |
-| `model` | Measured on modelled data, not on a survey. Used where there is no LiDAR | As if it had been surveyed |
+| `model` | Measured on modelled data, not on a survey. Used where there is no LiDAR. For a building this is unreliable: the modelled surface doesn't show buildings | As if it had been surveyed |
 | `procedural` | Estimated, because the data doesn't show the building | See the note |
 | `not_observed` | The data disagrees with the footprint, for example a building newer than the LiDAR | See the note |
 | `default` | A standard value: 6 m for a building, or the style's or model's height | 0.2–0.3 |
@@ -279,7 +279,8 @@ This column records what the style chose for each feature. Only keys that apply 
 
 | Key | Meaning |
 |---|---|
-| `pack`, `look`, `wall_material` | The pack, the look chosen from it, and its wall material |
+| `pack`, `pack_version` | The pack, and its version (from 0.259.0) |
+| `look`, `wall_material` | The look chosen from the pack, and its wall material |
 | `pack_by` | With `--style auto`: how the pack was found. `gss`, `subdivision`, `local`, `country`, `generic` or `none` |
 | `iso3166_1`, `iso3166_2`, `iso3166_2_local`, `gss` | With `--style auto`: the codes of the place |
 | `look_by`, `landmark_source`, `landmark_index`, `landmark_id` | The look was chosen because of what the building is, such as a castle |
