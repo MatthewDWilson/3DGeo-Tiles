@@ -1027,7 +1027,8 @@ class VegetationStage:
     # 14: seasonal palette, tree.season (ADR 0081)
     # 16: species weights (ADR 0091); 17: deciduous in every season; 18: time slider (0092)
     # 19: leaf-card gain, so detailed and far trees match (ADR 0101)
-    algorithm_version = "20"
+    # 21: trees keep off living streets too (review #305)
+    algorithm_version = "21"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",
@@ -1146,6 +1147,9 @@ class VegetationStage:
                 road["width_by_class"],
                 float(road["default_width_m"]),
                 clip=aoi.buffer(margin),
+                # living streets are left out of the layout's streets (ADR 0035), but a
+                # tree must not stand in one either (review #305)
+                also=frozenset({"living_street"}),
             )
         # The footprints of the buildings in the product (#39).
         comp = bldg.dir / "_companion.parquet"

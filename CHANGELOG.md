@@ -2,6 +2,38 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.251.0] — 2026-12-29
+
+- Nine Turkish regional building style packs (workstream I). Building style library 0.46.0:
+  - All 81 provinces in nine packs along the NUTS-1 regions, 269 new looks, from the `tur-country` looks recoloured and reweighted per region plus the regions' own looks (Ottoman timber houses, Cumalıkızık, Bodrum, Cappadocia, Safranbolu, the eastern Black Sea's stone-and-timber houses and serender granaries, earth-roofed plateau houses, Kars, Mardin and Diyarbakır).
+  - House storeys and apartment heights from TÜİK's 2021 Building and Dwelling Characteristics Survey province tables; wall and roof materials, roof forms and colours are judgement from planning rules and literature, not yet checked against photographs.
+  - `--style auto` now picks them by ISO 3166-2 province. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.250.0] — 2026-12-29
+- Fix: trees no longer stand in living streets. The vegetation stage's street surface left out `living_street`, like the layout's (ADR 0035), so 22 Kaiapoi trees stood 0.5 to 2.5 m inside one (review, #305). `street_surfaces` gains `also`, a set of minor classes to include, and the vegetation stage includes living streets at their own width. Vegetation `algorithm_version` 21.
+
+## [0.249.0] — 2026-12-29
+
+- Seven Mexican regional building style packs (workstream I). Building style library 0.45.0:
+  - All 32 states in seven packs, 223 new looks, weighted from each region's 2020 census microdata (dwelling class, wall and roof materials), plus the regions' own looks.
+  - The detached/row-house split, storeys, roof forms and most colours are judgement, not yet checked against photographs.
+  - `--style auto` now picks them by state. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.248.1] — 2026-12-29
+
+- Documentation: where to download the tree models that the season slider needs, and how to check them (`docs/seasons.md`). With them, anyone can now also lock the tree library after adding a model (`docs/EXTENDING.md`). No code or output changes.
+
+## [0.248.0] — 2026-12-29
+
+- Eight Japanese regional building style packs (workstream I). Building style library 0.44.0:
+  - All 47 prefectures in eight packs, 258 new looks, from the `jpn-country` looks recoloured, re-roofed and reweighted per region plus the regions' own looks.
+  - Storeys, structure and age from the 2023 Housing and Land Survey; stock roof and wall materials and colours are judgement, not yet checked against photographs.
+  - `--style auto` now picks them by prefecture. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.247.1] — 2026-12-29
+
+- Fix: the season slider shows long flowering seasons in full. It could not hold a window that starts or ends more than 127 days from the solstice, so pampas, toetoe, marram, little bluestem and several of the new shrubs lost their flowers or seed heads too early. Only the viewer changes: existing products need no rebuild.
+
 ## [0.247.0] — 2026-12-29
 
 - Fix: thin dark dashes no longer float above the first fifteen grass tufts in the viewer (tree library 1.39.0). Only their texture coordinates change. A product shows the fix once it is rebuilt.
