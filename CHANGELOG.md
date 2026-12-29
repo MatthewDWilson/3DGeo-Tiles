@@ -2,6 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.260.8] — 2026-12-30
+- **ADR 0151 (accepted): plant species from land cover** (V3s). It sets out:
+  - one land map per site, from its own `landcover` stage, with four properties (land, origin, leaf type, leaf habit), filled from a national source, mapped land use, the Copernicus forest type and WorldCover in that order;
+  - species mixes by ecoregion, then country, then biome;
+  - six steps for each tree, recorded as `species_source`;
+  - low plants from the same map;
+  - the switch `vegetation.species_from_land`, off until tested.
+
+  Approved by the owner on 29 December. No code yet.
+
 ## [0.260.7] — 2026-12-30
 
 - Docs: `CLAUDE.md` records the review, flora and docs agents, which the owner approved on 28 December (hub #65): their folders, data limits, work, labels and how replies reach them. No change to the pipeline or to any product.
