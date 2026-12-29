@@ -1,5 +1,5 @@
 {
- "_note": "Zelkova medium (Japanese zelkova, Zelkova serrata, mature street/park tree, mostly the vase cultivars 'Green Vase' and 'Village Green'; also Z. carpinifolia and Z. sinica): EZ-Tree 'Ash Medium' scaled to real metres (H about 20 units), a short trunk (3 units, clear bole about 0.19 H) splitting into nine steep limbs (19 deg from the trunk) that fan out into an elm-like vase with a broad, rounded top; level-2/3 branches at 30/42 deg with low gnarl so no thin bare tips poke out; a slight downward force arches the outer twigs. Leaf cards true scale (size 0.28: a 0.25 m spray card at 18 m, about 4-5 leaves across, drawn leaf 5-6 cm). H/W 1.41 (2-98%), 1.13 (extent). 18,844 triangles. Seed 12345.",
+ "_note": "Zelkova medium (Japanese zelkova, Zelkova serrata, mature street/park tree, mostly the vase cultivars 'Green Vase' and 'Village Green'; also Z. carpinifolia and Z. sinica): EZ-Tree 'Ash Medium' scaled to real metres (H about 20 units). Batch A rework (29 Dec, v2): trunk and limbs unchanged from v1 (3-unit trunk, nine steep limbs at 19 deg, same level-0/1 sections, so the vase and its limbs are the same); branch triangles freed (level-2/3 sections 5/3 -> 2/1, trunk/limb segments 8/5 -> 6/3) and spent on leaves: 5 level-2 branches per limb and 5 twigs per branch (was 4 and 3), 9 cards per twig, new card leaf_zelkova.png (RBGE E00576473 herbarium shoot, 0.307 m true) at size 0.46 = 0.307 x 1.5 (the +50% limit), sizeVariance 0.15. H/W 1.48 (2-98%), 1.11 (extent). 18,984 triangles (branches 4,584, leaves 14,400). Corrected cover 0.60 (row envelope), 0.51 (+-0.5 m hull): BELOW the 0.85 target, see notes-v2.md. Seed 12345. v3 (29 Dec): same branches as v2; card leaf_zelkova_L.png (Naturalis L.3986576, CC0, 0.38 m true) at size 0.57 = 0.38 x 1.5 (the +50% limit), 9 cards per twig. 18,984 triangles (4,584 + 14,400). Corrected cover 0.76 (row envelope), 0.66 (+-0.5 m hull): below 0.85, see notes-v2.md v3 addendum.",
  "branch": {
   "levels": 3,
   "length": {
@@ -20,8 +20,8 @@
   },
   "children": {
    "0": 9,
-   "1": 4,
-   "2": 3
+   "1": 5,
+   "2": 5
   },
   "radius": {
    "0": 0.4
@@ -49,20 +49,20 @@
   "sections": {
    "0": 6,
    "1": 8,
-   "2": 5,
-   "3": 3
+   "2": 2,
+   "3": 1
   },
   "segments": {
-   "0": 8,
-   "1": 5,
+   "0": 6,
+   "1": 3,
    "2": 3,
    "3": 3
   }
  },
  "leaves": {
-  "count": 13,
-  "size": 0.28,
-  "sizeVariance": 0.25,
+  "count": 9,
+  "size": 0.57,
+  "sizeVariance": 0.15,
   "angle": 50,
   "start": 0
  }

@@ -2,9 +2,68 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.248.2] — 2026-12-29
+## [0.259.0] — 2026-12-29
 
-- Documentation: how building style packs work, from choosing a pack to the details drawn on a building (`docs/METHODS.md` section 5.8b). The vegetation catalogue lists every model of the tree library in one table, generated from files in the repository, and its coverage table is up to date.
+- Each building's `style_choices` records `pack_version` next to `pack`: the version of the style pack it was drawn from, so a tile can be traced to the exact pack (ADR 0149, approved by the owner on hub #65). Buildings `algorithm_version` 27.
+
+## [0.258.1] — 2026-12-29
+
+- Docs: ADR 0149, the plant library in 3DGeo-Flora and model provenance in the product (accepted; the owner approved the output-contract fields and the early release on 28 December). Exported tree models and their textures are released from MatthewDWilson/3DGeo-Flora under CC BY 4.0. The lock records the library release and its digest, and each tree is to record its model's version and digest. No code changes yet.
+
+## [0.258.0] — 2026-12-29
+
+- **Tree library 1.41.0, part 1: batch D,** 12 new models for persimmon, Norfolk Island hibiscus, ipê and pink poui, paper mulberry, *Angophora* and Chinese toon. The persimmon has autumn colour and fruit, and the ipê a dry-season bare spell. Taxa 1.30.0 adds 41 synonym fixes, and phenology profiles go to 1.9.0.
+- **Tree library 1.41.0, part 2: the batch A rework.** Zelkova, pagoda tree, golden rain tree, Lawson cypress, camphor laurel and avocado get fuller crowns, with new herbarium leaf cards (CC0) drawn at most 50% over true size, within the same budgets. Cover rises to 0.86–0.93 on nine of those models, and to 0.76–0.80 on the zelkova, camphor and avocado mediums.
+- `library_build.py` applies `foliage_normals` as the stage does. The exported models' default licence string now points to the texture credits.
+
+## [0.257.0] — 2026-12-29
+
+- Garden shrubs change with the seasons and look fuller on their own (tree library 1.40.0):
+  - The two roses, the two hydrangeas and the guelder rose take autumn colours and drop to bare twigs in the season slider.
+  - Fourteen shrubs no longer show a smooth dark core when they stand alone. They cost 100 to 306 triangles more each, up to 1,278.
+  - In the slider, a shrub's leaves fall in pieces of about 6 cm, not a tree's 25 cm (`leaf_piece_m` in the plant's profile; phenology profiles 1.8.0). Trees are drawn as before.
+  - No product places shrubs yet. Seasonal products list the new autumn dates in their table of profiles.
+
+## [0.256.1] — 2026-12-29
+
+- Building style library 0.46.1: the South-East Türkiye pack (`tur-southeast` 0.1.1) now includes the Diyarbakır basalt courtyard house that 0.251.0 named but left out.
+
+## [0.256.0] — 2026-12-29
+
+- Street objects in the wrong place (ADR 0112 amendment; the review agent's issue #305; opt-in keys only): give-way and stop signs and traffic signals never stand in a carriageway (they move back along their own road, else outwards, and are left out when no place is clear); a rule lamp moves to the road side of a footpath; a bus shelter across the edge of a raised footpath moves off it when a clear place is within 3 m; kerbside cars and parking strips keep 6 m clear of joining streets and bus stops (`corner_clear_m`, `stop_clear_m`, `stop_reach_m`, `corner_skip_classes`). Kaiapoi: signs and signals in a road 21 to 0, lamps in the middle third of a footpath 46 to 2, 828 m of 6,256 m of parking strip kept clear. Default products are unchanged.
+
+## [0.255.0] — 2026-12-29
+
+- Gable ends without window rows above the eaves (workstream H, ADR 0146; asked for by the Phase 2 agent after the Basel test): with a style pack, the wall above the eaves of a gable end is plain in the textured near tiles, so a large gable no longer reads as a stepped pyramid and a house's gable no longer shows a piece of window in its apex. Each wall face has its own eaves, and no window row reaches above them; a steep gable that is more than half the wall's height keeps its windows (the owner's direction). Drawing only; default products are unchanged. Builds with a pack rebuild the buildings stage once.
+
+## [0.254.0] — 2026-12-29
+
+- Plinth band, follow-up (ADR 0148 amendment; the review agent's points, asked for as its own change by the owner on hub #65): the band stops at the door as it is drawn on its wall (its real place and width, a glass double door included) and runs up to 8 cm from it, instead of leaving 0.5 m each side of the mapped door edge; a door on a wall without window bays gets its gap too. Only builds with a style pack whose looks have a base change (their buildings rebuild once). (To get its own version at merge, after the doors change.)
+
+## [0.253.0] — 2026-12-29
+
+- Doors and porches, the owner's corrections (ADR 0143 amendment, hub #65): in textured near tiles the door is drawn on its wall face instead of the mapped footprint edge, in the middle of a window bay, and takes that window's place: on a punched front the bay's ground storey is plain wall, and on a glazed (commercial or office) front the door is a glass double door in the glazing's tones. A canopy, porch or veranda is centred on its door, and a porch or veranda stands on an even number of evenly spaced posts, so the door is in the exact middle of the centre gap. A canopy or porch has its underside at most 0.9 m above the door's head, measured from the door's own foot, never above the ground storey's head. **The door change reaches every product, the default style included:** the buildings stage rebuilds once and near building tiles change. Stage QA gains `doors`.
+
+## [0.252.0] — 2026-12-29
+
+- Fix: at sites without LiDAR, building heights no longer come from noise. A 30 m surface model and canopy heights can't show a building, but whatever they held counted as a measured height, and those heights then fed the neighbours' heights: at a no-LiDAR site, most buildings were under 2.5 m (docs: Emmendingen, median 1.8 m; Basel auto, 51% of the French and German side). With `unobserved: {mode: procedural}`, a building measured only on a modelled surface is now rebuilt like an unobserved one, from LiDAR neighbours, the pack's storeys or the 6 m default, and modelled heights are never used as neighbours. Under `mode: drop` the measured value is kept rather than losing the building. QA gains `heights` (median and the share under 2.5 m). Buildings `algorithm_version` 27.
+
+## [0.251.0] — 2026-12-29
+
+- Nine Turkish regional building style packs (workstream I). Building style library 0.46.0:
+  - All 81 provinces in nine packs along the NUTS-1 regions, 269 new looks, from the `tur-country` looks recoloured and reweighted per region plus the regions' own looks (Ottoman timber houses, Cumalıkızık, Bodrum, Cappadocia, Safranbolu, the eastern Black Sea's stone-and-timber houses and serender granaries, earth-roofed plateau houses, Kars, Mardin and Diyarbakır).
+  - House storeys and apartment heights from TÜİK's 2021 Building and Dwelling Characteristics Survey province tables; wall and roof materials, roof forms and colours are judgement from planning rules and literature, not yet checked against photographs.
+  - `--style auto` now picks them by ISO 3166-2 province. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
+
+## [0.250.0] — 2026-12-29
+- Fix: trees no longer stand in living streets. The vegetation stage's street surface left out `living_street`, like the layout's (ADR 0035), so 22 Kaiapoi trees stood 0.5 to 2.5 m inside one (review, #305). `street_surfaces` gains `also`, a set of minor classes to include, and the vegetation stage includes living streets at their own width. Vegetation `algorithm_version` 21.
+
+## [0.249.0] — 2026-12-29
+
+- Seven Mexican regional building style packs (workstream I). Building style library 0.45.0:
+  - All 32 states in seven packs, 223 new looks, weighted from each region's 2020 census microdata (dwelling class, wall and roof materials), plus the regions' own looks.
+  - The detached/row-house split, storeys, roof forms and most colours are judgement, not yet checked against photographs.
+  - `--style auto` now picks them by state. Packs stay opt-in; builds change only with `--style auto` or one of these packs.
 
 ## [0.248.1] — 2026-12-29
 

@@ -238,6 +238,13 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **There is no dropped kerb.** Where a footpath crosses a road it ends in a full-height face.
 - **Footpaths by rule,** where none is mapped, were named in ADR 0112 as a later decision and are not built.
 
+### Objects that stood in the wrong place (PR #307, 29 December 2026)
+
+The review agent's audit of Kaiapoi (issue #305) counted objects against the roads and paths. Fixed: signs and signals in a road (21 to 0), rule lamps in the middle third of a footpath (46 to 2), kerbside cars and parking bays within 6 m of a joining street or a bus stop (27 cars to 0; 828 m of strip kept clear). The rules and the full table are in ADR 0112, amendment of 29 December 2026.
+
+- **Still wrong:** 4 of 5 bus shelters stand across the edge of a raised footpath (a pad follows); 14 kerbside cars stand across mapped driveways; 4 signals and 1 give-way sign are left out because no place near them is clear.
+- **Lesson:** a count of objects against surfaces finds what pictures miss. The first fix for signs left out 6 of 17 signals, and the first fix for shelters moved one onto a cycle rack; both were found by counting, not by looking.
+
 ## Parked cars in car parks
 
 ### What it does
@@ -747,6 +754,7 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Finding (central Christchurch):** 24 of 142 buildings with the Uruguay pack, 3 with the Canterbury pack; about 1% on the buildings layer. The band gives house walls a foot and separates them from the ground.
 - **Limitation:** a base taller than a quarter storey is drawn a quarter storey high, so a ground floor in another colour (about 80 looks) is not shown yet.
 - **Limitation:** flat colour; the base's material is not drawn. On sloping ground the band is partly buried uphill.
+- **Finding (the review agent, after the doors moved into window bays):** the band's gap was taken from the mapped door edge, so on about half of Kaiapoi's banded houses it was no longer at the door. The band now takes the door's drawn place and width and runs up to its frame. A door on a wall without window bays gets its gap too.
 
 - **Plain parapets (ADR 0138, merged 0.229.0):** the parapet renderer draws a plain upstand with a 5 cm coping in the trim tone; nothing uses it until the stage change (the Phase 2 agent's PR #280) and a pack ask for it.
 ### Eaves soffit and fascia (ADR 0147)
@@ -757,13 +765,32 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Limitation:** the colour is the default trim tone off the wall colour, not a look's own trim colour.
 - **Limitation:** near tiles only; no gutters.
 
+### Gable ends (ADR 0146)
+
+- **What it does:** with a style pack, the wall above the eaves of a gable end is plain. Before, the window rows continued up into the gable and were cut by the roof line.
+- **Finding (Kaiapoi, Canterbury pack):** 2,937 of 4,642 buildings have a gable end that changed; 49,228 m² of wall became plain. On houses the piece of window in the apex is gone. On large buildings the rows that shrank towards the ridge are gone.
+- **Finding:** cutting exactly at the eaves left slit windows where the eaves fell inside a window row. The cut now goes on a storey line.
+- **Finding (the owner's review):** moving the cut up to the next storey line kept rows whose windows reached above the eaves, on 1,752 buildings. The cut is now at or below the eaves, so no window is above them. This leaves a large plain area on a gable end, which the owner judged realistic.
+- **Finding (the review agent's check):** where a gable covers only part of a wall, the plain area ended at the gable's edge and sliced a window there (570 walls at Kaiapoi). It now ends upright beside a window or on a bay line.
+- **Finding:** a steep gable that is more than half the wall's height holds real storeys. It keeps its windows (189 of 16,024 gables at Kaiapoi).
+- **Finding (the review agent's check):** in a gable kept by the exception, the roof line still cut 495 windows. A window that the wall does not wholly hold is now left out, and none is cut.
+- **Finding (the review agent's check):** a cut put new corners on the edges of the triangles beside it. Tiles round positions to about 1.6 cm, so those edges opened as hairline cracks (1,781 on 1,216 buildings at Kaiapoi). The edges beside a cut are now split at its corners, and no new crack is left.
+- **Limitation:** the cost at Kaiapoi is +9% on the buildings layer (22.8 MB to 24.8 MB), +1.7% on the whole product and +13% building triangles over all detail levels; the heaviest tile is unchanged. A wall under a single slope is plain above its low end.
+- **Limitation:** default products are unchanged; the rule is on only with a style pack.
+
 ### Porches at the door (ADR 0143)
 
 - **What it does:** where a style pack's look names a canopy, porch, veranda or arcade, the building gets one on its door face: a flat slab, on posts or piers except for a canopy.
 - **Finding (Christchurch 500 m, Canterbury pack):** 49 of 105 buildings got one, for 586 triangles in all. Verandas on posts read clearly from the street; canopies read as a shelter over the door.
 - **Finding (the owner's direction, hub #65, 28 December 2026):** the style packs often ask for a canopy across the whole face, which drew canopies of 15 to 38 m. A canopy or porch is now held to the entrance area (at most 4.5 m and 60% of its face) and a veranda to a house front (12 m); only an arcade runs the whole face.
 - **Limitation:** 50 buildings got none because their door edge is on a wall shared with a neighbour. Making the porch smaller where a neighbour is in the way rescued only 3. The cause is door placement on enclosed units, which is outside this work.
-- **Limitation:** a canopy hangs under the storey head, so on a tall ground storey it sits well above the door.
+- **Finding:** hung under the storey head, a canopy sat well above the door on a tall ground storey. A first correction to 0.3 m over the door was too low (the owner, 28 December 2026). A canopy or porch now has its underside at most 0.9 m over the door's head (0.6 m also read as low); verandas and arcades keep to the storey head.
+- **Finding (the owner, 28 December 2026):** doors were drawn over the facade texture's windows, and on the mapped footprint edge, up to 0.5 m from a measured wall. The door now goes on its wall face. At Christchurch 135 of 136 doors are on the wall. This is in the door drawing, so it reaches every product.
+- **Finding (the owner's second look):** a plain panel of wall behind the door read as painted over the windows. A real building has no window where its door is. The door now stands in the middle of a window bay and takes the window's place: plain wall on a punched front, a glass double door on a glazed front.
+- **Finding (the owner):** a veranda post could stand in front of the door, and moving posts aside left the door off-centre between them. A porch is now centred on its door with an even number of evenly spaced posts.
+- **Finding:** an untextured part beside a textured wall needs the texture's tone as linear light, or it comes out too light (the first glass doors did).
+- **Limitation:** a glass door's head does not line up with the glazing's transom. A veranda on a door away from the middle of its wall is shorter than before.
+- **Limitation:** the door's height is one value per style, so the canopy can be a little high or low over a real door.
 - **Limitation:** before and after sizes are not comparable between two builds, because the building reconstruction itself varies slightly from run to run.
 
 ## Cross-cutting limitations

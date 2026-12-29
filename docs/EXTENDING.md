@@ -169,10 +169,11 @@ Small plants are written in Python, and their leaf and flower pictures are usual
    - Add `"size": "tall"` for a shrub over 1 m, or a grass of about 1.8 m or more. It marks plants to keep back from streets and junctions.
    - A flowering form has `variant_of` and an empty `species` list.
 5. **Make a low version of a shrub over 300 triangles.** The generator makes `<name>_low` for every shrub that isn't named as an exception in `LOW`. If yours has 300 triangles or fewer, add it to the exceptions. Otherwise register the low version as well, and describe it with `low_of` and an empty `species` list. It may have at most 300 triangles.
-6. **Update the library's version, changelog and lock,** as for trees.
-7. **Run the tests** `test_grass_models.py`, `test_shrub_models.py`, `test_phenology.py`, `test_groundcover.py`, `test_taxa.py` and `test_tree_library.py`.
+6. **Give a shrub that loses its leaves its bare twigs:** `wood` in its `SHRUBS` entry, and an entry in `WOOD` for how the twigs look. Its profile also needs `colours`, the autumn days (`colour_start`, `peak`, `fall_end`, `leafout`) and `leaf_piece_m`, the size of the pieces its leaves fall in. Copy `hydrangea`.
+7. **Update the library's version, changelog and lock,** as for trees.
+8. **Run the tests** `test_grass_models.py`, `test_shrub_models.py`, `test_phenology.py`, `test_season_windows.py`, `test_groundcover.py`, `test_taxa.py` and `test_tree_library.py`.
 
-**Look at it in the real viewer,** not only in a drawing. Dark leaf backs and stalks that vanish at a distance show up only there.
+**Look at it in the real viewer,** not only in a drawing. Dark leaf backs and stalks that vanish at a distance show up only there. Look at a shrub standing alone, too: in a crowd, its neighbours hide a dark centre. Three settings help: `back_from` (back faces for the upper leaves), `core_rough` (an uneven centre) and `flower_in` (flowers set further in).
 
 **To see it in a build,** use a style with a `groundcover` section that names the plant for a kind of land. No shipped style has one. [ADR 0135](decisions/0135-grass-tufts-on-open-ground.md) and `styles/schema.json` describe the section. Name the plain form there; `flowering_share` brings in the flowering one. Shrubs aren't placed in any build yet.
 

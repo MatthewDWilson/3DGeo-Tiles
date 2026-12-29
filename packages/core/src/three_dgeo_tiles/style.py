@@ -190,6 +190,16 @@ class Style:
         return None if pack is None or pack["id"] == AUTO_PACK else str(pack["id"])
 
     @property
+    def pack_version(self) -> str | None:
+        """The version of :attr:`pack_id`'s pack, which each building records with the
+        pack's name (ADR 0149), or None without a pack."""
+        pid = self.pack_id
+        if pid is None:
+            return None
+        version = building_pack(pid).get("version")  # synthetic test packs may lack one
+        return None if version is None else str(version)
+
+    @property
     def pack_auto(self) -> bool:
         """Whether each building takes the pack of where it stands (P2-57, ADR 0144)."""
         return (self.doc["building"].get("pack") or {}).get("id") == AUTO_PACK

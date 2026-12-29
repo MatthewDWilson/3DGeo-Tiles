@@ -84,3 +84,5 @@ Three sites built without and with `"signals": {"setback_m": 0.5}`, on the style
 - **The model as a style key only:** rejected for the reason above; it would also need every style to be copied per country.
 - **A country field in the style:** the style profiles do carry a `country`, but a build may use any style in any region, so the region is the reliable source.
 - **Poles at every arm of every signalled junction, ignoring the direction tags:** would double up where each approach is already mapped.
+
+**Note, 29 December 2026:** the rule that keeps signals out of the wrong place (PR #307) is recorded in ADR 0112, amendment of 29 December 2026.
