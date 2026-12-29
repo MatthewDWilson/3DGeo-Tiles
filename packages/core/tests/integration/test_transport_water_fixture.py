@@ -285,6 +285,10 @@ def test_publish_writes_product_qa_and_pointer(built: dict[str, Any], tmp_path: 
     product, report = publish(built["ctx"], built["res"], out, validate=_validator())
     assert product == out / "kaiapoi-small" / built["res"]["tiles"].fp[:16]
     assert read_latest(out / "kaiapoi-small") == product.name
+    # ADR 0150 part 1: the labels name the published product, not the partial folder
+    extras = json.loads((product / "tileset.json").read_text(encoding="utf-8"))["asset"]["extras"]
+    assert extras["product_id"] == product.name
+    assert extras["licence"] and extras["software_version"]
     for rel in (
         "tileset.json",
         "manifest.json",
