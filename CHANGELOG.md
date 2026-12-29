@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.260.5] — 2026-12-30
+
+- **Building scores (V5a of the v1.0 plan):** `scripts/evaluate/score_buildings.py` compares a product's buildings with an official 3D building model that the product did not use: share found, extra buildings, height and roof error, by size and by how each was made. First results, without the official buildings: 96.8% found at Zurich and 94.7% at Luxembourg, with median height differences of +0.10 m and +0.34 m (`docs/METHODS.md` section 12). No change to the pipeline or to any product.
+
 ## [0.260.4] — 2026-12-30
 
 - Docs: the v1.0 plan (`docs/V1-PLAN.md`), rewritten from the owner's v1.0 work plan and the agents' replies, and approved by the owner (hub #65, 29 December): build from an outline (GEDTM30, datums, the source catalogue), species and low plants from land cover, models fetched from 3DGeo-Flora, one combined change to the output fields, a provenance graph with a viewer, validation (building and terrain scoring, forest sites, the input-removal experiment), then more 0.x releases and `v1.0-rc.1`. ADR 0150 (accepted): the v1.0 output fields in one change.

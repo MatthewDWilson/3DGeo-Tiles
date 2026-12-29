@@ -709,6 +709,12 @@ The owner approved a separate agent for plants under about 3 m on agent hub #65 
 - **Open item: the reset date.** Probably 1 January 2027; the human will confirm it from Settings → Billing.
 - **Trimmed workflow: not used.** The human said no on dev issue 50 (2026-12-12): the repository will be public by then. Branch `ci-trim-after-reset` stays unmerged.
 
+## Validation and review (agent `review`; from 2026-12-28)
+
+Reviews the street-level PRs before the owner's look, and leads validation in the v1.0 plan (`docs/V1-PLAN.md`, V5). Label `review`.
+
+- **Building scores (V5a; PR #332, 0.260.5):** `scripts/evaluate/score_buildings.py` scores a product's buildings against official models it did not use. Version 0.260.2 built without the official buildings: Zurich 4,827 of 4,985 found (96.8%), median height difference +0.10 m; Luxembourg 4,959 of 5,235 (94.7%), +0.34 m. Both builds: validator 0 errors, QA pass. Table and known fault in `docs/METHODS.md` section 12.
+
 ## Review dev issue 50 (2026-12-12): decisions
 - **Proceed.** The human checked all four sites, Zurich included.
 - **dev PR 48:** tile names `ch-lv95-q` approved; neutral manifest anchor names approved (§5.4 change, own PR); Zurich roof colours and the PROJ/REFRAME height difference documented as input-data limitations (ADR 0040); building sources as a pipeline option, with official 3D buildings first and OSM buildings they lack still included, several sources allowed.
