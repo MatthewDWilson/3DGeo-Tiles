@@ -14116,6 +14116,482 @@
    "status": "own",
    "seed": 7,
    "height_m": 18
+  },
+  "diospyros_medium": {
+   "genus": "Diospyros",
+   "family": "Ebenaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "textures": [
+    "bark_diospyros.png",
+    "leaf_diospyros.png"
+   ],
+   "species": [
+    "Diospyros",
+    "Diospyros kaki",
+    "Diospyros lotus",
+    "Diospyros virginiana"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides diospyros_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Diospyros_kaki",
+    "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html",
+    "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=1122",
+    "https://plants.ces.ncsu.edu/plants/diospyros-kaki/",
+    "https://commons.wikimedia.org/wiki/File:Diospyros_kaki_-_Villa_Taranto_(Verbania)_-_DSC03774.JPG",
+    "https://bioportal.naturalis.nl/specimen/L.2667106"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 19992,
+    "triangles_parts": {
+     "branches": 6672,
+     "leaves": 12600,
+     "fruit_persimmon": 720
+    },
+    "cover_row": 0.87,
+    "cover_hull": 0.7,
+    "height_m": 9
+   },
+   "added_in": "1.42.0"
+  },
+  "diospyros_small": {
+   "genus": "Diospyros",
+   "family": "Ebenaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "textures": [
+    "bark_diospyros.png",
+    "leaf_diospyros.png"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides diospyros_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Diospyros_kaki",
+    "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html",
+    "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=1122",
+    "https://plants.ces.ncsu.edu/plants/diospyros-kaki/",
+    "https://commons.wikimedia.org/wiki/File:Diospyros_kaki_-_Villa_Taranto_(Verbania)_-_DSC03774.JPG",
+    "https://bioportal.naturalis.nl/specimen/L.2667106"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 11520,
+    "triangles_parts": {
+     "branches": 3744,
+     "leaves": 7776
+    },
+    "cover_row": 0.96,
+    "cover_hull": 0.71,
+    "height_m": 4.5
+   },
+   "added_in": "1.42.0"
+  },
+  "lagunaria_medium": {
+   "genus": "Lagunaria",
+   "family": "Malvaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "textures": [
+    "bark_lagunaria.png",
+    "leaf_lagunaria.png"
+   ],
+   "species": [
+    "Lagunaria",
+    "Lagunaria patersonia"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides lagunaria_medium.json",
+   "references": [
+    "https://vicflora.rbg.vic.gov.au/flora/taxon/8d3817af-11d8-4c2b-ac2f-c1183cbd6e26",
+    "https://en.wikipedia.org/wiki/Lagunaria",
+    "https://anpsa.org.au/?p=8829",
+    "https://landscapeplants.aub.edu.lb/Plants/PlantProfile/25f0f46a-b9d8-47de-8b84-53ecd21176c6",
+    "https://nzor.org.nz/names/fd4fb63b-412b-4c9a-bd35-6946f5d5f9e0",
+    "https://data.rbge.org.uk/herb/E00788842",
+    "https://selectree.calpoly.edu/tree-detail/lagunaria-patersonia"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 18480,
+    "triangles_parts": {
+     "branches": 3360,
+     "leaves": 15120
+    },
+    "cover_row": 0.86,
+    "cover_hull": 0.69,
+    "height_m": 12,
+    "w_over_h_core": 0.48,
+    "w_over_h_full": 0.63
+   },
+   "added_in": "1.42.0"
+  },
+  "lagunaria_small": {
+   "genus": "Lagunaria",
+   "family": "Malvaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "textures": [
+    "bark_lagunaria.png",
+    "leaf_lagunaria.png"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides lagunaria_small.json",
+   "references": [
+    "https://vicflora.rbg.vic.gov.au/flora/taxon/8d3817af-11d8-4c2b-ac2f-c1183cbd6e26",
+    "https://en.wikipedia.org/wiki/Lagunaria",
+    "https://anpsa.org.au/?p=8829",
+    "https://landscapeplants.aub.edu.lb/Plants/PlantProfile/25f0f46a-b9d8-47de-8b84-53ecd21176c6",
+    "https://nzor.org.nz/names/fd4fb63b-412b-4c9a-bd35-6946f5d5f9e0",
+    "https://data.rbge.org.uk/herb/E00788842",
+    "https://selectree.calpoly.edu/tree-detail/lagunaria-patersonia"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "_measured": {
+    "triangles": 10160,
+    "triangles_parts": {
+     "branches": 3120,
+     "leaves": 7040
+    },
+    "cover_row": 0.94,
+    "cover_hull": 0.66,
+    "height_m": 5,
+    "w_over_h_core": 0.46,
+    "w_over_h_full": 0.63
+   },
+   "added_in": "1.42.0"
+  },
+  "handroanthus_medium": {
+   "genus": "Handroanthus",
+   "family": "Bignoniaceae",
+   "form": "flame_tree",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "textures": [
+    "bark_handroanthus.png",
+    "leaf_handroanthus.png"
+   ],
+   "species": [
+    "Handroanthus",
+    "Tabebuia",
+    "Tabebuia rosea",
+    "Handroanthus heptaphyllus",
+    "Tabebuia pentaphylla",
+    "Handroanthus serratifolius",
+    "Handroanthus albus",
+    "Handroanthus ochraceus",
+    "Handroanthus guayacan",
+    "Tabebuia pallida",
+    "Tabebuia roseoalba"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides handroanthus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Tabebuia_rosea",
+    "https://en.wikipedia.org/wiki/Handroanthus_heptaphyllus",
+    "https://en.wikipedia.org/wiki/Handroanthus_impetiginosus",
+    "https://en.wikipedia.org/wiki/Handroanthus_chrysanthus",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3171",
+    "https://landscapeplants.aub.edu.lb/Plants/GetPDF/bae39478-cfaa-4ae4-b958-0b0e726085a1",
+    "https://commons.wikimedia.org/wiki/File:Ip%C3%AA-roxo_(do_tupi_%27yp%C3%A9),_Handroanthus_heptaphyllus_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tabebuia_heptaphylla_(Bras%C3%ADlia).jpg",
+    "https://commons.wikimedia.org/wiki/File:Handroanthus_chrysanthus_333230273.jpg",
+    "https://data.rbge.org.uk/herb/E01423200"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "added_in": "1.42.0"
+  },
+  "handroanthus_small": {
+   "genus": "Handroanthus",
+   "family": "Bignoniaceae",
+   "form": "flame_tree",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "textures": [
+    "bark_handroanthus.png",
+    "leaf_handroanthus.png"
+   ],
+   "species": [
+    "Handroanthus chrysanthus",
+    "Handroanthus impetiginosus",
+    "Tabebuia aurea",
+    "Handroanthus chrysotrichus",
+    "Handroanthus umbellatus",
+    "Tabebuia heterophylla"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides handroanthus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Tabebuia_rosea",
+    "https://en.wikipedia.org/wiki/Handroanthus_heptaphyllus",
+    "https://en.wikipedia.org/wiki/Handroanthus_impetiginosus",
+    "https://en.wikipedia.org/wiki/Handroanthus_chrysanthus",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3171",
+    "https://landscapeplants.aub.edu.lb/Plants/GetPDF/bae39478-cfaa-4ae4-b958-0b0e726085a1",
+    "https://commons.wikimedia.org/wiki/File:Ip%C3%AA-roxo_(do_tupi_%27yp%C3%A9),_Handroanthus_heptaphyllus_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tabebuia_heptaphylla_(Bras%C3%ADlia).jpg",
+    "https://commons.wikimedia.org/wiki/File:Handroanthus_chrysanthus_333230273.jpg",
+    "https://data.rbge.org.uk/herb/E01423200"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "added_in": "1.42.0"
+  },
+  "broussonetia_medium": {
+   "genus": "Broussonetia",
+   "family": "Moraceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "textures": [
+    "bark_broussonetia.png",
+    "leaf_broussonetia.png"
+   ],
+   "species": [
+    "Broussonetia",
+    "Broussonetia papyrifera"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides broussonetia_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Broussonetia_papyrifera",
+    "https://www.treesandshrubsonline.org/articles/broussonetia/broussonetia-papyrifera",
+    "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=340",
+    "https://data.rbge.org.uk/herb/E00849023",
+    "https://www.inaturalist.org/observations/99555760"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "added_in": "1.42.0"
+  },
+  "broussonetia_small": {
+   "genus": "Broussonetia",
+   "family": "Moraceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "textures": [
+    "bark_broussonetia.png",
+    "leaf_broussonetia.png"
+   ],
+   "species": [
+    "Broussonetia kazinoki",
+    "Broussonetia monoica",
+    "Broussonetia kaempferi"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides broussonetia_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Broussonetia_papyrifera",
+    "https://www.treesandshrubsonline.org/articles/broussonetia/broussonetia-papyrifera",
+    "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=340",
+    "https://data.rbge.org.uk/herb/E00849023",
+    "https://www.inaturalist.org/observations/99555760"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "added_in": "1.42.0"
+  },
+  "angophora_medium": {
+   "genus": "Angophora",
+   "family": "Myrtaceae",
+   "form": "eucalypt_open",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "textures": [
+    "bark_angophora.png",
+    "leaf_angophora.png"
+   ],
+   "species": [
+    "Angophora",
+    "Angophora costata",
+    "Angophora floribunda"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides angophora_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Angophora_costata",
+    "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Angophora~costata",
+    "https://anbg.gov.au/gnp/gnp8/ango-cos.html",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/613",
+    "https://commons.wikimedia.org/wiki/File:Starr-090317-4918-Angophora_costata-bark-Kahakapao_Reservoir_Haleakala_Ranch-Maui_(24652788570).jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-100503-5848-Angophora_costata-trunk_bark_and_canopy-Flume_Rd_Waikamoi-Maui_(24919312502).jpg",
+    "https://www.gbif.org/occurrence/2514402587"
+   ],
+   "added_in": "1.42.0"
+  },
+  "angophora_small": {
+   "genus": "Angophora",
+   "family": "Myrtaceae",
+   "form": "eucalypt_open",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "textures": [
+    "bark_angophora_hispida.png",
+    "leaf_angophora_hispida.png"
+   ],
+   "species": [
+    "Angophora hispida"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides angophora_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Angophora_hispida",
+    "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Angophora~hispida",
+    "https://anbg.gov.au/gnp/gnp6/ang-hisp.html",
+    "https://www.inaturalist.org/observations/413477814",
+    "https://www.inaturalist.org/observations/411662815",
+    "https://www.gbif.org/occurrence/3893114566",
+    "https://www.gbif.org/occurrence/3893111609"
+   ],
+   "added_in": "1.42.0"
+  },
+  "toona_medium": {
+   "genus": "Toona",
+   "family": "Meliaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "textures": [
+    "bark_toona.png",
+    "leaf_toona.png"
+   ],
+   "species": [
+    "Toona",
+    "Toona sinensis"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides toona_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Toona_sinensis",
+    "https://www.treesandshrubsonline.org/articles/toona/toona-sinensis/",
+    "https://www.vdberk.co.uk/trees/toona-sinensis/",
+    "https://commons.wikimedia.org/wiki/File:Toona_sinensis_-_Kunming_Botanical_Garden_-_DSC02813.JPG",
+    "https://commons.wikimedia.org/wiki/File:Toona_sinensis_-_Quarryhill_Botanical_Garden_-_DSC03563.JPG",
+    "https://commons.wikimedia.org/wiki/File:Toona_sinensis_di_Paninggahan,_Kabupaten_Solok_150826.jpg",
+    "https://data.rbge.org.uk/herb/E00751304"
+   ],
+   "added_in": "1.42.0"
+  },
+  "toona_small": {
+   "genus": "Toona",
+   "family": "Meliaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "textures": [
+    "bark_toona.png",
+    "leaf_toona.png"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides toona_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Toona_sinensis",
+    "https://www.treesandshrubsonline.org/articles/toona/toona-sinensis/",
+    "https://www.vdberk.co.uk/trees/toona-sinensis/",
+    "https://commons.wikimedia.org/wiki/File:Toona_sinensis_-_Kunming_Botanical_Garden_-_DSC02813.JPG",
+    "https://commons.wikimedia.org/wiki/File:Toona_sinensis_-_Quarryhill_Botanical_Garden_-_DSC03563.JPG",
+    "https://commons.wikimedia.org/wiki/File:Toona_sinensis_di_Paninggahan,_Kabupaten_Solok_150826.jpg",
+    "https://data.rbge.org.uk/herb/E00751304"
+   ],
+   "added_in": "1.42.0"
   }
  }
 }

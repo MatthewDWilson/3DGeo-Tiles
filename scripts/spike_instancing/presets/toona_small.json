@@ -1,0 +1,73 @@
+{
+ "_note": "Chinese toon (Toona sinensis), a young street tree, exported at 38.6 model units and used at about 6 m: EZ-Tree 'Ash Medium' in deciduous growth mode: a straight pole trunk (radius 0.8) clear for about 0.36 H, 7 steep limbs (28 deg, length 9) from 35% of the trunk with 5 branches and 3 twigs each, light geometry (4x4, 2x3, 1x3): a narrow, upright crown (leaf-extent W/H 0.46, core 0.35), as in young trees ('rather angular, sparse upright habit', TSO; 'narrow, upright', Adelaide). 11 leaf cards per twig (the upper part of a pinnate leaf) at 1.5 units, spread 50 deg (0.23 m at 6 m: true scale; leaflets drawn about 10 cm against 8-15 cm). Seed 12345: 12,000 triangles (2,784 branches + 9,216 leaves); corrected side-view cover 0.93 (row envelope), 0.66 (+-0.5 m hull). Batch D, ADR 0111.",
+ "type": "deciduous",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 22,
+   "1": 9,
+   "2": 4,
+   "3": 2
+  },
+  "start": {
+   "1": 0.35,
+   "2": 0.3,
+   "3": 0.3
+  },
+  "angle": {
+   "1": 28,
+   "2": 40,
+   "3": 40
+  },
+  "children": {
+   "0": 7,
+   "1": 5,
+   "2": 3
+  },
+  "gnarliness": {
+   "0": 0.04,
+   "1": 0.12,
+   "2": 0.15,
+   "3": 0.1
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.015
+  },
+  "radius": {
+   "0": 0.8,
+   "1": 0.6,
+   "2": 0.6,
+   "3": 0.6
+  },
+  "sections": {
+   "0": 6,
+   "1": 4,
+   "2": 2,
+   "3": 1
+  },
+  "segments": {
+   "0": 6,
+   "1": 4,
+   "2": 3,
+   "3": 3
+  }
+ },
+ "leaves": {
+  "count": 11,
+  "size": 1.5,
+  "angle": 50,
+  "start": 0.2,
+  "sizeVariance": 0.25
+ }
+}
