@@ -2987,7 +2987,10 @@ Results from version 0.260.2, both sites built without their official buildings 
 | Official minus LiDAR surface, median | −0.16 m | −0.46 m |
 
 - **Large errors:** 194 buildings at Zurich and 55 at Luxembourg are more than 1 m off in height. Where only one of the two disagrees with the LiDAR surface by more than 1 m, it is ours 65 and 21 times, and the official model 70 and 15 times. One building of ours at each site among those is a full LiDAR roof (LoD2.2). The others are simpler fallback shapes.
-- **Known fault:** a plain block (LoD1) takes its height from the points classed as building. Where those cover only a small, tall part of the footprint, the whole block gets that height. 46 buildings at Zurich and 71 at Luxembourg stand more than 3 m above the median LiDAR surface in their footprint.
+- **Plain blocks (LoD1), since corrected:** the tables above are from products built before the check of section 5.4 (#335). A block then took its height from the building points even where they covered only a small, tall part of the footprint. With the check, over the plain blocks that match an official building:
+  - Zurich: the mean height error goes from 3.94 to 2.96 m, and the blocks more than 3 m too tall from 40 to 25.
+  - Luxembourg: 2.01 to 1.11 m, and 12 to 5.
+  - Blocks more than 3 m too low stay at 6 and 2.
 - **Code:** `scripts/evaluate/score_buildings.py`; tests in `packages/core/tests/unit/test_score_buildings.py`.
 
 #### Terrain scored against LiDAR ground
