@@ -763,7 +763,13 @@ The companion document for building styles is `reference/building-styles/FINDING
 - **Finding (Christchurch 500 m, Canterbury pack):** 49 of 105 buildings got one, for 586 triangles in all. Verandas on posts read clearly from the street; canopies read as a shelter over the door.
 - **Finding (the owner's direction, hub #65, 28 December 2026):** the style packs often ask for a canopy across the whole face, which drew canopies of 15 to 38 m. A canopy or porch is now held to the entrance area (at most 4.5 m and 60% of its face) and a veranda to a house front (12 m); only an arcade runs the whole face.
 - **Limitation:** 50 buildings got none because their door edge is on a wall shared with a neighbour. Making the porch smaller where a neighbour is in the way rescued only 3. The cause is door placement on enclosed units, which is outside this work.
-- **Limitation:** a canopy hangs under the storey head, so on a tall ground storey it sits well above the door.
+- **Finding:** hung under the storey head, a canopy sat well above the door on a tall ground storey. A first correction to 0.3 m over the door was too low (the owner, 28 December 2026). A canopy or porch now has its underside at most 0.9 m over the door's head (0.6 m also read as low); verandas and arcades keep to the storey head.
+- **Finding (the owner, 28 December 2026):** doors were drawn over the facade texture's windows, and on the mapped footprint edge, up to 0.5 m from a measured wall. The door now goes on its wall face. At Christchurch 135 of 136 doors are on the wall. This is in the door drawing, so it reaches every product.
+- **Finding (the owner's second look):** a plain panel of wall behind the door read as painted over the windows. A real building has no window where its door is. The door now stands in the middle of a window bay and takes the window's place: plain wall on a punched front, a glass double door on a glazed front.
+- **Finding (the owner):** a veranda post could stand in front of the door, and moving posts aside left the door off-centre between them. A porch is now centred on its door with an even number of evenly spaced posts.
+- **Finding:** an untextured part beside a textured wall needs the texture's tone as linear light, or it comes out too light (the first glass doors did).
+- **Limitation:** a glass door's head does not line up with the glazing's transom. A veranda on a door away from the middle of its wall is shorter than before.
+- **Limitation:** the door's height is one value per style, so the canopy can be a little high or low over a real door.
 - **Limitation:** before and after sizes are not comparable between two builds, because the building reconstruction itself varies slightly from run to run.
 
 ## Cross-cutting limitations

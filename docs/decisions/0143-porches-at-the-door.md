@@ -66,12 +66,98 @@ branch (with, the entrance limits of point 6 included). Validator: 0 errors, 0 w
   viewer from sampled ground heights. Row 1 is a veranda on posts, held to 12 m; rows 2 to 4
   are canopies over the door.
 
+## Amendment, 28 December 2026: the door replaces a window, the porch is centred on it
+
+The owner looked at the porch pictures on hub #65 three times on 28 December 2026 and
+asked for corrections each time:
+
+- **01:52 and 03:46 UTC:** doors sat on top of windows; a door could look detached
+  from its building; a veranda post stood in front of a door; a first attempt at
+  lowering canopies (0.3 m over the door) was too low.
+- **11:52 UTC, on the first correction** (a plain panel of wall behind the door, and
+  posts moved aside): "the wall now looks painted on over the windows, then the door
+  added. In reality there wouldn't be a window there. As these are commercial or
+  office type buildings, using a double glass door would also be appropriate";
+  and "the door needs to be centred in the gap between [the posts]. That means an
+  even number of poles are needed, to give an odd number of gaps."
+
+The method changed, not its settings:
+
+1. **The door goes on the wall.** The door of issue #31 is drawn on the mapped
+   footprint's edge. A measured wall can stand up to 0.5 m from that edge, so the door
+   could float in front of the wall or sink into it. In textured near tiles the door
+   is now drawn on the wall face that the facade fit finds for the door's edge (the
+   face rule of ADR 0139), 6 cm proud of it. Where no face with bays is found, the
+   door stays on the footprint edge as before; the stage's QA counts both (`doors`).
+2. **The door takes the place of a window.** It stands in the middle of the window
+   bay that holds the middle of its edge, so it is never half over a window.
+   - **Punched fronts** (houses, and the default): that bay's ground storey is drawn
+     again as plain wall, with the wall's own texture and colour, 2 cm proud. The
+     window is gone, as if it had never been there.
+   - **Glazed fronts** (commercial and office): the door is a glass double door,
+     1.8 m by 2.2 m, two framed leaves in the tones of the glazing beside it, with
+     its meeting stiles on the bay's middle mullion.
+   - **Cladding and stands:** the door stands in the bay as it is.
+   - **On the wall's own shape** (the review agent's check on Kaiapoi's measured
+     houses): a wall can be low, stepped or sloping at its top, so the plain bay is
+     cut from the face's own triangles, and a door that would stick out of the wall
+     in its own bay moves to the nearest bay of the face where it fits. Where none
+     fits, the door keeps the old placement.
+   - Rejected: the plain surround of the first correction (0.45 m each side of the
+     door), which read as painted over the windows and cut the ones beside it.
+3. **A porch is centred on its door, on an even number of posts.** A canopy, porch
+   or veranda reaches equally far to each side of the door's middle, and a porch or
+   veranda stands on an even number of evenly spaced posts. So the door is in the
+   exact middle of the centre gap, which is at least the door and 0.3 m each side
+   wide. Near an end of the face the porch is narrower, not off-centre. An arcade
+   runs the whole face; its piers are spaced out from the door the same way.
+   - Rejected: moving a blocking post aside, and an even row with one post more or
+     fewer (the first correction). Both cleared the door but did not centre it.
+4. **Canopy height.** A canopy or porch has its underside at most 0.9 m above the
+   door's head and never above the ground storey's head, the first version's rule.
+   The height is measured from the door's own foot, not the wall's lowest point
+   (the review agent's reading). Tried and rejected: 0.3 m (the owner: too low) and
+   0.6 m (still read as low in the pictures). Verandas and arcades keep to the
+   storey head.
+
+**This changes every product, not only those with a style pack.** Points 1 and 2 are
+in the door drawing, and every shipped style, the default included, draws doors on a
+facade texture. The buildings fingerprint gains `door` (the renderer's version) for
+such styles, so every product's buildings stage rebuilds once and its near building
+tiles change. The owner asked for the fix in general terms, and it was put to him as
+a change to all products before the merge. Points 3 and 4 are `PORCH_VERSION` "6" and
+reach only builds with a style pack that has porches.
+
+**Not changed:** the far tiles, the untextured writer, which edge the door is on, and
+the building's mesh, table and city model.
+
+**Results** (central Christchurch, 500 m, Canterbury pack, built on the development
+workstation on 28 December 2026; `docs/evidence/street-realism/porches/doors-corrected.jpg`,
+through the real viewer from in front of each door, left 0.224.0, right corrected):
+
+- **Doors:** 135 of 136 buildings with a door have it in a bay of their wall; one has
+  no bay at its door edge and keeps the old placement.
+- **Porches:** 48 drawn (45 canopies, 3 verandas), 10 posts, 560 triangles. One
+  fewer than before: a porch that cannot be centred on its door with room for the
+  door between two posts is not drawn.
+- **Validator:** 0 errors, 0 warnings. Buildings layer 1.585 MB to 1.595 MB
+  (approximate, ADR 0016).
+- **Seen in the pictures:** at Christchurch 500 m (five doors seen head-on, 0.224.0 against this branch): the veranda has four posts and the glass double door is in the middle of its middle gap; each canopy sits just above its door and is centred on it; on glazed fronts the door is a glass double door in the glazing's tones; on the punched front the door stands in plain wall where a window was, and no door lies over a window. At Kaiapoi 4,129 of 4,253 doors are drawn on their wall; the other 124 (3%) have no bay where the door is and stay on the mapped footprint edge, as before.
+
 ## Limits
 
 - **Half the buildings get nothing** in a dense centre, for the reason above. A door
   on a free wall would fix it, and door placement is not part of this work.
-- **A canopy can sit well above the door** where the ground storey is tall (row 4 of
-  the picture): it hangs under the storey head, not over the door head.
+- **The door's height is the style's,** one value for every building, so a canopy can
+  be a little high or low over a door that would really be taller or shorter.
+- **A glass door's head does not line up with the glazing's transom,** and its size
+  is one value everywhere.
+- **Which buildings count as commercial** follows the facade texture (a glazed
+  pattern), not the building's use.
+- **A door on a wall the facade fit calls plain or cannot find** stays on the footprint
+  edge, over whatever the texture shows there.
+- **A veranda is no longer than twice the distance from its door to the nearer end of
+  the face,** so on a door away from the middle it is shorter than before.
 - A veranda can run up to a neighbour's wall at its end (row 3).
 - No balustrade, steps or roof pitch: the slab is flat.
 - `stoop` and `recessed` are recorded but not drawn.
