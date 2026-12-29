@@ -1,6 +1,6 @@
 {
- "version": "1.7.0",
- "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia, metrosideros, crataegus and sophora (hawthorn and kōwhai, both from the solstice: their dates do not follow spring warmth) checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent). Dry-season leaf-off (1.3.0, ADR 0092 amendment): an optional 'dry' per profile, a leafless (or thinned) window, start and end in days from the site's summer solstice (a climatological stand-in for the dry season), cover (0 bare, 0.7 light thinning) and ramp (days at each end, default 21); no autumn colour. Baobabs (Adansonia), kapok (Ceiba), Dinizia and big-leaf mahogany (Swietenia macrophylla; length [judgement]) from the M12 agent's sourced reports (25 Dec 2026); [inferred] and [weak source] as marked. Dipteryx: no source on its leaf habit, so evergreen (no profile). Profiles 1.4.0: the dry-season windows above merged with the fruit windows (1.2.x on main); profile texture rows 9-10 in the viewer. Profiles 1.5.0: eight grass-<id> head windows (ADR 0132), solstice-anchored, up to 300 days (grass heads stand for months as seed heads). Profiles 1.7.0: four grass-<id> head windows for the second set of tufts (ADR 0132, second amendment).",
+ "version": "1.8.0",
+ "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia, metrosideros, crataegus and sophora (hawthorn and kōwhai, both from the solstice: their dates do not follow spring warmth) checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent). Dry-season leaf-off (1.3.0, ADR 0092 amendment): an optional 'dry' per profile, a leafless (or thinned) window, start and end in days from the site's summer solstice (a climatological stand-in for the dry season), cover (0 bare, 0.7 light thinning) and ramp (days at each end, default 21); no autumn colour. Baobabs (Adansonia), kapok (Ceiba), Dinizia and big-leaf mahogany (Swietenia macrophylla; length [judgement]) from the M12 agent's sourced reports (25 Dec 2026); [inferred] and [weak source] as marked. Dipteryx: no source on its leaf habit, so evergreen (no profile). Profiles 1.4.0: the dry-season windows above merged with the fruit windows (1.2.x on main); profile texture rows 9-10 in the viewer. Profiles 1.5.0: eight grass-<id> head windows (ADR 0132), solstice-anchored, up to 300 days (grass heads stand for months as seed heads). Profiles 1.7.0: four grass-<id> head windows for the second set of tufts (ADR 0132, second amendment). Profiles 1.8.0: diospyros (persimmon), autumn colour and a fruit window (M12 agent, batch D, 29 Dec 2026); handroanthus (Handroanthus and Tabebuia), a dry-season bare spell.",
  "profiles": {
   "acer-red-orange": {
    "genus": "Acer",
@@ -2188,6 +2188,56 @@
     "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
    },
    "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "diospyros": {
+   "genus": "Diospyros",
+   "group": "persimmon (D. kaki)",
+   "habit": "deciduous",
+   "colours": [
+    "#E0A020",
+    "#D2601A",
+    "#B8301C"
+   ],
+   "leafout": 5,
+   "colour_start": -7,
+   "peak": 7,
+   "fall_end": 24,
+   "colour_words": "'yellow, orange and scarlet' autumn colour (D. kaki)",
+   "colour_source": "Morton, Fruits of Warm Climates; NC State Plant Toolbox [V]",
+   "notes": "[U] hex colours and offsets estimated. Fruit: orange persimmons hang on into early winter, often on the bare tree; ripening October to mid-December in the northern hemisphere (Morton), drawn as solstice +100 to +177. The model carries 30 fruit (a triangle-budget choice; an orchard tree holds 750-1,250).",
+   "sources": [
+    "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html",
+    "https://plants.ces.ncsu.edu/plants/diospyros-kaki/"
+   ],
+   "fruit": {
+    "start": 100,
+    "end": 177,
+    "anchor": "solstice"
+   }
+  },
+  "handroanthus": {
+   "genus": "Handroanthus",
+   "group": "ipê and pink poui (Handroanthus, Tabebuia)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: the main species drop their leaves in the dry season and flower on bare branches, with new leaves about 30 days after flowering starts. T. rosea Jan-Feb in Central America and Mexico, H. chrysanthus Feb-Apr (Venezuela), H. impetiginosus Jul-Sep and H. heptaphyllus from early September in Brazil and Paraguay; in subtropical cities the bare spell falls in the cool dry winter. Drawn as solstice +195..+265 with a little cover left (0.1). Flowers are not drawn yet. Source facts from the M12 agent's batch D notes.",
+   "sources": [
+    "Wikipedia species pages (Tabebuia rosea, Handroanthus chrysanthus, H. impetiginosus, H. heptaphyllus)",
+    "NParks Flora & Fauna Web (Tabebuia rosea)"
+   ],
+   "dry": {
+    "start": 195,
+    "end": 265,
+    "cover": 0.1,
+    "words": "mostly bare in the dry season, flowering on bare branches",
+    "notes": "solstice-anchored (both hemispheres); a rainfall-based dry season would be better"
+   }
   }
  },
  "genera": {
@@ -2231,7 +2281,10 @@
   "Taxodium": "taxodium",
   "Tectona": "tectona",
   "Tilia": "tilia",
-  "Ulmus": "ulmus"
+  "Ulmus": "ulmus",
+  "Diospyros": "diospyros",
+  "Handroanthus": "handroanthus",
+  "Tabebuia": "handroanthus"
  },
  "species": {
   "Acacia raddiana": "vachellia-tortilis",
