@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.261.4] — 2026-12-30
+
+- Fix: supplied buildings read from 3D Tiles with ellipsoidal heights came out with infinite heights, because the height conversion was given projected coordinates instead of longitude and latitude. A conversion that fails now stops the build with an error. No current product used this path: Zurich and Luxembourg record sea-level heights.
+
 ## [0.261.3] — 2026-12-30
 - **Emmendingen is a baseline site** (V1 plan, V0): its profile `de-emmendingen`, the four sources it uses (terrain, surface and points modelled from GLO-30 and the Meta/WRI canopy height, and one Sentinel-2 true-colour scene) and its AOI (`aois/emmendingen.geojson`) are in the repository, so later releases can repeat the build without LiDAR. The baseline at 0.260.5: 801 buildings, QA pass, validator 0 errors, 17 MB. Config only; no product changes.
 
