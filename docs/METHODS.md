@@ -3032,6 +3032,7 @@ The `furniture` stage runs only when the style has a `furniture` section ([ADR 0
 - **Position.** An object mapped on the carriageway is moved to its edge. If that is further than `max_move_m`, it is dropped. Objects stand on the drawn terrain.
 - **Direction.** The mapped direction, if there is one. Otherwise an object faces the nearest street.
 - **Side of the road** comes from the region's `traffic_side`.
+- **Out of the way (ADR 0112, amendment of 29 December 2026).** A sign or signal never stands in a carriageway: it moves back along its own road, else outwards, and is left out when no place is clear. A lamp placed by rule keeps to the road side of a footpath. A bus shelter across the edge of a raised footpath moves off it when a clear place is within 3 m. Kerbside cars and parking strips keep `corner_clear_m` (6 m) clear of joining streets and `stop_clear_m` (6 m) of bus stops.
 - **Models** are plain shapes with flat colours, made in code (`furniture/models.py`) and stored once in the layer. The tiles place them with `EXT_mesh_gpu_instancing`. Some objects have a national version, chosen by the region's country (ADR 0124).
 - **Repeatable.** Each random choice depends only on the object's or the bay's id.
 
@@ -3043,6 +3044,7 @@ One GLB for each L3 cell, the models in `assets/furniture/<version>/`, rows in t
 ### Limitations
 - Mapped objects are only as complete as OpenStreetMap, which varies widely.
 - Objects placed by rule are plausible, not real. No parked car is an observation.
+- A bus shelter with no clear place within 3 m still stands across the edge of a raised footpath, and a sign or signal with no clear place is not drawn.
 - Wires are drawn only between two poles that are both mapped and placed. Lines on towers are left out.
 
 ## 16. Ground cover

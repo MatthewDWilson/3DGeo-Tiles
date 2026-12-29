@@ -10,6 +10,12 @@
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/TUR.md"
   },
+  "tur-gda-bazalt-ev": {
+   "description": "A two-storey courtyard house of black basalt under a flat roof, as in Diyarbakır's Suriçi.",
+   "evidence": "Weights and roof mixes from the regional survey; colours judgement guided by its sources (TUR.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/TUR.md"
+  },
   "tur-gda-betonarme-ev": {
    "description": "The ordinary house of villages and small towns: reinforced-concrete frame with hollow-brick infill, two storeys, rendered and painted, a balcony across the upper floor, a low hip roof of red interlocking clay tile carrying a solar water heater. In the region's own colours, roofs and weights.",
    "evidence": "Weights and roof mixes from the regional survey; colours judgement guided by its sources (TUR.md); not yet checked against photographs.",
@@ -114,12 +120,6 @@
   },
   "tur-gda-sanayi-sitesi": {
    "description": "Long concrete-frame row of identical small workshops, each a five-metre bay with a roller door and a sign: car repairers, metalworkers and joiners in the small-industry estate of every town. In the region's own colours, roofs and weights.",
-   "evidence": "Weights and roof mixes from the regional survey; colours judgement guided by its sources (TUR.md); not yet checked against photographs.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "docs/reference/building-styles/TUR.md"
-  },
-  "tur-gda-sira-villa": {
-   "description": "One house of a row of three-storey estate villas (tripleks), rendered, with a small front garden and balconies. In the region's own colours, roofs and weights.",
    "evidence": "Weights and roof mixes from the regional survey; colours judgement guided by its sources (TUR.md); not yet checked against photographs.",
    "status": "draft, not yet looked at by the owner",
    "survey": "docs/reference/building-styles/TUR.md"

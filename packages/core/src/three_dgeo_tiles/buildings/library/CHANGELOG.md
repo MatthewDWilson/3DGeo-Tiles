@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.46.1 — 2026-12-29
+
+- `tur-southeast` 0.1.1: the Diyarbakır black basalt courtyard house (`tur-gda-bazalt-ev`), named in 0.46.0 but cut from the pack's seven row-house looks by weight, is now in (weight 0.06); row villas, rare in the region, drop to 0.03 and out of the seven.
+
 ## 0.46.0 — 2026-12-29
 
 - **Nine Turkish regional packs** covering all 81 provinces (opt-in through `--style`, or chosen by `--style auto` from the ISO 3166-2 province code), all 0.1.0, 269 new looks: `tur-istanbul`, `tur-marmara`, `tur-aegean`, `tur-mediterranean`, `tur-central-anatolia`, `tur-west-black-sea`, `tur-east-black-sea`, `tur-east-anatolia` and `tur-southeast`, following the NUTS-1 regions (Istanbul alone, the two Marmara regions together). Each copies the `tur-country` looks under regional ids in the region's palettes and roof mixes, reweights them from the regional survey, takes its house storeys and apartment heights from TÜİK's 2021 Building and Dwelling Characteristics Survey (households by storeys of their building, by province), and adds the region's own looks: Ottoman timber town houses in Istanbul, Cumalıkızık village houses, Bodrum's white cubes and whitewashed Aegean villages, Antakya stone houses, Cappadocian tuff under earth roofs, Safranbolu houses, the eastern Black Sea's stone-and-timber houses and serender granaries, earth-roofed plateau houses and Kars basalt, Mardin limestone and Diyarbakır basalt. Survey: TUR.md "Regional packs". Wall and roof material shares, roof forms and colours are judgement from planning rules and literature (no province tables of materials exist), not yet checked against photographs. `tur-country` is unchanged.
