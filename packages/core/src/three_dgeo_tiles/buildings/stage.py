@@ -1629,6 +1629,7 @@ def _plain_qa(
                 "feature_id": feature_id,
                 "party": entry(walls_mod.PLAIN_PARTY),
                 "tops": entry(walls_mod.PLAIN_TOP),
+                "fitted_tops": entry(walls_mod.FITTED_TOP),
                 "triangles_added": added,
             }
         )
@@ -1857,7 +1858,7 @@ def _textured_tile_glb(
                 continue
             k = int(sel.sum())
             d = parts[name]
-            pos, nrm, wq, plain = p[sel], n[sel], q[sel], None
+            pos, nrm, wq, plain, fitted = p[sel], n[sel], q[sel], None, None
             base = float(mesh.xyz[:, 2].min())
             if name == wall_key and tx.walls_cfg is not None:
                 # ADR 0078: shared walls plain in whole bays. ADR 0146, with a style pack:
@@ -1865,7 +1866,7 @@ def _textured_tile_glb(
                 party = row.get("_party")
                 if party is not None:
                     party = shapely.affinity.translate(party, -origin[0], -origin[1])
-                wq, src, why = walls_mod.split_walls(
+                wq, src, why, fitted = walls_mod.split_walls(
                     wq, base, wall.bay_m, wall.storey_m, party=party,
                     window_head=wall.window_head, window_span=wall.window_span,
                     window_sill=wall.window_sill,
@@ -1875,7 +1876,7 @@ def _textured_tile_glb(
                     world = wq.reshape(-1, 3) + np.array([*origin, 0.0])
                     pos = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)
                     nrm, k = nrm[src], len(wq)
-                plain = why > 0
+                plain = (why > 0) & (why != walls_mod.FITTED_TOP)
                 _plain_qa(tx, str(row["feature_id"]), wq, src, why)
             d["pos"].append(pos.reshape(-1, 3))
             d["nrm"].append(np.repeat(nrm, 3, axis=0))
@@ -1885,7 +1886,7 @@ def _textured_tile_glb(
                 if tx.walls_cfg is not None:  # ADR 0078: whole bays and storeys, plain party walls
                     uv, _ = walls_mod.fitted_wall_uv(
                         wq, base, wall.bay_m, wall.storey_m,
-                        blank=wall.blank, plain=plain, cfg=tx.walls_cfg,
+                        blank=wall.blank, plain=plain, fitted=fitted, cfg=tx.walls_cfg,
                     )  # fmt: skip
                 else:
                     uv = _wall_uv(wq, base, wall.bay_m, wall.storey_m)
@@ -3023,9 +3024,9 @@ class BuildingsStage:
                 **{
                     kind: {
                         "buildings": sum(e[kind]["plain_triangles"] > 0 for e in shared_qa),
-                        "plain_m2": round(sum(e[kind]["plain_m2"] for e in shared_qa), 1),
+                        "m2": round(sum(e[kind]["plain_m2"] for e in shared_qa), 1),
                     }
-                    for kind in ("party", "tops")
+                    for kind in ("party", "tops", "fitted_tops")
                 },
                 "triangles_added": sum(e["triangles_added"] for e in shared_qa),
             }

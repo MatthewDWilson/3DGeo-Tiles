@@ -33,8 +33,8 @@ def _box(length: float, depth: float, height: float) -> np.ndarray:
 
 def _split_gables(tri: np.ndarray, *args: float, cfg: dict = w.DEFAULTS, **kw):  # type: ignore[no-untyped-def]
     """:func:`walls.split_walls` with the gable rule on: the plain mask is a bool."""
-    out, src, why = w.split_walls(tri, *args, cfg={**cfg, "gable_plain": True}, **kw)
-    return out, src, why > 0
+    out, src, why, _ = w.split_walls(tri, *args, cfg={**cfg, "gable_plain": True}, **kw)
+    return out, src, (why > 0) & (why != w.FITTED_TOP)
 
 
 def test_whole_bays_per_face_and_whole_storeys() -> None:
@@ -65,7 +65,7 @@ def test_party_walls_are_plain() -> None:
     blank = (0.05, -0.12)
     tri = _box(10, 8, 6)
     party = shapely.LineString([(10, 0), (10, 8)])  # the east wall is shared
-    out, src, why = w.split_walls(tri, 0.0, 3.0, 3.0, party=party)
+    out, src, why, _ = w.split_walls(tri, 0.0, 3.0, 3.0, party=party)
     assert np.array_equal(out, tri) and src.tolist() == list(range(8))  # nothing to cut
     assert why.tolist() == [0, 0, w.PLAIN_PARTY, w.PLAIN_PARTY, 0, 0, 0, 0]
     uv, _ = w.fitted_wall_uv(out, 0.0, 3.0, 3.0, plain=why > 0, blank=blank)
@@ -78,7 +78,7 @@ def test_a_partly_shared_wall_is_plain_in_whole_bays() -> None:
     with 2 m and 3 m shared are plain up to the wall's top, and cut upright."""
     tri = _box(12, 8, 6)
     party = shapely.LineString([(7, 0), (12, 0)])
-    out, src, why = w.split_walls(tri, 0.0, 3.0, 3.0, party=party)
+    out, src, why, _ = w.split_walls(tri, 0.0, 3.0, 3.0, party=party)
     assert _plain_area(out, why, w.PLAIN_PARTY) == pytest.approx(6.0 * 6.0)
     on = why == w.PLAIN_PARTY
     assert out[on][..., 0].min() == pytest.approx(6.0)
@@ -92,7 +92,7 @@ def test_a_neighbours_corner_takes_no_window() -> None:
     tolerance of the neighbour reaches half a metre along the front."""
     a, b = shapely.box(0, 0, 9, 8), shapely.box(9, 0, 18, 8)
     party = w.party_lines([a, b], 0.5)[0]
-    out, _, why = w.split_walls(_box(9, 8, 6), 0.0, 3.0, 3.0, party=party)
+    out, _, why, _ = w.split_walls(_box(9, 8, 6), 0.0, 3.0, 3.0, party=party)
     assert np.array_equal(out, _box(9, 8, 6))
     assert why.tolist() == [0, 0, w.PLAIN_PARTY, w.PLAIN_PARTY, 0, 0, 0, 0]
 
@@ -101,7 +101,7 @@ def test_party_cuts_leave_no_corner_inside_a_neighbours_edge() -> None:
     party = shapely.LineString([(7, 0), (12, 0)])
     # the shared wall in two levels: the upper triangles share edges with the lower ones
     tri = np.concatenate([_wall(0, 0, 12, 0, 0, 3), _wall(0, 0, 12, 0, 3, 6)])
-    out, _, _ = w.split_walls(tri, 0.0, 3.0, 3.0, party=party)
+    out, _, _, _ = w.split_walls(tri, 0.0, 3.0, 3.0, party=party)
     corners = np.unique(out.reshape(-1, 3).round(6), axis=0)
     for t in out:
         assert len(w._on_edges(t, corners)) == 1
@@ -125,16 +125,41 @@ def test_a_window_cut_by_the_top_of_its_wall_is_plain() -> None:
     half a storey. Only with ``gable_plain``."""
     tri = np.concatenate([_wall(0, 0, 12, 0, 0, 6), _wall(0, 9, 12, 9, 0, 7.5)])
     kw = {"window_head": 0.83, "window_sill": 0.27, "window_span": (0.2, 0.8)}
-    off, _, none = w.split_walls(tri, 0.0, 3.0, 3.0, **kw)
+    off, _, none, _ = w.split_walls(tri, 0.0, 3.0, 3.0, **kw)
     assert np.array_equal(off, tri) and not none.any()
     cfg = {**w.DEFAULTS, "gable_plain": True}
-    out, src, why = w.split_walls(tri, 0.0, 3.0, 3.0, cfg=cfg, **kw)
+    out, src, why, _ = w.split_walls(tri, 0.0, 3.0, 3.0, cfg=cfg, **kw)
     assert _plain_area(out, why, w.PLAIN_TOP) == pytest.approx(12 * 1.5)
     assert set(src[why > 0].tolist()) <= {2, 3} and out[why > 0][..., 2].min() == pytest.approx(6.0)
     # a top above the row's windows keeps them
     tall = _wall(0, 9, 12, 9, 0, 8.6)
-    _, _, why = w.split_walls(np.concatenate([tri[:2], tall]), 0.0, 3.0, 3.0, cfg=cfg, **kw)
+    _, _, why, _ = w.split_walls(np.concatenate([tri[:2], tall]), 0.0, 3.0, 3.0, cfg=cfg, **kw)
     assert not why.any()
+
+
+def test_a_window_nearly_whole_under_the_wall_top_is_fitted_into_it() -> None:
+    """2.2 m of the third storey (3 m) is there: the window would lose its top, so the
+    storey is drawn 2.2 m high, whole, and the storeys below are as they were."""
+    tri = np.concatenate([_wall(0, 0, 12, 0, 0, 6), _wall(0, 9, 12, 9, 0, 8.2)])
+    cfg = {**w.DEFAULTS, "gable_plain": True}
+    kw = {"window_head": 0.83, "window_sill": 0.27, "window_span": (0.2, 0.8)}
+    out, src, why, fitted = w.split_walls(tri, 0.0, 3.0, 3.0, cfg=cfg, **kw)
+    top = why == w.FITTED_TOP
+    assert _plain_area(out, why, w.FITTED_TOP) == pytest.approx(12 * 2.2)
+    assert not (why == w.PLAIN_TOP).any() and set(src[top].tolist()) <= {2, 3}
+    assert np.allclose(fitted[top], [6.0, 2.2]) and not fitted[~top].any()
+    uv, _ = w.fitted_wall_uv(out, 0.0, 3.0, 3.0, blank=(0.5, -0.1), fitted=fitted, cfg=cfg)
+    z, v = out[..., 2], -uv[..., 1]
+    assert np.allclose(v[top], 2 + (z[top] - 6.0) / 2.2) and v[top].max() == pytest.approx(3.0)
+    assert np.allclose(v[~top], z[~top] / 3.0)
+
+
+def test_the_height_over_a_level_stops_at_a_gap() -> None:
+    low, high = shapely.box(0, 0, 12, 8.2), shapely.box(0, 9, 12, 14)
+    assert w._height_over(shapely.union_all([low, high]), 1, 3, 6.0) == pytest.approx(2.2)
+    assert w._height_over(high, 1, 3, 6.0) == 0  # no wall at the level itself
+    step = shapely.union_all([low, shapely.box(0, 0, 2, 12)])
+    assert w._height_over(step, 1, 3, 6.0) == 0  # a step over the window
 
 
 def test_party_lines() -> None:
