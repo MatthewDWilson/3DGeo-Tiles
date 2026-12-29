@@ -69,6 +69,7 @@
    - **The converter's own check:** each surface's earcut triangles must reproduce the surface's Newell area within 1%. Otherwise the LoD is rejected (non-planar or self-intersecting rings).
      - **Amended 30 December 2026 (rounding).** The Newell area was summed about the map origin. At coordinates of millions of metres that rounds to a few cm², so a sliver of about that size failed the 1% test although its triangles were right, and the building fell to one block at one height (LoD1.2). The area is now taken about the ring's first vertex. The 1% limit is unchanged.
      - **Effect,** by converting roofer's cached output again: of the models this check rejected, those that now pass are Auckland 573 of 665, Zurich 56 of 100 (without the official models), Christchurch 26 of 44, Tucson 18 of 38, Basel tripoint 3 of 7 and Luxembourg 0 of 13. The other 191 have a real mismatch and are still rejected.
+     - **Measured at Zurich** (built without the official models, scored against them): on the same roofer output the fix recovers 55 or 56 models in each of four builds. The 65 buildings that went from one block to a detailed roof between the builds before and after have a mean roof error of 1.19 m, down from 4.03 m. Another 24 official buildings went the other way (1.11 to 3.14 m) through roofer's own variation (see 7). Over all 4,805 matched buildings, weighted by area, the error falls from 1.33 to 1.17 m.
 7. **roofer 1.0.0 is not bit-reproducible, and buildings are compared within tolerance (plan §7 allows this).**
    - **What varies:**
      - with `-j 4`, two runs on the same inputs differ;
@@ -80,6 +81,7 @@
      - 1 of 4 785 buildings changed LOD (LoD1 ↔ LoD2.2, on the converter's area check);
      - 7 roof heights differ by more than 2 mm, at most 0.14 m;
      - the LoD2.2 share was 96.11% and 96.13%.
+   - **Zurich, four builds (added 30 December 2026):** none of the 25 batch files is identical between any two builds. The area check then passes a model in one build and rejects it in the other for 20 to 31 of 4,764 buildings, so their level of detail changes. These are real mismatches, not rounding. A dense old town with large buildings is affected more than Kaiapoi.
    - **Response:**
      - **Threads:** roofer runs single-threaded per batch (`-j 1`), with batches in parallel. That does not make it reproducible, but it cannot depend on a runtime setting. Its speed is no worse: 60 s against 130 s for 2 batches × `-j 4`.
      - **Timings:** `rf_t_run` is not stored.
