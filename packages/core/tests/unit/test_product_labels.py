@@ -58,14 +58,14 @@ def test_share_alike_with_odbl_is_private_use_only() -> None:
 
 
 def test_non_commercial_with_odbl_adds_its_licence() -> None:
-    """GUTI (CC BY-NC 4.0) with Overture: both licences are stated (ADR 0150). Whether such
-    a product may be shared is still to be confirmed with the OSMF LWG (V1-PLAN §4)."""
+    """A non-commercial user file with Overture: both licences are stated (ADR 0150).
+    How the two combine for the feature table is to be confirmed (V1-PLAN §4)."""
     lic = product_licence(
-        [src("overture.buildings", "ODbL-1.0"), src("user.species_areas.guti", "CC-BY-NC-4.0")]
+        [src("overture.buildings", "ODbL-1.0"), src("user.trees.city", "CC-BY-NC-4.0")]
     )
     assert lic == {
         "licence": "ODbL-1.0 AND CC-BY-NC-4.0",
-        "reason": ["overture.buildings", "user.species_areas.guti"],
+        "reason": ["overture.buildings", "user.trees.city"],
     }
 
 
