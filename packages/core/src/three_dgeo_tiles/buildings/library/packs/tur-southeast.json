@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "tur-southeast",
- "version": "0.1.0",
+ "version": "0.1.1",
  "region": "tur-southeast",
  "name": "South-eastern Anatolia",
  "description": "Flat-roofed houses of briket and concrete, tall new blocks in Diyarbakır and Gaziantep, Mardin's honey-coloured limestone town, Diyarbakır's black basalt, the cream stone courtyard houses of Şanlıurfa and Gaziantep, and the 2023 earthquake zone.",
@@ -1399,122 +1399,87 @@
     }
    },
    {
-    "id": "tur-gda-sira-villa",
-    "label": "Row villa",
+    "id": "tur-gda-bazalt-ev",
+    "label": "Black basalt courtyard house (Diyarbakır)",
     "weight": 0.0559,
-    "eras": "2000-now",
+    "eras": "pre-1930",
     "wall": {
-     "material": "render_smooth",
+     "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#ece6d8",
-       "weight": 0.2805
+       "colour": "#3c3a38",
+       "weight": 0.6
       },
       {
-       "colour": "#e3d3b0",
-       "weight": 0.2147
-      },
-      {
-       "colour": "#d2b47e",
-       "weight": 0.2321
-      },
-      {
-       "colour": "#e0d2b2",
-       "weight": 0.147
-      },
-      {
-       "colour": "#b39b7a",
-       "weight": 0.0484
-      },
-      {
-       "colour": "#d9b8a8",
-       "weight": 0.0774
+       "colour": "#4a4845",
+       "weight": 0.4
       }
      ]
     },
     "trim": {
-     "lightness": 0.15
+     "lightness": 0.1
     },
     "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.9,
-     "width": 0.45,
-     "height": 0.52,
-     "sill_m": 0.8,
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.3,
+     "width": 0.32,
+     "height": 0.5,
+     "sill_m": 0.9,
      "frame_m": 0.06,
      "panes": [
       2,
-      1
+      3
      ],
      "frame": {
-      "colour": "#3d3f41"
-     }
+      "colour": "#5a4030"
+     },
+     "shutters": 0.3
     },
     "door": {
      "palette": [
       {
-       "colour": "#2b2b2b",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4b4d50",
-       "weight": 0.3
-      },
-      {
        "colour": "#5a3d28",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3f5f7f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3b2a1e",
        "weight": 0.2
       }
-     ]
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.5
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.8,
-      "corrugated_metal": 0.15,
-      "clay_pantile": 0.05
+      "concrete_slab": 1.0
      },
      "fallback_palette": [
       {
-       "colour": "#a19d94",
-       "weight": 0.5
+       "colour": "#8a7a5a",
+       "weight": 0.6
       },
       {
-       "colour": "#c2b8a6",
-       "weight": 0.12
-      },
-      {
-       "colour": "#b89c78",
-       "weight": 0.08
-      },
-      {
-       "colour": "#9aa0a3",
-       "weight": 0.12
-      },
-      {
-       "colour": "#b5683c",
-       "weight": 0.12
-      },
-      {
-       "colour": "#7a4a3a",
-       "weight": 0.06
+       "colour": "#9a8a6a",
+       "weight": 0.4
       }
      ],
-     "eaves_m": 0.4
+     "eaves_m": 0.3
     },
     "balcony": {
-     "share": 0.7,
-     "kind": "balcony"
+     "share": 0.2,
+     "kind": "iron balcony"
     },
     "typical": {
-     "storeys": 3,
-     "width_m": 6.5,
-     "depth_m": 10.0,
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 11.0,
      "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.0,
-     "width_share": 0.3
     }
    }
   ],

@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.252.1] — 2026-12-29
+
+- Building style library 0.46.1: the South-East Türkiye pack (`tur-southeast` 0.1.1) now includes the Diyarbakır basalt courtyard house that 0.251.0 named but left out.
+
 ## [0.251.0] — 2026-12-29
 
 - Nine Turkish regional building style packs (workstream I). Building style library 0.46.0:
