@@ -19,19 +19,30 @@ The v1.0 plan asked for a spike and then a decision (item V2 (b)).
    | Site | Buildings with parts | Share of footprint area | Roofs come from |
    |---|---|---|---|
    | Christchurch, central 500 m | 18 of 221 | 33.9% | LiDAR |
+   | Christchurch, whole site | 90 of 24,593 | 2.8% | LiDAR |
    | Auckland central | 154 of 54,847 | 3.3% | LiDAR |
    | Zurich | 65 | 7.8% | official model, LiDAR |
    | Tucson | 30 | 7.4% | LiDAR |
-   | Basel tripoint | 14 | 2.7% | LiDAR in the Swiss part only |
+   | Basel tripoint | 14 | 2.7% | LiDAR (11 have a LiDAR roof; 3 lie just outside the site boundary and are not drawn) |
    | Emmendingen | 3 of 1,012 | 3.9% | no LiDAR |
    | Musina (7 km box) | 0 of 13,890 | 0% | no LiDAR |
 
-   Across the sites the share of buildings is 0.04% to 1.2%.
-3. **Where parts are common, we already have better.** A building's shape comes from an official model first, then from LiDAR through roofer, and only then from the outline with one height. Parts could only improve the last case. Every site with many parts has LiDAR or an official model, except the French and German parts of the Basel site (14 buildings in the whole site). The v1.0 sites without LiDAR are Emmendingen (3 buildings) and Musina (none).
+   Across whole sites the share of buildings is 0.04% to 1.2%. The 500 m square in central Christchurch is the densest case: 8.1% of its buildings.
+3. **Where parts are common, LiDAR or an official model usually gives the shape already.** A building's shape comes from an official model first, then from LiDAR through roofer, and only then from the outline with one height. Parts could only improve the last case.
+4. **Some buildings with parts are still one block, even with LiDAR** (the review agent's count on #358). They are drawn as LoD1.2, one block at one height:
+
+   | Site | Buildings with parts drawn as one block | Share of the area of buildings with parts |
+   |---|---|---|
+   | Auckland | 52 of 154 | 39% |
+   | Tucson | 4 of 30 | 56% |
+   | Christchurch, whole site | 5 of 90 | 6% |
+
+   Most of this is a rounding fault in our own area check, not missing data (issue #359, fix in draft #360). The fix gives 44 of these 61 buildings their detailed roof: 39 of 52, 1 of 4 (the convention centre, two thirds of that area) and 4 of 5. The other 17 stay one block for now. So the better remedy for these is the fix, not reading the parts.
+5. **The v1.0 sites without LiDAR have almost no parts.** Emmendingen has 3 buildings with parts and Musina none. Waipoua is also built once from global data only, but it is forest with no buildings planned.
 
 ## Decision
 
-Building parts are not read for v1.0. `has_parts` stays in `buildings.parquet` as it is now. The work moves to v1.x, for the first site that is a city centre with neither LiDAR nor an official model.
+Building parts are not read for v1.0. `has_parts` stays in `buildings.parquet` as it is now. The work moves to v1.x, for the first site that is a city centre with neither LiDAR nor an official model, or sooner if the buildings left as one block after #360 turn out to matter.
 
 ## What reading them will need (for the later work)
 
@@ -47,5 +58,5 @@ Building parts are not read for v1.0. `has_parts` stays in `buildings.parquet` a
 
 ## Limits of the spike
 
-- The counts are of `has_parts` on outlines. The part records themselves were counted only for Musina (none), so the quality of their heights and roofs is not assessed.
+- The counts are of `has_parts` on outlines; a few of those outlines lie outside a site's boundary and are never drawn (3 at Basel, 2 at Auckland). The part records themselves were counted only for Musina (none), so the quality of their heights and roofs is not assessed.
 - Musina was counted in a 7 km box around the town, because the site's boundary is not set yet.
