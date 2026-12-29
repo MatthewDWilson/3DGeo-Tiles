@@ -1,0 +1,51 @@
+# ADR 0154: building parts stay unread until after v1.0
+
+- **Status:** proposed (v1.0 plan, item V2 (b); moving it out of v1.0 changes the approved plan, so it waits for the owner's yes)
+- **Date:** 30 December 2026
+- **Workstream:** procedural (`procgen`); the features stage and the source adapters are the Phase 2 agent's, who reviews
+- **Related:** ADR 0152 (route flags, V2 (a)), plan §5.5 (feature IDs), `docs/METHODS.md` ("Building parts unused")
+
+## Context
+
+Overture describes some buildings twice: once as an outline (`type=building`, with `has_parts` set), and again as a set of `building_part` records, each with its own footprint, height and roof. A tower on a podium is the usual case. We read only the outline, so such a building is drawn as one block at one height. The parts would be drawn in place of the outline, never both.
+
+The v1.0 plan asked for a spike and then a decision (item V2 (b)).
+
+## What the spike found
+
+1. **The parts are not in our extracts.** Both cached releases hold only `type=building` (17 extract files, no `building_part` records). Reading parts needs a second source entry per site, with its own lock entry and cache file.
+2. **Few buildings have parts, but they can be large.** Counted from the features tables of built sites, and for Musina from the 2026-12-16.0 release directly:
+
+   | Site | Buildings with parts | Share of footprint area | Roofs come from |
+   |---|---|---|---|
+   | Christchurch, central 500 m | 18 of 221 | 33.9% | LiDAR |
+   | Auckland central | 154 of 54,847 | 3.3% | LiDAR |
+   | Zurich | 65 | 7.8% | official model, LiDAR |
+   | Tucson | 30 | 7.4% | LiDAR |
+   | Basel tripoint | 14 | 2.7% | LiDAR in the Swiss part only |
+   | Emmendingen | 3 of 1,012 | 3.9% | no LiDAR |
+   | Musina (7 km box) | 0 of 13,890 | 0% | no LiDAR |
+
+   Across the sites the share of buildings is 0.04% to 1.2%.
+3. **Where parts are common, we already have better.** A building's shape comes from an official model first, then from LiDAR through roofer, and only then from the outline with one height. Parts could only improve the last case. Every site with many parts has LiDAR or an official model, except the French and German parts of the Basel site (14 buildings in the whole site). The v1.0 sites without LiDAR are Emmendingen (3 buildings) and Musina (none).
+
+## Decision
+
+Building parts are not read for v1.0. `has_parts` stays in `buildings.parquet` as it is now. The work moves to v1.x, for the first site that is a city centre with neither LiDAR nor an official model.
+
+## What reading them will need (for the later work)
+
+- A `building_part` source entry beside `overture.buildings` in `config/sources/defaults.yml`, in the lock, and in the features stage.
+- A rule for which shape wins: parts only where the building has no official model and no LiDAR roof, and only when the parts cover most of the outline.
+- Feature IDs (plan §5.5): the parts of one building must keep the building's ID, or the contract gains a new ID form, which needs the owner's approval.
+- A count in QA of buildings drawn from parts, and a before-and-after build of a centre without LiDAR.
+
+## Consequences
+
+- No product changes.
+- A tower on a podium at a site without LiDAR is still one block at one height. `docs/METHODS.md` already says so under its limits.
+
+## Limits of the spike
+
+- The counts are of `has_parts` on outlines. The part records themselves were counted only for Musina (none), so the quality of their heights and roofs is not assessed.
+- Musina was counted in a 7 km box around the town, because the site's boundary is not set yet.
