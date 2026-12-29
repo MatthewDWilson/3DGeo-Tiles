@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.260.3] — 2026-12-30
+## [0.260.6] — 2026-12-30
 - **Building style freeze record** (V1 plan, styles): `docs/reference/building-styles/freeze/` lists every one of the 262 style packs with its version, confidence, look counts, lock digest and the photo colour checks that cover it, written by `scripts/catalogue/building_freeze.py` and kept in step with the library by a unit test. All 128 country packs have been photo-checked; 22 of the 134 regional packs have (China, India, New Zealand, the South Aegean). The README sets out what the freeze allows and proposes the order of the regional photo checks, Switzerland first. No pack changes.
 
 ## [0.260.2] — 2026-12-29
