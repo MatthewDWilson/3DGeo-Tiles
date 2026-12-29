@@ -75,6 +75,9 @@ Each region gets a note and a provenance file in `../photos/`, and the record ab
 5. Brazil
 6. then the others
 
+**Done since the freeze** (`packs.csv` shows the current state):
+- Switzerland (library 0.46.2): all 7 regional packs and the 25 national looks they share (`national/che.json`), 280 photos; notes `../photos/CHE-<REGION>.md` and `../photos/CHE-NATIONAL.md`.
+
 **Limits:**
 - Commons favours heritage and tourist buildings.
 - Ordinary suburbs, offices and industry are thinly photographed, and are mostly left as they are.

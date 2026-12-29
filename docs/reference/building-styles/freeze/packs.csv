@@ -35,13 +35,13 @@ can-north,regional,The North (Canada),0.1.1,low,44,11,,ccadcc5355df9a388689d48bb
 can-ontario,regional,"Ontario, Canada",0.1.1,medium,46,9,,48181aa32372f4af13baf299af5119a9f9bdcfb74922c5fcb5a5819c3bd1b797
 can-prairies,regional,"Prairies, Canada",0.1.2,low,49,10,,131ee8fda99bb090344b41df02ce368f31bb52102fffd21eb72a958db0c447cf
 can-quebec,regional,"Quebec, Canada",0.1.1,low,48,14,,bb2410dc5b501ccdb8bcf3616f07c55b4e42051b22df9a48f385a3a3194da642
-che-graubunden,regional,"Graubünden, Switzerland",0.1.1,low,48,22,,fb5d64113f732906b47fdcfe3a2e67f9da38119f5056758e692a576efbab88df
-che-jura,regional,"Jura arc, Switzerland",0.1.1,low,47,10,,9e7e52c83db22e4ef98f0bd69627689277580a1bf8222ddf2ad89c9bbc2cf139
-che-mittelland,regional,"Mittelland, Basel and the northern lowlands, Switzerland",0.2.0,low,47,9,,34caf0ebcacbd1c6b09d1f10ebe07a8525caba9eb8aea9a8e0996c6deccb852f
-che-prealps,regional,"Central and north-eastern Pre-Alps, Switzerland",0.1.1,low,51,17,,6a28776c4db7eeea6699b32133f2a55ac8c9595f479a6328a3e9a4c51d03c467
-che-romandie,regional,"Lake Geneva and Vaud, Switzerland",0.1.1,low,47,9,,5690849689f2cbe8e6826a41d6081a2475cb8d53cdcbd5f55f4840cd28d54b86
-che-ticino,regional,"Ticino, Switzerland",0.1.1,low,47,21,,fe7ab0fa3c8231945590d5f7a046d7a7ebb2f5ccb9d865cd5736750a357b3bda
-che-valais,regional,"Valais, Switzerland",0.1.1,low,48,21,,6339831287d80c1db955f929f3911511a9a0701c774ee668a93ef9edac5ea788
+che-graubunden,regional,"Graubünden, Switzerland",0.1.2,low,48,22,CHE-GRAUBUNDEN.md;CHE-NATIONAL.md,cc504c147e1b77c3d441ed49aa9f4381d974778a7a618e2ad0bfc9011a6123dd
+che-jura,regional,"Jura arc, Switzerland",0.1.2,low,47,10,CHE-JURA.md;CHE-NATIONAL.md,df7f8c1320c83f5c93358ca644210c8d7e29cf6e911cec714a12a048e4178c85
+che-mittelland,regional,"Mittelland, Basel and the northern lowlands, Switzerland",0.2.1,low,47,9,CHE-MITTELLAND.md;CHE-NATIONAL.md,d74eb9748b547f463131645801d184404e8318cb6372bc1c110474308c638f35
+che-prealps,regional,"Central and north-eastern Pre-Alps, Switzerland",0.1.2,low,51,17,CHE-PREALPS.md;CHE-NATIONAL.md,68f701f2fcdbe9484d9ca0a46dd2aadc626fc910f2633411025553cfba3948b5
+che-romandie,regional,"Lake Geneva and Vaud, Switzerland",0.1.2,low,47,9,CHE-ROMANDIE.md;CHE-NATIONAL.md,37fdaff66e58ed2711fef85decd1f4a755797e06e1814f324029b1968f39b862
+che-ticino,regional,"Ticino, Switzerland",0.1.2,low,47,21,CHE-TICINO.md;CHE-NATIONAL.md,96ebfc4ede1e5e95daeeeeb97e05fe182ebcfa6b185f53dc99e60ab870f8b218
+che-valais,regional,"Valais, Switzerland",0.1.2,low,48,21,CHE-VALAIS.md;CHE-NATIONAL.md,f82f153428208d4e54ce721ff2db28d2fcae9bd71afe76bb377ece6315386f99
 chl-country,country,Chile,0.3.1,low,47,28,CHL.md,8759aa270109939319af650ec34cb41511a819c831d850c416adf62d71c29e2f
 chn-country,country,China,0.4.0,medium,48,33,CHN.md,3e8303f54be78114b97116304b6e1745d0773ced1fe158a45e85f86ad5480eeb
 chn-north-east,regional,North-east China,0.2.0,medium,49,34,CHN-NORTH-EAST.md,6a3b3b15a31b8ae8066c6e597010b99b5952e2cb9d601558389cb85a2d5f0510

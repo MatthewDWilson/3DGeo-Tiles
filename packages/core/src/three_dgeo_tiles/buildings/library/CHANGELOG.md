@@ -1,5 +1,18 @@
 # Building style library: changelog
 
+## 0.46.2 — 2026-12-30
+
+- **Swiss regional packs checked against photographs** (280 Wikimedia Commons photos, 40 a region; notes `docs/reference/building-styles/photos/CHE-<REGION>.md` and `CHE-NATIONAL.md`). Palettes only; no look added or removed, no weight changed.
+  - `national/che.json`: 11 of the 25 national looks. Clay-tile roofs of the rendered houses, interwar villas and terraces, the village inn and the old-town shop house take weathered brown tile (most roofs in the Mittelland, Romandie and the Jura read brown, not fresh orange-red); the rendered houses, city blocks, old-town houses and farmhouses add yellow ochre, peach and pink render; the dark timber and timber-clad row houses add a warm sun-side brown.
+  - `che-graubunden` 0.1.2: Engadine render greyer and more varied, Walser log walls lighter, southern-valley stone and slab lighter, the Chur copies of the rendered houses with a little pink render and less fresh tile.
+  - `che-jura` 0.1.2: ochre, yellow stone and pink in La Chaux-de-Fonds and the old towns, whiter plateau farms, weathered tile roofs.
+  - `che-mittelland` 0.2.1: darker Bernese farmhouse timber and weathered roofs.
+  - `che-prealps` 0.1.2: log and barn walls lighter and warmer, Appenzell roofs weathered.
+  - `che-romandie` 0.1.2: more ochre and apricot render and weathered roofs; the stone farmhouse at half strength (one photo).
+  - `che-ticino` 0.1.2: stronger ochre, rose and red render in the nuclei and old towns, weathered barrel tile; stone walls and slab roofs lighter, slab roofs at half strength (one photo).
+  - `che-valais` 0.1.2: larch log walls lighter, raccards and barns grey-brown, slab roofs lighter, ochre and peach render in the valley towns.
+  - Not changed: flat roofs, offices, towers and industry (too few photos); Riegel frame colour, masonry bases under log houses and Jura board gables need fields the palettes lack.
+
 ## 0.46.1 — 2026-12-29
 
 - `tur-southeast` 0.1.1: the Diyarbakır black basalt courtyard house (`tur-gda-bazalt-ev`), named in 0.46.0 but cut from the pack's seven row-house looks by weight, is now in (weight 0.06); row villas, rare in the region, drop to 0.03 and out of the seven.
