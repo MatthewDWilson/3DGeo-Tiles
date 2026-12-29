@@ -58,6 +58,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Workstream H, street-level realism (`procgen`)
 - **Leads:** V2, and the building-front fixes in #327.
+- **Done (0.262.0):** #341, route flags (ADR 0152): roads, paths and railways that Overture flags as abandoned, under construction or indoor are left out. Kaiapoi: 13 of 1,196 segments, 833 m of 206.9 km; validator 0 errors and 0 warnings with the rule off and on.
 - **Parked:** #310, shrubs on open ground. It returns as part of V3s.
 
 ### Workstream I, regional building styles (`styles`)
