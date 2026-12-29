@@ -51,6 +51,11 @@ def test_candidate_options() -> None:
             st.parse_candidate(bad)
 
 
+def test_a_height_system_does_not_change_the_grid() -> None:
+    assert st.same_horizontal("EPSG:2193+7839", "EPSG:2193")
+    assert not st.same_horizontal("EPSG:2193", "EPSG:32760")
+
+
 def test_blocks_need_enough_ground() -> None:
     a = np.full((60, 60), 2.0)
     a[:30, :20] = np.nan  # the first block keeps a third of its cells
@@ -96,6 +101,17 @@ def test_a_raster_keeps_its_own_scale(tmp_path: Path) -> None:
     far = _raster(tmp_path / "far.tif", np.zeros((9, 9), dtype=np.float32), 1_000_000.0)
     with pytest.raises(ValueError, match="does not cover"):
         st.warp(far, grid)
+
+
+@pytest.mark.parametrize(
+    ("projected", "lon", "lat", "step"),
+    [("EPSG:6347", -73.25, 44.5, 1.13), ("EPSG:2959", -75.68, 45.45, 1.11),
+     ("EPSG:2193", 172.6, -43.5, 0.0)],
+)  # fmt: skip
+def test_nad83_heights_are_above_the_global_ones(projected, lon, lat, step, monkeypatch) -> None:
+    monkeypatch.setattr(crs, "horizontal_crs", lambda: projected)
+    got = st.ellipsoid_step(np.array([lon]), np.array([lat]))
+    assert got == pytest.approx(step, abs=0.05)
 
 
 def test_a_missing_geoid_grid_stops_the_run(tmp_path: Path, monkeypatch) -> None:
