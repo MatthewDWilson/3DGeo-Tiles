@@ -330,3 +330,12 @@ Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evide
 | Tapajós | 1.00 (Mamirauá without the shift) | +0.62 / 4.69 |
 | Mamirauá, with the datum shift | 1.05 (Tapajós) | +2.15 / 4.39 |
 | Mamirauá, without the shift | 1.05 (Tapajós) | −0.11 / 3.73 |
+
+## Proposed: the lower of two models under trees (v1.0 plan V5b, 2026-12-30)
+
+**Waiting for the owner.** The approved plan uses GEDTM30 everywhere that has no LiDAR. This proposal keeps that, with one exception: where the canopy height map, averaged over 30 m, is above 10 m, the ground is the lower of GEDTM30 and the corrected model with a share of 1.05.
+
+- **Evidence:** ten forests with LiDAR ([METHODS.md](../METHODS.md), section 12). The mean RMSE under forest goes from 9.3 m to 7.5 m. It is better at 8 sites and worse at 2: Nordmarka (6.3 to 8.3 m) and Northland (4.0 to 4.4 m).
+- **Cost:** in five cities the RMSE over the whole site changes by −0.2 to +0.4 m. Open ground changes little, except at Nordmarka (3.3 to 4.1 m) and Burlington (2.9 to 3.1 m).
+- **Limit:** the form of the rule was chosen after seeing these sites. A forest with LiDAR that was not used here would be the fair test.
+- **Until it is decided,** V3 builds the rule as a setting that is off.
