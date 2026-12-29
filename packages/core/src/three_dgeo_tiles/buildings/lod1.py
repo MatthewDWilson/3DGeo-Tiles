@@ -138,20 +138,20 @@ def combined_heights(cells: FloatArray, points: FloatArray, cell_m: float) -> Fl
     out = cells[:, 2].copy()
     if not len(points) or not len(cells):
         return out
-    x0, y0 = cells[:, 0].min(), cells[:, 1].min()
-
-    def key(xy: FloatArray) -> npt.NDArray[np.int64]:
-        q: npt.NDArray[np.int64] = np.floor((xy - (x0, y0)) / cell_m + 0.5).astype(np.int64)
-        return q
-
-    where = {(int(c), int(r)): i for i, (c, r) in enumerate(key(cells[:, :2]))}
-    at = np.array([where.get((int(c), int(r)), -1) for c, r in key(points[:, :2])])
-    order = np.lexsort((points[:, 2], at))
-    at, z = at[order], points[order, 2]
-    ids, first = np.unique(at, return_index=True)
-    for i, group in zip(ids, np.split(z, first[1:]), strict=True):
-        if i >= 0:
-            out[i] = np.median(group)
+    corner = cells[:, :2].min(axis=0)
+    at_cell = np.rint((cells[:, :2] - corner) / cell_m).astype(np.int64)
+    size = at_cell.max(axis=0) + 1
+    index = np.full(size, -1, dtype=np.int64)
+    index[at_cell[:, 0], at_cell[:, 1]] = np.arange(len(cells))
+    at = np.floor((points[:, :2] - corner) / cell_m + 0.5).astype(np.int64)
+    inside = np.all((at >= 0) & (at < size), axis=1)
+    cell, z = index[at[inside, 0], at[inside, 1]], points[inside, 2]
+    cell, z = cell[cell >= 0], z[cell >= 0]
+    order = np.lexsort((z, cell))
+    cell, z = cell[order], z[order]
+    ids, first, count = np.unique(cell, return_index=True, return_counts=True)
+    # the median of each cell's sorted run
+    out[ids] = (z[first + (count - 1) // 2] + z[first + count // 2]) / 2
     return out
 
 
