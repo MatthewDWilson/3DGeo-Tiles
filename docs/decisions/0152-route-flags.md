@@ -44,5 +44,8 @@ Top: the streets of a subdivision that is not built, and an abandoned track acro
 
 - **The flags are only as good as the map.** A street that has opened since the map was last edited is left out until the map catches up. The setting turns the rule off for such a site.
 - **A segment flagged in the middle is still drawn whole** (4 at Porirua).
+- **No least length for a kept piece.** The built part of a partly flagged road is kept however short it is. None is too short at Kaiapoi (the review agent's check on #341).
+- **A building can return.** A footprint that was dropped because it lay mostly on a street (ADR 0035) is drawn again when that street is left out: one at Kaiapoi, of 263 m². Whether that building still stands was not checked.
+- **Street objects beside a left-out street were not tested,** because the default style has none.
 - **Only Overture's flags are read.** OpenStreetMap's `proposed` roads do not reach Overture's segments, so there is nothing to leave out.
 - **The coverage list's counts** are still those measured at 0.140.0; this change updates its entries for these tags, not the counts.
