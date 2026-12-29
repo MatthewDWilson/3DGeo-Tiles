@@ -40,7 +40,7 @@
 | **V10** | **Web page,** built last, on the frozen API, in time for the paper. | to be decided | | V6 |
 
 **Bug fixes before the single rebuild** (they change default products, so they merge before V4's builds):
-- the party-wall and thin-storey windows fix, including the tops of walls cutting window rows if procgen agrees (review);
+- one PR for shared walls, thin storeys and wall tops (review; procgen also reviews it). In default products: no diagonal cuts on shared walls, and no stripes from storeys fitted too low. Only with a style pack: wall tops no longer cut window rows, behind the same switch as the gable rule (ADR 0146);
 - #327 suggestions 2 and 3: porches through fences or into roads, and doors the colour of their wall (procgen);
 - #321: the modelled ground keeps a mound under very large buildings (coordinator);
 - #322: template buildings never get a door, so they get no porch or balcony either (coordinator with procgen);
