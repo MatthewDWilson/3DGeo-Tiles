@@ -411,6 +411,8 @@ def test_real_pack_loads_with_the_style(tmp_path: Path) -> None:
     _, _, ch = appearance(style, "bldg:x:1", "other", (90, 90, 90, 255), False, None,
                           ("detached_house", 0.9, "land_use"))  # fmt: skip
     assert ch["pack"] == "nzl-canterbury" and ch["look"] in ids
+    # ADR 0149: the building records the exact pack version too
+    assert ch["pack_version"] == packs.load_pack("nzl-canterbury")["version"]
 
 
 # --------------------------------------------------------------- appearance() hook
@@ -428,7 +430,7 @@ def test_pack_look_choices_and_own_streams(synth: SimpleNamespace) -> None:
     )
     assert ch1["pack"] == PACK_ID and ch1["look"] == "villa"
     assert ch1["wall_material"] == "villa-wall"
-    assert set(ch1) - set(ch0) == {"pack", "look", "wall_material"}
+    assert set(ch1) - set(ch0) == {"pack", "pack_version", "look", "wall_material"}
     assert ch1["facade_variant"] == ch0["facade_variant"]
     s = synth.pack
     wrng = s.rng(f"{fid}/pack-wall")
