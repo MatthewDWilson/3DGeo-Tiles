@@ -329,11 +329,12 @@ def test_points_over_a_glass_roof_keep_their_height(rasters: tuple[Any, Any]) ->
 def test_an_empty_footprint_with_stray_points_is_left_alone(rasters: tuple[Any, Any]) -> None:
     """Nothing there, or a building newer than the LiDAR: the height stays and is counted."""
     dem, dsm = rasters
-    p = _points(0, 0, 4, 5, 5.0)
-    ground = _with(dsm, _points(-5, -5, 30, 30, 0.0), 2.0)
-    ground = _with(ground, p, 5.0)
+    p = _points(0, 0, 4, 5, 9.0)
+    # 1.5 m above ground: rubble or a car, too low for a building
+    ground = _with(dsm, _points(-5, -5, 30, 30, 0.0), 3.4)
+    ground = _with(ground, p, 9.0)
     h = lod1_heights(SQUARE, dem, ground, p[:, 2], None, None, lidar_xy=p[:, :2])
-    assert (h.source, h.reach, h.roof) == ("lidar_percentile", "kept", pytest.approx(5.0))
+    assert (h.source, h.reach, h.roof) == ("lidar_percentile", "kept", pytest.approx(9.0))
 
 
 def test_combined_heights_take_the_points_first() -> None:

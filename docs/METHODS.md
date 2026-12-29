@@ -980,7 +980,7 @@ Every footprint also gets LoD1 heights, used as the fallback and to classify uno
 - **Check of the first rule** ([#335](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/335)): the building points can lie on a small tall part of the footprint, or on something taller beside it.
   - Each 1 m cell of the footprint gets one height: the median of its class-6 points, or the DSM where it has none.
   - If less than `MIN_REACH` = 0.3 of the cells come within 2 m of the points' P70 or above it, the roof is the P70 of the cell heights instead, with `height_source` `dsm`. That value then stands for the points and the DSM together, not for the DSM alone.
-  - If that would be less than 1 m above ground, the points' P70 stays. The footprint is then empty, or its building is newer than the LiDAR.
+  - If that would be less than `MIN_COMBINED_M` = 2.0 m above ground, too low for a building, the points' P70 stays. The footprint is then empty, or its building is newer than the LiDAR.
   - `buildings_qa.json` counts both cases for plain blocks (`lod1_reach`: `replaced`, `kept`).
   - The DSM is not used alone, because it leaves out glass canopies and falls to the ground in dark roofs that return few points.
 

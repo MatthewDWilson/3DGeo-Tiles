@@ -45,9 +45,9 @@ DSM_OUTLIER_M = 3.0
 #: over the whole footprint is reached by 30% of it.
 MIN_REACH = 0.3
 REACH_TOLERANCE_M = 2.0
-#: The combined heights are not used below this height above ground (m): there the
-#: footprint is empty, or its building is newer than the LiDAR, and the DSM can't tell.
-MIN_COMBINED_M = 1.0
+#: The combined heights are not used below this height above ground (m), which is too low
+#: for a building: the footprint is empty, or its building is newer than the LiDAR.
+MIN_COMBINED_M = 2.0
 FLOOR_HEIGHT_M = 3.0
 DEFAULT_HEIGHT_M = 6.0
 #: height_source -> confidence (plan §6.5 fixes only "default": 0.2).

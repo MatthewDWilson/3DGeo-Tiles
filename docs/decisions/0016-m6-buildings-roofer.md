@@ -144,25 +144,26 @@
 
 **The fault:** a plain block took the P70 of the building points however little of the footprint they covered. Points on a small tall part, or on a taller neighbour, then gave the whole block that height.
 
-**The rule** is in [METHODS.md](../METHODS.md), section 5.4: the points and the DSM are combined into one height per square metre, and a P70 that less than 30% of the footprint reaches is replaced by the P70 of the combined heights. The 30% follows from the P70 itself. Limits of 40% and 50% gave nearly the same scores.
+**The rule** is in [METHODS.md](../METHODS.md), section 5.4: the points and the DSM are combined into one height per square metre, and a P70 that less than 30% of the footprint reaches is replaced by the P70 of the combined heights. The 30% follows from the P70 itself. Limits of 40% and 50% gave nearly the same scores. If the combined height is under 2 m, too low for a building, nothing changes.
 
 **Scores** against the official 3D buildings, which the rule does not use. Plain blocks with a height from LiDAR points, where an official roof covers at least 60% of the block:
 
 | | Zurich, before | Zurich, after | Luxembourg, before | Luxembourg, after |
 |---|---|---|---|---|
 | Blocks compared | 123 | 123 | 114 | 114 |
-| Mean height error (m) | 3.09 | 1.86 | 2.15 | 1.27 |
-| The same, weighted by footprint area (m) | 3.40 | 3.65 | 5.90 | 2.50 |
-| More than 3 m too tall | 27 | 9 | 12 | 5 |
+| Mean height error (m) | 3.09 | 2.06 | 2.15 | 1.37 |
+| The same, weighted by footprint area (m) | 3.40 | 3.78 | 5.90 | 2.52 |
+| More than 3 m too tall | 27 | 11 | 12 | 7 |
 | More than 3 m too low | 7 | 8 | 2 | 2 |
 
 **Considered and rejected:**
 - **The DSM alone:** it is wrong where Luxembourg has glass canopies and dark slate roofs, and makes 7 blocks there more than 3 m too low instead of 2.
 - **A least share of the footprint covered by points:** it leaves 14 blocks too tall at Zurich, and it has a limit to choose.
-- **Dropping a block whose combined height is under 1 m:** in 21 such cases at Zurich, Luxembourg and Kaiapoi, aerial photos show no building at about half. The rest are buildings newer than the LiDAR. They keep their old height, and the QA counts them.
+- **A lower floor than 2 m:** 1 m scores a little better (1.86 and 1.27 m), but it flattens real buildings that are newer than the LiDAR, such as a house at Kaiapoi from 3.4 to 1.1 m. The scores miss that harm, because the official models have no match for most of them.
+- **Dropping the blocks under the floor:** 34 at Zurich, Luxembourg and Kaiapoi. In aerial photos of 31 of them, about half have no building, and the rest are newer than the LiDAR. They keep their old height, and the QA counts them.
 
-**Limit: buildings under construction at the survey.** At the two sites the error falls by more than 0.5 m for 29 blocks and rises by more than 0.5 m for 5.
-- Four of the 5 are building sites at Zurich, with cranes and open foundations in the aerial photo; two of them cover 8,100 m² together. The official models show the finished buildings.
+**Limit: buildings under construction at the survey.** At the two sites the error falls by more than 0.5 m for 25 blocks and rises by more than 0.5 m for 4.
+- All 4 are building sites at Zurich, with cranes and open foundations in the aerial photo; two of them cover 8,100 m² together. The official models show the finished buildings.
 - Their old heights came from cranes and machinery and were nearer the finished height by chance. The new ones match the LiDAR and the photo.
-- These four are why the area-weighted error rises at Zurich. Without them it falls from 2.93 to 1.86 m.
+- These four are why the area-weighted error rises at Zurich. Without them it falls from 2.93 to 2.05 m.
 - The remedy is newer LiDAR or a planned height, not this rule.
