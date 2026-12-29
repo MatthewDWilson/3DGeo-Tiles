@@ -2,7 +2,7 @@
 
 - **Status:** accepted. The human approved the tile names on dev PR 48 and chose terrain QA option B on dev issue 49 (review dev issue 50, 2026-12-12). The human asked for it on dev issue 31 (2026-12-12): "Zurich: go ahead with the first PoC for Zurich. Mostly that should just be changing where the data come from, plus a JSON style profile for Switzerland."
 - **Date:** 2026-12-13
-- **Builds on:** ADR 0039 (region profiles, E0 spikes), `docs/EUROPE-PLAN.md`.
+- **Builds on:** ADR 0039 (region profiles, E0 spikes), `docs/history/EUROPE-PLAN.md`.
 
 ## Decisions
 
