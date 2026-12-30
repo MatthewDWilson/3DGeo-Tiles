@@ -44,7 +44,7 @@ from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.barriers import porches as barrier_porches
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
-from three_dgeo_tiles.buildings import colour, landmarks, looks_colour
+from three_dgeo_tiles.buildings import colour, landmarks, looks_colour, surface_check
 from three_dgeo_tiles.buildings import door as door_mod
 from three_dgeo_tiles.buildings import eaves as eaves_mod
 from three_dgeo_tiles.buildings import geography as geo_mod
@@ -862,6 +862,71 @@ def naturalearth_pieces(ctx: BuildContext) -> list[tuple[Any, dict[str, Any]]]:
     return out
 
 
+@dataclass
+class SurfaceChecked:
+    """What the surface check (``surface_check``) did to one batch."""
+
+    #: Building points left out before roofer ran again.
+    removed: dict[str, int] = field(default_factory=dict)
+    #: Kept: most of the building is above the DSM, so it is newer.
+    newer: list[str] = field(default_factory=list)
+    rejected: dict[str, str] = field(default_factory=dict)
+    #: The height each checked model may reach.
+    limits: dict[str, float] = field(default_factory=dict)
+
+
+def check_surface(
+    job: Mapping[str, Any],
+    batch_dir: Path,
+    features: dict[str, Feature],
+    polys: Mapping[str, BaseGeometry],
+    class6: dict[str, FloatArray],
+    dsm: Any,
+) -> SurfaceChecked:
+    """Look again at the models that stand far above the DSM (``surface_check``).
+    Replaces the reconstructed ones in ``features`` and their points in ``class6``."""
+    cfg = job["surface_check"]
+    over, margin = float(cfg["over_m"]), float(cfg["margin_m"])
+    out = SurfaceChecked()
+    tops = surface_check.surface_tops(dsm, {fid: polys[fid] for fid in features if fid in polys})
+    for fid in surface_check.too_high(features, tops, over):
+        pts = class6.get(fid, np.zeros((0, 3)))
+        high = surface_check.high_points(pts, tops[fid], margin)
+        if len(pts) and high.mean() > float(cfg["max_point_share"]):
+            out.newer.append(fid)
+            continue
+        out.limits[fid] = tops[fid] + over
+        if high.any():
+            out.removed[fid] = int(high.sum())
+            class6[fid] = pts[~high]
+    if out.removed:
+        again = {fid: polys[fid] for fid in sorted(out.removed)}
+        path = batch_dir / "surface_check" / "points.laz"
+        surface_check.write_clean_laz(
+            job["laz"], again, {fid: tops[fid] + margin for fid in again}, path
+        )
+        res = run_batch(
+            {
+                "dir": str(batch_dir / "roofer_again"),
+                "footprints": {fid: shapely.to_wkb(g, hex=True) for fid, g in again.items()},
+                "laz": [str(path)],
+                "jobs": 1,
+                "roofer": job["roofer"],
+            }
+        )
+        for fid in again:
+            features.pop(fid, None)
+        if res["cityjsonseq"]:
+            _, it = read_cityjsonseq(batch_dir / res["cityjsonseq"])
+            features.update({f.feature_id: f for f in it})
+        path.unlink()
+    left = {fid: features[fid] for fid in out.limits if fid in features}
+    for fid in surface_check.too_high(left, tops, over):
+        z = float(features[fid].vertices[:, 2].max()) - tops[fid]
+        out.rejected[fid] = f"roof {z:.1f} m above the surface model"
+    return out
+
+
 def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     """One L2-cell batch (runs in a worker process). See the module docstring."""
     base_style = Style(job["style"], "")
@@ -885,6 +950,9 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     class6 = _class6_by_building(job["laz"], polys)
     dem = rasterio.open(job["dem"])
     dsm = rasterio.open(job["dsm"]) if job["dsm"] else None
+    checked = SurfaceChecked()
+    if dsm is not None and job.get("surface_check"):
+        checked = check_surface(job, batch_dir, features, polys, class6, dsm)
     ortho = rasterio.open(job["ortho"]) if job["ortho"] else None
     terrain_at = TerrainAt(job["terrain_meshes"], job["l3_size"])
 
@@ -934,6 +1002,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
             base = min(base, float(np.nanmin(terr)) - BASE_BELOW_TERRAIN_M)
         lod1_block = extrude(fp, base, h.roof)
         reason = ""
+        high = checked.rejected.get(fid)
         chosen: TriMesh | None = None
         block: TriMesh | None = None
         lod, method, source, conf = "LoD1", "lod1 extrusion (P70)", h.source, h.confidence
@@ -950,7 +1019,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 reason = f"LoD1.2: {e}"
             try:
                 m22 = snap_ground(mesh_lod(feat, "2.2"), base)
-                bad = validate_lod22(m22, base)
+                bad = validate_lod22(m22, base) or high
                 if bad is None:
                     chosen = m22
                     lod, method = "LoD2.2", f"roofer {ROOFER_VERSION} LoD2.2"
@@ -958,6 +1027,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                     reason = f"LoD2.2 rejected: {bad}"
             except CityJSONError as e:
                 reason = f"LoD2.2: {e}"
+            if high and block is not None and block.xyz[:, 2].max() > checked.limits[fid]:
+                block = None  # roofer's block stands that high too: use our own
             if chosen is None and block is not None:
                 chosen = block
                 lod, method = "LoD1.2", f"roofer {ROOFER_VERSION} LoD1.2"
@@ -1039,7 +1110,9 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 "base_gap_max_m": None if gap_max is None else round(gap_max, 4),
                 "roofer": {
                     k: v for k, v in attrs.items() if k.startswith("rf_") and k not in VOLATILE
-                },
+                }
+                # provenance: the LiDAR points left out as a crane's (ADR 0016, amended)
+                | ({"points_left_out": checked.removed[fid]} if fid in checked.removed else {}),
             }
         )
         l3_meshes.append((chosen, rgba))
@@ -1054,7 +1127,15 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     (batch_dir / "roof_dsm_abs.npy").write_bytes(diffs.astype(np.float32).tobytes())
     idx = np.asarray(roof_dsm_idx, dtype=np.int32)
     (batch_dir / "roof_dsm_idx.npy").write_bytes(idx.tobytes())
-    return {"roofer": roofer_out, "records": records}
+    return {
+        "roofer": roofer_out,
+        "records": records,
+        "surface_check": {
+            "points_left_out": sorted(checked.removed),
+            "newer_than_dsm": checked.newer,
+            "rejected": sorted(checked.rejected),
+        },
+    }
 
 
 # ---------------------------------------------------------------- tiles
@@ -2343,7 +2424,8 @@ class BuildingsStage:
     # 29: a block's height must be reached by enough of the footprint (issue #335)
     # 30: 29 with a 2 m floor, so that a cache from that version is not used
     # 31: the area check no longer rejects a model for rounding (ADR 0016)
-    algorithm_version = "31"
+    # 32: roofer 1.1.0-beta.2, and the surface check against cranes (ADR 0016)
+    algorithm_version = "32"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -2678,6 +2760,7 @@ class BuildingsStage:
                 "buildings": bl,
                 "laz": laz_for(tuple(shapely.total_bounds(geoms)), laz_tiles),
                 "roofer": str(roofer),
+                "surface_check": cfg.get("surface_check"),
                 "style": dict(style.doc),
                 "styles": {  # P2-57: the style each chosen pack gives, under auto
                     pid: dict(style.with_pack(pid).doc)
@@ -2696,9 +2779,8 @@ class BuildingsStage:
                 "l3_size": grid.cell_size(leaf),
                 "arch_cfg": dict(arch_cfg or {}),
             }
-        # One roofer thread per batch, batches in parallel. roofer 1.0.0 is not
-        # bit-reproducible even single-threaded: roofs differ by <= 1 mm between
-        # identical runs (ADR 0016), so building GLBs are compared within tolerance.
+        # One roofer thread per batch, batches in parallel. roofer 1.1 gives the same
+        # output on every run (ADR 0016, amended), so building GLBs are byte-identical.
         results = ws.parallel_steps(jobs, process_batch, ctx.workers) if jobs else {}
 
         # Gather records and meshes per tile.
@@ -3165,6 +3247,12 @@ class BuildingsStage:
             "batches": len(jobs),
             "hung_at_exit": sum(bool(r["roofer"].get("hung_at_exit")) for r in results.values()),
         }
+        if cfg.get("surface_check") and results:
+            checks = [r["surface_check"] for r in results.values()]
+            qa["surface_check"] = {
+                k: sorted(fid for c in checks for fid in c[k])
+                for k in ("points_left_out", "newer_than_dsm", "rejected")
+            }
         write_json(ws.path / "buildings_qa.json", qa)
         # Where a porch stands, for the barriers stage (review on #327): written only
         # when one is drawn, so that a product without porches keeps its barriers.
