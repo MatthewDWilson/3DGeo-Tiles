@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-southwest",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "usa-southwest",
  "name": "Southwest, United States",
  "description": "Arizona, New Mexico and Nevada: one-storey stucco houses in tan and earth colours under low tile roofs, block ranch houses, flat-roofed Pueblo and Territorial houses and old adobe in New Mexico and Tucson, small windows everywhere, stucco townhouses, patio homes and garden apartments, stucco strip malls and portal-fronted shops, resort hotel towers, tilt-up and stucco business parks, and adobe ranch houses, shade sheds and metal sheds in the country.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "Every look weight is the compiler's judgement. The survey's residential shares rest on RECS microdata whose provenance is being redone; none of those figures is used or cited here. Shop and shed weights are judgement guided by the survey's types. All colours, windows, doors, porches and sizes are judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks (national/usa.json) and shared looks are taken by reference. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Every look weight is the compiler's judgement. The survey's residential shares rest on RECS microdata whose provenance is being redone; none of those figures is used or cited here. Shop and shed weights are judgement guided by the survey's types. Windows, doors, porches and sizes are judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks (national/usa.json) and shared looks are taken by reference. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of its commoner looks and of the national US looks they use were checked against 40 Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/USA-SOUTHWEST.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -291,36 +291,40 @@
      "material": "concrete_block",
      "palette": [
       {
-       "colour": "#e6d8c0",
-       "weight": 0.22
-      },
-      {
-       "colour": "#d9c3a3",
-       "weight": 0.2
-      },
-      {
        "colour": "#f0ebe0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6d8c0",
        "weight": 0.16
       },
       {
-       "colour": "#c2b8a8",
+       "colour": "#d9c3a3",
        "weight": 0.12
       },
       {
-       "colour": "#b98b68",
-       "weight": 0.1
+       "colour": "#9c5a40",
+       "weight": 0.12
       },
       {
-       "colour": "#a8785a",
+       "colour": "#c2b8a8",
        "weight": 0.08
       },
       {
-       "colour": "#9c5a40",
+       "colour": "#b07a5e",
        "weight": 0.07
       },
       {
-       "colour": "#c9a58a",
+       "colour": "#8f9aa6",
+       "weight": 0.06
+      },
+      {
+       "colour": "#b98b68",
        "weight": 0.05
+      },
+      {
+       "colour": "#c9a58a",
+       "weight": 0.04
       }
      ]
     },
@@ -387,24 +391,36 @@
      },
      "fallback_palette": [
       {
+       "colour": "#b4b8bc",
+       "weight": 0.26
+      },
+      {
        "colour": "#6b6b6b",
-       "weight": 0.25
-      },
-      {
-       "colour": "#5a4a3c",
-       "weight": 0.25
-      },
-      {
-       "colour": "#dcdcd8",
        "weight": 0.2
+      },
+      {
+       "colour": "#8f9aa6",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3a3a3c",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a9adb0",
+       "weight": 0.12
       },
       {
        "colour": "#8a7a66",
-       "weight": 0.2
+       "weight": 0.08
       },
       {
        "colour": "#a8553a",
-       "weight": 0.1
+       "weight": 0.06
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.6
@@ -1237,20 +1253,36 @@
      },
      "fallback_palette": [
       {
+       "colour": "#b4b8bc",
+       "weight": 0.26
+      },
+      {
        "colour": "#6b6b6b",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
-       "colour": "#5a4a3c",
-       "weight": 0.25
+       "colour": "#8f9aa6",
+       "weight": 0.12
       },
       {
-       "colour": "#dcdcd8",
-       "weight": 0.25
+       "colour": "#3a3a3c",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a9adb0",
+       "weight": 0.12
       },
       {
        "colour": "#8a7a66",
-       "weight": 0.25
+       "weight": 0.08
+      },
+      {
+       "colour": "#a8553a",
+       "weight": 0.06
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.5

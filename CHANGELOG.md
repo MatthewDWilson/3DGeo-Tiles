@@ -2,6 +2,20 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.282.2] — 2026-12-31
+- **The terrain QA checks the ground model against the surface model** (ADR 0153 §1, V3b). The terrain stage result gains `ground_vs_surface`: the medians of the ground (DEM) and surface (DSM) models inside the AOI, and the ground's height above the surface. The QA report fails a ground model whose median lies more than 10 m above the surface's, or more than 30 m below it. A GEDTM30 extract read with its wrong scale tag would lie about 90 m low at Tapajós; one read ten times too high would be far above. Sites without a surface model are not checked. Tiles don't change.
+
+## [0.282.1] — 2026-12-31
+
+### Changed
+- **US building styles (west) checked against photographs** (building-styles library 0.46.5; #395). 231 Wikimedia Commons photographs of the Mountain West, Southwest, California, Pacific Northwest, Alaska and Hawaii (about 190 usable houses) changed 59 wall and roof palettes in the six western `usa-*` packs (0.1.1 → 0.1.2):
+  - Mountain West: sided walls whiter, brick red-led;
+  - Southwest: block walls white-led, roofs light and blue-grey;
+  - California: pink stucco, grey-led roofs, pastel Spanish revival;
+  - Pacific Northwest: more blue and a cream-yellow;
+  - Alaska and Hawaii: roofs only.
+  The national file and every look's weights, materials and roof forms are unchanged. It only affects builds with `--style`. Notes and provenance are in `docs/reference/building-styles/photos/`.
+
 ## [0.282.0] — 2026-12-31
 
 ### Fixed
