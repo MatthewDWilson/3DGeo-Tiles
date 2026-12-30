@@ -457,6 +457,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "malaysia_models.py",
         "grass_models.py",
         "wetland_models.py",
+        "fern_models.py",
         "shrub_models.py",
     }
     # ADR 0095: the far season codes re-run seasonal products only

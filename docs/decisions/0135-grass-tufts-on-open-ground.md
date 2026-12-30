@@ -138,3 +138,75 @@ Three sites, each with the species the M12 agent listed for it (harakeke and toe
 - **Still visible:** from 8 m the low tussocks read as dots more than as plants.
 - **Not shown:** seasonal heads (these products are not seasonal), dunes (none at these sites), and the photo cards (these builds use the generated cards).
 - **Found by the first views:** the library's tufts drew upside down. That was a fault in the models' texture coordinates, fixed in 0.194.0.
+
+## Amendment, 30 December 2026: plants chosen by the land map (ADR 0151, step 6)
+
+- **Status:** proposed. With `vegetation.species_from_land` off it changes no product, and the stage's fingerprint inputs are the same as before. With the switch on, a product gains low plants.
+
+### What changes
+
+The stage gains a second way to choose its plants, as ADR 0151 section 5 sets out:
+
+- **A style that names its plants still wins** (`groundcover.tufts.by_land`). Nothing changes for it, with the switch on or off.
+- **Otherwise, with `vegetation.species_from_land` on,** the stage plants by the land map. It needs no `groundcover` section in the style. A section without `by_land` still sets the budgets and clearances.
+- **Where:** the land map's scrub, wetland and bare cells, grassland that the map calls native, and forest as an understorey. Built land, cropland, orchard, mangrove, water and unknown cells are not planted. The water edge stays a zone of its own and comes first, as before.
+- **What:** the `low` list of the plant mix for each land class. The mix is picked once for the site, at its centre: ecoregion, then country, then biome. The water edge takes the wetland mix.
+- **Everything else holds:** the clearances, repeatable placement, the budgets and the two tile levels.
+
+### Choices made here
+
+A mix's `low` list gives only the plants and their shares. Two things are set in the stage (`groundcover/land.py`), and are estimates:
+
+| Land class | Share of lattice cells planted |
+|---|---|
+| grassland | 0.7 |
+| wetland | 0.7 |
+| scrub | 0.6 |
+| forest (understorey) | 0.2 |
+| bare (dunes, sand) | 0.15 |
+
+- **Arrangement by the model's size:** a tall model stands in loose groups 2.5 m apart; any other in drifts 0.8 m apart. These are the values of the Kaiapoi evidence style.
+- **Bare land only near the sea:** the mixes' bare plants are dune plants (marram, pīngao, spinifex), and the map's bare class is also riverbed, quarry and rock. Bare cells are planted only within 500 m of mapped sea (salt water, or water classed as ocean, sea, bay or strait). A site with no mapped sea plants no bare land.
+- **Flowering forms:** the lists name base models. Where the style sets no `flowering_share`, raupō flowers at 0.4 (the flora agent's estimate); other models do not flower by this route.
+- **Wetland plants are tufts too:** the stage takes the library's grass and wetland modules as its models.
+- **Mapped lawns and fields are not planted:** the land map can call a park's lawn or a playing field grassland. Land mapped as park, grass, garden, pitch, golf course, residential, farmland and the like (`KEPT_SHORT` in `groundcover/land.py`) is left out. The water edge inside it is still planted. A lawn that is not mapped, such as a private yard outside a residential polygon, is not caught.
+- **One exception to the arrangement:** pūrei stands as a drift 1.5 m apart (the flora agent's value).
+- **Grassland only where the map says it is native. This is narrower than ADR 0151 section 5,** which lists grassland among the planted classes without a condition. The first Kaiapoi build showed why: the map's grassland there is mostly grazed paddock that nothing maps as farmland, and tufts scattered across a paddock look worse than plain ground. From global data the origin is always unknown, so no grassland is planted until a source gives the origin (in New Zealand, LCDB). The flora agent proposed the rule after seeing the pictures. The owner agreed (hub #65, 30 December 2026: "I agree about the grassland. This is a source data issue - and another to flag for the issues register, in case we can think of another solution."). It is in the issues register as a source data issue.
+- **The water edge, in two zones** (the flora agent's rule; the 5 m and 2 m are its estimates):
+  - raupō and kuawa grow in shallow water, so they stand only in a margin 2 m out from water areas at least 5 m wide (a wide reach, a lake or a pond);
+  - the other edge plants keep the whole 3 m strip, beside streams too;
+  - drains and ditches are kept clear, so nothing is planted beside them;
+  - nothing is planted beside swimming pools, reflecting pools, fountains and wastewater ponds, which are built, nor along the sea (salt water, or water classed as ocean, sea, bay or strait), because the edge plants are freshwater plants. The review agent found plants around a pool in the Kaiapoi build.
+- **A plant the stage has no model for** is left out and named in QA (`from_land.unknown_models`). Its share is not planted, but the others are scaled to the class's cover.
+
+### Fingerprint and records
+
+- The stage reads the landcover stage's site record as an optional output; the record carries the digests of the map and the ecoregions. That record, the version of these rules and a digest of the mixes join the stage's fingerprint only when the land route is taken.
+- The `generator` input stays the digest of the grass models' file. The wetland models' code has its own input, `generators_more`, added only on the land route or when a style names a wetland plant. So a style of grasses keeps its fingerprint.
+- The land and origin codes are read through the land map's reader (`landcover/reader.py`), at the centre of every cell.
+- Each row's `reconstruction_method` names the land class and the mix, and `style_choices` carries the mix id. `licence_refs` name the land map's sources in place of the mapped land use.
+- QA gains `from_land`: the mix of each class, unknown models, and the area of each zone.
+
+### Checks
+
+- **Switch off:** with a ground cover style of grasses, the stage's fingerprint inputs are the same under main 0.273.0's code and under this branch's (the same six keys and the same digest). A unit test holds the `generator` value and the key set. Kaiapoi was not rebuilt with the switch off for this.
+- Unit tests cover the rules: the shares, the zones from a map, the AOI and the clearances, and the stage's fingerprint inputs.
+
+### Kaiapoi with the switch on (on main 0.273.0, plant library 1.45.0)
+
+- 19,290 low plants; none dropped by the site budget, 111 by the tile budget; validator 0 errors and 0 warnings. The ground cover stage took 16 s.
+- Mixes: the Australasian rows of biome 8 (temperate grasslands), `biome:08/<land>/native/Australasia`.
+- Water margin (1.7 ha): raupō 9,804, of which 3,954 with spikes (40%), and kuawa 3,344.
+- Water edge (1.2 ha): wīwī 3,252, pūrei 916, oioi 785, harakeke 97, toetoe 52.
+- Wetland (0.19 ha): 670. Scrub (0.11 ha): 370.
+- Grassland: none, because the global map gives no native origin. Forest: none, because the mix names no low plant for it. Bare: none, because no sea is mapped at this site.
+- Before the pool rule the count was 19,327, equal to the earlier trial's, which took the mixes and the wetland models from their branches. The 37 plants that are gone stood around the site's one swimming pool. The flora agent checked the plants in two rounds of that trial's pictures. A first trial without these rules put 39,766 tufts on paddocks and 8,576 unseen under trees.
+- The build's profile lists the ecoregion source (`resolve.ecoregions_2017`), and its lock has no parcels.
+- Picture: `docs/evidence/street-realism/groundcover/land-map.jpg`.
+
+### Not done yet
+
+- **Forest understorey:** forest stays a planted class with a low share, but the mixes name no plant for it yet. The owner would welcome a few (hub #65, 30 December 2026: "Just a few though, as it won't often be seen"); the flora agent makes them.
+- Shrubs (kānuka, mānuka) are not tuft models: they come with the shrub placement of #310, by the same rule.
+- Hard ground that nothing maps (a yard or a quay beside water) can get a few edge plants.
+- One mix for a site: a site that spans two ecoregions takes its centre's.
