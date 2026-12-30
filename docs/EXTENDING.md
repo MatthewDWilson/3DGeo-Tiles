@@ -140,6 +140,8 @@ The shipped mixes cover nine of the world's 14 biomes, and all of them are estim
    - `low`: small plants with shares that add up to 1. Use the names in the library's `models.json`, without the flowering versions. No build places them from a mix yet;
    - `evidence`: a citation, or `estimate`.
 3. **Cover the common shapes.** A tree gets only species whose form matches its shape. Give each row at least one round broadleaf and one conifer, or say in `shapes_missing` why there is none, such as `{conifer: "no native conifers"}`. The test checks this.
+
+   **Don't add a rare species only to fill a shape.** If it is the row's only species of that shape, it gets every tree of that shape, however low its weight. In a test at Tapajós in the Amazon, *Podocarpus* had a weight of 2% and became 36% of all trees. With `shapes_missing`, those trees keep the general choice instead.
 4. **Run the test** `test_mixes.py`.
 5. **Build a small area** with a profile that lists `esa.worldcover_2021`, `copernicus.cgls_lc100_forest_type_2019` and `resolve.ecoregions_2017`, and has this block:
    ```yaml
