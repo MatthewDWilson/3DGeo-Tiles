@@ -227,6 +227,8 @@ FLOWER_KINDS: frozenset[str] = frozenset(
         "paspalum",
         "pingao",
         "spinifex",
+        # wetland plants (wetland_models)
+        "raupo",
         # garden shrubs (shrub_models)
         "bougainvillea",
         "hebe",
@@ -1243,6 +1245,8 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "spinifex",
         "spinifex_flowering",
     ),
+    # wetland plants (V1-PLAN V3s, ADR 0151 section 5)
+    "wetland_models": ("kuawa", "oioi", "purei", "raupo", "raupo_flowering", "wiwi"),
     # garden shrubs and succulent rosettes (hub #65, 28 Dec 2026)
     "shrub_models": (
         "agave_americana",
@@ -1496,10 +1500,16 @@ GENERATED_MODELS: dict[str, Any] = {
 
 def texture_credits(textures: TextureSet) -> list[dict[str, Any]]:
     """The textures that are not generated here, with what their licences ask to be
-    credited (source, author, licence), sorted by file."""
+    credited (source, author, licence), sorted by file. ``title`` (the source's own) and
+    ``credit`` (as the source words it) come with texture sets that carry them: CC BY 2.0
+    and 3.0 ask for both."""
     keys = ("description", "author", "licence", "licence_url", "source")
     return [
-        {"file": n, **{k: r.get(k) for k in keys}}
+        {
+            "file": n,
+            **{k: r.get(k) for k in keys},
+            **{k: r[k] for k in ("title", "credit") if k in r},
+        }
         for n, r in sorted(textures.records.items())
         if r.get("licence") != GENERATED_TEXTURES
     ]

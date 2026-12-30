@@ -181,10 +181,16 @@ def attribution_md(doc: Mapping[str, Any]) -> str:
         lines += ["## Tree library textures", ""]
         for a in doc["assets"]:
             licence = a["licence"] + (f" ({a['licence_url']})" if a.get("licence_url") else "")
-            lines += [
-                f"- `{a['file']}`: {a['description']}. {a['author']}; {licence}; "
-                f"{a['source']}. Cropped and processed for this product.",
-            ]
+            if a.get("title"):  # title (link), credit, licence: CC BY 2.0 and 3.0 ask for the title
+                lines += [
+                    f"- `{a['file']}`: [{a['title']}]({a['source']}), {a['credit']}, {licence}. "
+                    f"{a['description']}. Cropped and processed for this product.",
+                ]
+            else:
+                lines += [
+                    f"- `{a['file']}`: {a['description']}. {a['author']}; {licence}; "
+                    f"{a['source']}. Cropped and processed for this product.",
+                ]
         lines.append("")
     return "\n".join(lines)
 

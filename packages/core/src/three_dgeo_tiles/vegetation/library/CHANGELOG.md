@@ -2,6 +2,26 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.45.0]
+### Added
+- **Wetland plants, 6 generated models of kind `grass`** (`wetland_models.py`), for the wetland and water-edge land classes (V1-PLAN V3s, ADR 0151 section 5):
+
+| Model | Plant | Height | Triangles |
+|---|---|---:|---:|
+| raupo / raupo_flowering | *Typha orientalis*, and other *Typha* | 2.2 m | 36 / 56 |
+| kuawa | *Schoenoplectus tabernaemontani*, and other *Schoenoplectus* | 1.7 m | 36 |
+| purei | *Carex secta* | 1.4 m | 42 |
+| wiwi | *Juncus edgariae*, and other *Juncus* | 1.1 m | 20 |
+| oioi | *Apodasmia similis* | 1.1 m | 36 |
+
+- Raupō, kuawa and oioi are patches of a stand; pūrei and wīwī are single tussocks. Leaves, stems, heads and pūrei's trunk are drawn in code.
+- Heights and leaf and stem widths are from NZPCN's species pages. Patch widths, the trunk, stem numbers and all colours are judgements, listed in the module. Stems thinner than about 4 mm are drawn up to three times too thick.
+- Raupō's spikes are drawn from December to June (phenology profiles 1.10.0, `grass-raupo`). Its leaves stay green all year, although the real plant dies back in winter.
+
+## [1.44.0]
+### Changed
+- **Texture credits as the source words them, with the source's title** (ADR 0150 part 1): `textures.json` (written by `scripts/spike_instancing/make_textures.py`) gives each photo or print texture its `title` and `credit`, and `library.json` carries both. CC BY 2.0 and 3.0, the licences of about a hundred of the textures, ask for the work's title where one is given. iNaturalist asks for "(c) Name, some rights reserved (CC BY)", and herbarium credits keep their specimen numbers. The texture images are byte-identical to 1.43.0; only the records change.
+
 ## [1.43.0]
 ### Added
 - **Kānuka and mānuka, 3 generated trees** (`kunzea_models.py`), for New Zealand's native scrub (V1-PLAN V3s). They are of kind `tree`, because LiDAR trees start at 3 m:

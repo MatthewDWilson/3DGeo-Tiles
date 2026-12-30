@@ -4,9 +4,9 @@
 Every candidate is treated the same way:
 
 1. It is warped (bilinear) onto the reference's grid, normally 1 m.
-2. Its heights are converted to the region's height system, through the ellipsoid and both
-   geoid grids (:func:`height_offset`). A missing grid stops the run: PROJ could otherwise
-   leave the heights as they are without a word.
+2. Its heights are converted to the region's height system, through both geoid grids and,
+   in North America, between the two ellipsoids (:func:`height_offset`). A missing grid stops
+   the run: PROJ could otherwise leave the heights as they are without a word.
 3. The error is candidate minus LiDAR ground. It is scored on the 1 m cells, as ADR 0097
    does, and as means over 30 m blocks, the fair scale for a 30 m product. A block counts
    if at least half of it has LiDAR ground (``--min-ground``). All candidates are scored on
@@ -58,7 +58,7 @@ from typing import Any
 
 import numpy as np
 import rasterio
-from pyproj import Transformer
+from pyproj import CRS, Transformer
 from rasterio.warp import Resampling, reproject, transform_bounds
 from rasterio.windows import from_bounds
 
@@ -114,20 +114,52 @@ def parse_candidate(text: str) -> Candidate:
     return Candidate(name, Path(path), opts.get("heights", "egm2008"), scale)
 
 
+def same_horizontal(a: str, b: str) -> bool:
+    """The same projected CRS, whatever height system either one adds."""
+
+    def flat(text: str) -> CRS:
+        c = CRS.from_user_input(text)
+        return c.sub_crs_list[0] if c.is_compound else c
+
+    return flat(a).equals(flat(b), ignore_axis_order=True)
+
+
 def grid_of(path: Path) -> Grid:
     with rasterio.open(path) as s:
         t = s.transform
         if t.b or t.d or abs(t.a + t.e) > 1e-9:
             raise ValueError(f"{path.name}: the reference must be north-up with square cells")
-        want = crs.horizontal_crs()
-        if s.crs is not None and s.crs.to_epsg() != rasterio.crs.CRS.from_string(want).to_epsg():
-            raise ValueError(f"{path.name} is in {s.crs}, the region is in {want}")
+        if s.crs is not None and not same_horizontal(s.crs.to_wkt(), crs.horizontal_crs()):
+            raise ValueError(f"{path.name} is not in the region's CRS, {crs.horizontal_crs()}")
         return Grid(t.c, t.f, t.a, s.width, s.height)
+
+
+def ellipsoid_step(lon: np.ndarray, lat: np.ndarray) -> np.ndarray:
+    """The region's ellipsoidal height minus the global (ITRF) one.
+
+    NAD83 is not centred on the Earth as ITRF is, and the geoid grids of North America are
+    made for it. Its heights are 1.13 m greater at Burlington, 0.92 m at Tucson and 0.40 m
+    in Oregon; in Alaska the sign turns. PROJ treats NAD83 to WGS 84
+    as no change, so the step is taken here, from its NAD83(2011) to ITRF2014 operation
+    (NAD83(CSRS) is the same frame to a few centimetres). The other regions' datums follow
+    ITRF within about a decimetre: no step."""
+    if not CRS.from_user_input(crs.horizontal_crs()).geodetic_crs.name.startswith("NAD83"):
+        return np.zeros_like(np.asarray(lon, dtype=np.float64))
+    to_itrf = Transformer.from_crs("EPSG:6319", "EPSG:7912", always_xy=True, only_best=True)
+    zero = np.zeros_like(lon)
+    _, _, h, _ = to_itrf.transform(lon, lat, zero, zero + 2010.0, errcheck=True)
+    step = -np.asarray(h)
+    if "Ballpark" in to_itrf.description:
+        raise crs.GeoidGridError(f"PROJ has no real NAD83 step here: {to_itrf.description}")
+    if not (np.isfinite(step).all() and np.abs(step).max() < 2.0):
+        raise crs.GeoidGridError(f"implausible NAD83 step: {step.min()} to {step.max()} m")
+    return step
 
 
 def height_offset(x: np.ndarray, y: np.ndarray) -> np.ndarray:
     """What to add to an EGM2008 height at ``x``, ``y`` for the region's height: up to the
-    ellipsoid with EGM2008's grid, and down with the region's own."""
+    ellipsoid with EGM2008's grid, across to the region's own ellipsoid
+    (:func:`ellipsoid_step`), and down with the region's grid."""
     transformer = crs.vertical_transformer()  # checks the region's grid, and registers the folder
     folder = crs.register_grid_dir()
     if not (folder / EGM2008_GRID).is_file():
@@ -141,7 +173,7 @@ def height_offset(x: np.ndarray, y: np.ndarray) -> np.ndarray:
         "step proj=unitconvert xy_in=rad xy_out=deg"
     )
     _, _, egm_n = egm.transform(lon, lat, np.zeros_like(lon), errcheck=True)
-    offset = np.asarray(egm_n) - np.asarray(region_n)
+    offset = np.asarray(egm_n) - np.asarray(region_n) + ellipsoid_step(lon, lat)
     if not np.isfinite(offset).all() or np.abs(offset).max() > 10:
         raise crs.GeoidGridError(f"implausible height offset: {offset.min()} to {offset.max()} m")
     return offset
@@ -212,6 +244,20 @@ def corrected(
     n = round(pad / grid.res)
     cut = np.s_[n : n + grid.height, n : n + grid.width]
     return {k: mt.model_terrain(dsm, chm, {**p, "canopy_share": k}, water)[cut] for k in shares}
+
+
+def inside(polygons: Path, like: Path) -> np.ndarray:
+    """True on the cells of ``like`` that a polygon touches."""
+    import geopandas as gpd
+    from rasterio.features import rasterize
+
+    shapes = [(g, 1) for g in gpd.read_file(polygons).geometry if g is not None and not g.is_empty]
+    with rasterio.open(like) as s:
+        size, transform = (s.height, s.width), s.transform
+    if not shapes:
+        return np.zeros(size, dtype=bool)
+    out = rasterize(shapes, out_shape=size, transform=transform, dtype="uint8", all_touched=True)
+    return out.astype(bool)
 
 
 def blocks(a: np.ndarray, n: int, min_share: float) -> np.ndarray:
@@ -294,10 +340,13 @@ def score(
     surface: np.ndarray | None,
     res: float,
     min_ground: float = MIN_GROUND,
+    left_out: np.ndarray | None = None,
 ) -> dict[str, Any]:
     """Score heights on the reference's grid: the 1 m cells and the 30 m blocks."""
     ground = tl.fill_ground(ground)
     shared = np.isfinite(ground)
+    if left_out is not None:
+        shared &= ~left_out
     for a in candidates.values():
         shared &= np.isfinite(a)
     ground = np.where(shared, ground, np.nan)
@@ -341,6 +390,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--share", type=float, action="append", default=[])
     ap.add_argument("--water", type=Path, help="mapped water to leave out (GeoParquet)")
     ap.add_argument("--water-buffer-m", type=float, default=30.0)
+    ap.add_argument("--buildings", type=Path,
+                    help="footprints to leave out: tall ones would count as forest")  # fmt: skip
     ap.add_argument("--min-ground", type=float, default=MIN_GROUND)
     ap.add_argument("--json", type=Path)
     args = ap.parse_args(argv)
@@ -378,6 +429,7 @@ def main(argv: list[str] | None = None) -> int:
         ground[wet] = np.nan
         if surface is not None:
             surface[wet] = np.nan
+    left_out = inside(args.buildings, args.ground) if args.buildings else None
     offset = offset_grid(grid)
     maps = {}
     for c in wanted:
@@ -389,13 +441,14 @@ def main(argv: list[str] | None = None) -> int:
 
     def run(shift: float) -> dict[str, Any]:
         s = None if surface is None else surface - shift
-        return score(maps, ground - shift, s, grid.res, args.min_ground)
+        return score(maps, ground - shift, s, grid.res, args.min_ground, left_out)
 
     report: dict[str, Any] = {
         "region": crs.region().id,
         "grid_m": grid.res,
         "block_m": BLOCK_M,
         "min_ground_share": args.min_ground,
+        "buildings_left_out": args.buildings is not None,
         "water_buffer_m": args.water_buffer_m if wet is not None else None,
         "egm2008_to_region_m": [round(float(offset.min()), 3), round(float(offset.max()), 3)],
         "reference_shift_m": args.reference_shift_m,
