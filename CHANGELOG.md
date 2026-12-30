@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.267.0] — 2026-12-30
+
+- **Texture credits with the source's title and its own wording** (ADR 0150 part 1; tree library 1.44.0): each product's `attribution.json` asset entries gain `title` and `credit`, and `ATTRIBUTION.md` credits each photo or print texture as "title (link), credit, licence". CC BY 2.0 and 3.0, the licences of about a hundred of the textures, ask for the work's title where one is given; products gave only the author's short name and the link. Credits are now as the source words them, e.g. iNaturalist's "(c) Name, some rights reserved (CC BY)", or a herbarium's line with its specimen number.
+  - `scripts/spike_instancing/make_textures.py` writes `title` and `credit` into `textures.json`. The texture images are byte-identical, so `library.lock` changes only its version.
+  - Every vegetation product rebuilds, because `textures.json` is in the vegetation and groundcover fingerprints. The new keys are additive and the credits are free text, so the output format is otherwise unchanged.
+  - Until the next 3DGeo-Flora release, a 1.42.0 download still builds, with the old credit lines.
+
 ## [0.266.1] — 2026-12-30
 
 - **Terrain without LiDAR scored at ten forests and five cities (v1.0 plan, V5b; PR #351).** Scripts, region files and documentation only; no product changes.

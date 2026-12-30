@@ -20,8 +20,10 @@ writes into ``<out-dir>``:
   card anchored at its ``top`` or ``bottom`` edge, with a hard alpha cut;
 - ``bark*.png``: the crop with its lighting gradient removed, made tileable (half-offset
   and cross-faded seams), 512 px;
-- ``textures.json``: every file's sha256 with its source, author and licence. The library
-  copies these records into ``library.json``.
+- ``textures.json``: every file's sha256 with its source, its title, author, credit and
+  licence. ``credit`` is the credit as the source words it (``credit_of``), and ``title``
+  the source's own title: CC BY 2.0 and 3.0 ask for both. The library copies these
+  records into ``library.json``, and products credit them in their attribution.
 
 Point ``vegetation.instancing.textures_dir`` at ``<out-dir>``; without it the library
 keeps its generated textures.
@@ -310,6 +312,19 @@ def card(
     return inst._png(out)
 
 
+def credit_of(t: dict) -> str:
+    """The credit as the source words it: the source's ``attribution`` where it names
+    the author (iNaturalist's "(c) Name, some rights reserved (CC BY)", a herbarium's
+    specimen line), the author followed by it where it is only the rights phrase ("no
+    rights reserved (CC0)"), and the author alone where there is none."""
+    author, attribution = t["author"], t.get("attribution")
+    if not attribution:
+        return author
+    if attribution.startswith("(c)") or author.split(" (")[0] in attribution:
+        return attribution
+    return f"{author}, {attribution}"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("out", type=Path)
@@ -358,7 +373,9 @@ def main() -> None:
             "sha256": hashlib.sha256(blob).hexdigest(),
             "description": t["description"],
             "source": t["page"],
+            "title": t["title"],
             "author": t["author"],
+            "credit": credit_of(t),
             "licence": t["licence"],
             "licence_url": t["licence_url"],
             "processing": f"crop {t['crop']} of the upright image; make_textures.py ({t['kind']}"
