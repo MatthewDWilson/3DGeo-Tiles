@@ -50,7 +50,6 @@ FEATURE_COLUMNS: dict[str, PropertyType] = {
     "species_source": "STRING",
     "model_name": "STRING",
     "model_version": "STRING",
-    "model_sha256": "STRING",
 }
 
 HEIGHT_SOURCES = (
@@ -81,7 +80,6 @@ _DESCRIPTIONS = {
     ),
     "model_name": "trees: the library model drawn in the detail tiles (empty without one)",
     "model_version": "trees: the model's version in the pinned 3DGeo-Flora release",
-    "model_sha256": "trees: the model's digest, model_sha256 (ADR 0149)",
 }
 
 #: Little-endian dtype strings for the integer property types.

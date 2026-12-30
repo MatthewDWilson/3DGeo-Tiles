@@ -136,10 +136,10 @@ PROPERTY_KEYS = (
     "species_source",
     "model_name",
     "model_version",
-    "model_sha256",
 )
-#: ADR 0150 part 2: the fields a tree's detail model sets, in the companion and the
-#: instance tables; null (companion) or "" (tile tables) where a tree has no model.
+#: ADR 0150 part 2: the fields a tree's detail model sets, null in the companion where a
+#: tree has no model. The tile tables carry name and version ("" without a model); the
+#: digest is only in the companion and the manifest's ``models`` list (ADR 0150 note).
 MODEL_FIELDS = ("model_name", "model_version", "model_sha256")
 
 
@@ -2250,7 +2250,8 @@ class VegetationStage:
                 if chosen is not None:
                     chosen[str(t["row"]["feature_id"])] = name
                 # ADR 0150 part 2: the detail tile's table names the model drawn
-                t["row"].update(model_record(name))
+                rec = model_record(name)
+                t["row"].update(model_name=rec["model_name"], model_version=rec["model_version"])
                 out_p.append(
                     inst.Placement(
                         name,

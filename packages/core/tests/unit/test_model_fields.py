@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from three_dgeo_tiles.gltf.metadata import FEATURE_COLUMNS
+from three_dgeo_tiles.gltf.reader import read_property_table
 from three_dgeo_tiles.vegetation import flora
 from three_dgeo_tiles.vegetation import stage as vs
 from three_dgeo_tiles.vegetation.model_fields import (
@@ -57,7 +59,40 @@ def test_the_manifest_lists_each_model_once_sorted_with_licence_and_credit() -> 
     }
 
 
-def test_the_four_fields_are_in_the_tables_and_the_stage_rows() -> None:
-    for name in ("species_source", *vs.MODEL_FIELDS):
+def test_the_tile_tables_carry_name_and_version_but_not_the_digest() -> None:
+    for name in ("species_source", "model_name", "model_version"):
         assert FEATURE_COLUMNS[name] == "STRING"
         assert name in vs.PROPERTY_KEYS
+    assert "model_sha256" not in FEATURE_COLUMNS and "model_sha256" not in vs.PROPERTY_KEYS
+
+
+def test_every_name_and_version_in_the_tiles_is_once_in_the_manifest(tmp_path: Path) -> None:
+    """The tiles carry no digest, so the manifest's list must map each (name, version)
+    pair the tiles use to exactly one entry (ADR 0150 note)."""
+    import numpy as np
+
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    lock = flora.read_lock()["models"]
+    names = sorted(lock)[:3]
+    lib = inst.write_library([inst.cabbage_tree()], tmp_path / "assets", "9.9.9")
+    pl = [
+        inst.Placement("cabbage_tree", (float(k), 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), k)
+        for k in range(6)
+    ]
+    rows = [
+        {"feature_id": f"tree:t:{k}", "feature_type": "tree", **_tile_fields(names[k % 3])}
+        for k in range(6)
+    ]
+    inst.instanced_glb(tmp_path / "t.glb", pl, rows, lib, library_uri="../assets/")
+    table = read_property_table(tmp_path / "t.glb")
+    assert "model_sha256" not in table
+    pairs = set(zip(table["model_name"], table["model_version"], strict=True))
+    listed = [(m["name"], m["version"]) for m in models_manifest(table["model_name"])]
+    assert len(listed) == len(set(listed)) and set(listed) == pairs
+    assert np.all([m["sha256"] == lock[m["name"]]["model_sha256"] for m in models_manifest(names)])
+
+
+def _tile_fields(name: str) -> dict[str, str]:
+    rec = model_record(name)
+    return {k: rec[k] for k in ("model_name", "model_version")}

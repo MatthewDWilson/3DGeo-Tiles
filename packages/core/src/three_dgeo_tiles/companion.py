@@ -156,7 +156,8 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     "model_sha256": (
         "string",
         "tree",
-        "The model's digest (model_sha256, ADR 0149); empty for a model not yet released.",
+        "The model's digest (model_sha256, ADR 0149); empty for a model not yet released."
+        " Not in the tile tables: the manifest's models list maps name and version to it.",
     ),
 }
 

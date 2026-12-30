@@ -924,10 +924,10 @@ PINNED_TREES = {
     # do not carry it, so only library.json changed. From 0.82.0 the test uses only the
     # built-in leaf and bark kinds, so library batches no longer move this pin
     "assets/library.json": "9dd3b2634b015f2e3aa260434feef8ef8eeea29fa7f1a44868d8bfd0508eacc1",
-    # ADR 0150 part 2: the schema declares the four tree fields; the binary chunk and
+    # ADR 0150 part 2: the schema declares three tree fields; the binary chunk and
     # the rest of the glTF JSON are unchanged (checked against 0.283.0)
-    "t.glb": "a28e8a5d2a794af7f6d0d2a4d627bd46ae3a6e308c8ee1391fe286a6e0ee8003",
-    "s.glb": "7e37afa2972317932f92b1d527c53950bd005060c05e25ed46934d030645fc7f",
+    "t.glb": "133a9ad71d0935a1bf119699e78ea717feeccf9c471fb0b95e944bc3860e8ae5",
+    "s.glb": "ebe39888c32b35c3493cdbaaee00944dabf4c36fef268f6c4e18419dd8646baf",
 }
 
 
