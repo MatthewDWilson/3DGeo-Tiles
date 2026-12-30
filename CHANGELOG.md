@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.278.0] — 2026-12-31
+
+### Added
+- **Two ferns for the forest floor** (tree library 1.46.0; V3s, ADR 0151 section 5; PR #382): a crown fern (piupiu, *Lomaria discolor*; 0.6 m, 108 triangles), which stands in for male fern in northern woods, and bracken (*Pteridium*; 1.1 m, 72 triangles). Both are drawn in code. The owner approved the pictures on 30 December.
+- **Ferns in the forest plant lists** (`vegetation/mixes`): temperate forest, New Zealand's tussock-country forest and Australia's Mediterranean-climate forest. Bracken also joins New Zealand scrub. Tropical and boreal forest stay without low plants, because neither fern is typical there. Trees are unchanged.
+- Default products don't change. The lists take effect when ground cover plants by the land map (PR #368).
+
 ## [0.277.0] — 2026-12-31
 - **GEDTM30 v1.2, the global ground model, as an optional source** (ADR 0153 §1, V3b). `opengeohub.gedtm30_v1_2` (role `dem`, `url_cog`, CC BY 4.0): a window of OpenGeoHub's 30 m global COG, heights EGM2008. It is in no profile yet; the default for sites without LiDAR follows in the next PR, with the terrain QA check. The file is tagged with a scale of 0.1 although its values are metres. So `url_cog` gains `params.expect`: before a download, acquire reads the remote file's data type, nodata and scale tag and stops if any differs from the recorded value. The extract keeps the raw values (tested).
 - **The NAD83 step for global-geoid heights** (ADR 0153 §4). PROJ treats NAD83 and WGS 84 as one ellipsoid, so an EGM2008 (or EGM96) height converted into a NAD83 region comes out too low by the NAD83 step. Prepare adds the step at the AOI's centre to such a source's valid cells, and records it as `ellipsoid_step_m` under the source's `converted` entry. Other sources and regions are unchanged.
