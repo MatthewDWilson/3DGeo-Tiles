@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.287.0] — 2026-12-31
+
+### Fixed
+- **Buildings under a high bridge no longer become towers** (#381, ADR 0016). LiDAR points on a bridge deck were taken for the roof of a building below it: 72 m tall under the Grande-Duchesse Charlotte bridge at Luxembourg. When the source maps a building below a bridge and its points jump across an empty gap to the deck, the points at the deck are left out and the roof is made again (`buildings.deck_check`). Of 574 buildings near a bridge at five sites it changes three, all at Luxembourg. The buildings stage goes to version 33, so buildings are rebuilt at every site.
+
 ## [0.286.0] — 2026-12-31
 
 ### Added
