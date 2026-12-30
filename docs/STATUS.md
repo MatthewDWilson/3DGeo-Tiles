@@ -24,7 +24,7 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 | V5b Provenance graph and its viewer | `3dgeo-tiles` | Waits for V5a. Its ADR comes first |
 | V6 Contract freeze | `3dgeo-tiles` | Waits for V1 to V5b |
 | V7 and V8 Zenodo: tree library, building styles | `m12`, `styles` | The records wait for V6. The freeze record of the style packs is under way (#330) |
-| V9 Release basics | `docs` | Under way. Done: this page, the guides, the contributor guide and the release checklist. Next: the Zenodo texts |
+| V9 Release basics | `docs` | Under way. Done: this page, the guides, the contributor guide, the release checklist, and drafts of the [Zenodo texts](ZENODO.md) |
 | V10 Web page | to be decided | Waits for V6 |
 
 ## Blocked
@@ -62,6 +62,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Leads:** V2, and the building-front fixes in #327.
 - **Done (0.262.0):** #341, route flags (ADR 0152): roads, paths and railways that Overture flags as abandoned, under construction or indoor are left out. Kaiapoi: 13 of 1,196 segments, 833 m of 206.9 km; validator 0 errors and 0 warnings with the rule off and on.
 - **Done (0.265.0):** #348, the #327 fixes (ADR 0143 amendment): a porch keeps out of the carriageway, no fence runs through a porch, and a door too close in colour to its wall takes another. Kaiapoi, Canterbury pack, main against the change: doors closer than 15 to their wall 573 to 2 of 4,642; 96 fence lines cut (213 m); validator 0 errors and 0 warnings for both. Default products change (door colours).
+- **Parked by the owner (0.270.3):** #358, building parts (ADR 0154). The spike found few buildings with parts at the v1.0 sites without LiDAR; the decision comes back later (register #361, row 22).
+- **Under way:** #368, low plants chosen by the land map (ADR 0151 step 6); it waits for the plant mixes.
 - **Parked:** #310, shrubs on open ground. It returns as part of V3s.
 
 ### Workstream I, regional building styles (`styles`)
@@ -79,11 +81,12 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Supports:** V3s (scrub, wetland and dune plants) and V3f (the generated models).
 - **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
 - **Done:** the script that packs the library for 3DGeo-Flora (#354, 0.264.3); m12 publishes with it.
-- **Under way:** #356, wetland plants, waiting for the owner's approval. Then the low-plant lists for the land-cover mixes.
+- **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
+- **Under way:** the low-plant lists for the land-cover mixes are written and go in with m12's mixes PR. The first Kaiapoi trial build with procgen's #368 has been checked, and is being changed before the owner sees it.
 
 ### Documentation (`docs`)
 - **Leads:** V9.
-- **Next:** the Zenodo texts for the software and the example products. The contributor guide gets a section on land cover mappings when builds can use national ones (ADR 0151, steps 5 and 7).
+- **Next:** the Zenodo texts for the software and the example products are drafted, and are filled in after V6. The contributor guide gets a section on land cover mappings when builds can use national ones (ADR 0151, steps 5 and 7).
 
 ## Milestones
 

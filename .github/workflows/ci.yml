@@ -21,10 +21,20 @@ env:
   PROJ_NETWORK: "OFF"
 
 jobs:
+  # Two jobs side by side with one set-up (ADR 0056, amended): in one job they took 18 to
+  # 30 minutes. Every step below runs in exactly one of them, or in both (the set-up).
   test:
-    name: lint + tests (ubuntu-latest)
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false # a failure in one must not hide the result of the other
+      matrix:
+        include:
+          - part: unit
+            name: lint + unit tests (ubuntu-latest)
+          - part: integration
+            name: integration tests + doctor (ubuntu-latest)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
 
@@ -33,7 +43,7 @@ jobs:
           pixi-version: v0.86.0
           locked: true
           cache: true
-          cache-write: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          cache-write: ${{ matrix.part == 'unit' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
 
       - name: Cache PROJ geoid grid
         id: geoid-cache
@@ -66,15 +76,19 @@ jobs:
         run: scripts/install_roofer.sh
 
       - name: Lint (ruff + mypy)
+        if: matrix.part == 'unit'
         run: pixi run lint
 
       - name: Unit tests
+        if: matrix.part == 'unit'
         run: pixi run test
 
       - name: Integration tests (validator smoke)
+        if: matrix.part == 'integration'
         run: pixi run test-integration
 
       - name: Doctor
+        if: matrix.part == 'integration'
         # The disk rule (<= 80 %) is about the WSL build volume; hosted runner
         # images ship about 84 % full, so that one check is skipped here.
         run: pixi run doctor --skip disk
