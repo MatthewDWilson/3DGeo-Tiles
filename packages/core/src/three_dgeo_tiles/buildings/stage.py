@@ -781,6 +781,7 @@ def _unpack(d: Mapping[str, Any], i: int) -> tuple[TriMesh, tuple[int, ...]]:
 
 
 def _class6_by_building(laz: list[str], polys: dict[str, BaseGeometry]) -> dict[str, FloatArray]:
+    """The class-6 points (x, y, z) inside each footprint."""
     if not polys:
         return {}
     ids = list(polys)
@@ -802,9 +803,9 @@ def _class6_by_building(laz: list[str], polys: dict[str, BaseGeometry]) -> dict[
             continue
         a = pipe.arrays[0]
         pi, fi = tree.query(shapely.points(a["X"], a["Y"]), predicate="within")
-        z = a["Z"].astype(np.float64)
+        xyz = np.column_stack([a[k].astype(np.float64) for k in ("X", "Y", "Z")])
         for f in np.unique(fi):
-            zs.setdefault(ids[int(f)], []).append(z[pi[fi == f]])
+            zs.setdefault(ids[int(f)], []).append(xyz[pi[fi == f]])
     return {k: np.concatenate(v) for k, v in zs.items()}
 
 
@@ -897,8 +898,9 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         fp = polys[fid]
         auto = b.get("auto")  # P2-57: under --style auto, the building's own pack
         style = by_pack.get(str(auto.get("pack")), base_style) if auto else base_style
+        c6 = class6.get(fid, np.zeros((0, 3)))
         h: Heights = lod1_heights(
-            fp, dem, dsm, class6.get(fid, np.zeros(0)), b["height_m"], b["num_floors"]
+            fp, dem, dsm, c6[:, 2], b["height_m"], b["num_floors"], lidar_xy=c6[:, :2]
         )
         rgba, n_px, spread = (
             colour.roof_evidence(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0, 0.0)
@@ -1024,6 +1026,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 "lod1_source": h.source,
                 "lod1_height_m": round(h.roof - h.ground, 3),
                 "lod1_points": h.n_points,
+                "lod1_reach": h.reach,
                 "roof_rgba": list(rgba),
                 "facade_rgba": list(facade_rgba),
                 "roof_colour_observed": roof_observed,
@@ -2337,7 +2340,9 @@ class BuildingsStage:
     # 25: roof texture rule matched with the archetype (ADR 0077)
     # 26: facades fitted to the walls (ADR 0078); 27: modelled heights not observed
     # under mode procedural, nor neighbours; 28: style_choices.pack_version (ADR 0149)
-    algorithm_version = "28"
+    # 29: a block's height must be reached by enough of the footprint (issue #335)
+    # 30: 29 with a 2 m floor, so that a cache from that version is not used
+    algorithm_version = "30"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -3232,6 +3237,11 @@ class BuildingsStage:
             "height_source": {
                 s: sum(r["height_source"] == s for r in records)
                 for s in sorted({r["height_source"] for r in records})
+            },
+            # plain blocks whose LiDAR height most of the footprint does not reach (#335)
+            "lod1_reach": {
+                k: sum(r["lod"] == "LoD1" and r.get("lod1_reach") == k for r in records)
+                for k in ("replaced", "kept")
             },
             "roof_dsm_samples": len(diffs),
             "roof_dsm_p90_abs_m": round(float(np.percentile(diffs, 90)), 4) if len(diffs) else None,
