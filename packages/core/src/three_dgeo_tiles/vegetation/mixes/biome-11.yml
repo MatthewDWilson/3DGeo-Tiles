@@ -1,7 +1,7 @@
 # RESOLVE biome 11. Tundra.
 # Trees only in the forest-tundra at its southern edge (birch, willow, spruce, larch), and
-# in the southern rata belt of the Auckland Islands. No wetland plants yet: tundra sedges
-# and cottongrass are far shorter than the library's shortest wetland plant.
+# in the southern rata belt of the Auckland Islands. Its wetlands have sedges and
+# cottongrass (library 1.48.0).
 # Trees by m12; low plants by flora (all estimates).
 scope: biome
 id: "11"
