@@ -1,7 +1,8 @@
 # Building style library: changelog
 
-## Unreleased
+## 0.47.0 — 2026-12-31
 
+- **Churches by the year they were built** (register row 47). The generic `church` look is now limited to buildings built up to 1945 (`built_years: [null, 1945]`), and a new `church-modern` look, with the same tags, takes those built from 1946. It has plain render, concrete and brick walls, tall plain windows and a lower roof, so a post-war church or parish hall reads as a church or hall, not an office. Without a known year, a building keeps the old look, as before. In Zurich, 4 of the 24 buildings with the church look change (1959, 1959, 1965 and 1980). Its colours are judgement, not yet checked against photographs.
 - **`built_years` on landmark entries** (register row 47): `[from, to]`, inclusive, `null` for no bound. When set and a footprint's built year is known (the building register, or OSM `start_date`), an entry whose range excludes it is skipped. A reversed range, or two entries with the same `match` whose ranges overlap in one file, are refused when the library loads. No entry has it yet, so no look changes. The descriptive `eras` is still not read.
 
 ## 0.46.5 — 2026-12-31
