@@ -63,7 +63,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done (0.262.0):** #341, route flags (ADR 0152): roads, paths and railways that Overture flags as abandoned, under construction or indoor are left out. Kaiapoi: 13 of 1,196 segments, 833 m of 206.9 km; validator 0 errors and 0 warnings with the rule off and on.
 - **Done (0.265.0):** #348, the #327 fixes (ADR 0143 amendment): a porch keeps out of the carriageway, no fence runs through a porch, and a door too close in colour to its wall takes another. Kaiapoi, Canterbury pack, main against the change: doors closer than 15 to their wall 573 to 2 of 4,642; 96 fence lines cut (213 m); validator 0 errors and 0 warnings for both. Default products change (door colours).
 - **Parked by the owner (0.270.3):** #358, building parts (ADR 0154). The spike found few buildings with parts at the v1.0 sites without LiDAR; the decision comes back later (register #361, row 22).
-- **Under way:** #368, low plants chosen by the land map (ADR 0151 step 6); it waits for the plant mixes.
+- **Done (0.279.0):** #368, low plants chosen by the land map (ADR 0151 step 6; v1.0 plan item 7). With `vegetation.species_from_land` on, the ground cover stage plants the site's mix on scrub, wetland and the water edge. Kaiapoi: 19,290 low plants, validator 0 errors and 0 warnings. Grassland from global land cover is not planted (register #361, row 23); the forest-floor ferns follow in their own PR.
+- **Done (0.279.1):** #386, the OpenStreetMap coverage list checked again (V2 c): 15 classes with a furniture model or wires move to optional, Christchurch and Zurich are recounted, and the check fails when a furniture model's class is not in the list. No product changes.
 - **Parked:** #310, shrubs on open ground. It returns as part of V3s.
 
 ### Workstream I, regional building styles (`styles`)
@@ -88,7 +89,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Documentation (`docs`)
 - **Leads:** V9.
-- **Next:** the Zenodo texts for the software and the example products are drafted, and are filled in after V6. The contributor guide gets a section on land cover mappings when builds can use national ones (ADR 0151, steps 5 and 7).
+- **Next:** the Zenodo texts for the software and the example products are drafted, and are filled in after V6. The guide to land cover mappings and species mixes is in `EXTENDING.md`; it is updated when builds can use national sources (ADR 0151, steps 5 and 7).
 
 ## Milestones
 

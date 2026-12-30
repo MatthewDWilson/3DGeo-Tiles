@@ -192,6 +192,8 @@ This is developer work. Read [ADR 0039](decisions/0039-region-profiles.md) on re
 
 **6. Check the heights** in the finished product against a published benchmark. An error of a few metres here is usually a mistake in the height system.
 
+**7. Plants, if you know them.** A [land cover mapping and a species mix](EXTENDING.md#plants-from-land-cover) give the country's own trees to its forests. The build works without them.
+
 ## D. No LiDAR, or only some
 
 Where there is no LiDAR, the pipeline can model the ground and the trees from two global datasets: the Copernicus 30 m surface model (GLO-30) and the Meta/WRI 1 m canopy heights ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md)).

@@ -2,8 +2,22 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [Unreleased]
+## [0.279.2] — 2026-12-31
+- **The v1.0 baseline recorded** (V0): `docs/reference/baseline-0.260.4.md` gives the two baseline builds of tag `v0.260.4` (Kaiapoi: 144.2 MB, 505 tiles, 4,642 buildings, 412 s; Emmendingen: 17.4 MB, 93 tiles, 801 buildings, 96 s), with size by layer, time by stage and the known changes since. V0 is done.
 - **Every setting and its default, on one page** (v1.0 plan, V1). `docs/reference/defaults.md` lists each of the 201 settings and sections in `config/pipeline.yml` with its default and the reason the file gives (its ADR or plan section), and a table of the optional features: what each one is, how it is turned on and why it is off. `scripts/defaults_table.py` writes the page, and a unit test fails when a setting is added or changed without it. No product changes.
+## [0.279.1] — 2026-12-31
+
+### Changed
+- **OpenStreetMap coverage list, checked again (V1 plan, V2 c).** The list (`docs/reference/osm-coverage.json` and its page) is checked with 0.276.0 in place of 0.140.0. Fifteen Overture classes that gained a furniture model or wires since then move from "received, not drawn" to "optional, off by default": gates, barrier arms, blocks and cycle barriers; post boxes, hydrants, cabinets, charging stations, drinking fountains, recycling and waste containers, vending machines and information boards; and power lines. The measured features of Christchurch and Zurich are counted again from Overture release 2026-12-16.0 (`scripts/catalogue/osm_coverage.py --recount`, which reproduces every earlier count of the unchanged classes): optional goes from 9% to 12% in Christchurch and from 15% to 22% in Zurich. The check now fails when the furniture library has a model whose class the list does not give as drawn or optional, and when a tag's status differs from its class's without a reason. No product changes.
+
+## [0.279.0] — 2026-12-31
+
+### Added
+- **Low plants chosen by the land map (ADR 0151 step 6; ADR 0135 amendment).** With `vegetation.species_from_land` on and a style that names no ground cover plants of its own, the ground cover stage plants the `low` list of the site's plant mix on the land map's scrub and wetland, on grassland the map calls native, on bare land within 500 m of mapped sea, and along the water edge (raupō and kuawa only in a 2 m margin of water at least 5 m wide; nothing beside drains, ditches, pools, fountains and wastewater ponds, nor along the sea). Mapped lawns and fields are not planted. A style that names its plants wins. With the switch off nothing changes: a ground cover style of grasses keeps its fingerprint inputs (the wetland models' code has its own input, `generators_more`, only where it is used). Kaiapoi with the switch on: 19,290 low plants, validator 0 errors and 0 warnings. Grassland from global land cover alone is not planted (register #361, row 23); forest has no low plants yet.
+
+## [0.278.1] — 2026-12-31
+
+- Docs: how to write a land cover mapping and a species mix (#384, v1.0 plan V9, ADR 0151), in `EXTENDING.md`. The `landcover` stage is now described in `METHODS.md` (section 17) and `ARCHITECTURE.md`.
 
 ## [0.278.0] — 2026-12-31
 
