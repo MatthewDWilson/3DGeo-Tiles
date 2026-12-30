@@ -23,8 +23,8 @@ The meanings:
 
 They are derived from fields every layer already writes (``feature_type``,
 ``source_provider``, ``height_source``, ``reconstruction_method``,
-``synthetic_appearance``), by the table in :func:`evidence_of`, so no stage computes them
-itself and every case is in one place.
+``synthetic_appearance``, ``roof_colour_observed``), by the table in :func:`evidence_of`,
+so no stage computes them itself and every case is in one place.
 """
 
 from __future__ import annotations
@@ -102,5 +102,10 @@ def evidence_of(row: Mapping[str, Any]) -> dict[str, str]:
     else:  # roads, water, rail: draped on the terrain or at a measured level
         height = MODELLED
 
-    appearance = INVENTED if int(row.get("synthetic_appearance") or 0) else OBSERVED
+    # a roof colour sampled from the orthophoto is observed (walls follow the style, but
+    # the roof is what the aerial views show); otherwise the synthetic flag decides
+    if row.get("roof_colour_observed") or not int(row.get("synthetic_appearance") or 0):
+        appearance = OBSERVED
+    else:
+        appearance = INVENTED
     return dict(zip(COLUMNS, (position, shape, height, appearance), strict=True))

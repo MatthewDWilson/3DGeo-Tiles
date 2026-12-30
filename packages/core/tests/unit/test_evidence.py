@@ -21,6 +21,13 @@ O, M, I = "observed", "modelled", "invented"  # noqa: E741
 CASES = [  # (row, position, shape, height, appearance): the cases in a Kaiapoi product
     (_row("building", "overture", "lidar_roofer", "roofer 1.1.0-beta.2 LoD2.2"), O, O, O, I),
     (_row("building", "overture", "dsm", "lod1 extrusion (P70)"), O, O, O, I),
+    (
+        {**_row("building", "overture", "dsm", "lod1 (P70)"), "roof_colour_observed": True},
+        O,
+        O,
+        O,
+        O,
+    ),
     (_row("building", "overture", "official", "official 3D buildings (x)", 0), O, O, O, O),
     (
         _row(

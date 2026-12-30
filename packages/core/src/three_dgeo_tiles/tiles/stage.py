@@ -123,7 +123,7 @@ def with_evidence(table: pa.Table) -> pa.Table:
     from three_dgeo_tiles.evidence import COLUMNS, evidence_of
 
     need = ("feature_type", "source_provider", "height_source", "reconstruction_method",
-            "synthetic_appearance")  # fmt: skip
+            "synthetic_appearance", "roof_colour_observed")  # fmt: skip
     have = {c: table.column(c).to_pylist() for c in need if c in table.column_names}
     rows = [{c: have[c][i] for c in have} for i in range(table.num_rows)]
     ev = [evidence_of(r) for r in rows]

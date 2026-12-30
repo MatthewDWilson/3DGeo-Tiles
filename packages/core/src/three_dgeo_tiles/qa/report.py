@@ -858,6 +858,15 @@ def report_markdown(r: Mapping[str, Any]) -> str:
         ]
     lines += ["", "**Fallbacks:** " + f"{f['fallbacks']['count']:,} features"]
     lines += [f"- {k}: {n:,}" for k, n in f["fallbacks"]["top_reasons"].items()]
+    if ev := f.get("evidence"):  # ADR 0150 §3: share observed, modelled, invented
+        lines += ["", "**Evidence (observed / modelled / invented share):**", ""]
+        lines += ["| Type | position | shape | height | appearance |", "|---|---|---|---|---|"]
+        for ftype, by in ev.items():
+            cells = [
+                " / ".join(f"{by[c].get(v, 0):.0%}" for v in ("observed", "modelled", "invented"))
+                for c in ("position", "shape", "height", "appearance")
+            ]
+            lines.append(f"| {ftype} | " + " | ".join(cells) + " |")
     lines += ["", "**Missing attributes (null share):**", ""]
     cols = list(KEY_ATTRIBUTES)
     lines += ["| Type | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
