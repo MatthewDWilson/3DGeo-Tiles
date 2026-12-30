@@ -26,7 +26,7 @@ The survey of existing models (`docs/reference/3d-buildings-landmarks.md`) found
   - every input, with its author, licence, address, date and use;
   - which parts were measured, which were read from photographs, and how far off they may be;
   - who made it, and with what AI model;
-  - the rights checks of the policy's section 6.3, and the decision with its conditions.
+  - the rights checks of the policy's section 6.3, and the decision with its conditions. The conditions are fields, not only text: what lets us model the design, opt-in, removed on request, and whether the model may be released on its own. A record of a design in copyright doesn't load without the conditions below, so later code can rely on them.
 - **Tests, for every model:** watertight; the same bytes on every run; within the triangle limit; the record agrees with the shape; and every input has an open licence and an address.
 - **Licence:** our work is CC BY 4.0, and the code is AGPL-3.0-or-later. Neither covers the building's design, which may still be in copyright.
 - **Buildings still in copyright:** a model may be made where the Wikimedia Commons freedom-of-panorama table allows commercial use for buildings (the owner's rule, 27 December 2026). It is opt-in and removed on request. It is not released on its own, for example on Zenodo, before we have written to the architects and the owner of the building.

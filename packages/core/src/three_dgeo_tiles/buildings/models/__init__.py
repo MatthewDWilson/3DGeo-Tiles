@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Literal
 
 import numpy as np
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from three_dgeo_tiles.buildings.models.mesh import Model, shaded
 
@@ -88,9 +88,31 @@ class Rights(_Strict):
 
 class Decision(_Strict):
     outcome: Literal["use", "use with conditions", "do not use"]
+    design: Literal["expired", "permission", "freedom of panorama"] = Field(
+        description="What lets us model the design: its copyright has run out, the holder "
+        "agreed, or it is in copyright and the owner's panorama rule allows it"
+    )
+    opt_in: bool = Field(description="Used only when a build asks for it")
+    remove_on_request: bool
+    release_alone: Literal["yes", "after letters", "no"] = Field(
+        description="Whether the model may be published by itself, outside a product"
+    )
     conditions: list[str]
     decided_by: str
     second_check: str | None
+
+    @model_validator(mode="after")
+    def _in_copyright(self) -> Decision:
+        """A design still in copyright, used under the panorama rule, always carries the
+        owner's three conditions (hub #65, 30 December 2026)."""
+        if self.design == "freedom of panorama" and not (
+            self.outcome == "use with conditions"
+            and self.opt_in
+            and self.remove_on_request
+            and self.release_alone != "yes"
+        ):
+            raise ValueError("a design in copyright needs the owner's conditions (ADR 0156)")
+        return self
 
 
 class Record(_Strict):

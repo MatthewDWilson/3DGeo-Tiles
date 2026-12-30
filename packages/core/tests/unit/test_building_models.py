@@ -88,3 +88,13 @@ def test_open_edges_finds_a_hole_and_a_flipped_triangle() -> None:
 def test_unknown_model_is_named_in_the_error() -> None:
     with pytest.raises(KeyError, match="sky_tower"):
         models.build("no_such_building")
+
+
+@pytest.mark.parametrize(
+    "change", [{"opt_in": False}, {"remove_on_request": False}, {"release_alone": "yes"}]
+)
+def test_a_design_in_copyright_keeps_the_owners_conditions(change: dict[str, object]) -> None:
+    doc = models.record("sky_tower").decision.model_dump()
+    models.Decision.model_validate(doc)
+    with pytest.raises(ValueError, match="owner's conditions"):
+        models.Decision.model_validate({**doc, **change})

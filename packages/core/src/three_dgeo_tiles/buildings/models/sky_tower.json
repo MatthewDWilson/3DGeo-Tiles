@@ -121,9 +121,12 @@
  },
  "decision": {
   "outcome": "use with conditions",
+  "design": "freedom of panorama",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
   "conditions": [
-   "Opt-in only, and removed on request.",
-   "Not released on its own, for example on Zenodo, before letters to the architects and SkyCity."
+   "Letters go to the architects and to SkyCity before the model is released on its own, for example on Zenodo."
   ],
   "decided_by": "The owner (hub #65, 30 December 2026, 16:00 UTC), for the pilot",
   "second_check": null
