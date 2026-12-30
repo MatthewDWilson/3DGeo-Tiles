@@ -17,6 +17,7 @@ import pytest
 
 from three_dgeo_tiles import style as style_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
+from three_dgeo_tiles.buildings import door as door_mod
 from three_dgeo_tiles.buildings import packs
 from three_dgeo_tiles.buildings.door import DOOR_VERSION
 from three_dgeo_tiles.buildings.parapet import MAX_TRIANGLES as PARAPET_MAX_TRIANGLES
@@ -29,6 +30,7 @@ from three_dgeo_tiles.buildings.stage import (
     appearance,
 )
 from three_dgeo_tiles.buildings.templates import MIN_RECTANGULARITY
+from three_dgeo_tiles.buildings.walls import WALLS_VERSION
 from three_dgeo_tiles.style import (
     PACK_MIN_CONFIDENCE,
     Style,
@@ -186,7 +188,8 @@ def test_fingerprint_without_a_pack_is_unchanged() -> None:
     has nothing from the packs. It holds the roof-relief entry (ADR 0118) where the style
     has relief, and the door renderer's version where the style draws doors on a facade
     texture: the owner asked for doors clear of the windows in every product (hub #65,
-    28 December 2026; ADR 0143 amendment)."""
+    28 December 2026; ADR 0143 amendment). A facade texture also brings the version of its
+    fit to the walls (ADR 0078 amendment: shared walls and thin storeys, V1-PLAN)."""
     stage = BuildingsStage()
     for path in sorted(STYLES.glob("*.json")):
         if path.name == "schema.json":
@@ -199,9 +202,16 @@ def test_fingerprint_without_a_pack_is_unchanged() -> None:
         if (building.get("roof_texture") or {}).get("relief"):
             want |= {"roof_normal", "roof_normal_px"}
             assert extra["roof_normal_px"] == dict(ROOF_NORMAL_PX)
+        if building.get("facade_texture"):
+            want.add("walls")
+            assert extra["walls"] == WALLS_VERSION
         if building.get("door") and building.get("facade_texture"):
             want.add("door")
             assert extra["door"] == DOOR_VERSION
+        elif building.get("door"):
+            # no facade texture: only the door's colour depends on the door code (#327)
+            want.add("door_colour")
+            assert extra["door_colour"] == door_mod.DOOR_COLOUR_VERSION
         assert set(extra) == want, path.name
 
 
@@ -220,7 +230,7 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
     }
     assert style.pack_has_porch  # ADR 0143: likewise for porches
     assert extra.pop("porch") == {
-        "version": "6",
+        "version": "7",
         "reach_m": 6.5,
         "overlap_m": 0.3,
         "trim_default": 0.25,
@@ -239,7 +249,8 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
         # ADR 0137: the library's generic castle look (ADR 0136) has a parapet, and it
         # can apply under any pack
         "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},
-        "gable": "6",  # ADR 0146: gable ends without window rows, with a pack
+        "gable": "7",  # ADR 0146: gable ends and cut wall tops, with a pack
+        "walls": WALLS_VERSION,  # ADR 0078: the fit and shared walls
         "door": DOOR_VERSION,  # the pinned style draws doors on a facade texture
     }
     other = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-otago-southland"}), "b.json"))
@@ -472,7 +483,16 @@ def test_look_without_door_palette_keeps_the_style_door(synth: SimpleNamespace) 
     args = ("bldg:d:1", "residential", (90, 90, 90, 255), True, None, None)
     _, _, plain = appearance(synth.plain, *args)
     _, _, pack = appearance(synth.pack, *args)
-    assert pack["look"] == "plain-house" and pack["door_colour"] == plain["door_colour"]
+    assert pack["look"] == "plain-house"
+    # the same pick from the style's palette; each is then held clear of its own wall
+    doors = synth.plain.section("building")["door"]["palette"]
+    walls = [
+        f"#{''.join(f'{v:02x}' for v in appearance(st, *args)[0][:3])}"
+        for st in (synth.plain, synth.pack)
+    ]
+    assert plain["door_colour"] in {d["colour"] for d in doors}
+    for ch, wall in zip((plain, pack), walls, strict=True):
+        assert door_mod.colour_clear_of_wall(ch["door_colour"], wall, doors) == ch["door_colour"]
 
 
 def test_no_door_in_the_style_means_no_door_colour(synth: SimpleNamespace, tmp_path: Path) -> None:

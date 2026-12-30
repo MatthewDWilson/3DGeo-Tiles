@@ -131,7 +131,7 @@ polygon gives `species_weights` (names and weights, as in a style), `deciduous_s
 ```
 
 Then name the file, its licence and its attribution in the source profile's `pipeline:`
-block or the `--config` file:
+block, or in your copy of `config/pipeline.yml`:
 
 ```yaml
 vegetation:
