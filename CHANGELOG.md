@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.270.1] — 2026-12-30
+- **The stored validator report is short:** `qa/validator-report.json` keeps every error and warning with its full tree, and replaces the info-only branches with a count of each info message (`infoMessages`). The validator repeats each info per tile, so the report was 2.8 MB at Kaiapoi and 27 MB with seasons; it is now under 1 KB there. The error, warning and info totals are unchanged, and the QA report reads only those.
+- **Zero-area triangles get a defined normal in quantized tiles:** their normal (NaN) is written as 0 explicitly. It was written as 0 before by an undefined cast, which logged `invalid value encountered in cast`; the bytes are unchanged.
+
 ## [0.270.0] — 2026-12-30
 
 ### Changed
