@@ -564,8 +564,8 @@ class GroundcoverStage:
 
     @staticmethod
     def _planted_water(feats: StageResult, aoi: BaseGeometry) -> dict[str, BaseGeometry]:
-        """For the land route: the water with a planted edge (not the classes
-        kept clear, nor the sea; a mapped line is given a width), and the water areas wide enough for a
+        """For the land route: the water with a planted edge (not the classes kept
+        clear, nor the sea; a mapped line is given a width), and the water areas wide enough for a
         margin of shallow-water plants."""
         none = shapely.Polygon()
         if "water" not in feats.outputs:

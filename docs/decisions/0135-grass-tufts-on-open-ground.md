@@ -194,13 +194,13 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 
 ### Kaiapoi with the switch on (on main 0.273.0, plant library 1.45.0)
 
-- 19,327 low plants; none dropped by the site budget, 111 by the tile budget; validator 0 errors and 0 warnings. The ground cover stage took 16 s.
+- 19,290 low plants; none dropped by the site budget, 111 by the tile budget; validator 0 errors and 0 warnings. The ground cover stage took 16 s.
 - Mixes: the Australasian rows of biome 8 (temperate grasslands), `biome:08/<land>/native/Australasia`.
-- Water margin (1.7 ha): raupō 9,813, of which 3,957 with spikes (40%), and kuawa 3,350.
-- Water edge (1.2 ha): wīwī 3,269, pūrei 918, oioi 788, harakeke 97, toetoe 52.
+- Water margin (1.7 ha): raupō 9,804, of which 3,954 with spikes (40%), and kuawa 3,344.
+- Water edge (1.2 ha): wīwī 3,252, pūrei 916, oioi 785, harakeke 97, toetoe 52.
 - Wetland (0.19 ha): 670. Scrub (0.11 ha): 370.
 - Grassland: none, because the global map gives no native origin. Forest: none, because the mix names no low plant for it. Bare: none, because no sea is mapped at this site.
-- The counts equal those of the earlier trial, which took the mixes and the wetland models from their branches. The flora agent checked the plants in two rounds of that trial's pictures. A first trial without these rules put 39,766 tufts on paddocks and 8,576 unseen under trees.
+- Before the pool rule the count was 19,327, equal to the earlier trial's, which took the mixes and the wetland models from their branches. The 37 plants that are gone stood around the site's one swimming pool. The flora agent checked the plants in two rounds of that trial's pictures. A first trial without these rules put 39,766 tufts on paddocks and 8,576 unseen under trees.
 - The build's profile lists the ecoregion source (`resolve.ecoregions_2017`), and its lock has no parcels.
 - Picture: `docs/evidence/street-realism/groundcover/land-map.jpg`.
 

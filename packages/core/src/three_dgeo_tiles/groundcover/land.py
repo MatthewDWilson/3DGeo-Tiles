@@ -7,7 +7,8 @@ stage chooses its models.
 - **Where:** the land map's scrub, wetland and bare cells, grassland the map calls
   native, and forest as a thin understorey. Built land, cropland, water and unknown
   cells are not planted. The water edge stays a zone of its own, without drains,
-  ditches, pools and the sea, and plants that grow in shallow water stand only at the margin of wide water.
+  ditches, pools and the sea, and plants that grow in shallow water stand only at the
+  margin of wide water.
 - **What:** the ``low`` list of the plant mix for that land (model name to weight). The
   list says which plants and in what shares; how densely a land class is planted, and
   how a model is arranged, are set here.
@@ -242,7 +243,7 @@ def zones(
     planted on (lawns, fields, yards); the water edge inside it still is.
 
     ``water`` is all mapped water. ``edge_water`` is the water that has a planted edge
-    (default: all of it; the stage leaves out the classes kept clear and the sea), and ``wide_water``
+    (default: all of it; the stage leaves out the kept-clear classes and the sea), and ``wide_water``
     the water wide enough for a margin of shallow-water plants (default: none). The
     margin is not also planted as the edge."""
     out: dict[str, BaseGeometry] = {}
