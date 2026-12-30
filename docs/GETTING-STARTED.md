@@ -43,7 +43,7 @@ pixi run doctor
 [OK     ] node             node v22.23.5
 [OK     ] node-tools       3d-tiles-validator@0.6.1, @gltf-transform/cli@4.5.1
 [OK     ] docker           Docker Engine 29.10.1
-[OK     ] roofer           ~/src/3DGeo-Tiles/tools/bin/roofer: roofer 1.0.0 (bb2a85a)
+[OK     ] roofer           ~/src/3DGeo-Tiles/tools/bin/roofer: roofer 1.1.0-beta.2 (4c7e18312c4eb90ad31be1b8e523726ba646b333)
 [WARN   ] citymodel-tools  optional, for --citymodel: citygml-tools, cjval, val3dity not installed (scripts/install_citymodel_tools.sh)
 ...
 13 checks: 0 failed, 0 pending (later milestone).

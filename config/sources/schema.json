@@ -243,7 +243,8 @@
             "osm_tags",
             "osm_boundaries",
             "admin_boundaries",
-            "ecoregion"
+            "ecoregion",
+            "tree_points"
           ],
           "title": "Role",
           "type": "string"

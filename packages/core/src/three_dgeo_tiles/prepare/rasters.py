@@ -40,6 +40,7 @@ def warp_elevation(
     bounds: tuple[float, float, float, float],
     res: float,
     src_srs: str | None = None,
+    add_m: float = 0.0,
 ) -> None:
     """Mosaic and warp ``sources`` onto the aligned grid as an LZW float32 COG.
 
@@ -90,6 +91,14 @@ def warp_elevation(
         vrt = gdal.Warp("", src, options=opts)
         if vrt is None:
             raise RuntimeError(f"gdal.Warp failed for {dest.name}")
+        if add_m:  # ADR 0153 §4: the NAD83 step PROJ leaves out of a global-geoid height
+            import numpy as np
+
+            vrt = gdal.Translate("", vrt, format="MEM")
+            band = vrt.GetRasterBand(1)
+            a = band.ReadAsArray()
+            a[a != NODATA] += np.float32(add_m)
+            band.WriteArray(a)
         ds = gdal.Translate(
             str(dest),
             vrt,

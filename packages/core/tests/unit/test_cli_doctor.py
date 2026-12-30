@@ -56,9 +56,9 @@ def test_roofer_version_must_match_pin(monkeypatch: pytest.MonkeyPatch, tmp_path
     fake.write_text("")
     monkeypatch.setattr(doctor, "repo_root", lambda: None)
     monkeypatch.setattr(doctor.shutil, "which", lambda _name: str(fake))
-    monkeypatch.setattr(doctor, "_run", lambda _cmd: (0, "roofer 1.1.0-beta.2 (abc)\n"))
-    assert doctor.check_roofer().status is doctor.Status.FAIL
     monkeypatch.setattr(doctor, "_run", lambda _cmd: (0, "roofer 1.0.0 (bb2a85a)\n"))
+    assert doctor.check_roofer().status is doctor.Status.FAIL
+    monkeypatch.setattr(doctor, "_run", lambda _cmd: (0, "roofer 1.1.0-beta.2 (4c7e183)\n"))
     assert doctor.check_roofer().status is doctor.Status.OK
 
 

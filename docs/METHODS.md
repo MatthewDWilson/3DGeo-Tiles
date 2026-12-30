@@ -63,7 +63,7 @@ Each site has a source profile in `config/sources/profiles/`, and most have thei
 | Python | 3.12 | Runtime (`pixi.toml`, conda-forge) |
 | PDAL / python-pdal | 2.10.* | LiDAR reading, filtering, rasterising |
 | GDAL, PROJ, rasterio | GDAL >= 3.10; `libgdal-jp2openjpeg` 3.13.3 | Rasters, reprojection, JPEG 2000 orthophotos |
-| roofer (3DBAG) | 1.0.0, release binary pinned by sha256 | LoD2.2 building reconstruction |
+| roofer (3DBAG) | 1.1.0-beta.2, release binary pinned by sha256 | LoD2.2 building reconstruction |
 | pymartini | conda-forge, locked in `pixi.lock` | Terrain mesh simplification (Martini RTIN) |
 | mapbox_earcut | 2.1.* | Polygon triangulation |
 | meshoptimizer | 1.3 (called through ctypes) | `EXT_meshopt_compression` encoding |
@@ -97,7 +97,7 @@ A build starts from three inputs: an AOI polygon, a **source profile** that list
 
 #### Roles and how stages select sources
 
-A role says what a source is used for. The roles defined are `lidar`, `dem`, `dsm`, `imagery`, `buildings`, `buildings_3d`, `transport`, `water`, `land_use`, `land_cover`, `infrastructure`, `geoid`, `building_outlines`, `building_register`, `parcels`, `land_cover_grid`, `lcz_grid`, `forest_type_grid`, `satellite_series`, `canopy_height_grid`, `osm_tags`, `osm_boundaries` and `admin_boundaries`.
+A role says what a source is used for. The roles defined are `lidar`, `dem`, `dsm`, `imagery`, `buildings`, `buildings_3d`, `transport`, `water`, `land_use`, `land_cover`, `infrastructure`, `geoid`, `building_outlines`, `building_register`, `parcels`, `land_cover_grid`, `lcz_grid`, `forest_type_grid`, `satellite_series`, `canopy_height_grid`, `osm_tags`, `osm_boundaries`, `admin_boundaries`, `ecoregion` and `tree_points`.
 
 Stages look up sources by role (`BuildContext.entry_by_role`). **For most roles, a lock may hold only one source**: if it holds two, the lookup fails. For example, `linz.imagery.waimakariri_2025_0.25m` is described as a fallback, but no profile lists it next to the 0.04 m collection. To use an alternative, change the profile.
 
@@ -922,7 +922,7 @@ A style can opt in to `building.facade_group_from_archetype` ([ADR 0077](decisio
 
 #### 5.2 LoD2.2 reconstruction with roofer
 
-roofer 1.0.0 (3DBAG, GPL-3.0) is a pinned release binary run as a separate program ([ADR 0005](decisions/0005-buildings-roofer.md), [ADR 0016](decisions/0016-m6-buildings-roofer.md)). `scripts/install_roofer.sh` downloads `roofer-linux-x86_64-v1.0.0.tar.gz`, checks its sha256 `85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1` (GitHub's published asset digest) and links `tools/bin/roofer`. The binary is looked up in `$THREEDGEO_ROOFER`, then `tools/bin/roofer`, then `PATH`. The stage refuses to run unless `buildings.roofer_version` in the config is `1.0.0` and `roofer --version` reports `1.0.0`; the configured sha256 is copied into `buildings_qa.json`.
+roofer 1.1.0-beta.2 (3DBAG, GPL-3.0) is a pinned release binary run as a separate program ([ADR 0005](decisions/0005-buildings-roofer.md), [ADR 0016](decisions/0016-m6-buildings-roofer.md)). `scripts/install_roofer.sh` downloads `roofer-linux-x86_64-v1.1.0-beta.2.tar.gz`, checks its sha256 `d9535d349c20ec87e2b7525e9bbe48b84a5913d67c65e77005a855eecb1b17a1` (GitHub's published asset digest) and links `tools/bin/roofer`. The binary is looked up in `$THREEDGEO_ROOFER`, then `tools/bin/roofer`, then `PATH`. The stage refuses to run unless `buildings.roofer_version` in the config is `1.1.0-beta.2` and `roofer --version` reports the same; the configured sha256 is copied into `buildings_qa.json`.
 
 Inputs per batch:
 
@@ -997,7 +997,7 @@ Plan §6.5 fixes only the `default` confidence; the others are the project's cho
 **Fallback chain** (plan §6.6 step 5), per building:
 
 1. If the building is missing from roofer's output, `rf_success` is false, or `rf_extrusion_mode` is not `standard` (roofer's own `lod11_fallback` or `skip`): our LoD1 extrusion.
-2. Otherwise roofer LoD2.2, if it converts and passes `validate_lod22`: at least one roof surface, all vertices finite, top at most `MAX_HEIGHT_M` = 150 m above the base, nothing more than `MIN_BELOW_GROUND_M` = 5 m below it.
+2. Otherwise roofer LoD2.2, if it converts and passes `validate_lod22`: at least one roof surface, all vertices finite, top at most `MAX_HEIGHT_M` = 150 m above the base, nothing more than `MIN_BELOW_GROUND_M` = 5 m below it. It must also pass the surface check: at most `surface_check.over_m` = 5 m above the highest DSM cell in or within 1 m of the footprint. A model above that is first made again without the LiDAR building points more than `margin_m` = 1 m above that cell, if they are at most `max_point_share` = half of its points (a crane). With a larger share the building is newer than the DSM, and the model is kept ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amended). The same limit applies to roofer's LoD1.2 block of a rejected model.
 3. Otherwise roofer LoD1.2, if it converts.
 4. Otherwise our LoD1 extrusion.
 
@@ -1005,11 +1005,11 @@ Plan §6.5 fixes only the `default` confidence; the others are the project's cho
 
 | Result | `lod` | `reconstruction_method` | `height_source` | `height_confidence` |
 |---|---|---|---|---|
-| roofer LoD2.2 | `LoD2.2` | `roofer 1.0.0 LoD2.2` | `lidar_roofer` | 0.9 if the LoD's `rf_rmse_lod22` < 0.5 m, else 0.7 |
-| roofer LoD1.2 | `LoD1.2` | `roofer 1.0.0 LoD1.2` | `lidar_roofer` | 0.9 if `rf_rmse_lod12` < 0.5 m, else 0.7 |
+| roofer LoD2.2 | `LoD2.2` | `roofer 1.1.0-beta.2 LoD2.2` | `lidar_roofer` | 0.9 if the LoD's `rf_rmse_lod22` < 0.5 m, else 0.7 |
+| roofer LoD1.2 | `LoD1.2` | `roofer 1.1.0-beta.2 LoD1.2` | `lidar_roofer` | 0.9 if `rf_rmse_lod12` < 0.5 m, else 0.7 |
 | our LoD1 | `LoD1` | `lod1 extrusion (P70)` | from section 5.4 | from section 5.4 |
 
-`height_m` is the highest roof vertex minus `ground_elev_m`. `roof_elev_at_point_m` is the roof height at the footprint's representative point. All `rf_*` attributes except `rf_t_run` (a timing that varies between runs) are stored as JSON in the companion column `reconstruction_params`.
+`height_m` is the highest roof vertex minus `ground_elev_m`. `roof_elev_at_point_m` is the roof height at the footprint's representative point. All `rf_*` attributes except `rf_t_run` (a timing that varies between runs) are stored as JSON in the companion column `reconstruction_params`. A building made again by the surface check also has `points_left_out` there: how many LiDAR building points were left out as a crane's.
 
 #### 5.6 Official 3D buildings (role `buildings_3d`)
 
@@ -1253,7 +1253,7 @@ Written to `work/buildings/<fp16>/`:
 
 ### Limitations
 
-- **roofer 1.0.0 is not bit-reproducible**, even with `-j 1`: roof heights differ by about 1 mm, occasionally up to a few centimetres, and rarely a building changes LOD between identical runs. Building GLBs are therefore compared within a tolerance, not byte for byte ([ADR 0016](decisions/0016-m6-buildings-roofer.md) item 7). roofer has no seed option.
+- **roofer 1.1.0-beta.2 repeats itself:** the same input gives the same output, so building GLBs are byte-identical between builds. Until algorithm version 31, roofer 1.0.0 did not, and buildings were compared within a tolerance ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amendment of 30 December 2026).
 - **roofer is required for every build.** The stage checks for it even when an official source covers almost all buildings. Only the version string is checked at run time; the sha256 is checked by the installer.
 - **Footprints drive everything.** A building missing from the footprint source is missing from the output, and roofer's walls follow the footprint (minus parts it clips) rather than the point cloud.
 - **Facades and doors are synthetic.** Facade colours, window patterns and doors come from the style, not from observation; window patterns are generic and ignore real openings. Since ADR 0078 they fit whole bays to each wall and leave party walls plain, and since 0.253.0 a door takes the place of a window. Overture classifies few buildings in some areas (8 of 4,647 in Kaiapoi), so most get the `other` group ([ADR 0029](decisions/0029-m10-facades-by-class.md)).
@@ -2698,7 +2698,7 @@ Rules:
 - **Some limits are hard-coded:** the QA limits for `vertical.anchor`, `roads.overlap`, `roads.clearance_low`, the terrain area tolerance and all budgets are constants in `qa/report.py`. There are no settings for them.
 - **The anchor check is a single point:** `vertical.anchor` checks one point, the anchor, and compares the mesh with the DEM there through the same transform. It shows that the vertical chain was applied at all, but it is not an independent check of the geoid model. Independent checks are the geoid guard's separation range (section 12) and the LiDAR comparisons.
 - **Wall time when re-run:** when `qa` is re-run without the original build, the wall-time budget falls back to the sum of stage times, which leaves out time spent in skipped stages.
-- **Building geometry varies between builds:** roofer 1.0.0 is not bit-reproducible. Two builds from the same lock give byte-identical GLBs for every layer except buildings, which differ slightly in vertex count and roof heights ([ADR 0019](decisions/0019-m9-style-qa-publish.md) item 6). Products must be compared for buildings within a tolerance.
+- **Building geometry varies between older products:** until buildings algorithm version 31, roofer 1.0.0 gave slightly different roofs on every run ([ADR 0019](decisions/0019-m9-style-qa-publish.md) item 6). Compare the buildings of those products within a tolerance.
 
 ### Implementation
 
@@ -2857,7 +2857,7 @@ The `runtime` section (worker count, default 8, capped at the CPU count) is not 
 - meshopt codec versions are fixed;
 - all pseudo-random choices are seeded per feature (below).
 
-Two clean builds from the same lock give the same stage fingerprints and byte-identical GLBs and tilesets for every layer except buildings, because roofer 1.0.0 is not bit-reproducible ([ADR 0019](decisions/0019-m9-style-qa-publish.md) item 6, ADR 0026).
+Two clean builds from the same lock give the same stage fingerprints and byte-identical GLBs and tilesets for every layer. Until buildings algorithm version 31 the buildings layer was the exception, because roofer 1.0.0 did not repeat itself ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amended; [ADR 0019](decisions/0019-m9-style-qa-publish.md) item 6).
 
 #### Style profiles
 
@@ -3136,7 +3136,7 @@ GEDTM30 on open ground (30 m blocks with under 5% of cells more than 2 m above t
 - **Swiss absolute heights:** PROJ's results differ from swisstopo's REFRAME `lv95towgs84` heights by 0.08–0.22 m at Zurich points. Which one is right was not settled ([ADR 0039](decisions/0039-region-profiles.md)). Within a product this does not matter, because all inputs and the anchor use the same transform.
 - **Only some config is fingerprinted:** each stage's own `pipeline.yml` section, plus `gltf` for GLB writers. Other sections are not. The tiles stage fingerprints the lock entries of every credited role, the software version and the git commit, because it copies the lock and attribution into the product and records the version as the manifest's `generator` ([ADR 0051](decisions/0051-tiles-stage-fingerprint.md)).
 - **Calibrated profiles are colour distributions only:** they cover one AOI and one survey date, under the survey's lighting, and are not materials. Facades, tree forms and road widths are not observed, and stay those of the base profile.
-- **Roofer is not reproducible:** builds are deterministic except for the buildings layer (roofer 1.0.0).
+- **Roofer is a pre-release (1.1.0-beta.2):** the stable 1.1.0 can change some roofs when we move to it.
 
 ### Implementation
 
