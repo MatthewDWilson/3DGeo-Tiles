@@ -255,6 +255,9 @@
   "baobab_gregorii": [
    "https://florabase.dpaw.wa.gov.au/browse/profile/4867"
   ],
+  "barrel_cactus": [
+   "https://en.wikipedia.org/wiki/Ferocactus_wislizeni"
+  ],
   "bauhinia_medium": [
    "https://commons.wikimedia.org/wiki/Category:Bauhinia_forficata",
    "https://commons.wikimedia.org/wiki/Category:Bauhinia_variegata",
@@ -319,6 +322,14 @@
    "https://www.conifers.org/pi/Pinus_longaeva.php",
    "https://www.nps.gov/grba/planyourvisit/identifying-bristlecone-pines.htm"
   ],
+  "brittlebush": [
+   "https://en.wikipedia.org/wiki/Encelia_farinosa",
+   "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
+  ],
+  "brittlebush_low": [
+   "https://en.wikipedia.org/wiki/Encelia_farinosa",
+   "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
+  ],
   "broussonetia_medium": [
    "https://data.rbge.org.uk/herb/E00849023",
    "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=340",
@@ -347,6 +358,17 @@
    "https://data.rbge.org.uk/herb/E01021587",
    "https://plants.ces.ncsu.edu/plants/calocedrus-decurrens/",
    "https://www.conifers.org/cu/Calocedrus_decurrens.php"
+  ],
+  "calotropis": [
+   "https://doi.org/10.1371/journal.pone.0341425",
+   "https://en.wikipedia.org/wiki/Calotropis_procera"
+  ],
+  "calotropis_low": [
+   "https://doi.org/10.1371/journal.pone.0341425",
+   "https://en.wikipedia.org/wiki/Calotropis_procera"
+  ],
+  "candelabra_euphorbia": [
+   "https://en.wikipedia.org/wiki/Euphorbia_ingens"
   ],
   "canopy_filler_0": [],
   "canopy_filler_1": [],
@@ -658,6 +680,9 @@
    "https://en.wikipedia.org/wiki/Cupressus_macrocarpa",
    "https://en.wikipedia.org/wiki/Cupressus_torulosa"
   ],
+  "cushion_euphorbia": [
+   "https://en.wikipedia.org/wiki/Euphorbia_resinifera"
+  ],
   "cyrtophyllum_fragrans": [
    "https://commons.wikimedia.org/wiki/File:Fagraea_fragrans_A.jpg",
    "https://commons.wikimedia.org/wiki/File:Fagraea_fragrans_at_Kepong_Botanical_Garden_20230625_111744.jpg",
@@ -708,6 +733,10 @@
    "https://commons.wikimedia.org/wiki/File:Flamboyant_BW_1.jpg",
    "https://en.wikipedia.org/wiki/Delonix_regia",
    "https://selectree.calpoly.edu/tree-detail/delonix-regia"
+  ],
+  "desert_bunchgrass": [
+   "https://en.wikipedia.org/wiki/Aristida_purpurea",
+   "https://www.kew.org/data/grasses-db/www/gen00612.htm"
   ],
   "dinizia_emergent": [
    "https://doi.org/10.1002/fee.2085",
@@ -1027,6 +1056,10 @@
   "hebe_box": [],
   "hebe_box_low": [],
   "hebe_low": [],
+  "hedgehog_cactus": [
+   "https://en.wikipedia.org/wiki/Copiapoa_cinerea",
+   "https://en.wikipedia.org/wiki/Echinocereus_engelmannii"
+  ],
   "hevea_brasiliensis": [
    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Hevea_brasiliensis.PDF",
    "https://commons.wikimedia.org/wiki/Category:Hevea_brasiliensis",
@@ -1461,6 +1494,10 @@
    "https://www.treeregister.nz/tree/view/1448",
    "https://www.treeregister.nz/tree/view/1449"
   ],
+  "organ_pipe_cactus": [
+   "https://en.wikipedia.org/wiki/Eulychnia",
+   "https://en.wikipedia.org/wiki/Stenocereus_thurberi"
+  ],
   "ostrya_medium": [
    "https://commons.wikimedia.org/wiki/Category:Ostrya_carpinifolia",
    "https://commons.wikimedia.org/wiki/Category:Ostrya_carpinifolia_(cultivated)",
@@ -1884,6 +1921,24 @@
   "rose_bush_low": [],
   "rose_rugosa": [],
   "rose_rugosa_low": [],
+  "ruschia": [
+   "https://en.wikipedia.org/wiki/Ruschia",
+   "https://pza.sanbi.org/ruschia"
+  ],
+  "ruschia_low": [
+   "https://en.wikipedia.org/wiki/Ruschia",
+   "https://pza.sanbi.org/ruschia"
+  ],
+  "sagebrush": [
+   "https://en.wikipedia.org/wiki/Ambrosia_dumosa",
+   "https://en.wikipedia.org/wiki/Artemisia_tridentata",
+   "https://en.wikipedia.org/wiki/Atriplex_canescens"
+  ],
+  "sagebrush_low": [
+   "https://en.wikipedia.org/wiki/Ambrosia_dumosa",
+   "https://en.wikipedia.org/wiki/Artemisia_tridentata",
+   "https://en.wikipedia.org/wiki/Atriplex_canescens"
+  ],
   "saguaro": [],
   "salix_babylonica": [
    "https://commons.wikimedia.org/wiki/Category:Salix_%C3%97_sepulcralis",
@@ -2020,6 +2075,9 @@
    "https://commons.wikimedia.org/wiki/File:Sorbus_aucuparia_leaf_fall_colour.jpg",
    "https://en.wikipedia.org/wiki/Sorbus_aucuparia"
   ],
+  "sotol": [
+   "https://en.wikipedia.org/wiki/Dasylirion_wheeleri"
+  ],
   "spinifex": [
    "https://floraseries.landcareresearch.co.nz/taxa/451885ae-17fe-4daa-8fc3-5c6fe9045abf",
    "https://www.coastalrestorationtrust.org.nz/site/assets/files/1064/7.1_spinifex_ecology_2011.pdf"
@@ -2075,6 +2133,9 @@
    "https://commons.wikimedia.org/wiki/Category:Syzygium_paniculatum",
    "https://en.wikipedia.org/wiki/Syzygium_australe",
    "https://en.wikipedia.org/wiki/Syzygium_paniculatum"
+  ],
+  "tamarisk": [
+   "https://en.wikipedia.org/wiki/Tamarix_ramosissima"
   ],
   "taxus_medium": [
    "https://commons.wikimedia.org/wiki/Category:Taxus_baccata_(trees)",
@@ -2264,6 +2325,9 @@
   "weeping": [],
   "wiwi": [
    "https://www.nzpcn.org.nz/flora/species/juncus-edgariae/"
+  ],
+  "yucca_soaptree": [
+   "https://en.wikipedia.org/wiki/Yucca_elata"
   ],
   "zelkova_medium": [
    "https://commons.wikimedia.org/wiki/File:Japanese_Zelkova_(38509824416).jpg",

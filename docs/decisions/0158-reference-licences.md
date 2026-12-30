@@ -42,6 +42,6 @@ Citing a page for a fact copies none of its text, so no licence is broken. But t
 
 ## Consequences
 
-- The `unchecked` list counts the work left: 1,500 references in 427 models at the start (92 models have only repository references, and each needs an open source or a judgement).
+- The `unchecked` list counts the work left: 1,530 references in 444 models at the start (17 of them flora's desert plants, merged in 0.288.0) (92 models have only repository references, and each needs an open source or a judgement).
 - One file serves trees and flora's plants.
 - The licence of a source is recorded once, with its evidence, and the V7 record can be built from it.
