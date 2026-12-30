@@ -20,8 +20,8 @@ option.
 | Seasons (ADR 0104) | off | a style with a season block; `build --season` | About 50% larger products at Kaiapoi. |
 | Building styles by region (ADR 0144) | off | `build --style auto` | Styles are opt-in, never a region's default (owner). |
 | Street furniture (ADR 0112) | off | a style with a `furniture` section | Mostly modelled, not observed. |
-| Ground cover tufts (ADR 0135) | off | a style with a ground cover section | Modelled detail. |
-| Species from land cover (ADR 0151) | off | `vegetation.species_from_land: true` | Needs land cover sources, and changes the trees drawn. |
+| Ground cover tufts (ADR 0135) | off | a style with a ground cover section, or `vegetation.species_from_land: true` | Modelled detail. |
+| Species from land cover (ADR 0151) | off | `vegetation.species_from_land: true` | Changes the trees drawn and adds low plants. It needs land cover sources, a list of named trees, or both. |
 | City model files (ADR 0053, 0054) | off | `build --citymodel` | An extra product (CityJSON, and CityGML with `--citymodel-xml`). |
 | Feature table as a GeoPackage | off | `build --gpkg` | An extra file; the Parquet table is always written. |
 | Mid-level canopy surfaces (ADR 0049) | **on** | `vegetation.mid_canopy.enabled` | Standard since #52. |
