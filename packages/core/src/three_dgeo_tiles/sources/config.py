@@ -79,6 +79,8 @@ Role = Literal[
     "admin_boundaries",
     #: RESOLVE Ecoregions 2017 (ADR 0151): the scopes of the species mixes.
     "ecoregion",
+    #: Trees that name their species or genus: OpenStreetMap or an inventory (ADR 0151).
+    "tree_points",
 ]
 
 

@@ -951,6 +951,19 @@ sources:
     params:
       levels: [2, 4, 5, 6]
 
+  # Trees that name their species or genus (natural=tree nodes), for the recorded
+  # species of ADR 0151 step 2. Optional, and listed in no shipped profile: a profile
+  # adds it with vegetation.species_from_land.
+  - id: osm.trees
+    adapter: overpass
+    role: tree_points
+    title: "OpenStreetMap trees with a species or genus (Overpass API, pinned date)"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors (ODbL)"
+    required: false
+    params: {}
+
   - id: proj.nzgeoid2016
     adapter: local_file
     role: geoid

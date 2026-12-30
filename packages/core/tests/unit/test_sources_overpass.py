@@ -329,3 +329,73 @@ def test_the_boundaries_source_is_described_and_in_no_shipped_profile() -> None:
     assert d["licence"] == "ODbL-1.0" and d["params"] == {"levels": [2, 4, 5, 6]}
     for profile in sorted((root / "profiles").glob("*.yml")):
         assert "osm.boundaries" not in profile.read_text(), profile.name
+
+
+# --- the tree points role (ADR 0151, step 2) ---------------------------------------
+TREES_DESC = SourceDescriptor(
+    id="osm.trees",
+    adapter="overpass",
+    role="tree_points",
+    title="OpenStreetMap trees",
+    licence="ODbL-1.0",
+    attribution="© OpenStreetMap contributors (ODbL)",
+    required=False,
+)
+TREES = [
+    {"type": "node", "id": 31, "version": 2, **WHO, "lat": -43.381234567, "lon": 172.651,
+     "tags": {"natural": "tree", "species": "Quercus robur", "genus": "Quercus",
+              "denotation": "landmark", "note": "planted 1990"}},
+    {"type": "node", "id": 30, "version": 1, **WHO, "lat": -43.382, "lon": 172.652,
+     "tags": {"natural": "tree", "genus": "Pinus", "leaf_type": "needleleaved"}},
+    # the same node again, as a second selection returns it
+    {"type": "node", "id": 31, "version": 2, **WHO, "lat": -43.381234567, "lon": 172.651,
+     "tags": {"natural": "tree", "species": "Quercus robur", "genus": "Quercus"}},
+]  # fmt: skip
+
+
+@respx.mock
+def test_tree_points_fetch_named_trees_only_with_their_position(tmp_path: Path) -> None:
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(parse_qs(urlsplit(str(request.url)).query)["data"][0])
+        return httpx.Response(200, json=_response(TREES))
+
+    respx.get(url__startswith=overpass.ENDPOINT).mock(side_effect=handler)
+    ctx = make_context(tmp_path)
+    entry = overpass.Overpass().resolve(TREES_DESC, ctx)
+    assert len(seen) == 1 and seen[0].endswith("out meta;")
+    assert 'node["natural"="tree"]["species"]' in seen[0]
+    assert 'node["natural"="tree"]["genus"]' in seen[0]
+    assert [a.id for a in entry.assets] == ["trees"] and entry.query["elements"] == {"trees": 2}
+    trees = overpass.read(ctx.cache_root / str(entry.assets[0].path))
+    assert [t["id"] for t in trees] == [30, 31]
+    assert trees[1] == {
+        "type": "n", "id": 31, "version": 2, "lon": 172.651, "lat": -43.3812346,
+        "tags": {"genus": "Quercus", "natural": "tree", "species": "Quercus robur"},
+    }  # fmt: skip
+    text = (ctx.cache_root / str(entry.assets[0].path)).read_text()
+    assert "Mapper" not in text and "4242" not in text and "changeset" not in text
+    # the roads and areas sources keep their version; a tree allow-list is its own
+    assert overpass._key_digest({}, trees=True) != overpass._key_digest({})
+    assert overpass._key_digest({}, trees=True) != overpass._key_digest(
+        {"tree_keys": ["species"]}, trees=True
+    )
+
+
+@respx.mock
+def test_no_trees_in_the_box_is_not_an_error(tmp_path: Path) -> None:
+    respx.get(url__startswith=overpass.ENDPOINT).mock(
+        return_value=httpx.Response(200, json=_response([]))
+    )
+    entry = overpass.Overpass().resolve(TREES_DESC, make_context(tmp_path))
+    assert entry.query["elements"] == {"trees": 0}
+
+
+def test_the_tree_points_source_is_described_and_in_no_shipped_profile() -> None:
+    root = Path(__file__).resolve().parents[4] / "config" / "sources"
+    d = load_descriptors(root / "defaults.yml")["osm.trees"]
+    assert d["adapter"] == "overpass" and d["role"] == "tree_points" and d["required"] is False
+    assert d["licence"] == "ODbL-1.0" and "OpenStreetMap" in d["attribution"]
+    for profile in sorted((root / "profiles").glob("*.yml")):
+        assert "osm.trees" not in profile.read_text(), profile.name
