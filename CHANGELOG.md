@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.280.1] — 2026-12-31
+- **US building styles (east) checked against photographs (V1 plan, regional photo checks; PR #387).** Building style library 0.46.3 → 0.46.4. Wall and roof palettes only, in the six eastern `usa-*` packs (0.1.1 → 0.1.2) and 10 national USA looks, from 240 Wikimedia Commons photographs. Sided houses are whiter, with light grey and barn red; roofs are lighter and greyer, with less brown (brown 14% of about 140 roofs), and the brick-ranch and brick-two-storey roofs are grey-led. Southeast houses gain metal roofs; Florida gains coral render and more red tile; Mid-Atlantic porch rows gain formstone grey. Roof forms were confirmed, not changed. Affects only builds with `--style`; the western packs inherit the national changes and are checked next. Notes: `docs/reference/building-styles/photos/USA-*.md`.
+
 ## [0.280.0] — 2026-12-31
 
 ### Added
