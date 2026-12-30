@@ -16,3 +16,8 @@
 - CLAUDE.md's merge-gate rule is updated.
 - Every push to a PR branch now runs CI, which costs nothing in a public repository.
 - The PR that makes this change is itself the first test that the hosted workflow still passes.
+
+## Amendment, 30 December 2026: the tests run in two jobs
+- **Why:** lint, unit tests, integration tests and the doctor check ran one after the other in one job. It took 18 to 30 minutes, depending on the runner, and one run was cancelled at the 30-minute limit.
+- **What:** `ci.yml` runs them side by side, as `lint + unit tests (ubuntu-latest)` and `integration tests + doctor (ubuntu-latest)`. Both have the same set-up steps and a 45-minute limit, and neither stops the other when it fails. No test is dropped.
+- **The merge gate** is still every check green. On a pull request that is now three jobs: these two and the viewer suite.

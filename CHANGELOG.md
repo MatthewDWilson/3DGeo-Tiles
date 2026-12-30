@@ -2,6 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.270.6] — 2026-12-30
+
+### Changed
+- **The automatic tests run in two jobs side by side (ADR 0056 amendment; PR #369).** No product changes.
+  - The single job ran lint, unit tests and integration tests one after the other. It took 17 to 30 minutes, and one run was cancelled at the old 30-minute limit.
+  - They are now `lint + unit tests (ubuntu-latest)` and `integration tests + doctor (ubuntu-latest)`, which took 10 and 8 minutes in the first run. No test is dropped, and each job has a 45-minute limit.
+  - The merge gate is still every check green. With the viewer suite that is three checks.
+
 ## [0.270.5] — 2026-12-30
 
 - Docs: interim advice on your own data files (#371), at the owner's request. Until the OSM Foundation answers, add only open data, or leave out OpenStreetMap; `licences.md` says how, with the steps tested on the Kaiapoi sample.
