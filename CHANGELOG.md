@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.278.1] — 2026-12-31
+
+- Docs: how to write a land cover mapping and a species mix (#384, v1.0 plan V9, ADR 0151), in `EXTENDING.md`. The `landcover` stage is now described in `METHODS.md` (section 17) and `ARCHITECTURE.md`.
+
 ## [0.278.0] — 2026-12-31
 
 ### Added
