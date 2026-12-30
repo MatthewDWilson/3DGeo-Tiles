@@ -194,6 +194,7 @@ These follow from the sections above and change none of their rules.
   - built, bare, orchard and unknown keep today's choice.
 - **City contexts** are `street_tree`, `garden` and `park` (ADR 0073's names).
 - **Where a tree lands on the steps:** with the switch on, a tree that steps 5 and 6 don't reach (for example, a garden tree) takes the style's species weights where the style has them, recorded as `city`; otherwise `generic`.
+- **Grassland low plants need a native origin:** ground cover plants grassland only where the map's origin is native (ADR 0135 amendment). Global maps call pasture and lawns grassland, and tussock across grazed paddocks looks worse than plain ground. So from global data grassland stays unplanted until a national source gives the origin (step 5). The grassland `low` lists are kept for then.
 - **The map's site record:** the `landcover` stage writes `landcover_site.json`, with the digests of the map and the ecoregions and the country. The vegetation and ground cover stages take its digest as a side table (ADR 0134), wanted only when `species_from_land` is on. So with the switch off, their fingerprints and outputs are unchanged.
 
 ## Order of work, each a small PR
