@@ -6,6 +6,18 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 - **North American products sit at their true place on the globe** (ADR 0153 §4; #347; the owner approved the fix on 29 December 2026). GEOID18 and CGG2013n83 give heights above the NAD83 ellipsoid, which PROJ treats as the same as WGS 84. NAD83's ellipsoid is not centred on the Earth, so products were about 1 m too high: 1.13 m at Burlington, 0.92 m at Tucson, 0.40 m in Oregon, 1.11 m at Ottawa. The anchor now takes off PROJ's NAD83(2011) to ITRF2014 step at epoch 2010.0, which moves each product's root transform; nothing inside a tile changes (below 0.2 mm across a kilometre). The manifest's `anchor` gains `ellipsoid_step_m` where the step applies. Other regions have no step and don't change.
 - The step and the EGM2008-to-region height offset move from `scripts/evaluate/score_terrain.py` into `crs.py` (`ellipsoid_step`, `height_offset`, `EGM2008_GRID`), for the GEDTM30 ground (V3) to use; the script imports them.
 
+## [0.273.0] — 2026-12-30
+
+### Added
+- **Species from land cover: the mix tables and vegetation steps 5 and 6 (ADR 0151 step 3, part 2; PR #376).** Everything runs behind `vegetation.species_from_land`, which stays off by default.
+  - **Mix tables** (`vegetation/mixes/`): one YAML file per ecoregion, country or biome. Each row covers one land class and origin (native or planted), with an optional leaf type and realm, and gives tree genera with weights and a `low` list of low plants. Lookup goes ecoregion, then country, then biome, with mangrove land falling back to biome 14. Shipped: biomes 1, 4, 5, 6, 7, 8, 12, 13 and 14, as reviewed estimates. The low-plant lists are flora's. Grassland lists apply only where the origin is native, and closed forest in biomes 8 and 12 has none yet. Biomes 4 and 8 Australasia lean on New Zealand until the New Zealand ecoregion files arrive with LCDB.
+  - **Land-map reader** (`landcover/reader.py`): the land properties, ecoregion and biome at a point, and an ecoregion's realm.
+  - **`landcover` stage** (algorithm 3): it also writes the site record `landcover_site.json` (the map's and ecoregions' sha256 and the country). Vegetation reads it as a side table (ADR 0134).
+  - **`vegetation` stage, switch on:** a tree with no user weights draws its taxon from the mix for its land and origin. Water counts as wetland and cropland as grassland. Street, garden and park trees, and trees on land with no mix, keep the style's weights or the generic draw. QA gains `species_from_land`: the source shares, the mixes used, `no_shape_match` and the country, or a `skipped` note when there is no land map.
+  - **ADR 0151 §8** records the details settled in the code.
+- **What re-runs:** `landcover` runs once on each site's next build and, with the switch off, still reads and writes nothing. With the switch off, every content stage's fingerprint is unchanged (checked at Kaiapoi against main), so nothing downstream rebuilds and product ids don't change.
+- **Checks:** Kaiapoi with the switch on passed QA, and 114 of its 291 trees (39%) took species from land cover: Kunzea, Leptospermum, Salix, Pinus, Podocarpus and Eucalyptus.
+
 ## [0.272.1] — 2026-12-30
 - **Docs: the v1.0 plan records the owner's answers of 30 December** (hub #65): the open question for the OpenStreetMap Foundation with the interim advice (§4), building parts parked (V2b), and the five answers in §8.
 

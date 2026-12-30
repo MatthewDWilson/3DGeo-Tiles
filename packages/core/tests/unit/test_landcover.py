@@ -135,16 +135,20 @@ def test_stage_is_off_by_default_and_fingerprints_nothing_extra(tmp_path: Path) 
     assert fp is not None and set(fp["mappings"]) == set(lcm.shipped())
 
 
-def test_landcover_is_upstream_of_no_stage_yet() -> None:
-    """PR 1 is QA only: no stage reads the map, so every product is unchanged."""
+def test_landcover_is_no_stages_plain_upstream() -> None:
+    """No stage lists landcover as plain or optional upstream: that would change its
+    fingerprint with the switch off. Readers take the site record as a side table
+    (ADR 0134), wanted only when species come from land (ADR 0151 §6)."""
     stages = default_pipeline().stages
     names = [s.name for s in stages]
     assert names.index("landcover") > names.index("prepare")
+    readers = {"vegetation", "groundcover"}
     for s in stages:
-        assert "landcover" not in (
-            *s.upstream, *getattr(s, "optional_upstream", ()),
-            *getattr(s, "optional_upstream_outputs", {}),
-        )  # fmt: skip
+        assert "landcover" not in (*s.upstream, *getattr(s, "optional_upstream", ()))
+        side = getattr(s, "optional_upstream_outputs", {})
+        if "landcover" in side:
+            assert s.name in readers and side["landcover"] == "site"
+            assert names.index(s.name) > names.index("landcover")
 
 
 def _resolve_zip(tmp_path: Path) -> Path:
