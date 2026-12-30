@@ -5,7 +5,7 @@
 
 ## Decisions
 
-1. **roofer 1.0.0 is pinned as a release binary.**
+1. **roofer 1.0.0 is pinned as a release binary.** *(Since 30 December 2026 the pin is 1.1.0-beta.2; see "Amendment: roofer 1.1.0-beta.2 and the surface check" at the end.)*
    - **Release:** `v1.0.0` (2026-04-20), the latest non-beta release on 2026-12-10. Newer releases are betas (`v1.1.0-beta.1`, `v1.1.0-beta.2`).
    - **Asset:** `roofer-linux-x86_64-v1.0.0.tar.gz`, sha256 `85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1`. This equals GitHub's published asset digest and is checked by `scripts/install_roofer.sh` (`pixi run install-roofer`).
    - **Layout:** the tarball holds `bin/roofer` (a dynamically linked x86-64 ELF) and `share/{gdal,proj}` data. It extracts to `tools/roofer-v1.0.0/`, linked as `tools/bin/roofer`. Both paths are git-ignored, so nothing is redistributed.
@@ -70,7 +70,7 @@
      - **Amended 30 December 2026 (rounding).** The Newell area was summed about the map origin. At coordinates of millions of metres that rounds to a few cm², so a sliver of about that size failed the 1% test although its triangles were right, and the building fell to one block at one height (LoD1.2). The area is now taken about the ring's first vertex. The 1% limit is unchanged.
      - **Effect,** by converting roofer's cached output again: of the models this check rejected, those that now pass are Auckland 573 of 665, Zurich 56 of 100 (without the official models), Christchurch 26 of 44, Tucson 18 of 38, Basel tripoint 3 of 7 and Luxembourg 0 of 13. The other 191 have a real mismatch and are still rejected.
      - **Measured at Zurich** (built without the official models, scored against them): on the same roofer output the fix recovers 55 or 56 models in each of four builds. The 65 buildings that went from one block to a detailed roof between the builds before and after have a mean roof error of 1.19 m, down from 4.03 m. Another 24 official buildings went the other way (1.11 to 3.14 m) through roofer's own variation (see 7). Over all 4,805 matched buildings, weighted by area, the error falls from 1.33 to 1.17 m.
-7. **roofer 1.0.0 is not bit-reproducible, and buildings are compared within tolerance (plan §7 allows this).**
+7. **roofer 1.0.0 is not bit-reproducible, and buildings are compared within tolerance (plan §7 allows this).** *(No longer true since 1.1.0-beta.2; the tests are exact again.)*
    - **What varies:**
      - with `-j 4`, two runs on the same inputs differ;
      - with `-j 1` they differ too: three runs on the fixture batch gave three different outputs;
@@ -171,3 +171,40 @@
 - Their old heights came from cranes and machinery and were nearer the finished height by chance. The new ones match the LiDAR and the photo.
 - These four are why the area-weighted error rises at Zurich. Without them it falls from 2.93 to 2.05 m.
 - The remedy is newer LiDAR or a planned height, not this rule.
+
+## Amendment: roofer 1.1.0-beta.2 and the surface check (30 December 2026)
+The owner approved the upgrade, a rule against cranes and tighter tests on 30 December 2026 (study: issue #363).
+
+**The pin.** `v1.1.0-beta.2` (2026-11-27), asset `roofer-linux-x86_64-v1.1.0-beta.2.tar.gz`, sha256 `d9535d349c20ec87e2b7525e9bbe48b84a5913d67c65e77005a855eecb1b17a1`, GitHub's published digest. The licence (GPL-3.0) and the options we pass are unchanged. It is a pre-release: the plan is to move to the stable 1.1.0 when it is out.
+
+**Why now, and not when 1.1.0 is stable:**
+- **It repeats itself.** 1.0.0 draws a new random seed on every run, whatever the thread count: at Zurich 4,204 of 4,996 buildings differ between two runs. With 1.1.0-beta.2 none does.
+- **It keeps roof faces flat.** 1.0.0 bends some faces, which the area check (item 6) then rejects, 38 models at Zurich. With 1.1.0-beta.2 it rejects none there.
+
+**Repeat builds are exact again.** The fixture test compares two complete builds byte for byte in every layer, buildings and the feature table included. Item 7's tolerance is gone, and so is the one in the roof relief test.
+
+**The surface check** (`buildings/surface_check.py`, config `buildings.surface_check`) keeps cranes off roofs. LiDAR points on a crane carry the building class, and roofer turns them into a thin tower of up to 50 m. This is not new: 1.0.0 does it on 23 buildings at Zurich.
+1. A model more than `over_m` (5 m) above the highest surface model cell in or within 1 m of its footprint is looked at again.
+2. If at most `max_point_share` (a quarter) of its building points stand more than `margin_m` (1 m) above that cell, those points are left out and roofer runs again on that building.
+3. If a larger share does, the building is newer than the surface model, and its model is kept.
+4. If the model is still that high, or no point is, it is rejected and the fallback chain goes on. roofer's block is used only if it is not that high itself.
+
+The surface model only says where to look; every height still comes from the LiDAR. `reconstruction_params` of a building made again has `points_left_out`, and `buildings_qa.json` lists all the buildings the rule touched.
+
+**The evidence** (Zurich, built without the official models, the 30 buildings made again that have an official model to compare; median roof error):
+
+| What to do with a suspect model | Median error |
+|---|---|
+| Leave it | 3.61 m |
+| Use roofer's block | 2.29 m |
+| Leave the high points out and run roofer again | 1.38 m |
+
+The new model is better than the first at 27 of the 30, and better than the block at 28.
+
+- **The limit of a quarter:** the crane buildings have 0.1 to 12% of their points that high; the three buildings that really are taller than the surface model have 79 to 100%.
+- **The block is not always safe:** at two building sites roofer's block was itself 54 m and 48 m tall.
+
+**Limits:**
+- A surface model made from the same LiDAR can hold the crane too, and then the rule finds nothing.
+- A site without a surface model has no check.
+- On an unfinished building the rule leaves what the LiDAR saw of it, which can be far below the finished building.

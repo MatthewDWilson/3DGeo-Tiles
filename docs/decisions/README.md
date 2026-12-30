@@ -98,7 +98,7 @@ An architecture decision record (ADR) states one decision, why it was made, what
 | ADR | Title | Status | Decision | Changed by |
 |---|---|---|---|---|
 | [0005](0005-buildings-roofer.md) | Buildings: roofer for LOD2, own LOD1 baseline, no 3dfier | accepted, 2026-12-09 | Reconstruct LoD2 buildings with roofer, and extrude our own LoD1 blocks where it fails. | 0016, 0042 and 0044 (official buildings first) |
-| [0016](0016-m6-buildings-roofer.md) | M6 buildings: roofer pin, verified CLI, fallbacks and deviations | accepted, 2026-12-10 | Pins roofer 1.0.0, sets the fallback chain, and compares buildings within a tolerance because roofer is not bit-reproducible. | 0028 (time limit), 0042 (unobserved footprints), 0045 (newer footprints) |
+| [0016](0016-m6-buildings-roofer.md) | M6 buildings: roofer pin, verified CLI, fallbacks and deviations | accepted, 2026-12-10 | Pins roofer (1.1.0-beta.2 since 30 December 2026) and sets the fallback chain. Amended: repeat builds are exact, and a surface check keeps cranes off roofs. | 0028 (time limit), 0042 (unobserved footprints), 0045 (newer footprints) |
 | [0035](0035-m10-streets-guide-layout.md) | Public streets guide the layout of buildings and trees | accepted, 2026-12-12 | Drop a building that lies 25% or more on a public street, and move trees off streets. | — |
 | [0044](0044-swissbuildings3d-source.md) | swissBUILDINGS3D 3.0 as a building source for Zurich | accepted, 2026-12-13 | Zurich uses swissBUILDINGS3D 3.0 as its default building source. | — |
 
