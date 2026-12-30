@@ -3292,13 +3292,13 @@ With `vegetation.species_from_land` on, and a style that names no plants of its 
 
 1. **Which plants.** The plant mix for the site is picked once, at the AOI's centre: by ecoregion, then country, then biome. Each land class takes the mix's `low` list, a list of model names with weights. The water edge takes the wetland list.
 2. **Where.** The cells of the land map are joined into zones by land class. These rules then apply:
-   - Scrub and wetland are planted. Forest is a planted class, but the mixes name no plant for it yet.
+   - Scrub and wetland are planted. Forest is planted as an understorey (two ferns in the temperate mixes), and only under or beside trees: where the surface model is at least 3 m above the ground, or within 2 m of such a place. The land map's forest cells are coarse and take in clearings and paddock edges. A site without a surface model keeps every forest plant.
    - Grassland is planted only where the map says its origin is native. Global land cover gives no origin, so with global data alone no grassland is planted.
    - Bare land is planted only within 500 m of mapped sea, because the mixes' bare plants are dune plants.
    - Mapped lawns and fields (park, grass, garden, pitch, golf course, residential, farmland and similar) are not planted.
    - Built land, cropland, orchard, mangrove, water and unknown cells are not planted.
 3. **Water.** The water edge is a 3 m strip beside water and comes before the land classes. Raupō and kuawa grow in shallow water, so they stand only in a 2 m margin of water at least 5 m wide. Nothing is planted beside drains, ditches, swimming pools, reflecting pools, fountains and wastewater ponds, nor along the sea.
-4. **How densely.** Each land class has a share of lattice cells that are planted: grassland 0.7, wetland 0.7, scrub 0.6, forest 0.2, bare 0.15. A tall model stands in loose groups 2.5 m apart, any other in drifts 0.8 m apart. These values are estimates.
+4. **How densely.** Each land class has a share of lattice cells that are planted: grassland 0.7, wetland 0.7, scrub 0.6, forest 0.2, bare 0.15. A tall model stands in loose groups 2.5 m apart, any other in drifts 0.8 m apart. Three plants have their own spacing: pūrei in drifts 1.5 m apart, bracken in drifts 2.0 m apart and crown fern in loose groups 1.0 m apart. These values are estimates.
 5. **Everything else is as for a style:** the clearances, the placing by lattice and hash, the two tile levels and the limits.
 
 The landcover stage's site record, the version of these rules and a digest of the mixes join the stage's fingerprint only when plants are chosen this way. QA gains `from_land`: the mix of each class, models the library does not have, and the area of each zone.
