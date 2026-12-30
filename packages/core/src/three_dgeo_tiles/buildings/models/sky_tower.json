@@ -1,0 +1,132 @@
+{
+ "name": "sky_tower",
+ "title": "Sky Tower",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1997,
+ "ids": {
+  "osm": [
+   "r19745928"
+  ],
+  "wikidata": "Q722125",
+  "overture": [
+   "f64494fe-9387-4846-8825-5d81868bf818"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7621846,
+  "lat": -36.8484642,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757109.873,
+  "northing": 5920488.619,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 29.8,
+  "height_reference": "NZVD2016; the median height of the LiDAR's ground points within 40 m of the axis, 29.83 m, rounded",
+  "method": "The axis is that of the circle fitted to the shaft's LiDAR points between 80 and 170 m"
+ },
+ "height_m": 325.4,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3603",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position, heights, radii, legs, ring, cones, discs, mast and window slots"
+  },
+  {
+   "kind": "photograph",
+   "title": "Horotiu PA05.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Horotiu_PA05.jpg",
+   "date": "2026-10-31",
+   "used_for": "the pod from below: window rows, frames, ribs and slots",
+   "sha1": "b64847480151cba3c47516d9650eaa77982124e3"
+  },
+  {
+   "kind": "photograph",
+   "title": "Looking up Sky Tower, Auckland.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain (as marked on Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Looking_up_Sky_Tower,_Auckland.jpg",
+   "date": "2012-10-07",
+   "used_for": "the ring and its spokes from below; the collar",
+   "sha1": "772b7dd977a338d5181124e249cbbe1c2c9fa0a1"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sky Tower from the base, Auckland, New Zealand.jpg",
+   "author": "Jonathan Harker",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sky_Tower_from_the_base,_Auckland,_New_Zealand.jpg",
+   "date": "2022-11-01",
+   "used_for": "the legs, the collar and the glass at the foot",
+   "sha1": "96a3a89fde619e4a0f409d91d635e972edf4a74c"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sky Tower u Aucklandu, najviša zgrada na južnoj polutci.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sky_Tower_u_Aucklandu,_najvi%C5%A1a_zgrada_na_ju%C5%BEnoj_polutci.jpg",
+   "date": "2023-11-12",
+   "used_for": "the outline from further away",
+   "sha1": "2113aeeaa09c256e3cc8e7006be406ab0a68a377"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sky Tower, Auckland.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sky_Tower,_Auckland.jpg",
+   "date": "2023-11-10",
+   "used_for": "the order and proportions of the bands of the pod; colours",
+   "sha1": "d86671e6c417223732a8936bce5797dc18f219d9"
+  },
+  {
+   "kind": "photograph",
+   "title": "The CAB, Auckland PA02.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_CAB,_Auckland_PA02.jpg",
+   "date": "2025-12-18",
+   "used_for": "heights of the bands of the pod, scaled between levels measured by LiDAR; the upper levels and the mast",
+   "sha1": "0a5452c769944b85282aae5269933a7abdc8205f"
+  }
+ ],
+ "accuracy": [
+  "Measured parts (shaft, legs, collar, ring, roofs, cones, mast): a median of 0.10 m from the LiDAR points, and 90% of the points within 0.31 m (ADR 0156).",
+  "Bands of cladding and glass between 183 and 220 m, and the glass under the upper disc: read from photographs, about 1 m in height and 0.5 m in radius.",
+  "The top is the highest LiDAR point, 325.4 m above the anchor. The published height is 328 m; what that is measured from was not checked."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Gordon Moller (Craig Craig Moller)",
+    "died": null,
+    "note": "No death was found; treated as in copyright."
+   }
+  ],
+  "design_copyright": "In copyright. New Zealand's term is life plus 50 years (Copyright Act 1994, s 22).",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule of 27 December 2026 this table decides. The Act itself is narrower: s 73 allows graphic works, photographs, films and visual images, and does not name 3D models.",
+  "heritage_law": "None known.",
+  "trademarks": "Not searched. SkyCity is the building's owner.",
+  "other": "No signs, logos or night lighting are modelled."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "conditions": [
+   "Opt-in only, and removed on request.",
+   "Not released on its own, for example on Zenodo, before letters to the architects and SkyCity."
+  ],
+  "decided_by": "The owner (hub #65, 30 December 2026, 16:00 UTC), for the pilot",
+  "second_check": null
+ },
+ "checked": "2026-12-31"
+}

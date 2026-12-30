@@ -1,0 +1,60 @@
+# ADR 0156: models of single buildings
+
+- **Status:** proposed. The owner asked for the models and approved the pilot on the agent hub (#65, 15:39 and 16:00 UTC, 30 December 2026): "we can find and create iconic building models, based on images under CC-BY or CC0, or in the public domain"; "Let's create the models first."
+- **Date:** 31 December 2026
+- **Related:** ADR 0133 and ADR 0136 (landmark looks), ADR 0154 (building parts), `docs/reference/landmark-policy.md`
+- **Amends:** the scope lines of ADR 0133 and ADR 0136, which say that a landmark look never models one building. That stays true of looks. This ADR adds models as a separate thing.
+
+## Context
+The buildings stage extrudes or reconstructs a shape inside a footprint. That fails for a tower whose pod overhangs its shaft. In our Auckland build the Sky Tower is a ragged block 196 m high, with an RMSE of 96.4 m against the LiDAR: the worst of the 1,740 named buildings there. The real tower is 328 m high by its published height.
+
+The survey of existing models (`docs/reference/3d-buildings-landmarks.md`) found two models of it, both under proprietary terms.
+
+## Decision
+- **Where:** `three_dgeo_tiles/buildings/models/`. Each building is one Python module, `<name>.py`, that builds its shape in code, with a record beside it, `<name>.json`.
+- **No build uses them.** Nothing in the pipeline imports the package. Putting a model in place of a reconstructed building is a later step, after v1.0, with its own ADR. It will be opt-in, keep the reconstructed building, and credit each model.
+- **What a model is made from,** in this order:
+  1. open measurements: LiDAR that we may redistribute results from, and official footprints;
+  2. photographs under CC BY, CC0 or in the public domain, for what LiDAR can't see, and for colours;
+  3. published dimensions, as a check.
+- **What it is never made from:** another 3D model, unless that model has an open licence and a clear origin and the record names it; Google, Apple or Bing imagery; or photographs under any other licence, including share-alike.
+- **What a model leaves out:** signs, logos, artworks and night lighting. No photograph is used as a texture.
+- **Shape:** a list of closed solids, each of one plain material, at most 15,000 triangles in all. The foot goes a little below the anchor, so that no gap shows on uneven ground.
+- **Record:** `models.Record` checks it. It holds:
+  - the OpenStreetMap, Wikidata and Overture ids that a build can match on;
+  - the anchor, in WGS84 and in the region's map grid, with its height and height system;
+  - every input, with its author, licence, address, date and use;
+  - which parts were measured, which were read from photographs, and how far off they may be;
+  - who made it, and with what AI model;
+  - the rights checks of the policy's section 6.3, and the decision with its conditions.
+- **Tests, for every model:** watertight; the same bytes on every run; within the triangle limit; the record agrees with the shape; and every input has an open licence and an address.
+- **Licence:** our work is CC BY 4.0, and the code is AGPL-3.0-or-later. Neither covers the building's design, which may still be in copyright.
+- **Buildings still in copyright:** a model may be made where the Wikimedia Commons freedom-of-panorama table allows commercial use for buildings (the owner's rule, 27 December 2026). It is opt-in and removed on request. It is not released on its own, for example on Zenodo, before we have written to the architects and the owner of the building.
+
+## The pilot: the Sky Tower
+The 2024 Auckland LiDAR (CC BY 4.0) covers the whole tower, up to its top at 355.2 m NZVD2016. The model has 11,192 triangles. This is how far the LiDAR points are from its surface, in metres:
+
+| Part, by height above the anchor | Points | Median | 90% within | RMSE |
+|---|---|---|---|---|
+| Legs and collar, 15 to 40 m | 3,149 | 0.07 | 0.16 | 0.10 |
+| Shaft, 40 to 150 m | 8,534 | 0.03 | 0.10 | 0.17 |
+| Pod, 150 to 200 m | 19,806 | 0.16 | 0.43 | 0.31 |
+| Cones, 200 to 233 m | 8,357 | 0.09 | 0.19 | 0.42 |
+| Mast, above 233 m | 1,852 | 0.15 | 0.83 | 0.52 |
+| **All** | **41,698** | **0.10** | **0.31** | **0.32** |
+
+- **What was counted:** points within 21 m of the axis, or 10.5 m below a height of 45 m, where the roofs of neighbouring buildings come close. Points under 15 m were left out for the same reason, so the foot is not checked.
+- **Not an independent check:** the model was measured from these same points. The table shows that the simple shapes fit, not that the LiDAR is right.
+- **Where it is worst:** the plant on the pod's roof and most antennas, which the model leaves out.
+- **From photographs:** the bands of glass and cladding on the pod. LiDAR from above sees few of them, so the table says little about them. The record gives our estimate of the error.
+
+## Alternatives considered
+- **A third-party model:** the two that we found are under proprietary terms.
+- **Building parts from OpenStreetMap** (ADR 0154): these suit stacked blocks and simple roofs, and they are the first choice where they are good enough. They can't give raking legs, a ring on spokes or a cone that widens upwards.
+- **A mesh from photographs** (photogrammetry): it needs many photographs, brings their textures and licences with it, and gives a heavier and less regular shape than the measured one.
+
+## Consequences
+- Each model takes work by hand, so the list stays short. The candidate list gives the order.
+- The LiDAR has to be dense enough on the building. Where it isn't, a model rests on photographs and published dimensions, and its record must say so.
+- A model shows the building on the date of its LiDAR and photographs. Later changes need a new version.
+- **Open:** how a build matches and swaps a model, how it is credited in the product, and coarser versions for distant views. These belong to the step that uses the models.
