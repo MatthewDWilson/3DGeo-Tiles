@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# ADR 0153 §5: how far a global ground model may be off, by land class, as scored against
+# LiDAR ground on 30 m blocks (v1.0 plan V5b). A product whose lock uses one of these
+# sources states the figures in its QA report. New scores change this file only.
+# Signed median (model minus LiDAR) and RMSE, in metres: the lowest and highest site.
+opengeohub.gedtm30_v1_2:
+  title: GEDTM30 v1.2
+  blocks_m: 30
+  source: "METHODS.md, terrain scores (V5, #346 and #351); ADR 0153"
+  classes:
+    - land: open ground
+      definition: canopy under 2 m
+      median_m: [-5.0, 2.1]
+      rmse_m: [1.2, 4.4]
+      sites: 13
+    - land: closed forest
+      definition: tree cover over 80% and mean canopy over 3 m
+      median_m: [-5.1, 13.4]
+      rmse_m: [3.8, 16.3]
+      sites: 10
+  notes:
+    - "No cause is known for the low readings at Ottawa and Burlington, or the high one at Zurich: these are measured errors, not explained ones."
+    - "Steep ground: on 30 m blocks steeper than 30 degrees, RMSE was over 14 m at Franz Josef."

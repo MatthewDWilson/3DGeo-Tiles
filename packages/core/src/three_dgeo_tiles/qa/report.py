@@ -102,6 +102,23 @@ def mark_modelled(thresholds: list[dict[str, Any]], lock: Mapping[str, Any]) -> 
     return modelled
 
 
+EXPECTED_ERROR_FILE = Path(__file__).parents[1] / "terrain" / "expected_error.yml"
+
+
+def expected_ground_error(lock: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """ADR 0153 §5: for each ground (``dem``) source of the lock with scored errors in
+    ``terrain/expected_error.yml``, its entry with the source id; else an empty list."""
+    import yaml
+
+    table = yaml.safe_load(EXPECTED_ERROR_FILE.read_text(encoding="utf-8")) or {}
+    ids = sorted(
+        e["source_id"]
+        for e in lock["entries"]
+        if e.get("role") == "dem" and e["source_id"] in table
+    )
+    return [{"source_id": sid, **table[sid]} for sid in ids]
+
+
 def _load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
@@ -690,6 +707,7 @@ def build_report(
         },
         "sources": sources,
         "modelled_sources": modelled,
+        "expected_ground_error": expected_ground_error(lock),
         "source_bytes": int(sum(s["bytes"] for s in sources)),
         "missing_source_roles": sorted(set(EXPECTED_ROLES) - roles),
         "empty_layers": sorted(set(EXPECTED_LAYERS) - set(layer_out)),
@@ -743,6 +761,16 @@ def report_markdown(r: Mapping[str, Any]) -> str:
             + ", ".join(f"`{m}`" for m in r["modelled_sources"])
             + ". Terrain, surface and points are inferred from global rasters; the checks"
             " against LiDAR ground and roofs are reported as info."
+        )
+    for g in r.get("expected_ground_error") or []:
+        rows = "; ".join(
+            f"{c['land']}: median {c['median_m'][0]:+.1f} to {c['median_m'][1]:+.1f} m,"
+            f" RMSE {c['rmse_m'][0]:.1f} to {c['rmse_m'][1]:.1f} m ({c['sites']} sites)"
+            for c in g["classes"]
+        )
+        lines.append(
+            f"- **Expected ground error (ADR 0153):** `{g['source_id']}` ({g['title']}),"
+            f" against LiDAR on {g['blocks_m']} m blocks: {rows}. Source: {g['source']}."
         )
     v = r["validator"]
     lines.append(

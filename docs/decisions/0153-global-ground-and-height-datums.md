@@ -33,6 +33,12 @@ The review agent's terrain scores (V5, #346 and #351) established the facts this
 - **The corrected Copernicus model stays selectable:** `terrain.global_ground: corrected` in the pipeline config, or the existing `model.*_dtm` sources in a profile. Its canopy share stays a setting, `terrain.canopy_share`, default **0.85**. In the ten closed forests 1.05 is better at eight and 0.85 at two (Nordmarka and Northland), but old locks and towns depend on 0.85: of seven mostly urban sites, 1.05 was better at three and 0.85 at four. Changing it would change existing products for little gain outside closed forest.
 - **Old locks build as they do now:** a lock that names `model.*_dtm` keeps it, so the Amazon products and Emmendingen don't change until they are rebuilt from a new lock.
 - **The surface model** (`dsm`) is unchanged: GLO-30, or the modelled surface where a profile names it.
+- **Amendment, 31 December 2026: one ground per product at the modelled sites.** At the sites without LiDAR (Tapajós, Mamirauá, Emmendingen) the surface and the point cloud are not separate sources. The `modelled_terrain` adapter builds them on its own terrain: surface = terrain + canopy height, and ground points on the terrain. Swapping only the `dem` to GEDTM30 would put the trees and roofs on one ground and the terrain on another, many metres apart under forest. So:
+  - the adapter takes an optional `ground_url` (with `ground_expect`, checked as in section 1). With it, the terrain is the ground model's window, and the surface and points are built on that. Water keeps its nominal bed below GLO-30's flattened water, as before;
+  - new sources `model.<site>_g30_{dtm,dsm,points}` carry it, credit GEDTM30 beside Copernicus and Meta/WRI, and are named by the three profiles. The old `model.<site>_{dtm,dsm,points}` sources stay, so old locks find them and build as before;
+  - a profile that names no ground source at all takes `opengeohub.gedtm30_v1_2` (`sources.config.GLOBAL_GROUND`). Every shipped profile names its ground, so this applies only to new sites;
+  - the corrected model is chosen by naming its `model.*_dtm` sources in a profile. A pipeline key alone (`terrain.global_ground`) can't choose it, because the corrected model needs a site's own GLO-30 and canopy tiles, so that key is not added.
+  - The two-sided QA check of section 1 then compares GEDTM30 with GEDTM30 plus the canopy at these sites. It still catches the scale tag applied by mistake (about 90 m too low at Tapajós) and a tenfold error. Where the surface comes from LiDAR or a national model it compares two independent sources.
 
 ### 3. Under forest: no mixed rule (owner, 29 December 2026)
 
@@ -60,7 +66,7 @@ The review agent's scores showed that the lower of GEDTM30 and the corrected mod
 1. This ADR (proposed; sections 3 and 4 decided by the owner).
 2. GEDTM30 source and adapter, with the scale-tag test and the `acquire` check.
 3. The NAD83 step in `crs.py`, with its tests, and the placement fix: **done in 0.274.0 (PR #377, #347 closed).**
-4. `terrain.global_ground` and the expected-error file; METHODS.
+4. The default ground, the GEDTM30-ground modelled sources and the expected-error file; METHODS (amendment above).
 5. Kaiapoi with its LiDAR removed and Emmendingen, built with GEDTM30 and with the corrected model, and compared with the V0 baselines.
 
 ## Consequences
