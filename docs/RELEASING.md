@@ -45,6 +45,6 @@ The models are in [3DGeo-Flora](https://github.com/MatthewDWilson/3DGeo-Flora/re
 ## Version 1.0.0
 
 - [ ] The owner approves the release.
-- [ ] The Zenodo records are ready, and the owner publishes them: the software, the tree library, the building styles and the example products.
+- [ ] The Zenodo records are ready ([draft texts](ZENODO.md)), and the owner publishes them: the software, the tree library, the building styles and the example products.
 - [ ] Each record states its licence, authors and version, and links to the others.
 - [ ] The DOIs are in the README and the citation file.
