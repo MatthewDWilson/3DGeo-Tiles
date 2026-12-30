@@ -5,7 +5,7 @@ Corrections, data, models and code are all welcome. This page says how to send t
 | You want to | Read |
 |---|---|
 | Build a scene for your own area | [ADD-A-LOCATION.md](docs/ADD-A-LOCATION.md) |
-| Add a data source, a tree, a small plant or street furniture | [EXTENDING.md](docs/EXTENDING.md) |
+| Add a data source, a land cover mapping, a tree, a small plant or street furniture | [EXTENDING.md](docs/EXTENDING.md) |
 | Add or improve building styles for your region | [ADD-A-STYLE-PACK.md](docs/ADD-A-STYLE-PACK.md) |
 
 ## Without writing code

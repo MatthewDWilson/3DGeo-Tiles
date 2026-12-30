@@ -312,6 +312,7 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 
+- `groundcover/land-map.jpg` (30 December 2026, ADR 0135 amendment): plants chosen by the land map at Kaiapoi, with the library trees. A river margin with raupō and kuawa, a bank with pūrei, wīwī and oioi, a wetland from 12 m, and a paddock left plain. A trial build: this branch with the mixes and wetland models from their own branches.
 - `groundcover/pairs.jpg`: five views, each without and with tufts. Kaiapoi (a river edge, grassland, and scrub from 8 m), Christchurch 500 m (a river edge) and Porirua (a wetland).
 - Products: built on the development workstation on 27 December 2026 with library 1.29.0 (tufts lit evenly, 0.198.0), each with a style that lists the species for its site. Validator: 0 errors, 0 warnings.
 
