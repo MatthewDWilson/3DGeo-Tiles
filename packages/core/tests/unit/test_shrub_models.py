@@ -160,6 +160,9 @@ def test_size_m_is_the_built_plant(name: str, monkeypatch: pytest.MonkeyPatch) -
 
     monkeypatch.setattr(sm.Builder, "model", spy)
     m = sm.MODELS[name]()
+    if name in sm.TREES:  # scaled to its record's height, so it states none
+        assert "size_m" not in ENTRIES[name]
+        return
     size = ENTRIES[name]["size_m"]
     assert built["height"] == pytest.approx(size["height"], rel=0.08)
     want = m.crown_radius_m * size["height"] / inst.REF_HEIGHT_M
@@ -246,7 +249,9 @@ def test_the_hedge_shrubs_leave_the_tree_models_their_species() -> None:
     for name in ("pittosporum_kohuhu", "pittosporum_tobira"):
         (species,) = ENTRIES[name]["species"]
         assert trees[species] == "pittosporum_small"
-    assert not set(taxa.load_table().plants.values()) & set(sm.MODELS)
+    # desert shrubs are named: none of their genera is a street tree (ADR 0132, 31 Dec 2026)
+    desert = {"brittlebush", "calotropis", "ruschia", "sagebrush"}
+    assert set(taxa.load_table().plants.values()) & set(sm.MODELS) == desert
 
 
 def test_leaf_cards_are_single_sided(models: dict[str, inst.Model]) -> None:

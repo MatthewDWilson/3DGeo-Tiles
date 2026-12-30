@@ -258,6 +258,42 @@ SHRUBS: dict[str, ShrubForm] = {
         flowers=150, flower_m=(0.30, 0.29), flower_from=0.2, head="shoot",
         back_from=0.2, core_rough=0.16, core=0.58, flower_in=0.05,
     ),
+    # -- desert shrubs (hub #65, 30 Dec 2026; sources in the catalogue) -------------------
+    # big sagebrush (Artemisia tridentata) and other grey desert shrubs: an uneven dome
+    "sagebrush": ShrubForm(
+        1.1, 1.3, (0.62, 0.90, 1.0, 0.94, 0.76, 0.40), 0.05, 6, 0.022,
+        cards=130, card_m=(0.28, 0.24), card_el=(20.0, 78.0), rough=0.22,
+        flowers=26, flower_m=(0.30, 0.10), flower_from=0.5, head="shoot",
+        back_from=0.2, core_rough=0.2, core=0.52, flower_in=0.03,
+    ),
+    # brittlebush (Encelia farinosa): a low silver dome, daisies on stalks above it
+    "brittlebush": ShrubForm(
+        0.75, 1.0, (0.86, 1.0, 1.0, 0.90, 0.70, 0.34), 0.02, 6, 0.011,
+        cards=100, card_m=(0.23, 0.22), card_el=(14.0, 72.0), rough=0.12,
+        flowers=34, flower_m=(0.30, 0.17), flower_from=0.35, head="shoot",
+        back_from=0.2, core_rough=0.18, core=0.58, flower_in=0.02,
+    ),
+    # spiny Karoo shrublets (Ruschia spinosa): a stiff grey-green cushion, purple flowers
+    "ruschia": ShrubForm(
+        0.5, 0.7, (0.80, 1.0, 1.0, 0.92, 0.74, 0.40), 0.02, 6, 0.007,
+        cards=100, card_m=(0.15, 0.14), card_el=(12.0, 76.0), rough=0.14,
+        flowers=36, flower_m=(0.05, 0.05), flower_from=0.35, head="cap",
+        back_from=0.2, core_rough=0.18, core=0.60, flower_in=0.04,
+    ),
+    # Sodom apple, a milkweed (Calotropis procera): few stems, big pale leaves, an open crown
+    "calotropis": ShrubForm(
+        2.1, 1.9, (0.42, 0.72, 0.94, 1.0, 0.88, 0.50), 0.14, 6, 0.028,
+        cards=84, card_m=(0.46, 0.38), card_el=(20.0, 74.0), rough=0.2,
+        flowers=26, flower_m=(0.09, 0.09), flower_from=0.45, head="cap",
+        back_from=0.0, core_rough=0.24, core=0.34, flower_in=0.05,
+    ),
+    # saltcedar (Tamarix ramosissima): arching stems, feathery sprays, pink plumes
+    "tamarisk": ShrubForm(
+        4.0, 3.8, (0.42, 0.70, 0.92, 1.0, 0.88, 0.46), 0.06, 12, 0.035,
+        cards=312, card_m=(0.80, 0.52), card_el=(14.0, 66.0), rough=0.2,
+        canes=14, cane_m=(0.9, 1.6), flowers=90, flower_m=(0.50, 0.30), flower_from=0.35,
+        head="shoot", wood=26, back_from=0.2, core_rough=0.22, core=0.46, flower_in=0.03,
+    ),
 }  # fmt: skip
 
 ROSETTES: dict[str, RosetteForm] = {
@@ -303,7 +339,15 @@ SEEDS: dict[str, int] = {
     "buxus": 1019,
     "buxus_ball": 1020,
     "photinia": 1021,
+    "sagebrush": 1022,
+    "brittlebush": 1023,
+    "ruschia": 1024,
+    "calotropis": 1025,
+    "tamarisk": 1026,
 }
+#: Drawn as a tree: tinted by its crown colour, so its cards are neutral, and with no low
+#: version (a tree has its mid-range twin).
+TREES: frozenset[str] = frozenset({"tamarisk"})
 
 
 # -- card shrubs -------------------------------------------------------------------------
@@ -431,7 +475,9 @@ _SKIN_LEAF = 0.1
 #: The models with a low version (``<name>_low``, at most ``instancing.LOW_MODEL_TRIANGLES``);
 #: the lavenders are under that already.
 LOW: tuple[str, ...] = tuple(
-    n for n in SEEDS if n not in ("lavender", "lavender_large", "pittosporum_ball", "buxus_ball")
+    n
+    for n in SEEDS
+    if n not in ("lavender", "lavender_large", "pittosporum_ball", "buxus_ball", *TREES)
 )
 
 
@@ -754,6 +800,31 @@ class Twig:
 
 
 TWIGS: dict[str, Twig] = {
+    "sagebrush": Twig(
+        (0.10, 0.15), 0.34, 0.78, 1, 20, (44.0, 20.0),
+        (("#9ba893", 4), ("#8a9883", 2.5), ("#b3bda9", 1.5), ("#7f8a74", 1)),
+        "#b7c0ab", "#8a7d68", sides=6, gloss=0.05, open=(20.0, 44.0),
+    ),
+    "brittlebush": Twig(
+        (0.24, 0.34), 0.50, 0.36, 1, 9, (62.0, 28.0),
+        (("#b0baa3", 4), ("#9fab92", 2.5), ("#c3cab6", 1.5)),
+        "#c9cfbc", "#a39f86", sides=4, gloss=0.05,
+    ),
+    "ruschia": Twig(
+        (0.12, 0.17), 0.24, 0.5, 2, 13, (50.0, 22.0),
+        (("#8ea08a", 4), ("#7d9079", 2.5), ("#a3b19b", 1.5), ("#a08a78", 0.4)),
+        "#a5b29d", "#c2b9a6", sides=6, gloss=0.08,
+    ),
+    "calotropis": Twig(
+        (0.30, 0.38), 0.66, 0.55, 2, 5, (66.0, 30.0),
+        (("#8fa583", 4), ("#7f9674", 2.5), ("#a5b797", 1.5)),
+        "#dde3cc", "#a7ad8e", sides=2, gloss=0.08,
+    ),
+    "tamarisk": Twig(
+        (0.055, 0.085), 0.16, 0.5, 2, 34, (30.0, 14.0),
+        (("#8b9f78", 4), ("#7b906a", 2.5), ("#a0b18c", 1.5)),
+        "#98aa84", "#8a5a48", sides=12, gloss=0.03, open=(16.0, 46.0),
+    ),
     "oleander": Twig(
         (0.30, 0.42), 0.15, 0.5, 3, 9, (52.0, 22.0),
         (("#4f6b3a", 4), ("#415a30", 2), ("#647f48", 2), ("#8fa65a", 0.5)),
@@ -988,12 +1059,21 @@ WOOD: dict[str, tuple[str, str, int, str, str, str]] = {
     "hydrangea": ("#a58a67", "#a58a67", 4, "dome", "#a98a63", "#7a5f42"),
     "hydrangea_paniculata": ("#7d6b5c", "#8d7a68", 5, "cone", "#b8966b", "#8a6c4a"),
     "viburnum_opulus": ("#8e8576", "#8a7258", 7, "", "", ""),
+    "tamarisk": ("#7a4f42", "#8d5a4a", 7, "", "", ""),
 }
 
 
 #: Shrubs whose stems are pale: the shared bark is a dark brown.
 STEM_OF: dict[str, str] = {
-    n: "stems_shrub_pale" for n in ("hydrangea", "hydrangea_paniculata", "viburnum_opulus")
+    n: "stems_shrub_pale"
+    for n in (
+        "hydrangea",
+        "hydrangea_paniculata",
+        "viburnum_opulus",
+        "brittlebush",
+        "calotropis",
+        "ruschia",
+    )
 }
 
 
@@ -1294,6 +1374,54 @@ def _lavender_flowers(sp: str) -> bytes:
 
 
 @cache
+def _spray(sp: str, stalk: str, heads: int, kind: str) -> bytes:
+    """Flowers on their stalks, standing up from the foot of the card: ``daisy``, a few
+    open heads; ``plume``, sprays of tiny flowers along each branch."""
+    from PIL import Image, ImageDraw
+
+    rng = np.random.default_rng([SEEDS[sp], 22])
+    s = 1024
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    petals = {"brittlebush": ("#f0c22e", "#e6b322", "#f6d04a"), "sagebrush": ("#c2b56c", "#aeb07a"),
+              "tamarisk": ("#e3a9b8", "#d893a6", "#efc3cd")}[sp]  # fmt: skip
+    for k in range(heads):
+        t = (k + 0.5) / heads - 0.5
+        x1, y1 = s * (0.5 + t * 0.78), s * (0.10 + 0.55 * abs(t) + rng.uniform(0.0, 0.10))
+        x0 = s * (0.5 + t * 0.12)
+        d.line([(x0, s), ((x0 + x1) / 2 + s * t * 0.1, (s + y1) / 2), (x1, y1)],
+               fill=_shade(_rgb(stalk), rng.uniform(0.9, 1.1)), width=14)  # fmt: skip
+        if kind == "daisy":
+            r = s * rng.uniform(0.085, 0.10)
+            for p in range(13):
+                a = 2 * math.pi * p / 13 + rng.uniform(-0.08, 0.08)
+                c = _shade(_rgb(petals[int(rng.integers(0, 3))]), rng.uniform(0.9, 1.08))
+                _petal(d, x1, y1, a, r, r * 0.42, 0.62, c)
+            q = r * 0.36
+            d.ellipse([x1 - q, y1 - q, x1 + q, y1 + q], fill=_shade(_rgb("#a8741e"), 1.0))
+        else:
+            for _ in range(150):
+                u = rng.uniform(0.0, 0.72)
+                x = x1 + (x0 - x1) * u + rng.normal(0.0, s * 0.017 * (0.5 + u))
+                y = y1 + (s - y1) * u + rng.uniform(-14, 14)
+                q = s * rng.uniform(0.007, 0.012)
+                dot = _rgb(petals[int(rng.integers(0, len(petals)))])
+                d.ellipse([x - q, y - q, x + q, y + q], fill=_shade(dot, rng.uniform(0.85, 1.1)))
+    return _finish(im, 256, 256)
+
+
+def _untinted(make: Callable[[], bytes]) -> Callable[[], bytes]:
+    """A tree's card is neutral: the crown colour is multiplied in."""
+
+    def card() -> bytes:
+        from three_dgeo_tiles.vegetation.arid_models import neutral
+
+        return neutral(make())
+
+    return card
+
+
+@cache
 def _core_skin(ground: tuple[int, int, int], leaf: tuple[int, int, int]) -> bytes:
     """The inside of a shrub: dark leaves in shade, tiling in both directions."""
     from PIL import Image, ImageDraw
@@ -1503,6 +1631,30 @@ MATERIALS |= {
     }
 }
 TEXTURES |= {"stem_shrub_pale.png": _pale_stem}
+TEXTURES |= {
+    "flower_sagebrush.png": lambda: _spray("sagebrush", "#a3a888", 5, "plume"),
+    "flower_brittlebush.png": lambda: _spray("brittlebush", "#a9ac86", 5, "daisy"),
+    "flower_tamarisk.png": lambda: _spray("tamarisk", "#a87a72", 7, "plume"),
+    "flower_ruschia.png": lambda: _cluster(
+        "ruschia", ("#b04a9c", "#c25cae"), 18, 1, 0.0, (0.44, 0.46), (0.2, 0.6), "#e8dcc0", 0.2
+    ),
+    "flower_calotropis.png": lambda: _cluster(
+        "calotropis",
+        ("#e9e2ea", "#d9cfe0"),
+        5,
+        11,
+        0.32,
+        (0.13, 0.16),
+        (0.62, 0.5),
+        "#6d3f78",
+        0.42,
+    ),
+}
+TEXTURES |= {
+    f: _untinted(TEXTURES[f])
+    for n in sorted(TREES)
+    for f in (f"leaf_shrub_{n}.png", f"leaf_shrub_core_{n}.png")
+}
 TEXTURES |= {f"twigs_shrub_{sp}.png": _wood(sp) for sp in WOOD}
 
 MODELS: dict[str, Callable[[], Model]] = {name: _make(name) for name in SEEDS} | {

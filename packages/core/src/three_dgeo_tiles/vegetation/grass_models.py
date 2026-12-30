@@ -193,6 +193,19 @@ FORMS: dict[str, TuftForm] = {
         head_width_m=0.18,
         head_lean_deg=(10.0, 30.0),
     ),
+    # desert bunchgrasses (Stipagrostis, Aristida; hub #65, 30 Dec 2026): a small stiff tuft
+    # of thread-thin blades, half of them dry, under a haze of feathery awns
+    "desert_bunchgrass": TuftForm(
+        "crossed",
+        0.35,
+        0.45,
+        3,
+        lean_deg=16.0,
+        heads=4,
+        head_height_m=0.65,
+        head_width_m=0.34,
+        head_lean_deg=(2.0, 18.0),
+    ),
 }
 
 #: The species of each model (its flowering variant shares the species' materials).
@@ -210,6 +223,7 @@ _LATER_SEEDS: dict[str, int] = {
     "deergrass": 919,
     "kikuyu": 920,
     "paspalum": 921,
+    "desert_bunchgrass": 922,
 }
 #: Fixed seeds: one model per name (the first fifteen in name order).
 SEEDS: dict[str, int] = {
@@ -530,6 +544,11 @@ BLADES: dict[str, Blades] = {
         (("#73a048", 4), ("#5f8638", 2), ("#8ebe66", 1), ("#4d6d28", 1)),
         dead="#a89c66", dead_share=0.1, dead_rise=0.5,
     ),
+    "desert_bunchgrass": Blades(
+        120, 0.26, 0.48, (0.5, 1.0), 0.35, (3.5, 5.0),
+        (("#b0a874", 4), ("#9aa06c", 2.5), ("#c6b98a", 2)),
+        dead="#c9b991", dead_share=0.35, dead_rise=0.7,
+    ),
 }  # fmt: skip
 
 
@@ -736,12 +755,38 @@ def _paspalum_head() -> bytes:
     return _png(img)
 
 
+@cache
+def _desert_bunchgrass_head() -> bytes:
+    """Six thin stalks, each an open spray of awns: pale feathers with a warm foot."""
+    from three_dgeo_tiles.vegetation.instancing import _png
+
+    w, h = 256, 512
+    img, rng = _head_canvas(w, h, "desert_bunchgrass")
+    for k in range(6):
+        t = (k + 0.5) / 6 - 0.5
+        x0, x1 = w * (0.5 + 0.14 * t), w * (0.5 + 0.74 * t)
+        y1 = h * (0.08 + 0.45 * abs(t) + rng.uniform(0.0, 0.08))
+        _stroke(img, ((x0, h - 1), ((x0 + x1) / 2, h * 0.5), (x1, y1)), 4, 3, _rgb("#b5a274"),
+                0.8, 1.05)  # fmt: skip
+        for _ in range(26):
+            u = rng.uniform(0.0, 0.42)
+            x, y = x1 + (x0 - x1) * u, y1 + (h - y1) * u
+            a = rng.uniform(-0.9, 0.9)
+            ln = h * rng.uniform(0.05, 0.10)
+            tip = (x + math.sin(a) * ln, y - math.cos(a) * ln)
+            colour = ("#e8dfc2", "#dccfa8", "#c9a58c")[int(rng.integers(0, 3))]
+            mid = ((x + tip[0]) / 2, (y + tip[1]) / 2)
+            _stroke(img, ((x, y), mid, tip), 4.5, 2.5, _rgb(colour), 0.85, 1.08)
+    return _png(img)
+
+
 #: The second set's seasonal head cards, in place of the generic flower card.
 _HEAD_CARDS: dict[str, Callable[[], bytes]] = {
     "pingao": _pingao_head,
     "spinifex": _spinifex_head,
     "deergrass": _deergrass_head,
     "paspalum": _paspalum_head,
+    "desert_bunchgrass": _desert_bunchgrass_head,
 }
 
 

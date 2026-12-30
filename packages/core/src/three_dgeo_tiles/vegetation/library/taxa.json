@@ -38,12 +38,26 @@
     "cabbage_tree"
    ]
   },
+  "candelabra_succulent": {
+   "description": "Short trunk under a rounded crown of upright leafless ridged branches (tree euphorbias)",
+   "archetype": "round_broadleaf",
+   "models": [
+    "candelabra_euphorbia"
+   ]
+  },
   "cholla_opuntia": {
    "description": "Jointed cacti: cholla (cylindrical joints, shrubby tree form) and prickly pear (flat pads)",
    "archetype": "desert_shrub",
    "models": [
     "prickly_pear",
     "cholla"
+   ]
+  },
+  "clustered_cactus": {
+   "description": "Many ribbed columns from one short foot (organ pipe cactus and kin)",
+   "archetype": "desert_shrub",
+   "models": [
+    "organ_pipe_cactus"
    ]
   },
   "columnar": {
@@ -96,6 +110,13 @@
    "archetype": "round_broadleaf",
    "models": [
     "ash_medium"
+   ]
+  },
+  "feathery_multistem": {
+   "description": "Arching stems from the ground with fine feathery sprays (tamarisks)",
+   "archetype": "desert_shrub",
+   "models": [
+    "tamarisk"
    ]
   },
   "flame_tree": {
@@ -237,6 +258,13 @@
    "description": "Massive swollen or bottle-shaped trunk, few heavy limbs, crown leafless in the dry season (baobabs)",
    "archetype": "round_broadleaf",
    "models": []
+  },
+  "yucca_tree": {
+   "description": "Few-branched trunk ending in heads of stiff narrow leaves (tree yuccas)",
+   "archetype": "round_broadleaf",
+   "models": [
+    "yucca_soaptree"
+   ]
   }
  },
  "cultivars": {
@@ -909,7 +937,7 @@
    "leaf": "D"
   },
   "Cereus": {
-   "form": "columnar_cactus",
+   "form": "clustered_cactus",
    "leaf": "E"
   },
   "Chamaecyparis": {
@@ -1136,12 +1164,20 @@
    "form": "small_round",
    "leaf": "E"
   },
+  "Eulychnia": {
+   "form": "clustered_cactus",
+   "leaf": "E"
+  },
   "Euodia": {
    "form": "small_multistem",
    "leaf": "E"
   },
   "Euonymus": {
    "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Euphorbia": {
+   "form": "candelabra_succulent",
    "leaf": "E"
   },
   "Euterpe": {
@@ -1424,6 +1460,10 @@
    "form": "small_multistem",
    "leaf": "E"
   },
+  "Lophocereus": {
+   "form": "clustered_cactus",
+   "leaf": "E"
+  },
   "Lophomyrtus": {
    "form": "small_multistem",
    "leaf": "E"
@@ -1589,7 +1629,7 @@
    "leaf": "D"
   },
   "Pachycereus": {
-   "form": "columnar_cactus",
+   "form": "clustered_cactus",
    "leaf": "E"
   },
   "Paraserianthes": {
@@ -1857,7 +1897,7 @@
    "leaf": "E"
   },
   "Stenocereus": {
-   "form": "columnar_cactus",
+   "form": "clustered_cactus",
    "leaf": "E"
   },
   "Stewartia": {
@@ -1901,7 +1941,7 @@
    "leaf": "E"
   },
   "Tamarix": {
-   "form": "small_multistem",
+   "form": "feathery_multistem",
    "leaf": "D"
   },
   "Taxodium": {
@@ -2014,6 +2054,10 @@
   },
   "Xanthostemon": {
    "form": "small_round",
+   "leaf": "E"
+  },
+  "Yucca": {
+   "form": "yucca_tree",
    "leaf": "E"
   },
   "Zanthoxylum": {
@@ -2258,9 +2302,14 @@
   }
  },
  "plants": {
+  "Ambrosia": "sagebrush",
   "Ammophila arenaria": "marram",
   "Andropogon gerardii": "bluestem_little",
   "Apodasmia similis": "oioi",
+  "Aristida": "desert_bunchgrass",
+  "Artemisia": "sagebrush",
+  "Artemisia tridentata": "sagebrush",
+  "Atriplex": "sagebrush",
   "Austroderia": "toetoe",
   "Austroderia fulvida": "toetoe",
   "Austroderia richardii": "toetoe",
@@ -2268,26 +2317,37 @@
   "Austroderia toetoe": "toetoe",
   "Blechnum discolor": "crown_fern",
   "Calamagrostis arenaria": "marram",
+  "Calotropis": "calotropis",
+  "Calotropis procera": "calotropis",
   "Carex secta": "purei",
   "Cenchrus clandestinus": "kikuyu",
   "Chionochloa": "tussock_red",
   "Chionochloa flavescens": "tussock_red",
   "Chionochloa rigida": "tussock_red",
   "Chionochloa rubra": "tussock_red",
+  "Copiapoa": "hedgehog_cactus",
   "Cortaderia fulvida": "toetoe",
   "Cortaderia richardii": "toetoe",
   "Cortaderia selloana": "pampas",
   "Cortaderia toetoe": "toetoe",
   "Dactylis glomerata": "grass_rough",
+  "Dasylirion": "sotol",
   "Desmoschoenus spiralis": "pingao",
   "Dryopteris": "crown_fern",
   "Dryopteris filix-mas": "crown_fern",
+  "Echinocactus": "barrel_cactus",
+  "Echinocereus": "hedgehog_cactus",
+  "Encelia": "brittlebush",
+  "Encelia farinosa": "brittlebush",
+  "Euphorbia resinifera": "cushion_euphorbia",
+  "Ferocactus": "barrel_cactus",
   "Festuca arundinacea": "grass_rough",
   "Ficinia spiralis": "pingao",
   "Imperata": "alang_alang",
   "Imperata cylindrica": "alang_alang",
   "Juncus": "wiwi",
   "Juncus edgariae": "wiwi",
+  "Kroenleinia": "barrel_cactus",
   "Lolium arundinaceum": "grass_rough",
   "Lomaria discolor": "crown_fern",
   "Muhlenbergia rigens": "deergrass",
@@ -2301,10 +2361,13 @@
   "Pteridium": "bracken",
   "Pteridium aquilinum": "bracken",
   "Pteridium esculentum": "bracken",
+  "Ruschia": "ruschia",
+  "Ruschia spinosa": "ruschia",
   "Schizachyrium scoparium": "bluestem_little",
   "Schoenoplectus": "kuawa",
   "Schoenoplectus tabernaemontani": "kuawa",
   "Spinifex sericeus": "spinifex",
+  "Stipagrostis": "desert_bunchgrass",
   "Triodia": "triodia_hummock",
   "Triodia basedowii": "triodia_hummock",
   "Triodia pungens": "triodia_hummock",

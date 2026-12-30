@@ -2340,6 +2340,274 @@
     "words": "mostly bare in the dry season, flowering on bare branches",
     "notes": "solstice-anchored (both hemispheres); a rainfall-based dry season would be better"
    }
+  },
+  "shrub-barrel-cactus": {
+   "genus": "",
+   "group": "Ferocactus flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ferocactus_wislizeni"
+   ],
+   "blossom": {
+    "colour": "#E8A13A",
+    "start": 10,
+    "end": 80,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "yellow to orange flowers in a ring on top",
+    "notes": "counted from the summer solstice; summer in the source; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-hedgehog-cactus": {
+   "genus": "",
+   "group": "Echinocereus flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Echinocereus_engelmannii"
+   ],
+   "blossom": {
+    "colour": "#CF3D92",
+    "start": -80,
+    "end": -30,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "magenta flowers near the stem tops",
+    "notes": "counted from the summer solstice; the months are a JUDGEMENT; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-sotol": {
+   "genus": "",
+   "group": "Dasylirion flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dasylirion_wheeleri"
+   ],
+   "blossom": {
+    "colour": "#D9C890",
+    "start": -50,
+    "end": 40,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "a tall straw-coloured plume",
+    "notes": "counted from the summer solstice; May to July in the source; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-yucca-soaptree": {
+   "genus": "",
+   "group": "Yucca flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Yucca_elata"
+   ],
+   "blossom": {
+    "colour": "#F0EAD2",
+    "start": -45,
+    "end": 25,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "cream bells on a stalk above the leaves",
+    "notes": "counted from the summer solstice; the months are a JUDGEMENT; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-sagebrush": {
+   "genus": "",
+   "group": "Artemisia flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Artemisia_tridentata"
+   ],
+   "blossom": {
+    "colour": "#C2B56C",
+    "start": 55,
+    "end": 115,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "small yellowish flower sprays",
+    "notes": "counted from the summer solstice; late summer to early autumn in the source; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-brittlebush": {
+   "genus": "",
+   "group": "Encelia flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Encelia_farinosa",
+    "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
+   ],
+   "blossom": {
+    "colour": "#F0C22E",
+    "start": -115,
+    "end": -30,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "yellow daisies on stalks above the leaves",
+    "notes": "counted from the summer solstice; the months are a JUDGEMENT; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-ruschia": {
+   "genus": "",
+   "group": "Ruschia flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ruschia",
+    "https://pza.sanbi.org/ruschia"
+   ],
+   "blossom": {
+    "colour": "#B04A9C",
+    "start": -100,
+    "end": -20,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "small purple flowers",
+    "notes": "counted from the summer solstice; the months are a JUDGEMENT; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-calotropis": {
+   "genus": "",
+   "group": "Calotropis flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Calotropis_procera",
+    "https://doi.org/10.1371/journal.pone.0341425"
+   ],
+   "blossom": {
+    "colour": "#E9E2EA",
+    "start": -149,
+    "end": 149,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "white flowers with purple tips",
+    "notes": "all year in the source; a window may not exceed 300 days, so the weeks round the winter solstice are left out; the colour is an ESTIMATE"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "grass-desert-bunchgrass": {
+   "genus": "",
+   "group": "Stipagrostis flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Aristida_purpurea",
+    "https://www.kew.org/data/grasses-db/www/gen00612.htm"
+   ],
+   "blossom": {
+    "colour": "#E8DFC2",
+    "start": -20,
+    "end": 170,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "pale feathery awns, kept when dry",
+    "notes": "counted from the summer solstice; the months are a JUDGEMENT; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-tamarisk": {
+   "genus": "",
+   "group": "Tamarix flowers",
+   "habit": "deciduous",
+   "colours": [
+    "#C9A24A",
+    "#B5793A"
+   ],
+   "leafout": -5,
+   "colour_start": -8,
+   "peak": 2,
+   "fall_end": 18,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "yellow to orange-brown",
+   "colour_source": "JUDGEMENT",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tamarix_ramosissima"
+   ],
+   "blossom": {
+    "colour": "#E3A9B8",
+    "start": 40,
+    "end": 105,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "pink plumes at the shoot ends",
+    "notes": "counted from the summer solstice; late summer to early autumn in the source; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
   }
  },
  "genera": {
