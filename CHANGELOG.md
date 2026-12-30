@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.265.0] — 2026-12-30
+
+### Changed
+- **Porches, fences and door colours (ADR 0143 amendment; review on #327).** A porch keeps out of the carriageway as well as other buildings (`PORCH_VERSION` 7). The buildings stage writes the footprints of the porches it draws to `_porches.parquet` (only when it draws one; not part of the product), and the barriers stage leaves out the piece of each fence, hedge or wall line inside a footprint, with the QA block `porch_gaps`; a product without porches keeps its barriers. A door less than 15 (CIE76) from its wall as drawn takes the next clear colour of its own palette, with no random draw (`DOOR_VERSION` 6); this changes about 14% of door colours in the default style too. Kaiapoi, Canterbury pack: doors close to their wall 573 to 2 of 4,642; 96 fence lines cut, 213 m; 4 porches that stood in a road are left out.
+
 ## [0.264.4] — 2026-12-30
 
 - **Licence pages** (V9 of the v1.0 plan; documentation only). `docs/licences.md` explains the overall licence that every product now states, and what it lets you do. `docs/PRODUCTS.md` describes the new licence, version and commit fields. The Global Urban Tree Inventory is cited as a paper that helped to find sources; the credit goes to the city tree inventories used. The pages on product IDs say that a new commit gives a new ID.
