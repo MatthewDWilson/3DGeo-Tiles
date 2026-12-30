@@ -163,3 +163,18 @@ def test_species_from_land_is_off_by_default_and_fingerprints_nothing() -> None:
     assert stage.side_tables_wanted(off) is False  # type: ignore[arg-type]
     assert stage.side_tables_wanted(on) is True  # type: ignore[arg-type]
     assert stage.optional_upstream_outputs == {"landcover": "site"}
+
+
+def test_land_qa_says_skipped_when_on_without_a_land_map(tmp_path: Path) -> None:
+    from three_dgeo_tiles.landcover.reader import Site
+    from three_dgeo_tiles.vegetation import stage as vs
+
+    assert vs.land_qa(False, None, {}, {}, {}) == {}
+    assert vs.land_qa(True, None, {}, {}, {}) == {"species_from_land": {"skipped": vs.NO_LAND_MAP}}
+    no_map = Site(country="NZ", map_path=None, ecoregions=[])
+    qa = vs.land_qa(True, no_map, {"generic": 3}, {}, {})["species_from_land"]
+    assert qa["skipped"] == vs.NO_LAND_MAP and qa["trees"] == {"generic": 3}
+    with_map = Site(country="NZ", map_path=tmp_path / "landcover_map.tif", ecoregions=[])
+    qa = vs.land_qa(True, with_map, {"global_land_cover": 1, "generic": 1}, {"m": 1}, {})
+    assert "skipped" not in qa["species_from_land"]
+    assert qa["species_from_land"]["species_source"] == {"generic": 0.5, "global_land_cover": 0.5}

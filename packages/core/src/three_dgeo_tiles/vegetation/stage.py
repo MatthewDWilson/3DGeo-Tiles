@@ -944,6 +944,35 @@ LAND_FOR_TREES = {"water": "wetland", "cropland": "grassland"}
 LAND_WITHOUT_MIX = frozenset({"built", "unknown", "bare", "orchard"})
 
 
+#: QA note when the switch is on but there is no land map to draw from (ADR 0151).
+NO_LAND_MAP = "no land map: every tree keeps the style's or the generic draw"
+
+
+def land_qa(
+    on: bool,
+    site: land_reader.Site | None,
+    sources: Mapping[str, int],
+    mixes: Mapping[str, int],
+    no_shape: Mapping[str, int],
+) -> dict[str, Any]:
+    """QA ``species_from_land`` (ADR 0151): nothing when off; a ``skipped`` note when on
+    but there is no land map, so the result is never silent."""
+    if not on:
+        return {}
+    if site is None:
+        return {"species_from_land": {"skipped": NO_LAND_MAP}}
+    return {
+        "species_from_land": {
+            "species_source": _shares(sources),
+            "trees": dict(sorted(sources.items())),
+            "mixes": dict(sorted(mixes.items())),
+            "no_shape_match": dict(sorted(no_shape.items())),
+            "country": site.country,
+            **({"skipped": NO_LAND_MAP} if site.map_path is None else {}),
+        }
+    }
+
+
 def species_from_land(ctx: BuildContext) -> bool:
     """The ADR 0151 switch: ``vegetation.species_from_land``."""
     return bool((ctx.config.get("vegetation") or {}).get("species_from_land", False))
@@ -1772,18 +1801,8 @@ class VegetationStage:
             "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
             "context_rules": dict(sorted(rule_counts.items())),
             **({"taxa_drawn": dict(sorted(taxa_drawn.items()))} if taxa_drawn else {}),
-            **(
-                {
-                    "species_from_land": {
-                        "species_source": _shares(species_sources),
-                        "trees": dict(sorted(species_sources.items())),
-                        "mixes": dict(sorted(mixes_used.items())),
-                        "no_shape_match": dict(sorted(no_shape_match.items())),
-                        "country": land_site.country,
-                    }
-                }
-                if land_site is not None
-                else {}
+            **land_qa(
+                species_from_land(ctx), land_site, species_sources, mixes_used, no_shape_match
             ),
             **({"leaf_habit": dict(sorted(leaf_counts.items()))} if leaf_counts else {}),
             **(
