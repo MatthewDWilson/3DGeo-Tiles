@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.288.4] — 2026-12-31
+- **The desert biome's mix has plants for bare ground** (biome 13; for the ground cover stage's desert rule, owner hub #65, 30 December 2026). The rows have no trees. Their low plants are cacti, bunchgrass, brittlebush, sagebrush and sotol in North America; ruschia, cushion euphorbia, bunchgrass and calotropis in Africa; spinifex in Australia; and bunchgrass, sagebrush and calotropis elsewhere. Only the grasses are placed until shrubs on open ground come in (#310). **No current product changes:** none of the sites is a desert coast. Desert coasts gain plants on bare ground within 500 m of the sea.
+
 ## [0.288.3] — 2026-12-31
 
 ### Changed
