@@ -27,9 +27,9 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | **Desert shrub** (`desert_shrub`) | A mound from the ground. | `sonoran`: 0–4 m 45% | 40 / 80 | `creosote`, `prickly_pear`, `ocotillo` | ![desert_shrub](vegetation/tucson-archetype-desert_shrub.jpg)<br>tucson-central, 3.3 m |
 | **Columnar succulent** (`columnar_succulent`) | Saguaro: a green column with two arms, 0.035 × height wide (0.2–0.4 m). | `sonoran`: 0–4 m 10%, 4–10 m 5% | 124 / 160 | `saguaro` | ![columnar_succulent](vegetation/tucson-archetype-columnar_succulent.jpg)<br>tucson-central, 5.3 m |
 
-## The tree library's models (library 1.42.0)
+## The tree library's models (library 1.45.0)
 
-416 models of 213 genera in 70 families: 354 trees, 40 shrubs and 22 grasses and other tufts.
+425 models of 220 genera in 73 families: 357 trees, 40 shrubs and 28 grasses and other tufts.
 
 - **Kind:** `tree`, `shrub` or `grass`, as in `models.json`.
 - **Made:** *exported* models are made with EZ-Tree, apart from the jacaranda, which is from Poly Haven. *Generated* models come from this project's own code.
@@ -143,8 +143,10 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Cupressaceae | *Thuja* | `thuja_medium` | tree | conical conifer | medium | North America, Europe, Oceania | exported | CC-BY-4.0 | 1.10.0 |
 | Cupressaceae | *Thuja* | `thuja_small` | tree | conical conifer | small | North America, Europe, Oceania | exported | CC-BY-4.0 | 1.10.0 |
 | Cyatheaceae | *Cyathea* | `tree_fern` | tree | tree fern | palm | Oceania | generated | CC-BY-4.0 | 1.3.0 |
+| Cyperaceae | *Carex* | `purei` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
 | Cyperaceae | *Ficinia* | `pingao` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.38.0 |
 | Cyperaceae | *Ficinia* | `pingao_flowering` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.38.0 |
+| Cyperaceae | *Schoenoplectus* | `kuawa` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
 | Dipterocarpaceae | *Dipterocarpus* | `keruing` | tree | tall emergent | large | Asia | generated | CC-BY-4.0 | 1.24.0 |
 | Dipterocarpaceae | *Dryobalanops* | `kapur` | tree | tall emergent | large | Asia | generated | CC-BY-4.0 | 1.25.0 |
 | Dipterocarpaceae | *Hopea* | `hopea_subcanopy` | tree | broad round | medium | Asia | generated | CC-BY-4.0 | 1.25.0 |
@@ -227,6 +229,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Juglandaceae | *Juglans* | `juglans_small` | tree | broad round | small | – | exported | CC-BY-4.0 | 1.10.0 |
 | Juglandaceae | *Pterocarya* | `pterocarya_medium` | tree | broad round | medium | Europe, North America | exported | CC-BY-4.0 | 1.35.0 |
 | Juglandaceae | *Pterocarya* | `pterocarya_small` | tree | small round | small | Europe, North America | exported | CC-BY-4.0 | 1.35.0 |
+| Juncaceae | *Juncus* | `wiwi` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
 | Lamiaceae | *Lavandula* | `lavender` | shrub | cushion | shrub | Europe, Oceania, North America | generated | CC-BY-4.0 | 1.38.0 |
 | Lamiaceae | *Lavandula* | `lavender_large` | shrub | cushion | shrub | Europe, Oceania, North America | generated | CC-BY-4.0 | 1.38.0 |
 | Lamiaceae | *Tectona* | `tectona_grandis` | tree | broad round | large | Asia, Africa, South America, North America, Oceania | exported | CC-BY-4.0 | 1.19.0 |
@@ -300,6 +303,9 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Myrtaceae | *Eucalyptus* | `eucalyptus_small` | tree | eucalypt open | small | Oceania, South America | exported | CC-BY-4.0 | 1.7.0 |
 | Myrtaceae | *Eugenia* | `eugenia_medium` | tree | small round | medium | – | exported | CC-BY-4.0 | 1.13.0 |
 | Myrtaceae | *Eugenia* | `eugenia_small` | tree | small multistem | small | – | exported | CC-BY-4.0 | 1.13.0 |
+| Myrtaceae | *Kunzea* | `kanuka` | tree | small multistem | medium | Oceania | generated | CC-BY-4.0 | 1.43.0 |
+| Myrtaceae | *Kunzea* | `kanuka_young` | tree | small multistem | small | Oceania | generated | CC-BY-4.0 | 1.43.0 |
+| Myrtaceae | *Leptospermum* | `manuka` | tree | small multistem | small | Oceania | generated | CC-BY-4.0 | 1.43.0 |
 | Myrtaceae | *Lophostemon* | `lophostemon_medium` | tree | broad round | medium | Oceania, North America | exported | CC-BY-4.0 | 1.36.0 |
 | Myrtaceae | *Lophostemon* | `lophostemon_small` | tree | broad round | small | Oceania, North America | exported | CC-BY-4.0 | 1.36.0 |
 | Myrtaceae | *Luma* | `luma_medium` | tree | small multistem | medium | South America | exported | CC-BY-4.0 | 1.36.0 |
@@ -399,6 +405,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Proteaceae | *Macadamia* | `macadamia_integrifolia` | tree | broad round | medium | Oceania, North America | exported | CC-BY-4.0 | 1.20.0 |
 | Quillajaceae | *Quillaja* | `quillaja_medium` | tree | broad round | medium | – | exported | CC-BY-4.0 | 1.36.0 |
 | Quillajaceae | *Quillaja* | `quillaja_small` | tree | broad round | small | – | exported | CC-BY-4.0 | 1.36.0 |
+| Restionaceae | *Apodasmia* | `oioi` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
 | Rhizophoraceae | *Rhizophora* | `mangrove` | tree | mangrove | medium | North America, South America, Oceania | generated | CC-BY-4.0 | 1.15.0 |
 | Rosaceae | *Amelanchier* | `amelanchier_medium` | tree | small round | medium | Europe, North America | exported | CC-BY-4.0 | 1.11.0 |
 | Rosaceae | *Amelanchier* | `amelanchier_small` | tree | small multistem | small | Europe, North America | exported | CC-BY-4.0 | 1.11.0 |
@@ -441,6 +448,8 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Simaroubaceae | *Ailanthus* | `ailanthus_small` | tree | broad round | small | Europe, North America, South America | exported | CC-BY-4.0 | 1.10.0 |
 | Taxaceae | *Taxus* | `taxus_medium` | tree | conical conifer | medium | – | exported | CC-BY-4.0 | 1.10.0 |
 | Taxaceae | *Taxus* | `taxus_small` | tree | conical conifer | small | – | exported | CC-BY-4.0 | 1.10.0 |
+| Typhaceae | *Typha* | `raupo` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
+| Typhaceae | *Typha* | `raupo_flowering` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
 | Ulmaceae | *Ulmus* | `ulmus_medium` | tree | vase upright | medium | Europe, North America, Oceania | exported | CC-BY-4.0 | 1.6.0 |
 | Ulmaceae | *Ulmus* | `ulmus_small` | tree | vase upright | small | Europe, North America, Oceania | exported | CC-BY-4.0 | 1.6.0 |
 | Ulmaceae | *Zelkova* | `zelkova_medium` | tree | vase upright | medium | Europe, North America, Oceania | exported | CC-BY-4.0 | 1.34.0 |

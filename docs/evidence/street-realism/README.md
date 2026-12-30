@@ -264,6 +264,13 @@ Porirua without and with wires between mapped power poles, three views from the 
 
 ![Balconies, without and with](balconies/pairs.jpg)
 
+## Routes that are not there (ADR 0152)
+
+- `route-flags/kaiapoi-above.jpg`: Kaiapoi from 320 m above, default style. Left with `features.leave_out_route_flags: []`, right with the default (abandoned, under construction and indoor stretches left out). Top: a subdivision that is not built. Bottom: a cycleway whose southern half is under construction.
+- Products: built on the development workstation on 30 December 2026 from the branch `h25-route-flags`. Validator: 0 errors, 0 warnings. Rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Routes left out, before and after](route-flags/kaiapoi-above.jpg)
+
 ## Plinth band (ADR 0148; 28 December 2026)
 
 - `plinth/pairs.jpg`: four views in central Christchurch with the Uruguay style pack. Left main (0.229.0), right with the plinth band of each building's look.
@@ -294,6 +301,14 @@ Porirua without and with wires between mapped power poles, three views from the 
 - `porches/doors-corrected.jpg`: the owner's corrections (ADR 0143 amendment). Left 0.224.0; right corrected, built from the branch `h17-canopy-height` on 29 December 2026. Christchurch 500 m, Canterbury pack: row 1 a veranda with four posts and the door in the middle gap; rows 2, 4 and 5 canopies over glass double doors on glazed fronts; row 3 a door in plain wall on a punched front. Same site and pack, seen from in front of each door; validator 0 errors, 0 warnings.
 
 ![Doors and porches, before and after](porches/doors-corrected.jpg)
+
+- `porches/fences-doors.jpg`: the review agent's points on #327 (ADR 0143 amendment of 30 December 2026). Five views at Kaiapoi in the Canterbury pack, left main (0.260.8), right with the change: two porches that had a fence through them, and three doors that were almost the colour of their wall. Built on the development workstation on 30 December 2026; validator 0 errors, 0 warnings; rendered through the real viewer with `scripts/evaluate/street_views.py`.
+
+![Fences and doors, before and after](porches/fences-doors.jpg)
+
+- `porches/doors-default.jpg`: the same door rule in the default style, four views at Kaiapoi. Left a default-style product with main's buildings code (0.260.2), right with the change. Built and rendered as above.
+
+![Door colours in the default style, before and after](porches/doors-default.jpg)
 
 ## Grass tufts on open ground (ADR 0135; `groundcover`; 27 December 2026)
 

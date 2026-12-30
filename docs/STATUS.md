@@ -19,12 +19,12 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 | V3s Species from land cover | `m12` | ADR 0151 is approved (#331). Its first part, the land cover stage, is in review (#334) |
 | V3f Tree models fetched from 3DGeo-Flora | `3dgeo-tiles` | Designed (ADR 0149). The version of each building's style pack is recorded since 0.259.0 |
 | V4 New sites | `3dgeo-tiles` | Waits for V3, V3s, V5a and the bug fixes |
-| V5 Validation | `review` | Google Open Buildings heights are done. Zurich and Luxembourg buildings are scored (#332; table in [METHODS.md](METHODS.md), section 12). The terrain scoring script reproduces ADR 0097, corrects its Mamirauá figures, and scores GEDTM30 at both Amazon sites (#346). Next: the other LiDAR sites and the forest sites |
+| V5 Validation | `review` | Google Open Buildings heights are done. Zurich and Luxembourg buildings are scored (#332; table in [METHODS.md](METHODS.md), section 12). The terrain scoring script reproduces ADR 0097, corrects its Mamirauá figures, and scores GEDTM30 at both Amazon sites (#346). Seven more LiDAR sites and the forest sites are scored; the owner decided against a rule that mixes two models under trees ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), last section). Next: building the forest sites, and the input-removal experiment at Zurich, after V3 |
 | V5a Output fields | `3dgeo-tiles` | ADR 0150 is approved. Each part comes as its own small PR |
 | V5b Provenance graph and its viewer | `3dgeo-tiles` | Waits for V5a. Its ADR comes first |
 | V6 Contract freeze | `3dgeo-tiles` | Waits for V1 to V5b |
 | V7 and V8 Zenodo: tree library, building styles | `m12`, `styles` | The records wait for V6. The freeze record of the style packs is under way (#330) |
-| V9 Release basics | `docs` | Under way. Done: this page and the guides. Next: the contributor guide and the release checklist |
+| V9 Release basics | `docs` | Under way. Done: this page, the guides, the contributor guide, the release checklist, and drafts of the [Zenodo texts](ZENODO.md) |
 | V10 Web page | to be decided | Waits for V6 |
 
 ## Blocked
@@ -58,6 +58,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Workstream H, street-level realism (`procgen`)
 - **Leads:** V2, and the building-front fixes in #327.
+- **Done (0.262.0):** #341, route flags (ADR 0152): roads, paths and railways that Overture flags as abandoned, under construction or indoor are left out. Kaiapoi: 13 of 1,196 segments, 833 m of 206.9 km; validator 0 errors and 0 warnings with the rule off and on.
+- **Done (0.265.0):** #348, the #327 fixes (ADR 0143 amendment): a porch keeps out of the carriageway, no fence runs through a porch, and a door too close in colour to its wall takes another. Kaiapoi, Canterbury pack, main against the change: doors closer than 15 to their wall 573 to 2 of 4,642; 96 fence lines cut (213 m); validator 0 errors and 0 warnings for both. Default products change (door colours).
 - **Parked:** #310, shrubs on open ground. It returns as part of V3s.
 
 ### Workstream I, regional building styles (`styles`)
@@ -73,11 +75,14 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Small plants (`flora`)
 - **Supports:** V3s (scrub, wetland and dune plants) and V3f (the generated models).
-- **Under way:** #333, kānuka and mānuka models.
+- **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
+- **Done:** the script that packs the library for 3DGeo-Flora (#354, 0.264.3); m12 publishes with it.
+- **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
+- **Under way:** the low-plant lists for the land-cover mixes are written and go in with m12's mixes PR. The first Kaiapoi trial build with procgen's #368 has been checked, and is being changed before the owner sees it.
 
 ### Documentation (`docs`)
 - **Leads:** V9.
-- **Next:** a contributor guide with a release checklist.
+- **Next:** the Zenodo texts for the software and the example products are drafted, and are filled in after V6. The contributor guide gets a section on land cover mappings when builds can use national ones (ADR 0151, steps 5 and 7).
 
 ## Milestones
 

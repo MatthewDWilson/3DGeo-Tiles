@@ -642,6 +642,30 @@ The review agent's audit of Kaiapoi (issue #305) counted objects against the roa
 - **One strip width.** Angle parking is drawn as a parallel strip.
 - **The marking follows New Zealand practice** as seen at the three sites.
 
+## Routes that are not there (ADR 0152)
+
+### What it does
+
+- **Left out:** a stretch of road, path or railway that Overture flags as abandoned, under construction or indoor. It is taken out in the features stage, so the terrain, the road surfaces, the kerbs, the street objects and the plants all see the same roads.
+- **Kept:** the built part of a road flagged at one end, and a disused railway (its track is usually still there).
+
+### What the pictures show
+
+`docs/evidence/street-realism/route-flags/kaiapoi-above.jpg`, Kaiapoi from 320 m above, the rule off on the left and on on the right.
+
+- **Top:** a subdivision whose streets are mapped as under construction. With the rule off, a grid of sealed streets with centre lines lies on bare earth. With the rule on they are gone, and the earthworks in the aerial photograph show through. The abandoned track across the block is gone too. Trees stand in slightly different places, because trees keep off roads.
+- **Bottom:** a cycleway of which the southern half is under construction. Its built half stays.
+
+### Numbers
+
+- **Kaiapoi:** 13 of 1,196 segments touched, 833 m of 206.9 km left out. The road network has the same two connected parts before and after, so no kept piece is cut off.
+- **Porirua** (counted from its table, not built): 69 segments, 1,672 m of 188.4 km, of which 61 are indoor footways; 590 m of disused railway stays drawn.
+
+### Limits
+
+- **The map can be behind.** A street that has opened since the last edit is left out. `features.leave_out_route_flags: []` draws everything.
+- **A segment flagged only in its middle is drawn whole** (4 at Porirua), because cutting it in two would need a new form of feature ID.
+
 ## OpenStreetMap tags read directly
 
 ### What it does
@@ -777,6 +801,13 @@ The review agent's audit of Kaiapoi (issue #305) counted objects against the roa
 - **Finding (the review agent's check):** a cut put new corners on the edges of the triangles beside it. Tiles round positions to about 1.6 cm, so those edges opened as hairline cracks (1,781 on 1,216 buildings at Kaiapoi). The edges beside a cut are now split at its corners, and no new crack is left.
 - **Limitation:** the cost at Kaiapoi is +9% on the buildings layer (22.8 MB to 24.8 MB), +1.7% on the whole product and +13% building triangles over all detail levels; the heaviest tile is unchanged. A wall under a single slope is plain above its low end.
 - **Limitation:** default products are unchanged; the rule is on only with a style pack.
+
+### Porches, fences and door colours (ADR 0143 amendment, 30 December 2026)
+
+- **What it does:** a porch keeps out of the carriageway; the piece of a fence under a porch is left out; a door almost the colour of its wall takes another colour of its palette.
+- **Pictures** (`docs/evidence/street-realism/porches/fences-doors.jpg`, Kaiapoi, Canterbury pack): in rows 1 and 2 the fence that stood between the posts and the door has a gap as wide as the porch. In rows 3 to 5 a door that could not be seen (black on black, white on off-white) is now white or brown and plain to see.
+- **Numbers:** doors closer than 15 to their wall, 573 to 2 of 4,642; 96 fence lines cut, 213 m; 4 porches that stood in a road are left out.
+- **Limits:** the fence gap is only as wide as the porch; a porch in a road is left out, not moved; 15 is a judgement.
 
 ### Porches at the door (ADR 0143)
 

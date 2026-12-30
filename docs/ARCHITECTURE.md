@@ -87,7 +87,7 @@ A stage's fingerprint is the sha256 of these inputs (`fingerprint_inputs` in `pi
 | Side tables that it reads from another stage | By content |
 | `extra_fingerprint` | Whatever else the stage says matters, such as the version of an opt-in feature |
 | Encoding, metadata schema and 3D Tiles version | Only for stages that write those files. The 3D Tiles version counts only when it isn't the default. |
-| Software version | Only for `tiles`, which writes it into the manifest |
+| Software version and git commit | Only for `tiles`, which writes them into the product ([ADR 0150](decisions/0150-v1-output-fields.md)) |
 
 **The code itself is not hashed.** If you change what a stage produces, you must raise its `algorithm_version`. If you don't, old results will be reused as if they were new.
 
@@ -104,7 +104,7 @@ For a feature that is off by default, give it a version of its own and add that 
 | The style's `ground` section | Also terrain, and so everything after it |
 | The style's `barrier`, `furniture` or `groundcover` section | Also that stage |
 | The style's `road` section | Also barriers, furniture and groundcover; and terrain, where street widths are measured |
-| Only the software version | tiles |
+| Only the software version or commit | tiles |
 
 ### Where results are kept
 

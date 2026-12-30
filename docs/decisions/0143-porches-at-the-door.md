@@ -162,3 +162,44 @@ through the real viewer from in front of each door, left 0.224.0, right correcte
 - No balustrade, steps or roof pitch: the slab is flat.
 - `stoop` and `recessed` are recorded but not drawn.
 - Textured near tiles only, as balconies.
+
+## Amendment, 30 December 2026: roads, fences and the door's colour
+
+From the review agent's check of the merged work (#327): at Kaiapoi in the Canterbury pack, 76 of 711 porches had a fence through them, 4 stood in a road, and about 280 of 4,253 doors were almost the colour of their wall.
+
+1. **A porch keeps out of the carriageway.** The carriageways within the porch's reach join the shape it must keep clear of, less the building's own footprint (a mapped footprint can lap a few centimetres onto a street). The porch is made narrower or shallower as beside a neighbour, and left out when even the least does not fit. `PORCH_VERSION` 7.
+2. **No fence runs through a porch.** The buildings stage writes the footprint of each porch it draws to `_porches.parquet` (not part of the product), and only when it draws at least one. The barriers stage reads the table through `optional_upstream_outputs` and leaves out the piece of each fence, hedge or wall line inside a footprint (`barriers/porches.py`). Its QA has `porch_gaps`: the porches, the lines cut and the metres removed. Without the table the barriers stage's fingerprint and output are as before, so a product without porches does not change. The buildings stage reads nothing from the barriers stage.
+3. **A door is told from its wall.** A door whose colour is less than 15 (the CIE76 difference) from its wall as drawn takes the next colour of its own palette that is at least 15 away, in the palette's order after its own, and when none is, the furthest. No random number is drawn, so nothing else about the building moves. `style_choices["door_colour"]` records the colour drawn. `DOOR_VERSION` 6. This applies to the default style too.
+
+### Results
+
+Kaiapoi, Canterbury pack, built from main (0.260.8, product `3c9844decb862358`) and from this change (`103e7161215e7a9a`); both pass the validator with 0 errors and 0 warnings.
+
+| | main | this change |
+|---|---|---|
+| Doors closer than 15 to their wall, of 4,642 | 573 | 2 (no colour of the palette is clear; they take the furthest) |
+| Fence lines cut under a porch | none | 96 lines, 213.2 m, at 798 porches |
+| Porches drawn, of 964 buildings that ask | 801 | 798 |
+| Porches left out as not clear | 13 | 16 |
+
+Nine porches differ between the two builds. Four go from drawn to not clear, which is the review agent's count of porches in a road; whether each of the four is a road case was not checked one by one. The other five differ in small ways (one newly drawn, one wider, one narrower, two with another reason), which I take to be the roof reconstruction's variation from run to run; that was not confirmed.
+
+![Fences and doors, before and after](../evidence/street-realism/porches/fences-doors.jpg)
+
+Rows 1 and 2: a fence stood between the porch's posts and the door; the piece under the porch is gone, which also opens the way to the door. Row 3: a black door on a black wall is now white. Rows 4 and 5: a white door on an off-white wall, both in shade, is now brown.
+
+### Default style
+
+The door rule applies without a style pack too. Kaiapoi with the default style, built from this change (product `b3656fae1a56c79f`, validator 0 errors, 0 warnings): 636 of 4,642 doors were closer than 15 to their wall and none is now; exactly those 636 doors change colour (14%), and no other style choice of any building changes. The picture's left side is a default-style product whose buildings code is main's (0.260.2).
+
+![Door colours in the default style, before and after](../evidence/street-realism/porches/doors-default.jpg)
+
+A dark door on a dark wall is now white, and a brown door on a brown wall is now red.
+
+### Limits
+
+- **The gap is as wide as the porch,** not as wide as a path to the street: a front fence beyond the porch stays whole.
+- **A porch in a road is left out,** not moved to another wall.
+- **Service lanes are not counted as road** for the porch. At Kaiapoi five porches still stand on a drawn road surface: four on service roads (1.5 to 8.5 m²) and one on a road of unknown class that also crosses its own building's footprint (the review agent's check on #348).
+- **Trees are not moved.** Seven tree trunks stand 0.1 to 0.5 m inside a porch at Kaiapoi.
+- **The colour difference is CIE76,** which is simple and overstates differences between saturated colours. 15 is a judgement, from the pictures.
