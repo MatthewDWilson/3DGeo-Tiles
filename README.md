@@ -2,9 +2,9 @@
 
 An open, reproducible pipeline that generates geolocated 3D environments as **OGC 3D Tiles 1.1** (glTF 2.0 / GLB with per-feature metadata). It builds them from open geospatial data: LiDAR, aerial imagery, elevation models and vector footprints and roads. It is intended for digital-twin work, including an optional plugin for EDDIE v5.
 
-![version](https://img.shields.io/badge/version-0.263.1-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
+![version](https://img.shields.io/badge/version-0.266.1-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
 
-**Status:** version 0.263.1 (`VERSIONING.md`, `CHANGELOG.md`; 0.1.0 was the first public release). The full pipeline, the CLI, the standalone service API and the viewer work, and the EDDIE v5 plugin (M12, `packages/eddie-plugin/`) builds and serves products from an EDDIE instance. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
+**Status:** version 0.266.1 (`VERSIONING.md`, `CHANGELOG.md`; 0.1.0 was the first public release). The full pipeline, the CLI, the standalone service API and the viewer work, and the EDDIE v5 plugin (M12, `packages/eddie-plugin/`) builds and serves products from an EDDIE instance. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
 
 ## Quick start (WSL2 Ubuntu 24.04 or Linux x86-64)
 **New here? Follow [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md).** It builds a small real sample in under a minute, with no source data to download, and opens it in the viewer.
@@ -76,6 +76,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the pipeline works: stages, caching, seeds, and where the code is |
 | `docs/METHODS.md` | Methods, parameters and the code that implements them |
 | `docs/ADD-A-LOCATION.md` | How to build for your own area |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to report a problem or send in a change |
 | [`docs/EXTENDING.md`](docs/EXTENDING.md) | How to add a data source, tree, small plant or street furniture |
 | [`docs/ADD-A-STYLE-PACK.md`](docs/ADD-A-STYLE-PACK.md) | How to add a building style pack |
 | `docs/catalogue/` | What a product contains, layer by layer, with example renders (buildings, vegetation) |
@@ -85,6 +86,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | `docs/IMPLEMENTATION-PLAN.md` | Technical contract (sections 3 and 5). Its milestones up to M12 are finished |
 | [`docs/STATUS.md`](docs/STATUS.md) | Where the project stands: work in progress, questions waiting for an answer, known problems |
 | `docs/STREET-REALISM-FINDINGS.md` | Street-level realism (workstream H): findings, what was not adopted, limitations and open questions |
+| [`docs/RELEASING.md`](docs/RELEASING.md) | Release checklist, for maintainers |
 | `docs/decisions/` | Architecture decision records (ADRs), with an [index by topic](docs/decisions/README.md) |
 | `packages/core/` | Core package `three_dgeo_tiles` and the `3dgeo-tiles` CLI |
 | `config/` | Tiling grid, pipeline parameters, source descriptors |
@@ -98,7 +100,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | `aoi.geojson` | Authoritative POC boundary; do not modify |
 
 ## Licence
-Software: **AGPL-3.0-or-later** (see `LICENSE`). Source data and generated products carry their own licences and attribution requirements, which every build records in `ATTRIBUTION.md`:
+Software: **AGPL-3.0-or-later** (see `LICENSE`). Every product states its own overall licence, which is ODbL-1.0 whenever it holds OpenStreetMap or Overture data ([licences.md](docs/licences.md)). The source data has its own licences and credits, which every build records in `ATTRIBUTION.md`:
 - CC BY 4.0: OpenTopography/LINZ and Environment Canterbury
 - CC BY 4.0: LINZ imagery and elevation
 - ODbL-1.0: Overture and OpenStreetMap contributors

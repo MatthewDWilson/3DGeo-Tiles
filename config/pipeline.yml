@@ -48,11 +48,14 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   walls:
     fit: true
     party_tol_m: 0.5           # footprints this close share a wall
-    party_reach_m: 0.75        # a wall triangle this close to a shared outline is plain
+    party_reach_m: 0.75        # a wall this close to a shared outline is shared there
+    party_bay_share: 0.25      # a bay with at least this share of it shared has no window
     face_angle_deg: 2.0        # wall triangles in one face: direction within this ...
     face_offset_m: 0.25        # ... and plane offset within this
     min_bay_share: 0.5         # faces shorter than this share of a bay are plain
+    min_eaves_share: 0.6       # faces lower than this share of a storey don't set the eaves
     vertical_max_nz: 0.3       # |normal z| above this is not a wall
+    top_fit_share: 0.65        # with a style pack: a cut top window is fitted into this share of a storey or more
   roofer_version: 1.0.0
   roofer_sha256: 85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1
   # Footprints the LiDAR does not confirm (ADR 0016 item 14, ADR 0042, #54):
