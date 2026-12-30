@@ -2,6 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.266.0] — 2026-12-30
+
+### Changed
+- **Windows on shared walls, and storeys fitted too low (ADR 0078 and ADR 0146 amendments; PR #338).** Default products change where buildings have facade textures.
+  - **Shared walls:** the part of a wall that a neighbour covers has no windows, in whole window bays. Before, each wall triangle was judged by its centre, so windows were cut on the diagonal, and a neighbour's corner could remove a window.
+  - **Thin storeys:** a low step or wall no longer sets the storey height of the whole building, which drew its windows as stripes.
+  - **Wall tops, only with a style pack (`gable_plain`):** a window that the top of a wall would cut is fitted to the wall, or left out where there is no room.
+  - The buildings stage's fingerprint gains `WALLS_VERSION`, and `buildings_qa.json` gains the block `plain_walls`. Nothing changes in the feature table.
+
 ## [0.265.0] — 2026-12-30
 
 ### Changed
