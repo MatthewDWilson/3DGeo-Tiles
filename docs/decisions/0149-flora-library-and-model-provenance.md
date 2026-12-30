@@ -91,3 +91,34 @@ The owner decided (hub #65, 28 December):
 - A tile can be traced to the exact bytes of every model in it: the version for people, the hash for checking.
 - The product gains two companion columns, one manifest list and one `style_choices` key. Old products remain valid; readers treat a missing column as unknown.
 - Library development no longer bumps this repository's version for every model. Only a lock upgrade does.
+
+## Amendment, 30 December 2026: what the digest covers
+
+`model_sha256` is one function, in `vegetation/library_digest.py`, used by the release files, the build's check and the product (agreed with the coordinator).
+
+- **Drawing fields.** The list in section 1 left out four that change what is drawn: `fruit`, `base` (where the trunk meets the ground), `crown_gain` (a darker crown) and `stretch` (whether the crown widens to the measured one). They are in the digest. Every other `models.json` field is listed in the module with what it is for, and a field in neither list is an error.
+- **`digest_version`** is in the digest and at the top of `library-lock.json`, so that a build can refuse a lock it doesn't understand.
+- **Generated models** are written in the layout of the exported ones (`<name>.json` and `.bin` files), with their parts named by material.
+- **Not covered:** the settings of a material that stand in code, such as a flower's emissive factor. The product's software version records those.
+
+## Amendment, 30 December 2026: the release files
+
+`scripts/library_release.py` packs the library for `3DGeo-Flora` and writes `library-lock.json` (fields agreed with the coordinator and m12).
+
+- **Textures are released as they are drawn.** 17 blossom cards get their colour when the photo textures are loaded, and colouring one twice changes it again. The release holds the finished cards, so a build that reads them from the lock must use them unchanged. `textures_dir` still takes the uncoloured cards.
+- **Each texture's entry in the lock** also keeps its source record (title, source, licence, processing and so on), so that a build can write the credits from the lock alone. The title and the credit are the source's own words, from `texture_sources.json`: `textures.json` has no titles, and shortens 53 credits.
+- **Each model's zip** also holds a `LICENCE.txt` with the model's licence and credit, and EZ-Tree's notice where it applies. It isn't listed in the lock's `files`, because it isn't part of the digest.
+- **An unchanged file** keeps the address of the release that first held it. A model counts as unchanged if its version, digest, licence and credit are the same.
+- **Size:** the first release has about 870 files. GitHub allows 1,000 in one release, and the script stops above that.
+
+## Amendment, 30 December 2026: fetching the library
+
+`3dgeo-tiles fetch-library` (`vegetation/flora.py`) replaces the `acquire` step of section 2, as agreed with the coordinator.
+
+- **A command of its own.** The library belongs to the software's version, not to a site, so it is fetched once, not at each site's `acquire`.
+- **Where the files go:** `$THREEDGEO_DATA_DIR/library/<release>/`, with a `models/` and a `textures/` folder, as `models_dir` and `textures_dir` are laid out. A new release is a new folder.
+- **What is fetched:** the exported models and the photo textures. Generated ones are made by the build, and a test compares them with the lock.
+- **A build** uses the fetched library when the config names no `models_dir`. It checks every file once (about a second), and stops with the command to run if one is missing or damaged.
+- **Coloured cards:** the fetched `textures.json` says `finished`, and the 17 blossom cards are then drawn as released. In a named `textures_dir` they still get their colour when they are loaded.
+- **When a new release is due:** a test fails if the release in `flora.lock.json` doesn't hold every exported model and photo texture as the library here has them. So the release is made from the pull request that changes them, and its lock goes into that same pull request. A change to a generated model needs no release, but must raise the model's version. The steps, agreed with m12, are in the library's `README.md`.
+- **Checked on the Kaiapoi sample:** the tiles, models and textures are the same bytes as with the folders the release was made from. Only the credits differ: they now use each source's own wording.

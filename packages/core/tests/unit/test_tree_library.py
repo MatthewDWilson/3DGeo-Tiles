@@ -63,6 +63,19 @@ def test_catalogue_is_valid() -> None:
     assert inst.check_catalogue(_json("catalogue.json"), names, states) == []
 
 
+def test_every_entry_has_a_version_and_a_credit() -> None:
+    """ADR 0149 §1: each model has its own SemVer and names who to credit. The credit
+    follows how the model was made (EZ-Tree export, generator or glTF model)."""
+    import re
+
+    for name, e in _json("catalogue.json")["models"].items():
+        assert re.fullmatch(r"\d+\.\d+\.\d+", e.get("version", "")), name
+        credit = e.get("credit", "")
+        assert credit.startswith(("3DGeo-Flora contributors", "Poly Haven")), name
+        if e["source"] == "ez-tree":
+            assert "EZ-Tree (MIT)" in credit and e["licence"] == "CC-BY-4.0", name
+
+
 def test_every_small_plant_is_catalogued() -> None:
     """With the textures it draws: the first fifteen tufts had no entry until library
     1.40.0, so the catalogue and budget checks passed them over."""

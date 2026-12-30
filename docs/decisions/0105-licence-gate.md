@@ -48,6 +48,8 @@ QA lists the restricted sources in the product's lock and user files. Any that t
 
 ### 5. GUTI (P2-28)
 
+> **Amended 30 December 2026: the GUTI add-in is removed.** The owner, hub #65, 04:19Z: "Yes, remove it as recommended". The open species priors (ADR 0113) do the same job from the openly licensed inventories that GUTI's source lists led us to, so `scripts/guti_species_areas.py` and `vegetation/guti.py` and their test are gone. GUTI is now cited as a paper only: its source lists helped find the city inventories, and gave the 480 city names behind the GBIF, OSM and TreeGOER layers of `docs/reference/species-priors/` (coordinates from Natural Earth and GeoNames). No GUTI species records, counts or coordinates are used. The general mechanism of this ADR, a user's own non-commercial file accepted at the gate, is unchanged. The text below records the add-in as it was.
+
 - **The data:** GUTI v1.0 (Ossola et al. 2020, *Global Ecology and Biogeography*, doi:10.1111/geb.13169; figshare doi:10.6084/m9.figshare.12062634.v1) is one spreadsheet of tree species recorded per city (473 cities, 4,734 species). It gives presence, not proportions.
 - **Its licence:** CC BY-NC 4.0, which the owner confirmed in the Wiley published version (hub #22, 2026-12-21). The figshare record's licence field is empty (API checked 2026-12-22), so the add-in states the licence itself and cites the paper.
 - **The add-in** (`scripts/guti_species_areas.py`, `vegetation/guti.py`): it writes a species-area file covering the AOI from the nearest GUTI city's list (within 50 km, or a city named with `--city`).

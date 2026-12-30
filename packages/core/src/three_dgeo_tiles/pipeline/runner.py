@@ -40,6 +40,7 @@ from three_dgeo_tiles.config import repo_root
 from three_dgeo_tiles.gltf.metadata import SCHEMA_VERSION
 from three_dgeo_tiles.gltf.writer import effective_config as effective_gltf
 from three_dgeo_tiles.logging import get_logger
+from three_dgeo_tiles.software import software_commit
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
 from three_dgeo_tiles.style import Style, load_style
 from three_dgeo_tiles.tiles.grid import Grid
@@ -184,6 +185,11 @@ class StageResult:
 
 class Workspace:
     """The partial output directory of one stage run, with resumable steps."""
+
+    @property
+    def fingerprint16(self) -> str:
+        """The stage run's fingerprint (16 hex), which names its final directory."""
+        return self.path.name.removeprefix(".partial-")
 
     def __init__(self, stage: str, path: Path) -> None:
         self.stage = stage
@@ -371,7 +377,12 @@ def fingerprint_inputs(
         ),
         # ADR 0051: a stage that writes the software version into its output (the
         # tiles stage's manifest ``generator``) re-runs when the version changes.
-        **({"generator": __version__} if getattr(stage, "records_version", False) else {}),
+        # ADR 0150: and the git commit, which it writes into tileset.json and the manifest.
+        **(
+            {"generator": __version__, "commit": software_commit()}
+            if getattr(stage, "records_version", False)
+            else {}
+        ),
         # ADR 0054: inputs only a stage knows (the city model's QA tool versions); a
         # stage without the hook, or one returning nothing, keeps its fingerprint.
         **(

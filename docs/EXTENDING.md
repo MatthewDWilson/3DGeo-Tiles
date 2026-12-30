@@ -13,20 +13,12 @@ This guide is for adding to the project: a data source, a region, a building sty
 | [A small plant](#a-small-plant) | Python and JSON | Hours |
 | [Street furniture](#street-furniture) | Python and JSON | Hours |
 
-## For every contribution
+## Before you start
 
-1. **Work on a branch,** in your own fork if you aren't a maintainer.
-2. **Run the checks** before you open a pull request:
-   ```bash
-   pixi run lint
-   pixi run test
-   pixi run test-integration
-   ```
-   CI runs these and the viewer tests.
-3. **Licence.** Code is AGPL-3.0-or-later. Photographs must be CC0, CC BY or public domain, with their author and source recorded. Don't commit downloaded data.
-4. **Versions.** Each pull request that is merged gets a new software version. The number depends on the merge order, so outside contributors can leave it to the maintainer. [VERSIONING.md](../VERSIONING.md) has the rules.
-5. **Libraries have versions of their own.** The trees, furniture and building styles each have a `VERSION`, a `CHANGELOG.md` and a `library.lock` with checksums. If you change a library, update all three, with the lock last. A test fails if the lock doesn't match.
-6. **Record decisions.** A new rule, format or outside service gets an ADR in [`decisions/`](decisions/).
+[CONTRIBUTING.md](../CONTRIBUTING.md) covers what every change needs: the checks to run, the rules, licences and versions. Two of them matter most here:
+
+- **Photographs** must be CC0, CC BY or public domain, with their author and source recorded.
+- **The trees, furniture and building styles are libraries with versions of their own.** If you change one, update its `VERSION`, its `CHANGELOG.md` and then its `library.lock`. A test fails if the lock doesn't match.
 
 In the paths below, `core/` stands for `packages/core/src/three_dgeo_tiles/`.
 

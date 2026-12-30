@@ -52,6 +52,8 @@ from three_dgeo_tiles.context.lookup import labels_at
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSpec
+from three_dgeo_tiles.landcover import reader as land_reader
+from three_dgeo_tiles.landcover.mapping import PROPERTIES as LAND_PROPERTIES
 from three_dgeo_tiles.layout import (
     apply_street_widths,
     off_street,
@@ -94,6 +96,7 @@ from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
 from three_dgeo_tiles.vegetation import leaf_habit, phenology, taxa
+from three_dgeo_tiles.vegetation import mixes as mixes_mod
 from three_dgeo_tiles.vegetation import season as season_mod
 from three_dgeo_tiles.vegetation.chm import (
     CROWN_MASK_M,
@@ -861,10 +864,11 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
     model file and the texture records, and of the code that generates models and
     textures (ADR 0090). In the fingerprint when instancing is on, so a new library
     version, model, texture or generator rebuilds the detail tiles."""
+    from three_dgeo_tiles.vegetation import flora
     from three_dgeo_tiles.vegetation import instancing as inst
 
     lib_cfg = inst_cfg.get("library") or {}
-    mdir = Path(str(inst_cfg["models_dir"])).expanduser()
+    mdir, tdir = flora.source_dirs(inst_cfg)
     files: dict[str, str] = {}
     for name, _leaf, _bark in EXPORTED_MODELS:
         meta = mdir / f"{name}.json"
@@ -874,11 +878,8 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
                 files[f] = hashlib.sha256((mdir / f).read_bytes()).hexdigest()
     here = Path(__file__).parent
     generators = [*sorted(here.glob("*_models.py")), here / "instancing.py"]
-    tdir = inst_cfg.get("textures_dir")
     textures = (
-        hashlib.sha256((Path(str(tdir)).expanduser() / "textures.json").read_bytes()).hexdigest()
-        if tdir
-        else "generated"
+        hashlib.sha256((tdir / "textures.json").read_bytes()).hexdigest() if tdir else "generated"
     )
     return {
         # what the stage writes about the library: 2 adds the texture credits (ADR 0088)
@@ -928,6 +929,89 @@ def _tree_colours(companion: list[dict[str, Any]]) -> tuple[Any, Any, Any] | Non
 FAR_SEASONS_VERSION = "1"
 #: ADR 0104: leaf habit from land cover and species areas (seasonal products only).
 LEAF_HABIT_VERSION = "1"
+
+
+#: ADR 0151: the species-from-land draw's own version (steps 5 and 6).
+SPECIES_FROM_LAND_ALGORITHM = "1"
+#: Tree contexts that keep the city route (ADR 0151 §2: the context wins at the tree).
+CITY_CONTEXTS = frozenset({"street_tree", "garden", "park"})
+#: Land values read as another for the tree draw: a tree in a 10 m water cell stands at
+#: the water's edge, and one in cropland in a hedge or a field corner.
+LAND_FOR_TREES = {"water": "wetland", "cropland": "grassland"}
+#: Land values with no natural mix: these trees keep today's choice.
+LAND_WITHOUT_MIX = frozenset({"built", "unknown", "bare", "orchard"})
+
+
+#: QA note when the switch is on but there is no land map to draw from (ADR 0151).
+NO_LAND_MAP = "no land map: every tree keeps the style's or the generic draw"
+
+
+def land_qa(
+    on: bool,
+    site: land_reader.Site | None,
+    sources: Mapping[str, int],
+    mixes: Mapping[str, int],
+    no_shape: Mapping[str, int],
+) -> dict[str, Any]:
+    """QA ``species_from_land`` (ADR 0151): nothing when off; a ``skipped`` note when on
+    but there is no land map, so the result is never silent."""
+    if not on:
+        return {}
+    if site is None:
+        return {"species_from_land": {"skipped": NO_LAND_MAP}}
+    return {
+        "species_from_land": {
+            "species_source": _shares(sources),
+            "trees": dict(sorted(sources.items())),
+            "mixes": dict(sorted(mixes.items())),
+            "no_shape_match": dict(sorted(no_shape.items())),
+            "country": site.country,
+            **({"skipped": NO_LAND_MAP} if site.map_path is None else {}),
+        }
+    }
+
+
+def species_from_land(ctx: BuildContext) -> bool:
+    """The ADR 0151 switch: ``vegetation.species_from_land``."""
+    return bool((ctx.config.get("vegetation") or {}).get("species_from_land", False))
+
+
+def _mix_drafts(ctx: BuildContext) -> bool:
+    return bool((ctx.config.get("landcover") or {}).get("drafts", False))
+
+
+def _land_mix(
+    site: land_reader.Site,
+    table: mixes_mod.MixTable,
+    vctx: str,
+    props: Mapping[str, npt.NDArray[np.uint8]],
+    eco: npt.NDArray[np.int64],
+    biome: npt.NDArray[np.int64],
+    i: int,
+) -> mixes_mod.Mix | None:
+    """The mix for tree ``i`` (ADR 0151 §3, steps 5 and 6), or None: city contexts and
+    land without a natural mix keep today's choice."""
+    if vctx in CITY_CONTEXTS:
+        return None
+    land = LAND_PROPERTIES["land"][int(props["land"][i])]
+    land = LAND_FOR_TREES.get(land, land)
+    if land in LAND_WITHOUT_MIX:
+        return None
+    e = int(eco[i])
+    return table.pick(
+        land=land,
+        origin=LAND_PROPERTIES["origin"][int(props["origin"][i])],
+        leaf_type=LAND_PROPERTIES["leaf_type"][int(props["leaf_type"][i])],
+        eco_id=e or None,
+        biome=int(biome[i]) or None,
+        realm=site.realm_of(e) if e else None,
+        country=site.country,
+    )
+
+
+def _shares(counts: Mapping[str, int]) -> dict[str, float]:
+    total = sum(counts.values()) or 1
+    return {k: round(v / total, 4) for k, v in sorted(counts.items())}
 
 
 def species_areas_of(ctx: BuildContext) -> leaf_habit.SpeciesAreas | None:
@@ -1029,6 +1113,8 @@ class VegetationStage:
     # 19: leaf-card gain, so detailed and far trees match (ADR 0101)
     # 21: trees keep off living streets too (review #305)
     algorithm_version = "21"
+    # ADR 0151: the land map's site record, a side table read only with species_from_land
+    optional_upstream_outputs: Mapping[str, str] = {"landcover": "site"}
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",
@@ -1042,6 +1128,10 @@ class VegetationStage:
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
     consumes_style = True
+
+    def side_tables_wanted(self, ctx: BuildContext) -> bool:
+        """The land map counts only when species come from it (ADR 0151 §6)."""
+        return species_from_land(ctx)
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
         """The tree library's inputs when instancing is on (ADR 0088), the leaf-habit and
@@ -1073,6 +1163,13 @@ class VegetationStage:
             out["crown_fill"] = CROWN_FILL_ALGORITHM
         if ctx.config["vegetation"].get("patch_smooth_m"):
             out["patch_smooth"] = PATCH_SMOOTH_ALGORITHM  # ADR 0106: only where on
+        if species_from_land(ctx):  # ADR 0151: only where on
+            out["species_from_land"] = {
+                "algorithm": SPECIES_FROM_LAND_ALGORITHM,
+                "mixes": mixes_mod.versions(drafts=_mix_drafts(ctx)),
+                "taxa_resolve": taxa.RESOLVE_VERSION,
+                "crown_colours": _crown_colours_sha(),
+            }
         return out
 
     def run(
@@ -1274,6 +1371,17 @@ class VegetationStage:
         leaf_counts: dict[str, int] = {}
         area_counts: dict[str, int] = {}
         in_area: set[str] = set()
+        # ADR 0151: species from the land map and the mixes, when the switch is on
+        land_site = (
+            land_reader.open_site(upstream.get("landcover")) if species_from_land(ctx) else None
+        )
+        land_mixes = mixes_mod.load(drafts=_mix_drafts(ctx)) if land_site is not None else None
+        species_sources: dict[str, int] = {}
+        no_shape_match: dict[str, int] = {}
+        mixes_used: dict[str, int] = {}
+        if land_site is not None:
+            tree_props = land_site.properties_at(txs, tys)
+            tree_eco, tree_biome = land_site.ecoregion_at(txs, tys)
         ti = -1
         for step in sorted(results):
             for t in results[step]["trees"]:
@@ -1309,7 +1417,25 @@ class VegetationStage:
                 if area is not None:
                     area_counts[area.name] = area_counts.get(area.name, 0) + 1
                     in_area.add(fid)
-                if weights:
+                source = "user" if area is not None and area.species_weights else ""
+                if land_site is not None and land_mixes is not None and not source:
+                    mix = _land_mix(
+                        land_site, land_mixes, vctx, tree_props, tree_eco, tree_biome, ti
+                    )
+                    if mix is not None:
+                        pick = taxa.draw(
+                            style.rng(f"{fid}/species"), kind, t["height"],
+                            _weighted(mix.trees), MODEL_HEIGHTS,
+                        )  # fmt: skip
+                        if pick is None:
+                            no_shape_match[mix.id] = no_shape_match.get(mix.id, 0) + 1
+                        else:
+                            taxon, taxon_models = pick
+                            taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
+                            taxon_leaf = _leaf_of(mix.trees).get(taxon, "")
+                            mixes_used[mix.id] = mixes_used.get(mix.id, 0) + 1
+                            source = "global_land_cover"
+                if weights and taxon is None:
                     pick = taxa.draw(
                         style.rng(f"{fid}/species"), kind, t["height"],
                         _weighted(weights), MODEL_HEIGHTS,
@@ -1318,6 +1444,10 @@ class VegetationStage:
                         taxon, taxon_models = pick
                         taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
                         taxon_leaf = _leaf_of(weights).get(taxon, "")
+                        source = source or "city"
+                if land_site is not None:
+                    key = source or "generic"
+                    species_sources[key] = species_sources.get(key, 0) + 1
                 palette = (sec.get("crown_palette_by_archetype") or {}).get(
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
@@ -1669,6 +1799,9 @@ class VegetationStage:
             "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
             "context_rules": dict(sorted(rule_counts.items())),
             **({"taxa_drawn": dict(sorted(taxa_drawn.items()))} if taxa_drawn else {}),
+            **land_qa(
+                species_from_land(ctx), land_site, species_sources, mixes_used, no_shape_match
+            ),
             **({"leaf_habit": dict(sorted(leaf_counts.items()))} if leaf_counts else {}),
             **(
                 {
@@ -1907,9 +2040,11 @@ class VegetationStage:
         quarter over ``max_triangles`` is replaced by its own quarters, down to
         ``max_depth`` levels below L3."""
         from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu
+        from three_dgeo_tiles.vegetation import flora
         from three_dgeo_tiles.vegetation import instancing as inst
 
-        mdir = Path(str(cfg["models_dir"])).expanduser()
+        # photo textures (A2, ADR 0088); None: generated
+        mdir, tdir = flora.source_dirs(cfg)
         models = [inst.build_model(m, mdir, inst.GENERATED_MODELS) for m in TREE_MODELS]
         mr_cfg = cfg.get("mid_range") or {}
         mid_range = bool(mr_cfg.get("enabled"))
@@ -1917,8 +2052,7 @@ class VegetationStage:
             models = models + [inst.mid_model(m) for m in models]
         heights = MODEL_HEIGHTS
         sets = DETAIL_MODELS
-        tdir = cfg.get("textures_dir")  # photo textures (A2, ADR 0088); None: generated
-        textures = inst.texture_files(Path(str(tdir)).expanduser() if tdir else None)
+        textures = inst.texture_files(tdir)
         if mid_range:
             textures = inst.with_mid_texture(textures)
         lib_cfg = cfg.get("library") or {}

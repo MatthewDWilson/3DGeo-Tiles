@@ -181,3 +181,106 @@ def gate(ctx: Any, accepted: Iterable[str]) -> Any:
         return ctx
     tiles = {**ctx.config.get("tiles", {}), "output_licence": output_licence(found)}
     return dataclasses.replace(ctx, config={**ctx.config, "tiles": tiles})
+
+
+# ADR 0150 part 1: the product's overall licence and short credits. All licence wording
+# lives here, so a ruling (for example by the OSMF Licensing Working Group) changes
+# one file.
+
+#: Licences (``_key`` form) that allow anything with credit, most permissive first:
+#: a product built only from these takes the least permissive one among them.
+PERMISSIVE = ("CC0-1.0", "PUBLIC-DOMAIN", "CC-BY-4.0")
+#: A product with a restricted source whose terms conflict with ODbL.
+PRIVATE_USE_ONLY = "LicenseRef-private-use-only"
+#: A product whose sources' licences are free text this table can't combine: the
+#: terms of each source, as listed in the credits, apply.
+SEE_SOURCES = "LicenseRef-see-sources"
+
+#: Short credits by source-ID prefix, in the order they are shown.
+SHORT_CREDITS: dict[str, str] = {
+    "osm": "© OpenStreetMap contributors",
+    "overture": "Overture Maps Foundation (incl. © OpenStreetMap contributors)",
+    "linz": "LINZ",
+    "swisstopo": "swisstopo",
+    "bfs": "Swiss FSO",
+    "act": "ACT Government",
+    "usgs": "USGS",
+    "usda": "USDA",
+    "nrcan": "Natural Resources Canada",
+    "ontario": "Ontario",
+    "copernicus": "Copernicus",
+    "esa": "ESA WorldCover",
+    "meta": "Meta and WRI",
+    "model": "Copernicus DEM; Meta and WRI canopy height",
+    "opentopography": "OpenTopography",
+    "naturalearth": "Natural Earth",
+    "resolve": "RESOLVE Ecoregions 2017 (Dinerstein et al.)",
+    "demuzere": "Demuzere et al. (LCZ)",
+    "proj": "PROJ",
+}
+
+
+def _permissive_key(licence: str) -> str | None:
+    """``licence`` as one of :data:`PERMISSIVE`, or ``None``."""
+    key = _key(licence)
+    if key.startswith("PUBLIC-DOMAIN") or key == "PDDL-1.0":
+        return "PUBLIC-DOMAIN"
+    return key if key in PERMISSIVE else None
+
+
+#: Restrictions that conflict with ODbL's terms for produced works: a product with one of
+#: these and ODbL data is kept private. Non-commercial terms are stated beside ODbL; how
+#: they combine for the feature table is to be confirmed with the OSMF LWG (V1-PLAN §4).
+CONFLICTS_WITH_ODBL = frozenset({"share-alike", "no derivatives"})
+
+
+def product_licence(
+    sources: Iterable[Mapping[str, Any]], mark: Mapping[str, Any] | None = None
+) -> dict[str, Any]:
+    """The product's overall licence (ADR 0150 part 1) from the sources it used:
+    ``{"licence": id or SPDX expression, "reason": [source ids that set it]}``.
+
+    - ODbL-1.0 when any source is ODbL (OpenStreetMap, directly or through Overture);
+      with a restricted source (ADR 0105) as well, ``ODbL-1.0 AND <its licence>`` when
+      its terms are only non-commercial, else :data:`PRIVATE_USE_ONLY`.
+    - Else, with a restricted source, :data:`SEE_SOURCES`.
+    - Else the least permissive of :data:`PERMISSIVE` when every source is one of them.
+    - Else :data:`SEE_SOURCES`.
+
+    ``mark``: the product's ADR 0105 marking (:func:`output_licence`) when there is one;
+    it names restricted sources whose licence text alone can't show it."""
+    sources = sorted(sources, key=lambda s: str(s["source_id"]))
+    odbl = [str(s["source_id"]) for s in sources if _key(str(s["licence"])).startswith("ODBL")]
+    found = restrictions(sources)
+    ids = sorted({*(r.source_id for r in found), *((mark or {}).get("sources") or ())})
+    licences = sorted({*(r.licence for r in found), *((mark or {}).get("licences") or ())})
+    why = {*(w for r in found for w in r.reasons), *((mark or {}).get("reasons") or ())}
+    if odbl and ids:
+        if why & CONFLICTS_WITH_ODBL:  # kept private (ADR 0150)
+            return {"licence": PRIVATE_USE_ONLY, "reason": sorted({*odbl, *ids})}
+        return {"licence": " AND ".join(["ODbL-1.0", *licences]), "reason": sorted({*odbl, *ids})}
+    if odbl:
+        return {"licence": "ODbL-1.0", "reason": odbl}
+    if ids:
+        return {"licence": SEE_SOURCES, "reason": ids}
+    keys = {str(s["source_id"]): _permissive_key(str(s["licence"])) for s in sources}
+    if keys and all(keys.values()):
+        worst = max(keys.values(), key=lambda k: PERMISSIVE.index(str(k)))
+        lic = "CC0-1.0" if worst == "PUBLIC-DOMAIN" else str(worst)
+        return {"licence": lic, "reason": sorted(i for i, k in keys.items() if k == worst)}
+    return {"licence": SEE_SOURCES, "reason": sorted(i for i, k in keys.items() if not k)}
+
+
+def short_credits(sources: Iterable[Mapping[str, Any]]) -> str:
+    """The one-line credits for ``sources`` (``source_id``, optional ``title``): each
+    provider once, in table order; a source whose ID prefix isn't in the table (a user
+    file) is credited by its title."""
+    sources = list(sources)
+    prefixes = {str(s["source_id"]).split(".", 1)[0] for s in sources}
+    known = [SHORT_CREDITS[p] for p in SHORT_CREDITS if p in prefixes]
+    other = sorted(
+        str(s.get("title") or s["source_id"])
+        for s in sources
+        if str(s["source_id"]).split(".", 1)[0] not in SHORT_CREDITS
+    )
+    return "; ".join(dict.fromkeys([*known, *other]))

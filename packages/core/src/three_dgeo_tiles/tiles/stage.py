@@ -24,7 +24,9 @@ import pyarrow.parquet as pq
 from three_dgeo_tiles import __version__, crs
 from three_dgeo_tiles.companion import fields_markdown, write_gpkg
 from three_dgeo_tiles.gltf.metadata import SCHEMA_ID, SCHEMA_VERSION
+from three_dgeo_tiles.licences import product_licence, short_credits
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
+from three_dgeo_tiles.software import software_commit, software_version
 from three_dgeo_tiles.terrain.stage import anchor_for
 from three_dgeo_tiles.tiles.bounds import Box
 from three_dgeo_tiles.tiles.tileset import LayerRef, root_tileset, tiles_version, write_json
@@ -80,6 +82,7 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
         "land_cover_grid",
         "lcz_grid",
         "forest_type_grid",
+        "ecoregion",  # ADR 0151: the scopes of the species mixes (landcover stage)
     ),
     # Fences, hedges and walls (issue #31, ADR 0038): mapped OSM barriers, and rule
     # lines from land use, footprints and streets, with photo and nDSM evidence.
@@ -157,6 +160,11 @@ def attribution(ctx: BuildContext, roles: set[str]) -> dict[str, Any]:
 
 def attribution_md(doc: Mapping[str, Any]) -> str:
     lines = ["# Attribution", ""]
+    if lic := doc.get("licence"):  # ADR 0150 part 1
+        lines += [
+            f"**Product licence: {lic['licence']}**, set by {', '.join(lic['reason'])}.",
+            "",
+        ]
     if mark := doc.get("output_licence"):  # ADR 0105
         lines += [
             "## Output licence",
@@ -174,10 +182,16 @@ def attribution_md(doc: Mapping[str, Any]) -> str:
         lines += ["## Tree library textures", ""]
         for a in doc["assets"]:
             licence = a["licence"] + (f" ({a['licence_url']})" if a.get("licence_url") else "")
-            lines += [
-                f"- `{a['file']}`: {a['description']}. {a['author']}; {licence}; "
-                f"{a['source']}. Cropped and processed for this product.",
-            ]
+            if a.get("title"):  # title (link), credit, licence: CC BY 2.0 and 3.0 ask for the title
+                lines += [
+                    f"- `{a['file']}`: [{a['title']}]({a['source']}), {a['credit']}, {licence}. "
+                    f"{a['description']}. Cropped and processed for this product.",
+                ]
+            else:
+                lines += [
+                    f"- `{a['file']}`: {a['description']}. {a['author']}; {licence}; "
+                    f"{a['source']}. Cropped and processed for this product.",
+                ]
         lines.append("")
     return "\n".join(lines)
 
@@ -186,6 +200,18 @@ def asset_credits(outputs: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """Every layer's ``asset_credits`` (photo textures, ADR 0088), once each by file."""
     seen = {a["file"]: dict(a) for o in outputs for a in o.get("asset_credits", ())}
     return [seen[k] for k in sorted(seen)]
+
+
+def product_labels(attr: Mapping[str, Any], product_id: str) -> dict[str, Any]:
+    """The root ``tileset.json``'s ``asset.extras`` labels (ADR 0150 part 1): the overall
+    licence, the short credits, the software version and commit, and the product ID."""
+    return {
+        "licence": attr["licence"]["licence"],
+        "credits": short_credits(attr["sources"]),
+        "software_version": software_version(),
+        "software_commit": software_commit(),
+        "product_id": product_id,
+    }
 
 
 def credited_roles() -> set[str]:
@@ -246,7 +272,6 @@ class TilesStage:
             refs.append(
                 LayerRef(layer, f"layers/{layer}/tileset.json", box, res.outputs["root_error"])
             )
-        write_json(ws.path / "tileset.json", root_tileset(refs, anchor, tiles_version(ctx.config)))
         city = upstream["citymodel"].outputs if "citymodel" in upstream else {}
         if city.get("enabled"):
             _link_tree(upstream["citymodel"].dir / city["dir"], ws.path / "citymodel")
@@ -282,7 +307,15 @@ class TilesStage:
         # ADR 0105: a restricted licence the user accepted marks the product
         if mark := ctx.config.get("tiles", {}).get("output_licence"):
             attr["output_licence"] = dict(mark)
+        # ADR 0150 part 1: the overall licence, worked out from the sources used
+        mark = attr.get("output_licence")
+        lic = product_licence(attr["sources"], mark)
+        attr["licence"] = lic
         write_json(ws.path / "attribution.json", attr)
+        labels = product_labels(attr, ws.fingerprint16)
+        root = root_tileset(refs, anchor, tiles_version(ctx.config))
+        root["asset"]["extras"] = {**root["asset"]["extras"], **labels}
+        write_json(ws.path / "tileset.json", root)
         (ws.path / "ATTRIBUTION.md").write_text(attribution_md(attr), encoding="utf-8")
         libraries = sorted(
             (
@@ -313,6 +346,9 @@ class TilesStage:
                 "lon": anchor.lon,
                 "lat": anchor.lat,
                 "h_ellipsoidal": anchor.h,
+                # North America: the region's ellipsoid minus the global one, taken off
+                # before ECEF (ADR 0153 §4); absent elsewhere.
+                **({"ellipsoid_step_m": anchor.step} if anchor.step else {}),
             },
             "layers": sorted(layers),
             # A disabled city model reads nothing and writes nothing: not listed.
@@ -328,6 +364,10 @@ class TilesStage:
             **({"libraries": libraries} if libraries else {}),
             # ADR 0105: the restricted licence the user accepted; only when there is one.
             **({"output_licence": attr["output_licence"]} if "output_licence" in attr else {}),
+            # ADR 0150 part 1
+            "licence": lic,
+            "software_version": labels["software_version"],
+            "software_commit": labels["software_commit"],
             "files": files,
         }
         write_json(ws.path / "manifest.json", manifest)

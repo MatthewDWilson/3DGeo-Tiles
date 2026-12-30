@@ -48,11 +48,14 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   walls:
     fit: true
     party_tol_m: 0.5           # footprints this close share a wall
-    party_reach_m: 0.75        # a wall triangle this close to a shared outline is plain
+    party_reach_m: 0.75        # a wall this close to a shared outline is shared there
+    party_bay_share: 0.25      # a bay with at least this share of it shared has no window
     face_angle_deg: 2.0        # wall triangles in one face: direction within this ...
     face_offset_m: 0.25        # ... and plane offset within this
     min_bay_share: 0.5         # faces shorter than this share of a bay are plain
+    min_eaves_share: 0.6       # faces lower than this share of a storey don't set the eaves
     vertical_max_nz: 0.3       # |normal z| above this is not a wall
+    top_fit_share: 0.65        # with a style pack: a cut top window is fitted into this share of a storey or more
   roofer_version: 1.0.0
   roofer_sha256: 85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1
   # Footprints the LiDAR does not confirm (ADR 0016 item 14, ADR 0042, #54):
@@ -216,7 +219,7 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
       1: {res_m: 8.0, geometric_error: 100}
       2: {res_m: 4.0, geometric_error: 40}
   # Instanced detail trees (ADR 0082, 0086; off): below every L3 cell, or the listed ones,
-  # models from models_dir (scripts/spike_instancing). Not part of any default product.
+  # models from the plant library. Not part of any default product.
   # ADR 0104: which trees are deciduous, where the style has a season block. In order: a
   # drawn taxon's leaf habit, a species area's deciduous_share, the Copernicus forest
   # type (for trees of its leaf type; mixed and unknown say nothing), the style's share.
@@ -244,8 +247,10 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
       version: null       # null: the code's LIBRARY_VERSION
     embed: false          # true: models in every tile (comparison)
     only: null            # one model for every tree (comparison screenshots)
+    # null: the library fetched with `3dgeo-tiles fetch-library` (ADR 0149). For work on
+    # the library itself, name your own folders; then textures_dir null: generated cards.
     models_dir: null
-    textures_dir: null    # photo textures (make_textures.py, ADR 0088); null: generated
+    textures_dir: null
 
 # Not fingerprinted: how a run executes, never what it produces.
 runtime:
@@ -278,6 +283,9 @@ prepare:            # plan §6.2
 
 features:           # plan §6.3
   min_building_area_m2: 4.0
+  # Roads, paths and railways are left out where the map flags them as abandoned, not
+  # built yet or inside a building (ADR 0152). A disused railway is drawn. [] draws all.
+  leave_out_route_flags: [is_abandoned, is_indoor, is_under_construction]
 
 tiles:              # plan §5.6
   gpkg: false         # also write metadata/features.gpkg (build --gpkg)

@@ -67,6 +67,9 @@
    - **L1 tiles** carry roofer's LoD1.2 block where there is one, else our LOD1 block.
    - **Zero-area surfaces are skipped, not fatal.** A collapsed roofer surface adds nothing to the mesh. Before this change, 33 buildings in the AOI lost LoD2.2 to one such surface.
    - **The converter's own check:** each surface's earcut triangles must reproduce the surface's Newell area within 1%. Otherwise the LoD is rejected (non-planar or self-intersecting rings).
+     - **Amended 30 December 2026 (rounding).** The Newell area was summed about the map origin. At coordinates of millions of metres that rounds to a few cm², so a sliver of about that size failed the 1% test although its triangles were right, and the building fell to one block at one height (LoD1.2). The area is now taken about the ring's first vertex. The 1% limit is unchanged.
+     - **Effect,** by converting roofer's cached output again: of the models this check rejected, those that now pass are Auckland 573 of 665, Zurich 56 of 100 (without the official models), Christchurch 26 of 44, Tucson 18 of 38, Basel tripoint 3 of 7 and Luxembourg 0 of 13. The other 191 have a real mismatch and are still rejected.
+     - **Measured at Zurich** (built without the official models, scored against them): on the same roofer output the fix recovers 55 or 56 models in each of four builds. The 65 buildings that went from one block to a detailed roof between the builds before and after have a mean roof error of 1.19 m, down from 4.03 m. Another 24 official buildings went the other way (1.11 to 3.14 m) through roofer's own variation (see 7). Over all 4,805 matched buildings, weighted by area, the error falls from 1.33 to 1.17 m.
 7. **roofer 1.0.0 is not bit-reproducible, and buildings are compared within tolerance (plan §7 allows this).**
    - **What varies:**
      - with `-j 4`, two runs on the same inputs differ;
@@ -78,6 +81,7 @@
      - 1 of 4 785 buildings changed LOD (LoD1 ↔ LoD2.2, on the converter's area check);
      - 7 roof heights differ by more than 2 mm, at most 0.14 m;
      - the LoD2.2 share was 96.11% and 96.13%.
+   - **Zurich, four builds (added 30 December 2026):** none of the 25 batch files is identical between any two builds. The area check then passes a model in one build and rejects it in the other for 20 to 31 of 4,764 buildings, so their level of detail changes. These are real mismatches, not rounding. A dense old town with large buildings is affected more than Kaiapoi.
    - **Response:**
      - **Threads:** roofer runs single-threaded per batch (`-j 1`), with batches in parallel. That does not make it reproducible, but it cannot depend on a runtime setting. Its speed is no worse: 60 s against 130 s for 2 batches × `-j 4`.
      - **Timings:** `rf_t_run` is not stored.
@@ -139,3 +143,31 @@
   - 8 were `lod11_fallback`;
   - 31 were standard but had no geometry.
   - All of these use our LOD1, with heights from class-6 P70 (112) or the DSM (265).
+
+## Amendment (30 December 2026): the height of a plain block must fit its footprint (#335)
+
+**The fault:** a plain block took the P70 of the building points however little of the footprint they covered. Points on a small tall part, or on a taller neighbour, then gave the whole block that height.
+
+**The rule** is in [METHODS.md](../METHODS.md), section 5.4: the points and the DSM are combined into one height per square metre, and a P70 that less than 30% of the footprint reaches is replaced by the P70 of the combined heights. The 30% follows from the P70 itself. Limits of 40% and 50% gave nearly the same scores. If the combined height is under 2 m, too low for a building, nothing changes.
+
+**Scores** against the official 3D buildings, which the rule does not use. Plain blocks with a height from LiDAR points, where an official roof covers at least 60% of the block:
+
+| | Zurich, before | Zurich, after | Luxembourg, before | Luxembourg, after |
+|---|---|---|---|---|
+| Blocks compared | 123 | 123 | 114 | 114 |
+| Mean height error (m) | 3.09 | 2.06 | 2.15 | 1.37 |
+| The same, weighted by footprint area (m) | 3.40 | 3.78 | 5.90 | 2.52 |
+| More than 3 m too tall | 27 | 11 | 12 | 7 |
+| More than 3 m too low | 7 | 8 | 2 | 2 |
+
+**Considered and rejected:**
+- **The DSM alone:** it is wrong where Luxembourg has glass canopies and dark slate roofs, and makes 7 blocks there more than 3 m too low instead of 2.
+- **A least share of the footprint covered by points:** it leaves 14 blocks too tall at Zurich, and it has a limit to choose.
+- **A lower floor than 2 m:** 1 m scores a little better (1.86 and 1.27 m), but it flattens real buildings that are newer than the LiDAR, such as a house at Kaiapoi from 3.4 to 1.1 m. The scores miss that harm, because the official models have no match for most of them.
+- **Dropping the blocks under the floor:** 34 at Zurich, Luxembourg and Kaiapoi. In aerial photos of 31 of them, about half have no building, and the rest are newer than the LiDAR. They keep their old height, and the QA counts them.
+
+**Limit: buildings under construction at the survey.** At the two sites the error falls by more than 0.5 m for 25 blocks and rises by more than 0.5 m for 4.
+- All 4 are building sites at Zurich, with cranes and open foundations in the aerial photo; two of them cover 8,100 m² together. The official models show the finished buildings.
+- Their old heights came from cranes and machinery and were nearer the finished height by chance. The new ones match the LiDAR and the photo.
+- These four are why the area-weighted error rises at Zurich. Without them it falls from 2.93 to 2.05 m.
+- The remedy is newer LiDAR or a planned height, not this rule.

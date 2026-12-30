@@ -2,6 +2,176 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.274.0] — 2026-12-30
+- **North American products sit at their true place on the globe** (ADR 0153 §4; #347; the owner approved the fix on 29 December 2026). GEOID18 and CGG2013n83 give heights above the NAD83 ellipsoid, which PROJ treats as the same as WGS 84. NAD83's ellipsoid is not centred on the Earth, so products were about 1 m too high: 1.13 m at Burlington, 0.92 m at Tucson, 0.40 m in Oregon, 1.11 m at Ottawa. The anchor now takes off PROJ's NAD83(2011) to ITRF2014 step at epoch 2010.0, which moves each product's root transform; nothing inside a tile changes (below 0.2 mm across a kilometre). The manifest's `anchor` gains `ellipsoid_step_m` where the step applies. Other regions have no step and don't change.
+- The step and the EGM2008-to-region height offset move from `scripts/evaluate/score_terrain.py` into `crs.py` (`ellipsoid_step`, `height_offset`, `EGM2008_GRID`), for the GEDTM30 ground (V3) to use; the script imports them.
+
+## [0.273.0] — 2026-12-30
+
+### Added
+- **Species from land cover: the mix tables and vegetation steps 5 and 6 (ADR 0151 step 3, part 2; PR #376).** Everything runs behind `vegetation.species_from_land`, which stays off by default.
+  - **Mix tables** (`vegetation/mixes/`): one YAML file per ecoregion, country or biome. Each row covers one land class and origin (native or planted), with an optional leaf type and realm, and gives tree genera with weights and a `low` list of low plants. Lookup goes ecoregion, then country, then biome, with mangrove land falling back to biome 14. Shipped: biomes 1, 4, 5, 6, 7, 8, 12, 13 and 14, as reviewed estimates. The low-plant lists are flora's. Grassland lists apply only where the origin is native, and closed forest in biomes 8 and 12 has none yet. Biomes 4 and 8 Australasia lean on New Zealand until the New Zealand ecoregion files arrive with LCDB.
+  - **Land-map reader** (`landcover/reader.py`): the land properties, ecoregion and biome at a point, and an ecoregion's realm.
+  - **`landcover` stage** (algorithm 3): it also writes the site record `landcover_site.json` (the map's and ecoregions' sha256 and the country). Vegetation reads it as a side table (ADR 0134).
+  - **`vegetation` stage, switch on:** a tree with no user weights draws its taxon from the mix for its land and origin. Water counts as wetland and cropland as grassland. Street, garden and park trees, and trees on land with no mix, keep the style's weights or the generic draw. QA gains `species_from_land`: the source shares, the mixes used, `no_shape_match` and the country, or a `skipped` note when there is no land map.
+  - **ADR 0151 §8** records the details settled in the code.
+- **What re-runs:** `landcover` runs once on each site's next build and, with the switch off, still reads and writes nothing. With the switch off, every content stage's fingerprint is unchanged (checked at Kaiapoi against main), so nothing downstream rebuilds and product ids don't change.
+- **Checks:** Kaiapoi with the switch on passed QA, and 114 of its 291 trees (39%) took species from land cover: Kunzea, Leptospermum, Salix, Pinus, Podocarpus and Eucalyptus.
+
+## [0.272.1] — 2026-12-30
+- **Docs: the v1.0 plan records the owner's answers of 30 December** (hub #65): the open question for the OpenStreetMap Foundation with the interim advice (§4), building parts parked (V2b), and the five answers in §8.
+
+## [0.272.0] — 2026-12-30
+
+### Added
+- **`pixi run fetch-library`** (ADR 0149, V3f b; PR #373): one command downloads the plant library that builds with detailed trees or the season slider need, from the 3DGeo-Flora release pinned in `flora.lock.json` (1.45.0), and checks every file. No zip to unpack and no config to edit. `models_dir` and `textures_dir` still work for your own folders.
+
+### Changed
+- **Builds with detailed trees** and no `models_dir` in the config use the fetched library, and stop with the command to run if it is missing or damaged. They draw the library's photo textures for grass tufts too. Default products don't change.
+- **Photo credits** in those products use each source's own full wording.
+
+## [0.271.0] — 2026-12-30
+
+### Added
+- **The ecoregion source, RESOLVE Ecoregions 2017 (ADR 0151 step 3, part 1 of 2; PR #366).** The species mixes that come next are keyed by ecoregion, then country, then biome.
+  - **Source:** `resolve.ecoregions_2017` (`config/sources/defaults.yml`), with a new role `ecoregion`: 846 ecoregions in 14 biomes, CC BY 4.0 (Dinerstein et al. 2017, *BioScience* 67(6), doi:10.1093/biosci/bix014). One 149 MB zip, fetched over `http_file` and cached. It is `required: false` and in no profile yet.
+  - **Credit:** the role is credited with the vegetation layer, and `licences.py` has the short credit "RESOLVE Ecoregions 2017 (Dinerstein et al.)".
+  - **The `landcover` stage**, when `vegetation.species_from_land` is on and the source is locked: it reads the ecoregions meeting the AOI by bounding box, clips them to the frame and merges each one's parts. It writes them to `landcover_ecoregions.geojson` and lists them in `landcover_qa.json`, each with its biome and share of the frame. Without the source, QA notes "mixes by country only". New module `landcover/ecoregion.py`.
+  - **[verify] done:** the URL, size, date, sha256, CRS and fields are recorded in `docs/STATUS.md` (M12), and ADR 0151's [verify] sentence is replaced.
+- **What re-runs:** the `landcover` stage's algorithm version goes from 1 to 2, so it re-runs once on each site's next build. With the switch off, as at every site today, that run reads and writes nothing. No stage has `landcover` upstream yet, so nothing downstream rebuilds, and product ids don't change. The only visible difference is the new `landcover` fingerprint in each product's `qa/stages.json`. Output format unchanged.
+- **Checks:** a Kaiapoi sample with the switch on passed QA. It found ecoregion 190 (Canterbury-Otago tussock grasslands, biome 8) at share 1.0, and its `ATTRIBUTION.md` credits RESOLVE. Bounding-box reads gave Tapajós 476 and 507 (biome 1) and Franz Josef 180 (biome 4) and 194 (biome 10).
+
+## [0.270.6] — 2026-12-30
+
+### Changed
+- **The automatic tests run in two jobs side by side (ADR 0056 amendment; PR #369).** No product changes.
+  - The single job ran lint, unit tests and integration tests one after the other. It took 17 to 30 minutes, and one run was cancelled at the old 30-minute limit.
+  - They are now `lint + unit tests (ubuntu-latest)` and `integration tests + doctor (ubuntu-latest)`, which took 10 and 8 minutes in the first run. No test is dropped, and each job has a 45-minute limit.
+  - The merge gate is still every check green. With the viewer suite that is three checks.
+
+## [0.270.5] — 2026-12-30
+
+- Docs: interim advice on your own data files (#371), at the owner's request. Until the OSM Foundation answers, add only open data, or leave out OpenStreetMap; `licences.md` says how, with the steps tested on the Kaiapoi sample.
+
+## [0.270.4] — 2026-12-30
+
+### Removed
+- **The GUTI add-in** (#370; the owner, hub #65). `scripts/guti_species_areas.py`, `vegetation/guti.py` and their test are gone. They read a GUTI spreadsheet that a user downloaded, and no default build, profile or config used them. ADR 0105 §5 is amended with the reason: the open species priors (ADR 0113) do the same job from openly licensed inventories. GUTI stays cited as a paper, since its source lists gave the 480 city names behind the GBIF, OSM and TreeGOER layers. No part of the pipeline reads GUTI's data. The licence gate for a user's own non-commercial file is unchanged. No output changes.
+
+## [0.270.3] — 2026-12-30
+
+### Changed
+- **Documentation only: ADR 0154, building parts, parked** (#358, v1.0 plan item V2 b). The spike's counts at every built site and at Musina, why reading Overture's `building_part` records would change little at the v1.0 sites, and the condition for adding them later: parts are extra geometry inside the same building feature. The owner parked the decision (hub #65, 30 December 2026). No code or product changes.
+
+## [0.270.2] — 2026-12-30
+- **Draft land-cover mappings for the United States and Canada (ADR 0151, V1 plan V3s; PR #353).** `usgs.nlcd_2021.yml` (NLCD 2021, all 20 classes) and `nrcan.land_cover_2020.yml` (NRCan 2020 Land Cover of Canada, all 15 classes), both `status: draft`, so they are read only with `--landcover-drafts`; no build changes. Only what a class's definition states is set: NLCD forests set the leaf habit, Canada's needleleaf and broadleaf forests the leaf type; `origin` is native for NLCD 71 and 72 and planted for 81, and unknown elsewhere. A new test loads every shipped mapping and pins the NLCD origin values.
+
+## [0.270.1] — 2026-12-30
+- **The stored validator report is short:** `qa/validator-report.json` keeps every error and warning with its full tree, and replaces the info-only branches with a count of each info message (`infoMessages`). The validator repeats each info per tile, so the report was 2.8 MB at Kaiapoi and 27 MB with seasons; it is now under 1 KB there. The error, warning and info totals are unchanged, and the QA report reads only those.
+- **Zero-area triangles get a defined normal in quantized tiles:** their normal (NaN) is written as 0 explicitly. It was written as 0 before by an undefined cast, which logged `invalid value encountered in cast`; the bytes are unchanged.
+
+## [0.270.0] — 2026-12-30
+
+### Changed
+- **Detailed roofs no longer rejected for rounding (ADR 0016 amendment; #359, PR #360).** Default products change at sites with LiDAR, mostly for large city buildings, which were drawn as one flat block (LoD1.2).
+  - The check that a roof surface's triangles match its area to 1% took the area from full map coordinates, where rounding is a few cm². It now takes it near the surface itself. The 1% limit is unchanged.
+  - Of the models the check had rejected, those that now pass are Auckland 573 of 665, Zurich 56 of 100 (built without the official models), Christchurch 26 of 44, Tucson 18 of 38 and Basel tripoint 3 of 7. The rest have a real mismatch and stay blocks.
+  - In a Zurich test build without the official models, the 65 buildings that went from a block to a detailed roof have a mean roof error of 1.19 m, down from 4.03 m.
+  - The buildings stage's algorithm version is 31, so its cached results are rebuilt.
+
+## [0.269.0] — 2026-12-30
+
+### Added
+- **Wetland plants for New Zealand** (v1.0 plan, V3s; ADR 0151 section 5; PR #356): raupō, with and without its brown spikes, kuawa, pūrei, wīwī and oioi, in tree library 1.45.0. The owner approved them on hub #65 (29 December 2026). Nothing places them yet, so products are unchanged until the land-cover mixes use them.
+
+## [0.268.1] — 2026-12-30
+- **CI: the "lint + tests" job may run for 45 minutes** (was 30). On pull requests it took 28 min 34 s (#345), 29 min 34 s (#355) and 30 min 2 s (#365, cancelled at the limit after every step had passed); on `main` it takes 20 to 22 minutes. The viewer job keeps 30 minutes.
+
+## [0.268.0] — 2026-12-30
+
+### Changed
+- **Plain block buildings no taller than their footprint supports (ADR 0016 amendment; #335, PR #350).** Default products change at sites with LiDAR, for buildings drawn as a plain block (LoD1).
+  - Where less than 30% of the footprint reaches the height of the LiDAR's building points, the block takes its height from the whole footprint: the building points, and the surface model where there are none. Such a height is recorded as `dsm`.
+  - It keeps the old height where the new one would be under 2 m, because such a building is probably newer than the LiDAR.
+  - Against the official models (test builds without them), the mean height error of plain blocks falls from 3.94 to 2.96 m at Zurich and from 2.01 to 1.11 m at Luxembourg. Among the blocks with a height from LiDAR points, weighted by area, Zurich's error rises from 3.40 to 3.78 m, because of four building sites (without them it falls from 2.93 to 2.05 m).
+  - `buildings_qa.json` gains the block `lod1_reach`. The buildings stage's algorithm version is 30, so its cached results are rebuilt.
+
+## [0.267.1] — 2026-12-30
+
+- **Zenodo draft texts, and the ground error without LiDAR** (documentation only). `docs/ZENODO.md` has draft texts for the software and example-product records of version 1.0 (V9), with placeholders for the authors, the statement on the use of AI and the DOIs. `docs/ADD-A-LOCATION.md` gives the ground error under forest from ten sites, in place of two, and points to the shipped Emmendingen profile.
+
+## [0.267.0] — 2026-12-30
+
+- **Texture credits with the source's title and its own wording** (ADR 0150 part 1; tree library 1.44.0): each product's `attribution.json` asset entries gain `title` and `credit`, and `ATTRIBUTION.md` credits each photo or print texture as "title (link), credit, licence". CC BY 2.0 and 3.0, the licences of about a hundred of the textures, ask for the work's title where one is given; products gave only the author's short name and the link. Credits are now as the source words them, e.g. iNaturalist's "(c) Name, some rights reserved (CC BY)", or a herbarium's line with its specimen number.
+  - `scripts/spike_instancing/make_textures.py` writes `title` and `credit` into `textures.json`. The texture images are byte-identical, so `library.lock` changes only its version.
+  - Every vegetation product rebuilds, because `textures.json` is in the vegetation and groundcover fingerprints. The new keys are additive and the credits are free text, so the output format is otherwise unchanged.
+  - Until the next 3DGeo-Flora release, a 1.42.0 download still builds, with the old credit lines.
+
+## [0.266.1] — 2026-12-30
+
+- **Terrain without LiDAR scored at ten forests and five cities (v1.0 plan, V5b; PR #351).** Scripts, region files and documentation only; no product changes.
+  - `scripts/evaluate/score_terrain.py` leaves buildings out, reads compound coordinate systems, and includes the height step between NAD83 and the global system. `forest_terrain_rules.py` is the script behind the forest comparison.
+  - New regions for three forest sites: `no-utm32` (Nordmarka), `us-utm10` (H.J. Andrews) and `my-utm50` (Sabah).
+  - ADR 0097 records the owner's decision that the ground without LiDAR comes from one source: the rule that took the lower of two models under tall trees is not adopted. METHODS keeps the comparison as evidence.
+
+## [0.266.0] — 2026-12-30
+
+### Changed
+- **Windows on shared walls, and storeys fitted too low (ADR 0078 and ADR 0146 amendments; PR #338).** Default products change where buildings have facade textures.
+  - **Shared walls:** the part of a wall that a neighbour covers has no windows, in whole window bays. Before, each wall triangle was judged by its centre, so windows were cut on the diagonal, and a neighbour's corner could remove a window.
+  - **Thin storeys:** a low step or wall no longer sets the storey height of the whole building, which drew its windows as stripes.
+  - **Wall tops, only with a style pack (`gable_plain`):** a window that the top of a wall would cut is fitted to the wall, or left out where there is no room.
+  - The buildings stage's fingerprint gains `WALLS_VERSION`, and `buildings_qa.json` gains the block `plain_walls`. Nothing changes in the feature table.
+
+## [0.265.0] — 2026-12-30
+
+### Changed
+- **Porches, fences and door colours (ADR 0143 amendment; review on #327).** A porch keeps out of the carriageway as well as other buildings (`PORCH_VERSION` 7). The buildings stage writes the footprints of the porches it draws to `_porches.parquet` (only when it draws one; not part of the product), and the barriers stage leaves out the piece of each fence, hedge or wall line inside a footprint, with the QA block `porch_gaps`; a product without porches keeps its barriers. A door less than 15 (CIE76) from its wall as drawn takes the next clear colour of its own palette, with no random draw (`DOOR_VERSION` 6); this changes about 14% of door colours in the default style too. Kaiapoi, Canterbury pack: doors close to their wall 573 to 2 of 4,642; 96 fence lines cut, 213 m; 4 porches that stood in a road are left out.
+
+## [0.264.4] — 2026-12-30
+
+- **Licence pages** (V9 of the v1.0 plan; documentation only). `docs/licences.md` explains the overall licence that every product now states, and what it lets you do. `docs/PRODUCTS.md` describes the new licence, version and commit fields. The Global Urban Tree Inventory is cited as a paper that helped to find sources; the credit goes to the city tree inventories used. The pages on product IDs say that a new commit gives a new ID.
+
+## [0.264.3] — 2026-12-30
+
+### Added
+- **Release files for 3DGeo-Flora** (ADR 0149 section 1, with an amendment; v1.0 plan, V3f; PR #354): `scripts/library_release.py` packs the plant library as one zip per model, one file per texture, `library-lock.json` and `ATTRIBUTION.md`, for exported and generated models alike. With `--previous` it packs only what changed, and fails if a model changed but its version didn't. `--check` compares the generated models here with a published lock. Products are unchanged.
+
+## [0.264.2] — 2026-12-30
+- **Fix: `product_id` in the root `tileset.json`** named the stage's temporary folder (`.partial-<id>`), not the product (found by the docs agent). It now matches the product folder and `latest.json`; an integration test checks it. **Fix: the one-line `credits`** named a user file by its ID prefix ("user"); it now uses the file's title, as `ATTRIBUTION.md` does.
+
+## [0.264.1] — 2026-12-30
+
+- **Contributor guide and release checklist** (V9 of the v1.0 plan; documentation only). `CONTRIBUTING.md` covers setting up, the checks to run, what a pull request needs, and the licence your contribution comes under. `docs/RELEASING.md` lists the steps of a release. `EXTENDING.md` links to the guide for the general rules, and `VERSIONING.md` says that every version gets a GitHub release.
+
+## [0.264.0] — 2026-12-30
+- **Every product states its licence, credits, software version and commit** (ADR 0150 part 1, V5a; output contract, owner approved 29 December 2026). The root `tileset.json` `asset.extras` gains `licence`, `credits`, `software_version`, `software_commit` and `product_id`. The manifest gains `licence` (with the source IDs that set it), `software_version` and `software_commit`. `attribution.json` and `ATTRIBUTION.md` state the licence.
+  - **The licence is worked out from the sources used:** `ODbL-1.0` when any is OpenStreetMap or Overture; the least permissive of CC0, public domain and CC BY 4.0 when all are among those; otherwise `LicenseRef-see-sources`.
+  - **A restricted source (ADR 0105) with ODbL data:** share-alike or no-derivatives terms make the product `LicenseRef-private-use-only`. Non-commercial terms are stated beside ODbL, for example `ODbL-1.0 AND CC-BY-NC-4.0`; how the two combine for the feature table is still to be confirmed with the OSMF Licensing Working Group. Until now the documentation said such a product could be shared on non-commercial terms.
+  - **The commit** comes from git, or from `$THREEDGEO_SOFTWARE_COMMIT` for packaged installs. It is in the tiles stage's fingerprint, so every new commit gives a new product ID; only that last, sub-second stage re-runs.
+
+## [0.263.1] — 2026-12-30
+
+- **Model versions and credits in the tree catalogue** (V1 plan, ADR 0149): every entry in `vegetation/library/catalogue.json` (419 models) now has `version`, the model's own SemVer (1.0.0 for all to start), and `credit`, who to credit. EZ-Tree models read "3DGeo-Flora contributors; geometry generated with EZ-Tree (MIT); notice kept", generated models "3DGeo-Flora contributors", and the jacaranda credits Poly Haven (Rico Cilliers, CC0). A unit test checks that every entry has both.
+  - No change to the models, the lock or the output format.
+
+## [0.263.0] — 2026-12-30
+
+- **Kānuka and mānuka** (V1 plan, V3s): three generated tree models for New Zealand's native scrub, tree library 1.43.0. The owner approved them on hub #65 (29 December 2026), with flowers at most 1.5 times life size.
+  - `kanuka` for *Kunzea* from 6.5 m, `kanuka_young` below that, and `manuka` for *Leptospermum scoparium*, which also stands in for the other tea trees instead of the generic multistem.
+  - White flowers in season with the season slider: phenology profiles 1.9.0 add `kunzea` and `leptospermum`, dated from flowering observations in New Zealand on iNaturalist.
+  - No change to the output format.
+
+## [0.262.1] — 2026-12-30
+
+### Added
+- **One digest for each library model** (ADR 0149 section 1, with an amendment; v1.0 plan, V3f; PR #343): `model_sha256` in `vegetation/library_digest.py` covers a model's files, the textures it draws with and its catalogue fields that change what is drawn. `write_generated` writes a model made in code in the layout of the exported ones, so that both kinds can be released and checked the same way. Nothing uses it yet, so products are unchanged.
+
+## [0.262.0] — 2026-12-30
+
+### Changed
+- **Route flags (ADR 0152; v1.0 plan, gap 4; PR #341).** Roads, paths and railways that Overture flags as abandoned, under construction or indoor are left out in the features stage, so every later stage sees the same roads. A segment flagged at one end keeps its built part under the same feature ID; one flagged only in its middle is kept whole and counted; a disused railway is drawn and counted. New setting `features.leave_out_route_flags` (an empty list draws everything) and QA block `route_flags` in the features stage result. The features stage's algorithm version is 8, so every site rebuilds from features once. Kaiapoi: 13 of 1,196 segments touched, 833 m of 206.9 km left out. The OpenStreetMap coverage list's entries for these tags are updated.
+
 ## [0.261.6] — 2026-12-30
 - **Luxembourg building styles checked against photographs** (V1 plan, styles; building style library 0.46.3): the three Luxembourg regional packs and the national looks they share were checked against 120 Wikimedia Commons photos, 40 a region. Render adds yellow ochre and pink or salmon across the country, the Minett's rows add coral, tan and oxblood, brick reads more orange and sandstone yellower. Slate roofs are unchanged. Palettes only; notes in `docs/reference/building-styles/photos/LUX-*.md`, and the freeze record shows the three packs as checked.
 

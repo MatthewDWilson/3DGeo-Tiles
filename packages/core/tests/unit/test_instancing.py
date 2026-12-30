@@ -415,8 +415,10 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "conifer2_models.py",
         "dryland_models.py",
         "pandanus_models.py",
+        "kunzea_models.py",
         "malaysia_models.py",
         "grass_models.py",
+        "wetland_models.py",
         "shrub_models.py",
     }
     # ADR 0095: the far season codes re-run seasonal products only
@@ -449,6 +451,57 @@ def test_photo_textures_are_credited_in_the_product_attribution(tmp_path: Path) 
     assert md.startswith(plain.rstrip("\n"))
     assert "## Tree library textures" in md and "A. Person; CC BY 4.0" in md
     assert "https://example.org/file" in md
+
+
+def test_texture_credits_carry_the_source_title_and_credit(tmp_path: Path) -> None:
+    """ADR 0150 part 1: a texture record with the source's ``title`` and ``credit`` is
+    credited as "title (link), credit, licence" (CC BY 2.0 and 3.0 ask for the title);
+    records without them keep the older line."""
+    from three_dgeo_tiles.tiles.stage import attribution_md
+
+    d = _photo_dir(tmp_path)
+    doc = json.loads((d / "textures.json").read_text())
+    full = "(c) A. Person, some rights reserved (CC BY)"
+    doc["textures"]["bark_pine.png"] |= {"title": "Pine bark.jpg", "credit": full}
+    (d / "textures.json").write_text(json.dumps(doc))
+    credits = inst.texture_credits(inst.texture_files(d))
+    assert credits[0]["title"] == "Pine bark.jpg" and credits[0]["credit"] == full
+    md = attribution_md({"sources": [], "assets": credits})
+    assert f"[Pine bark.jpg](https://example.org/file), {full}, CC BY 4.0." in md
+    older = inst.texture_credits(inst.texture_files(_photo_dir(tmp_path / "b")))
+    assert "title" not in older[0] and "credit" not in older[0]
+
+
+def test_make_textures_words_each_credit_as_its_source_does() -> None:
+    """make_textures.credit_of over every texture source: the source's own attribution
+    where it names the author, the author before a bare rights phrase, else the author;
+    every credit names its author and every source has a title."""
+    import importlib.util
+    import sys
+
+    root = Path(__file__).resolve().parents[4] / "scripts" / "spike_instancing"
+    spec = importlib.util.spec_from_file_location("make_textures", root / "make_textures.py")
+    assert spec and spec.loader
+    mt = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(root))  # make_textures imports blossom_cards beside it
+    try:
+        spec.loader.exec_module(mt)
+    finally:
+        sys.path.remove(str(root))
+    assert mt.credit_of({"author": "S. More", "attribution": "no rights reserved (CC0)"}) == (
+        "S. More, no rights reserved (CC0)"
+    )
+    inat = "(c) C. Young, some rights reserved (CC BY)"
+    assert mt.credit_of({"author": "C. Young (iNaturalist cy)", "attribution": inat}) == inat
+    herb = "Herbarium X, specimen N1 (CC BY 4.0)"
+    assert mt.credit_of({"author": "Herbarium X (Garden Y)", "attribution": herb}) == herb
+    assert mt.credit_of({"author": "A. Person"}) == "A. Person"
+    sources = json.loads((root / "texture_sources.json").read_text(encoding="utf-8"))
+    for t in sources["textures"]:
+        assert t["title"].strip(), t["file"]
+        credit = mt.credit_of(t)
+        name = t["author"].split(" (")[0]
+        assert name in credit or credit.startswith("(c)"), (t["file"], credit)
 
 
 def test_detail_models_are_data() -> None:
@@ -1353,7 +1406,11 @@ def test_flower_needs_its_part_and_a_blossom_window(tmp_path: Path) -> None:
     assert grass <= inst.FLOWER_KINDS
     profiles = inst.flower_profiles()
     assert profiles["cassia_fistula"] == "cassia-fistula"
-    small = {k: v for k, v in profiles.items() if k != "cassia_fistula"}
+    # kānuka's and mānuka's white flowers (library 1.43.0), then the small plants
+    assert profiles["kanuka"] == profiles["kanuka_young"] == "kunzea"
+    assert profiles["manuka"] == "leptospermum"
+    trees = {"cassia_fistula", "kanuka", "kanuka_young", "manuka"}
+    small = {k: v for k, v in profiles.items() if k not in trees}
     assert all(v.startswith(("grass-", "shrub-")) for v in small.values())
     flower_mats = {k for k in inst.MATERIALS if k.startswith(inst.FLOWER_PREFIX)}
     assert flower_mats == {inst.FLOWER_PREFIX + k for k in shipped}
