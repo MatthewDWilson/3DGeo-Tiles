@@ -1,0 +1,153 @@
+{
+ "name": "dunedin_station",
+ "title": "Dunedin Railway Station",
+ "city": "Dunedin",
+ "country": "NZL",
+ "completed": 1906,
+ "ids": {
+  "osm": [
+   "w88748723"
+  ],
+  "wikidata": "Q800694",
+  "overture": []
+ },
+ "anchor": {
+  "lon": 170.5084812,
+  "lat": -45.8755492,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1406645.652,
+  "northing": 4916760.983,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.3,
+  "height_reference": "NZVD2016; the lowest ground beside the walls, rounded: the platform. The street side is at about 2.8 m",
+  "method": "The axis of the clock tower, from its walls, cornices, dome and pole in the LiDAR points"
+ },
+ "height_m": 41.4,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Dunedin and Mosgiel, Otago, New Zealand 2021 LiDAR (NZ21_Dunedin), tile CL2_CE17_2021_1000_3023",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand (2022); collected by AAM, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G91J97ZM",
+   "date": "2021-06-24",
+   "used_for": "position, direction, outline, roofs, parapets, balcony, porch, tower, turret and cupolas"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin Train Station.jpg",
+   "author": "Gah4",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_Train_Station.jpg",
+   "date": "2016-12-20",
+   "used_for": "the whole street front: spacing of arches, windows and dormers",
+   "sha1": "ce8c8eb748bbc1c36285ddd8eafb47bb44866f43"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin Railway Station - 2013.04 - panoramio.jpg",
+   "author": "rheins",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_Railway_Station_-_2013.04_-_panoramio.jpg",
+   "date": "2013-04-07",
+   "used_for": "the whole from the west: arcade, porch, tower, colours",
+   "sha1": "f713e2a64880c1fe2d5031d7ad2d2b3281cc1503"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin Railway Station 5 (30689355353).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_Railway_Station_5_(30689355353).jpg",
+   "date": "2016-11-19",
+   "used_for": "the central gable, the large cupola and a dormer",
+   "sha1": "5086cc8590ac9312d12a4ed156b47df0fee5b0a0"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin Railway Station NZ (8111919692).jpg",
+   "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_Railway_Station_NZ_(8111919692).jpg",
+   "date": "2008-09-23",
+   "used_for": "the south end, the rounded bay and two clocks",
+   "sha1": "cf29683979b98881a30e4d6a56a38c057bc62513"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin railway station - panoramio.jpg",
+   "author": "jokertrekker",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_railway_station_-_panoramio.jpg",
+   "date": "2009-01-25",
+   "used_for": "the corner turret and the north wing",
+   "sha1": "0a4ab983fff42e63f433a769c7a3a9d5e8122f79"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin Railway Station 2 (31460674466).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_Railway_Station_2_(31460674466).jpg",
+   "date": "2016-11-19",
+   "used_for": "the porch, the arcade and the back gable's edge",
+   "sha1": "089567bee70082d4deba200d97b73e2ecd6cf12e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin Railway Station 3 (31351796602).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_Railway_Station_3_(31351796602).jpg",
+   "date": "2016-11-19",
+   "used_for": "the tower: corner stones, clock, upper windows and dome",
+   "sha1": "4fc29ca7dc526a0c8653e2c1abf01bfa69cf0765"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.03 m from all 40,243 LiDAR points on the building, 90% within 0.18 m, and an RMSE of 0.15 m. The model was shaped from the same points, so this isn't an independent test. No older open survey of the station was found to test it against.",
+  "Arches, columns, windows, clocks, dormer fronts and white corner stones: read from photographs, about 0.5 m.",
+  "The least certain parts are the side towards the tracks and the windows of the north wing, which the photographs used hardly show.",
+  "The top 6 m are the flagpole on the dome. The dome itself ends 35.3 m above the anchor."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "George Alexander Troup",
+    "died": 1941,
+    "note": "Architect; won the design competition (Heritage New Zealand, List No. 59)."
+   }
+  ],
+  "design_copyright": "Expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. The later works that Heritage New Zealand lists are strengthening of the tower (1965 and 1969) and refurbishment (from 1995), and it names no change to the outside shape. No designer is named for the carving, the porcelain frieze or the mosaic floor, and none of them is modelled.",
+  "panorama_table": "Not needed, because the design's copyright has expired. New Zealand, Buildings: yes (Wikimedia Commons, Freedom of panorama table, read 31 December 2026).",
+  "heritage_law": "Historic Place Category 1, List No. 59, with its platform and gates (Heritage New Zealand). The listing states no limit on images of the building.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ), by title (the phrases 'Dunedin Railway*' and 'Railway Station', and 'Dunedin' with 'station') and by owner (the phrases 'Dunedin City Council', 'Dunedin Railways', 'Taieri Gorge*' and 'Dunedin Venues*'). No mark that shows the station was found. The pictures of five marks were looked at: 1007855 (words), 1165311 (a curved stroke), 719860 (a train; expired), 1127687 (another building, a stadium) and 231947 (a clock tower that isn't the station's; cancelled). The pictures of the owners' other marks were not all opened, and a picture mark of another owner can't be found by its look. Other countries' registers were not searched.",
+  "other": "Statues, carving, the frieze, signs, lamps and stained glass are not modelled.",
+  "owner_terms": "Owned by Dunedin City Council, whose website couldn't be opened. The operator's terms and privacy pages (dunedinrailwaystation.co.nz, read 31 December 2026) say nothing about images or models of the building; they ban 'recording devices for commercial purposes' on its services and in its controlled areas. Nothing from the website was used.",
+  "archived": "Copies of the photographs' licence details and the trade mark searches, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to Dunedin City Council before the model is released on its own, for example on Zenodo, as a courtesy.",
+   "The station's name and shape are not used in the project's branding, product names, logos or thumbnails."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, to make the model: 'Yes, please do those as identified' (hub #65, 22:16 UTC 30 December 2026). The finished model has not been shown yet.",
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The owner has not seen the pictures yet."
+  ]
+ },
+ "checked": "2026-12-31"
+}

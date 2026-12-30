@@ -187,13 +187,14 @@ class Model:
         tris += [(top, top + k, top + k + 1) for k in range(1, sides - 1)]
         self.add(material, verts, [*tris, *_bands(rows, sides)])
 
-    def placed(self, turn_deg: float, origin: tuple[float, float]) -> Model:
-        """The model with ``origin`` moved to the z axis, and then turned anticlockwise."""
+    def placed(self, turn_deg: float, origin: tuple[float, float], datum: float = 0.0) -> Model:
+        """The model with ``origin`` moved to the z axis, turned anticlockwise, and its
+        heights counted from ``datum``."""
         c, s = math.cos(math.radians(turn_deg)), math.sin(math.radians(turn_deg))
         out = Model(self.name)
         for solid in self.solids:
             x, y = solid.vertices[:, 0] - origin[0], solid.vertices[:, 1] - origin[1]
-            v = np.stack([x * c - y * s, x * s + y * c, solid.vertices[:, 2]], axis=1)
+            v = np.stack([x * c - y * s, x * s + y * c, solid.vertices[:, 2] - datum], axis=1)
             out.solids.append(
                 Solid(solid.material, np.round(v, ROUND_M) + 0.0, solid.triangles, solid.smooth_deg)
             )

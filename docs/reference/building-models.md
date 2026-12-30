@@ -9,6 +9,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Sky Tower | Auckland | 0.32 m ([ADR 0156](../decisions/0156-models-of-single-buildings.md#the-pilot-the-sky-tower)) | 1.27 m | 11,192 | In copyright: opt-in, removed on request |
 | St Patrick's Cathedral | Auckland | 0.17 m | 0.90 m | 6,648 | Mostly out of copyright; one annex may not be: opt-in, removed on request |
 | St Matthew-in-the-City | Auckland | 0.14 m | 0.66 m | 8,916 | Out of copyright |
+| Dunedin Railway Station | Dunedin | 0.15 m | 0.70 m | 13,796 | Out of copyright |
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
 
@@ -53,3 +54,27 @@ Distance from all 21,366 points of the 2024 Auckland LiDAR (CC BY 4.0) on the bu
 - **This isn't an independent test:** the model was shaped from the same points. Against the older 2016 to 2018 survey, a 1 m grid, both shapes have a median difference of 0.06 m on the roofs.
 - **Read from photographs:** windows, doors, buttresses and colours, from nine open photographs, each listed in the record.
 - **Least certain:** the south and east sides, which no open photograph shows from outside.
+
+## Dunedin Railway Station
+
+![Left, a plain grey shape with rough blocks for the towers. Right, the model with its clock tower, arcade, dormers, turret and red roofs](../evidence/building-models/dunedin-station-current-code.jpg)
+
+*From the north-west, across the square. Left: the shape that today's code makes, without colours. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Dunedin isn't one of our sites. For the comparison, we ran the project's roof reconstruction on the station's OpenStreetMap outline. Distance from the points of the 2021 Dunedin LiDAR (CC BY 4.0), in metres, by height above the platform:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| All points on the building | 40,243 | 0.03 | 0.18 | **0.15** | 0.03 | 1.21 | **0.70** |
+| Points inside the outline | 35,347 | 0.03 | 0.17 | 0.15 | 0.02 | 0.84 | 0.62 |
+| of these, balcony and porch, below 8 m | 3,352 | 0.08 | 0.29 | 0.17 | 0.02 | 0.77 | 0.40 |
+| of these, eaves and north wing, 8 to 11.5 m | 5,347 | 0.04 | 0.18 | 0.12 | 0.05 | 0.73 | 0.39 |
+| of these, main roofs, 11.5 to 17 m | 23,885 | 0.02 | 0.12 | 0.12 | 0.02 | 0.50 | 0.46 |
+| of these, cupolas, turret and gable, 17 to 24 m | 1,581 | 0.04 | 0.22 | 0.27 | 0.24 | 2.98 | 1.53 |
+| of these, clock tower, above 24 m | 1,182 | 0.10 | 0.33 | 0.32 | 1.00 | 3.03 | 1.78 |
+
+- **The outline matters:** the model reaches past OpenStreetMap's outline in places, so the first row is harder on today's shape. The second row compares the two fairly.
+- **This isn't an independent test:** the model was shaped from the same points, and no older open survey of the station was found.
+- **Read from photographs:** arches, columns, windows, clocks and colours, from seven open photographs, each listed in the record.
+- **Left out:** the platform and its long canopy, the footbridge, statues, carving and the frieze.
+- **Least certain:** the side towards the tracks, and the windows of the north wing.

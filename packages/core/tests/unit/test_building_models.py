@@ -12,6 +12,7 @@ from three_dgeo_tiles.buildings.models import mesh
 OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.0", "public domain")
 #: A changed shape must be a decision: update this with the model.
 DIGESTS = {
+    "dunedin_station": "807a1ef02f83cd0c",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
     "st_patricks_auckland": "29d05a2c73f5728b",
@@ -104,6 +105,21 @@ def test_st_matthews_matches_its_measurements() -> None:
     assert slate[:, 2].max() == pytest.approx(24.5, abs=0.001)
 
 
+def test_dunedin_station_matches_its_measurements() -> None:
+    """The flagpole stands on the anchor, the main roof's ridge is 15.8 m up, and the
+    building is 125 m long."""
+    m = models.build("dunedin_station")
+    v = np.concatenate([s.vertices for s in m.solids])
+    top = v[v[:, 2] > 41.3]
+    assert np.hypot(*top[:, :2].mean(axis=0)) == pytest.approx(0, abs=0.01)
+    a = np.radians(48.2)
+    along = v[:, 0] * np.cos(a) + v[:, 1] * np.sin(a)
+    assert np.ptp(along) == pytest.approx(124.75, abs=0.01)
+    tile = np.concatenate([s.vertices for s in m.solids if s.material == "tile"])
+    behind = tile[tile[:, 0] * np.cos(a) + tile[:, 1] * np.sin(a) < 1.0]
+    assert behind[:, 2].max() == pytest.approx(18.08 - 2.3, abs=0.001)
+
+
 def test_a_prism_faces_outwards_either_way_round() -> None:
     """The section's direction, the axis and the order of the ends don't matter."""
     square = [(0.0, 0.0), (2.0, 0.0), (2.0, 1.0), (0.0, 1.0)]
@@ -135,6 +151,9 @@ def test_a_placed_model_turns_about_its_new_origin() -> None:
     assert p.solids[0].vertices.mean(axis=0) == pytest.approx((0, 0, 1))
     assert p.solids[1].vertices.mean(axis=0) == pytest.approx((0, 2, 0.5))
     assert all(mesh.volume(s) > 0 for s in p.solids)
+    low = m.placed(90.0, (5.0, 1.0), datum=2.0)
+    for lowered, whole in zip(low.solids, p.solids, strict=True):
+        np.testing.assert_allclose(lowered.vertices, whole.vertices - [0, 0, 2.0])
 
 
 def test_open_edges_finds_a_hole_and_a_flipped_triangle() -> None:
