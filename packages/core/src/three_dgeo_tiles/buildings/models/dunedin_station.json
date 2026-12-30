@@ -123,12 +123,12 @@
     "note": "Architect; won the design competition (Heritage New Zealand, List No. 59)."
    }
   ],
-  "design_copyright": "Expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. The later works that Heritage New Zealand lists are strengthening of the tower (1965 and 1969) and refurbishment (from 1995), and it names no change to the outside shape. No designer is named for the carving, the porcelain frieze or the mosaic floor, and none of them is modelled.",
+  "design_copyright": "Expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. The later works that Heritage New Zealand lists are strengthening of the tower (1965 and 1969) and refurbishment (from 1995), and it names no change to the outside shape. No designer is named for the carving, the porcelain frieze or the mosaic floor, and none of them is modelled. As a check, the model and today's photographs were compared with a photograph from about 1906 (Archives New Zealand, https://commons.wikimedia.org/wiki/File:Dunedin_Railway_Station_c.1887_-c.1915_(10469046003).jpg), taken from the west before the clocks were in. The tower, rounded bay, arcade, porch, gable, dormers and cupolas are the same. A photograph of 1926 (A. P. Godber, https://commons.wikimedia.org/wiki/File:Dunedin_Railway_Station_ATLIB_181929.png) shows the south end and the tower the same too. The first is share-alike, so it was only looked at: no shape was taken from it.",
   "panorama_table": "Not needed, because the design's copyright has expired. New Zealand, Buildings: yes (Wikimedia Commons, Freedom of panorama table, read 31 December 2026).",
   "heritage_law": "Historic Place Category 1, List No. 59, with its platform and gates (Heritage New Zealand). The listing states no limit on images of the building.",
-  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ), by title (the phrases 'Dunedin Railway*' and 'Railway Station', and 'Dunedin' with 'station') and by owner (the phrases 'Dunedin City Council', 'Dunedin Railways', 'Taieri Gorge*' and 'Dunedin Venues*'). No mark that shows the station was found. The pictures of five marks were looked at: 1007855 (words), 1165311 (a curved stroke), 719860 (a train; expired), 1127687 (another building, a stadium) and 231947 (a clock tower that isn't the station's; cancelled). The pictures of the owners' other marks were not all opened, and a picture mark of another owner can't be found by its look. Other countries' registers were not searched.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ), by title (the phrases 'Dunedin Railway*' and 'Railway Station', and 'Dunedin' with 'station') and by owner (the phrases 'Dunedin City Council', 'Dunedin Railways', 'Taieri Gorge*' and 'Dunedin Venues*'). No mark that shows the station was found. The search by owner gave 50 cases, and 10 were opened. Seven are pictures: 1007855 (words), 1165311 (a curved stroke), 719860 (a train; expired), 1127687 and 1127688 (other buildings), and 231947 with 231948 (Dunedin City Council, cancelled: a clock tower in steps, with an arched door at its foot, which doesn't look like the station's). Three are words only. The other 40 have words as titles, none of them about the station; some may also have a picture, which wasn't looked at. A picture mark of another owner can't be found by its look. Other countries' registers were not searched.",
   "other": "Statues, carving, the frieze, signs, lamps and stained glass are not modelled.",
-  "owner_terms": "Owned by Dunedin City Council, whose website couldn't be opened. The operator's terms and privacy pages (dunedinrailwaystation.co.nz, read 31 December 2026) say nothing about images or models of the building; they ban 'recording devices for commercial purposes' on its services and in its controlled areas. Nothing from the website was used.",
+  "owner_terms": "Owned by Dunedin City Council, whose website couldn't be opened. The operator's terms and privacy pages (dunedinrailwaystation.co.nz, read 31 December 2026) say nothing about images or models of the building; they ban 'recording devices for commercial purposes' on its services and in its controlled areas. Nothing from the website was used, and the project took no photographs there.",
   "archived": "Copies of the photographs' licence details and the trade mark searches, read on 31 December 2026, are kept by the docs agent outside the repository."
  },
  "decision": {
@@ -146,7 +146,8 @@
   "second_check": null,
   "open_points": [
    "Second check: pending (styles agent).",
-   "The owner has not seen the pictures yet."
+   "The owner has not seen the pictures yet.",
+   "The terms of the owner, Dunedin City Council, are unread, because its website refused to open. The letter asks about them."
   ]
  },
  "checked": "2026-12-31"
