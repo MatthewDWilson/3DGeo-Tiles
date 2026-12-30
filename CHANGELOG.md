@@ -2,6 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.268.0] — 2026-12-30
+
+### Changed
+- **Plain block buildings no taller than their footprint supports (ADR 0016 amendment; #335, PR #350).** Default products change at sites with LiDAR, for buildings drawn as a plain block (LoD1).
+  - Where less than 30% of the footprint reaches the height of the LiDAR's building points, the block takes its height from the whole footprint: the building points, and the surface model where there are none. Such a height is recorded as `dsm`.
+  - It keeps the old height where the new one would be under 2 m, because such a building is probably newer than the LiDAR.
+  - Against the official models (test builds without them), the mean height error of plain blocks falls from 3.94 to 2.96 m at Zurich and from 2.01 to 1.11 m at Luxembourg. Among the blocks with a height from LiDAR points, weighted by area, Zurich's error rises from 3.40 to 3.78 m, because of four building sites (without them it falls from 2.93 to 2.05 m).
+  - `buildings_qa.json` gains the block `lod1_reach`. The buildings stage's algorithm version is 30, so its cached results are rebuilt.
+
 ## [0.267.1] — 2026-12-30
 
 - **Zenodo draft texts, and the ground error without LiDAR** (documentation only). `docs/ZENODO.md` has draft texts for the software and example-product records of version 1.0 (V9), with placeholders for the authors, the statement on the use of AI and the DOIs. `docs/ADD-A-LOCATION.md` gives the ground error under forest from ten sites, in place of two, and points to the shipped Emmendingen profile.
