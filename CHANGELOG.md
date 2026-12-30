@@ -2,6 +2,22 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.287.0] — 2026-12-31
+
+### Fixed
+- **Buildings under a high bridge no longer become towers** (#381, ADR 0016). LiDAR points on a bridge deck were taken for the roof of a building below it: 72 m tall under the Grande-Duchesse Charlotte bridge at Luxembourg. When the source maps a building below a bridge and its points jump across an empty gap to the deck, the points at the deck are left out and the roof is made again (`buildings.deck_check`). Of 574 buildings near a bridge at five sites it changes three, all at Luxembourg. The buildings stage goes to version 33, so buildings are rebuilt at every site.
+
+## [0.286.0] — 2026-12-31
+
+### Added
+- **A model of the Sky Tower, made by the project** (ADR 0156): the first in `three_dgeo_tiles.buildings.models`, built in code from the open 2024 Auckland LiDAR, with CC0 and public domain photographs for the colours and bands. Its record gives every source and the rights checks. **No build uses it yet.**
+- **Rules for models of single buildings** (ADR 0156): what they may be made from, what the record must hold, and no share-alike models.
+
+## [0.285.0] — 2026-12-31
+- **GEDTM30 is the ground of sites without LiDAR** (ADR 0153 §2 and its amendment, V3b). New builds of Tapajós, Mamirauá and Emmendingen take their terrain from GEDTM30 v1.2. The modelled surface and point cloud are built on it, so each product has one ground. New sources `model.<site>_g30_{dtm,dsm,points}` (adapter `modelled_terrain` with `ground_url`) are named by the three profiles. The old corrected-model sources stay, so **products built from existing locks don't change**. A profile that names no ground source takes `opengeohub.gedtm30_v1_2`.
+- **At the modelled sites the ground is checked against GLO-30 before the surface is built on it** (ADR 0153 §1): the same two-sided limits, so GEDTM30 read with its scale tag stops the acquire (review agent, #403).
+- **A product says how far its ground may be off** (ADR 0153 §5). The QA report gains `expected_ground_error` for a GEDTM30 ground: median and RMSE by land class, against LiDAR on 30 m blocks, from `terrain/expected_error.yml`. METHODS has the same table.
+
 ## [0.284.0] — 2026-12-31
 - **Landmark looks are found again when walls are drawn** (ADR 0133, 0136; the owner on hub #65, 30 December: the Grossmünster drew office windows). `buildings.stage._look_of` found only a pack's class looks, so a church, castle or mosque with a landmark look lost its look's eaves and could never use its windows. It now finds the pack's own and the library's generic landmark looks by their recorded source and index, and a new `look_windows` gives the look's `windows` block for the facade code (procgen's half draws them). Only styled builds with a pack change: landmark buildings take their look's eaves. The buildings fingerprint carries `look_of` with a pack, so default products don't change.
 ## [0.283.0] — 2026-12-31
