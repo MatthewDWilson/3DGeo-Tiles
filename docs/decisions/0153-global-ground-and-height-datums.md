@@ -59,7 +59,7 @@ The review agent's scores showed that the lower of GEDTM30 and the corrected mod
 
 1. This ADR (proposed; sections 3 and 4 decided by the owner).
 2. GEDTM30 source and adapter, with the scale-tag test and the `acquire` check.
-3. The NAD83 step in `crs.py`, with its tests. The placement part waits for the owner's answer on #347.
+3. The NAD83 step in `crs.py`, with its tests, and the placement fix: **done in 0.274.0 (PR #377, #347 closed).**
 4. `terrain.global_ground` and the expected-error file; METHODS.
 5. Kaiapoi with its LiDAR removed and Emmendingen, built with GEDTM30 and with the corrected model, and compared with the V0 baselines.
 
