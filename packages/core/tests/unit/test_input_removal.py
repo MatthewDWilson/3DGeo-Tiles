@@ -10,6 +10,7 @@ from typing import Any
 
 import pytest
 import yaml
+
 from three_dgeo_tiles.config import repo_root
 from three_dgeo_tiles.sources.config import load_descriptors, resolve_profile
 
@@ -70,7 +71,7 @@ def test_other_variants_keep_the_default_settings() -> None:
 def test_a_lock_without_the_stand_ins_is_refused() -> None:
     doc = _lock()
     doc["entries"] = [e for e in doc["entries"] if e["source_id"] != "proj.egm2008"]
-    with pytest.raises(SystemExit, match="proj.egm2008"):
+    with pytest.raises(SystemExit, match=r"proj\.egm2008"):
         ir.variant_lock(doc, "full")
 
 
