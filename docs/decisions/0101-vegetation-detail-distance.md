@@ -121,3 +121,19 @@ Before: detailed trees from 117 m. After: detailed from 150 m, twins to 1 km, th
 form beyond. The frame rate is capped at 60 by vsync; one earlier Ottawa 300 m run gave
 49.6. Tileset memory is unchanged in Ottawa and up 6–13% in Tapajós. Evidence:
 `docs/evidence/vegetation-lod/ottawa-before-after.jpg` and `tapajos-before-after.jpg`.
+
+## Amendment, 31 December 2026: a model may draw its own twin
+
+The owner asked for the organ pipe cactus to be fixed (hub #65, 30 December 2026). The general
+rule drew its sixteen columns as one ball on a trunk, and the soaptree yucca's three heads as
+another.
+
+- **The hook:** a generated model's module may name a function for a model in `MID_TWINS`.
+  `mid_model` uses it, scaled to the model's full height so nothing jumps at the switch, and
+  otherwise follows the general rule as before.
+- **First users:** `organ_pipe_cactus` (eight thick columns, 128 triangles) and
+  `yucca_soaptree` (three stems with a head each, 120 triangles). The limit stays 700.
+- **Everything else is unchanged:** the twins of the other generated models are byte for byte
+  the same (`test_mid_twins.py`).
+- **`MID_VERSION` is 7**, so every site with twins builds its vegetation layer once more. No
+  key or layout in a product changes.
