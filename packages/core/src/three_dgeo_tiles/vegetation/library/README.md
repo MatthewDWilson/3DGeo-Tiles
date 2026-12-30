@@ -9,6 +9,7 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 | `taxa.json` | Taxon to crown form to archetype (ADR 0091): cultivar rules, species and genus forms, spelling fixes. |
 | `catalogue.json` | The description of each model for people, the coverage table and the gallery: genus, family, regions, size, source and recipe, licence, texture credits, references. Measured values are not kept here. |
 | `library.lock` | The sha256 of every file of the built library. A rebuild of this `VERSION` must give these bytes. |
+| `flora.lock.json` | The 3DGeo-Flora release that builds fetch (`3dgeo-tiles fetch-library`): a copy of its `library-lock.json`, never edited by hand. A new exported model or photo texture needs a new release and its lock here. |
 | `LICENCE.md` | The licences of the models and textures. |
 
 **Built library:** the stage writes it once per version to `$THREEDGEO_DATA_DIR/libraries/trees/<VERSION>/`, as model buffers, textures and `library.json`. `library.json` holds each file's sha256 and each model's triangles, licence and source, plus the texture credits.

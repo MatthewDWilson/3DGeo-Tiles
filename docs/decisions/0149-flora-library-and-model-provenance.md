@@ -110,3 +110,15 @@ The owner decided (hub #65, 28 December):
 - **Each model's zip** also holds a `LICENCE.txt` with the model's licence and credit, and EZ-Tree's notice where it applies. It isn't listed in the lock's `files`, because it isn't part of the digest.
 - **An unchanged file** keeps the address of the release that first held it. A model counts as unchanged if its version, digest, licence and credit are the same.
 - **Size:** the first release has about 870 files. GitHub allows 1,000 in one release, and the script stops above that.
+
+## Amendment, 30 December 2026: fetching the library
+
+`3dgeo-tiles fetch-library` (`vegetation/flora.py`) replaces the `acquire` step of section 2, as agreed with the coordinator.
+
+- **A command of its own.** The library belongs to the software's version, not to a site, so it is fetched once, not at each site's `acquire`.
+- **Where the files go:** `$THREEDGEO_DATA_DIR/library/<release>/`, with a `models/` and a `textures/` folder, as `models_dir` and `textures_dir` are laid out. A new release is a new folder.
+- **What is fetched:** the exported models and the photo textures. Generated ones are made by the build, and a test compares them with the lock.
+- **A build** uses the fetched library when the config names no `models_dir`. It checks every file first (about a second), and stops with the command to run if one is missing or damaged.
+- **Coloured cards:** the fetched `textures.json` says `finished`, and the 17 blossom cards are then drawn as released. In a named `textures_dir` they still get their colour when they are loaded.
+- **When a new release is due:** a test fails if the release in `flora.lock.json` doesn't hold every exported model and photo texture as the library here has them. So the release is made from the pull request that changes them, and its lock goes into that same pull request. A change to a generated model needs no release, but must raise the model's version.
+- **Checked on the Kaiapoi sample:** the tiles, models and textures are the same bytes as with the folders the release was made from. Only the credits differ: they now use each source's own wording.
