@@ -1,0 +1,33 @@
+# Our models of single buildings
+
+Models of well-known buildings that the project has made itself. [ADR 0156](../decisions/0156-models-of-single-buildings.md) has the rules for making one, and the [landmark policy](landmark-policy.md#64-models-we-make-ourselves) has the rights checks.
+
+**No build uses them yet.** Putting a model in place of the reconstructed building is a later, opt-in step. A model doesn't need one of our sites: each stands at its real position, ready for when someone builds there.
+
+| Building | Place | Fit to LiDAR (RMSE) | What we draw today | Triangles | Conditions |
+|---|---|---:|---:|---:|---|
+| Sky Tower | Auckland | 0.32 m ([ADR 0156](../decisions/0156-models-of-single-buildings.md#the-pilot-the-sky-tower)) | 1.27 m | 11,192 | In copyright: opt-in, removed on request |
+| St Patrick's Cathedral | Auckland | 0.17 m | 0.90 m | 6,648 | Mostly out of copyright; one annex may not be: opt-in, removed on request |
+
+"What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
+
+## St Patrick's Cathedral, Auckland
+
+![Left, a plain grey church with a short, blunt tower. Right, the model with its tall spire, windows and slate roofs](../evidence/building-models/st-patricks-current-code.jpg)
+
+*From the south-west. Left: the shape that today's code makes, without colours. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+Distance from all 5,494 points of the 2024 Auckland LiDAR (CC BY 4.0) on the building, in metres, by height above the ground at its foot:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 5,494 | 0.07 | 0.28 | **0.17** | 0.07 | 0.81 | **0.90** |
+| Walls, porches and low roofs, below 9 m | 1,713 | 0.08 | 0.37 | 0.22 | 0.11 | 0.61 | 0.42 |
+| Main roofs, 9 to 18 m | 3,156 | 0.07 | 0.25 | 0.14 | 0.05 | 0.40 | 0.39 |
+| Tower, 18 to 27 m | 381 | 0.12 | 0.28 | 0.17 | 0.11 | 1.30 | 0.77 |
+| Spire, above 27 m | 244 | 0.08 | 0.20 | 0.12 | 1.51 | 7.19 | 3.79 |
+
+- **The gain is in the spire.** The main roofs are already drawn well today.
+- **This isn't an independent test:** the model was shaped from the same points. Against the older 2016 to 2018 survey, a 1 m grid, the model and today's shape do about equally well on the roofs (median differences of 0.31 and 0.27 m).
+- **Read from photographs:** windows, doors, buttresses and colours. Twelve photographs by Bjankuloski06 on Wikimedia Commons, CC BY 4.0, each listed in the record.
+- **Plain:** the parts behind the transepts, which no open photograph shows.

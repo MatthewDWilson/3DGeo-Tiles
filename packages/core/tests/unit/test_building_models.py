@@ -11,7 +11,7 @@ from three_dgeo_tiles.buildings.models import mesh
 
 OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.0", "public domain")
 #: A changed shape must be a decision: update this with the model.
-DIGESTS = {"sky_tower": "dd53224ae8aba9a2"}
+DIGESTS = {"sky_tower": "dd53224ae8aba9a2", "st_patricks_auckland": "29d05a2c73f5728b"}
 
 
 def test_every_model_has_a_digest_here() -> None:
@@ -72,6 +72,53 @@ def test_sky_tower_matches_its_measurements() -> None:
     tall = [s.vertices for s in m.solids if np.ptp(s.vertices[:, 2]) > 130]
     assert len(tall) == 1
     assert np.hypot(tall[0][:, 0], tall[0][:, 1]).max() == pytest.approx(6.02, abs=0.001)
+
+
+def test_st_patricks_matches_its_measurements() -> None:
+    """The spire stands on the anchor. The ridge is 17.1 m up, and runs east-south-east to
+    44 m from the spire."""
+    m = models.build("st_patricks_auckland")
+    top = np.concatenate([s.vertices for s in m.solids if s.material == "cross"])
+    assert np.hypot(*top[:, :2].mean(axis=0)) == pytest.approx(0, abs=0.01)
+    slate = np.concatenate([s.vertices for s in m.solids if s.material == "slate"])
+    assert slate[:, 2].max() == pytest.approx(17.12, abs=0.001)
+    ridge = slate[slate[:, 2] > 17.119]
+    end = ridge[np.hypot(ridge[:, 0], ridge[:, 1]).argmax()]
+    assert np.hypot(end[0], end[1]) == pytest.approx(43.85, abs=0.01)
+    assert np.degrees(np.arctan2(end[1], end[0])) == pytest.approx(158 - 180, abs=0.5)
+
+
+def test_a_prism_faces_outwards_either_way_round() -> None:
+    """The section's direction, the axis and the order of the ends don't matter."""
+    square = [(0.0, 0.0), (2.0, 0.0), (2.0, 1.0), (0.0, 1.0)]
+    for axis in ("x", "y"):
+        for section in (square, square[::-1]):
+            for lo, hi in ((0.0, 3.0), (3.0, 0.0)):
+                m = mesh.Model("p")
+                m.prism("a", section, axis, lo, hi)
+                assert mesh.open_edges(m.solids[0]) == 0
+                assert mesh.volume(m.solids[0]) == pytest.approx(6.0)
+
+
+def test_a_tapered_shaft_has_the_width_between_its_faces() -> None:
+    m = mesh.Model("t")
+    m.tapered("a", (5.0, 1.0), [(1.0, 0.0), (1.0, 2.0)])
+    lo, hi = m.bounds
+    assert (hi - lo) == pytest.approx((2.0, 2.0, 2.0))
+    assert mesh.volume(m.solids[0]) == pytest.approx(8.0)
+    m.tapered("a", (0.0, 0.0), [(1.0, 0.0), (0.5, 2.0)], 8)
+    assert mesh.open_edges(m.solids[1]) == 0
+    assert np.ptp(m.solids[1].vertices[:, 0]) == pytest.approx(2.0)
+
+
+def test_a_placed_model_turns_about_its_new_origin() -> None:
+    m = mesh.Model("t")
+    m.tapered("a", (5.0, 1.0), [(1.0, 0.0), (1.0, 2.0)])
+    m.tapered("a", (7.0, 1.0), [(0.1, 0.0), (0.1, 1.0)])
+    p = m.placed(90.0, (5.0, 1.0))
+    assert p.solids[0].vertices.mean(axis=0) == pytest.approx((0, 0, 1))
+    assert p.solids[1].vertices.mean(axis=0) == pytest.approx((0, 2, 0.5))
+    assert all(mesh.volume(s) > 0 for s in p.solids)
 
 
 def test_open_edges_finds_a_hole_and_a_flipped_triangle() -> None:

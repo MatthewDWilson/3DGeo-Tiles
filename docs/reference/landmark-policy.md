@@ -652,6 +652,10 @@ section 73, for example, lists graphic works, photographs, films and visual imag
 models [1]. We found no court decision on a 3D city model. The owner accepted this for the pilot, with
 the risk noted.
 
+**Where the project is going** (owner, hub #65, 30 December 2026): users can add models of their own, and we make a range
+of models that go into the tiles. A building doesn't need a site of ours first, so a model is ready
+when someone builds there. Neither step is in the pipeline yet.
+
 **Which buildings.** The owner's key rule (hub #65, 30 December 2026): a building qualifies if it is a
 landmark that matters for recognising its place. Buildings with something to check go on the
 [issues register](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/361).
@@ -666,7 +670,11 @@ partners, successors and later alterations to the outside.
 Before a model is made or a building is proposed, search for an open one by name, by other spellings
 and by place, with the licence set to CC BY, CC0 or public domain:
 
-- **Sketchfab:** the label is the uploader's own; section 6.1 applies.
+- **Sketchfab:** search by hand or through its official search API, to learn which buildings others have
+  modelled. The label is the uploader's own; section 6.1 applies. Its terms forbid scraping, and a
+  download needs the user's own account, so nothing from it goes into builds or the library
+  automatically. **We never take a building's shape from a model there** (owner, hub #65, 30 December
+  2026, 22:16 UTC).
 - **ImmersiveMap** (<https://immersivemap.dev/models/>): made by AI agents from OpenStreetMap outlines and
   photographs, mostly CC0. Its public API (`/api/models`) gives each model's position, licence and, for
   many, its photographs. Read on 31 December 2026: 3,591 models, 3,444 of them CC0. 1,335 have no
@@ -675,6 +683,8 @@ and by place, with the licence set to CC BY, CC0 or public domain:
   unlicensed and a share-alike photograph); only those can be considered. OpenStreetMap's own
   licence stays with the outlines. The whole list is still useful for choosing buildings to model
   ourselves.
+- **Trimble 3D Warehouse: not used.** Its terms restrict redistribution in any form (read by the owner,
+  same comment).
 - **The OpenStreetMap 3D Model Repository** and **Wikimedia Commons** (3D files).
 
 The survey of 23 December 2026 missed two openly labelled models of the Sky Tower, so it is a start,
