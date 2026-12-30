@@ -37,7 +37,7 @@ rows:
   - land: [scrub, grassland]
     realm: Nearctic
     trees: &r7 {Acer: 0.25, Salix: 0.20, Betula: 0.15, Crataegus: 0.15, Quercus: 0.10, Juniperus: 0.10, Thuja: 0.05}
-    low: {grass_rough: 0.70, bluestem_little: 0.30}
+    low: {bluestem_little: 0.60, grass_rough: 0.40}
     evidence: estimate
   - land: wetland
     realm: Nearctic
@@ -51,7 +51,7 @@ rows:
   - land: grassland
     realm: Australasia
     trees: &r9 {Kunzea: 0.35, Leptospermum: 0.35, Eucalyptus: 0.10, Podocarpus: 0.10, Dacrycarpus: 0.10}
-    low: {grass_rough: 0.60, paspalum: 0.20, kikuyu: 0.20}
+    low: {tussock_silver: 0.50, tussock_red: 0.50}
     evidence: estimate
   - land: scrub
     realm: Australasia

@@ -6,34 +6,45 @@ author: m12
 date: "2026-12-30"
 status: reviewed
 rows:
-  - land: [forest, scrub, grassland]
+  - land: [scrub, grassland]
     realm: Palearctic
     trees: &r1 {Quercus: 0.40, Olea: 0.15, Pinus: 0.20, Arbutus: 0.10, Ceratonia: 0.05, Cupressus: 0.05, Juniperus: 0.05}
     low: {grass_rough: 1.00}
+    evidence: estimate
+  - land: forest
+    realm: Palearctic
+    trees: *r1
     evidence: estimate
   - land: wetland
     realm: Palearctic
     trees: *r1
     low: {raupo: 0.50, wiwi: 0.30, kuawa: 0.20}
     evidence: estimate
-  - land: [forest, scrub, grassland]
+  - land: [scrub, grassland]
     realm: Australasia
     trees: &r2 {Eucalyptus: 0.50, Corymbia: 0.15, Banksia: 0.15, Allocasuarina: 0.10, Callitris: 0.10}
-    low: {grass_rough: 0.60, tussock_silver: 0.40}
+    low: {tussock_silver: 0.70, grass_rough: 0.30}
+    evidence: estimate
+  - land: forest
+    realm: Australasia
+    trees: *r2
     evidence: estimate
   - land: wetland
     realm: Australasia
     trees: *r2
     low: {raupo: 0.50, wiwi: 0.30, kuawa: 0.20}
     evidence: estimate
-  - land: [forest, scrub, grassland]
+  - land: [scrub, grassland]
     realm: Nearctic
     trees: &r3 {Quercus: 0.40, Olea: 0.10, Arbutus: 0.10, Pinus: 0.25, Juniperus: 0.15}
-    low: {grass_rough: 0.70, deergrass: 0.30}
+    low: {deergrass: 0.60, grass_rough: 0.40}
     evidence: estimate
-  - land: [forest, scrub, grassland]
+  - land: [scrub, grassland]
     trees: *r3
     low: {grass_rough: 1.00}
+    evidence: estimate
+  - land: forest
+    trees: *r3
     evidence: estimate
   - land: wetland
     trees: *r3

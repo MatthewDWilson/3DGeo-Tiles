@@ -10,12 +10,11 @@ rows:
   - land: forest
     realm: Australasia
     trees: &r1 {Kunzea: 0.30, Leptospermum: 0.25, Podocarpus: 0.10, Salix: 0.15, Pinus: 0.10, Eucalyptus: 0.10}
-    low: {grass_rough: 1.00}
     evidence: estimate
   - land: grassland
     realm: Australasia
     trees: *r1
-    low: {grass_rough: 0.85, tussock_silver: 0.15}
+    low: {tussock_silver: 0.60, tussock_red: 0.30, grass_rough: 0.10}
     evidence: estimate
   - land: scrub
     realm: Australasia
@@ -27,17 +26,20 @@ rows:
     trees: *r1
     low: {raupo: 0.30, purei: 0.20, wiwi: 0.20, harakeke: 0.10, kuawa: 0.10, toetoe: 0.05, oioi: 0.05}
     evidence: estimate
-  - land: [forest, scrub, grassland]
+  - land: [scrub, grassland]
     realm: Nearctic
     trees: &r2 {Populus: 0.25, Salix: 0.25, Quercus: 0.15, Ulmus: 0.10, Celtis: 0.10, Juniperus: 0.15}
     low: {bluestem_little: 0.70, grass_rough: 0.30}
     evidence: estimate
-  - land: [forest, scrub, grassland]
+  - land: [scrub, grassland]
     realm: Neotropic
     trees: *r2
-    low: {paspalum: 0.40, grass_rough: 0.30, pampas: 0.30}
+    low: {paspalum: 0.60, pampas: 0.40}
     evidence: estimate
-  - land: [forest, scrub, grassland]
+  - land: forest
+    trees: *r2
+    evidence: estimate
+  - land: [scrub, grassland]
     trees: *r2
     low: {grass_rough: 1.00}
     evidence: estimate

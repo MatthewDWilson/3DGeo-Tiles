@@ -23,10 +23,12 @@ only reviewed files are used unless drafts are allowed.
 
 - Names are base models of the tree library, never a flowering variant. Shares add to 1;
   how densely a land is planted is the ground cover stage's choice, not the mix's.
-- Global maps call pasture and lawns grassland, so rough pasture grass leads there and
-  native tussock keeps a small share. Scrub holds more of the native plants.
-- Closed forest and true desert have an empty ``low``: the library has no forest-floor
-  or desert-floor plant yet, and a wrong one is worse than none.
+- Grassland lists are for native grassland. Global maps also call pasture and lawns
+  grassland, so the ground cover stage plants it only where the origin is known to be
+  native.
+- Forest and true desert have an empty ``low``, but for the open savanna and spinifex
+  woodlands: the library has no forest-floor or desert-floor plant yet, and a wrong one
+  is worse than none.
 - ``bare`` rows hold dune plants and no trees. They suit sand by the sea only, not
   riverbeds or rock, which the map does not tell apart.
 - Australasian rows of biomes 4 and 8 are written for New Zealand.
