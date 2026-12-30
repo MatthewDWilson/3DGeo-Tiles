@@ -16606,7 +16606,10 @@
   "organ_pipe_cactus": {
    "genus": "Stenocereus",
    "species": [
-    "Stenocereus"
+    "Stenocereus",
+    "Lophocereus",
+    "Eulychnia",
+    "Pachycereus marginatus"
    ],
    "family": "Cactaceae",
    "form": "clustered_cactus",
@@ -16671,7 +16674,7 @@
    "added_in": "1.47.0",
    "status": "own",
    "seed": 953,
-   "height_m": 6.9,
+   "height_m": 6.8,
    "version": "1.0.0"
   },
   "yucca_soaptree": {

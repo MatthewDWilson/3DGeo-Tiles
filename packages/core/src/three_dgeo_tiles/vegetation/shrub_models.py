@@ -289,10 +289,11 @@ SHRUBS: dict[str, ShrubForm] = {
     ),
     # saltcedar (Tamarix ramosissima): arching stems, feathery sprays, pink plumes
     "tamarisk": ShrubForm(
-        4.0, 3.8, (0.50, 0.78, 0.96, 1.0, 0.88, 0.48), 0.04, 12, 0.035,
-        cards=520, card_m=(0.78, 0.62), card_el=(8.0, 64.0), rough=0.14,
-        flowers=120, flower_m=(0.60, 0.26), flower_from=0.35,
-        head="shoot", wood=26, back_from=0.2, core_rough=0.2, core=0.56, flower_in=0.10,
+        4.0, 3.8, (0.30, 0.60, 0.86, 1.0, 0.94, 0.58), 0.13, 12, 0.04,
+        cards=600, card_m=(0.80, 0.56), card_el=(-14.0, 58.0), rough=0.20,
+        flowers=110, flower_m=(0.60, 0.22), flower_from=0.35,
+        head="shoot", wood=34, wood_reach=(0.70, 0.94), back_from=0.3, core_rough=0.3,
+        core=0.34, flower_in=0.10,
     ),
 }  # fmt: skip
 
@@ -821,9 +822,9 @@ TWIGS: dict[str, Twig] = {
         "#dde3cc", "#a7ad8e", sides=2, gloss=0.10,
     ),
     "tamarisk": Twig(
-        (0.09, 0.13), 0.20, 0.5, 2, 26, (34.0, 16.0),
+        (0.05, 0.075), 0.24, 0.5, 2, 40, (30.0, 14.0),
         (("#8b9f78", 4), ("#7b906a", 2.5), ("#a0b18c", 1.5)),
-        "#98aa84", "#8a6a50", sides=13, gloss=0.03, open=(12.0, 50.0),
+        "#98aa84", "#8a7a5c", sides=18, gloss=0.03, open=(12.0, 46.0),
     ),
     "oleander": Twig(
         (0.30, 0.42), 0.15, 0.5, 3, 9, (52.0, 22.0),

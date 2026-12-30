@@ -4,7 +4,7 @@ like succulents and cacti"). Each is a shape that serves several related species
 
 - **barrel cactus** (*Ferocactus*, *Echinocactus*): one ribbed barrel under a web of spines;
 - **hedgehog cactus** (*Echinocereus*, *Copiapoa*): a clump of short spiny stems;
-- **organ pipe cactus** (*Stenocereus*, *Pachycereus*, *Eulychnia*): many columns from the
+- **organ pipe cactus** (*Stenocereus*, *Lophocereus*, *Eulychnia*): many columns from the
   ground;
 - **candelabra euphorbia** (*Euphorbia ingens* and kin): a trunk under a balloon of upright
   ridged branches;
@@ -25,13 +25,16 @@ Wikipedia, since the floras' sites refuse automated reading):
 - hedgehog (*E. engelmannii*): 20 stems or more, 3.8-8.9 cm by up to 64 cm, about 10 ribs,
   spines that hide the stem, magenta flowers near the top;
 - organ pipe (*S. thurberi*): stems about 15 cm thick to 5 m, 12-19 ribs, up to 3.5 m wide;
-- *E. ingens*: 6-8 m, branches 3.5-7.5 cm thick with five ridges;
+- *E. ingens*: 6-8 m, branches 3.5-7.5 cm thick with five ridges (drawn thicker, see below);
 - *E. resinifera*: to 0.61 m tall and 2 m wide;
 - sotol (*D. wheeleri*): leaves 35-100 cm in a sphere, stalk to 5 m and 3 cm thick;
 - *Y. elata*: 1.2-4.5 m, leaves 25-95 cm by 0.2-1.3 cm in dense spirals at the stem tips.
 
 **Judgements:** the size drawn within each range, the number of stems, branches and leaves,
-the euphorbia's crown width and trunk, and all colours.
+the tree euphorbia's crown width and trunk, and all colours.
+The tree euphorbia stands for five species, so its limbs are 14 cm thick and its branches
+11 cm. That is a judgement too (the M12 agent's review): a web search's summary gave 10-15 cm
+for the main branches of *E. abyssinica*, but the floras' pages could not be read to check.
 """
 
 from __future__ import annotations
@@ -75,8 +78,9 @@ HEIGHT_M: dict[str, float] = {
 }
 
 
-#: The candelabra euphorbia's crown radius (m): a judgement, no source gives one.
-CROWN_M = 3.0
+#: The candelabra euphorbia's crown radius (m): a judgement, from grown specimens in Arizona
+#: 11-15 ft across; no source gives it for wild trees.
+CROWN_M = 2.3
 
 
 # -- solid bodies --------------------------------------------------------------------------
@@ -176,12 +180,15 @@ def organ_pipe_cactus() -> Model:
         q = math.sqrt((k + 0.2) / n)
         out = _horizontal(k * _GOLDEN + rng.uniform(-0.2, 0.2))
         top = HEIGHT_M[name] * (1.0 if k == 0 else rng.uniform(0.62, 0.97) - 0.12 * q)
-        r = 0.076 * rng.uniform(0.92, 1.06)
+        r = 0.083 * rng.uniform(0.92, 1.06)
         reach = 1.45 * q
         path = []
         for t in (0.0, 0.35, 0.7, 1.0):  # the bend: a quarter of an ellipse
             a = t * math.pi / 2
-            path.append(out * (0.10 + reach * math.sin(a)) + UP * 0.75 * reach * (1 - math.cos(a)))
+            path.append(
+                out * (0.10 + reach * math.sin(a))
+                + UP * reach * (0.45 * t + 0.55 * (1 - math.cos(a)))
+            )
         lean = out * rng.uniform(0.0, 0.05)
         low = path[-1]
         for t in (0.5, 1.0):
@@ -192,49 +199,53 @@ def organ_pipe_cactus() -> Model:
 
 
 def candelabra_euphorbia() -> Model:
-    """A short trunk; limbs that curve up from its top, each dividing twice into upright
-    ridged branches, which end on a balloon-shaped crown."""
+    """A short stout trunk; ten thick limbs that curve up from its top, each with four
+    jointed branches round it, about fifty tips that end on a dome."""
     name = "candelabra_euphorbia"
     rng = np.random.default_rng([SEEDS[name], 31])
     b = Builder()
     mat, h = f"leaves_{name}", HEIGHT_M[name]
-    trunk = 1.9
-    b.tube("stems_shrub_pale", np.array([UP * 0.0, UP * 0.25, UP * 1.1, UP * trunk]),
-           np.array([0.27, 0.21, 0.18, 0.13]), 9)  # fmt: skip
+    trunk = 1.7
+    b.tube("stems_shrub_pale", np.array([UP * 0.0, UP * 0.25, UP * 1.0, UP * trunk]),
+           np.array([0.32, 0.25, 0.22, 0.17]), 9)  # fmt: skip
 
     def crown_top(q: float) -> float:
         """The crown's height at share ``q`` of its radius."""
-        return h * (0.52 + 0.48 * math.sqrt(max(0.0, 1.0 - q * q)))
+        return h * (0.50 + 0.50 * math.sqrt(max(0.0, 1.0 - q * q)))
 
     def branch(start: F, out: F, reach: float, top: float, r: float) -> F:
-        path = [start]
+        path, rad = [start], [r]
         for t in (0.4, 0.75, 1.0):
             a = t * math.pi / 2
             path.append(start + out * reach * math.sin(a) + UP * reach * 0.8 * (1 - math.cos(a)))
+            rad.append(r)
         low = path[-1]
-        path.append(low + UP * max(top - r - low[1], 0.3))
-        pts, rad = _domed(path, r, 1, 1.4)
-        _body(b, mat, pts, rad, 5, 5, 0.40, rng.uniform(0, 1))
+        rise = max(top - 1.4 * r - low[1], 0.3)
+        joints = max(1, round(rise / 0.55))
+        for i in range(joints):  # each joint swells, and narrows where the next one begins
+            path += [low + UP * rise * (i + 0.55) / joints, low + UP * rise * (i + 1) / joints]
+            rad += [r * 1.12, r * 0.78]
+        path.append(path[-1] + UP * 1.4 * r)
+        rad.append(r * 0.1)
+        _body(b, mat, np.array(path), np.array(rad), 5, 5, 0.40, rng.uniform(0, 1))
         return low
 
-    limbs = 19
+    limbs = 10
     for k in range(limbs):
-        q = 0.14 + 0.80 * math.sqrt((k + 0.3) / limbs)
+        q = 0.05 + 0.90 * math.sqrt((k + 0.2) / limbs)
         az = k * _GOLDEN + rng.uniform(-0.15, 0.15)
-        start = UP * (trunk - 0.02 - 0.28 * q + rng.uniform(-0.03, 0.03))
-        reach = CROWN_M * q * 0.74
-        low = branch(start, _horizontal(az), reach, crown_top(q * 0.8) * rng.uniform(0.92, 1.0),
-                     0.05)  # fmt: skip
-        for j in range(7):  # the limb divides: a whorl of branches around it
-            turn = az + math.tau * j / 7 + rng.uniform(-0.3, 0.3)
-            at = low + UP * rng.uniform(0.1, 1.5)
+        start = UP * (trunk - 0.05 - 0.35 * q + rng.uniform(-0.03, 0.03))
+        reach = CROWN_M * q * 0.76
+        top = crown_top(q * 0.76) * rng.uniform(0.94, 1.0)
+        low = branch(start, _horizontal(az), reach, top, 0.072)
+        for j in range(4):
+            turn = az + math.tau * (j + 0.5) / 4 + rng.uniform(-0.3, 0.3)
+            at = low + UP * rng.uniform(0.0, 0.8)
             out = _horizontal(turn)
-            r2 = rng.uniform(0.28, 0.62)
+            r2 = rng.uniform(0.34, 0.60)
             end = at + out * r2
-            far = math.sqrt(end[0] ** 2 + end[2] ** 2) / CROWN_M
-            top = crown_top(min(far, 1.0)) * rng.uniform(0.88, 1.0)
-            if top > at[1] + 0.5:
-                branch(at, out, r2, top, 0.036)
+            far = min(math.sqrt(end[0] ** 2 + end[2] ** 2) / CROWN_M, 1.0)
+            branch(at, out, r2, crown_top(far) * rng.uniform(0.90, 1.0), 0.056)
     return b.model(name, "generated (arid_models)")
 
 

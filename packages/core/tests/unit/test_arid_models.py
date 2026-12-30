@@ -126,3 +126,20 @@ def test_a_bare_euphorbia_is_not_drawn_as_a_tree() -> None:
     assert (ingens.model, ingens.leaf) == ("candelabra_euphorbia", "E")
     for name in ("Euphorbia", "Euphorbia pulcherrima", "Euphorbia tirucalli"):
         assert drawn(name) == taxa.NONE, name
+
+
+def test_cacti_with_a_trunk_stay_the_saguaro_and_tamarix_stays_a_round_tree() -> None:
+    """The M12 agent's review, 31 December 2026: a cardón or a tree *Cereus* has a trunk with
+    arms; and a mix draws only taxa of the tree's own archetype, which is round there."""
+    table, index = taxa.load_table(), taxa.model_index(list(ENTRIES.values()))
+    shapes = {n: e["shapes"] for n, e in ENTRIES.items()}
+
+    def drawn(name: str) -> tuple[tuple[str, ...], str | None]:
+        r = taxa.resolve(taxa.parse(name), table, index, shapes)
+        return r.models, r.archetype
+
+    for name in ("Pachycereus pringlei", "Cereus repandus"):
+        assert drawn(name)[0] == ("saguaro",), name
+    for name in ("Stenocereus thurberi", "Pachycereus marginatus"):
+        assert drawn(name)[0] == ("organ_pipe_cactus",), name
+    assert drawn("Tamarix") == (("tamarisk",), "round_broadleaf")

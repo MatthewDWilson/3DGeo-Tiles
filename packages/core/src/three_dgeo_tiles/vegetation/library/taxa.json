@@ -114,7 +114,7 @@
   },
   "feathery_multistem": {
    "description": "Arching stems from the ground with fine feathery sprays (tamarisks)",
-   "archetype": "desert_shrub",
+   "archetype": "round_broadleaf",
    "models": [
     "tamarisk"
    ]
@@ -455,6 +455,10 @@
   },
   "Metrosideros polymorpha": {
    "form": "broad_round",
+   "leaf": "E"
+  },
+  "Pachycereus marginatus": {
+   "form": "clustered_cactus",
    "leaf": "E"
   },
   "Pinus pinea": {
@@ -961,7 +965,7 @@
    "leaf": "D"
   },
   "Cereus": {
-   "form": "clustered_cactus",
+   "form": "columnar_cactus",
    "leaf": "E"
   },
   "Chamaecyparis": {
@@ -1661,7 +1665,7 @@
    "leaf": "D"
   },
   "Pachycereus": {
-   "form": "clustered_cactus",
+   "form": "columnar_cactus",
    "leaf": "E"
   },
   "Papuacedrus": {
