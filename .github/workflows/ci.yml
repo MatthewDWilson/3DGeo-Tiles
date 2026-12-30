@@ -56,6 +56,24 @@ jobs:
         if: steps.geoid-cache.outputs.cache-hit != 'true'
         run: pixi run fetch-geoid --region nz
 
+      # The Swiss LN02 grid and EGM2008 (81 MB), for the unit tests that need them
+      # (test_vertical_datum.py and others): real grids, not cut ones (ADR 0145).
+      - name: Cache Swiss and EGM2008 grids
+        if: matrix.part == 'unit'
+        id: height-grids-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ${{ env.THREEDGEO_DATA_DIR }}/proj/ch_swisstopo_chgeo2004_ETRS89_LN02.tif
+            ${{ env.THREEDGEO_DATA_DIR }}/proj/us_nga_egm08_25.tif
+          key: proj-ch_swisstopo_chgeo2004_ETRS89_LN02-us_nga_egm08_25-v1
+
+      - name: Fetch Swiss and EGM2008 grids (cache miss only)
+        if: matrix.part == 'unit' && steps.height-grids-cache.outputs.cache-hit != 'true'
+        run: |
+          pixi run fetch-geoid --region ch
+          pixi run fetch-geoid --region ch-utm32
+
       - name: Cache npm downloads
         uses: actions/cache@v6
         with:
@@ -81,6 +99,9 @@ jobs:
 
       - name: Unit tests
         if: matrix.part == 'unit'
+        env:
+          # A missing Swiss or EGM2008 grid fails test_vertical_datum.py; it must not skip.
+          THREEDGEO_REQUIRE_GRIDS: "1"
         run: pixi run test
 
       - name: Integration tests (validator smoke)
