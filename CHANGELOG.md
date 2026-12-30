@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+- **The `detailed` preset** (ADR 0155, V1 of the v1.0 plan). `build --style detailed` (or `acquire`) takes `styles/detailed.json`: the default style plus the street detail of workstream H, and building styles by region with boundaries from OpenStreetMap. That covers pavements, kerbs, crossings, street furniture, facade detail and the water surface. It changes no default product. Not in it: rule-placed street lamps, the land route for plants, and seasons (seasons alone make products about 50% larger). At Kaiapoi it is 11% larger (157.0 against 141.5 MB) and its stages take 16% longer (482 against 416 s), with the same 3.3 GB peak memory. QA passes and the validator reports 0 errors for both.
+- **Styles with building packs fetch the OpenStreetMap tags their landmark looks match.** `osm.way_tags` was in no shipped profile, so every styled build gave churches, castles and mosques ordinary looks (the owner saw the Grossmünster on hub #65, 30 December). `acquire --style` now adds it for `--style auto`, the preset, and any style file naming a pack. Under a pack by region it also adds the boundary source.
+- A bare preset name works wherever a style path does (`style.PRESETS`).
+
 ## [0.282.2] — 2026-12-31
 - **The terrain QA checks the ground model against the surface model** (ADR 0153 §1, V3b). The terrain stage result gains `ground_vs_surface`: the medians of the ground (DEM) and surface (DSM) models inside the AOI, and the ground's height above the surface. The QA report fails a ground model whose median lies more than 10 m above the surface's, or more than 30 m below it. A GEDTM30 extract read with its wrong scale tag would lie about 90 m low at Tapajós; one read ten times too high would be far above. Sites without a surface model are not checked. Tiles don't change.
 

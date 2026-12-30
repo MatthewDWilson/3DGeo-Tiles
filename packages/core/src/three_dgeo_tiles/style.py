@@ -587,6 +587,8 @@ def _validate_building(b: Mapping[str, Any], where: str) -> None:
 #: ``--style auto`` and ``--style auto-naturalearth`` (P2-57, ADR 0144): the default
 #: profile with a pack per building, by OSM or Natural Earth boundaries.
 AUTO_STYLES = {"auto": "osm", "auto-naturalearth": "naturalearth"}
+#: Shipped presets (v1.0 plan V1, ADR 0155): ``--style <name>`` reads ``styles/<name>.json``.
+PRESETS = ("detailed",)
 
 
 def auto_style_doc(name: str) -> dict[str, Any]:
@@ -601,8 +603,11 @@ def auto_style_doc(name: str) -> dict[str, Any]:
 def load_style(path: Path | None = None, *, country: str | None = None) -> Style:
     """Load and validate a style profile (default: ``styles/default.json``). ``auto`` and
     ``auto-naturalearth``, when no such file exists, are the default profile with a pack
-    per building (:func:`auto_style_doc`)."""
+    per building (:func:`auto_style_doc`); a preset name (:data:`PRESETS`) is its file in
+    ``styles/``."""
     path = path or default_style_path()
+    if str(path) in PRESETS and not Path(path).exists():  # ADR 0155: --style detailed
+        path = default_style_path().with_name(f"{path}.json")
     if str(path) in AUTO_STYLES and not Path(path).exists():
         doc = auto_style_doc(str(path))
         path = default_style_path()

@@ -189,12 +189,35 @@ def load_descriptors(path: Path | None = None) -> dict[str, dict[str, Any]]:
 #: The boundary source each ``--style auto`` name reads (P2-57, ADR 0142 and 0144); it
 #: is added to the profile's sources when the build's style asks for it.
 STYLE_SOURCES = {"auto": "osm.boundaries", "auto-naturalearth": "naturalearth.admin1_10m"}
+#: The same by ``building.pack.boundaries``, for a style file with a pack per building
+#: (the ``detailed`` preset, ADR 0155).
+BOUNDARY_SOURCES = {"osm": "osm.boundaries", "naturalearth": "naturalearth.admin1_10m"}
+
+
+#: The OpenStreetMap tags a style with building packs reads: the landmark looks (church,
+#: castle, mosque, stadium; ADR 0131, 0133, 0136) match them. Without it a pack's
+#: landmarks get ordinary looks.
+LANDMARK_TAGS = "osm.way_tags"
 
 
 def style_sources(style: str | None) -> list[str]:
-    """The sources a style name needs beyond the profile's (``--style auto``)."""
-    sid = STYLE_SOURCES.get(str(style)) if style is not None else None
-    return [sid] if sid else []
+    """The sources a style needs beyond the profile's: for a style with building packs
+    (``--style auto``, a preset, or a file naming a pack), the OpenStreetMap tags its
+    landmark looks match, and under a pack by region the boundaries it chooses by."""
+    if style is None:
+        return []
+    sid = STYLE_SOURCES.get(str(style))
+    if sid:
+        return [sid, LANDMARK_TAGS]
+    from three_dgeo_tiles.style import StyleError, load_style
+
+    try:
+        s = load_style(Path(style))
+    except StyleError:
+        return []  # not a style this can read here; the build reports it
+    if s.pack_auto:
+        return [BOUNDARY_SOURCES[s.pack_boundaries], LANDMARK_TAGS]
+    return [LANDMARK_TAGS] if s.pack_id is not None else []
 
 
 def resolve_profile(
