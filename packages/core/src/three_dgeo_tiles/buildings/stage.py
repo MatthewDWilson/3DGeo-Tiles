@@ -1112,6 +1112,8 @@ class Texturing:
     eaves: list[dict[str, Any]] | None = None
     #: Gains one QA entry per building with a gable end cut at its eaves (ADR 0146).
     gables: list[dict[str, Any]] | None = None
+    #: Gains one QA entry per building with a shared wall, or a window its top cuts.
+    shared: list[dict[str, Any]] | None = None
     #: Gains one QA entry per building with a door: on its wall face, or why not.
     doors: list[dict[str, Any]] | None = None
 
@@ -1617,6 +1619,37 @@ def _plinth_parts(
     return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.tile(rgba, (3 * len(p), 1))
 
 
+def _plain_qa(
+    tx: Texturing, feature_id: str, tri: FloatArray, src: npt.NDArray[np.int64],
+    why: npt.NDArray[np.int8],
+) -> None:  # fmt: skip
+    """The QA entries of a building's plain walls (:func:`walls.split_walls`): the area
+    and triangles by reason, and the triangles its cuts added."""
+    if not why.any():
+        return
+    area = np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1) / 2
+    added = len(tri) - len(np.unique(src))
+
+    def entry(*reasons: int) -> dict[str, Any]:
+        on = np.isin(why, reasons)
+        return {"plain_triangles": int(on.sum()), "plain_m2": round(float(area[on].sum()), 2)}
+
+    if tx.gables is not None and (why == walls_mod.PLAIN_GABLE).any():
+        tx.gables.append(
+            {"feature_id": feature_id, **entry(walls_mod.PLAIN_GABLE), "triangles_added": added}
+        )
+    if tx.shared is not None and (why > walls_mod.PLAIN_GABLE).any():
+        tx.shared.append(
+            {
+                "feature_id": feature_id,
+                "party": entry(walls_mod.PLAIN_PARTY),
+                "tops": entry(walls_mod.PLAIN_TOP),
+                "fitted_tops": entry(walls_mod.FITTED_TOP),
+                "triangles_added": added,
+            }
+        )
+
+
 def _eaves_parts(
     row: Mapping[str, Any],
     anchor: Anchor,
@@ -1840,12 +1873,16 @@ def _textured_tile_glb(
                 continue
             k = int(sel.sum())
             d = parts[name]
-            pos, nrm, wq, gable = p[sel], n[sel], q[sel], None
+            pos, nrm, wq, plain, fitted = p[sel], n[sel], q[sel], None, None
             base = float(mesh.xyz[:, 2].min())
-            if name == wall_key and tx.walls_cfg is not None and tx.walls_cfg["gable_plain"]:
-                # ADR 0146: walls cut at the eaves of a gable end, drawing only
-                wq, src, gable = walls_mod.split_gables(
-                    wq, base, wall.bay_m, wall.storey_m,
+            if name == wall_key and tx.walls_cfg is not None:
+                # ADR 0078: shared walls plain in whole bays. ADR 0146, with a style pack:
+                # walls cut at the eaves of a gable end. Drawing only.
+                party = row.get("_party")
+                if party is not None:
+                    party = shapely.affinity.translate(party, -origin[0], -origin[1])
+                wq, src, why, fitted = walls_mod.split_walls(
+                    wq, base, wall.bay_m, wall.storey_m, party=party,
                     window_head=wall.window_head, window_span=wall.window_span,
                     window_sill=wall.window_sill,
                     cfg=tx.walls_cfg,
@@ -1854,31 +1891,17 @@ def _textured_tile_glb(
                     world = wq.reshape(-1, 3) + np.array([*origin, 0.0])
                     pos = nztm_to_enu(world, anchor, transformer).reshape(-1, 3, 3)
                     nrm, k = nrm[src], len(wq)
-                if gable.any() and tx.gables is not None:
-                    up = wq[gable]
-                    area = np.linalg.norm(
-                        np.cross(up[:, 1] - up[:, 0], up[:, 2] - up[:, 0]), axis=1
-                    )
-                    tx.gables.append(
-                        {
-                            "feature_id": row["feature_id"],
-                            "plain_triangles": int(gable.sum()),
-                            "plain_m2": round(float(area.sum()) / 2, 2),
-                            "triangles_added": len(wq) - int(sel.sum()),
-                        }
-                    )
+                plain = (why > 0) & (why != walls_mod.FITTED_TOP)
+                _plain_qa(tx, str(row["feature_id"]), wq, src, why)
             d["pos"].append(pos.reshape(-1, 3))
             d["nrm"].append(np.repeat(nrm, 3, axis=0))
             d["fid"].append(np.full(3 * k, i, dtype=np.int64))
             if name == wall_key:
                 rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA)
                 if tx.walls_cfg is not None:  # ADR 0078: whole bays and storeys, plain party walls
-                    party = row.get("_party")
-                    if party is not None:
-                        party = shapely.affinity.translate(party, -origin[0], -origin[1])
                     uv, _ = walls_mod.fitted_wall_uv(
                         wq, base, wall.bay_m, wall.storey_m,
-                        party=party, blank=wall.blank, gable=gable, cfg=tx.walls_cfg,
+                        blank=wall.blank, plain=plain, fitted=fitted, cfg=tx.walls_cfg,
                     )  # fmt: skip
                 else:
                     uv = _wall_uv(wq, base, wall.bay_m, wall.storey_m)
@@ -2337,6 +2360,8 @@ class BuildingsStage:
             extra["roof_normal"] = detail.ROOF_NORMAL_VERSION
             extra["roof_normal_px"] = dict(ROOF_NORMAL_PX)
         bstyle = style.section("building")
+        if bstyle.get("facade_texture"):
+            extra["walls"] = walls_mod.WALLS_VERSION  # ADR 0078: the fit and shared walls
         if bstyle.get("door") and bstyle.get("facade_texture"):
             # the door on its wall face with a plain surround (ADR 0143 amendment)
             extra["door"] = door_mod.DOOR_VERSION
@@ -2885,6 +2910,7 @@ class BuildingsStage:
         gable_qa: list[dict[str, Any]] | None = (
             [] if walls_cfg is not None and walls_cfg["gable_plain"] else None
         )
+        shared_qa: list[dict[str, Any]] = []
         door_qa: list[dict[str, Any]] = []
 
         def texturing(cell: Cell) -> Texturing | None:
@@ -2894,7 +2920,7 @@ class BuildingsStage:
             return Texturing(
                 wall.material, roof_plain, wall.bay_m, wall.storey_m, groups, roof_tex,
                 wall.blank, walls_cfg, gables=gable_qa, doors=door_qa, plinths=plinth_qa,
-                eaves=eaves_qa,
+                eaves=eaves_qa, shared=shared_qa,
             )  # fmt: skip
 
         # ADR 0137: parapets are drawn in the near tiles only, and only where a look asks.
@@ -3015,6 +3041,18 @@ class BuildingsStage:
                 "buildings": len(eaves_qa),
                 "soffit_triangles": sum(e["soffit_triangles"] for e in eaves_qa),
                 "fascia_triangles": sum(e["fascia_triangles"] for e in eaves_qa),
+            }
+        if shared_qa:  # ADR 0078: shared walls; ADR 0146: windows cut by a wall's top
+            qa["plain_walls"] = {
+                "buildings": len(shared_qa),
+                **{
+                    kind: {
+                        "buildings": sum(e[kind]["plain_triangles"] > 0 for e in shared_qa),
+                        "m2": round(sum(e[kind]["plain_m2"] for e in shared_qa), 1),
+                    }
+                    for kind in ("party", "tops", "fitted_tops")
+                },
+                "triangles_added": sum(e["triangles_added"] for e in shared_qa),
             }
         if gable_qa is not None:  # ADR 0146
             qa["gables"] = {

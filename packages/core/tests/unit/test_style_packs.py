@@ -30,6 +30,7 @@ from three_dgeo_tiles.buildings.stage import (
     appearance,
 )
 from three_dgeo_tiles.buildings.templates import MIN_RECTANGULARITY
+from three_dgeo_tiles.buildings.walls import WALLS_VERSION
 from three_dgeo_tiles.style import (
     PACK_MIN_CONFIDENCE,
     Style,
@@ -187,7 +188,8 @@ def test_fingerprint_without_a_pack_is_unchanged() -> None:
     has nothing from the packs. It holds the roof-relief entry (ADR 0118) where the style
     has relief, and the door renderer's version where the style draws doors on a facade
     texture: the owner asked for doors clear of the windows in every product (hub #65,
-    28 December 2026; ADR 0143 amendment)."""
+    28 December 2026; ADR 0143 amendment). A facade texture also brings the version of its
+    fit to the walls (ADR 0078 amendment: shared walls and thin storeys, V1-PLAN)."""
     stage = BuildingsStage()
     for path in sorted(STYLES.glob("*.json")):
         if path.name == "schema.json":
@@ -200,6 +202,9 @@ def test_fingerprint_without_a_pack_is_unchanged() -> None:
         if (building.get("roof_texture") or {}).get("relief"):
             want |= {"roof_normal", "roof_normal_px"}
             assert extra["roof_normal_px"] == dict(ROOF_NORMAL_PX)
+        if building.get("facade_texture"):
+            want.add("walls")
+            assert extra["walls"] == WALLS_VERSION
         if building.get("door") and building.get("facade_texture"):
             want.add("door")
             assert extra["door"] == DOOR_VERSION
@@ -244,7 +249,8 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
         # ADR 0137: the library's generic castle look (ADR 0136) has a parapet, and it
         # can apply under any pack
         "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},
-        "gable": "6",  # ADR 0146: gable ends without window rows, with a pack
+        "gable": "7",  # ADR 0146: gable ends and cut wall tops, with a pack
+        "walls": WALLS_VERSION,  # ADR 0078: the fit and shared walls
         "door": DOOR_VERSION,  # the pinned style draws doors on a facade texture
     }
     other = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-otago-southland"}), "b.json"))

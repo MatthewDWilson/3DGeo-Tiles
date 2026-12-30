@@ -38,3 +38,26 @@ Full builds on 19 December 2026, Canterbury style. Both pass QA, with validator 
   - Doors (issue #31) are placed independently and can overlap a window.
   - Faces follow the roofer mesh: a wall split by a roof step is several faces, each fitted on its own.
   - A party wall is judged from footprints alone; where the neighbour is much lower, the plain upper part of the shared wall is visible (as in reality, where such walls are usually blind).
+
+## Amendment (30 December 2026): whole bays on shared walls, and no thin storeys
+From the review of the merged facade work (#327) and the v1.0 plan's list of bug fixes.
+
+1. **Shared walls are plain in whole bays.** Decision 2 judged each wall triangle by its centre. A wall is usually two large triangles, so on a partly shared wall one was plain and the other not, and the windows were cut on the diagonal.
+   - The shared outline is now projected onto the face. A bay with at least a quarter of its width shared (`party_bay_share`) is plain, over the whole height of the face. Triangles are cut at the edge of the bay (`walls.split_walls`, with the crack-free cutting of ADR 0146).
+   - A shared stretch of 0.6 m or less is a neighbour's corner, found only because the outline is matched within 0.5 m. It no longer takes a window away.
+2. **A low face does not set the storeys.** The eaves were the lowest top of any face at least a bay long. A 0.4 m step or a wall beside rising ground then gave storeys of 0.4 m, drawn as stripes. Faces lower than 0.6 of a storey (`min_eaves_share`) no longer count. Where every face is that low, the highest one counts.
+3. **Versions:** the fit has its own version (`walls.WALLS_VERSION`) in the buildings fingerprint, wherever the style has a facade texture. The QA gains `plain_walls`: buildings and plain area on shared walls and at wall tops, and triangles added.
+
+**Results at Kaiapoi,** default style, main (0.260.5) against this change:
+
+| | Before | After |
+|---|---|---|
+| Buildings with a plain shared wall | not counted | 285 of 4,642 |
+| Storeys under 1.5 m (every second building, 2,321) | 43 buildings | 6 buildings |
+| Wall triangles (the same 2,321) | 88,398 | 88,832 |
+| Building tiles | 20.94 MB | 20.97 MB |
+| Validator errors | 0 | 0 |
+
+**At Basel** (2,013 buildings, many in terraces), 1,382 buildings have a plain shared wall and the building tiles grow from 7.47 to 7.55 MB. Every value in the table of buildings is the same before and after, and the validator finds 0 errors.
+
+The change is drawing only. The two Kaiapoi products still differ in the height or LoD of a few buildings (one by more than 0.1 m), because roofer does not repeat exactly from run to run (ADR 0016, decision 7).
