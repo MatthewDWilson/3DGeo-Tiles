@@ -168,3 +168,31 @@ def test_the_switch_turns_the_stage_on_and_reads_the_map(
     assert gc_stage.enabled(on) and gc_stage.from_land(on)
     assert stage.side_tables_wanted(on)
     assert stage.optional_upstream_outputs == {"landcover": "map"}
+
+
+def test_the_maps_digest_joins_the_fingerprint_only_on_the_land_route(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With the switch off, or a style that names its plants, a land map that exists
+    upstream adds nothing to the stage's fingerprint inputs."""
+    from three_dgeo_tiles.pipeline import runner
+
+    monkeypatch.setattr(gc_stage, "style_of", lambda c: c.style)
+    write_map(tmp_path / "landcover_map.tif", [["grassland"]])
+    upstream = {
+        "landcover": SimpleNamespace(
+            dir=tmp_path, outputs={"map": {"file": "landcover_map.tif"}}, fp="x"
+        )
+    }
+    stage = GroundcoverStage()
+    on = {"vegetation": {"species_from_land": True}}
+    named = {"groundcover": {"tufts": {"by_land": {"grass": []}}}}
+    side = runner._side_tables
+    assert side(stage, ctx({}, {}), upstream) == {}  # type: ignore[arg-type]
+    assert side(stage, ctx({}, named), upstream) == {}  # type: ignore[arg-type]
+    assert side(stage, ctx(on, named), upstream) == {}  # type: ignore[arg-type]
+    got = side(stage, ctx(on, {}), upstream)  # type: ignore[arg-type]
+    assert list(got["side_tables"]) == ["landcover.map"]
+    # and without a map (the landcover stage found no source) nothing is added either
+    none = {"landcover": SimpleNamespace(dir=tmp_path, outputs={}, fp="x")}
+    assert side(stage, ctx(on, {}), none) == {}  # type: ignore[arg-type]
