@@ -50,8 +50,8 @@ if TYPE_CHECKING:
 FORMS: dict[str, FernForm] = {
     "bilberry": FernForm(0.36, 12, (0.20, 0.36), 0.17, (0, 24), (12, 48), 2, (4, 26), 950,
                          smallest=0.7),
-    "bramble": FernForm(0.8, 7, (0.44, 2.0), 0.16, (6, 30), (112, 142), 4, (6, 24), 951,
-                        smallest=0.7),
+    "bramble": FernForm(0.8, 10, (0.50, 1.55), 0.26, (4, 34), (104, 138), 3, (12, 32), 951,
+                        smallest=0.62),
     "cottongrass": FernForm(0.42, 7, (0.13, 0.30), 0.05, (4, 26), (30, 74), 2, (4, 20), 952),
     "prayer_plant": FernForm(0.85, 8, (0.23, 1.14), 0.07, (4, 24), (50, 92), 3, (8, 26), 953,
                              stalk=0.48, smallest=0.62),
@@ -66,7 +66,8 @@ FORMS: dict[str, FernForm] = {
 }  # fmt: skip
 
 #: The cottongrass's stems with their white heads.
-COTTON_STEMS = FernForm(0.42, 6, (0.055, 0.42), 0.06, (0, 12), (4, 22), 2, (4, 16), 962)
+COTTON_STEMS = FernForm(0.42, 6, (0.042, 0.42), 0.06, (0, 12), (4, 22), 2, (4, 16), 962,
+                        stalk=0.88, stalk_r=0.002)  # fmt: skip
 
 
 def floor_plant(name: str) -> Model:
@@ -164,22 +165,21 @@ def _cotton_leaves() -> bytes:
 
 @cache
 def _cotton_heads() -> bytes:
-    """One stem with its white tuft of bristles."""
+    """The white tuft of bristles; its stem is a tube, or it is lost a few metres away."""
     f = COTTON_STEMS
-    img, mm, _, rng = _canvas(f, 512)
-    h, w = img.shape[:2]
-    _stroke(img, ((w * 0.5, h - 1.0), (w * 0.47, h * 0.6), (w * 0.5, 30 / mm)), 4.5 / mm, 3.5 / mm,
-            _rgb("#76854a"), 0.75, 1.0)  # fmt: skip
-    cx, cy = w * 0.5, 22 / mm
-    for k in range(150):  # bristles all round, longer upwards
+    img, mm, foot, rng = _canvas(f, 256)
+    w = img.shape[1]
+    cx, cy = w * 0.5, foot * 0.58
+    for k in range(260):  # bristles all round, longer upwards
         ux, uy = rng.uniform(-1.0, 1.0), rng.uniform(-1.0, 1.0)
         if ux * ux + uy * uy > 1.0:
             continue
-        x1, y1 = cx + ux * 13.5 / mm, cy + uy * (17.0 if uy < 0 else 12.0) / mm
-        c = _rgb(("#d9d8cf", "#c9c8bd", "#e4e3da")[k % 3])
-        low = 0.80 - 0.10 * max(0.0, uy)
-        _stroke(img, ((cx, cy + 9 / mm), ((cx + x1) / 2, (cy + y1) / 2), (x1, y1)), 3.4, 2.4, c,
+        x1, y1 = cx + ux * 19.0 / mm, cy + uy * (24.0 if uy < 0 else 17.0) / mm
+        c = _rgb(("#f4eedb", "#e6dfc8", "#fbf6e6")[k % 3])
+        low = 0.92 - 0.10 * max(0.0, uy)
+        _stroke(img, ((cx, foot - 2.0), ((cx + x1) / 2, (cy + y1) / 2), (x1, y1)), 5.0, 3.4, c,
                 low, low + 0.08)  # fmt: skip
+    img[foot + 3 :] = (*_rgb("#7f8f50"), 255)
     return _finish(img, 1.0, HALO)
 
 
@@ -201,14 +201,14 @@ def _bilberry_card() -> bytes:
     for f in forks:
         line = tuple((w * x, h * y) for x, y in f)
         _stroke(img, line, 3.6 / mm, 2.4 / mm, stem, 0.75, 1.05)
-        n = 13 if f[0][1] == 1.0 else 9
+        n = 21 if f[0][1] == 1.0 else 13
         for k in range(n):
-            t = 0.16 + 0.84 * (k + 0.5) / n
+            t = 0.10 + 0.90 * (k + 0.5) / n
             x, y = _curve(line, t)
             way = 1.0 if k % 2 else -1.0
-            ln = rng.uniform(20.0, 29.0) / mm
+            ln = rng.uniform(23.0, 30.0) / mm
             rgb, g = _pick(rng, greens)
-            _leaf(img, (x, y), (x + way * ln * 0.78, y - ln * rng.uniform(0.35, 0.75)), ln * 0.60,
+            _leaf(img, (x, y), (x + way * ln * 0.78, y - ln * rng.uniform(0.35, 0.75)), ln * 0.68,
                   rgb, g, blunt=0.4, rib=0.8)  # fmt: skip
         x, y = line[2]
         rgb, g = _pick(rng, greens)
@@ -223,26 +223,26 @@ def _bramble_card() -> bytes:
     h, w = img.shape[:2]
     greens = ("#4f7a38", "#5c8840", "#466d33", "#6b954a")
     cane = ((w * 0.5, h - 1.0), (w * 0.44, h * 0.5), (w * 0.5, 10.0))
-    n = 21
+    n = 26
     for k in range(n):
-        t = 0.10 + 0.88 * k / (n - 1)
+        t = 0.07 + 0.90 * k / (n - 1)
         x, y = _curve(cane, t)
         way = 1.0 if k % 2 else -1.0
-        size = (1.0 - 0.45 * t) * rng.uniform(0.92, 1.05)
-        ax, ay = x + way * 62 * size / mm, y - 34 * size / mm
+        size = (1.0 - 0.35 * t) * rng.uniform(0.92, 1.05)
+        ax, ay = x + way * (62 if k % 4 < 2 else 118) * size / mm, y - 34 * size / mm
         _stroke(img, ((x, y), ((x + ax) / 2, y - 6 / mm), (ax, ay)), 4 / mm, 3 / mm,
                 _rgb("#7c8a4e"), 0.8, 1.0)  # fmt: skip
         fans = ((0.0, 1.0), (-1.15, 0.86), (1.15, 0.86))
         if k % 3 == 0:
             fans = (*fans, (-2.0, 0.66), (2.0, 0.66))
         for turn, share in fans[::-1]:
-            ln = 104 * size * share / mm
+            ln = 112 * size * share / mm
             c = 1.0 - 0.45 * turn * turn + 0.03 * turn**4
             s = turn * (1.0 - 0.155 * turn * turn)
             ux, uy = way * 0.86, -0.51
             tip = (ax + ln * (ux * c - uy * s), ay + ln * (uy * c + ux * s))
             rgb, g = _pick(rng, greens)
-            _leaf(img, (ax, ay), tip, ln * 0.66, rgb, g, veins=6, blunt=0.35, rib=0.9)
+            _leaf(img, (ax, ay), tip, ln * 0.70, rgb, g, veins=6, blunt=0.35, rib=0.9)
     _stroke(img, cane, 10 / mm, 5 / mm, _rgb("#8a6a4a"), 0.8, 1.05)
     return _finish(img, GAIN, HALO)
 
@@ -263,9 +263,7 @@ def _sword_card() -> bytes:
             x, y = _curve(spine, t)
             ln = reach * w * 0.48 * rng.uniform(0.94, 1.0)
             rgb, g = _pick(rng, greens)
-            _leaf(
-                img, (x, y), (x + way * ln, y - ln * 0.24), 17.0 / mm, rgb, g, blunt=0.55, rib=0.6
-            )
+            _leaf(img, (x, y), (x + way * ln, y - ln * 0.24), 13.5 / mm, rgb, g, blunt=0.5, rib=0.6)
     _stroke(img, spine, 7.0 / mm, 3.0 / mm, _rgb("#7d8a46"), 0.75, 1.1)
     return _finish(img, GAIN, HALO)
 
