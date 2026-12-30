@@ -133,7 +133,7 @@ def texture_credit(
     if name not in sources:
         raise ValueError(f"{name}: not in {SOURCES.name}")
     src = sources[name]
-    out = {k: v for k, v in record.items() if k != "author"}
+    out = dict(record)
     out["licence"] = re.sub(r" us$", " US", out["licence"])
     # some sources give a credit line; a few of those are only the rights, without the name
     author, line = str(src["author"]), str(src.get("attribution") or src["author"])
@@ -292,23 +292,31 @@ def attribution(lock: Json) -> str:
     return "\n".join(lines) + "\n"
 
 
-def check(lock: Json) -> list[str]:
-    """Where the generated models and textures built here differ from a published lock."""
+def check(lock: Json, catalogue: Mapping[str, Mapping[str, Any]]) -> list[str]:
+    """Where the generated models and textures built here differ from a published lock.
+    A model whose version here is higher has changed since the release, as it may, and so
+    may a texture that only such models use."""
     for key, here in (("format", FORMAT), ("digest_version", ld.DIGEST_VERSION)):
         if lock[key] != here:
             return [f"the lock has {key} {lock[key]}, this script {here}"]
     out = []
     shas = {n: t["sha256"] for n, t in lock["textures"].items()}
     drawn = inst.texture_files()
+    kept = {
+        n: m
+        for n, m in lock["models"].items()
+        if n not in catalogue or _version(catalogue[n]["version"]) <= _version(m["version"])
+    }
+    used = {t for m in kept.values() for t in m["textures"]}
     for name, t in lock["textures"].items():
-        if "source" in t:
+        if "source" in t or name not in used:
             continue
         if name not in drawn.files:
             out.append(f"{name}: not drawn here")
         elif hashlib.sha256(drawn.files[name]).hexdigest() != t["sha256"]:
             out.append(f"{name}: differs from the released texture")
     entries = {m["name"]: m for m in TREE_MODELS}
-    for name, m in lock["models"].items():
+    for name, m in kept.items():
         if m["source"] != "generated":
             continue
         if name not in entries:
@@ -341,7 +349,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", type=Path, metavar="LOCK")
     a = ap.parse_args(argv)
     if a.check:
-        errors = check(_read(a.check))
+        errors = check(_read(a.check), _read(inst.LIBRARY_DIR / "catalogue.json")["models"])
         done = f"checked against {a.check.name}"
     else:
         if not (a.models_dir and a.textures_dir and a.out):
