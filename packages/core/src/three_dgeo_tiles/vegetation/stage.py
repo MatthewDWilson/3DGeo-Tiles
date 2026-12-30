@@ -1192,6 +1192,10 @@ class VegetationStage:
     config_key = "vegetation"
     consumes_style = True
 
+    def lock_roles_for(self, ctx: BuildContext) -> tuple[str, ...]:
+        """The tree points count only when they are read, with species_from_land on."""
+        return self.lock_roles if species_from_land(ctx) else ()
+
     def side_tables_wanted(self, ctx: BuildContext) -> bool:
         """The land map counts only when species come from it (ADR 0151 §6)."""
         return species_from_land(ctx)

@@ -92,3 +92,13 @@ def test_a_recorded_name_sets_the_taxon_and_qa_reports_the_match() -> None:
 
 def test_vegetation_reads_tree_points_from_the_lock() -> None:
     assert "tree_points" in vs.VegetationStage.lock_roles
+
+
+def test_a_locked_tree_points_entry_counts_only_with_the_switch_on() -> None:
+    from three_dgeo_tiles.pipeline import runner
+
+    st = vs.VegetationStage()
+    off = SimpleNamespace(config={"vegetation": {}})
+    on = SimpleNamespace(config={"vegetation": {"species_from_land": True}})
+    assert runner._lock_roles(st, off) == ()  # type: ignore[arg-type]
+    assert runner._lock_roles(st, on) == ("tree_points",)  # type: ignore[arg-type]
