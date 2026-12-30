@@ -13,7 +13,7 @@ Every product states one overall licence. The build works it out from the source
 
 Whatever the overall licence is, keep the credits: `ATTRIBUTION.md` lists every source with its own licence.
 
-This is how we read the licences, not legal advice. How some of them combine with ODbL is still to be confirmed.
+This is how we read the licences, not legal advice. How some of them combine with ODbL is still to be confirmed. Until it is, we recommend [adding only open data](#adding-your-own-data).
 
 ## Sources with restricted licences
 
@@ -40,6 +40,25 @@ first line of the viewer's attribution panel. Share or use it only on those term
 If the restricted source is share-alike or no-derivatives, and the product also holds
 OpenStreetMap or Overture data, as almost every product does, don't share it at all. Its
 overall licence is then private use only.
+
+### Adding your own data
+
+**Interim advice, to be confirmed.** We don't yet know whether non-commercial data may be combined with OpenStreetMap data in one product, and will ask the OpenStreetMap Foundation (OSMF). Until it answers, do one of these:
+
+- **Add only open data (recommended).** That means CC0, public domain, CC BY 4.0, ODbL, or a government licence that asks only for credit. Data with non-commercial, share-alike (other than ODbL) or no-derivatives terms doesn't count here, even if its publisher calls it open.
+- **Leave out OpenStreetMap** if you need a non-commercial file. The product then holds no ODbL data, and its overall licence is `LicenseRef-see-sources`: share it only on the terms of your file.
+
+The build doesn't enforce this advice. If you accept a non-commercial licence, it still makes a product with both, marked `ODbL-1.0 AND CC-BY-NC-4.0`. That label states both licences; it doesn't confirm that they may be combined.
+
+**Leaving out OpenStreetMap takes some work.** A build needs buildings, roads and water, and the sources we supply for all three are Overture's, under ODbL. If you only remove them from the profile, the build stops with `lock has no source with role 'buildings'`. Instead:
+
+1. Prepare your own three files, as GeoParquet with the same columns as Overture's `building`, `segment` and `water` data, in longitude and latitude. The roads and water files may have no rows; the product then has no roads or water.
+2. Add a descriptor for each to `config/sources/defaults.yml`, with an `id` of your own, the adapter `local_file`, and the roles `buildings`, `transport` and `water`. Give each file's true licence and attribution. Data taken from OpenStreetMap stays ODbL under any name.
+3. List them in your profile, and remove every source whose id starts with `overture.` or `osm.`.
+4. Don't use `--style auto`, which reads OpenStreetMap boundaries. `--style auto-naturalearth` doesn't.
+5. After the build, check that `licence` in `manifest.json` doesn't mention ODbL.
+
+We tested this on the small Kaiapoi sample, with the default style, a buildings file, empty roads and water files, and a species file marked CC BY-NC 4.0.
 
 ### Declaring a licence the gate can't read
 
@@ -71,7 +90,7 @@ the terms of anything you add.
 
 > Ossola, A., Hoeppner, M. J., Burley, H. M., Gallagher, R. V., Beaumont, L. J. and Leishman, M. R. (2020). The Global Urban Tree Inventory: A database of the diverse tree flora that inhabits the world's cities. *Global Ecology and Biogeography* 29(11), 1907–1914. [doi:10.1111/geb.13169](https://doi.org/10.1111/geb.13169)
 
-No part of the pipeline reads GUTI's data. An earlier opt-in script that read the GUTI spreadsheet was removed at the owner's request (ADR 0105 §5, amended 30 December 2026). The [licence gate](#sources-with-restricted-licences) still accepts a tree list of your own under a non-commercial licence.
+No part of the pipeline reads GUTI's data. An earlier opt-in script that read the GUTI spreadsheet was removed at the owner's request (ADR 0105 §5, amended 30 December 2026). The [licence gate](#sources-with-restricted-licences) still accepts a tree list of your own under a non-commercial licence, but read [our interim advice](#adding-your-own-data) first.
 
 ## Generated assets (workstream H)
 
