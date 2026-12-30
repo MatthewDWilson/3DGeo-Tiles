@@ -3338,5 +3338,5 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 
 ### Limitations
 - **Origin is unknown** with global sources, which can't tell native forest from plantations. Such land takes the mix for native vegetation.
-- **The shipped mixes are estimates,** for nine of the 14 biomes.
+- **The shipped mixes are estimates,** one for each of the 14 biomes, by realm.
 - **The forest type** has 100 m cells and WorldCover 10 m cells, so a tree near an edge can get the wrong land.

@@ -1,0 +1,71 @@
+# RESOLVE biome 9. Flooded grasslands and savannas.
+# Mostly grass and reeds; trees stand on raised ground and along channels.
+scope: biome
+id: "09"
+name: Flooded Grasslands & Savannas
+author: m12
+date: "2026-12-31"
+status: reviewed
+rows:
+  - land: [forest, scrub, grassland]
+    realm: Afrotropic
+    trees: &r1 {Vachellia: 0.25, Ficus: 0.20, Hyphaene: 0.15, Diospyros: 0.15, Syzygium: 0.10, Phoenix: 0.10, Borassus: 0.05}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the flood plains of this realm"}
+  - land: wetland
+    realm: Afrotropic
+    trees: *r1
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the flood plains of this realm"}
+  - land: [forest, scrub, grassland]
+    realm: Neotropic
+    trees: &r2 {Attalea: 0.20, Copernicia: 0.15, Handroanthus: 0.15, Ficus: 0.15, Inga: 0.15, Albizia: 0.10, Cordia: 0.10}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the Pantanal and the flood plains of this realm"}
+  - land: wetland
+    realm: Neotropic
+    trees: *r2
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the Pantanal and the flood plains of this realm"}
+  - land: [forest, scrub, grassland]
+    realm: Nearctic
+    trees: &r3 {Taxodium: 0.30, Sabal: 0.25, Quercus: 0.15, Pinus: 0.15, Salix: 0.10, Ficus: 0.05}
+    evidence: estimate
+  - land: wetland
+    realm: Nearctic
+    trees: *r3
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: [forest, scrub, grassland]
+    realm: Palearctic
+    trees: &r4 {Phoenix: 0.40, Tamarix: 0.30, Populus: 0.20, Salix: 0.10}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the marshes and deltas of this realm"}
+  - land: wetland
+    realm: Palearctic
+    trees: *r4
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the marshes and deltas of this realm"}
+  - land: [forest, scrub, grassland]
+    realm: Indomalayan
+    trees: &r5 {Prosopis: 0.40, Vachellia: 0.35, Tamarix: 0.15, Phoenix: 0.10}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the salt flats and flood plains of this realm"}
+  - land: wetland
+    realm: Indomalayan
+    trees: *r5
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the salt flats and flood plains of this realm"}
+  - land: [forest, scrub, grassland]
+    trees: &r6 {Vachellia: 0.30, Ficus: 0.20, Phoenix: 0.20, Salix: 0.15, Tamarix: 0.15}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the flooded grasslands"}
+  - land: wetland
+    trees: *r6
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the flooded grasslands"}

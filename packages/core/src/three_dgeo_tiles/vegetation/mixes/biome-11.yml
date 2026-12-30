@@ -1,0 +1,45 @@
+# RESOLVE biome 11. Tundra.
+# Trees only in the forest-tundra at its southern edge: birch, willow, spruce and larch.
+scope: biome
+id: "11"
+name: Tundra
+author: m12
+date: "2026-12-31"
+status: reviewed
+rows:
+  - land: [forest, scrub, grassland]
+    realm: Nearctic
+    trees: &r1 {Picea: 0.45, Betula: 0.20, Salix: 0.20, Larix: 0.10, Alnus: 0.05}
+    evidence: estimate
+  - land: wetland
+    realm: Nearctic
+    trees: *r1
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: [forest, scrub, grassland]
+    realm: Palearctic
+    trees: &r2 {Betula: 0.40, Larix: 0.25, Picea: 0.15, Salix: 0.15, Pinus: 0.05}
+    evidence: estimate
+  - land: wetland
+    realm: Palearctic
+    trees: *r2
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: [forest, scrub, grassland]
+    realm: Australasia
+    trees: &r3 {}
+    evidence: estimate
+    shapes_missing: {round_broadleaf: "no trees on the subantarctic islands", conifer: "no trees on the subantarctic islands"}
+  - land: wetland
+    realm: Australasia
+    trees: *r3
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {round_broadleaf: "no trees on the subantarctic islands", conifer: "no trees on the subantarctic islands"}
+  - land: [forest, scrub, grassland]
+    trees: &r4 {Betula: 0.40, Salix: 0.25, Larix: 0.20, Picea: 0.15}
+    evidence: estimate
+  - land: wetland
+    trees: *r4
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
