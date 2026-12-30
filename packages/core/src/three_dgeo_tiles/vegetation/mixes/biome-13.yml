@@ -14,6 +14,7 @@ rows:
   - land: [forest, scrub]
     realm: Nearctic
     trees: *r1
+    low: {sagebrush: 0.32, desert_bunchgrass: 0.26, brittlebush: 0.22, hedgehog_cactus: 0.08, barrel_cactus: 0.07, sotol: 0.05}
     evidence: estimate
   - land: wetland
     realm: Nearctic
@@ -23,6 +24,7 @@ rows:
   - land: [forest, scrub, grassland]
     realm: Afrotropic
     trees: &r2 {Vachellia: 0.40, Colophospermum: 0.20, Aloidendron: 0.15, Ziziphus: 0.15, Adansonia: 0.10}
+    low: {ruschia: 0.45, desert_bunchgrass: 0.45, calotropis: 0.10}
     evidence: estimate
     shapes_missing: {conifer: "no conifers in these deserts"}
   - land: wetland
@@ -38,6 +40,7 @@ rows:
     evidence: estimate
   - land: [forest, scrub, grassland]
     trees: &r3 {Vachellia: 0.35, Prosopis: 0.25, Ziziphus: 0.15, Phoenix: 0.10, Juniperus: 0.15}
+    low: {desert_bunchgrass: 0.50, sagebrush: 0.40, calotropis: 0.10}
     evidence: estimate
   - land: wetland
     trees: *r3

@@ -229,6 +229,17 @@ FLOWER_KINDS: frozenset[str] = frozenset(
         "spinifex",
         # wetland plants (wetland_models)
         "raupo",
+        # desert plants (arid_models, shrub_models, grass_models)
+        "barrel_cactus",
+        "brittlebush",
+        "calotropis",
+        "desert_bunchgrass",
+        "hedgehog_cactus",
+        "ruschia",
+        "sagebrush",
+        "sotol",
+        "tamarisk",
+        "yucca_soaptree",
         # garden shrubs (shrub_models)
         "bougainvillea",
         "hebe",
@@ -1238,6 +1249,7 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "tussock_silver",
         # the second set (hub #65, 28 Dec 2026; the small-plants agent's report)
         "deergrass",
+        "desert_bunchgrass",
         "kikuyu",
         "paspalum",
         "pingao",
@@ -1249,7 +1261,17 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
     "wetland_models": ("kuawa", "oioi", "purei", "raupo", "raupo_flowering", "wiwi"),
     # ferns for the forest floor (hub #65, 30 Dec 2026)
     "fern_models": ("bracken", "crown_fern"),
-    # garden shrubs and succulent rosettes (hub #65, 28 Dec 2026)
+    # cacti, euphorbias, sotol and yucca (hub #65, 30 Dec 2026)
+    "arid_models": (
+        "barrel_cactus",
+        "candelabra_euphorbia",
+        "cushion_euphorbia",
+        "hedgehog_cactus",
+        "organ_pipe_cactus",
+        "sotol",
+        "yucca_soaptree",
+    ),
+    # garden shrubs and succulent rosettes (hub #65, 28 Dec 2026), and desert shrubs
     "shrub_models": (
         "agave_americana",
         "agave_americana_low",
@@ -1259,9 +1281,13 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "aloe_maculata_low",
         "bougainvillea",
         "bougainvillea_low",
+        "brittlebush",
+        "brittlebush_low",
         "buxus",
         "buxus_ball",
         "buxus_low",
+        "calotropis",
+        "calotropis_low",
         "hebe",
         "hebe_box",
         "hebe_box_low",
@@ -1287,6 +1313,11 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
         "rose_bush_low",
         "rose_rugosa",
         "rose_rugosa_low",
+        "ruschia",
+        "ruschia_low",
+        "sagebrush",
+        "sagebrush_low",
+        "tamarisk",
         "viburnum_opulus",
         "viburnum_opulus_low",
         "viburnum_tinus",
