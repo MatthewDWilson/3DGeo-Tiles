@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+- **Landmark looks can be limited by the year a building was built** (register row 47). A landmark entry may carry `built_years: [from, to]`. A footprint whose built year is known, from the building register or OSM `start_date`, then skips an entry whose range excludes it and tries the next. Without a known year, or without the field, matching is as before. No shipped entry uses it yet: the styles agent splits the church look next (old to 1945, modern from 1946), so that a 1959 parish hall or a 1980 church in Zurich stops taking tall arched windows. A building chosen this way records `landmark_built_year` in its style choices.
+
 ## [0.288.3] — 2026-12-31
 
 ### Changed
