@@ -1,7 +1,7 @@
 {
  "_note": "sha256 of every file of the built library (ADR 0111). A rebuild of this VERSION must give these bytes; a change is a new VERSION with new hashes.",
  "library": "trees",
- "version": "1.46.0",
+ "version": "1.46.1",
  "files": {
   "abies_medium.bin": "c81d67d91a0182c19111ac7e6282ed2930bb9b825218765dc6e69d7c5ae55aeb",
   "abies_small.bin": "59ea043052243ec9b76f7ba8963f02519a401d9d22bc3a2551335600fa4f1aa4",
@@ -227,7 +227,7 @@
   "brachychiton_medium.bin": "d6d30d7396a641925f565c313c6c66a37042f35f86709530b8c40093eaddbd8d",
   "brachychiton_rupestris.bin": "4224eabf115dd8cbd791a8b461d501eb99fd96c275a57d2f2b91b07c140a2af6",
   "brachychiton_small.bin": "afedab72a7b7d1802c73300c8a0e67b2000443643c9a84e70b2164fd5e015c58",
-  "bracken.bin": "4bac2cb05885138af9c6848ef2b1474f0de2587abfde072fc1f385b2087d2337",
+  "bracken.bin": "4ce101ec189c7359cf3fd34501be7291206a45b30b7b95e8813088f608ad0b23",
   "brazil_nut_alive.bin": "0b049b7e527f1d2caf9609dfecb278f200125418d0b088127460d9a64a9c5ff4",
   "brazil_nut_dead.bin": "d3f4384eb6d258b9b3e061dd56e5e4af842f7292e8c2f729b5462fc54c0669ca",
   "brazil_nut_dying.bin": "c114a08e1fdc1e1f59143ec0ff2ccc1c9858d1f9a8e2eaadef44d6e9c2ddfda7",
@@ -451,7 +451,7 @@
   "leaf_bauhinia.png": "e460bde9b33b85db5124305ae7e109d2e2b7a70e3b7e3623b86dfea45f03736b",
   "leaf_betula.png": "c02a69885ce1d4c4e0419e993045d9e71b9e478a15b5b49dbf7edbd23e93de26",
   "leaf_brachychiton.png": "d3c257c2f06f0fefa51429aad721866ef6f750f09f6a3cb0b7dfe090219f3cfa",
-  "leaf_bracken.png": "f114e17a07569a36185cddac99cb2571ad493ba3087dd4d0c8b8c048a143da28",
+  "leaf_bracken.png": "14fe068a7b473c7a87c060c2d7c576846fc0333c4c77ab653dc6b312993c74b1",
   "leaf_broadleaf.png": "826d72fcc6ea608f428e54baf5a4889d9dbf5c68d2038a34794656dfdbf81a23",
   "leaf_broussonetia.png": "403aaa7a14993fd506d8b162fb7c793d72bea8c600828374eda8e989112ba500",
   "leaf_calocedrus.png": "b70646c78f3c23ca7a86d3eb664e46f3b488f2524b8f5a9b6c146bd377285fa4",
