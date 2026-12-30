@@ -44,7 +44,7 @@ from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.barriers import porches as barrier_porches
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
-from three_dgeo_tiles.buildings import colour, landmarks, looks_colour, surface_check
+from three_dgeo_tiles.buildings import colour, decks, landmarks, looks_colour, surface_check
 from three_dgeo_tiles.buildings import door as door_mod
 from three_dgeo_tiles.buildings import eaves as eaves_mod
 from three_dgeo_tiles.buildings import geography as geo_mod
@@ -131,6 +131,7 @@ from three_dgeo_tiles.tiles.tileset import (
     tiles_version,
     write_json,
 )
+from three_dgeo_tiles.transport.bridges import RasterProbe, deck_profile
 
 log = get_logger(__name__)
 FloatArray = npt.NDArray[np.float64]
@@ -898,6 +899,90 @@ class SurfaceChecked:
     limits: dict[str, float] = field(default_factory=dict)
 
 
+def roofer_again(
+    job: Mapping[str, Any],
+    work: Path,
+    features: dict[str, Feature],
+    polys: Mapping[str, BaseGeometry],
+    limits: Mapping[str, float],
+) -> None:
+    """Run roofer on ``polys`` without their building points above ``limits``, and put
+    the new models in ``features`` (none where roofer gives none)."""
+    if not polys:
+        return
+    path = work / "points.laz"
+    surface_check.write_clean_laz(job["laz"], polys, limits, path)
+    res = run_batch(
+        {
+            "dir": str(work / "roofer"),
+            "footprints": {fid: shapely.to_wkb(g, hex=True) for fid, g in polys.items()},
+            "laz": [str(path)],
+            "jobs": 1,
+            "roofer": job["roofer"],
+        }
+    )
+    for fid in polys:
+        features.pop(fid, None)
+    if res["cityjsonseq"]:
+        _, it = read_cityjsonseq(work / res["cityjsonseq"])
+        features.update({f.feature_id: f for f in it})
+    path.unlink()
+
+
+def _has_model(feat: Feature) -> bool:
+    """Whether roofer made a building model; when it skips one, the feature is only the
+    flat footprint at the ground."""
+    a = feat.attributes
+    standard = bool(a.get("rf_success")) and a.get("rf_extrusion_mode") == "standard"
+    return standard and len(feat.vertices) > 0
+
+
+def check_decks(
+    job: Mapping[str, Any],
+    batch_dir: Path,
+    features: dict[str, Feature],
+    polys: Mapping[str, BaseGeometry],
+    class6: dict[str, FloatArray],
+) -> dict[str, int]:
+    """Leave a bridge deck's points out of the buildings below it (``decks``) and make
+    those roofs again. Returns the number of points left out per building."""
+    cfg = job["deck_check"]
+    lines = [decks.DeckLine(shapely.from_wkb(bytes.fromhex(w)), *m) for w, *m in job["decks"]]
+    box = shapely.union_all([d.line for d in lines] + list(polys.values())).buffer(5.0).bounds
+    dsm, dem = RasterProbe(job["dsm"], box), RasterProbe(job["dem"], box)
+    all_decks = [
+        decks.Deck(
+            d.line,
+            d.width_m / 2 + float(cfg["reach_m"]),
+            deck_profile(d.line, d.width_m, dsm, dem, job["deck_profile"]),
+            d.level,
+        )
+        for d in lines
+    ]
+    limits: dict[str, float] = {}
+    removed: dict[str, int] = {}
+    for fid in sorted(polys):
+        pts = class6.get(fid)
+        if pts is None or not len(pts):
+            continue
+        level = job["levels"].get(fid, 0)
+        at = [
+            d
+            for d in all_decks
+            if d.level > level and shapely.dwithin(d.line, polys[fid], d.reach_m)
+        ]
+        # Without a model the building is a block, whose height comes from these points.
+        feat = features.get(fid)
+        top = float((feat.vertices if feat and _has_model(feat) else pts)[:, 2].max())
+        limit = decks.deck_limit(pts, dem(pts[:, 0], pts[:, 1]), top, at, cfg)
+        if limit is not None:
+            limits[fid] = limit
+            removed[fid] = int((pts[:, 2] > limit).sum())
+            class6[fid] = pts[pts[:, 2] <= limit]
+    roofer_again(job, batch_dir / "deck_check", features, {f: polys[f] for f in limits}, limits)
+    return removed
+
+
 def check_surface(
     job: Mapping[str, Any],
     batch_dir: Path,
@@ -922,27 +1007,13 @@ def check_surface(
         if high.any():
             out.removed[fid] = int(high.sum())
             class6[fid] = pts[~high]
-    if out.removed:
-        again = {fid: polys[fid] for fid in sorted(out.removed)}
-        path = batch_dir / "surface_check" / "points.laz"
-        surface_check.write_clean_laz(
-            job["laz"], again, {fid: tops[fid] + margin for fid in again}, path
-        )
-        res = run_batch(
-            {
-                "dir": str(batch_dir / "roofer_again"),
-                "footprints": {fid: shapely.to_wkb(g, hex=True) for fid, g in again.items()},
-                "laz": [str(path)],
-                "jobs": 1,
-                "roofer": job["roofer"],
-            }
-        )
-        for fid in again:
-            features.pop(fid, None)
-        if res["cityjsonseq"]:
-            _, it = read_cityjsonseq(batch_dir / res["cityjsonseq"])
-            features.update({f.feature_id: f for f in it})
-        path.unlink()
+    roofer_again(
+        job,
+        batch_dir / "surface_check",
+        features,
+        {fid: polys[fid] for fid in sorted(out.removed)},
+        {fid: tops[fid] + margin for fid in out.removed},
+    )
     left = {fid: features[fid] for fid in out.limits if fid in features}
     for fid in surface_check.too_high(left, tops, over):
         z = float(features[fid].vertices[:, 2].max()) - tops[fid]
@@ -973,9 +1044,18 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     class6 = _class6_by_building(job["laz"], polys)
     dem = rasterio.open(job["dem"])
     dsm = rasterio.open(job["dsm"]) if job["dsm"] else None
+    under_deck = (
+        check_decks(job, batch_dir, features, polys, class6)
+        if dsm is not None and job.get("decks")
+        else {}
+    )
     checked = SurfaceChecked()
     if dsm is not None and job.get("surface_check"):
         checked = check_surface(job, batch_dir, features, polys, class6, dsm)
+    left_out = {
+        fid: under_deck.get(fid, 0) + checked.removed.get(fid, 0)
+        for fid in under_deck.keys() | checked.removed.keys()
+    }
     ortho = rasterio.open(job["ortho"]) if job["ortho"] else None
     terrain_at = TerrainAt(job["terrain_meshes"], job["l3_size"])
 
@@ -990,8 +1070,10 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         auto = b.get("auto")  # P2-57: under --style auto, the building's own pack
         style = by_pack.get(str(auto.get("pack")), base_style) if auto else base_style
         c6 = class6.get(fid, np.zeros((0, 3)))
+        # Under a bridge the DSM shows the deck, not this building.
+        own_dsm = None if fid in under_deck else dsm
         h: Heights = lod1_heights(
-            fp, dem, dsm, c6[:, 2], b["height_m"], b["num_floors"], lidar_xy=c6[:, :2]
+            fp, dem, own_dsm, c6[:, 2], b["height_m"], b["num_floors"], lidar_xy=c6[:, :2]
         )
         rgba, n_px, spread = (
             colour.roof_evidence(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0, 0.0)
@@ -1073,10 +1155,10 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         at_rp = roof_height_at(chosen, np.array([rp.x]), np.array([rp.y]))[0]
         # QA: LoD2.2 roof vs DSM cells inside the footprint shrunk by 0.5 m.
         dsm_med = None
-        if lod == "LoD2.2" and dsm is not None:
+        if lod == "LoD2.2" and own_dsm is not None:
             inner = fp.buffer(-0.5)
             if not inner.is_empty:
-                cells = raster_cells(dsm, inner)
+                cells = raster_cells(own_dsm, inner)
                 if len(cells):
                     rz = roof_height_at(chosen, cells[:, 0], cells[:, 1])
                     ok = np.isfinite(rz)
@@ -1134,8 +1216,9 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 "roofer": {
                     k: v for k, v in attrs.items() if k.startswith("rf_") and k not in VOLATILE
                 }
-                # provenance: the LiDAR points left out as a crane's (ADR 0016, amended)
-                | ({"points_left_out": checked.removed[fid]} if fid in checked.removed else {}),
+                # provenance: the LiDAR points left out as a crane's or a bridge deck's
+                # (ADR 0016, amended)
+                | ({"points_left_out": left_out[fid]} if fid in left_out else {}),
             }
         )
         l3_meshes.append((chosen, rgba))
@@ -1158,6 +1241,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
             "newer_than_dsm": checked.newer,
             "rejected": sorted(checked.rejected),
         },
+        "under_deck": sorted(under_deck),
     }
 
 
@@ -2452,7 +2536,8 @@ class BuildingsStage:
     # 30: 29 with a 2 m floor, so that a cache from that version is not used
     # 31: the area check no longer rejects a model for rounding (ADR 0016)
     # 32: roofer 1.1.0-beta.2, and the surface check against cranes (ADR 0016)
-    algorithm_version = "32"
+    # 33: a bridge deck's points are left out of the buildings below it (ADR 0016, #381)
+    algorithm_version = "33"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -2469,6 +2554,9 @@ class BuildingsStage:
         edit would not rebuild. Without either, None: the fingerprint is unchanged."""
         style = style_of(ctx)
         extra: dict[str, Any] = {}
+        if ctx.config["buildings"].get("deck_check"):
+            # the deck heights are measured with the transport stage's own settings
+            extra["deck_profile"] = dict(ctx.config["transport"]["bridges"])
         rt = style.section("building").get("roof_texture") or {}
         if rt.get("relief"):
             # the default sizes are code, not style: a change to them must change the fingerprint
@@ -2779,6 +2867,16 @@ class BuildingsStage:
             )
         }
         door_terrain = TerrainAt(terrain_meshes, grid.cell_size(leaf))
+        deck_cfg = cfg.get("deck_check")
+        bridge_lines = (
+            decks.deck_lines(
+                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
+                road["width_by_class"],
+                float(road["default_width_m"]),
+            )
+            if deck_cfg and "transport" in feats.outputs
+            else []
+        )
         jobs: dict[str, dict[str, Any]] = {}
         for l2 in sorted(owned):
             bl = owned[l2]
@@ -2789,6 +2887,22 @@ class BuildingsStage:
                 "laz": laz_for(tuple(shapely.total_bounds(geoms)), laz_tiles),
                 "roofer": str(roofer),
                 "surface_check": cfg.get("surface_check"),
+                "decks": [
+                    (shapely.to_wkb(d.line, hex=True), d.width_m, d.level)
+                    for d in decks.lines_near(
+                        bridge_lines, list(geoms), float(deck_cfg["reach_m"]) if deck_cfg else 0.0
+                    )
+                ],
+                "levels": {
+                    b["feature_id"]: decks.mapped_level(
+                        base_rows[b["feature_id"]]["source_properties"]
+                    )
+                    for b in bl
+                }
+                if bridge_lines
+                else {},
+                "deck_check": deck_cfg,
+                "deck_profile": ctx.config["transport"]["bridges"],
                 "style": dict(style.doc),
                 "styles": {  # P2-57: the style each chosen pack gives, under auto
                     pid: dict(style.with_pack(pid).doc)
@@ -3281,6 +3395,8 @@ class BuildingsStage:
                 k: sorted(fid for c in checks for fid in c[k])
                 for k in ("points_left_out", "newer_than_dsm", "rejected")
             }
+        if bridge_lines and results:
+            qa["under_deck"] = sorted(fid for r in results.values() for fid in r["under_deck"])
         write_json(ws.path / "buildings_qa.json", qa)
         # Where a porch stands, for the barriers stage (review on #327): written only
         # when one is drawn, so that a product without porches keeps its barriers.
