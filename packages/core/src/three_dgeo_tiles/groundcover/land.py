@@ -33,7 +33,7 @@ from three_dgeo_tiles.landcover import reader as lc_reader
 from three_dgeo_tiles.vegetation import mixes
 
 #: Bump when anything here changes what is placed, so that cached layers are rebuilt.
-LAND_VERSION = "5"
+LAND_VERSION = "6"
 #: The landcover stage's output that this stage reads: its site record, which carries
 #: the digests of the map and the ecoregions, and the country. The map's band of land
 #: classes.
@@ -71,7 +71,13 @@ COVER: dict[str, float] = {
 FORM: dict[str, tuple[str, float]] = {"tall": ("group", 2.5), "": ("drift", 0.8)}
 #: Models arranged otherwise. Pūrei is a tussock 1.4 m across that stands at the water's
 #: edge: wider apart than a drift of grass, closer than a tall model's groups.
-FORM_OF: dict[str, tuple[str, float]] = {"purei": ("drift", 1.5)}
+#: The ferns of the forest floor (the flora agent's values): a bracken model is a patch
+#: of fronds about 2 m across, a crown fern one plant that stands in groups.
+FORM_OF: dict[str, tuple[str, float]] = {
+    "purei": ("drift", 1.5),
+    "bracken": ("drift", 2.0),
+    "crown_fern": ("group", 1.0),
+}
 #: Mapped land uses that are mown, grazed, cropped, paved or built on. The land map can
 #: call such ground grassland (a lawn, a playing field), and knee-high grass there would
 #: be wrong, so the land route plants none of it.

@@ -283,7 +283,9 @@ def test_a_grass_only_style_keeps_its_fingerprint_inputs(monkeypatch: pytest.Mon
         assert sorted(wet) == sorted([*old, "generators_more"]) and wet["generator"] == own
         land_route = keys(on, {})
         assert sorted(land_route) == sorted([*old, "generators_more", "land", "mixes"])
-        assert land_route["generators_more"] == wet["generators_more"]
+        # a style's own modules only; the land route can use every tuft module
+        assert wet["generators_more"] == models.other_generators_digest(["raupo"])
+        assert land_route["generators_more"] == models.other_generators_digest(None)
     forms = models.tuft_forms()
     assert set(forms) == set(models.tuft_entries())
     assert all(f.height_m > 0 for f in forms.values())
@@ -373,3 +375,16 @@ def test_pools_and_the_sea_have_no_planted_edge() -> None:
         assert not planted({"class": cls, "subtype": "human_made"}), cls
     assert not planted({"class": "bay", "subtype": "ocean"})  # a salt bay
     assert not planted({"class": "lagoon", "subtype": "lake", "is_salt": True})
+
+
+def test_ferns_are_tufts_with_their_own_spacing() -> None:
+    """The forest floor's two ferns: a bracken patch stands wider apart than a tuft."""
+    from three_dgeo_tiles.groundcover import models
+
+    assert {"bracken", "crown_fern"} <= set(models.tuft_entries())
+    assert models.tuft_forms()["bracken"].height_m > models.tuft_forms()["crown_fern"].height_m
+    sizes = {"bracken": "", "crown_fern": ""}
+    es, unknown = land.entries({"bracken": 0.6, "crown_fern": 0.4}, sizes, land.COVER["forest"])
+    assert unknown == []
+    by = {e["model"]: (e["clump"], e["spacing_m"]) for e in es}
+    assert by == {"bracken": ("drift", 2.0), "crown_fern": ("group", 1.0)}
