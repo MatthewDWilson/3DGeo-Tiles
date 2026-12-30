@@ -132,8 +132,8 @@ another. The cholla was one cylinder about 5 m wide.
   `mid_model` uses it, scaled to the model's full height so nothing jumps at the switch, and
   otherwise follows the general rule as before.
 - **First users:** `organ_pipe_cactus` (eight thick columns, 128 triangles),
-  `yucca_soaptree` (three stems with a head each, 120 triangles) and `cholla` (a lumpy head
-  on a short trunk, 492 triangles; drawn by the M12 agent). The limit stays 700.
+  `yucca_soaptree` (three stems with a head each, 120 triangles) and `cholla` (its own
+  trunk and arms with thick joints, 364 triangles; drawn by the M12 agent). The limit stays 700.
 - **Everything else is unchanged:** the twins of the other generated models are byte for byte
   the same (`test_mid_twins.py`).
 - **`MID_VERSION` is 7**, so every site with twins builds its vegetation layer once more. No
