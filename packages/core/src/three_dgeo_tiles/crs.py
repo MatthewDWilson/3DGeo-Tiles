@@ -275,7 +275,8 @@ def ellipsoid_step(lon: npt.ArrayLike, lat: npt.ArrayLike) -> FloatArray:
     :data:`MAX_ELLIPSOID_STEP_M` or more."""
     lon_a = np.asarray(lon, dtype=np.float64)
     lat_a = np.asarray(lat, dtype=np.float64)
-    if not pyproj.CRS.from_user_input(horizontal_crs()).geodetic_crs.name.startswith("NAD83"):
+    geodetic = pyproj.CRS.from_user_input(horizontal_crs()).geodetic_crs
+    if geodetic is None or not geodetic.name.startswith("NAD83"):
         return np.zeros_like(lon_a)
     to_itrf = Transformer.from_crs("EPSG:6319", "EPSG:7912", always_xy=True, only_best=True)
     if "Ballpark" in to_itrf.description:
