@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-mid-atlantic",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "usa-mid-atlantic",
  "name": "Mid-Atlantic, United States",
  "description": "New York, New Jersey, Pennsylvania, Delaware, Maryland and Washington DC: the brick row-house cities (Philadelphia, Baltimore, Washington, New York's brownstones), brick tenements, garden apartments and apartment towers, sided two-storey colonials, capes and split-levels in the suburbs, brick main streets and lofts, and stone bank barns and farmhouses in the country.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "Every look weight is the compiler's judgement. The survey's residential shares rest on RECS microdata whose provenance is being redone; none of those figures is used or cited here. Shop and shed weights are judgement guided by the survey's types. All colours, windows, doors, porches and sizes are judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks (national/usa.json) and shared looks are taken by reference. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Every look weight is the compiler's judgement. The survey's residential shares rest on RECS microdata whose provenance is being redone; none of those figures is used or cited here. Shop and shed weights are judgement guided by the survey's types. Windows, doors, porches and sizes are judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks (national/usa.json) and shared looks are taken by reference. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of its commoner looks and of the national US looks they use were checked against 40 Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/USA-MID-ATLANTIC.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -689,31 +689,39 @@
      "palette": [
       {
        "colour": "#9c4a38",
-       "weight": 0.38
+       "weight": 0.36
       },
       {
        "colour": "#7d3a2c",
-       "weight": 0.18
+       "weight": 0.2
       },
       {
        "colour": "#b08968",
-       "weight": 0.14
-      },
-      {
-       "colour": "#b9a48a",
        "weight": 0.1
       },
       {
-       "colour": "#9a9c98",
+       "colour": "#6b4a3a",
        "weight": 0.08
       },
       {
-       "colour": "#6b4a3a",
-       "weight": 0.07
+       "colour": "#b9a48a",
+       "weight": 0.06
       },
       {
-       "colour": "#c9b99a",
+       "colour": "#c1baac",
+       "weight": 0.06
+      },
+      {
+       "colour": "#9a9c98",
        "weight": 0.05
+      },
+      {
+       "colour": "#dbd2c1",
+       "weight": 0.05
+      },
+      {
+       "colour": "#a6b8ab",
+       "weight": 0.04
       }
      ]
     },
