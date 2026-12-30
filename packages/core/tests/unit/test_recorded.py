@@ -102,3 +102,30 @@ def test_a_locked_tree_points_entry_counts_only_with_the_switch_on() -> None:
     on = SimpleNamespace(config={"vegetation": {"species_from_land": True}})
     assert runner._lock_roles(st, off) == ()  # type: ignore[arg-type]
     assert runner._lock_roles(st, on) == ("tree_points",)  # type: ignore[arg-type]
+
+
+def test_switch_off_a_lock_with_tree_points_fingerprints_as_one_without() -> None:
+    from three_dgeo_tiles.pipeline import runner
+    from three_dgeo_tiles.sources.lock import LockedAsset, LockEntry
+
+    def entry(source_id: str, role: str) -> LockEntry:
+        return LockEntry(
+            source_id=source_id, adapter="overpass", role=role, version={"date": "x"},
+            licence="ODbL-1.0", attribution="a", retrieved_at="2026-01-01T00:00:00Z",
+            assets=[LockedAsset(id="trees", sha256="0" * 64)],
+        )  # fmt: skip
+
+    lidar = entry("x.lidar", "lidar")
+    without = [lidar]
+    with_trees = [lidar, entry("osm.trees", "tree_points")]
+    st = vs.VegetationStage()
+
+    def lock_part(entries: list[LockEntry], on: bool) -> list[dict]:
+        ctx = SimpleNamespace(
+            lock=SimpleNamespace(entries=entries),
+            config={"vegetation": {"species_from_land": on}},
+        )
+        return runner._lock_inputs(ctx, runner._lock_roles(st, ctx))  # type: ignore[arg-type]
+
+    assert lock_part(with_trees, False) == lock_part(without, False) == []
+    assert lock_part(with_trees, True) != lock_part(without, True)
