@@ -182,6 +182,10 @@ barriers:           # ADR 0038 (issue #31); types, rules and colours come from t
   # per_m2 per square metre of hedge surface, size_m across, up to push_m out) around an
   # inset box core, so up close a hedge reads as foliage rather than a green wall.
   hedge_cards: {enabled: true, per_m2: 8.0, size_m: 0.4, push_m: 0.25}
+  # Mapped walls and fences on a bridge stand on its deck (ADR 0038, amendment of 31
+  # December 2026): min_share of the length over decks, within margin_m of their edges;
+  # past the deck's end they return to the terrain over blend_m.
+  bridges: {min_share: 0.5, margin_m: 2.0, blend_m: 6.0}
 
 vegetation:         # plan §6.8; archetypes, colours and seeds come from the style profile
   classes: [3, 4, 5]

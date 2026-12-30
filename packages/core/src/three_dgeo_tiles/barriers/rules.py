@@ -37,6 +37,7 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import substring
 
+from three_dgeo_tiles.barriers.on_decks import source_level
 from three_dgeo_tiles.style import pick_weighted
 
 #: Line pieces shorter than this are dropped (m).
@@ -86,6 +87,7 @@ class Boundary:
     source_record_id: str = ""
     source_class: str = ""
     owner: str = ""  # the house (plot) feature_id for rule lines
+    level: int = 0  # the source's level of a mapped barrier; 0 is the ground
     properties: Mapping[str, Any] = field(default_factory=dict)
 
 
@@ -148,6 +150,7 @@ def mapped_barriers(
                 height_m=_height(rec),
                 source_record_id=str(rec["id"]),
                 source_class=str(rec["class"]),
+                level=source_level(rec),
             )
         )
     out.sort(key=lambda b: b.feature_id)

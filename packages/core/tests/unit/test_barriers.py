@@ -452,14 +452,22 @@ def test_gate_gap_enters_the_fingerprint_only_with_the_key(
     class _Style:
         def __init__(self, doc: dict) -> None:
             self.doc = doc
+            self.config = {
+                "transport": {"bridges": {"station_m": 2.0}, "skip_subtypes": ["water"]},
+                "buildings": {},
+            }
 
         def section(self, name: str) -> dict:
             return self.doc[name]
 
     monkeypatch.setattr(bs, "style_of", lambda ctx: ctx)
     st = bs.BarriersStage()
-    assert st.extra_fingerprint(_Style(doc)) is None  # type: ignore[arg-type]
+    plain = st.extra_fingerprint(_Style(doc))  # type: ignore[arg-type]
+    # always: the settings of the decks that mapped barriers may stand on
+    assert plain == {
+        "bridges": {"profile": {"station_m": 2.0}, "skip_subtypes": ["water"], "roofs": {}}
+    }
     assert st.extra_fingerprint(_Style({})) is None  # type: ignore[arg-type]
     on = {**doc, "barrier": {**doc["barrier"], "gate_gap_m": 3.8}}
     fp = st.extra_fingerprint(_Style(on))  # type: ignore[arg-type]
-    assert fp == {"gate_gap": rules.GATE_GAP_VERSION}
+    assert fp == {**plain, "gate_gap": rules.GATE_GAP_VERSION}

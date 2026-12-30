@@ -27,7 +27,7 @@ from rasterio.windows import Window, from_bounds
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance
-from three_dgeo_tiles.barriers import porches, rules
+from three_dgeo_tiles.barriers import on_decks, porches, rules
 from three_dgeo_tiles.barriers.mesh import WallMesh, hedge_cards, wall_mesh
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features import overture as ov
@@ -57,7 +57,14 @@ from three_dgeo_tiles.tiles.tileset import (
     tiles_version,
     write_json,
 )
-from three_dgeo_tiles.transport.stage import terrain_meshes
+from three_dgeo_tiles.transport.bridges import deck_lines, measured_decks
+from three_dgeo_tiles.transport.stage import (
+    TransportStage,
+    skip_reason,
+    style_config,
+    terrain_meshes,
+    width_for,
+)
 
 log = get_logger(__name__)
 
@@ -188,7 +195,8 @@ class BarriersStage:
     # 2: straight side lines (#46); 3: parcel boundaries, when a parcels source is set
     # 4: licence_refs as source IDs (#62); ground_elev_m is the ground
     # 5: hedge leaf cards (ADR 0102)
-    algorithm_version = "5"
+    # 6: mapped walls and fences on a bridge stand on its deck
+    algorithm_version = "6"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     # The porch footprints of the buildings stage (review on #327), only when it wrote
@@ -199,11 +207,21 @@ class BarriersStage:
     style_sections: tuple[str, ...] = ("barrier", "road")
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
-        """The gate-gap version, only where the style sets ``barrier.gate_gap_m``."""
+        """The gate-gap version, only where the style sets ``barrier.gate_gap_m``, and the
+        settings of the bridge decks that barriers stand on."""
         style = style_of(ctx)
-        if "barrier" not in style.doc or style.section("barrier").get("gate_gap_m") is None:
+        if "barrier" not in style.doc:
             return None
-        return {"gate_gap": rules.GATE_GAP_VERSION}
+        extra: dict[str, Any] = {
+            "bridges": {
+                "profile": dict(ctx.config["transport"]["bridges"]),
+                "skip_subtypes": list(ctx.config["transport"]["skip_subtypes"]),
+                "roofs": dict(ctx.config["buildings"].get("bridge_roof") or {}),
+            }
+        }
+        if style.section("barrier").get("gate_gap_m") is not None:
+            extra["gate_gap"] = rules.GATE_GAP_VERSION
+        return extra
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -385,6 +403,10 @@ class BarriersStage:
             z = terrain(x, y)
             return np.where(np.isfinite(z), z, dem(x, y))
 
+        raised, unsure = self._on_bridges(
+            ctx, prep, feats, transport, [b for f, b in lines.items() if f in decided], ground
+        )
+
         tex_specs = spec["textures"]
         by_cell: dict[Cell, list[tuple[str, WallMesh, str]]] = {}
         cards_cfg = cfg.get("hedge_cards") or {}
@@ -394,6 +416,7 @@ class BarriersStage:
         for fid in sorted(decided):
             d = decided[fid]
             line = lines[fid].line
+            stand = raised.get(fid, ground)
             zs: list[float] = []
             step = float(cfg["mesh_step_m"])
             for cell in grid.cells_intersecting(leaf, line):
@@ -403,13 +426,13 @@ class BarriersStage:
                 w, h = d["width"], d["height"]
                 if leafy:  # an inset core; the cards make the outline (ADR 0102)
                     w, h = w * HEDGE_CORE[0], h * HEDGE_CORE[1]
-                meshes = [(wall_mesh(p, h, w, ground, step), d["kind"]) for p in parts]
+                meshes = [(wall_mesh(p, h, w, stand, step), d["kind"]) for p in parts]
                 if leafy:
                     rng = np.random.default_rng(
                         int.from_bytes(f"{fid}|{grid.tile_id(cell)}".encode()[-8:], "little")
                     )
                     meshes += [
-                        (hedge_cards(p, d["height"], d["width"], ground, rng,
+                        (hedge_cards(p, d["height"], d["width"], stand, rng,
                                      float(cards_cfg.get("per_m2", 8.0)),
                                      float(cards_cfg.get("size_m", 0.4)),
                                      float(cards_cfg.get("push_m", 0.25))), "hedge_leaves")
@@ -420,7 +443,7 @@ class BarriersStage:
                     continue
                 by_cell.setdefault(cell, []).extend((fid, m, k) for m, k in meshes)
                 tile_ids.setdefault(fid, []).append(grid.tile_id(cell))
-                zs += _ground_along(parts, ground, step)
+                zs += _ground_along(parts, stand, step)
             if zs:
                 # the ground the barrier stands on, not its mesh (the top has more
                 # vertices than the base, so their median was near the top)
@@ -448,7 +471,9 @@ class BarriersStage:
                 alpha_cutoff=0.5,
                 texture=TextureSpec(leaf_texture("fine"), "image/png", repeat=False),
             )
-        rows = {fid: self._row(lines[fid], decided[fid], style.ref) for fid in decided}
+        rows = {
+            fid: self._row(lines[fid], decided[fid], style.ref, fid in raised) for fid in decided
+        }
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
         for cell in sorted(by_cell):
@@ -539,6 +564,12 @@ class BarriersStage:
                 "plots_from_parcels": n_from_parcels,
             },
             **({"porch_gaps": dict(porch_gaps.summary())} if porch_gaps.footprints else {}),
+            "on_bridges": {
+                "barriers": sorted(f for f in raised if f in tile_ids),
+                "length_m": round(sum(lines[f].line.length for f in raised if f in tile_ids), 1),
+                # over a high deck, but the source does not say that it stands on it
+                "left_on_the_ground": [u for u in unsure if u["feature_id"] in tile_ids],
+            },
             "tiles": len(sizes),
             "glb_bytes_max": max(sizes.values()),
             "glb_bytes_total": sum(sizes.values()),
@@ -554,6 +585,69 @@ class BarriersStage:
             "qa": "barriers_qa.json",
             **summary,
         }
+
+    @staticmethod
+    def _on_bridges(
+        ctx: BuildContext,
+        prep: StageResult,
+        feats: StageResult,
+        transport: list[dict[str, Any]],
+        barriers: list[rules.Boundary],
+        ground: on_decks.Heights,
+    ) -> tuple[dict[str, on_decks.DeckGround], list[dict[str, Any]]]:
+        """The mapped barriers that stand on a bridge, each with the heights below it, and
+        those over a high deck whose source does not say where they stand
+        (:mod:`~three_dgeo_tiles.barriers.on_decks`)."""
+        cfg = ctx.config["barriers"].get("bridges")
+        mapped = [b for b in barriers if b.role == "mapped"]
+        if not cfg or not mapped:
+            return {}, []
+        margin, share_min = float(cfg["margin_m"]), float(cfg["min_share"])
+        tcfg = style_config(ctx.config["transport"], style_of(ctx))
+        recs = [t for t in transport if skip_reason(t, tcfg) is None]
+        index = on_decks.DeckIndex(
+            deck_lines(recs, tcfg["width_by_class"], float(tcfg["default_width_m"])), margin
+        )
+        on: list[rules.Boundary] = []
+        over: list[tuple[rules.Boundary, float]] = []
+        for b in mapped:
+            share = index.share(b.line)
+            if share < share_min:
+                continue
+            if b.level >= 1 and b.source_class != on_decks.RETAINING:
+                on.append(b)
+            else:
+                over.append((b, share))
+        unsure = []
+        if over:
+            dsm, dem = TransportStage.samplers([b.line for b, _ in over], prep)
+            for b, share in over:
+                xy = shapely.get_coordinates(shapely.segmentize(b.line, 1.0))
+                above = dsm(xy[:, 0], xy[:, 1]) - dem(xy[:, 0], xy[:, 1])
+                mid = float(np.nanmedian(above)) if np.isfinite(above).any() else 0.0
+                if mid > on_decks.UNSURE_ABOVE_M:
+                    unsure.append(
+                        {
+                            "feature_id": b.feature_id,
+                            "class": b.source_class,
+                            "length_m": round(float(b.line.length), 1),
+                            "deck_share": round(share, 2),
+                            "surface_above_ground_m": round(mid, 1),
+                        }
+                    )
+        if not on:
+            return {}, unsure
+        # the decks under these barriers, and the ones beside them (heights under a roof)
+        zone = shapely.STRtree([b.line for b in on])
+        near = [r for r in recs if len(zone.query(r["geometry"], "dwithin", distance=30.0))]
+        near.sort(key=lambda r: str(r["feature_id"]))
+        roofs = TransportStage.open_roofs(ctx, feats, gpd.GeoDataFrame(recs), tcfg)
+        dsm, dem = TransportStage.samplers([r["geometry"] for r in near], prep)
+        decks = measured_decks(near, lambda r: width_for(r, tcfg), roofs, dsm, dem, tcfg["bridges"])
+        blend = float(cfg["blend_m"])
+        return {
+            b.feature_id: on_decks.DeckGround(decks, b.level, ground, margin, blend) for b in on
+        }, unsure
 
     @staticmethod
     def _parcels(
@@ -576,10 +670,13 @@ class BarriersStage:
         return geoms, entry.source_id
 
     @staticmethod
-    def _row(b: rules.Boundary, d: Mapping[str, Any], style_ref: str) -> dict[str, Any]:
+    def _row(
+        b: rules.Boundary, d: Mapping[str, Any], style_ref: str, on_deck: bool = False
+    ) -> dict[str, Any]:
         mapped = b.role == "mapped"
         how = (
-            f"OSM {b.source_class} line, draped; type {d['type']}"
+            f"OSM {b.source_class} line, {'on the bridge deck' if on_deck else 'draped'}; "
+            f"type {d['type']}"
             if mapped
             else f"rule: {b.role} line of a plot (ADR 0038); type {d['type']}"
             + (" from photo and nDSM evidence" if d["height_source"] == "dsm" else "")

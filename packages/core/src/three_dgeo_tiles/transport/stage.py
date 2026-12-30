@@ -104,7 +104,6 @@ from three_dgeo_tiles.transport.bridges import (
     Part,
     RasterProbe,
     deck_lines,
-    extend_decks,
     low_zone,
     mapped_level,
     open_roofs_on_decks,
@@ -580,7 +579,7 @@ class TransportStage:
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
         mapped = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"])
-        roofs = self._open_roofs(ctx, feats, mapped, cfg)
+        roofs = self.open_roofs(ctx, feats, mapped, cfg)
         gdf = apply_street_widths(mapped, street_widths(terr))
         rows: dict[str, dict[str, Any]] = {}
         skipped: dict[str, str] = {}
@@ -1264,7 +1263,7 @@ class TransportStage:
         }
 
     @staticmethod
-    def _samplers(
+    def samplers(
         lines: list[BaseGeometry], prep: StageResult
     ) -> tuple[Callable[[Any, Any], Any], Callable[[Any, Any], Any]]:
         """(DSM probe, DEM sampler) over the bounds of ``lines``."""
@@ -1280,7 +1279,7 @@ class TransportStage:
         return nodsm, dem
 
     @staticmethod
-    def _open_roofs(
+    def open_roofs(
         ctx: BuildContext, feats: StageResult, mapped: gpd.GeoDataFrame, cfg: Mapping[str, Any]
     ) -> list[BaseGeometry]:
         """Outlines of the open roofs on mapped bridges (``buildings.bridge_roof``): the
@@ -1322,7 +1321,7 @@ class TransportStage:
         """``(rec, parts) -> parts`` with deck ends moved to the abutments."""
         if not recs:
             return lambda rec, parts: parts
-        dsm, dem = TransportStage._samplers([r["geometry"] for r in recs], prep)
+        dsm, dem = TransportStage.samplers([r["geometry"] for r in recs], prep)
         bcfg = cfg["bridges"]
         heights = DeckHeights(
             [
@@ -1336,11 +1335,7 @@ class TransportStage:
         )  # fmt: skip
 
         def run(rec: Mapping[str, Any], parts: list[Part]) -> list[Part]:
-            def ends(p: Part) -> tuple[float, float, float, float]:
-                pr, _ = heights.profile(DeckLine(p.line, width_for(rec, cfg), max(p.level, 1)))
-                return float(pr.z[0]), float(pr.z[-1]), *pr.end_step_m
-
-            return extend_decks(rec["geometry"], parts, ends, dem, bcfg, dsm=dsm)
+            return heights.extended(rec["geometry"], parts, width_for(rec, cfg))
 
         return run
 
@@ -1358,7 +1353,7 @@ class TransportStage:
         if not deck_rows:
             return {}, {}
         rail_profiles = rail_profiles or {}
-        dsm, dem = TransportStage._samplers([r["geometry"] for r in deck_rows], prep)
+        dsm, dem = TransportStage.samplers([r["geometry"] for r in deck_rows], prep)
         bcfg = cfg["bridges"]
         lines = {
             r["_deck"]: DeckLine(r["geometry"], width_for(r, cfg), r["_level"])
@@ -1395,7 +1390,7 @@ class TransportStage:
         lines = {k: v for k, v in lines.items() if not v.is_empty}
         if not lines:
             return {}
-        _, dem = TransportStage._samplers(list(lines.values()), prep)
+        _, dem = TransportStage.samplers(list(lines.values()), prep)
 
         def ground(x: Any, y: Any) -> Any:
             return np.fmax(dem(x, y), terrain(x, y))
