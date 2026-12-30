@@ -1438,6 +1438,8 @@ class VegetationStage:
         leaf_counts: dict[str, int] = {}
         area_counts: dict[str, int] = {}
         in_area: set[str] = set()
+        # ADR 0151 §9: a tree named from a tree list credits that list's source
+        recorded_from: dict[str, str] = {}
         # ADR 0151: species from the land map and the mixes, when the switch is on
         land_site = (
             land_reader.open_site(upstream.get("landcover")) if species_from_land(ctx) else None
@@ -1500,6 +1502,7 @@ class VegetationStage:
                         taxon_leaf = got.resolution.leaf
                         taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
                         source = "recorded"
+                        recorded_from[fid] = rec_pts.sources[rec_match[ti]]
                 if land_site is not None and land_mixes is not None and not source:
                     mix = _land_mix(
                         land_site, land_mixes, vctx, tree_props, tree_eco, tree_biome, ti
@@ -1843,6 +1846,7 @@ class VegetationStage:
                 provenance.role_ids(ctx.lock, "dem"),
                 # ADR 0104: a tree drawn inside a user species area credits it
                 areas.source_id if areas and c["feature_id"] in in_area else None,
+                recorded_from.get(c["feature_id"]),
             )
             c["algorithm_version"] = self.algorithm_version
             params: dict[str, Any] = {

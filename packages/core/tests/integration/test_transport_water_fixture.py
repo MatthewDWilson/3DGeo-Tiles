@@ -914,3 +914,55 @@ def test_style_auto_gives_each_building_its_pack_with_doors_on(
     assert sc and all(c["pack"] == "nzl-canterbury" for c in sc)
     assert all(c["pack_by"] == "subdivision" and c["iso3166_2"] == "NZ-CAN" for c in sc)
     assert set(rows["style_profile"]) == {style.ref}
+
+
+def test_trees_named_from_a_tree_list_credit_it(built: dict[str, Any], tmp_path: Path) -> None:
+    """ADR 0151 §9: a tree that takes its species from a ``tree_points`` source names that
+    source in its own ``licence_refs``; trees not named from it don't."""
+    import dataclasses
+
+    from three_dgeo_tiles.sources.http import sha256_file
+    from three_dgeo_tiles.sources.lock import LockedAsset, LockEntry
+
+    ctx = built["ctx"]
+    v = built["res"]["vegetation"]
+    comp = gpd.read_parquet(v.dir / v.outputs["companion"])
+    trees = comp[comp["feature_type"] == "tree"].sort_values("feature_id").head(3)
+    pts = gpd.GeoDataFrame(
+        {"species": ["Quercus robur"] * len(trees)},
+        geometry=gpd.points_from_xy(trees.geometry.x, trees.geometry.y),
+        crs=comp.crs,
+    ).to_crs("OGC:CRS84")
+    dest = ctx.cache_root / "tree_points" / "trees.geojson"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    pts.to_file(dest, driver="GeoJSON")
+    entry = LockEntry(
+        source_id="test.tree_list",
+        adapter="local_file",
+        role="tree_points",
+        version={"version": "1"},
+        licence="CC-BY-4.0",
+        attribution="test tree list",
+        retrieved_at="2026-01-01T00:00:00Z",
+        assets=[
+            LockedAsset(
+                id="trees.geojson",
+                path="tree_points/trees.geojson",
+                sha256=sha256_file(dest),
+                size=dest.stat().st_size,
+                checksum_source="local_file",
+            )
+        ],
+    )
+    lock = ctx.lock.model_copy(update={"entries": [*ctx.lock.entries, entry]})
+    veg = {**ctx.config["vegetation"], "species_from_land": True}
+    ctx2 = dataclasses.replace(ctx, lock=lock, config={**ctx.config, "vegetation": veg})
+    res = default_pipeline().run(ctx2)
+    v2 = res["vegetation"]
+    qa = json.loads((v2.dir / "vegetation_qa.json").read_text())
+    assert qa["species_from_land"]["recorded"]["matched"] == len(trees)
+    got = gpd.read_parquet(v2.dir / v2.outputs["companion"]).set_index("feature_id")
+    named = set(trees["feature_id"])
+    for fid, row in got[got["feature_type"] == "tree"].iterrows():
+        refs = json.loads(row["licence_refs"])
+        assert ("test.tree_list" in refs) == (fid in named), fid

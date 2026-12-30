@@ -204,6 +204,7 @@ These follow from the sections above and change none of their rules.
 - **Matching is ADR 0091 §2's:** within `max(crown radius, 1.5 m)`, one to one, greedy by distance, ties by `feature_id` and then the point's id. An unmatched point adds no tree.
 - **The record sets the archetype** (ADR 0091 §1, taxon over shape): a recorded *Washingtonia* on a crown the rules called round becomes a palm. Shape doesn't limit a record as it limits a draw, because a record is evidence, not an estimate.
 - **A name that resolves to no archetype** is reported in QA, and the tree goes on to the next step.
+- **A tree named from a point credits its source** in its own `licence_refs` (added in 0.28x; at first only the product credited it). The species is an attribute taken from that source, and OpenStreetMap's points are ODbL, so per-feature provenance must name it. A matched point whose name resolves to nothing gives no attribute and is not credited.
 - **QA** (`species_from_land.recorded`): the points read per source, the named points, the matched share, the resolved and unresolved counts, and the 20 commonest unresolved names.
 
 ## Order of work, each a small PR
