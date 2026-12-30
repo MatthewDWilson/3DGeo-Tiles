@@ -1,8 +1,12 @@
 """Grass and tussock tufts on open ground (workstream H, ADR 0135).
 
 - **Opt-in:** the layer exists only when the build's style has a ``groundcover``
-  section. Without it this stage reads and writes nothing, and no other stage's
-  fingerprint or output changes.
+  section, or when ``vegetation.species_from_land`` is on (ADR 0151). Without either
+  this stage reads and writes nothing, and no other stage's fingerprint or output
+  changes.
+- **Which plants:** those the style names (``groundcover.tufts.by_land``). A style that
+  names none, with the switch on, takes them from the land map and the plant mixes
+  (:mod:`three_dgeo_tiles.groundcover.land`).
 - **Close views only:** a leaf tile holds its tall clumps and a thin share of the rest;
   the others are in tiles two levels finer (a quarter of the side), which a viewer
   loads only from near. Nothing is written above the leaf level.
@@ -33,6 +37,7 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
+from three_dgeo_tiles.groundcover import land as land_mod
 from three_dgeo_tiles.groundcover import place
 from three_dgeo_tiles.groundcover.models import check_models, tuft_entries, variants_of
 from three_dgeo_tiles.layout import apply_street_widths, street_surfaces, street_widths
@@ -68,16 +73,31 @@ STREAM_HALF_M = 1.0
 
 
 def enabled(ctx: BuildContext) -> bool:
-    """Whether the build's style asks for groundcover."""
-    return SECTION in style_of(ctx).doc
+    """Whether the build's style asks for groundcover, or the land map does."""
+    return SECTION in style_of(ctx).doc or land_mod.switch(ctx.config)
+
+
+def from_land(ctx: BuildContext) -> bool:
+    """Whether the plants come from the land map and the mixes (ADR 0151): the switch is
+    on and the style names none of its own."""
+    return land_mod.active(ctx.config, style_of(ctx).doc.get(SECTION))
 
 
 def _rows(path: Path) -> list[dict[str, Any]]:
     return list(gpd.read_parquet(path).to_dict("records"))
 
 
-def _row(fid: str, land: str, model: str, height: float, style_ref: str) -> dict[str, Any]:
-    """The property-table row of one tile's tufts of one land class and model."""
+def _row(
+    fid: str, land: str, model: str, height: float, style_ref: str, mix: str = ""
+) -> dict[str, Any]:
+    """The property-table row of one tile's tufts of one land class and model. ``mix``:
+    the plant mix that chose the model, when the land map did (ADR 0151)."""
+    how = (
+        f"rule: low plants placed in {land} land of the land map, from plant mix {mix} "
+        f"(ADR 0151); generated model {model}"
+        if mix
+        else f"rule: grass tufts placed in {land} land (ADR 0135); generated model {model}"
+    )
     return {
         "feature_id": fid,
         "feature_type": "groundcover",
@@ -89,9 +109,7 @@ def _row(fid: str, land: str, model: str, height: float, style_ref: str) -> dict
         "height_confidence": 0.3,
         "height_source": "default",  # the model's height, not a measurement
         "lod": "n/a",
-        "reconstruction_method": (
-            f"rule: grass tufts placed in {land} land (ADR 0135); generated model {model}"
-        ),
+        "reconstruction_method": how,
         "synthetic_appearance": 1,
         "style_profile": style_ref,
     }
@@ -106,6 +124,13 @@ class GroundcoverStage:
     lock_roles: tuple[str, ...] = ("land_use", "water")
     config_key = "groundcover"
     style_sections: tuple[str, ...] = (SECTION, "road")
+    #: ADR 0151: the land map, read only when the plants come from it. Its digest joins
+    #: the fingerprint only then, so a build with the switch off is as it was.
+    optional_upstream_outputs: Mapping[str, str] = {"landcover": land_mod.MAP_OUTPUT}
+
+    @staticmethod
+    def side_tables_wanted(ctx: BuildContext) -> bool:
+        return from_land(ctx)
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
         """The placement code and the tuft library, only when the style asks."""
@@ -124,6 +149,12 @@ class GroundcoverStage:
                 else "generated"
             ),
             "seasonal": self._seasonal(ctx),
+            # ADR 0151: the land route's rules and the mixes, only when it is taken
+            **(
+                {"land": land_mod.LAND_VERSION, "mixes": land_mod.mixes_digest()}
+                if from_land(ctx)
+                else {}
+            ),
         }
 
     @staticmethod
@@ -149,13 +180,31 @@ class GroundcoverStage:
         style = style_of(ctx)
         if not enabled(ctx):
             return {}  # off: nothing is read or written
-        spec = style.section(SECTION)
+        spec = dict(style.doc.get(SECTION) or {})
         check_models(spec)
         cfg = place.settings(spec)
+        entries = tuft_entries()
+        by_map = from_land(ctx)
+        mixes: dict[str, str] = {}
+        unknown: dict[str, list[str]] = {}
+        lc = upstream.get("landcover")
+        if by_map:
+            if lc is None or land_mod.MAP_OUTPUT not in lc.outputs:
+                log.warning("groundcover: no land map, so no low plants")
+                return {"groundcover": 0}
+            centre = ctx.aoi.nztm.centroid
+            lookup = land_mod.mix_lookup(lc, float(centre.x), float(centre.y))
+            lows, mixes = land_mod.site_lows(lookup, (*sorted(land_mod.COVER), place.WATER_EDGE))
+            sizes_of = {
+                n: str(m.get("size") or "") for n, m in entries.items() if "variant_of" not in m
+            }
+            cfg["by_land"], unknown = land_mod.by_land(lows, sizes_of)
+            if not cfg["by_land"]:
+                log.warning("groundcover: no plant mix with low plants for this site")
+                return {"groundcover": 0}
         road = style.section("road")
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
-        entries = tuft_entries()
         variants = variants_of(entries)
 
         transport = list(
@@ -168,7 +217,13 @@ class GroundcoverStage:
         streets = street_surfaces(transport, widths, default_w, clip=aoi.buffer(30.0))
         water = self._water(feats, aoi)
         blocked = self._blocked(feats, transport, streets, water, aoi, cfg["clear_m"])
-        zones = self._zones(feats, aoi, cfg, water, blocked)
+        if by_map and lc is not None:
+            zones = land_mod.zones(
+                lc.dir / lc.outputs[land_mod.MAP_OUTPUT]["file"],
+                set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"],
+            )  # fmt: skip
+        else:
+            zones = self._zones(feats, aoi, cfg, water, blocked)
         tall = {n for n, m in entries.items() if m.get("size") == "tall"}
         nodes = place.junctions([t["geometry"] for t in transport if t["geometry"].intersects(aoi)])
         tall_keep_out = shapely.union_all(
@@ -289,7 +344,12 @@ class GroundcoverStage:
         thinned_tile = 0
         companion: list[dict[str, Any]] = []
         licence = provenance.refs(
-            provenance.role_ids(ctx.lock, "land_use"), provenance.role_ids(ctx.lock, "dem")
+            *(
+                [provenance.role_ids(ctx.lock, role) for role in land_mod.map_roles()]
+                if by_map
+                else [provenance.role_ids(ctx.lock, "land_use")]
+            ),
+            provenance.role_ids(ctx.lock, "dem"),
         )
         params = json.dumps(
             {k: spec[k] for k in sorted(spec) if k != "description"}, sort_keys=True
@@ -311,7 +371,7 @@ class GroundcoverStage:
             tile = grid.tile_id(cell)
             fids = [f"groundcover:{ld}:{md}:{tile}" for ld, md in patches]
             rows = [
-                _row(fid, ld, md, heights[md], style.ref)
+                _row(fid, ld, md, heights[md], style.ref, mixes.get(ld, ""))
                 for fid, (ld, md) in zip(fids, patches, strict=True)
             ]
             xyz = np.column_stack([xs[idx], ys[idx], z[idx]])
@@ -350,7 +410,7 @@ class GroundcoverStage:
                 counts[f"{ld}/{md}"] = counts.get(f"{ld}/{md}", 0) + len(sel)
                 companion.append(
                     {
-                        **_row(fid, ld, md, heights[md], style.ref),
+                        **_row(fid, ld, md, heights[md], style.ref, mixes.get(ld, "")),
                         "geometry": shapely.MultiPoint(
                             [(float(xs[i]), float(ys[i])) for i in sel.tolist()]
                         ),
@@ -368,6 +428,7 @@ class GroundcoverStage:
                                 "land": ld,
                                 "tufts": len(sel),
                                 "library": f"{inst.LIBRARY_ID}@{inst.LIBRARY_VERSION}",
+                                **({"mix": mixes[ld]} if ld in mixes else {}),
                             },
                             sort_keys=True,
                         ),
@@ -393,6 +454,20 @@ class GroundcoverStage:
                 k: cfg[k] for k in ("max_per_tile", "max_per_site", "max_triangles_per_tile")
             },
             "by_land_and_model": dict(sorted(counts.items())),
+            # ADR 0151: only when the land map chose the plants
+            **(
+                {
+                    "from_land": {
+                        "mixes": dict(sorted(mixes.items())),
+                        "unknown_models": dict(sorted(unknown.items())),
+                        "zone_area_m2": {
+                            k: round(float(g.area), 1) for k, g in sorted(zones.items())
+                        },
+                    }
+                }
+                if by_map
+                else {}
+            ),
             "per_tile": {
                 "tiles": len(per_tile),
                 "leaf_tiles": sum(1 for c in contents if c.level == leaf),

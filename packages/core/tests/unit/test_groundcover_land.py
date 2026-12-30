@@ -1,0 +1,170 @@
+"""Low plants from the land map (ADR 0151, section 5): the rules, not the mixes."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
+
+import numpy as np
+import pytest
+import shapely
+
+from three_dgeo_tiles.groundcover import land, place
+from three_dgeo_tiles.groundcover import stage as gc_stage
+from three_dgeo_tiles.groundcover.stage import GroundcoverStage
+from three_dgeo_tiles.landcover import mapping as lcm
+from three_dgeo_tiles.landcover.stage import BANDS
+
+SIZES = {"grass_rough": "", "tussock_silver": "", "toetoe": "tall"}
+
+
+def write_map(path: Path, land_names: list[list[str]], cell: float = 10.0) -> None:
+    """A land map like the landcover stage's: one band per property, codes as uint8."""
+    import rasterio
+    from rasterio.transform import from_origin
+
+    codes = np.array(
+        [[lcm.PROPERTIES["land"].index(n) for n in row] for row in land_names], dtype=np.uint8
+    )
+    h, w = codes.shape
+    with rasterio.open(
+        path, "w", driver="GTiff", dtype="uint8", count=len(BANDS), width=w, height=h,
+        crs="EPSG:2193", transform=from_origin(0.0, h * cell, cell, cell),
+    ) as dst:  # fmt: skip
+        for i, prop in enumerate(BANDS, start=1):
+            dst.write(codes if prop == "land" else np.zeros_like(codes), i)
+            dst.set_band_description(i, prop)
+
+
+def ctx(config: dict[str, Any], doc: dict[str, Any]) -> Any:
+    return SimpleNamespace(config=config, style=SimpleNamespace(doc=doc))
+
+
+def test_the_route_needs_the_switch_and_a_style_that_names_no_plants() -> None:
+    on = {"vegetation": {"species_from_land": True}}
+    named = {"tufts": {"by_land": {"grass": [{"model": "grass_rough", "spacing_m": 1.0}]}}}
+    assert not land.active({}, None)
+    assert not land.active({"vegetation": {}}, {"tufts": {}})
+    assert land.active(on, None)
+    assert land.active(on, {"tufts": {"max_per_tile": 100}})  # budgets only: still the map
+    assert not land.active(on, named)  # the style's plants win
+
+
+def test_weights_are_shares_scaled_to_the_land_classes_cover() -> None:
+    es, unknown = land.entries({"tussock_silver": 1.0, "grass_rough": 3.0}, SIZES, 0.6)
+    assert unknown == []
+    assert [e["model"] for e in es] == ["grass_rough", "tussock_silver"]  # name order
+    assert [e["weight"] for e in es] == [0.45, 0.15]
+    assert sum(e["weight"] for e in es) == pytest.approx(0.6)
+    assert {e["clump"] for e in es} == {"drift"}
+
+
+def test_a_tall_model_stands_in_groups_and_an_unknown_one_is_named() -> None:
+    es, unknown = land.entries({"toetoe": 1.0, "manuka": 1.0}, SIZES, 0.6)
+    assert unknown == ["manuka"]
+    # the unknown model's share is not planted by another: the known one keeps the cover
+    assert es == [{"model": "toetoe", "weight": 0.6, "spacing_m": 2.5, "clump": "group"}]
+
+
+def test_only_planted_land_gets_entries() -> None:
+    lows = {
+        "built": {"grass_rough": 1.0},
+        "cropland": {"grass_rough": 1.0},
+        "forest": {"grass_rough": 1.0},
+        "grassland": {"grass_rough": 1.0},
+        "scrub": {"manuka": 1.0},
+        place.WATER_EDGE: {"toetoe": 1.0},
+    }
+    out, unknown = land.by_land(lows, SIZES)
+    assert sorted(out) == ["forest", "grassland", place.WATER_EDGE]
+    assert out["forest"][0]["weight"] == land.COVER["forest"] < out["grassland"][0]["weight"]
+    assert unknown == {"scrub": ["manuka"]}
+
+
+def test_zones_come_from_the_maps_cells(tmp_path: Path) -> None:
+    path = tmp_path / "landcover_map.tif"
+    write_map(
+        path,
+        [
+            ["grassland", "grassland", "built"],
+            ["scrub", "grassland", "water"],
+            ["scrub", "cropland", "unknown"],
+        ],
+    )
+    got = land.read_zones(path, {"grassland", "scrub", "wetland"})
+    assert sorted(got) == ["grassland", "scrub"]  # no wetland cell: left out
+    assert got["grassland"].area == pytest.approx(300.0, abs=1.0)
+    assert got["scrub"].area == pytest.approx(200.0, abs=1.0)
+    assert got["grassland"].contains(shapely.Point(15.0, 15.0))  # row 1, column 1
+    assert got["scrub"].contains(shapely.Point(5.0, 5.0))  # the bottom row is the south
+
+
+def test_zones_keep_to_the_aoi_and_clear_of_what_is_blocked(tmp_path: Path) -> None:
+    path = tmp_path / "landcover_map.tif"
+    write_map(path, [["grassland"] * 4] * 4)
+    aoi = shapely.box(0, 0, 30, 40)
+    water = shapely.box(0, 0, 40, 4)
+    blocked = shapely.box(10, 10, 20, 20)
+    got = land.zones(path, {"grassland", place.WATER_EDGE}, aoi, water, blocked, 3.0)
+    edge = got[place.WATER_EDGE]
+    assert edge.area == pytest.approx(30 * 7, abs=1.0)
+    assert got["grassland"].area == pytest.approx(30 * 40 - 30 * 7 - 100, abs=2.0)
+    assert not got["grassland"].intersects(blocked.buffer(-0.1))
+    assert not got["grassland"].intersects(edge.buffer(-0.1))
+
+
+def test_a_map_without_a_land_band_is_refused(tmp_path: Path) -> None:
+    import rasterio
+    from rasterio.transform import from_origin
+
+    path = tmp_path / "other.tif"
+    with rasterio.open(
+        path, "w", driver="GTiff", dtype="uint8", count=1, width=2, height=2,
+        crs="EPSG:2193", transform=from_origin(0, 20, 10, 10),
+    ) as dst:  # fmt: skip
+        dst.write(np.zeros((2, 2), dtype=np.uint8), 1)
+    with pytest.raises(ValueError, match="no 'land' band"):
+        land.read_zones(path, {"grassland"})
+
+
+def test_the_low_lists_carry_their_mixes_ids() -> None:
+    mixes = {
+        "grassland": SimpleNamespace(id="eco:190/grassland/unknown", low={"grass_rough": 1.0}),
+        "scrub": SimpleNamespace(id="biome:4/scrub/unknown", low={}),  # no low plants
+    }
+    lows, ids = land.site_lows(mixes.get, ("forest", "grassland", "scrub"))
+    assert lows == {"grassland": {"grass_rough": 1.0}}
+    assert ids == {"grassland": "eco:190/grassland/unknown"}
+
+
+def test_without_the_mixes_nothing_is_chosen(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(land, "MIXES_MODULE", "three_dgeo_tiles.vegetation.no_such_mixes")
+    assert land.mixes_digest() == "none"
+    lookup = land.mix_lookup(object(), 0.0, 0.0)
+    assert lookup("grassland") is None
+
+
+def test_the_stage_is_as_it_was_with_the_switch_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    stage = GroundcoverStage()
+    monkeypatch.setattr(gc_stage, "style_of", lambda c: c.style)
+    off = ctx({}, {})
+    assert not gc_stage.enabled(off)
+    assert stage.extra_fingerprint(off) is None
+    assert not stage.side_tables_wanted(off)  # the land map's digest stays out
+    # a style that names its plants: the map is not read, and no land entry is added
+    named = {"groundcover": {"tufts": {"by_land": {"grass": []}}}}
+    for config in ({}, {"vegetation": {"species_from_land": True}}):
+        assert not gc_stage.from_land(ctx(config, named))
+    assert not stage.side_tables_wanted(ctx({"vegetation": {"species_from_land": True}}, named))
+
+
+def test_the_switch_turns_the_stage_on_and_reads_the_map(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    stage = GroundcoverStage()
+    monkeypatch.setattr(gc_stage, "style_of", lambda c: c.style)
+    on = ctx({"vegetation": {"species_from_land": True}}, {})
+    assert gc_stage.enabled(on) and gc_stage.from_land(on)
+    assert stage.side_tables_wanted(on)
+    assert stage.optional_upstream_outputs == {"landcover": "map"}

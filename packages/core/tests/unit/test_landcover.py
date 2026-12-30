@@ -135,13 +135,18 @@ def test_stage_is_off_by_default_and_fingerprints_nothing_extra(tmp_path: Path) 
     assert fp is not None and set(fp["mappings"]) == set(lcm.shipped())
 
 
-def test_landcover_is_upstream_of_no_stage_yet() -> None:
-    """PR 1 is QA only: no stage reads the map, so every product is unchanged."""
+def test_landcover_is_no_stages_plain_upstream() -> None:
+    """The map is read only as an optional output (ADR 0151): a stage that listed the
+    landcover stage as a plain upstream would take its fingerprint, and be rebuilt, even
+    with the switch off. Ground cover reads the map, and only when it plants by it."""
     stages = default_pipeline().stages
     names = [s.name for s in stages]
     assert names.index("landcover") > names.index("prepare")
+    readers = []
     for s in stages:
-        assert "landcover" not in (
-            *s.upstream, *getattr(s, "optional_upstream", ()),
-            *getattr(s, "optional_upstream_outputs", {}),
-        )  # fmt: skip
+        assert "landcover" not in (*s.upstream, *getattr(s, "optional_upstream", ()))
+        if "landcover" in getattr(s, "optional_upstream_outputs", {}):
+            assert hasattr(s, "side_tables_wanted"), s.name  # read only when wanted
+            readers.append(s.name)
+            assert names.index(s.name) > names.index("landcover")
+    assert readers == ["groundcover"]
