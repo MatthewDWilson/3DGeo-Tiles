@@ -200,7 +200,7 @@ def product_labels(attr: Mapping[str, Any], product_id: str) -> dict[str, Any]:
     licence, the short credits, the software version and commit, and the product ID."""
     return {
         "licence": attr["licence"]["licence"],
-        "credits": short_credits(s["source_id"] for s in attr["sources"]),
+        "credits": short_credits(attr["sources"]),
         "software_version": software_version(),
         "software_commit": software_commit(),
         "product_id": product_id,
@@ -305,7 +305,7 @@ class TilesStage:
         lic = product_licence(attr["sources"], mark)
         attr["licence"] = lic
         write_json(ws.path / "attribution.json", attr)
-        labels = product_labels(attr, ws.path.name)
+        labels = product_labels(attr, ws.fingerprint16)
         root = root_tileset(refs, anchor, tiles_version(ctx.config))
         root["asset"]["extras"] = {**root["asset"]["extras"], **labels}
         write_json(ws.path / "tileset.json", root)
