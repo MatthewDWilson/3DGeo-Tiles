@@ -3292,7 +3292,7 @@ With `vegetation.species_from_land` on, and a style that names no plants of its 
 
 1. **Which plants.** The plant mix for the site is picked once, at the AOI's centre: by ecoregion, then country, then biome. Each land class takes the mix's `low` list, a list of model names with weights. The water edge takes the wetland list.
 2. **Where.** The cells of the land map are joined into zones by land class. These rules then apply:
-   - Scrub and wetland are planted. Forest is a planted class, but the mixes name no plant for it yet.
+   - Scrub and wetland are planted. Forest is a planted class, but gets no plants yet: the mixes name two ferns for temperate forest, and the stage has no models for them, so QA lists them under `unknown_models`.
    - Grassland is planted only where the map says its origin is native. Global land cover gives no origin, so with global data alone no grassland is planted.
    - Bare land is planted only within 500 m of mapped sea, because the mixes' bare plants are dune plants.
    - Mapped lawns and fields (park, grass, garden, pitch, golf course, residential, farmland and similar) are not planted.

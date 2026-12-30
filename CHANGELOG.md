@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.281.2] — 2026-12-31
+
+### Changed
+- **Docs: a list of named trees, and low plants from the land map** (V1 plan, V9; PR #393). `ADD-A-LOCATION.md` explains how to give the build your own list of trees with their species. `EXTENDING.md`, `METHODS.md` and the settings page say that low plants are now chosen by the land map. The `build --until` help text lists the `landcover` stage.
+
 ## [0.281.1] — 2026-12-31
 
 ### Fixed
