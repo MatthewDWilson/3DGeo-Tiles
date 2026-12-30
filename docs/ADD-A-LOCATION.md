@@ -195,7 +195,8 @@ This is developer work. Read [ADR 0039](decisions/0039-region-profiles.md) on re
 Where there is no LiDAR, the pipeline can model the ground and the trees from two global datasets: the Copernicus 30 m surface model (GLO-30) and the Meta/WRI 1 m canopy heights ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md)).
 
 **What to expect.** This is much less accurate than LiDAR.
-- **Ground:** checked against LiDAR under forest at the two Amazon test sites, the modelled ground was too high at both: the median error was +3.1 m at one and +4.9 m at the other, with an RMSE of 5.4 m and 6.1 m ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md)). A very large building leaves a mound in the ground under it, which can show through its roof: in the example below, the ground rises 9.6 m under a hall of 1.9 ha ([issue 321](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/321)).
+- **Ground under forest** is usually too high, because the global models keep part of the canopy. Checked against LiDAR at ten forests, it was too high at eight, by up to 12.6 m (median, in the tall rainforest of Danum Valley). The RMSE was from 3.6 to 16.2 m ([the figures](METHODS.md#terrain-scored-against-lidar-ground), share 0.85).
+- **Ground under large buildings:** a very large building leaves a mound in the ground under it, which can show through its roof: in the example below, the ground rises 9.6 m under a hall of 1.9 ha ([issue 321](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/321)).
 - **Trees:** tall forest comes out too low.
 - **Buildings:** a 30 m surface model can't show a building, so none of their heights or roof shapes is measured. They come from the building style pack, or are a standard 6 m block.
 - **Labels:** `height_source` is `procedural` for an estimated building, and `model` for a height measured on the modelled data, such as a tree's. A user of the product can tell them from surveyed heights.
